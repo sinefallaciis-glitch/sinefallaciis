@@ -13,7 +13,8 @@ PID=$!
 trap 'kill $PID 2>/dev/null' EXIT
 sleep 2
 
-PAGINAS="/ /falacias/ $(ls src/content/*/*.md | head -3 | sed -E 's#src/content/([^/]+)/([^/]+)\.md#/\1/\2/#')"
+# Portada, un listado y la primera ficha de cada sección
+PAGINAS="/ /falacias/ $(for D in src/content/*/; do ls "$D"*.md 2>/dev/null | head -1; done | sed -E 's#src/content/([^/]+)/([^/]+)\.md#/\1/\2/#')"
 echo "| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO |"
 echo "|---|---|---|---|---|"
 for P in $PAGINAS; do

@@ -2,6 +2,24 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-11-28 (noche) · Acertijos para 9-12 y Lighthouse por sección
+
+**Hecho**
+- Nuevo recurso para 9-12 años: «Detectives de falacias», seis acertijos cotidianos con solución oculta y nota
+  para docentes. Revisor pedagógico (lupa con 4 preguntas, caso del hombre de paja sin mezcla con pendiente
+  resbaladiza, humor sin dejar a nadie de lado) y revisor de rigor (VISTO BUENO; matizó la definición de sesgo).
+- Enlazado desde las tres falacias y desde el cuento del gallo Ramón (cero huérfanas).
+- Mejora del sistema: `npm run lighthouse` mide ahora una ficha de cada sección (8 páginas en vez de 5).
+- Sin *issues* abiertas. sinefallaciis.com responde (200) y ya sirve el cuento de Ramón.
+
+**KPIs antes → después**
+- Fichas 10 → 11 · 9-12: 3 → 4 · docentes 2 → 3 · públicos cubiertos 2/5 → 2/5.
+- Enlaces internos por ficha 2,2 → 2,9 ✅ · huérfanas 0 · enlaces rotos 0.
+- Legibilidad 9-12: 77,8 → 79 ✅. Lighthouse: 99-100 en las 8 páginas (la nueva pasó de 98 a 100 tras corregir
+  el orden de títulos).
+
+**Siguiente**: una ficha más para 9-12 (llega a 5/5 de ese público) y la guía para docentes de los cuentos.
+
 ## 2026-11-28 (tarde) · Primera revisión diaria: enlaces, actividades y un cuento nuevo
 
 **Hecho**
