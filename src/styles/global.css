@@ -77,7 +77,7 @@ main { padding: 2.5rem 0 4rem; }
   transition: border-color 0.15s, transform 0.15s;
 }
 .tarjeta:hover { border-color: var(--acento); color: var(--tinta); transform: translateY(-2px); }
-.tarjeta h3 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+.tarjeta h2, .tarjeta h3 { margin: 0 0 0.4rem; font-size: 1.2rem; }
 .tarjeta p { margin: 0; color: var(--tinta-suave); font-size: 1rem; line-height: 1.5; }
 .tarjeta .meta { margin-top: 0.75rem; }
 

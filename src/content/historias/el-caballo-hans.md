@@ -43,3 +43,5 @@ quien preguntaba mientras golpeaba, y el leve gesto de alivio al llegar al núme
 los que creemos?
 
 </div>
+
+**Relacionadas:** Hans respondía a las expectativas de quien le preguntaba (hoy se habla del «efecto Hans el Listo»), y el público, que ya creía en él, se quedaba con los aciertos sin buscar otra explicación: ahí asoma el [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/). Para peques, el cuento [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/) plantea una prueba parecida. Y [El mundo y sus demonios](/libros/el-mundo-y-sus-demonios/) explica por qué este tipo de comprobaciones son el corazón de la ciencia.

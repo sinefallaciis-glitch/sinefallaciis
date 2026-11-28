@@ -68,7 +68,7 @@ Esa tarde, cuando a alguien se le perdía algo en el bosque, ya nadie decía «�
 
 ---
 
-### Para hablar después
+## Para hablar después
 
 - ¿Por qué pensaban todos que había sido el zorro? ¿Tenían alguna pista?
 - ¿Qué pistas encontró Mía? ¿Qué te hizo saber que Leo no había sido?
@@ -77,6 +77,6 @@ Esa tarde, cuando a alguien se le perdía algo en el bosque, ya nadie decía «�
 
 <div class="caja">
 
-**Para madres, padres y docentes.** El cuento trabaja dos ideas: que **una opinión sobre alguien no es una prueba** (el prejuicio contra el zorro) y que **cuando muchos dicen lo mismo, no por eso es verdad** (el jabalí repite sin mirar). La pregunta de Mía, «¿y cómo lo sabemos?», es una buena muletilla para usar en casa o en clase.
+**Para madres, padres y docentes.** El cuento trabaja dos ideas: que **una opinión sobre alguien no es una prueba** (el prejuicio contra el zorro) y que **cuando muchos dicen lo mismo, no por eso es verdad** (el jabalí repite sin mirar). La pregunta de Mía, «¿y cómo lo sabemos?», es una buena muletilla para usar en casa o en clase. Para mayores, la misma trampa tiene nombre: [ad hominem](/falacias/ad-hominem/). Y si os ha gustado Mía, la pollita Pita también hace preguntas en [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/).
 
 </div>

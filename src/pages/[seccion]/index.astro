@@ -24,7 +24,7 @@ const fichas = await fichasDe(seccion.id);
       {fichas.map((f) => (
         <li>
           <a class="tarjeta" href={`/${seccion.id}/${f.id}/`}>
-            <h3>{f.data.titulo}</h3>
+            <h2>{f.data.titulo}</h2>
             <p>{f.data.resumen}</p>
             {f.data.etiquetas.length > 0 && (
               <div class="meta">{f.data.etiquetas.map((e) => <span class="etiqueta">{e}</span>)}</div>

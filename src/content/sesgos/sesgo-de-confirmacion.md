@@ -31,3 +31,5 @@ agradable: nos hace sentir que teníamos razón.
   opinión, es una creencia blindada.
 - Busca a propósito la mejor fuente que *no* esté de acuerdo contigo.
 - Cuenta también los casos que no encajan, no solo los que sí.
+
+**Relacionadas:** la historia de [Hans, el caballo que sabía contar](/historias/el-caballo-hans/) muestra cómo un investigador lo esquivó diseñando pruebas que podían salir mal. Para el día a día, la ficha [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/), y para profundizar, [Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/).

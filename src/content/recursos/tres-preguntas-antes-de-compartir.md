@@ -27,6 +27,16 @@ espera.
 
 Lo que nos indigna o nos da la razón se comparte más rápido. Ese es justo el momento de ir más despacio.
 
+<div class="no-imprimir">
+
+## Actividad para casa o clase
+
+Buscad juntos un mensaje o vídeo que se esté compartiendo mucho. Leedlo en voz alta y contestad las tres preguntas por turnos. ¿Lo compartiríais después? ¿Qué os haría cambiar de opinión?
+
+La tercera pregunta sirve para frenar una trampa con nombre propio: el [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/). Si queréis ir más lejos, [El mundo y sus demonios](/libros/el-mundo-y-sus-demonios/) está lleno de preguntas parecidas.
+
+</div>
+
 ---
 
 **Sine Fallaciis** · sinefallaciis.com · Licencia CC BY 4.0: imprímela y compártela libremente.

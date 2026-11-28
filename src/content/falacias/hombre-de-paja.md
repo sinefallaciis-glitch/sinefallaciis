@@ -41,3 +41,5 @@ versión, tan bien que su defensor diga «sí, eso es lo que pienso». Si aun as
 crítica será mucho más sólida.
 
 </div>
+
+**Relacionadas:** el [ad hominem](/falacias/ad-hominem/) ataca a la persona en vez de a la idea; el [falso dilema](/falacias/falso-dilema/) deja solo dos salidas cuando hay más. Las tres simplifican o desvían la discusión en lugar de afrontar el argumento de verdad.

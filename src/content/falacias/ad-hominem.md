@@ -43,3 +43,5 @@ argumento.
 
 Devuelve la conversación al argumento: «Puede que tengas razón sobre mí, pero ¿qué opinas de la propuesta
 en sí?».
+
+**Relacionadas:** el [hombre de paja](/falacias/hombre-de-paja/) también esquiva el argumento real, pero deformándolo; y el [falso dilema](/falacias/falso-dilema/) recorta las opciones. Para peques, el cuento [El misterio del bocadillo de la osa Olga](/cuentos/el-bocadillo-de-la-osa-olga/) muestra qué pasa cuando juzgamos a alguien por lo que es y no por las pistas.

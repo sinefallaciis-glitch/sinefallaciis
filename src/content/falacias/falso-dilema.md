@@ -40,3 +40,5 @@ A veces sí hay solo dos opciones (un interruptor está encendido o apagado). La
 *fingir* que solo hay dos cuando no es así.
 
 </div>
+
+**Relacionadas:** a menudo va de la mano del [hombre de paja](/falacias/hombre-de-paja/) («si no estás de acuerdo conmigo, es que quieres lo peor») y del [ad hominem](/falacias/ad-hominem/), cuando la tercera opción se descarta atacando a quien la propone.

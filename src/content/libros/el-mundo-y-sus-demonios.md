@@ -25,3 +25,13 @@ Su idea central: la ciencia no es un conjunto de datos, sino una forma de pensar
 ## Para quién
 
 Adultos y adolescentes con interés por la ciencia. No hace falta formación previa.
+
+## Para pensar
+
+Elige una afirmación sorprendente que hayas visto esta semana (un anuncio, un vídeo, un mensaje reenviado) y pásala por tres preguntas inspiradas en el «kit» de Sagan:
+
+- ¿Lo confirma alguien independiente, que no gane nada si es verdad?
+- ¿Qué otras explicaciones podría haber?
+- ¿Qué prueba podría demostrar que es falsa? ¿Se ha hecho?
+
+**Relacionadas:** [Hans, el caballo que sabía contar](/historias/el-caballo-hans/) es un ejemplo perfecto de lo que defiende el libro, y [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/) propone algo parecido en una ficha para la nevera.
