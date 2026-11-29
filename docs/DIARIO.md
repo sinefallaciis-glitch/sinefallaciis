@@ -2,6 +2,36 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-11-29 · Generalización apresurada para mayores y peques, y mapa del sitio
+
+**Hecho**
+- Nueva falacia: «Generalización apresurada» (9-12, adolescentes y adultos), con ejemplos de videojuegos, cole,
+  reseñas, trabajo y redes, y un reto final. Revisor de rigor: VISTO BUENO; quitó el nombre latino *secundum quid*
+  (se asocia sobre todo a la falacia del accidente), añadió «accidente inverso» y una segunda fuente verificada
+  (Fallacy Files). Comprobó que Walton (2008) trata la falacia en su capítulo 8.
+- Nuevo cuento para peques: «La encuesta del brócoli» (el erizo Bruno pregunta solo a dos amigos que comen pastel).
+  Revisor pedagógico: frase de Bruno más rítmica, cuentas de las cestas cuadradas, sin palabras difíciles.
+- Las dos fichas se enlazan entre sí, con Ramón, Olga, Detectives y el sesgo de confirmación (que ahora enlaza a la
+  falacia nueva).
+- SEO: mapa del sitio automático (`/sitemap.xml`, se actualiza solo con cada ficha) y `robots.txt`.
+- Sin *issues* abiertas. sinefallaciis.com responde (200).
+
+**KPIs antes → después**
+- Fichas 11 → 13 · peques 2 → 3 · 9-12: 4 → 5 ✅ · públicos cubiertos 2/5 → 3/5 ✅ (faltan peques y docentes).
+- Enlaces internos por ficha 2,9 → 3,0 ✅ · huérfanas 0 · enlaces rotos 0.
+- Legibilidad: peques 85,6 (cuento nuevo 85,6) · 9-12: 78,6 → 80,3. Siguen bajo objetivo «Olga» (83,8) y
+  «Falso dilema» (74,9).
+- Lighthouse (antes de los cambios): 97-100 en las 8 páginas medidas.
+- Audiencia: los datos de Cloudflare siguen siendo los del 27-11 (10 visitas, 1 página por visita).
+
+**Mejora del sistema (propuesta para Miguel)**: el revisor pedagógico detectó que la fórmula de legibilidad usa la
+versión original de Fernández-Huerta, que resta «frases por cada 100 palabras»: así, **cuantas más frases cortas,
+peor nota**, justo lo contrario de lo que pide la guía de estilo. La versión corregida usa «palabras por frase».
+Cambiarla movería todas las notas y quizá los objetivos, así que no la toco sin tu visto bueno.
+
+**Siguiente**: completar peques (2 cuentos más: el rumor que crece, *ad populum*) y docentes (guía didáctica de los
+cuentos), y subir «Falso dilema» y «Olga» al objetivo.
+
 ## 2026-11-28 (noche) · Acertijos para 9-12 y Lighthouse por sección
 
 **Hecho**

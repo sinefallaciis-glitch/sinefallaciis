@@ -32,4 +32,4 @@ agradable: nos hace sentir que teníamos razón.
 - Busca a propósito la mejor fuente que *no* esté de acuerdo contigo.
 - Cuenta también los casos que no encajan, no solo los que sí.
 
-**Relacionadas:** la historia de [Hans, el caballo que sabía contar](/historias/el-caballo-hans/) muestra cómo un investigador lo esquivó diseñando pruebas que podían salir mal. Para el día a día, la ficha [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/), y para profundizar, [Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/).
+**Relacionadas:** la historia de [Hans, el caballo que sabía contar](/historias/el-caballo-hans/) muestra cómo un investigador lo esquivó diseñando pruebas que podían salir mal. Para el día a día, la ficha [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/), y para profundizar, [Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/). Cuando además sacamos una regla de solo dos o tres casos que encajan, caemos en la [generalización apresurada](/falacias/generalizacion-apresurada/).
