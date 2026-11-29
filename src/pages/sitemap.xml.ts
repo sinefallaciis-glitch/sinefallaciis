@@ -1,12 +1,13 @@
 // Mapa del sitio para buscadores: /sitemap.xml
 // Se genera solo con todas las páginas públicas (portada, secciones y fichas).
 import type { APIRoute } from 'astro';
-import { secciones } from '../data/secciones';
+import { secciones, paginasPublico } from '../data/secciones';
 import { fichasDe } from '../data/contenido';
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site!.toString().replace(/\/$/, '');
   const urls: { loc: string; lastmod?: string }[] = [{ loc: '/' }, { loc: '/empieza/' }, { loc: '/sobre/' }];
+  for (const p of Object.values(paginasPublico)) urls.push({ loc: `/para/${p.slug}/` });
   for (const s of secciones) {
     const fichas = await fichasDe(s.id);
     urls.push({ loc: `/${s.id}/` });
