@@ -14,8 +14,8 @@ orden: 4
 ## Qué es
 
 Ves una cosa una vez, o dos, y ya lo dices de todo. Pasas de «algunos» a «todos» sin mirar más. Es como
-probar una sola gota de un bote de sopa y decir que la sopa entera está fría: quizá esa gota estaba en
-el borde.
+probar una cucharada del borde de la olla, que se ha enfriado, y decir que toda la sopa está fría. Sin
+remover, esa cucharada no se parece al resto.
 
 El problema no es generalizar. El problema es hacerlo **con prisa**: con muy pocos casos o con casos
 que no representan al resto.
@@ -60,15 +60,15 @@ vi». Suena menos rotundo, pero es más verdad.
 
 <div class="caja">
 
-**Generalizar no es malo.** Lo hacemos todo el rato y nos ayuda: si has tocado varias veces una
-olla caliente, haces bien en tener cuidado con las ollas. La clave está en la muestra: cuantos más
+**Generalizar no es malo.** Lo hacemos todo el rato y nos ayuda: si cada vez que has visto el cielo
+muy negro y con truenos ha acabado lloviendo, haces bien en coger el paraguas. La clave está en la muestra: cuantos más
 casos, y cuanto más variados, más fiable es la conclusión. Y no es lo mismo decir «algunos» que
 «todos»: con un solo caso que no encaje, el «todos» ya se cae.
 
 </div>
 
 **Reto:** esta semana, cuando oigas (o digas) «siempre» o «nunca», cuenta en silencio cuántas veces lo
-has visto de verdad. ¿Te salen más de tres?
+has visto de verdad, y cuántas has visto lo contrario. ¿Sigue valiendo el «siempre»?
 
 **Relacionadas:** el [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/) hace que nos fijemos solo
 en los casos que encajan con lo que ya pensábamos, y así la generalización parece aún más cierta. Para

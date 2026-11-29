@@ -24,7 +24,7 @@ Enseguida llegaron todos los animales del bosque.
 
 —Seguro que ha sido el zorro —dijo el jabalí, que ni siquiera había mirado.
 
-El zorro Leo, que pasaba por allí con su cesta de setas, se quedó quieto como una piedra.
+El zorro Leo, que pasaba por allí con su cesta de manzanas, se quedó quieto como una piedra.
 
 —Pero… ¡si yo no he sido!
 
@@ -44,11 +44,11 @@ Mía acercó su nariz a la piedra. Olfateó. Olfateó otra vez.
 
 —Aquí hay migas —dijo—. Y las migas van hacia… ¡allí!
 
-Siguieron las migas: una, dos, tres, diez, veinte… Pasaron junto a la cesta de Leo. Las migas no entraban en la cesta. Seguían de largo.
+Siguieron las migas: una, dos, tres, diez, veinte… Las migas no se acercaban a la cesta de Leo. Iban en línea recta hacia el árbol grande.
 
-—Mirad —dijo Mía—. Si hubiera sido Leo, las migas irían hacia él. Pero van hacia el árbol grande.
+—Mirad —dijo Mía—. Si hubiera sido Leo, las migas irían hacia él. Pero van hacia el árbol.
 
-Al pie del árbol había una pluma blanca. Y arriba, en una rama, una gaviota se lamía el pico, muy contenta, con la barriga redonda como una pelota.
+Al pie del árbol había una pluma blanca. Y arriba, en una rama, una gaviota se relamía, muy contenta, con la barriga redonda como una pelota.
 
 —¡Iiiaaa! —chilló la gaviota, que no sabía guardar un secreto—. ¡Qué bocadillo tan rico!
 
@@ -60,7 +60,7 @@ Todos miraron a la gaviota. Luego miraron a Leo. Y luego se miraron los pies.
 
 Leo sonrió y abrió su cesta.
 
-—¿Alguien quiere setas? Hay para todos. Para ti también, Olga.
+—¿Alguien quiere manzanas? Hay para todos. Para ti también, Olga.
 
 Esa tarde, cuando a alguien se le perdía algo en el bosque, ya nadie decía «¡ha sido el zorro!». Decían:
 
@@ -77,6 +77,6 @@ Esa tarde, cuando a alguien se le perdía algo en el bosque, ya nadie decía «�
 
 <div class="caja">
 
-**Para madres, padres y docentes.** El cuento trabaja dos ideas: que **una opinión sobre alguien no es una prueba** (el prejuicio contra el zorro) y que **cuando muchos dicen lo mismo, no por eso es verdad** (el jabalí repite sin mirar). La pregunta de Mía, «¿y cómo lo sabemos?», es una buena muletilla para usar en casa o en clase. Para mayores, la misma trampa tiene nombre: [ad hominem](/falacias/ad-hominem/). Y si os ha gustado Mía, la pollita Pita también hace preguntas en [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/).
+**Para madres, padres y docentes.** El cuento trabaja dos ideas: que **una opinión sobre alguien no es una prueba** (el prejuicio contra el zorro) y que **cuando muchos dicen lo mismo, no por eso es verdad** (el jabalí repite sin mirar). La pregunta de Mía, «¿y cómo lo sabemos?», es una buena muletilla para usar en casa o en clase. Para mayores, estas trampas tienen nombre: culpar a alguien por el grupo al que pertenece es un prejuicio que nace de una [generalización apresurada](/falacias/generalizacion-apresurada/); y no escuchar a Leo solo por ser zorro es un [ad hominem](/falacias/ad-hominem/). Y si os ha gustado Mía, la pollita Pita también hace preguntas en [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/).
 
 </div>

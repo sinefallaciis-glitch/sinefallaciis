@@ -17,11 +17,11 @@ empujar hacia la que interesa. Las alternativas intermedias o distintas desapare
 
 ## Ejemplo
 
-> «O estás con nosotros o estás contra nosotros.»
+> «O vienes a mi cumple o es que ya no eres mi amigo.»
 
 > «Si no compras este seguro, te arriesgas a perderlo todo.»
 
-En ambos casos hay más opciones: estar de acuerdo en parte, no tener opinión, contratar otro seguro,
+En ambos casos hay más opciones: no poder ir al cumple y seguir siendo amigos, contratar otro seguro,
 ahorrar por tu cuenta…
 
 ## Cómo detectarla

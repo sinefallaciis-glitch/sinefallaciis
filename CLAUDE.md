@@ -25,10 +25,15 @@ Lee antes de trabajar: `docs/ESTRATEGIA.md` (qué y para quién), `docs/KPIS.md`
 4. **Hacer** con agentes (ver «Roles»). Toda ficha nueva o con datos cambiados pasa por el revisor de rigor.
 5. **Comprobar**: `npm run build` sin errores, KPIs técnicos en verde, revisa visualmente las páginas tocadas
    (captura con Chrome sin cabeza si está disponible) y que los enlaces nuevos funcionan.
-6. **Publicar**: commit con mensaje claro en español y *push* a `main` (o rama + *pull request* si requiere aprobación).
+6. **Proponer** (no publicar): todo el trabajo del día va a una rama `revision-AAAA-MM-DD` con una *pull request*
+   hacia `main` (cambios de la web, diario, backlog y KPIs juntos). Cloudflare crea para ella una **vista previa**
+   (enlace en el comentario de Cloudflare de la PR). Comprueba que la vista previa compila y abre bien. **Nunca
+   fusiones la PR ni hagas *push* a `main`**: solo Miguel aprueba y publica. Si hay PRs anteriores sin aprobar, no
+   las toques salvo para corregir algo que Miguel haya pedido en ellas; la nueva parte de `main`.
 7. **Registrar**: añade la entrada del día arriba en `docs/DIARIO.md` (hecho, KPIs antes→después, siguiente paso)
    y actualiza `docs/BACKLOG.md` (quita lo hecho, añade ideas nuevas con prioridad).
-8. **Informar** a Miguel con un resumen breve: qué ha cambiado en la web, KPIs clave y si necesita decidir algo.
+8. **Informar** a Miguel con un resumen breve: qué cambiaría en la web, **enlace a la vista previa** de las páginas
+   tocadas y a la PR para aprobarla, KPIs clave y si necesita decidir algo más.
 
 ## Roles (agentes)
 
@@ -40,6 +45,11 @@ Usa subagentes independientes para que el trabajo no se corrija a sí mismo:
   puede verificar, se quita o se suaviza. Ninguna ficha con datos se publica sin su visto bueno.
 - **Revisor pedagógico**: comprueba que el texto encaja con la edad (vocabulario, longitud, legibilidad, tono sin
   sermón) y que el final invita a pensar.
+- **Lector escéptico** (subagente que NO ha visto la redacción): lee como un padre, un docente y un niño de esa
+  edad. Busca ejemplos que no ilustran bien la idea (p. ej. que el rasgo «irrelevante» en realidad sí importe),
+  falta de realismo (¿lo diría o haría así una persona real de esa edad, con ese motivo?), falta de sentido común, conductas peligrosas o poco recomendables normalizadas (comida, salud, seguridad),
+  humillación o estereotipos, y soluciones de acertijos que admiten otra lectura. Obligatorio en cuentos, acertijos
+  y cualquier ficha para menores.
 - **QA técnico**: compilación, enlaces, accesibilidad, aspecto en móvil.
 
 ## Guía de estilo
@@ -61,12 +71,13 @@ Usa subagentes independientes para que el trabajo no se corrija a sí mismo:
 
 ## Qué se publica directamente y qué necesita a Miguel
 
-**Directo a `main`** (tras las comprobaciones): fichas nuevas, mejoras de texto, correcciones, enlaces internos,
-mejoras técnicas, de accesibilidad y SEO, ajustes visuales pequeños, páginas de navegación nuevas.
+**Todo pasa por Miguel** (decisión de Miguel, 29-11-2026): primero todas las revisiones (redactor, rigor,
+pedagógica, lector escéptico, QA), después una vista previa que Miguel revisa, y solo con su aprobación llega a
+`main` y se publica. Nada llega a `main` sin su permiso.
 
-**Rama + *pull request* y aviso a Miguel** (no se fusiona sin su permiso): rediseños visibles, secciones nuevas
-en el menú, borrar contenido publicado, cualquier tema políticamente sensible, servicios externos o con coste,
-cambios de dominio, licencia o cuentas, recoger datos de usuarios, y cualquier cosa que dudes.
+Además, avisa expresamente en el informe cuando la PR incluya: rediseños visibles, secciones nuevas en el menú,
+borrar contenido publicado, cualquier tema políticamente sensible, servicios externos o con coste, cambios de
+dominio, licencia o cuentas, recoger datos de usuarios, y cualquier cosa que dudes.
 
 ## Límites
 

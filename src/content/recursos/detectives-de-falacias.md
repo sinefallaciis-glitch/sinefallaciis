@@ -18,23 +18,24 @@ cereales. Hoy tú eres quien investiga. Lee cada caso, piensa y, solo después, 
 3. ¿Hay **pruebas** de verdad, o solo lo parece?
 4. ¿Es eso **lo que dijo** el otro, o lo han cambiado?
 
-## Caso 1: Los cordones de Marcos
+## Caso 1: La regla de Marcos
 
-En el recreo, Marcos propone una regla nueva para jugar al pilla-pilla: «El que pilla cuenta hasta cinco antes
-de salir». Lucía se cruza de brazos.
+En el recreo, Marcos propone una regla nueva para jugar al pilla-pilla: «No vale pillar justo al que te acaba
+de pillar: hay que pillar a otro». Lucía se cruza de brazos.
 
-—Tu regla no vale. ¡Si siempre llevas los cordones desatados!
+—¿Una regla tuya? ¡Si en la excursión te subiste al autobús que no era!
 
-Marcos se mira las zapatillas. Los cordones, efectivamente, van a su aire.
+Es verdad: Marcos se equivocó de autobús. Por suerte, la profe se dio cuenta enseguida.
 
 **¿Qué trampa hay?**
 
 <details><summary>Ver la solución</summary>
 
-Es un **[ataque a la persona](/falacias/ad-hominem/)**. Lucía no dice nada sobre la regla: habla de los
-cordones de Marcos. Y los cordones no cambian si la regla es buena.
+Es un **[ataque a la persona](/falacias/ad-hominem/)**. Lucía no dice nada sobre la regla: habla de quién la
+propone. Y equivocarse de autobús no tiene nada que ver con correr ni con pillar: una regla es buena o mala por cómo funciona el
+juego con ella.
 
-Una forma amable de responder: «Vale, me ato los cordones. Pero ¿qué te parece la regla?».
+Una forma amable de responder: «Vale, me equivoqué de autobús. Pero ¿qué tiene que ver con la regla? ¿La probamos una ronda?».
 
 </details>
 
@@ -57,24 +58,28 @@ Una forma amable de responder: «Te quiero, y además podemos repartirnos la tar
 
 </details>
 
-## Caso 3: Los deberes del viernes
+## Caso 3: El campo del recreo
 
-En clase hay una asamblea. Sara levanta la mano:
+En el recreo, el campo siempre es para jugar al fútbol. En la asamblea de clase, Iván levanta la mano:
 
-—Propongo que los viernes haya un poco menos de deberes.
+—Propongo que los lunes el campo sea para otros juegos. Y los demás días, fútbol.
 
-Iván se levanta de un salto:
+Sara, que juega al fútbol todos los días, se levanta de un salto:
 
-—¡O sea, que Sara quiere que no haya deberes nunca más!
+—¡O sea, que Iván quiere prohibir el fútbol!
 
 **¿Qué trampa hay?**
 
 <details><summary>Ver la solución</summary>
 
-Es un **[hombre de paja](/falacias/hombre-de-paja/)**. Sara dijo «un poco menos los viernes», pero Iván
-responde a una idea mucho más extrema que nadie ha dicho. Así es fácil ganar… contra un muñeco inventado.
+Es un **[hombre de paja](/falacias/hombre-de-paja/)**. Iván dijo «los lunes, otros juegos», pero Sara
+responde a una idea mucho más extrema que nadie ha dicho: prohibir el fútbol. Así es fácil ganar… contra un
+muñeco inventado.
 
-Una forma amable de responder: «Yo no he dicho eso. He dicho un poco menos, y solo los viernes».
+Sara puede no estar de acuerdo, y eso está bien. Pero, para discutir de verdad, tiene que hablar de lo que
+Iván ha propuesto: un día de cinco.
+
+Una forma amable de responder: «Yo no he dicho eso. He dicho solo los lunes. Los otros cuatro días, fútbol».
 
 </details>
 
@@ -82,8 +87,8 @@ Una forma amable de responder: «Yo no he dicho eso. He dicho un poco menos, y s
 
 El sábado, Diego estrenó unos calcetines verdes con rayas. Su equipo de baloncesto ganó el partido.
 
-Desde entonces, Diego se pone los mismos calcetines en cada partido. No los lava nunca, «para no quitarles la
-suerte». En el vestuario, sus compañeros abren todas las ventanas.
+Desde entonces, Diego se pone los mismos calcetines en cada partido. No deja que nadie los lave, «para no quitarles
+la suerte». En casa no están muy contentos.
 
 **¿Qué trampa hay?**
 
@@ -94,18 +99,19 @@ Es la trampa de **«después de, luego a causa de»**, la misma que le pasa al g
 estrenar los calcetines no significa que ganara *por* los calcetines. Quizá jugaron bien, o el otro equipo
 tuvo un mal día.
 
-Una forma amable de responder: «¿Hacemos una prueba? Un partido con calcetines limpios, a ver qué pasa». El
+Una forma amable de responder: «¿Hacemos una prueba? Unos cuantos partidos con calcetines limpios: apuntamos cuántos ganamos y cuántos perdemos, y luego comparamos». El
 vestuario te lo agradecerá.
 
 </details>
 
-## Caso 5: La armadura dorada
+## Caso 5: El traje dorado
 
-Leo juega a un videojuego de aventuras. Está convencido de que la armadura dorada le hace ganar.
+Leo juega a un videojuego de aventuras. Está convencido de que, si elige el traje dorado, gana.
+El traje dorado solo cambia el color del personaje: no da ni más fuerza ni más vida.
 
-—¡Mira! —le dice a su prima Nerea—. Ayer gané con ella tres veces.
+—¡Mira! —le dice a su prima Nerea—. Ayer gané con él tres veces.
 
-—¿Y cuántas perdiste con ella? —pregunta Nerea.
+—¿Y cuántas perdiste con él? —pregunta Nerea.
 
 Leo se rasca la cabeza. De esas no se acuerda.
 
@@ -113,7 +119,7 @@ Leo se rasca la cabeza. De esas no se acuerda.
 
 <details><summary>Ver la solución</summary>
 
-No es una falacia, sino un sesgo (un atajo del cerebro que nos despista): el **[sesgo de confirmación](/sesgos/sesgo-de-confirmacion/)**. Leo ya cree que la armadura funciona, así
+No es una falacia, sino un sesgo (un atajo del cerebro que nos despista): el **[sesgo de confirmación](/sesgos/sesgo-de-confirmacion/)**. Leo ya cree que el traje funciona, así
 que recuerda las victorias y olvida las derrotas. A todos nos pasa: solemos fijarnos más en lo que nos da la razón y recordarlo mejor.
 
 Una forma amable de responder: «Apunta todas las partidas, las buenas y las malas. Luego contamos».
