@@ -2,6 +2,34 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-11-29 (tarde) · Cuento de la mayoría, Olga al objetivo y propuesta de comentarios
+
+**Hecho**
+- Nuevo cuento para peques: «Los dos tarros de la rana Rita» (apelación a la mayoría, *ad populum*): toda la clase
+  grita que el tarro alto tiene más nueces; Rita propone contarlas (12 frente a 20). Luego, con la piña y la pluma,
+  la mayoría acierta, pero lo comprueban igual. Redactor + revisor de rigor (VISTO BUENO; fuentes Piaget y
+  Raghubir y Krishna 1999; desaconsejó citar a Wansink por sus retractaciones) + revisor pedagógico + lector
+  escéptico (hizo visible el contagio: «Yo he mirado a Dani»; la prueba piña/pluma ahora compara de verdad; la
+  escena de la abuela recupera a la mayoría con los primos; caja en tres párrafos con nota sobre los 4-5 años).
+- Enlazado desde «La encuesta del brócoli» (cero huérfanas).
+- «Olga»: palabras más sencillas (olió, rojo, pronto…) en el cuento y la caja: legibilidad 83,9 → ≥85 ✅.
+- *Issue* #2 (petición de Miguel): propuesta de tres formas de dejar comentarios sin cuenta de GitHub en
+  `docs/PROPUESTA-COMENTARIOS.md`. Recomendada: formulario propio que crea una *issue* (la revisión diaria la lee).
+  No se implanta nada sin su decisión.
+- sinefallaciis.com responde (200) y sirve ya el cuento del brócoli. Lighthouse 99-100 en las 8 páginas.
+
+**KPIs antes → después**
+- Fichas 13 → 14 · peques 3 → 4 · docentes 4 → 5 ✅ · públicos cubiertos 3/5 → 4/5 ✅ (falta peques: 1 cuento).
+- Legibilidad peques 85,6 → 87,1 · ninguna ficha bajo objetivo ✅ · enlaces por ficha 3,0 → 3,2 · huérfanas 0.
+- Audiencia: 20 visitas en 30 días (antes 10), todas a la portada y directas; 1 página por visita ⚠️.
+
+**Resumen de la semana (23-29 nov)**: la web pasó de 9 a 14 fichas, de 0 a 3,2 enlaces internos por ficha, y de
+2/5 a 4/5 públicos cubiertos. Se añadieron el lector escéptico y la aprobación de Miguel antes de publicar.
+Lighthouse estable en 97-100. Punto débil: la gente entra en la portada y no sigue leyendo.
+
+**Siguiente**: 5.º cuento para peques (el rumor que crece) → 5/5 públicos; bloque «Fichas relacionadas» y página
+«Empieza aquí» para subir las páginas por visita; formulario de comentarios si Miguel elige la opción C.
+
 ## 2026-11-29 · Generalización apresurada para mayores y peques, y mapa del sitio
 
 **Hecho**
