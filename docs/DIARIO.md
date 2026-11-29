@@ -2,6 +2,39 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-11-29 (domingo, cierre) · «Empieza aquí» y apelación a la autoridad
+
+**Hecho**
+- **Página «Empieza aquí»** (`/empieza/`) con cinco rutas de lectura por edad (peques, 9-12, adolescentes,
+  adultos, familias y docentes), de 4-5 paradas cada una y un consejo por ruta. El botón principal de la portada
+  pasa de «Empieza por las falacias» a «Empieza aquí: elige tu edad», y el pie de todas las páginas la enlaza.
+  Si una ficha de una ruta desaparece, la compilación avisa (no se publican enlaces rotos). No se ha tocado el menú.
+  Revisor pedagógico: ordenó la ruta 9-12 de fácil a difícil (los acertijos, al final) y ajustó dos descripciones.
+- **Nueva falacia: «Apelación a la autoridad»** (9-12, adolescentes, adultos): futbolista y colchón, *influencer*
+  y champú, primo médico y móviles, «nueve de cada diez expertos» y la profe de mates con los perros. Caja: fiarse
+  de expertos de verdad es sensato; rechazarlos a todos, también es un error. Revisor de rigor: VISTO BUENO (tres
+  libros de Walton comprobados; corrigió la traducción de *verecundia* y la frase sobre Hans para que coincida con
+  su ficha; verificó que los perros distinguen colores). Lector escéptico: cambió dos ejemplos que no ilustraban
+  bien la falacia (un médico sí sabe algo de cerebro; el doblaje es cuestión de gustos) y una pregunta del reto
+  que un niño no podía responder. Revisor pedagógico: palabras más sencillas. Enlazada desde «Ad hominem».
+- Lighthouse mide ahora también `/empieza/`. Sin *issues* ni PR abiertas. sinefallaciis.com responde (200).
+
+**KPIs antes → después**
+- Fichas 15 → 16 · falacias 4 → 5 · públicos cubiertos 5/5 ✅.
+- Enlaces internos por ficha 3,3 → 3,6 ✅ · huérfanas 0 · enlaces rotos 0.
+- Legibilidad INFLESZ: 9-12 80,4 → 80,7 · adolescentes 76,4 → 77,1 · adultos 75,4 → 76,2. Ninguna en alarma.
+- Lighthouse: 100 en todo en portada, `/empieza/` y `/falacias/` (las fichas, 96 en buenas prácticas solo en
+  local por el antispam de Cloudflare, como ayer).
+- Páginas por visita: 1 ⚠️ (los datos aún parecen de robots; habrá que ver si la nueva portada lo mueve).
+
+**Resumen de la semana (23-29 nov)**: de 9 a 16 fichas; 5/5 públicos cubiertos; 3,6 enlaces internos por ficha
+y cero huérfanas; legibilidad medida ya con INFLESZ; formulario de comentarios activo; bloque «Sigue pensando» y
+página «Empieza aquí» para que la gente pase de la portada a leer. Punto débil: no hay visitas reales que medir.
+
+**Siguiente** (prioridades de la semana): 1) guía didáctica de los cinco cuentos para docentes; 2) más falacias
+habituales (causa falsa, pendiente resbaladiza, *ad populum* para mayores); 3) compartir la web para tener visitas
+reales y que el KPI de audiencia sirva.
+
 ## 2026-11-29 (última) · 5.º cuento para peques y bloque «Sigue pensando»
 
 **Hecho**
