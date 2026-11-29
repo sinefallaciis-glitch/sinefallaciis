@@ -1,0 +1,204 @@
+---
+titulo: "Guía didáctica: cinco cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los cinco cuentos de la web con peques de 4 a 8 años.
+fecha: 2026-11-29
+publico: [educadores]
+formato: guía imprimible
+etiquetas: [cuentos, aula, familias, imprimible, infantil]
+orden: 3
+fuentes:
+  - "Piaget, J. y Szeminska, A. (1941). La genèse du nombre chez l'enfant. Delachaux et Niestlé. (Tareas de conservación de cantidades y de número.)"
+  - "Raghubir, P. y Krishna, A. (1999). Vital Dimensions in Volume Perception: Can the Eye Fool the Stomach? Journal of Marketing Research, 36(3), 313-326."
+---
+
+<p class="no-imprimir"><em>Usad la opción «Imprimir» del navegador (Ctrl+P o Cmd+P): se imprimirá solo
+la guía, sin menús.</em></p>
+
+Esta guía sirve para leer los cinco cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la fuente o
+contar en vez de repetir.
+
+**Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
+Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
+falta aprender el nombre de ninguna falacia. Lo que buscamos es una costumbre: antes de creer algo, mirar.
+
+Fallar una predicción es parte del juego: celebrad que se compruebe, no quién acierta, y que nadie quede en
+evidencia por equivocarse. Con 4 años, mejor en dos ratos cortos: el cuento y las preguntas un día, la actividad
+otro.
+
+## Resumen
+
+| Cuento | Idea | Pregunta clave | Duración |
+|---|---|---|---|
+| [El misterio del bocadillo de la osa Olga](/cuentos/el-bocadillo-de-la-osa-olga/) | Una opinión sobre alguien no es una pista | ¿Y cómo lo sabemos? | 20-25 min |
+| [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/) | Que algo pase después no quiere decir que pase por eso | ¿Cómo lo podemos probar? | 20-25 min |
+| [La encuesta del brócoli](/cuentos/la-encuesta-del-brocoli/) | Con dos casos no se puede decir «todos» | ¿A cuántos hemos preguntado? | 25-30 min |
+| [La morsa que nunca vino](/cuentos/la-morsa-que-nunca-vino/) | Un mensaje cambia al pasar de boca en boca | ¿Quién lo dijo primero? | 20-25 min |
+| [Los dos tarros de la rana Rita](/cuentos/los-dos-tarros-de-la-rana-rita/) | Que lo digan muchos no lo hace verdad | ¿Lo contamos? | 20-25 min |
+
+## 1. El misterio del bocadillo de la osa Olga
+
+**La idea, para el adulto:** todos culpan al zorro Leo por ser zorro, sin una sola pista; la topo Mía busca
+pistas de verdad.
+
+**Antes de leer:** «Si se te pierde algo en clase, ¿cómo averiguas qué ha pasado?».
+
+**Durante:**
+- Cuando el jabalí culpa al zorro sin mirar nada: «¿Tienen alguna pista? ¿Quién crees que ha sido?».
+- Cuando siguen las migas hacia el árbol: «¿Adónde llevarán?».
+
+**Después:**
+1. ¿Quién se comió el bocadillo?
+2. ¿Por qué todos decían que había sido Leo?
+3. ¿Qué es una pista? ¿«Ser zorro» es una pista?
+
+**Actividad: detectives de la clase.** Esconded un peluche. Dejad un rastro de huellas de papel recortadas
+hacia el escondite y alguna «pista falsa» que no lleve a ningún sitio. Antes de buscar, cada uno dice dónde cree
+que está. Después, seguid las huellas. ¿Acertamos adivinando o siguiendo pistas?
+
+- **4-5 años:** pocas huellas, grandes, pegadas al suelo con cinta (para no resbalar) y en la misma
+  habitación. Con un grupo grande, que busquen por equipos pequeños y por turnos.
+- **7-8 años:** que dibujen las pistas en una hoja y expliquen cuál fue la que demostró dónde estaba.
+
+## 2. El gallo Ramón y el sol dormilón
+
+**La idea, para el adulto:** Ramón canta y después sale el sol, así que cree que lo despierta él. La pollita
+Pita propone dos pruebas: cantar de noche y no cantar por la mañana.
+
+**Antes de leer:** «¿Por qué sale el sol por la mañana?». Aceptad todas las respuestas, sin corregir todavía.
+
+**Durante:**
+- Cuando Ramón canta de noche: «¿Saldrá el sol ahora?».
+- Cuando Ramón se tapa el pico: «Si no canta, ¿qué pasará?».
+
+**Después:**
+1. ¿Qué pasó cuando Ramón cantó de noche? ¿Y cuando no cantó?
+2. Pita dice que bosteza antes de comer. ¿Su bostezo hace la comida? ¿Por qué no?
+3. Al final, ¿para qué sí sirve el canto de Ramón?
+
+**Actividad: ¿la luz se enciende con un aplauso?** El adulto aplaude y, a la vez, un cómplice que los peques
+no ven (otro adulto, o un niño junto al interruptor) enciende la luz. Repetidlo unas cuantas veces, sin
+parpadeos rápidos. Pregunta: «¿Qué la enciende?». Luego probad como Pita: aplaudir sin que el cómplice toque
+el interruptor, y que el cómplice lo toque sin aplausos. ¿Qué ha pasado?
+
+- **4-5 años:** basta con la prueba del aplauso, hecha muchas veces y con risas.
+- **7-8 años:** que piensen otra cosa que «trae suerte» en el juego (un calcetín, un lápiz, soplar el dado) y
+  diseñen su propia prueba, con y sin ella. Mejor objetos de juego que creencias o amuletos de la familia.
+
+## 3. La encuesta del brócoli
+
+**La idea, para el adulto:** el erizo Bruno pregunta a dos ardillas que están comiendo pastel y concluye que
+el brócoli no le gusta a nadie. La tortuga Nita propone preguntar a más, a otros y a otra hora.
+
+**Antes de leer:** «¿Hay alguna comida que no le guste a nadie de la clase? ¿Cómo lo sabes?».
+
+**Durante:**
+- Cuando Bruno grita que no le gusta a NADIE: «¿A cuántos ha preguntado? ¿Qué estaban haciendo?».
+- Cuando Nita y Bruno salen a preguntar a más animales: «¿Qué crees que dirán?».
+
+**Después:**
+1. ¿A cuántos preguntó Bruno al principio?
+2. ¿Por qué Nita quería preguntar también por la tarde?
+3. ¿Qué pasó con la respuesta de Lolo, «con queso, sí»? ¿Por qué Nita hizo otra cesta?
+
+**Actividad: nuestra encuesta.** Elegid una comida. Antes, cada uno dice qué cree que saldrá. Luego, primero
+preguntad solo a dos compañeros; después, a toda la clase. Cada respuesta es una pegatina en una cartulina
+con tres columnas: «SÍ», «NO» y «DEPENDE». ¿Sale lo mismo con dos que con todos?
+
+No hace falta traer la comida (así no hay riesgo de alergias): basta con decir su nombre o enseñar un dibujo.
+Elegid algo corriente, y que nadie tenga que explicar por qué no come algo en casa.
+
+- **4-5 años:** con pegatinas o bloques grandes (no piedras ni botones pequeños), y solo dos columnas.
+- **7-8 años:** que escriban una frase con el resultado sin usar «todos» ni «nadie» si no es verdad.
+
+## 4. La morsa que nunca vino
+
+**La idea, para el adulto:** la gaviota Greta dice «tarta de moras», el cangrejo Quique oye «morsas» y, de
+boca en boca, acaba llegando una morsa gigante que baila con sombrero. Nadie miente: cada uno cambia un
+poquito.
+
+**Antes de leer:** «¿Alguna vez has oído mal una palabra?».
+
+**Durante:**
+- Cuando toda la cala espera una morsa con sombrero: «¿De dónde ha salido lo del sombrero?».
+- Cuando deciden ir a preguntar a Greta: «¿Qué crees que dijo de verdad?».
+
+**Después:**
+1. ¿Qué dijo Greta de verdad?
+2. ¿Quién cambió el mensaje? ¿Uno solo o un poquito cada uno?
+3. Al final, ¿cómo supo Quique si quedaba tarta?
+
+**Actividad: el teléfono escacharrado.** El adulto escribe una frase en un papel y la dice al oído al
+primero. Pasa de uno en uno hasta el último, que la dice en voz alta. Después, leed el papel. ¿En qué paso
+cambió? ¿Cuál es la mejor forma de saber qué decía? (Mirar el papel o preguntar a quien lo dijo primero.)
+
+Como en el cuento, nadie lo hace mal: se busca cómo cambió, no a quién culpar.
+
+- **4-5 años:** grupos de cuatro o cinco y una frase de tres palabras. Con una sola persona adulta, un grupo
+  cada vez mientras el resto mira, o un corro grande.
+- **7-8 años:** cada uno apunta en secreto lo que oyó y, al final, se busca dónde cambió (casi siempre
+  cambia un poquito en varios pasos).
+
+## 5. Los dos tarros de la rana Rita
+
+**La idea, para el adulto:** Dani dice que el tarro alto tiene más nueces porque lo ve alto, y el resto de la
+clase lo repite porque lo dice el de al lado. La rana Rita propone contarlas. Con la piña y la pluma aciertan
+todos, pero también lo comprueban.
+
+**Antes de leer:** «Si hay dos botes con galletas, ¿cómo sabrías cuál tiene más?».
+
+**Durante:**
+- Cuando todos gritan «¡EL AL-TO!»: «¿Y tú qué crees? ¿Cómo lo podríamos saber?».
+- Cuando la abuela trae galletas en dos platos: «¿Qué crees que hará Dani?».
+
+**Después:**
+1. ¿Qué tarro tenía más nueces?
+2. El castor Coco dice que ha mirado a Dani, no a los tarros. ¿Qué pasa si todos miran al de al lado?
+3. Con la piña, todos acertaron. ¿Por qué quiso Rita probarlo igual?
+
+**Actividad: ¿dónde hay más?** Poned la misma agua en un vaso de plástico alto y en uno ancho, o dos filas con
+los mismos bloques, una junta y otra separada. Cada uno dice dónde cree que hay más (podéis probar una vez a
+gritarlo todos y otra a votar con los ojos cerrados: ¿sale lo mismo?). Luego, contad los bloques o echad el agua
+en el mismo vaso. Con agua, lejos de enchufes y con un trapo a mano.
+
+- **4-5 años:** con bloques grandes. Es habitual que a esta edad el vaso alto les siga pareciendo que tiene más
+  aunque hayan visto echar la misma agua: es lo que estudiaron Jean Piaget y Alina Szeminska con sus tareas de
+  conservación. No hace falta convencerles: volved a jugar otro día.
+- **7-8 años:** que inventen su propio truco para engañar al ojo (filas largas, vasos raros) y lo prueben con
+  la familia. A los adultos también les pasa: los envases alargados nos suelen parecer más grandes.
+
+## Un hábito para el aula: «¿y cómo lo sabemos?»
+
+La pregunta de la topo Mía sirve para todo el curso. Escribidla en un cartel. Cuando alguien diga «todo el
+mundo lo sabe» o «ha sido él», cualquiera puede levantar la mano y preguntarla, también al adulto. Responder
+«no lo sé, vamos a mirarlo» es una buena respuesta.
+
+## Cómo saber si funciona (sin exámenes)
+
+Fijaos en señales como estas:
+
+- Preguntan «¿cómo lo sabes?» sin que se lo pidáis.
+- Proponen «¿lo probamos?» o «¿lo contamos?» ante una duda.
+- Distinguen entre «lo creo» y «lo he visto».
+- Antes de culpar a alguien, buscan qué ha pasado.
+- Aceptan que se equivocaban con humor, como Ramón o Bruno.
+
+Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestre, mirad cómo han cambiado.
+
+<div class="no-imprimir">
+
+## Para seguir leyendo (adultos)
+
+- [Empieza aquí](/empieza/): un recorrido por la web.
+- [Sesgo de confirmación](/sesgos/sesgo-de-confirmacion/): por qué recordamos lo que nos da la razón.
+- [Generalización apresurada](/falacias/generalizacion-apresurada/): la trampa de Bruno y la de quienes culpan al zorro Leo.
+- [Ad hominem](/falacias/ad-hominem/): no escuchar una idea por quién la dice.
+- [Hans, el caballo que sabía contar](/historias/el-caballo-hans/): un caso real de acertar sin saber por qué.
+- [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/) y
+  [Detectives de falacias](/recursos/detectives-de-falacias/), para cuando crezcan.
+
+</div>
+
+---
+
+**Sine Fallaciis** · sinefallaciis.com · Licencia CC BY 4.0: imprímela y compártela libremente.
