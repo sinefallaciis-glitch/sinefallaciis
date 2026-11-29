@@ -1,16 +1,21 @@
 {
-  "actualizado": "2026-11-28T08:26:42.968Z",
+  "actualizado": "2026-11-29T05:21:47.017Z",
   "periodo": {
-    "desde": "2026-10-29",
-    "hasta": "2026-11-27"
+    "desde": "2026-10-30",
+    "hasta": "2026-11-28"
   },
-  "visitas7d": 10,
-  "visitas30d": 10,
-  "paginasVistas7d": 10,
-  "paginasVistas30d": 10,
+  "visitas7d": 20,
+  "visitas30d": 20,
+  "paginasVistas7d": 20,
+  "paginasVistas30d": 20,
   "porDia": [
     {
       "date": "2026-11-27",
+      "paginasVistas": 10,
+      "visitas": 10
+    },
+    {
+      "date": "2026-11-28",
       "paginasVistas": 10,
       "visitas": 10
     }
@@ -18,29 +23,29 @@
   "paginasMasVistas": [
     {
       "requestPath": "/",
-      "paginasVistas": 10,
-      "visitas": 10
+      "paginasVistas": 20,
+      "visitas": 20
     }
   ],
   "procedencia": [
     {
       "refererHost": "",
-      "paginasVistas": 10,
-      "visitas": 10
+      "paginasVistas": 20,
+      "visitas": 20
     }
   ],
   "paises": [
     {
       "countryName": "US",
-      "paginasVistas": 10,
-      "visitas": 10
+      "paginasVistas": 20,
+      "visitas": 20
     }
   ],
   "dispositivos": [
     {
       "deviceType": "desktop",
-      "paginasVistas": 10,
-      "visitas": 10
+      "paginasVistas": 20,
+      "visitas": 20
     }
   ],
   "paginasPorVisita30d": 1
