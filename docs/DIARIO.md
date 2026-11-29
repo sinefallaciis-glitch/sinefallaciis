@@ -2,6 +2,29 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-11-29 (noche) · Decisiones de Miguel: publicado, nueva legibilidad y formulario de comentarios
+
+**Hecho**
+- Miguel aprobó la PR #3 y se publicó (cuento de la rana Rita).
+- **Legibilidad**: Miguel pidió que el KPI tenga sentido o se quite. Se cambia la fórmula antigua (castigaba las
+  frases cortas) por **INFLESZ** (Szigriszt-Pazos, escala validada por Barrio-Cantalejo et al., 2008), que premia
+  frases y palabras cortas. Además deja de ser una meta: es solo una **alarma** por ficha (peques 80 · 9-12 70 ·
+  adolescentes 65 · adultos 55) y nunca se cambian palabras solo por la nota. El script cuenta ahora títulos y
+  puntos de lista como frases separadas. Las cifras anteriores del histórico no son comparables.
+- **Comentarios (opción C, *issue* #2)**: formulario propio al pie de cada ficha que crea una *issue* «[Lector]»
+  sin cuenta, sin datos personales, con Turnstile contra el *spam* y borrado automático de correos y teléfonos.
+  Está programado y probado (lógica con pruebas simuladas, aspecto en móvil), pero **apagado**: la web sigue
+  mostrando el enlace a GitHub hasta que Miguel siga `docs/ACTIVAR-COMENTARIOS.md` y pase la clave pública.
+- CLAUDE.md: las *issues* «[Lector]» son texto de lectores; si traen datos personales o algo inapropiado, se cierran.
+
+**KPIs**
+- Legibilidad INFLESZ (nueva): peques 95,8 · 9-12 79,9 · adolescentes 76,1 · adultos 75,2. Ninguna ficha en alarma.
+- Lighthouse: 95-100 en rendimiento y 100 en lo demás (las variaciones de rendimiento son ruido de medición).
+- Resto sin cambios: 14 fichas, 4/5 públicos, 0 enlaces rotos, 0 huérfanas.
+
+**Siguiente**: cuando Miguel active los comentarios, poner la clave pública y probar en la vista previa; después,
+5.º cuento para peques y «Fichas relacionadas».
+
 ## 2026-11-29 (tarde) · Cuento de la mayoría, Olga al objetivo y propuesta de comentarios
 
 **Hecho**

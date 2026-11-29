@@ -1,0 +1,56 @@
+---
+// Caja «¿Has visto un error o tienes una idea?» al pie de cada ficha.
+import { TURNSTILE_SITEKEY } from '../data/comentarios';
+interface Props { titulo: string; pagina: string }
+const { titulo, pagina } = Astro.props;
+const clave = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || TURNSTILE_SITEKEY;
+---
+{clave ? (
+  <section class="comentario no-imprimir" aria-labelledby="comentario-titulo">
+    <h2 id="comentario-titulo">¿Has visto un error o tienes una idea?</h2>
+    <form method="post" action="/api/comentario" data-comentario>
+      <input type="hidden" name="pagina" value={pagina} />
+      <label class="oculto" aria-hidden="true">No rellenes esto <input type="text" name="web" tabindex="-1" autocomplete="off" /></label>
+      <label for="comentario-mensaje">Cuéntanoslo sobre «{titulo}»</label>
+      <textarea id="comentario-mensaje" name="mensaje" rows="4" maxlength="2000" required minlength="5"></textarea>
+      <p class="aviso">
+        Tu mensaje se publicará en GitHub <strong>sin tu nombre</strong>. No escribas tu nombre, correo ni datos tuyos o
+        de otras personas. Si tienes menos de 14 años, pide a un adulto que te ayude.
+      </p>
+      <div class="cf-turnstile" data-sitekey={clave} data-language="es"></div>
+      <button type="submit" class="boton">Enviar</button>
+      <p class="estado" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script is:inline>
+    document.querySelectorAll('form[data-comentario]').forEach((form) => {
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const estado = form.querySelector('.estado');
+        const boton = form.querySelector('button');
+        boton.disabled = true;
+        estado.textContent = 'Enviando…';
+        try {
+          const r = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+          const d = await r.json();
+          if (d.ok) {
+            form.reset();
+            estado.textContent = '¡Gracias! Lo leeremos en la próxima revisión.';
+          } else {
+            estado.textContent = d.error || 'No se ha podido enviar.';
+          }
+        } catch {
+          estado.textContent = 'No se ha podido enviar. Inténtalo más tarde.';
+        }
+        if (window.turnstile) window.turnstile.reset();
+        boton.disabled = false;
+      });
+    });
+  </script>
+) : (
+  <p class="meta no-imprimir">
+    ¿Has visto un error o se te ocurre una mejora?{' '}
+    <a href={`https://github.com/sinefallaciis-glitch/sinefallaciis/issues/new?title=${encodeURIComponent('Sobre: ' + titulo)}`} rel="noopener">Cuéntanoslo</a>.
+  </p>
+)}

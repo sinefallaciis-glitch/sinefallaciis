@@ -16,7 +16,8 @@ const HOY = new Date();
 
 // Objetivos (ver docs/KPIS.md)
 const OBJ = {
-  legibilidad: { ninos: 85, mayores: 75, jovenes: 65, adultos: 55, educadores: 55 },
+  // Legibilidad: solo una alarma. No se persigue subir la nota: basta con no quedar por debajo.
+  legibilidad: { ninos: 80, mayores: 70, jovenes: 65, adultos: 55, educadores: 55 },
   fichasPorPublico: 5,
   fichasNuevas30d: 8,
 };
@@ -67,15 +68,27 @@ function silabas(palabra) {
   return Math.max(1, n);
 }
 
-// Índice de lectura Fernández-Huerta (0-100; más alto = más fácil)
-function fernandezHuerta(texto) {
-  const palabras = texto.split(/\s+/).filter((w) => /[a-záéíóúüñ]/i.test(w));
-  const frases = texto.split(/[.!?¿¡…:;]+/).filter((f) => f.trim().split(/\s+/).length > 1);
+// Legibilidad INFLESZ (fórmula de Szigriszt-Pazos con la escala validada por Barrio-Cantalejo et al., 2008).
+// Más alto = más fácil: <40 muy difícil · 40-55 algo difícil · 55-65 normal · 65-80 bastante fácil · >80 muy fácil.
+// Premia palabras cortas y frases cortas, igual que la guía de estilo. Sustituye a la versión de Fernández-Huerta
+// que se usaba antes, que restaba «frases por 100 palabras» y por eso castigaba las frases cortas.
+// Recibe el Markdown para no unir en una sola «frase» los títulos y los puntos de las listas.
+function inflesz(md) {
+  const texto = md
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/^#{1,6}\s.*$/gm, '.') // títulos fuera (cortan frase)
+    .replace(/^\s*([-*]|\d+\.)\s+/gm, '.') // cada punto de lista empieza frase
+    .replace(/\n\s*\n/g, '.\n') // cada párrafo termina frase
+    .replace(/[*_>`#|]/g, ' ');
+  const esPalabra = (w) => /[a-záéíóúüñ]/i.test(w);
+  const palabras = texto.split(/\s+/).filter(esPalabra);
+  const frases = texto.split(/[.!?¿¡…:;]+/).filter((f) => f.split(/\s+/).some(esPalabra));
   if (palabras.length < 30) return null;
   const sil = palabras.reduce((t, w) => t + silabas(w), 0);
-  const P = (sil / palabras.length) * 100;
-  const F = (Math.max(1, frases.length) / palabras.length) * 100;
-  return Math.round((206.84 - 0.6 * P - 1.02 * F) * 10) / 10;
+  const valor = 206.835 - 62.3 * (sil / palabras.length) - palabras.length / Math.max(1, frases.length);
+  return Math.round(valor * 10) / 10;
 }
 
 const media = (xs) => (xs.length ? Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10 : null);
@@ -95,7 +108,7 @@ const fichas = listar(CONTENIDO, '.md')
       datos,
       cuerpo,
       palabras: plano.split(/\s+/).filter(Boolean).length,
-      legibilidad: fernandezHuerta(plano),
+      legibilidad: inflesz(cuerpo),
     };
   })
   .filter((f) => !f.datos.borrador);
@@ -211,7 +224,7 @@ Por público: ${Object.entries(c.porPublico).map(([k, v]) => `${k} ${v}`).join('
 | Fichas huérfanas (nadie las enlaza) | ${q.fichasHuerfanas} ${ok(q.fichasHuerfanas === 0)} | 0 |
 | Palabras por ficha (media) | ${q.palabrasMedias} | — |
 
-Legibilidad Fernández-Huerta por público (objetivo: ninos ≥85, mayores ≥75, jovenes ≥65, adultos ≥55):
+Legibilidad INFLESZ por público (alarma si una ficha baja de: ninos 80, mayores 70, jovenes 65, adultos 55):
 ${Object.entries(q.legibilidadPorPublico).map(([k, v]) => `${k} ${v ?? '—'}`).join(' · ')}
 ${q.legibilidadBajaObjetivo.length ? 'Por debajo del objetivo: ' + q.legibilidadBajaObjetivo.join(', ') : ''}
 ${q.sinFuentes.length ? 'Sin fuentes: ' + q.sinFuentes.join(', ') : ''}
