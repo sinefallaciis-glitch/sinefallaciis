@@ -76,7 +76,7 @@ Lalo abrió un ojo. Rosa abrió un ojo. Fina abrió los dos… y se volvió a do
 
 —Vale —dijo Ramón—. Pero ayudadme, que se me escapa.
 
-Rosa le ató una bufanda en el pico. Con cariño. Así no se le iba a escapar ni un «ki».
+Y Ramón se tapó el pico con las dos alas. Lalo se sentó a su lado, por si acaso. Así no se le iba a escapar ni un «ki».
 
 Y todos esperaron. Muy juntos. Muy quietos. Muy callados.
 
@@ -84,9 +84,7 @@ Pasó un rato. Pasó otro rato.
 
 Y de pronto, tras el monte, salió una luz. ¡Era el sol! Salió igual que todos los días. Grande, redondo y a su hora.
 
-—¡Mmmf! —dijo Ramón con la bufanda.
-
-Rosa se la quitó.
+—¡Mmmf! —dijo Ramón detrás de las alas. Y las apartó.
 
 —¡El sol sale solo! —gritó Ramón—. ¡No me necesita!
 

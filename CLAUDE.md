@@ -40,6 +40,11 @@ Usa subagentes independientes para que el trabajo no se corrija a sí mismo:
   puede verificar, se quita o se suaviza. Ninguna ficha con datos se publica sin su visto bueno.
 - **Revisor pedagógico**: comprueba que el texto encaja con la edad (vocabulario, longitud, legibilidad, tono sin
   sermón) y que el final invita a pensar.
+- **Lector escéptico** (subagente que NO ha visto la redacción): lee como un padre, un docente y un niño de esa
+  edad. Busca ejemplos que no ilustran bien la idea (p. ej. que el rasgo «irrelevante» en realidad sí importe),
+  falta de sentido común, conductas peligrosas o poco recomendables normalizadas (comida, salud, seguridad),
+  humillación o estereotipos, y soluciones de acertijos que admiten otra lectura. Obligatorio en cuentos, acertijos
+  y cualquier ficha para menores.
 - **QA técnico**: compilación, enlaces, accesibilidad, aspecto en móvil.
 
 ## Guía de estilo

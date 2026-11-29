@@ -20,7 +20,7 @@ de expertos lo examinó y no encontró truco alguno.
 
 ## La pregunta que lo cambió todo
 
-En 1907, el psicólogo Oskar Pfungst no se preguntó *si* Hans acertaba, sino **en qué condiciones** acertaba.
+En 1904, el psicólogo Oskar Pfungst no se preguntó *si* Hans acertaba, sino **en qué condiciones** acertaba.
 Diseñó pruebas sencillas:
 
 - Si quien preguntaba **no sabía** la respuesta, Hans fallaba.

@@ -54,7 +54,7 @@ Y se fue a casa a toda prisa. Pero vio a la tortuga Nita. Nita iba muy lenta. Pe
 
 Nita se rio un poquito.
 
-—Con la boca llena de pastel, ¡yo tampoco quiero brócoli! Vamos a preguntar a más. Y a otros. Y a otra hora.
+—Con la boca llena de pastel, ¡cualquiera dice «puaj» al brócoli! Vamos a preguntar a más. Y a otros. Y a otra hora.
 
 —Vale —dijo Bruno—. Pero ya verás que tengo razón.
 
