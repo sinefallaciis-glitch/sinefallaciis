@@ -2,6 +2,39 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-11-29 (última) · 5.º cuento para peques y bloque «Sigue pensando»
+
+**Hecho**
+- Nuevo cuento para peques: «La morsa que nunca vino» (rumores: el mensaje cambia de boca en boca; la salida es
+  ir a quien lo dijo primero). La gaviota Greta trae «tarta de moras»; Quique, con arena en los oídos, oye
+  «morsas», y cada uno añade un poquito hasta «una morsa gigante que baila con sombrero». Redactor + revisor de
+  rigor (VISTO BUENO; fuentes Bartlett 1932 y Allport y Postman 1947 comprobadas; precisó que en Bartlett cada
+  persona *recordaba y reescribía* la historia) + lector escéptico (cambió el eco final del «agua helada», que
+  podía enseñar a comprobar un aviso de peligro metiéndose en el mar, por uno con el último trozo de tarta;
+  quitó contradicciones y «zarzas») + revisor pedagógico (coherencia del final, preguntas y caja; resumen sin «cala»).
+  Título cambiado de «La morsa que nadie invitó» (gramaticalmente flojo) a «La morsa que nunca vino».
+- Enlazado desde «Tres preguntas antes de compartir» (pregunta 1, «un amigo de un amigo no es una fuente»).
+- **Bloque «Sigue pensando»** al pie de cada ficha: tres fichas relacionadas, elegidas solas por etiquetas,
+  público y sección, dando preferencia a las que la ficha aún no enlaza. No se imprime. Busca subir las páginas
+  por visita.
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde (200) y ya muestra el formulario de comentarios.
+
+**KPIs antes → después**
+- Fichas 14 → 15 · peques 4 → 5 ✅ · **públicos cubiertos 4/5 → 5/5 ✅** (North Star completo).
+- Enlaces internos por ficha 3,2 → 3,3 (sin contar el bloque nuevo) · huérfanas 0 · enlaces rotos 0.
+- Legibilidad INFLESZ: peques 94,3 (cuento nuevo dentro), ninguna ficha en alarma.
+- Lighthouse: 100 en rendimiento, accesibilidad y SEO. «Buenas prácticas» baja a 96 en las fichas solo en la
+  medición local: el entorno de prueba no puede cargar el antispam de Cloudflare (Turnstile) y lo apunta como
+  error de consola. En la web real no ocurre.
+
+**Mejora del sistema (para Miguel)**: las visitas de Cloudflare son 10 al día exactas, todas desde EE. UU., en
+ordenador, directas y solo a la portada. Parece tráfico automático (comprobaciones de robots), no lectores. Hasta
+tener visitas reales, ese KPI no sirve para decidir. Propuesta: mirarlo con desconfianza y revisarlo cuando se
+comparta la web.
+
+**Siguiente**: página «Empieza aquí» con rutas por edad; guía didáctica de los cinco cuentos para docentes;
+más falacias (apelación a la autoridad, *ad populum* para mayores).
+
 ## 2026-11-29 (noche) · Decisiones de Miguel: publicado, nueva legibilidad y formulario de comentarios
 
 **Hecho**

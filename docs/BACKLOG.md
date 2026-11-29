@@ -7,13 +7,14 @@ Prioridad: **P1** = mueve un KPI en rojo · **P2** = mejora clara · **P3** = id
 Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con *pull request*).
 
 ## P1
-- Contenido para **peques (hasta 8)**: hay 4 (Olga, Ramón, Brócoli, Rita), objetivo 5. Siguiente: el rumor que crece (teléfono escacharrado). Otras ideas: la autoridad que no sabe del tema.
-- **Páginas por visita = 1** (todas las visitas entran por la portada y se van): bloque automático «Fichas relacionadas» al pie y página «Empieza aquí» con rutas por edad.
-- 🔒 **Comentarios de lectores** (*issue* #2, opción C ya programada): cuando Miguel complete `docs/ACTIVAR-COMENTARIOS.md`, poner la clave pública en `src/data/comentarios.ts`, probar en la vista previa y comprobar que Lighthouse sigue ≥95 con Turnstile.
+- **Páginas por visita = 1**: hecho el bloque «Sigue pensando»; falta la página «Empieza aquí» con rutas por edad (y enlazarla desde la portada).
+- **Guía didáctica de los cinco cuentos** para docentes (preguntas y actividades por edad).
 - Más falacias habituales: apelación a la autoridad, a la mayoría (*ad populum*, ya hay cuento que la enlazaría), pendiente resbaladiza, causa falsa (*post hoc*), apelación a la emoción, tu quoque, petición de principio, falacia del francotirador.
-- Guía didáctica de los cuatro cuentos para docentes (preguntas y actividades por edad).
 
 ## P2
+- Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
+- Más cuentos para peques (ya hay 5): la autoridad que no sabe del tema; correlación no es causa con otro ejemplo.
+- Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Páginas por público (`/para/ninos/`, etc.) que filtren las fichas.
 - Fuente RSS para seguir las novedades.
 - Imagen para compartir en redes (Open Graph) por sección.
