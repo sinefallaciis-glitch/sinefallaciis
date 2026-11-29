@@ -14,3 +14,5 @@ Thumbs.db
 # Variables privadas
 .env
 .env.*
+.dev.vars
+.wrangler/

@@ -2,6 +2,7 @@
 // Página de una ficha (p. ej. /falacias/hombre-de-paja/)
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Comentario from '../../components/Comentario.astro';
 import { secciones, getSeccion, publicos } from '../../data/secciones';
 import { fichasDe, formatoFecha } from '../../data/contenido';
 
@@ -58,9 +59,6 @@ const d = f.data as Record<string, any>;
       {d.etiquetas.map((e: string) => <span class="etiqueta">{e}</span>)}
       <br />Publicado el {formatoFecha(d.fecha)}
     </p>
-    <p class="meta no-imprimir">
-      ¿Has visto un error o se te ocurre una mejora?{' '}
-      <a href={`https://github.com/sinefallaciis-glitch/sinefallaciis/issues/new?title=${encodeURIComponent('Sobre: ' + d.titulo)}`} rel="noopener">Cuéntanoslo</a>.
-    </p>
+    <Comentario titulo={d.titulo} pagina={`/${seccion.id}/${f.id}/`} />
   </article>
 </Base>

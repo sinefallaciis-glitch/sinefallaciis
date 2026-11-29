@@ -9,8 +9,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 ## P1
 - Contenido para **peques (hasta 8)**: hay 4 (Olga, Ramón, Brócoli, Rita), objetivo 5. Siguiente: el rumor que crece (teléfono escacharrado). Otras ideas: la autoridad que no sabe del tema.
 - **Páginas por visita = 1** (todas las visitas entran por la portada y se van): bloque automático «Fichas relacionadas» al pie y página «Empieza aquí» con rutas por edad.
-- 🔒 **Comentarios de lectores** (*issue* #2): esperar la decisión de Miguel sobre `docs/PROPUESTA-COMENTARIOS.md`; con la opción C, preparar el formulario en una PR.
-- Proponer a Miguel corregir la fórmula de legibilidad (palabras por frase en vez de frases por 100 palabras) y revisar objetivos. Hoy se confirmó otra vez: partir frases baja la nota.
+- 🔒 **Comentarios de lectores** (*issue* #2, opción C ya programada): cuando Miguel complete `docs/ACTIVAR-COMENTARIOS.md`, poner la clave pública en `src/data/comentarios.ts`, probar en la vista previa y comprobar que Lighthouse sigue ≥95 con Turnstile.
 - Más falacias habituales: apelación a la autoridad, a la mayoría (*ad populum*, ya hay cuento que la enlazaría), pendiente resbaladiza, causa falsa (*post hoc*), apelación a la emoción, tu quoque, petición de principio, falacia del francotirador.
 - Guía didáctica de los cuatro cuentos para docentes (preguntas y actividades por edad).
 

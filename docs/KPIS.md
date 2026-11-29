@@ -29,14 +29,24 @@ todos los criterios de calidad. Cuando haya analítica (fase 4), pasará a ser *
 | Fichas con fuentes (falacias, sesgos, historias) | 100% | Rigor: predicar con el ejemplo |
 | Fichas con actividad o preguntas finales | ≥90% | Pasar de leer a pensar |
 | Fichas con público asignado | 100% | Que cada cual encuentre lo suyo |
-| Legibilidad Fernández-Huerta | peques ≥85 · 9-12 ≥75 · adolescentes ≥65 · adultos ≥55 | Adaptado a cada edad |
+| Legibilidad INFLESZ (solo alarma) | ninguna ficha por debajo de: peques 80 · 9-12 70 · adolescentes 65 · adultos 55 | Adaptado a cada edad |
 | Enlaces internos por ficha | ≥2 | Una idea lleva a otra |
 | Fichas huérfanas | 0 | Ninguna ficha queda escondida |
 | Errores de contenido reportados y sin resolver | 0 a los 7 días | Corregir es parte del método |
 
-La legibilidad Fernández-Huerta (0-100) es la adaptación al español del índice de Flesch: cuanto más alto,
-más fácil de leer. Es orientativa: un texto puede tener buena puntuación y ser malo. La revisión humana o
-del agente revisor manda.
+La legibilidad se mide con el índice **INFLESZ** (fórmula de Szigriszt-Pazos, con la escala validada en España por
+Barrio-Cantalejo et al., 2008): cuanto más alto, más fácil. Escala: menos de 40 muy difícil · 40-55 algo difícil ·
+55-65 normal · 65-80 bastante fácil · más de 80 muy fácil. Premia palabras cortas y frases cortas, como pide la guía
+de estilo.
+
+**Es una alarma, no una meta.** No se persigue subir la nota: solo avisa si una ficha queda por debajo del umbral de
+su público, y entonces el revisor pedagógico decide. Un texto puede puntuar bien y ser malo; la revisión manda.
+Nunca se cambian palabras solo para subir la nota.
+
+*Cambio del 29-11-2026*: antes se usaba una versión de Fernández-Huerta que restaba «frases por cada 100 palabras».
+Con ella, partir una frase larga en dos **bajaba** la nota: premiaba lo contrario de la guía. El error de esa versión
+está documentado (G. Law, LINGUIST List, 2011). Las cifras de legibilidad anteriores a esa fecha en
+`data/kpis-historico.jsonl` no son comparables con las nuevas.
 
 ## 3. Técnico
 

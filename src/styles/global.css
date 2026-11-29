@@ -118,3 +118,14 @@ main { padding: 2.5rem 0 4rem; }
   body { background: #fff; font-size: 12pt; }
   main { padding: 0; }
 }
+
+/* Formulario de comentarios de lectores */
+.comentario { margin-top: 2rem; padding: 1.25rem; border: 1px solid var(--linea); border-radius: 10px; }
+.comentario h2 { margin-top: 0; font-size: 1.2rem; }
+.comentario label { display: block; font-family: var(--sans); font-size: 0.95rem; margin-bottom: 0.4rem; }
+.comentario textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; padding: 0.6rem; border: 1px solid #b9ae98; border-radius: 6px; background: #fff; }
+.comentario .aviso { font-family: var(--sans); font-size: 0.85rem; color: var(--tinta-suave); }
+.comentario button { border: 0; cursor: pointer; font: inherit; }
+.comentario .cf-turnstile { margin: 0.75rem 0; }
+.comentario .estado { font-family: var(--sans); font-size: 0.95rem; min-height: 1.4em; }
+.oculto { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

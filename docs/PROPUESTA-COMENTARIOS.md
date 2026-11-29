@@ -1,7 +1,8 @@
 # Propuesta: cómo pueden dejar comentarios los lectores
 
-Respuesta a la *issue* #2 (petición de Miguel, 29-11-2026). **Es solo una propuesta: no se ha implantado nada.**
-Recoger mensajes de lectores necesita tu decisión expresa (CLAUDE.md).
+Respuesta a la *issue* #2 (petición de Miguel, 29-11-2026).
+
+**Decisión de Miguel (29-11-2026): opción C.** Pasos para activarla en `ACTIVAR-COMENTARIOS.md`.
 
 ## El problema
 
