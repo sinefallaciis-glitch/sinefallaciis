@@ -23,19 +23,19 @@ cereales. Hoy tú eres quien investiga. Lee cada caso, piensa y, solo después, 
 En el recreo, Marcos propone una regla nueva para jugar al pilla-pilla: «No vale pillar justo al que te acaba
 de pillar: hay que pillar a otro». Lucía se cruza de brazos.
 
-—Tu regla no vale. ¡Si tú ni siquiera sabes silbar!
+—¿Una regla tuya? ¡Si en la excursión te subiste al autobús que no era!
 
-Marcos intenta silbar. Solo le sale aire. Eso es verdad.
+Es verdad: Marcos se equivocó de autobús. Por suerte, la profe se dio cuenta enseguida.
 
 **¿Qué trampa hay?**
 
 <details><summary>Ver la solución</summary>
 
 Es un **[ataque a la persona](/falacias/ad-hominem/)**. Lucía no dice nada sobre la regla: habla de quién la
-propone. Y saber silbar no tiene nada que ver con correr ni con pillar: una regla es buena o mala por cómo funciona el
+propone. Y equivocarse de autobús no tiene nada que ver con correr ni con pillar: una regla es buena o mala por cómo funciona el
 juego con ella.
 
-Una forma amable de responder: «Vale, no sé silbar. Pero ¿qué te parece la regla? ¿La probamos una ronda?».
+Una forma amable de responder: «Vale, me equivoqué de autobús. Pero ¿qué tiene que ver con la regla? ¿La probamos una ronda?».
 
 </details>
 
@@ -58,24 +58,28 @@ Una forma amable de responder: «Te quiero, y además podemos repartirnos la tar
 
 </details>
 
-## Caso 3: Los deberes del viernes
+## Caso 3: El campo del recreo
 
-En clase hay una asamblea. Sara levanta la mano:
+En el recreo, el campo siempre es para jugar al fútbol. En la asamblea de clase, Iván levanta la mano:
 
-—Propongo que los viernes haya un poco menos de deberes.
+—Propongo que los lunes el campo sea para otros juegos. Y los demás días, fútbol.
 
-Iván se levanta de un salto:
+Sara, que juega al fútbol todos los días, se levanta de un salto:
 
-—¡O sea, que Sara quiere que no haya deberes nunca más!
+—¡O sea, que Iván quiere prohibir el fútbol!
 
 **¿Qué trampa hay?**
 
 <details><summary>Ver la solución</summary>
 
-Es un **[hombre de paja](/falacias/hombre-de-paja/)**. Sara dijo «un poco menos los viernes», pero Iván
-responde a una idea mucho más extrema que nadie ha dicho. Así es fácil ganar… contra un muñeco inventado.
+Es un **[hombre de paja](/falacias/hombre-de-paja/)**. Iván dijo «los lunes, otros juegos», pero Sara
+responde a una idea mucho más extrema que nadie ha dicho: prohibir el fútbol. Así es fácil ganar… contra un
+muñeco inventado.
 
-Una forma amable de responder: «Yo no he dicho eso. He dicho un poco menos, y solo los viernes».
+Sara puede no estar de acuerdo, y eso está bien. Pero, para discutir de verdad, tiene que hablar de lo que
+Iván ha propuesto: un día de cinco.
+
+Una forma amable de responder: «Yo no he dicho eso. He dicho solo los lunes. Los otros cuatro días, fútbol».
 
 </details>
 
@@ -105,9 +109,9 @@ vestuario te lo agradecerá.
 Leo juega a un videojuego de aventuras. Está convencido de que, si elige el traje dorado, gana.
 El traje dorado solo cambia el color del personaje: no da ni más fuerza ni más vida.
 
-—¡Mira! —le dice a su prima Nerea—. Ayer gané con ella tres veces.
+—¡Mira! —le dice a su prima Nerea—. Ayer gané con él tres veces.
 
-—¿Y cuántas perdiste con ella? —pregunta Nerea.
+—¿Y cuántas perdiste con él? —pregunta Nerea.
 
 Leo se rasca la cabeza. De esas no se acuerda.
 
