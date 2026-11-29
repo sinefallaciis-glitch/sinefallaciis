@@ -5,5 +5,7 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  // Vistas previas: cada rama o pull request tiene su propia copia de prueba
+  "previews": {}
 }
