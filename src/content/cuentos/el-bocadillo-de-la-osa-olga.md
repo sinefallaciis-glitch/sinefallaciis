@@ -16,7 +16,7 @@ Cuando volvió, en la piedra no había bocadillo. Solo unas migas.
 
 —¡Me han robado el bocadillo! —rugió Olga, tan fuerte que a la ardilla se le cayó una bellota.
 
-Enseguida llegaron todos los animales del bosque.
+Pronto llegaron todos los animales del bosque.
 
 —Ha sido el zorro —dijo el conejo—. Los zorros siempre roban.
 
@@ -40,7 +40,7 @@ Todos se callaron.
 
 —Ser zorro no es una pista —dijo Mía—. Vamos a buscar pistas de verdad.
 
-Mía acercó su nariz a la piedra. Olfateó. Olfateó otra vez.
+Mía acercó su nariz a la piedra. Olió. Olió otra vez.
 
 —Aquí hay migas —dijo—. Y las migas van hacia… ¡allí!
 
@@ -48,13 +48,13 @@ Siguieron las migas: una, dos, tres, diez, veinte… Las migas no se acercaban a
 
 —Mirad —dijo Mía—. Si hubiera sido Leo, las migas irían hacia él. Pero van hacia el árbol.
 
-Al pie del árbol había una pluma blanca. Y arriba, en una rama, una gaviota se relamía, muy contenta, con la barriga redonda como una pelota.
+Al pie del árbol había una pluma blanca. Y arriba, en una rama, una gaviota se chupaba el pico, muy contenta, con la barriga redonda como una pelota.
 
 —¡Iiiaaa! —chilló la gaviota, que no sabía guardar un secreto—. ¡Qué bocadillo tan rico!
 
 Todos miraron a la gaviota. Luego miraron a Leo. Y luego se miraron los pies.
 
-—Perdona, Leo —dijo el conejo, muy colorado—. Te echamos la culpa sin mirar.
+—Perdona, Leo —dijo el conejo, muy rojo—. Te echamos la culpa sin mirar.
 
 —Perdona —dijeron la ardilla y el jabalí.
 
@@ -77,6 +77,6 @@ Esa tarde, cuando a alguien se le perdía algo en el bosque, ya nadie decía «�
 
 <div class="caja">
 
-**Para madres, padres y docentes.** El cuento trabaja dos ideas: que **una opinión sobre alguien no es una prueba** (el prejuicio contra el zorro) y que **cuando muchos dicen lo mismo, no por eso es verdad** (el jabalí repite sin mirar). La pregunta de Mía, «¿y cómo lo sabemos?», es una buena muletilla para usar en casa o en clase. Para mayores, estas trampas tienen nombre: culpar a alguien por el grupo al que pertenece es un prejuicio que nace de una [generalización apresurada](/falacias/generalizacion-apresurada/); y no escuchar a Leo solo por ser zorro es un [ad hominem](/falacias/ad-hominem/). Y si os ha gustado Mía, la pollita Pita también hace preguntas en [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/).
+**Para madres, padres y docentes.** El cuento tiene dos ideas: que **una opinión sobre alguien no es una prueba** (el prejuicio contra el zorro) y que **cuando muchos dicen lo mismo, no por eso es verdad** (el jabalí repite sin mirar). La pregunta de Mía, «¿y cómo lo sabemos?», es una buena pregunta para usar en casa o en clase. Para mayores, estas trampas tienen nombre: culpar a alguien por ser de un grupo es un prejuicio que nace de una [generalización apresurada](/falacias/generalizacion-apresurada/); y no oír a Leo solo por ser zorro es un [ad hominem](/falacias/ad-hominem/). Y si os ha gustado Mía, la pollita Pita también hace preguntas en [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/).
 
 </div>
