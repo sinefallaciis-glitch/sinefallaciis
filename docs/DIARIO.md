@@ -2,6 +2,38 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-11-29 (noche, 2.ª) · Apelación a la mayoría, guía didáctica de los cuentos y RSS
+
+**Hecho**
+- **Nueva falacia: «Apelación a la mayoría»** (*ad populum*; 9-12, adolescentes, adultos): examen tipo test,
+  «el colchón más vendido», cinco millones de «me gusta», «todos mis amigos se acuestan a las doce», y el
+  experimento de Asch (1951) contado sin cifras. Caja: lo que hace mucha gente a veces sí es una pista (reseñas,
+  convenciones), el acuerdo de expertos no es una votación y rechazar algo por popular también es un error.
+  Rigor: VISTO BUENO (Walton 1999 y 2008, Asch 1951 y 1956 comprobados; corrigió «los mismos participantes, solos»,
+  que no era exacto, y cambió «falacia del carro ganador», sin uso documentado, por «subirse al carro»).
+  Lector escéptico: cambió un ejemplo de la caja que no era una costumbre de todos y una contradicción.
+  Pedagógico: apta. Enlazada desde «Apelación a la autoridad» y desde la caja del cuento de la rana Rita.
+- **Guía didáctica: cinco cuentos para pensar** (`/recursos/guia-didactica-cuentos/`, familias y docentes):
+  tabla resumen y, por cuento, antes/durante/después de leer, actividad y adaptación a 4-5 y 7-8 años.
+  Rigor: VISTO BUENO (Piaget y Szeminska 1941 incluye los trasvases de líquido; fidelidad con los cinco cuentos
+  comprobada; cuatro precisiones). Lector escéptico, con cambios de seguridad y convivencia: huellas de papel
+  pegadas con cinta, sin comida en la encuesta (alergias y no señalar a nadie), agua lejos de enchufes, nadie
+  queda en evidencia por fallar, el «teléfono escacharrado» no busca culpables, y una pregunta previa que
+  soltaba la moraleja. Pedagógico: apta. Primera parada de la ruta «Familias y docentes».
+- **Fuente RSS** (`/rss.xml`, sin servicios externos): las últimas 30 fichas, para seguir la web con cualquier
+  lector de noticias. Aviso en la cabecera de todas las páginas (lo detectan los navegadores y lectores) y enlace en el pie.
+- «Empieza aquí»: la ruta de adolescentes cambia «Hombre de paja» (sigue en la de adultos) por «Apelación a la
+  mayoría»; la de docentes empieza por la guía.
+- Sin *issues*. PR #9 (cambio del manual) sigue abierta, sin tocar; esta revisión ya sigue su ritmo propuesto.
+
+**KPIs antes → después**
+- Fichas 16 → 18 · falacias 5 → 6 · recursos 2 → 3 · públicos cubiertos 5/5 ✅.
+- Enlaces internos por ficha 3,6 → 4,4 ✅ · huérfanas 0 · enlaces rotos 0.
+- INFLESZ: 9-12 80,7 → 80,6 · adolescentes 77,1 → 77,4 · adultos 76,2 → 76,5 · educadores 91,6 → 91,0. Ninguna en alarma.
+- Lighthouse: 100 en todo en portada, `/empieza/` y `/falacias/`; fichas 96 en buenas prácticas solo en local (Turnstile).
+- Páginas por visita: 1 ⚠️ (sigue pareciendo tráfico de robots).
+
+**Siguiente**: causa falsa (*post hoc*) para mayores, que enlaza con el cuento del gallo Ramón; glosario.
 ## 2026-11-29 (noche) · Más ritmo por revisión (decisión de Miguel)
 
 **Hecho**
