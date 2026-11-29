@@ -139,10 +139,10 @@ Una, dos, tres. Y una, dos, tres.
 
 <div class="caja">
 
-**Para madres, padres y docentes.** Que muchos digan algo no lo hace verdad. Tampoco lo hace falso. Solo dice que lo dicen muchos. Este error tiene nombre: **apelación a la mayoría** (en latín, *ad populum*). Es el «si lo dice todo el mundo, será verdad». O el «todos lo hacen». 
+**Para madres, padres y docentes.** Que muchos digan algo no lo hace verdad. Tampoco lo hace falso. Solo dice que lo dicen muchos. Este error tiene nombre: **[apelación a la mayoría](/falacias/apelacion-a-la-mayoria/)** (en latín, *ad populum*). Es el «si lo dice todo el mundo, será verdad». O el «todos lo hacen». 
 
 En el cuento, el primero se deja llevar por lo que ve. Los demás repiten lo que dice el de al lado. Rita no lleva la contraria. Solo quiere contar. Y con la piña se ve el otro lado. Esta vez la mayoría acierta. Pero probar no cuesta nada. El truco de fijarse solo en lo alto es real. A muchos peques un vaso alto les parece que tiene más. Y a algún mayor, también. Es como el jabalí de [El misterio del bocadillo de la osa Olga](/cuentos/el-bocadillo-de-la-osa-olga/), que repite sin mirar. Y como en [La encuesta del brócoli](/cuentos/la-encuesta-del-brocoli/) o en [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/), hay que probar antes de dar algo por hecho. En redes pasa igual. Que algo se comparta mucho no lo hace cierto. Lo cuenta [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/).
 
-**Para casa o clase:** haced dos filas de seis botones. Una fila, junta. La otra, separada. O poned la misma agua en un vaso alto y en uno ancho. Preguntad: «¿Dónde hay más?». Que cada uno diga lo que cree. Luego, contad. O echad el agua en el mismo vaso. ¿Acertó la mayoría? Si un peque de 4 o 5 años sigue pensando que el vaso alto tiene más, es normal a esa edad. No hace falta convencerle: volved a jugar otro día.
+**Para casa o clase:** haced dos filas de seis botones. Una fila, junta. La otra, separada. O poned la misma agua en un vaso alto y en uno ancho. Preguntad: «¿Dónde hay más?». Que cada uno diga lo que cree. Luego, contad. O echad el agua en el mismo vaso. ¿Acertó la mayoría? Si un peque de 4 o 5 años sigue pensando que el vaso alto tiene más, es normal a esa edad. No hace falta convencerle: volved a jugar otro día. Más preguntas y actividades para este y los otros cuatro cuentos, en la [guía didáctica](/recursos/guia-didactica-cuentos/).
 
 </div>

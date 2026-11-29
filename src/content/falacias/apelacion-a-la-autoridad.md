@@ -32,7 +32,7 @@ decirlo.
 > «Lo ha dicho un *influencer* con dos millones de seguidores: ese champú hace crecer el pelo el doble.»
 
 Tener muchos seguidores demuestra que alguien es popular, no que sepa de química ni de pelo. (Que «lo
-cree mucha gente» tampoco lo prueba: eso es otra trampa, la de la mayoría, que aparece en el cuento
+cree mucha gente» tampoco lo prueba: eso es otra trampa, la [apelación a la mayoría](/falacias/apelacion-a-la-mayoria/), que aparece en el cuento
 [Los dos tarros de la rana Rita](/cuentos/los-dos-tarros-de-la-rana-rita/).)
 
 > «Mi primo es médico y dice que ese móvil es el que mejores fotos hace.»
