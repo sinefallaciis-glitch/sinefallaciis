@@ -23,18 +23,19 @@ cereales. Hoy tú eres quien investiga. Lee cada caso, piensa y, solo después, 
 En el recreo, Marcos propone una regla nueva para jugar al pilla-pilla: «No vale pillar justo al que te acaba
 de pillar: hay que pillar a otro». Lucía se cruza de brazos.
 
-—Tu regla no vale. ¡Si tú eres de tercero!
+—Tu regla no vale. ¡Si tú ni siquiera sabes silbar!
 
-Marcos es el más pequeño del grupo. Eso es verdad.
+Marcos intenta silbar. Solo le sale aire. Eso es verdad.
 
 **¿Qué trampa hay?**
 
 <details><summary>Ver la solución</summary>
 
 Es un **[ataque a la persona](/falacias/ad-hominem/)**. Lucía no dice nada sobre la regla: habla de quién la
-propone. Una regla es buena o mala por cómo funciona el juego con ella, no por el curso de quien la inventa.
+propone. Y saber silbar no tiene nada que ver con correr ni con pillar: una regla es buena o mala por cómo funciona el
+juego con ella.
 
-Una forma amable de responder: «Vale, soy de tercero. Pero ¿qué te parece la regla? ¿La probamos una ronda?».
+Una forma amable de responder: «Vale, no sé silbar. Pero ¿qué te parece la regla? ¿La probamos una ronda?».
 
 </details>
 
