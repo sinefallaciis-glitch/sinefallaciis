@@ -34,6 +34,16 @@ Registro de cada revisión. Lo más reciente, arriba.
 - Páginas por visita: 1 ⚠️ (sigue pareciendo tráfico de robots).
 
 **Siguiente**: causa falsa (*post hoc*) para mayores, que enlaza con el cuento del gallo Ramón; glosario.
+## 2026-11-29 (noche) · Más ritmo por revisión (decisión de Miguel)
+
+**Hecho**
+- Miguel aprobó y publicó la PR #8 («Empieza aquí» y «Apelación a la autoridad»); la web responde con los cambios.
+- Miguel notó que cada revisión avanzaba poco. Acordado: meta mínima por revisión (una ficha completa + una mejora
+  de la web + un arreglo pequeño), fichas y revisores **en paralelo**, y revisiones según el riesgo (las cuatro en
+  contenido con datos o para menores; solo QA, y pedagógica si lo leen menores, en cambios técnicos). Cambiado en
+  `CLAUDE.md`.
+
+**Siguiente**: aplicar el nuevo ritmo: guía didáctica de los cuentos + una falacia nueva en paralelo.
 
 ## 2026-11-29 (domingo, cierre) · «Empieza aquí» y apelación a la autoridad
 
