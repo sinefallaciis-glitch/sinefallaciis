@@ -1,0 +1,146 @@
+---
+// «Empieza aquí»: rutas de lectura por edad. Cada paso apunta a una ficha existente
+// (sección/id). Si una ficha no existe, la compilación falla para no publicar enlaces rotos.
+import Base from '../layouts/Base.astro';
+import { secciones, getSeccion } from '../data/secciones';
+import { fichasDe } from '../data/contenido';
+
+type Paso = { ficha: string; porque: string };
+type Ruta = { id: string; nombre: string; para: string; consejo: string; pasos: Paso[] };
+
+const rutas: Ruta[] = [
+  {
+    id: 'peques',
+    nombre: 'Peques',
+    para: 'Hasta 8 años, para leer con un adulto',
+    consejo:
+      'Un cuento por día es suficiente. Al terminar, usad las preguntas de «Para hablar después»: lo importante es la charla, no acertar.',
+    pasos: [
+      { ficha: 'cuentos/el-bocadillo-de-la-osa-olga', porque: 'Buscar pistas antes de acusar a nadie.' },
+      { ficha: 'cuentos/el-gallo-ramon-y-el-sol', porque: 'Que algo pase después no significa que lo hayas causado tú.' },
+      { ficha: 'cuentos/la-encuesta-del-brocoli', porque: 'Preguntar solo a dos amigos no basta para saber qué piensan todos.' },
+      { ficha: 'cuentos/los-dos-tarros-de-la-rana-rita', porque: 'Que lo diga todo el mundo no lo hace verdad: mejor contar.' },
+      { ficha: 'cuentos/la-morsa-que-nunca-vino', porque: 'Los rumores cambian por el camino: hay que ir a quien lo dijo primero.' },
+    ],
+  },
+  {
+    id: 'nueve-doce',
+    nombre: 'De 9 a 12 años',
+    para: 'Para leer solos o en clase',
+    consejo: 'Lee las tres primeras fichas y luego ponte a prueba con los acertijos. Si te atascas en uno, la solución te lleva a la ficha que da la pista.',
+    pasos: [
+      { ficha: 'falacias/falso-dilema', porque: 'Cuando te dicen que solo hay dos opciones… y hay más.' },
+      { ficha: 'falacias/generalizacion-apresurada', porque: 'Sacar una regla de dos o tres casos.' },
+      { ficha: 'falacias/apelacion-a-la-autoridad', porque: '¿Sabe de verdad de esto quien lo dice?' },
+      { ficha: 'recursos/detectives-de-falacias', porque: 'Seis acertijos para cazar trampas en frases del día a día.' },
+      { ficha: 'historias/el-caballo-hans', porque: 'Un caballo que «sabía contar» y cómo se descubrió el truco.' },
+    ],
+  },
+  {
+    id: 'adolescentes',
+    nombre: 'Adolescentes',
+    para: 'Redes, publicidad y discusiones',
+    consejo: 'Lee una ficha y prueba a encontrar ese mismo truco en tu móvil esa semana. Lo verás más de lo que crees.',
+    pasos: [
+      { ficha: 'recursos/tres-preguntas-antes-de-compartir', porque: 'Tres preguntas rápidas antes de reenviar nada.' },
+      { ficha: 'falacias/ad-hominem', porque: 'Atacar a la persona en vez de a lo que dice.' },
+      { ficha: 'falacias/hombre-de-paja', porque: 'Deformar lo que dice otro para ganar la discusión.' },
+      { ficha: 'falacias/apelacion-a-la-autoridad', porque: 'Famosos, influencers y «nueve de cada diez expertos».' },
+      { ficha: 'sesgos/sesgo-de-confirmacion', porque: 'Por qué te convence más lo que ya pensabas.' },
+    ],
+  },
+  {
+    id: 'adultos',
+    nombre: 'Adultos',
+    para: 'Para el trabajo, la casa y las noticias',
+    consejo: 'Cada ficha cita sus fuentes: si un tema te interesa, ahí tienes por dónde seguir.',
+    pasos: [
+      { ficha: 'sesgos/sesgo-de-confirmacion', porque: 'Un sesgo que influye mucho en cómo leemos las noticias.' },
+      { ficha: 'falacias/hombre-de-paja', porque: 'Reconocerlo y responder sin convertir la charla en pelea.' },
+      { ficha: 'falacias/apelacion-a-la-autoridad', porque: 'Cuándo fiarse de un experto y cuándo pedir más.' },
+      { ficha: 'historias/el-caballo-hans', porque: 'Un caso real sobre cómo poner a prueba lo que creemos.' },
+      { ficha: 'libros/pensar-rapido-pensar-despacio', porque: 'Para ir más a fondo en cómo decide la mente.' },
+    ],
+  },
+  {
+    id: 'docentes',
+    nombre: 'Familias y docentes',
+    para: 'Material para casa o clase',
+    consejo: 'Todo se puede imprimir y compartir citando la web (licencia CC BY 4.0). Los cuentos traen una caja para adultos.',
+    pasos: [
+      { ficha: 'cuentos/la-encuesta-del-brocoli', porque: 'Un cuento corto con preguntas para hablar en grupo.' },
+      { ficha: 'recursos/detectives-de-falacias', porque: 'Seis acertijos con sus soluciones, para 9-12 años.' },
+      { ficha: 'recursos/tres-preguntas-antes-de-compartir', porque: 'Una rutina corta para trabajar las redes en el aula.' },
+      { ficha: 'historias/el-caballo-hans', porque: 'Una historia real para hablar de pruebas y experimentos.' },
+    ],
+  },
+];
+
+// Resuelve cada paso contra las fichas publicadas
+const todas = (await Promise.all(secciones.map((s) => fichasDe(s.id)))).flat();
+const resueltas = rutas.map((r) => ({
+  ...r,
+  pasos: r.pasos.map((p) => {
+    const [col, id] = p.ficha.split('/');
+    const f = todas.find((o) => o.collection === col && o.id === id);
+    if (!f) throw new Error(`«Empieza aquí»: no existe la ficha ${p.ficha}`);
+    return { ...p, url: `/${col}/${id}/`, titulo: f.data.titulo, tipo: getSeccion(col).singular };
+  }),
+}));
+---
+
+<Base
+  titulo="Empieza aquí"
+  descripcion="Rutas de lectura por edad: por dónde empezar con peques, niños de 9 a 12, adolescentes, adultos y docentes."
+>
+  <article class="ficha empieza">
+    <p class="antetitulo">Empieza aquí</p>
+    <h1>¿Por dónde empiezo?</h1>
+    <p class="resumen">
+      Elige quién va a leer. Cada ruta tiene cuatro o cinco paradas, en un orden pensado para ir de lo más
+      sencillo a lo más retador.
+    </p>
+
+    <nav aria-label="Rutas por edad" class="saltos">
+      {resueltas.map((r) => <a href={`#${r.id}`}>{r.nombre}</a>)}
+    </nav>
+
+    {resueltas.map((r) => (
+      <section id={r.id} class="ruta">
+        <h2>{r.nombre}</h2>
+        <p class="meta">{r.para}</p>
+        <ol class="pasos">
+          {r.pasos.map((p) => (
+            <li>
+              <a href={p.url}><strong>{p.titulo}</strong></a>
+              <span class="meta"> · {p.tipo}</span>
+              <br />
+              <span class="porque">{p.porque}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="caja consejo"><strong>Consejo:</strong> {r.consejo}</p>
+      </section>
+    ))}
+
+    <p>
+      ¿Ya has hecho tu ruta? Explora todas las secciones desde la <a href="/">portada</a> o mira las
+      <a href="/falacias/">falacias</a> una a una.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .saltos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 1rem; font-family: var(--sans); }
+  .saltos a {
+    display: inline-block; padding: 0.45rem 0.9rem; border: 1px solid var(--linea); border-radius: 99px;
+    text-decoration: none; font-size: 0.95rem; background: #fffdf9;
+  }
+  .saltos a:hover { border-color: var(--acento); }
+  .ruta { scroll-margin-top: 1rem; margin-top: 2.5rem; }
+  .ruta h2 { margin-bottom: 0.2rem; }
+  .pasos { padding-left: 1.5rem; }
+  .pasos li { margin: 0.8rem 0; line-height: 1.5; }
+  .porque { color: var(--tinta-suave); }
+  .consejo { font-size: 1rem; }
+</style>
