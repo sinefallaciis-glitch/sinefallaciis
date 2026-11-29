@@ -16,7 +16,8 @@ la ficha, sin menús.</em></p>
 ### 1. ¿Quién lo dice y cómo lo sabe?
 
 ¿Hay una fuente que se pueda comprobar? ¿Lo vio directamente o se lo contaron? «Un amigo de un amigo» no es
-una fuente.
+una fuente: en cada paso, el mensaje cambia un poco (con los peques se puede ver en el cuento
+[La morsa que nunca vino](/cuentos/la-morsa-que-nunca-vino/)).
 
 ### 2. ¿Qué dicen otros que no tienen interés en que sea verdad?
 

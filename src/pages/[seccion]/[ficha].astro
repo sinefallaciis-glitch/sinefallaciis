@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Comentario from '../../components/Comentario.astro';
 import { secciones, getSeccion, publicos } from '../../data/secciones';
-import { fichasDe, formatoFecha } from '../../data/contenido';
+import { fichasDe, formatoFecha, relacionadas } from '../../data/contenido';
 
 export async function getStaticPaths() {
   const rutas = [];
@@ -20,6 +20,7 @@ const { f } = Astro.props;
 const seccion = getSeccion(f.collection);
 const { Content } = await render(f);
 const d = f.data as Record<string, any>;
+const sugeridas = await relacionadas(f);
 ---
 
 <Base titulo={d.titulo} descripcion={d.resumen}>
@@ -59,6 +60,22 @@ const d = f.data as Record<string, any>;
       {d.etiquetas.map((e: string) => <span class="etiqueta">{e}</span>)}
       <br />Publicado el {formatoFecha(d.fecha)}
     </p>
+    {sugeridas.length > 0 && (
+      <section class="relacionadas no-imprimir" aria-labelledby="sigue-pensando">
+        <h2 id="sigue-pensando">Sigue pensando</h2>
+        <ul class="rejilla">
+          {sugeridas.map((r) => (
+            <li>
+              <a class="tarjeta" href={`/${r.collection}/${r.id}/`}>
+                <p class="meta">{getSeccion(r.collection).singular}</p>
+                <h3>{r.data.titulo}</h3>
+                <p>{r.data.resumen}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <Comentario titulo={d.titulo} pagina={`/${seccion.id}/${f.id}/`} />
   </article>
 </Base>

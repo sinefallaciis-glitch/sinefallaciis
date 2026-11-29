@@ -129,3 +129,8 @@ main { padding: 2.5rem 0 4rem; }
 .comentario .cf-turnstile { margin: 0.75rem 0; }
 .comentario .estado { font-family: var(--sans); font-size: 0.95rem; min-height: 1.4em; }
 .oculto { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Bloque «Sigue pensando» (fichas relacionadas) al pie de cada ficha */
+.relacionadas { margin-top: 2.5rem; }
+.relacionadas h2 { margin-bottom: 0; }
+.relacionadas .tarjeta .meta { margin: 0 0 0.3rem; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.75rem; }
