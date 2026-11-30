@@ -8,16 +8,15 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: apelación a la emoción, tu quoque, petición de principio, falacia del francotirador.
+- Más falacias habituales: tu quoque, petición de principio, falacia del francotirador.
 
 ## P2
-- Cuando se publique la PR #11: añadir «Pendiente resbaladiza» a la ruta de 9-12 o adolescentes de «Empieza aquí»; enlazar «Causa falsa» desde «Sesgo del superviviente» (el rasgo compartido) y «Pendiente resbaladiza» (cadenas de causas); añadir `/buscar/` al mapa del sitio si conviene.
+- Añadir «Pendiente resbaladiza» a la ruta de 9-12 o adolescentes de «Empieza aquí»; añadir `/buscar/` al mapa del sitio si conviene.
 - Buscador: si se usa, añadir sinónimos (p. ej. «lógica», «argumento») y buscar también en los otros nombres del público.
 - Para docentes: material de clase sobre el sesgo del superviviente (actividad «¿quién no aparece en la foto?»).
 - Guía didáctica de las fichas de 9-12 (falacias y «Detectives»), como la de los cuentos.
 - Cuentos largos para 4 años: «La morsa que nunca vino» (~1.080 palabras) y «Los dos tarros» (~940) superan las 600 de la guía de estilo; valorar versión más corta o partir la lectura en dos.
 - Añadir cada falacia nueva a la ruta que toque en `src/pages/empieza.astro` (las rutas se eligen a mano). «Causa falsa» aún no está en ninguna ruta (todas tienen 5 paradas); valorar si sustituye a otra en la de 9-12 o adolescentes. Ya aparece en `/para/`.
-- Enlazar las páginas `/para/` desde la portada (bloque «Por edad»), para que se descubran sin pasar por una ficha.
 - Cuento para peques sobre la autoridad que no sabe del tema, para enlazar con «Apelación a la autoridad».
 - Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
 - Más cuentos para peques (ya hay 5): correlación no es causa con otro ejemplo.
@@ -26,6 +25,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Glosario de términos (argumento, premisa, evidencia, correlación…).
 - Más sesgos: anclaje, disponibilidad, efecto Dunning-Kruger (con sus matices), efecto halo, falacia del coste hundido.
 - Más historias: John Snow y el cólera, el efecto placebo, la talidomida y los ensayos clínicos, el engaño del hombre de Piltdown.
+
+- KPI de fichas huérfanas: solo cuenta enlaces desde otras fichas, no desde «Empieza aquí» ni `/para/` (está bien así: obliga a enlazar entre fichas).
+- Cuento para peques sobre la apelación a la emoción (pedir con pena vs. dar una razón).
 
 ## P3
 - Segunda tanda de «Detectives de falacias»: ya hay falacias suficientes (autoridad, *ad populum*, causa falsa, generalización).

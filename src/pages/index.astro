@@ -1,12 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
-import { secciones, getSeccion } from '../data/secciones';
+import { secciones, getSeccion, paginasPublico, urlPublico, type PublicoId } from '../data/secciones';
 import { fichasDe, ultimasFichas } from '../data/contenido';
 
 const recuentos = Object.fromEntries(
   await Promise.all(secciones.map(async (s) => [s.id, (await fichasDe(s.id)).length]))
 );
 const ultimas = await ultimasFichas(6);
+
+// Bloque «Por edad»: una puerta a cada página /para/
+const todasFichas = (await Promise.all(secciones.map((s) => fichasDe(s.id)))).flat();
+const porEdad = (Object.keys(paginasPublico) as PublicoId[]).map((p) => ({
+  url: urlPublico(p),
+  titulo: paginasPublico[p].titulo,
+  intro: paginasPublico[p].intro,
+  total: todasFichas.filter((f) => (f.data.publico as string[]).includes(p)).length,
+}));
 ---
 
 <Base>
@@ -24,6 +33,19 @@ const ultimas = await ultimasFichas(6);
       <button type="submit">Buscar</button>
     </form>
   </section>
+
+  <h2>Por edad</h2>
+  <ul class="rejilla">
+    {porEdad.map((e) => (
+      <li>
+        <a class="tarjeta" href={e.url}>
+          <h3>{e.titulo}</h3>
+          <p>{e.intro}</p>
+          <p class="meta">{e.total} {e.total === 1 ? 'ficha' : 'fichas'}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
 
   <h2>Secciones</h2>
   <ul class="rejilla">

@@ -92,7 +92,9 @@ Tampoco hay que confundir la popularidad con el **acuerdo de los expertos**: que
 un tema a fondo coincidan se basa en pruebas, no en votos; lo explicamos en
 [Apelación a la autoridad](/falacias/apelacion-a-la-autoridad/). Y cuidado con el error contrario: rechazar
 algo *porque* es popular («si le gusta a todo el mundo, será malo») es la misma trampa del revés. En los
-dos casos se mira a la multitud en vez de mirar las razones.
+dos casos se mira a la multitud en vez de mirar las razones. Y si lo que empuja es el miedo a
+quedarse fuera («¡todos lo tienen menos tú!»), la trampa se cruza con la
+[apelación a la emoción](/falacias/apelacion-a-la-emocion/).
 
 </div>
 

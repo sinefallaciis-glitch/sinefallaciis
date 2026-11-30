@@ -2,6 +2,33 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-11-30 (lunes, 2.ª) · Apelación a la emoción y puerta «Por edad» en la portada
+
+**Hecho**
+- **Nueva falacia: «Apelación a la emoción»** (*ad passiones*; 9-12, adolescentes, adultos): el anuncio de coche
+  con piano y abuelo, la cadena de WhatsApp «si lo borras, es que no te importa», el vendedor de seguros que mete
+  prisa y Lucas pidiendo otra hora de consola (su pena es real; la razón buena es «mañana es sábado»). Caja: las
+  emociones no son el enemigo (humo en la cocina: alejarse y avisar a un adulto; donar por emoción está bien si
+  se comprueba a dónde va) y descartar algo «porque es emocional» también es un error. Rigor: VISTO BUENO (cinco
+  obras comprobadas: Walton 1992, 1997, 2000 y 2008; Copi, Cohen y McMahon 2011; precisó la relación con el sesgo
+  de confirmación). Lector escéptico: apta («mañana seguirá siendo buena» ya no vale ante un peligro real).
+  Pedagógico: apta (explica «ONG» y qué cubre un seguro), INFLESZ 85,6. Enlazada desde «Apelación a la mayoría»
+  y en la ruta de adolescentes de «Empieza aquí» (sustituye a «Apelación a la autoridad», que sigue en las rutas de
+  9-12 y adultos).
+- **Bloque «Por edad» en la portada**: cinco tarjetas hacia las páginas `/para/` con cuántas fichas tiene cada
+  grupo. No se ha tocado el menú. QA: apto, Lighthouse portada 100 en todo, sin desbordes en móvil.
+- Arreglo pequeño: «Causa falsa» enlazada desde «Sesgo del superviviente» (el rasgo compartido) y «Pendiente
+  resbaladiza» (cada eslabón).
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde (200) con la versión de la PR #12.
+
+**KPIs antes → después**
+- Fichas 21 → 22 · falacias 8 → 9 · públicos 5/5 ✅ · páginas 37 → 38 · huérfanas 0 · enlaces rotos 0.
+- INFLESZ: 9-12 81,3 → 81,8 · adolescentes 78,2 → 78,8 · adultos 77,4 → 78,0. Ninguna en alarma.
+- Lighthouse: 100 en todo en portada, `/empieza/`, `/falacias/`, `/para/9-12/`; fichas 100/100/96/100 (el 96, solo en
+  local, por el antispam).
+- Páginas por visita: 1 ⚠️ (30 visitas, parecen robots).
+
+**Siguiente**: «Pendiente resbaladiza» en una ruta de «Empieza aquí»; tu quoque o petición de principio; glosario.
 ## 2026-11-30 (lunes) · Pendiente resbaladiza, sesgo del superviviente y buscador
 
 **Hecho**
