@@ -2,6 +2,43 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-11-30 (lunes) · Pendiente resbaladiza, sesgo del superviviente y buscador
+
+**Hecho**
+- **Nueva falacia: «Pendiente resbaladiza»** (9-12, adolescentes, adultos): la hora de dormir (el padre tiene
+  razón en que dormir importa, pero una noche no cambia la norma), el móvil para el grupo de clase, un día de
+  teletrabajo y el espray antimanchas. Caja: no toda cadena es falaz (la leche fuera de la nevera) y descartar
+  cualquier aviso también es un error. Rigor: VISTO BUENO (Walton 1992 y 2008 comprobados; quitó «argumento de
+  la cuña», sin uso documentado en español, y dejó «efecto dominó» y «efecto bola de nieve»). Lector escéptico:
+  el «freno» de la respuesta ya no le da la razón al padre (era «todos los viernes»), escuchar antes de
+  replicar, el teletrabajo no suena a trato desigual y los avisos graves no exigen «más pruebas». Pedagógico:
+  apta (explica «eslabones»), INFLESZ 82,8. Enlazada desde «Falso dilema».
+- **Nuevo sesgo: «Sesgo del superviviente»** (adolescentes, adultos): quien lo dejó todo y vive de sus vídeos,
+  la nevera de la abuela, los bares de toda la vida, la app que solo enseña ganadores y los famosos que madrugan.
+  Caja: Abraham Wald y los aviones, con matices (el dibujo de los puntos rojos es moderno y sus informes no
+  decían dónde blindar). Rigor: VISTO BUENO (Mangel y Samaniego 1984; grupo de Columbia «al servicio de las
+  fuerzas armadas», no «del ejército»; añadida fuente de la Universidad McGill). Lector escéptico: no desanima a
+  intentarlo («con un plan B»), el reto no manda a buscar capturas de ganancias y la regla del rasgo compartido
+  es ahora correcta («en la misma proporción»). Pedagógico: apta, INFLESZ 74,0. Enlazado desde «Sesgo de
+  confirmación» y «Generalización apresurada».
+- **Buscador** (`/buscar/`, sin servicios externos ni datos de nadie): busca en títulos, resúmenes, etiquetas y
+  texto de todas las fichas, sin importar tildes ni mayúsculas. Caja de búsqueda en la portada y enlaces en el
+  pie y en la página de error. No se ha tocado el menú. QA: apto (corrigió el contraste del borde de la caja y
+  un mensaje para búsquedas de una letra). Lighthouse `/buscar/`: 100 en todo.
+- Arreglo pequeño: enlaces internos nuevos en tres fichas antiguas para que las nuevas no queden huérfanas.
+- Sin *issues*. La PR #11 (causa falsa, páginas por edad) estaba pendiente; Miguel aprobó las dos y se publicó primero la #11. Esta parte de
+  `main`, así que no enlaza todavía a «Causa falsa» ni a las páginas `/para/`.
+
+**KPIs antes → después**
+- Fichas 19 → 21 (contando la PR #11) · falacias 7 → 8 · sesgos 1 → 2 · públicos 5/5 ✅ · páginas 34 → 37.
+- Enlaces internos por ficha 4,5 → 4,7 ✅ · huérfanas 0 · enlaces rotos 0.
+- INFLESZ: 9-12 80,6 · adolescentes 77,4 → 77,5 · adultos 76,5 → 76,7. Ninguna en alarma.
+- Lighthouse: 100 en todo en portada, `/empieza/`, `/falacias/` y `/buscar/`; fichas 100/100/96/100 (el 96, solo en
+  local, por el antispam).
+- Páginas por visita: 1 ⚠️ (20 visitas, todas a la portada: sigue pareciendo tráfico de robots).
+
+**Siguiente**: cuando se publique la PR #11, añadir «Pendiente resbaladiza» a una ruta de «Empieza aquí» y
+enlazar «Causa falsa» con las fichas nuevas; apelación a la emoción; glosario.
 ## 2026-11-29 (noche, 3.ª) · Causa falsa, páginas por edad y tablas en móvil
 
 **Hecho**

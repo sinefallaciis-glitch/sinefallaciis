@@ -72,5 +72,7 @@ has visto de verdad, y cuántas has visto lo contrario. ¿Sigue valiendo el «si
 
 **Relacionadas:** el [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/) hace que nos fijemos solo
 en los casos que encajan con lo que ya pensábamos, y así la generalización parece aún más cierta. Para
-peques hay un cuento sobre esto: [La encuesta del brócoli](/cuentos/la-encuesta-del-brocoli/). ¿Quieres
+peques hay un cuento sobre esto: [La encuesta del brócoli](/cuentos/la-encuesta-del-brocoli/). Si los casos que
+vemos son solo los que «sobrevivieron» (los que triunfaron, los que duraron), mira el
+[sesgo del superviviente](/sesgos/sesgo-del-superviviente/). ¿Quieres
 practicar? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).

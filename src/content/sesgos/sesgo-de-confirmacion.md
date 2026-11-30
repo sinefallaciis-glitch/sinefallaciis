@@ -30,6 +30,7 @@ agradable: nos hace sentir que teníamos razón.
 - Pregúntate: **¿qué tendría que ver para cambiar de opinión?** Si la respuesta es «nada», no es una
   opinión, es una creencia blindada.
 - Busca a propósito la mejor fuente que *no* esté de acuerdo contigo.
-- Cuenta también los casos que no encajan, no solo los que sí.
+- Cuenta también los casos que no encajan, no solo los que sí. Y pregúntate si hay casos que ni siquiera
+  te llegan: es el [sesgo del superviviente](/sesgos/sesgo-del-superviviente/).
 
 **Relacionadas:** la historia de [Hans, el caballo que sabía contar](/historias/el-caballo-hans/) muestra cómo un investigador lo esquivó diseñando pruebas que podían salir mal. Para el día a día, la ficha [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/), y para profundizar, [Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/). Cuando además sacamos una regla de solo dos o tres casos que encajan, caemos en la [generalización apresurada](/falacias/generalizacion-apresurada/).

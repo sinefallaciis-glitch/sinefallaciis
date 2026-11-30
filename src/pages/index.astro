@@ -18,6 +18,11 @@ const ultimas = await ultimasFichas(6);
       de uno que solo lo parece.
     </p>
     <a class="boton" href="/empieza/">Empieza aquí: elige tu edad</a>
+    <form class="busqueda-rapida" action="/buscar/" method="get" role="search">
+      <label for="q-portada">Busca un tema</label>
+      <input id="q-portada" name="q" type="search" placeholder="Por ejemplo: anuncios, mayoría…" />
+      <button type="submit">Buscar</button>
+    </form>
   </section>
 
   <h2>Secciones</h2>
@@ -46,3 +51,18 @@ const ultimas = await ultimasFichas(6);
     ))}
   </ul>
 </Base>
+
+<style>
+  .busqueda-rapida { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; font-family: var(--sans); }
+  .busqueda-rapida label { width: 100%; font-size: 0.95rem; color: var(--tinta-suave); }
+  .busqueda-rapida input {
+    flex: 1 1 12rem; max-width: 22rem; min-width: 0; font: inherit; padding: 0.5rem 0.75rem;
+    border: 2px solid var(--tinta-suave); border-radius: 8px; background: #fff; color: var(--tinta);
+  }
+  .busqueda-rapida input:focus { outline: 3px solid var(--acento); outline-offset: 1px; }
+  .busqueda-rapida button {
+    font: inherit; font-weight: 600; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;
+    background: #fff; color: var(--acento-oscuro); border: 2px solid var(--acento);
+  }
+  .busqueda-rapida button:hover { background: var(--papel-2); }
+</style>

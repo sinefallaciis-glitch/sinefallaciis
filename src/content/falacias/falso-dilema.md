@@ -41,4 +41,4 @@ A veces sí hay solo dos opciones (un interruptor está encendido o apagado). La
 
 </div>
 
-**Relacionadas:** a menudo va de la mano del [hombre de paja](/falacias/hombre-de-paja/) («si no estás de acuerdo conmigo, es que quieres lo peor») y del [ad hominem](/falacias/ad-hominem/), cuando la tercera opción se descarta atacando a quien la propone. ¿Quieres practicar? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).
+**Relacionadas:** a menudo va de la mano del [hombre de paja](/falacias/hombre-de-paja/) («si no estás de acuerdo conmigo, es que quieres lo peor») y del [ad hominem](/falacias/ad-hominem/), cuando la tercera opción se descarta atacando a quien la propone. Y muchas veces se esconde dentro de una [pendiente resbaladiza](/falacias/pendiente-resbaladiza/): «o no cedemos nada, o acabaremos perdiéndolo todo». ¿Quieres practicar? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).

@@ -8,9 +8,12 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: pendiente resbaladiza, apelación a la emoción, tu quoque, petición de principio, falacia del francotirador.
+- Más falacias habituales: apelación a la emoción, tu quoque, petición de principio, falacia del francotirador.
 
 ## P2
+- Cuando se publique la PR #11: añadir «Pendiente resbaladiza» a la ruta de 9-12 o adolescentes de «Empieza aquí»; enlazar «Causa falsa» desde «Sesgo del superviviente» (el rasgo compartido) y «Pendiente resbaladiza» (cadenas de causas); añadir `/buscar/` al mapa del sitio si conviene.
+- Buscador: si se usa, añadir sinónimos (p. ej. «lógica», «argumento») y buscar también en los otros nombres del público.
+- Para docentes: material de clase sobre el sesgo del superviviente (actividad «¿quién no aparece en la foto?»).
 - Guía didáctica de las fichas de 9-12 (falacias y «Detectives»), como la de los cuentos.
 - Cuentos largos para 4 años: «La morsa que nunca vino» (~1.080 palabras) y «Los dos tarros» (~940) superan las 600 de la guía de estilo; valorar versión más corta o partir la lectura en dos.
 - Añadir cada falacia nueva a la ruta que toque en `src/pages/empieza.astro` (las rutas se eligen a mano). «Causa falsa» aún no está en ninguna ruta (todas tienen 5 paradas); valorar si sustituye a otra en la de 9-12 o adolescentes. Ya aparece en `/para/`.
@@ -20,9 +23,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Más cuentos para peques (ya hay 5): correlación no es causa con otro ejemplo.
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imagen para compartir en redes (Open Graph) por sección.
-- Buscador sencillo.
 - Glosario de términos (argumento, premisa, evidencia, correlación…).
-- Más sesgos: anclaje, disponibilidad, efecto Dunning-Kruger (con sus matices), sesgo del superviviente, efecto halo, falacia del coste hundido.
+- Más sesgos: anclaje, disponibilidad, efecto Dunning-Kruger (con sus matices), efecto halo, falacia del coste hundido.
 - Más historias: John Snow y el cólera, el efecto placebo, la talidomida y los ensayos clínicos, el engaño del hombre de Piltdown.
 
 ## P3

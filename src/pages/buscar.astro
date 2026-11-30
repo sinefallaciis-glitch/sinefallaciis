@@ -1,0 +1,136 @@
+---
+// Buscador sencillo: busca en títulos, resúmenes, etiquetas y texto de todas las fichas.
+// Funciona en el navegador con el índice /buscar.json; no usa servicios externos ni guarda nada.
+// Acepta /buscar/?q=palabra para enlazar una búsqueda o usar el formulario de la portada.
+import Base from '../layouts/Base.astro';
+import { publicos } from '../data/secciones';
+---
+
+<Base titulo="Buscar" descripcion="Busca entre todas las fichas de Sine Fallaciis: falacias, sesgos, historias, libros, cuentos y recursos.">
+  <article class="ficha buscador">
+    <h1>Buscar</h1>
+    <form action="/buscar/" method="get" role="search">
+      <label for="q">¿Qué quieres buscar?</label>
+      <div class="caja-busqueda">
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Por ejemplo: anuncios, mayoría, cuento…" />
+        <button class="boton" type="submit">Buscar</button>
+      </div>
+    </form>
+    <p id="estado" class="meta" role="status" aria-live="polite"></p>
+    <ul id="resultados" class="rejilla"></ul>
+    <noscript><p>El buscador necesita JavaScript. Puedes explorar las fichas desde el menú o desde <a href="/empieza/">Empieza aquí</a>.</p></noscript>
+    <p class="meta">¿No encuentras lo que buscas? Prueba con otra palabra o mira <a href="/empieza/">Empieza aquí</a>, con rutas de lectura por edad.</p>
+  </article>
+</Base>
+
+<script is:inline define:vars={{ publicos }}>
+  const campo = document.getElementById('q');
+  const estado = document.getElementById('estado');
+  const lista = document.getElementById('resultados');
+  let indice = null;
+
+  // Minúsculas y sin tildes: «Lógica» y «logica» se buscan igual
+  const normal = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  async function cargar() {
+    if (!indice) {
+      const r = await fetch('/buscar.json');
+      indice = (await r.json()).map((f) => ({ ...f, nt: normal(f.t), nr: normal(f.r), nk: normal(f.k + ' ' + f.s), nx: normal(f.x) }));
+    }
+    return indice;
+  }
+
+  function puntuar(f, palabras) {
+    let total = 0;
+    for (const p of palabras) {
+      let pts = 0;
+      if (f.nt.includes(p)) pts += 10;
+      if (f.nk.includes(p)) pts += 5;
+      if (f.nr.includes(p)) pts += 3;
+      if (f.nx.includes(p)) pts += 1;
+      if (pts === 0) return 0; // todas las palabras tienen que aparecer
+      total += pts;
+    }
+    return total;
+  }
+
+  function pintar(encontradas, consulta) {
+    lista.replaceChildren();
+    for (const f of encontradas) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'tarjeta';
+      a.href = f.u;
+      const meta = document.createElement('p');
+      meta.className = 'meta';
+      meta.textContent = f.s + (f.p?.length ? ' · ' + f.p.map((p) => publicos[p]).join(', ') : '');
+      const h = document.createElement('h2');
+      h.textContent = f.t;
+      const r = document.createElement('p');
+      r.textContent = f.r;
+      a.append(meta, h, r);
+      li.append(a);
+      lista.append(li);
+    }
+    const n = encontradas.length;
+    estado.textContent = consulta
+      ? n === 0
+        ? `No hay fichas con «${consulta}». Prueba con otra palabra.`
+        : `${n} ${n === 1 ? 'ficha encontrada' : 'fichas encontradas'} con «${consulta}».`
+      : '';
+  }
+
+  async function buscar() {
+    const consulta = campo.value.trim();
+    const palabras = normal(consulta).split(/\s+/).filter((p) => p.length > 1)
+      // Plurales sencillos: «anuncios» también encuentra «anuncio»
+      .map((p) => (p.length > 4 && p.endsWith('s') ? p.slice(0, -1) : p));
+    if (palabras.length === 0) {
+      pintar([], '');
+      if (consulta) estado.textContent = 'Escribe al menos una palabra de dos letras.';
+      return;
+    }
+    try {
+      const fichas = await cargar();
+      const encontradas = fichas
+        .map((f) => ({ f, pts: puntuar(f, palabras) }))
+        .filter((x) => x.pts > 0)
+        .sort((a, b) => b.pts - a.pts)
+        .map((x) => x.f);
+      pintar(encontradas, consulta);
+    } catch {
+      estado.textContent = 'No se ha podido cargar el buscador. Inténtalo de nuevo en un momento.';
+    }
+  }
+
+  let espera;
+  campo.addEventListener('input', () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      buscar();
+      const url = new URL(location.href);
+      campo.value.trim() ? url.searchParams.set('q', campo.value.trim()) : url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    }, 200);
+  });
+  campo.form.addEventListener('submit', (e) => { e.preventDefault(); buscar(); });
+
+  const inicial = new URLSearchParams(location.search).get('q');
+  if (inicial) { campo.value = inicial; buscar(); }
+</script>
+
+<style is:global>
+  /* Global porque las tarjetas de resultados se crean desde el script */
+  .buscador label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+  .caja-busqueda { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .caja-busqueda input {
+    flex: 1 1 14rem; min-width: 0; font: inherit; padding: 0.6rem 0.8rem;
+    border: 2px solid var(--tinta-suave); border-radius: 0.5rem; background: #fff; color: inherit;
+  }
+  .caja-busqueda input:focus { outline: 3px solid var(--acento); outline-offset: 1px; }
+  .caja-busqueda .boton { border: 0; cursor: pointer; }
+  .buscador .tarjeta h2 { font-size: 1.2rem; }
+  .buscador .tarjeta p { margin: 0; }
+  .buscador .tarjeta .meta { margin: 0 0 0.3rem; font-size: 0.85rem; }
+  .buscador .tarjeta h2 { margin: 0 0 0.4rem; }
+</style>
