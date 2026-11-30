@@ -134,3 +134,13 @@ main { padding: 2.5rem 0 4rem; }
 .relacionadas { margin-top: 2.5rem; }
 .relacionadas h2 { margin-bottom: 0; }
 .relacionadas .tarjeta .meta { margin: 0 0 0.3rem; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.75rem; }
+
+/* Tablas dentro de las fichas: bordes suaves y, en móvil, desplazamiento lateral en vez de columnas aplastadas */
+.ficha table { border-collapse: collapse; width: 100%; margin: 1.5rem 0; font-size: 0.95rem; line-height: 1.4; }
+.ficha th, .ficha td { border: 1px solid var(--linea); padding: 0.5rem 0.6rem; text-align: left; vertical-align: top; }
+.ficha th { background: #f6f1e7; font-family: var(--sans); }
+@media (max-width: 640px) {
+  .ficha table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .ficha th, .ficha td { min-width: 9rem; }
+}
+.ver-todo { font-family: var(--sans); margin-top: 0.5rem; }

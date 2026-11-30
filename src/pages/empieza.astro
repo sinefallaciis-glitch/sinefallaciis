@@ -2,15 +2,16 @@
 // «Empieza aquí»: rutas de lectura por edad. Cada paso apunta a una ficha existente
 // (sección/id). Si una ficha no existe, la compilación falla para no publicar enlaces rotos.
 import Base from '../layouts/Base.astro';
-import { secciones, getSeccion } from '../data/secciones';
+import { secciones, getSeccion, urlPublico, type PublicoId } from '../data/secciones';
 import { fichasDe } from '../data/contenido';
 
 type Paso = { ficha: string; porque: string };
-type Ruta = { id: string; nombre: string; para: string; consejo: string; pasos: Paso[] };
+type Ruta = { id: string; publico: PublicoId; nombre: string; para: string; consejo: string; pasos: Paso[] };
 
 const rutas: Ruta[] = [
   {
     id: 'peques',
+    publico: 'ninos',
     nombre: 'Peques',
     para: 'Hasta 8 años, para leer con un adulto',
     consejo:
@@ -25,6 +26,7 @@ const rutas: Ruta[] = [
   },
   {
     id: 'nueve-doce',
+    publico: 'mayores',
     nombre: 'De 9 a 12 años',
     para: 'Para leer solos o en clase',
     consejo: 'Lee las tres primeras fichas y luego ponte a prueba con los acertijos. Si te atascas en uno, la solución te lleva a la ficha que da la pista.',
@@ -38,6 +40,7 @@ const rutas: Ruta[] = [
   },
   {
     id: 'adolescentes',
+    publico: 'jovenes',
     nombre: 'Adolescentes',
     para: 'Redes, publicidad y discusiones',
     consejo: 'Lee una ficha y prueba a encontrar ese mismo truco en tu móvil esa semana. Lo verás más de lo que crees.',
@@ -51,6 +54,7 @@ const rutas: Ruta[] = [
   },
   {
     id: 'adultos',
+    publico: 'adultos',
     nombre: 'Adultos',
     para: 'Para el trabajo, la casa y las noticias',
     consejo: 'Cada ficha cita sus fuentes: si un tema te interesa, ahí tienes por dónde seguir.',
@@ -64,6 +68,7 @@ const rutas: Ruta[] = [
   },
   {
     id: 'docentes',
+    publico: 'educadores',
     nombre: 'Familias y docentes',
     para: 'Material para casa o clase',
     consejo: 'Todo se puede imprimir y compartir citando la web (licencia CC BY 4.0). Los cuentos traen una caja para adultos.',
@@ -120,6 +125,7 @@ const resueltas = rutas.map((r) => ({
           ))}
         </ol>
         <p class="caja consejo"><strong>Consejo:</strong> {r.consejo}</p>
+        <p class="ver-todo"><a href={urlPublico(r.publico)}>Ver todas las fichas de este grupo →</a></p>
       </section>
     ))}
 

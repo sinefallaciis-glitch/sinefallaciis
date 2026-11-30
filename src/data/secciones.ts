@@ -52,3 +52,15 @@ export const publicos = {
   adultos: 'Adultos',
   educadores: 'Familias y docentes',
 } as const;
+
+// Direcciones de las páginas por público (/para/<slug>/) y su texto de presentación
+export const paginasPublico = {
+  ninos: { slug: 'peques', titulo: 'Para peques', intro: 'Cuentos cortos para leer juntos con niños de hasta 8 años, e ideas para hablar después.' },
+  mayores: { slug: '9-12', titulo: 'De 9 a 12 años', intro: 'Trampas del razonamiento, acertijos e historias reales para leer por tu cuenta o en clase.' },
+  jovenes: { slug: 'adolescentes', titulo: 'Para adolescentes', intro: 'Falacias y sesgos que vas a encontrar en redes, anuncios y discusiones.' },
+  adultos: { slug: 'adultos', titulo: 'Para adultos', intro: 'Falacias, sesgos, historias y libros, con sus fuentes, para el trabajo, la casa y las noticias.' },
+  educadores: { slug: 'docentes', titulo: 'Para familias y docentes', intro: 'Guías, actividades y fichas listas para usar en casa o en clase.' },
+} as const;
+
+export type PublicoId = keyof typeof paginasPublico;
+export const urlPublico = (p: PublicoId) => `/para/${paginasPublico[p].slug}/`;
