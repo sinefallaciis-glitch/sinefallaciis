@@ -2,6 +2,35 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-11-29 (noche, 3.ª) · Causa falsa, páginas por edad y tablas en móvil
+
+**Hecho**
+- **Nueva falacia: «Causa falsa»** (*post hoc* y *cum hoc*; 9-12, adolescentes, adultos): boli de la suerte,
+  leche con miel y resfriado, helados y rescates (el calor como tercera causa), zapatillas de un anuncio y
+  clases de refuerzo («¿podría ser al revés?»). Caja: ir antes es necesario pero no basta; los científicos
+  comparan con grupos al azar; y no usar «correlación no es causa» para no creer nada. Rigor: VISTO BUENO
+  (cuatro manuales comprobados; corrigió «el resfriado se pasa en unos días» → «una semana o dos», suavizó
+  «ejemplo clásico» y ajustó lo de Hans a su ficha). Lector escéptico: el reto ya no invita a probar «con y sin»
+  una medicina, la leche con miel no queda como inútil y el anuncio explica que las marcas pagan a quien ya
+  gana. Pedagógico: apta. Enlazada desde la caja del cuento del gallo Ramón.
+- **Páginas por edad** (`/para/peques/`, `/para/9-12/`, `/para/adolescentes/`, `/para/adultos/`,
+  `/para/docentes/`): todas las fichas de cada público, agrupadas por sección. Se llega desde la línea «Para:»
+  de cada ficha (ahora con enlaces) y desde «Ver todas las fichas de este grupo →» en cada ruta de «Empieza
+  aquí». En el mapa del sitio. No se ha tocado el menú.
+- **Tablas en móvil**: bordes y, en pantallas estrechas, desplazamiento lateral en vez de columnas aplastadas
+  (la tabla de la guía didáctica). Lighthouse mide ahora también `/para/9-12/` y `/falacias/causa-falsa/`.
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde (200) con la versión de la PR #10.
+
+**KPIs antes → después**
+- Fichas 18 → 19 · falacias 6 → 7 · públicos cubiertos 5/5 ✅ · páginas generadas 28 → 34.
+- Enlaces internos por ficha 4,4 → 4,5 ✅ · huérfanas 0 · enlaces rotos 0.
+- INFLESZ: 9-12 80,6 → 81,3 · adolescentes 77,4 → 78,2 · adultos 76,5 → 77,3. Ninguna en alarma.
+- Lighthouse: `/para/9-12/` 100 en todo; causa falsa 100/100/96/100 (el 96, solo en local, por el antispam).
+- Páginas por visita: 1 ⚠️ (20 visitas, todas a la portada: sigue pareciendo tráfico de robots).
+
+**Siguiente**: pendiente resbaladiza o apelación a la emoción; segunda tanda de «Detectives» con autoridad,
+mayoría y causa falsa; glosario.
+
 ## 2026-11-29 (noche, 2.ª) · Apelación a la mayoría, guía didáctica de los cuentos y RSS
 
 **Hecho**
