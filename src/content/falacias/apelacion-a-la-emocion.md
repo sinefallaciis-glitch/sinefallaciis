@@ -48,7 +48,7 @@ Aquí se usa la culpa. Reenviar un mensaje no tiene nada que ver con querer a na
 > sin mensajes… Hoy está de oferta, decide ya».
 
 Esto es miedo con prisa. Puede que el seguro te venga bien, o puede que no. Para saberlo hay que mirar
-cuánto cuesta, qué cubre y si ya tienes otro. El vendedor no te da nada de eso: te da un susto.
+cuánto cuesta, qué cubre (qué daños paga) y si ya tienes otro. El vendedor no te da nada de eso: te da un susto.
 
 > Lucas, 9 años, con ojos de pena: «Porfa, déjame jugar otra hora a la consola. Si no, me voy a poner
 > tristísimo y no voy a poder dormir».
@@ -88,7 +88,7 @@ miedo te avisa de un peligro real, y hacerle caso (alejarte y avisar a un adulto
 hay fuego. Lo mismo pasa con la pena: si un amigo lo está pasando mal, ayudarle porque te da pena está muy
 bien.
 
-Una ONG puede enseñarte una foto que emociona para pedirte un donativo. Donar porque algo te conmueve no es
+Una ONG (una organización que ayuda a otros sin buscar ganar dinero) puede enseñarte una foto que emociona para pedirte un donativo. Donar porque algo te conmueve no es
 malo. Pero conviene comprobar a qué se destina el dinero y si la organización es de fiar. La emoción te
 mueve a ayudar. Las razones te ayudan a ayudar bien.
 
@@ -97,8 +97,8 @@ nada que ver con lo que se pide.
 
 Y cuidado con el error contrario: decir «eso es emocional, así que no vale» tampoco es pensar bien. Un
 argumento puede emocionar **y además** tener buenas razones. La pregunta no es «¿me emociona?», sino
-«¿qué razones hay, además de lo que siento?». Fíjate también en que solemos aceptar más rápido lo que encaja
-con lo que ya pensábamos, y más aún si además nos emociona: es el
+«¿qué razones hay, además de lo que siento?». Además, solemos creernos antes lo que encaja con lo que ya
+pensábamos, sobre todo si nos emociona: es el
 [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/).
 
 </div>
