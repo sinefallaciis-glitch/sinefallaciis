@@ -88,6 +88,8 @@ puede sentar mal». Ahí la cadena es corta y cada paso es fácil de comprobar.
 
 La falacia está en presentar como **seguro** algo que solo es posible, o en saltarse los pasos sin
 explicarlos. Recuerda también que, cuantos más eslabones tiene una cadena, más fácil es que alguno falle.
+Y en cada eslabón vale la pregunta de la [causa falsa](/falacias/causa-falsa/): ¿de verdad lo primero
+provoca lo segundo, o solo suelen ir juntos?
 
 Y cuidado con el error contrario: decir «eso es una pendiente resbaladiza» para **descartar cualquier
 advertencia** tampoco es pensar críticamente. La pregunta buena no es «¿hay una cadena?», sino «¿cuánto

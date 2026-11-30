@@ -72,7 +72,8 @@ Cuando además sacamos una regla general de dos o tres casos llamativos, sumamos
   probaron diez o diez mil.
 - **Compara con quienes hicieron lo mismo y fracasaron** (pregunta a gente cercana, busca datos de cuántos
   cierran o abandonan). Si ganadores y perdedores tienen ese rasgo en la misma proporción, no basta para
-  explicar el éxito.
+  explicar el éxito. Que dos cosas vayan juntas no prueba que una cause la otra: es la
+  [causa falsa](/falacias/causa-falsa/).
 - **Desconfía de los escaparates.** Testimonios, rankings y «casos de éxito» están escogidos para
   convencerte.
 - Que algo sea muy visible o muy popular tampoco lo demuestra: ver a mucha gente contando lo mismo es la
