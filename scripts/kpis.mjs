@@ -195,6 +195,8 @@ const kpis = {
     detalleEnlacesRotos: tecnico.enlacesRotos.slice(0, 20),
     imagenesSinAlt: tecnico.imagenesSinAlt,
     paginasSinDescripcion: tecnico.sinDescripcion,
+    // Fichas sin imagen propia para compartir (public/og/<sección>/<ficha>.png): se arregla con `npm run og`
+    fichasSinImagenOg: fichas.filter((f) => !fs.existsSync(path.join(RAIZ, 'public/og', `${f.id}.png`))).map((f) => f.id),
   },
 };
 
@@ -236,7 +238,8 @@ ${q.sinFuentes.length ? 'Sin fuentes: ' + q.sinFuentes.join(', ') : ''}
 | Enlaces internos rotos | ${t.enlacesRotos} ${ok(t.enlacesRotos === 0)} | 0 |
 | Imágenes sin texto alternativo | ${t.imagenesSinAlt} ${ok(t.imagenesSinAlt === 0)} | 0 |
 | Páginas sin meta descripción | ${t.paginasSinDescripcion.length} ${ok(t.paginasSinDescripcion.length === 0)} | 0 |
-${t.detalleEnlacesRotos.length ? '\nEnlaces rotos:\n' + t.detalleEnlacesRotos.map((e) => '- ' + e).join('\n') : ''}
+| Fichas sin imagen para compartir | ${t.fichasSinImagenOg.length} ${ok(t.fichasSinImagenOg.length === 0)} | 0 |
+${t.fichasSinImagenOg.length ? '\nSin imagen para compartir (ejecuta `npm run og`): ' + t.fichasSinImagenOg.join(', ') + '\n' : ''}${t.detalleEnlacesRotos.length ? '\nEnlaces rotos:\n' + t.detalleEnlacesRotos.map((e) => '- ' + e).join('\n') : ''}
 ${t.paginas === 0 ? '\n⚠️ No hay carpeta dist/: ejecuta `npm run build` antes.' : ''}`);
 
 // ---------- audiencia (si la acción de GitHub ha descargado los datos) ----------

@@ -55,7 +55,7 @@ npm run build    # generar la web final en dist/
 npm run kpis     # medir los KPIs (después de build)
 npm run lighthouse  # auditoría de calidad técnica (portada, listados y fichas cambiadas en la rama)
 npm run lighthouse -- /glosario/  # solo las páginas que indiques
-npm run og          # regenera las imágenes para compartir en redes (public/og/), solo si cambian las secciones
+npm run og          # regenera las imágenes para compartir en redes (public/og/): general, por sección y por ficha; ejecútalo al añadir una ficha o cambiar un título
 ```
 
 ## Mejora continua

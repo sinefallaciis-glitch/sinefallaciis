@@ -60,7 +60,9 @@ la mitad del camino sin que nadie te haya dado una razón.
 - **El ancla nos hace pensar en razones que encajan con ella.** Si alguien dice «este piso vale 400.000 €»,
   la mente busca qué podría justificarlo: la luz, la zona, la reforma. Esas razones quedan más a mano que
   las contrarias. Se parece al [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/).
-- **Cuanto menos sabemos, más nos agarramos** a la primera referencia que aparece.
+- **Cuanto menos sabemos, más nos agarramos** a la primera referencia que aparece. Algo parecido pasa
+  con el [sesgo de disponibilidad](/sesgos/sesgo-de-disponibilidad/): lo que tenemos más a mano pesa más
+  de lo que debería.
 
 ## Cómo protegerse
 

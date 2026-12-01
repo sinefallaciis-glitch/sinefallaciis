@@ -2,6 +2,49 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-01 (martes, 7.ª) · Sesgo de disponibilidad, historia del hombre de Piltdown e imágenes por ficha
+
+**Hecho**
+- **Nuevo sesgo: «Sesgo de disponibilidad»** (adolescentes y adultos): creemos frecuente lo que nos viene antes a la
+  cabeza. Ejemplos: el miedo a volar tras ver un accidente en las noticias (y las ~350 muertes de tráfico de más en
+  EE. UU. en los tres meses tras el 11-S, Gigerenzer 2004), el grupo del barrio que «no para de contar robos», las
+  parejas que creen hacer cada una más de la mitad de las tareas (Ross y Sicoly 1979) y el *feed* que hace parecer
+  que «todo el mundo» vive de las criptomonedas. Caja: el atajo suele acertar; el experimento de las letras de
+  Tversky y Kahneman (1973), con la crítica de Sedlmeier, Hertwig y Gigerenzer (1998). Rigor: VISTO BUENO con
+  correcciones (cifra exacta y periodo de Gigerenzer, las cinco letras del experimento, Schwarz 1991 como «pequeño
+  experimento», Ross y Sicoly con parejas casadas y «por poco»). Lector escéptico: apta con cambios (no dar a
+  entender que la preocupación por los robos es infundada; en salud, preguntar a un profesional; reto con riesgos
+  de los que se habla y no con miedos propios). Pedagógico: apta, INFLESZ 77,3, ~1.100 palabras. Enlazada desde
+  «Efecto anclaje», «Pensar rápido, pensar despacio» y el glosario.
+- **Nueva historia: «El hombre de Piltdown, el fósil que nadie quiso mirar de cerca»** (9-12, adolescentes y
+  adultos; la sección Historias tenía solo una ficha). Un fósil falso que encajaba con lo que se esperaba y engañó
+  cuarenta años, hasta la prueba del flúor (1949) y el informe de 1953; en 2016 se apuntó a Charles Dawson como
+  autor más probable. Rigor: VISTO BUENO con correcciones (la tinción de casi todas las piezas se demostró en 1955,
+  no en 1953; «algunos expertos» y no «bastantes»; nombre de una autora en las fuentes). Lector escéptico: apta
+  con cambios (explicar «fósil», «eslabón perdido» y «medio millón»; no insinuar la culpa antes de las pruebas).
+  Pedagógico: apta, INFLESZ 73,0, ~1.050 palabras. Enlazada desde «Hans, el caballo que sabía contar»,
+  «Sesgo de confirmación» y el glosario.
+- **Imagen para compartir propia de cada ficha**: al pegar el enlace de una ficha en WhatsApp o redes sale una
+  tarjeta con su título y su resumen (antes, la genérica de la sección). Hechas con HTML/CSS propio
+  (`npm run og`); si una ficha nueva aún no la tiene, se usa la de su sección. Nuevo KPI técnico «Fichas sin
+  imagen para compartir» para no olvidarlo.
+- Arreglo pequeño: **glosario con «Azar» y «Patrón»**, enlazados desde la «Falacia del francotirador» (revisión
+  pedagógica: aptos).
+- Sin *issues* abiertas. La PR #19 (6.ª revisión) sigue pendiente, sin comentarios; esta rama sale de `main` y no
+  la toca. sinefallaciis.com responde (200) con la versión de la PR #18.
+
+**KPIs antes → después**
+- Fichas 27 → 31 (con las dos de la PR #19) · sesgos 3 → 4 · historias 1 → 2 · públicos 5/5 ✅ · páginas 44 → 48 · huérfanas 0 ·
+  enlaces rotos 0 · enlaces internos por ficha 5,1 → 5,2 · fichas sin imagen para compartir 0.
+- INFLESZ: 9-12 82,4 → 81,8 · adolescentes 79,5 → 79,1 · adultos 78,8 → 78,6. Ninguna en alarma.
+- Lighthouse: fichas nuevas 100/100/96/100 (el 96, solo en local, por el antispam); glosario e Historias 100.
+- Páginas por visita: 1 ⚠️ (sin datos nuevos de audiencia).
+
+**Siguiente**: reto del bote de caramelos (anclaje para 9-12); John Snow como historia; cuento para peques
+(correlación no es causa).
+
+Miguel aprobó las PR #19 y #20; se fusionaron juntas, se combinaron diario y KPIs y se generaron las imágenes
+para compartir de las dos fichas de la #19.
 ## 2026-12-01 (martes, 6.ª) · Falsa equivalencia, cuento de la nutria Lupe y buscador con sinónimos
 
 **Hecho**

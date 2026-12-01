@@ -56,6 +56,7 @@ está documentado (G. Law, LINGUIST List, 2011). Las cifras de legibilidad anter
 | Enlaces internos rotos | 0 |
 | Imágenes sin texto alternativo | 0 |
 | Páginas sin meta descripción | 0 |
+| Fichas sin imagen para compartir (`public/og/<sección>/<ficha>.png`; se arregla con `npm run og`) | 0 |
 | Lighthouse: rendimiento, accesibilidad, buenas prácticas, SEO | ≥95 en todas |
 
 ## 4. Audiencia
