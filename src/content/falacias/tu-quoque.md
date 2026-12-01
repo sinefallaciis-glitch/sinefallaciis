@@ -110,6 +110,8 @@ Quizá toca recoger a los dos.
 Esta falacia se parece a otras que **esquivan** el [argumento](/glosario/#argumento). El [hombre de paja](/falacias/hombre-de-paja/)
 lo deforma; el *tu quoque* lo ignora y señala a la persona. A veces, además, se le añade un tono de enfado
 o de burla, y entonces se mezcla con la [apelación a la emoción](/falacias/apelacion-a-la-emocion/).
+Y el «y tú más» suele traer de regalo una [falsa equivalencia](/falacias/falsa-equivalencia/): «los dos
+lo hemos hecho, así que estamos igual», aunque una cosa sea mucho más grave que la otra.
 
 **Reto «mira quién habla»:** durante una semana, apunta cada vez que oigas (o digas) un «pues anda que
 tú» o un «y tú más». Puede ser en casa, en clase, en una serie o en los comentarios de un vídeo. Apúntalo

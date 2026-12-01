@@ -54,7 +54,8 @@ cuánto cuesta, qué cubre (qué daños paga) y si ya tienes otro. El vendedor n
 > tristísimo y no voy a poder dormir».
 
 Es normal que Lucas quiera seguir jugando, y su pena es real. Pero estar triste un rato no es una razón
-para cambiar la norma. Una razón sería otra: «Hoy no tengo deberes y mañana es sábado».
+para cambiar la norma. Una razón sería otra: «Hoy no tengo deberes y mañana es sábado». Para los más
+peques, esta idea se cuenta en [La nutria Lupe y el columpio rojo](/cuentos/la-nutria-lupe-y-el-columpio/).
 
 ## Cómo detectarla
 
