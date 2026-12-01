@@ -8,10 +8,10 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: tu quoque, petición de principio, falacia del francotirador.
+- Más falacias habituales: petición de principio, falacia del francotirador, falsa equivalencia.
 
 ## P2
-- Añadir «Pendiente resbaladiza» a la ruta de 9-12 o adolescentes de «Empieza aquí»; añadir `/buscar/` al mapa del sitio si conviene.
+- Añadir «Pendiente resbaladiza» a la ruta de 9-12 o adolescentes de «Empieza aquí»; valorar «Tu quoque» en la de adolescentes.
 - Buscador: si se usa, añadir sinónimos (p. ej. «lógica», «argumento») y buscar también en los otros nombres del público.
 - Para docentes: material de clase sobre el sesgo del superviviente (actividad «¿quién no aparece en la foto?»).
 - Guía didáctica de las fichas de 9-12 (falacias y «Detectives»), como la de los cuentos.
@@ -22,7 +22,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Más cuentos para peques (ya hay 5): correlación no es causa con otro ejemplo.
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imagen para compartir en redes (Open Graph) por sección.
-- Glosario de términos (argumento, premisa, evidencia, correlación…).
+- Glosario: enlazar cada término la primera vez que aparece en las fichas (p. ej. «muestra», «correlación») y añadir términos nuevos (anécdota, ensayo controlado, placebo).
 - Más sesgos: anclaje, disponibilidad, efecto Dunning-Kruger (con sus matices), efecto halo, falacia del coste hundido.
 - Más historias: John Snow y el cólera, el efecto placebo, la talidomida y los ensayos clínicos, el engaño del hombre de Piltdown.
 

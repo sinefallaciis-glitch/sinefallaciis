@@ -23,7 +23,8 @@ aspecto, su pasado, su ideología o sus intereses. El argumento queda sin respon
 > —¿Y tú qué sabrás, si te he visto comprar donuts?
 
 Que quien propone la idea coma donuts no dice nada sobre si la propuesta es buena. Puede ser incoherente
-y tener razón al mismo tiempo.
+y tener razón al mismo tiempo. Esta forma concreta, acusar al otro de no cumplir lo que pide, tiene nombre
+propio: [tu quoque](/falacias/tu-quoque/) («tú también»).
 
 ## Cómo detectarla
 
