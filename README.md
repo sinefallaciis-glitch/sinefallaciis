@@ -54,6 +54,7 @@ npm run dev      # ver la web en local: http://localhost:4321
 npm run build    # generar la web final en dist/
 npm run kpis     # medir los KPIs (después de build)
 npm run lighthouse  # auditoría de calidad técnica
+npm run og          # regenera las imágenes para compartir en redes (public/og/), solo si cambian las secciones
 ```
 
 ## Mejora continua

@@ -1,0 +1,57 @@
+// Genera las imágenes para compartir en redes (Open Graph, 1200×630) en public/og/:
+// una general (sine-fallaciis.png) y una por sección (falacias.png, sesgos.png…).
+// Se hacen con HTML y CSS propios (sin imágenes ajenas) y se guardan en el repositorio,
+// así que solo hay que volver a ejecutarlo si cambia una sección o el diseño:
+//   npm run og
+// Necesita Playwright con Chromium (no es dependencia de la web: Cloudflare no lo usa).
+import { createRequire } from 'node:module';
+import { mkdirSync, readFileSync } from 'node:fs';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+
+// Lee nombres y descripciones de src/data/secciones.ts sin compilar TypeScript
+const ts = readFileSync(new URL('../src/data/secciones.ts', import.meta.url), 'utf8');
+const secciones = [...ts.matchAll(/id: '([^']+)',\s*nombre: '([^']+)',[\s\S]*?descripcion: '([^']+)'/g)].map(
+  ([, id, nombre, descripcion]) => ({ id, nombre, descripcion }),
+);
+if (secciones.length < 6) throw new Error('No se han podido leer las secciones');
+
+const tarjetas = [
+  { id: 'sine-fallaciis', antetitulo: 'Pensamiento crítico para todas las edades', titulo: 'Sine Fallaciis', texto: 'Falacias, sesgos, historias, libros y cuentos para aprender a pensar mejor.' },
+  ...secciones.map((s) => ({ id: s.id, antetitulo: 'Sine Fallaciis', titulo: s.nombre, texto: s.descripcion })),
+];
+
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const html = (t) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; background: #f7f3ec; color: #1f1b16;
+    font-family: Georgia, 'DejaVu Serif', 'Times New Roman', serif; position: relative; overflow: hidden; }
+  .franja { position: absolute; left: 0; top: 0; bottom: 0; width: 28px; background: #a8432a; }
+  .caja { position: absolute; left: 110px; right: 110px; top: 110px; }
+  .ante { font-family: system-ui, 'DejaVu Sans', Arial, sans-serif; font-size: 30px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #a8432a; font-weight: 700; }
+  h1 { font-size: 108px; line-height: 1.05; margin-top: 26px; font-weight: 700; letter-spacing: -0.01em; }
+  p { font-size: 40px; line-height: 1.3; margin-top: 30px; color: #5b5248; max-width: 900px; }
+  .pie { position: absolute; left: 110px; bottom: 56px; font-family: system-ui, 'DejaVu Sans', Arial, sans-serif;
+    font-size: 28px; color: #5b5248; }
+  .sello { position: absolute; right: 90px; bottom: 44px; width: 96px; height: 96px; border-radius: 22px;
+    background: #a8432a; color: #f7f3ec; font-size: 50px; font-weight: 700; display: flex;
+    align-items: center; justify-content: center; }
+</style></head><body>
+  <div class="franja"></div>
+  <div class="caja"><div class="ante">${esc(t.antetitulo)}</div><h1>${esc(t.titulo)}</h1><p>${esc(t.texto)}</p></div>
+  <div class="pie">sinefallaciis.com</div>
+  <div class="sello" aria-hidden="true">SF</div>
+</body></html>`;
+
+const salida = new URL('../public/og/', import.meta.url);
+mkdirSync(salida, { recursive: true });
+const navegador = await chromium.launch();
+const pagina = await navegador.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+for (const t of tarjetas) {
+  await pagina.setContent(html(t));
+  await pagina.screenshot({ path: new URL(`${t.id}.png`, salida).pathname, type: 'png' });
+  console.log(`public/og/${t.id}.png`);
+}
+await navegador.close();

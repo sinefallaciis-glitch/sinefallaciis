@@ -2,6 +2,38 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-01 (martes, 4.ª) · Efecto anclaje e imágenes para compartir en redes
+
+**Hecho**
+- **Nuevo sesgo: «Efecto anclaje»** (adolescentes y adultos): el precio tachado «antes 99 €, ahora 49 €», el
+  compañero que suelta «te doy 60 €» por tu móvil antes de que digas nada, y tres experimentos (la rueda de Tversky
+  y Kahneman, los agentes inmobiliarios de Northcraft y Neale, los jueces y los dados de Englich, Mussweiler y
+  Strack). Cómo protegerse: tener tu cifra informada antes, considerar lo contrario, negociar con una cifra que
+  puedas justificar (no inflada) y desconfiar de las prisas. Caja: no todo punto de partida es trampa (el mecánico
+  que da un rango), la experiencia no vacuna y el anclaje resiste bien las réplicas, salvo cuando el número solo
+  está de fondo. Reto con experimento casero (habitantes de Noruega) que termina contando el truco. Rigor: VISTO
+  BUENO con correcciones (la rueda «trucada» la contó Kahneman después; caja apoyada en Shanks y otros 2020;
+  Noruega 5,6 millones según SSB; ley española del precio tachado comprobada). Lector escéptico: apta con cambios
+  (fuera el ejemplo del examen, la app de segunda mano y el consejo de «decir tu cifra primero» sin informarse).
+  Pedagógico: apta, INFLESZ 74,4. Enlazada desde «Sesgo de confirmación», «Pensar rápido, pensar despacio» y el
+  glosario.
+- **Imágenes para compartir en redes**: al pegar un enlace de la web en WhatsApp, redes o correo ahora sale una
+  tarjeta con imagen propia (una general y una por sección, hechas con HTML/CSS, sin imágenes ajenas) y el tipo
+  «artículo» en las fichas. Se regeneran con `npm run og`. QA: apto, PNG de 1200×630, URL absolutas.
+- Arreglo pequeño: dos términos nuevos en el glosario, «Anécdota» y «Razonamiento circular» (revisión pedagógica:
+  aptos).
+- La PR #16 (cuento del ruiseñor Tino) sigue abierta sin comentarios; esta revisión parte de `main` y no la toca.
+  Sin *issues* abiertas. sinefallaciis.com responde (200) con la versión de la PR #15.
+
+**KPIs antes → después**
+- Fichas 24 → 25 · sesgos 2 → 3 · públicos 5/5 ✅ · páginas 41 → 42 · huérfanas 0 · enlaces rotos 0.
+- Enlaces internos por ficha 4,9 → 4,9.
+- INFLESZ: adolescentes 79,6 → 79,3 · adultos 78,9 → 78,5. Ninguna en alarma.
+- Lighthouse: ficha nueva 100/100/96/100 (el 96, solo en local, por el antispam); portada y glosario 100 en todo.
+- Páginas por visita: 1 ⚠️ (sin datos nuevos de audiencia).
+
+**Siguiente**: falsa equivalencia o francotirador; sesgo de disponibilidad; material para docentes del sesgo del
+superviviente.
 ## 2026-12-01 (martes, 2.ª) · Petición de principio y glosario enlazado desde las fichas
 
 **Hecho**
