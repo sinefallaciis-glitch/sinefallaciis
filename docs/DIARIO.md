@@ -2,6 +2,33 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-01 (martes, 5.ª) · Falacia del francotirador, guía con el sexto cuento y la 404 fuera de buscadores
+
+**Hecho**
+- **Nueva falacia: «Falacia del francotirador»** (pintar la diana después de disparar; 9-12, adolescentes y
+  adultos): el horóscopo que «acierta» si lo lees después, el *youtuber* que enseña solo las predicciones
+  acertadas, la camiseta de la suerte de Leo («esta vez no cuenta») y el concurso de clase en el que «los de la
+  A» quedan arriba por puro azar. Caja: buscar patrones no es malo si fijas la idea antes y la compruebas con datos
+  nuevos; John Snow y la bomba de Broad Street (1854) como ejemplo de agrupación real bien investigada. Rigor: VISTO
+  BUENO con correcciones (nombre impreso por primera vez en 1977 y historias parecidas más antiguas; Thompson 2009
+  en *Law, Probability and Risk* 8(3); Gilovich 1991 «lo explicó», no «lo estudió»; Snow anotó sobre todo
+  fallecidos; «es muy probable», no «siempre»). Lector escéptico: apta con cambios (fuera el ejemplo de los gatos
+  negros, que podía ser un grupo real —una camada— y arrastraba superstición; frase que distingue esta falacia del
+  sesgo de confirmación). Pedagógico: apta, INFLESZ 83,8, ~970 palabras. Enlazada desde «Causa falsa», «Sesgo del
+  superviviente» y «Sesgo de confirmación».
+- **Página de error (404) fuera de buscadores y redes**: ya no se declara como página propia (sin canónica ni
+  `og:url`) y lleva `noindex`. El resto de páginas no cambia.
+- Arreglo pequeño: la **guía didáctica de cuentos** incluye «El ruiseñor Tino y la pipa de girasol» (ahora «seis
+  cuentos»), con preguntas, actividad «¿quién sabe de esto?» y niveles 4-5 y 7-8. Revisión pedagógica: apta.
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde (200) con la versión de la PR #17.
+
+**KPIs antes → después**
+- Fichas 26 → 27 · falacias 11 → 12 · públicos 5/5 ✅ · páginas 43 → 44 · huérfanas 0 · enlaces rotos 0.
+- INFLESZ: 9-12 82,3 → 82,4 · adolescentes 79,3 → 79,5 · adultos 78,6 → 78,8. Ninguna en alarma.
+- Lighthouse: ficha nueva 100/100/96/100 (el 96, solo en local, por el antispam); portada, listados y glosario 100.
+- Páginas por visita: 1 ⚠️ (30 visitas en 7 días, casi todas a la portada y desde «directo»).
+
+**Siguiente**: falsa equivalencia; sesgo de disponibilidad; reto del bote de caramelos (anclaje para 9-12).
 ## 2026-12-01 (martes, 4.ª) · Efecto anclaje e imágenes para compartir en redes
 
 **Hecho**

@@ -75,7 +75,8 @@ Cuando además sacamos una regla general de dos o tres casos llamativos, sumamos
   explicar el éxito. Que dos cosas vayan juntas no prueba que una cause la otra: es la
   [causa falsa](/falacias/causa-falsa/).
 - **Desconfía de los escaparates.** Testimonios, rankings y «casos de éxito» están escogidos para
-  convencerte.
+  convencerte. Si alguien enseña solo sus aciertos y nunca los fallos, sospecha: es la
+  [falacia del francotirador](/falacias/falacia-del-francotirador/).
 - Que algo sea muy visible o muy popular tampoco lo demuestra: ver a mucha gente contando lo mismo es la
   trampa de la [apelación a la mayoría](/falacias/apelacion-a-la-mayoria/).
 

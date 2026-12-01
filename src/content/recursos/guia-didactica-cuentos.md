@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: cinco cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los cinco cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: seis cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los seis cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -14,9 +14,9 @@ fuentes:
 <p class="no-imprimir"><em>Usad la opción «Imprimir» del navegador (Ctrl+P o Cmd+P): se imprimirá solo
 la guía, sin menús.</em></p>
 
-Esta guía sirve para leer los cinco cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
-casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente) o
-contar en vez de repetir.
+Esta guía sirve para leer los seis cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
+contar en vez de repetir, o preguntar a quien sabe de verdad del tema.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -35,6 +35,7 @@ otro.
 | [La encuesta del brócoli](/cuentos/la-encuesta-del-brocoli/) | Con dos casos no se puede decir «todos» | ¿A cuántos hemos preguntado? | 25-30 min |
 | [La morsa que nunca vino](/cuentos/la-morsa-que-nunca-vino/) | Un mensaje cambia al pasar de boca en boca | ¿Quién lo dijo primero? | 20-25 min |
 | [Los dos tarros de la rana Rita](/cuentos/los-dos-tarros-de-la-rana-rita/) | Que lo digan muchos no lo hace verdad | ¿Lo contamos? | 20-25 min |
+| [El ruiseñor Tino y la pipa de girasol](/cuentos/el-ruisenor-tino-y-la-pipa/) | Saber mucho de una cosa no es saber de todo | ¿Sabe de esto? | 20-25 min |
 
 ## 1. El misterio del bocadillo de la osa Olga
 
@@ -166,6 +167,32 @@ en el mismo vaso. Con agua, lejos de enchufes y con un trapo a mano.
   conservación. No hace falta convencerles: volved a jugar otro día.
 - **7-8 años:** que inventen su propio truco para engañar al ojo (filas largas, vasos raros) y lo prueben con
   la familia. A los adultos también les pasa: los envases alargados nos suelen parecer más grandes.
+
+## 6. El ruiseñor Tino y la pipa de girasol
+
+**La idea, para el adulto:** Nuri y Bruno preguntan cómo plantar una pipa a Tino, el cantante más famoso del
+bosque. Tino contesta muy seguro… y se equivoca. La coneja Berta, que tiene huerto, no pide que la crean: les
+enseña sus girasoles al sol. En la fiesta, Tino canta, que de eso sí sabe.
+
+**Antes de leer:** «Si quieres saber cómo se hace un bizcocho, ¿a quién se lo preguntarías?».
+
+**Durante:**
+- Cuando Tino dice «muy hondo, a la sombra»: «¿Sabrá Tino de plantas? ¿Cómo lo podríamos saber?».
+- Cuando Berta los lleva al huerto: «¿Qué crees que van a ver?».
+
+**Después:**
+1. ¿Por qué le preguntaron a Tino?
+2. ¿Cómo supieron que Berta sabía de plantas?
+3. ¿Hicieron bien en llamar a Tino para cantar en la fiesta? ¿Por qué?
+
+**Actividad: ¿quién sabe de esto?** En una cartulina, a un lado, preguntas sencillas («¿cómo se arregla una
+bici?», «¿qué come un gato?», «¿cómo se hace un bizcocho?»); al otro, personas del cole o de la familia. Unid
+cada pregunta con quien más sabe de eso y explicad por qué. ¿Hay alguien que valga para todo?
+
+- **4-5 años:** con dibujos en vez de palabras, tres preguntas y tres personas.
+- **7-8 años:** haced como Berta y comprobadlo: plantad una semilla de girasol (de un sobre de jardinería,
+  no de las pipas de picar) en una maceta junto a una ventana soleada y apuntad cuántos días tarda en asomar.
+  Lavaos las manos después: esas semillas no son para comer.
 
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 

@@ -18,6 +18,8 @@ const seccion = secciones.find((s) => s.id === partes[0]);
 const imagenOg = new URL(`/og/${seccion ? seccion.id : 'sine-fallaciis'}.png`, Astro.site);
 const altOg = seccion ? `${seccion.nombre} · Sine Fallaciis` : 'Sine Fallaciis · Pensamiento crítico para todas las edades';
 const esFicha = Boolean(seccion) && partes.length >= 2;
+// La página de error no debe declararse como página propia ante buscadores y redes.
+const esError = ruta.replace(/\/$/, '') === '/404' || ruta === '/404.html';
 ---
 
 <!doctype html>
@@ -29,13 +31,14 @@ const esFicha = Boolean(seccion) && partes.length >= 2;
     <meta name="description" content={descripcion} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="Sine Fallaciis: novedades" href="/rss.xml" />
-    <link rel="canonical" href={new URL(ruta, Astro.site)} />
+    {!esError && <link rel="canonical" href={new URL(ruta, Astro.site)} />}
+    {esError && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:type" content={esFicha ? 'article' : 'website'} />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content="Sine Fallaciis" />
-    <meta property="og:url" content={new URL(ruta, Astro.site)} />
+    {!esError && <meta property="og:url" content={new URL(ruta, Astro.site)} />}
     <meta property="og:image" content={imagenOg} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
