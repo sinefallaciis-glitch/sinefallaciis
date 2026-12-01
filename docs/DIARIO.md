@@ -22,11 +22,12 @@ Registro de cada revisión. Lo más reciente, arriba.
   «artículo» en las fichas. Se regeneran con `npm run og`. QA: apto, PNG de 1200×630, URL absolutas.
 - Arreglo pequeño: dos términos nuevos en el glosario, «Anécdota» y «Razonamiento circular» (revisión pedagógica:
   aptos).
-- La PR #16 (cuento del ruiseñor Tino) sigue abierta sin comentarios; esta revisión parte de `main` y no la toca.
+- Miguel aprobó la PR #16 (cuento del ruiseñor Tino) y esta; se fusionaron juntas y se resolvió el solape en el
+  diario, el backlog y los KPIs.
   Sin *issues* abiertas. sinefallaciis.com responde (200) con la versión de la PR #15.
 
 **KPIs antes → después**
-- Fichas 24 → 25 · sesgos 2 → 3 · públicos 5/5 ✅ · páginas 41 → 42 · huérfanas 0 · enlaces rotos 0.
+- Fichas 24 → 26 (con el cuento de la PR #16) · sesgos 2 → 3 · públicos 5/5 ✅ · páginas 41 → 43 · huérfanas 0 · enlaces rotos 0.
 - Enlaces internos por ficha 4,9 → 4,9.
 - INFLESZ: adolescentes 79,6 → 79,3 · adultos 78,9 → 78,5. Ninguna en alarma.
 - Lighthouse: ficha nueva 100/100/96/100 (el 96, solo en local, por el antispam); portada y glosario 100 en todo.
@@ -34,6 +35,34 @@ Registro de cada revisión. Lo más reciente, arriba.
 
 **Siguiente**: falsa equivalencia o francotirador; sesgo de disponibilidad; material para docentes del sesgo del
 superviviente.
+## 2026-12-01 (martes, 3.ª) · Cuento «El ruiseñor Tino y la pipa de girasol» y Lighthouse de lo cambiado
+
+**Hecho**
+- **Nuevo cuento para peques (4-8): «El ruiseñor Tino y la pipa de girasol»** (apelación a la autoridad: saber
+  mucho de una cosa no es saber de todo). Nuri y Bruno preguntan cómo plantar una pipa al cantante más famoso del
+  bosque; la coneja Berta, que tiene huerto, les enseña sus girasoles al sol; en la fiesta, Tino canta (de eso sí
+  sabe) y pide que le enseñen a plantar. ~580 palabras. Rigor: VISTO BUENO con correcciones (profundidad «como la
+  punta de un dedo», nacen dos hojitas, etimología gira + sol; fuentes: extensión de U. Minnesota y U. Georgia,
+  Atamian et al. 2016 en *Science*, BTO, MITECO). Lector escéptico: apta con cambios (la ardilla sabe esconder
+  pipas pero no plantarlas, ya no se cava debajo de una piedra, riego diario, ejemplo del deportista y un banco en
+  vez de un colchón, actividad con semillas de sobre, junto a la ventana y lavándose las manos). Pedagógico: apta,
+  INFLESZ peques 93,4. Enlazado desde «Apelación a la autoridad» y «Los dos tarros de la rana Rita».
+- **`npm run lighthouse` mide lo que se toca**: además de portada, listados y la primera ficha de cada sección, mide
+  el glosario y las fichas nuevas o cambiadas en la rama; también acepta páginas sueltas
+  (`npm run lighthouse -- /glosario/`). Explicado en el README.
+- Arreglo pequeño: los dos enlaces al cuento nuevo desde fichas relacionadas (sin ellos habría quedado huérfano).
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde (200) con la versión de la PR #15.
+
+**KPIs antes → después**
+- Fichas 24 → 25 · cuentos 5 → 6 · peques 5 → 6 · educadores 7 → 8 · públicos 5/5 ✅ · páginas 41 → 42 ·
+  huérfanas 0 · enlaces rotos 0.
+- INFLESZ: peques 94,2 → 93,4 (objetivo ≥80) · 9-12 82,3 · adolescentes 79,6 · adultos 78,9.
+- Lighthouse: 100 en todo en portada, `/empieza/`, `/falacias/`, `/para/9-12/`, `/glosario/`; las 10 fichas medidas
+  (incluidas las tres tocadas hoy) 100/100/96/100 (el 96, solo en local, por el antispam).
+- Páginas por visita: 1 ⚠️ (sin datos nuevos de audiencia desde el 30-11).
+
+**Siguiente**: añadir el cuento a la guía didáctica; falsa equivalencia o francotirador; cuento sobre la apelación a
+la emoción.
 ## 2026-12-01 (martes, 2.ª) · Petición de principio y glosario enlazado desde las fichas
 
 **Hecho**
