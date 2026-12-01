@@ -2,6 +2,33 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-01 (martes) · Tu quoque y glosario
+
+**Hecho**
+- **Nueva falacia: «Tu quoque»** («tú también»; 9-12, adolescentes, adultos): el padre que fuma y aconseja no
+  fumar, Pablo y el móvil en la cena (su madre lo ha mirado en la mesa: la norma debería valer para todos, pero
+  sigue siendo buena), Marta y la puntualidad, y la *youtuber* que aconseja descansos de pantalla. Caja: la
+  incoherencia sí importa para saber si alguien lo dice en serio, señalar una hipocresía puede ser justo, hay
+  normas que no son para todos (horas de sueño) y «¡eso es tu quoque!» no es un escudo. Rigor: VISTO BUENO (Walton
+  1998 y 2008; Copi, Cohen y McMahon 2011; suavizó «la versión más común»). Lector escéptico: apta con cambios
+  (la madre ya incumple la norma de verdad, la *youtuber* ya no juzga las galletas, respuestas menos desafiantes,
+  el reto no invita a «pillar» a la familia). Pedagógico: apta (explica «incoherente»). Enlazada desde «Ad hominem».
+- **Glosario** (`/glosario/`): 18 palabras clave (argumento, premisa, correlación, muestra, sesgo cognitivo…) con
+  definición corta, ejemplo cotidiano y enlace a la ficha que lo trata. Enlazado desde el pie, «Empieza aquí» y el
+  buscador; no se ha tocado el menú. Rigor y escéptico: VISTO BUENO con correcciones («prueba» en vez de
+  «evidencia», como recomienda la Fundéu; «muestra representativa»; experimento sin simplificar de más; quitado un
+  enlace flojo). Lighthouse: 100 en todo.
+- Arreglo pequeño: `/buscar/` y `/glosario/` añadidos al mapa del sitio para buscadores.
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde (200) con la versión de la PR #13.
+
+**KPIs antes → después**
+- Fichas 22 → 23 · falacias 9 → 10 · públicos 5/5 ✅ · páginas 38 → 40 · huérfanas 0 · enlaces rotos 0.
+- INFLESZ: 9-12 81,8 → 82,4 · adolescentes 78,8 → 79,5 · adultos 78,0 → 78,7. Ninguna en alarma.
+- Lighthouse: 100 en todo en portada, `/empieza/`, `/falacias/`, `/para/9-12/`, `/glosario/`; fichas 100/100/96/100.
+- Páginas por visita: 1 ⚠️ (sin datos nuevos de audiencia desde el 30-11).
+
+**Siguiente**: petición de principio; enlazar términos del glosario desde las fichas; «Tu quoque» o «Causa falsa» en
+una ruta de «Empieza aquí».
 ## 2026-11-30 (lunes, 2.ª) · Apelación a la emoción y puerta «Por edad» en la portada
 
 **Hecho**

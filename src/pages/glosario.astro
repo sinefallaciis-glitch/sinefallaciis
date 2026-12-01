@@ -1,0 +1,229 @@
+---
+// Glosario: palabras básicas del pensamiento crítico, en orden alfabético, para 9-12 años en adelante.
+// Cada término puede enlazar a fichas reales («sección/id»). Si una ficha no existe, la compilación
+// falla para no publicar enlaces rotos (igual que en «Empieza aquí»).
+import Base from '../layouts/Base.astro';
+import { secciones } from '../data/secciones';
+import { fichasDe } from '../data/contenido';
+
+type Termino = { id: string; termino: string; definicion: string; ejemplo: string; mas?: string[] };
+
+const terminos: Termino[] = [
+  {
+    id: 'argumento',
+    termino: 'Argumento',
+    definicion: 'Una o varias razones que se dan para apoyar una idea. No es lo mismo que una pelea: es explicar por qué piensas algo.',
+    ejemplo: '«Deberíamos llevar paraguas, porque el cielo está muy nublado y la previsión dice que lloverá».',
+    mas: ['falacias/hombre-de-paja'],
+  },
+  {
+    id: 'carga-de-la-prueba',
+    termino: 'Carga de la prueba',
+    definicion: 'Quien afirma algo es quien tiene que aportar pruebas. No vale decir «demuéstrame tú que no es verdad».',
+    ejemplo: 'Si un amigo dice que su pulsera da suerte, le toca a él enseñar pruebas; no tienes que demostrar tú que no funciona.',
+  },
+  {
+    id: 'causa',
+    termino: 'Causa',
+    definicion: 'Lo que hace que algo ocurra. Que una cosa pase antes que otra no basta para saber que la ha provocado.',
+    ejemplo: 'Apretar los frenos es la causa de que la bici se pare. Llevar calcetines rojos el día que ganas un partido no es la causa de ganar.',
+    mas: ['falacias/causa-falsa', 'cuentos/el-gallo-ramon-y-el-sol'],
+  },
+  {
+    id: 'conclusion',
+    termino: 'Conclusión',
+    definicion: 'La idea a la que se llega a partir de las razones de un argumento. Es lo que se quiere demostrar.',
+    ejemplo: 'En «el suelo está mojado y hay charcos, así que ha llovido», la conclusión es «ha llovido». (Aunque también podrían haber regado la calle).',
+  },
+  {
+    id: 'contraargumento',
+    termino: 'Contraargumento',
+    definicion: 'Una razón que va en contra de un argumento. Pensar bien incluye buscar los contraargumentos a tus propias ideas.',
+    ejemplo: '«Los deberes ayudan a repasar». Un contraargumento: «si son demasiados, quitan tiempo para descansar y jugar».',
+    mas: ['falacias/hombre-de-paja'],
+  },
+  {
+    id: 'correlacion',
+    termino: 'Correlación',
+    definicion: 'Cuando dos cosas suelen cambiar a la vez. Que vayan juntas no significa que una cause la otra: puede haber una tercera cosa detrás, o ser casualidad.',
+    ejemplo: 'Los días que se venden más helados también hay más quemaduras de sol. Los helados no queman: las dos cosas aumentan porque hace calor.',
+    mas: ['falacias/causa-falsa'],
+  },
+  {
+    id: 'experimento',
+    termino: 'Experimento',
+    definicion: 'Una prueba preparada para comprobar una idea: se cambia algo a propósito y se observa qué pasa. En los más sencillos se cambia una sola cosa y se deja todo lo demás igual, para saber a qué se debe el resultado.',
+    ejemplo: 'Siembras semillas iguales en dos macetas, con la misma tierra y la misma agua, pero pones una al sol y otra a oscuras, para ver si la luz influye en cómo crecen.',
+    mas: ['historias/el-caballo-hans', 'cuentos/el-gallo-ramon-y-el-sol'],
+  },
+  {
+    id: 'falacia',
+    termino: 'Falacia',
+    definicion: 'Un error de razonamiento que hace que un argumento parezca convincente sin serlo. A veces es sin querer y a veces es un truco para convencer.',
+    ejemplo: '«Este juego es el mejor porque lo tiene todo el mundo» suena bien, pero que sea popular no demuestra que sea el mejor.',
+    mas: ['falacias/apelacion-a-la-mayoria', 'recursos/detectives-de-falacias'],
+  },
+  {
+    id: 'fuente',
+    termino: 'Fuente',
+    definicion: 'El lugar o la persona de donde sale una información. Conviene preguntarse quién lo dice, cómo lo sabe y si tiene algún interés.',
+    ejemplo: 'Un vídeo que dice «los científicos han descubierto…» sin decir quiénes ni dónde no te deja comprobar la fuente.',
+    mas: ['recursos/tres-preguntas-antes-de-compartir', 'cuentos/la-morsa-que-nunca-vino'],
+  },
+  {
+    id: 'generalizacion',
+    termino: 'Generalización',
+    definicion: 'Sacar una regla para muchos casos a partir de algunos. Es útil, pero si se hace con muy pocos casos se convierte en un error.',
+    ejemplo: '«Dos perros me han ladrado, así que todos los perros son peligrosos» es generalizar demasiado rápido.',
+    mas: ['falacias/generalizacion-apresurada', 'cuentos/la-encuesta-del-brocoli'],
+  },
+  {
+    id: 'grupo-de-control',
+    termino: 'Grupo de control',
+    definicion: 'En un experimento, el grupo al que no se le aplica lo que se quiere probar. Sirve para comparar y ver si el cambio se debe de verdad a eso.',
+    ejemplo: 'Para saber si un abono ayuda a crecer a las plantas, se abona la mitad y la otra mitad no. Esa otra mitad es el grupo de control.',
+  },
+  {
+    id: 'hecho-y-opinion',
+    termino: 'Hecho y opinión',
+    definicion: 'Una afirmación sobre un hecho se puede comprobar, y resulta verdadera o falsa. Una opinión expresa lo que alguien piensa o siente, y otra persona puede pensar distinto.',
+    ejemplo: '«El partido terminó 2 a 1» es un hecho. «Fue el partido más emocionante del año» es una opinión.',
+    mas: ['cuentos/los-dos-tarros-de-la-rana-rita'],
+  },
+  {
+    id: 'hipotesis',
+    termino: 'Hipótesis',
+    definicion: 'Una posible explicación que todavía hay que comprobar. Una buena hipótesis se puede poner a prueba y podría resultar falsa.',
+    ejemplo: '«Creo que la planta se ha puesto amarilla porque le falta luz». Para comprobarlo, la pones junto a la ventana y observas qué pasa.',
+    mas: ['historias/el-caballo-hans'],
+  },
+  {
+    id: 'muestra',
+    termino: 'Muestra',
+    definicion: 'La parte de un grupo que se estudia para sacar conclusiones sobre el grupo entero. Para que sirva, tiene que parecerse al grupo entero (ser representativa) y no ser demasiado pequeña.',
+    ejemplo: 'Si para saber el deporte favorito del colegio solo preguntas al equipo de baloncesto, tu muestra no representa a todo el colegio.',
+    mas: ['cuentos/la-encuesta-del-brocoli', 'sesgos/sesgo-del-superviviente'],
+  },
+  {
+    id: 'premisa',
+    termino: 'Premisa',
+    definicion: 'Cada una de las razones de las que parte un argumento. Si una premisa es falsa, la conclusión puede fallar aunque el razonamiento parezca correcto.',
+    ejemplo: 'En «o vamos al cine o nos aburrimos toda la tarde», la premisa escondida es que solo hay dos opciones. Y hay muchas más.',
+    mas: ['falacias/falso-dilema'],
+  },
+  {
+    id: 'prueba',
+    termino: 'Prueba (o evidencia)',
+    definicion: 'Los datos o las observaciones que apoyan o desmienten una idea. Unas pruebas son más fuertes que otras: no es lo mismo «lo he medido» que «me lo contó un primo».',
+    ejemplo: 'Para saber quién se comió las galletas, las migas en la camiseta de alguien son una pista mejor que «tiene cara de culpable».',
+    mas: ['cuentos/el-bocadillo-de-la-osa-olga'],
+  },
+  {
+    id: 'refutar',
+    termino: 'Refutar',
+    definicion: 'Demostrar con razones o pruebas que una idea o un argumento es incorrecto. Se refuta lo que alguien dice, no a la persona.',
+    ejemplo: 'Si alguien dice que el agua siempre hierve a la misma temperatura, puedes refutarlo explicando que en lo alto de una montaña hierve a menos grados.',
+    mas: ['falacias/ad-hominem', 'falacias/tu-quoque'],
+  },
+  {
+    id: 'sesgo-cognitivo',
+    termino: 'Sesgo cognitivo',
+    definicion: 'Una tendencia de la mente a equivocarse una y otra vez en la misma dirección, normalmente sin darnos cuenta. Nos pasa a todos.',
+    ejemplo: 'Si crees que tu equipo es el mejor, te fijas más en sus victorias y te olvidas de sus derrotas.',
+    mas: ['sesgos/sesgo-de-confirmacion', 'libros/pensar-rapido-pensar-despacio'],
+  },
+];
+
+// Resuelve los enlaces «Más en» contra las fichas publicadas
+const todas = (await Promise.all(secciones.map((s) => fichasDe(s.id)))).flat();
+const resueltos = terminos.map((t) => ({
+  ...t,
+  enlaces: (t.mas ?? []).map((ref) => {
+    const [col, id] = ref.split('/');
+    const f = todas.find((o) => o.collection === col && o.id === id);
+    if (!f) throw new Error(`Glosario: no existe la ficha ${ref}`);
+    return { url: `/${col}/${id}/`, titulo: f.data.titulo };
+  }),
+}));
+
+// Fila de saltos: una entrada por letra, que lleva al primer término de esa letra
+const letras: { letra: string; id: string }[] = [];
+for (const t of terminos) {
+  const l = t.termino[0].toUpperCase();
+  if (!letras.some((x) => x.letra === l)) letras.push({ letra: l, id: t.id });
+}
+---
+
+<Base
+  titulo="Glosario"
+  descripcion="Glosario de pensamiento crítico: argumento, evidencia, correlación, falacia, sesgo y otras palabras clave explicadas con ejemplos sencillos."
+>
+  <article class="ficha glosario">
+    <p class="antetitulo">Glosario</p>
+    <h1>Glosario</h1>
+    <p class="resumen">
+      Las palabras que más usamos para hablar de pensar bien, explicadas en pocas líneas y con un ejemplo de
+      andar por casa.
+    </p>
+
+    <nav aria-label="Saltar a una letra" class="saltos">
+      {letras.map((l) => <a href={`#${l.id}`}>{l.letra}</a>)}
+    </nav>
+
+    <dl class="terminos">
+      {resueltos.map((t) => (
+        <>
+          <dt id={t.id}>{t.termino}</dt>
+          <dd>
+            <p>{t.definicion}</p>
+            <p class="ejemplo"><strong>Ejemplo:</strong> {t.ejemplo}</p>
+            {t.enlaces.length > 0 && (
+              <p class="mas">
+                Más en:{' '}
+                {t.enlaces.map((e, i) => (
+                  <>
+                    {i > 0 && ', '}
+                    <a href={e.url}>{e.titulo}</a>
+                  </>
+                ))}
+                .
+              </p>
+            )}
+          </dd>
+        </>
+      ))}
+    </dl>
+
+    <div class="caja">
+      <p>
+        <strong>Reto:</strong> elige tres palabras de esta lista y busca un ejemplo de cada una en tu día: en
+        el cole, en casa, en un anuncio o en una conversación. ¿Has encontrado alguna correlación que no era
+        causa? ¿Alguna opinión que se presentaba como si fuera un hecho?
+      </p>
+    </div>
+
+    <p>
+      ¿Quieres seguir? Mira las rutas de lectura de <a href="/empieza/">Empieza aquí</a> o busca un tema en el
+      <a href="/buscar/">buscador</a>.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .saltos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 1rem; font-family: var(--sans); }
+  .saltos a {
+    display: inline-block; min-width: 2.75rem; text-align: center; padding: 0.45rem 0.6rem;
+    border: 1px solid var(--linea); border-radius: 99px; text-decoration: none; font-size: 0.95rem; background: #fffdf9;
+  }
+  .saltos a:hover { border-color: var(--acento); }
+  .terminos { margin: 2rem 0; }
+  .terminos dt {
+    scroll-margin-top: 1rem; margin-top: 2rem; font-size: 1.3rem; font-weight: 700;
+    border-top: 1px solid var(--linea); padding-top: 1rem;
+  }
+  .terminos dt:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+  .terminos dd { margin: 0.4rem 0 0; }
+  .terminos dd p { margin: 0.4rem 0; }
+  .ejemplo { color: var(--tinta-suave); }
+  .mas { font-family: var(--sans); font-size: 0.95rem; }
+</style>
