@@ -9,7 +9,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales: falacia del francotirador, falsa equivalencia, pregunta compleja (ya citada en «Petición de principio»).
-- **Peques es el público con menos fichas (5)**: un cuento nuevo (p. ej. apelación a la emoción o autoridad que no sabe del tema).
+- **Peques sigue siendo el público con menos fichas (6)**: otro cuento (apelación a la emoción: pedir con pena vs. dar una razón).
 
 ## P2
 - Valorar «Tu quoque» en la ruta de adolescentes de «Empieza aquí» y «Petición de principio» en alguna.
@@ -18,13 +18,12 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Guía didáctica de las fichas de 9-12 (falacias y «Detectives»), como la de los cuentos.
 - Cuentos largos para 4 años: «La morsa que nunca vino» (~1.080 palabras) y «Los dos tarros» (~940) superan las 600 de la guía de estilo; valorar versión más corta o partir la lectura en dos.
 - Añadir cada falacia nueva a la ruta que toque en `src/pages/empieza.astro` (las rutas se eligen a mano). «Causa falsa» aún no está en ninguna ruta (todas tienen 5 paradas); valorar si sustituye a otra en la de 9-12 o adolescentes. Ya aparece en `/para/`.
-- Cuento para peques sobre la autoridad que no sabe del tema, para enlazar con «Apelación a la autoridad».
+- Guía didáctica de cuentos: añadir «El ruiseñor Tino y la pipa de girasol» (hoy dice «cinco cuentos»; ya hay seis).
 - Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
-- Más cuentos para peques (ya hay 5): correlación no es causa con otro ejemplo.
+- Más cuentos para peques (ya hay 6): correlación no es causa con otro ejemplo.
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imagen para compartir en redes (Open Graph) por sección.
 - Glosario: añadir términos nuevos (anécdota, ensayo controlado, placebo, razonamiento circular) y enlazarlos desde las fichas nuevas al escribirlas.
-- `npm run lighthouse` solo mide la primera ficha de cada sección: que mida también las fichas nuevas o acepte páginas por argumento.
 - Más sesgos: anclaje, disponibilidad, efecto Dunning-Kruger (con sus matices), efecto halo, falacia del coste hundido.
 - Más historias: John Snow y el cólera, el efecto placebo, la talidomida y los ensayos clínicos, el engaño del hombre de Piltdown.
 
