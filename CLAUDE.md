@@ -40,9 +40,11 @@ Lee antes de trabajar: `docs/ESTRATEGIA.md` (qué y para quién), `docs/KPIS.md`
 6. **Proponer** (no publicar): todo el trabajo del día va a una rama `revision-AAAA-MM-DD` con una *pull request*
    hacia `main` (cambios de la web, diario, backlog y KPIs juntos). Cloudflare crea para ella una **vista previa** en
    `https://<rama>-sinefallaciis.sinefallaciis.workers.dev/` (p. ej.
-   `https://revision-2026-12-01-sinefallaciis.sinefallaciis.workers.dev/falacias/causa-falsa/`). No dependas del
-   comentario de Cloudflare (a veces no lo publica): construye tú los enlaces con esa fórmula, comprueba que la
-   compilación «Workers Builds» de la PR termina con éxito y pon los enlaces directos en la descripción de la PR. **Nunca
+   `https://revision-2026-12-01-sinefallaciis.sinefallaciis.workers.dev/falacias/causa-falsa/`). Ese enlace por rama a
+   veces no se activa: lo seguro es el enlace «Preview» del comentario de Cloudflare en la PR
+   (`https://<código>-sinefallaciis.sinefallaciis.workers.dev/`), que puede tardar unos minutos tras el último *push*.
+   Espera a ese comentario (consulta los comentarios de la PR cada pocos minutos, hasta ~10) y usa su enlace; si no
+   llega, usa la fórmula por rama y avisa a Miguel de que podría fallar. Pon los enlaces directos en la PR. **Nunca
    fusiones la PR ni hagas *push* a `main`**: solo Miguel aprueba y publica. Si hay PRs anteriores sin aprobar, no
    las toques salvo para corregir algo que Miguel haya pedido en ellas; la nueva parte de `main`.
 7. **Registrar**: añade la entrada del día arriba en `docs/DIARIO.md` (hecho, KPIs antes→después, siguiente paso)
