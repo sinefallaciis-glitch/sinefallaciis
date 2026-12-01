@@ -25,7 +25,7 @@ La trampa consiste en **mirar primero los resultados** y **elegir después** los
 queremos decir. Los demás se dejan fuera, como si no existieran. Así cualquier cosa parece un acierto.
 
 Tiene que ver con algo que hace nuestro cerebro sin querer: **ver grupos y dibujos donde solo hay
-azar**. A eso se le llama *ilusión de agrupamiento*. El psicólogo Thomas Gilovich lo explicó en un
+[azar](/glosario/#azar)**. A eso se le llama *ilusión de agrupamiento*. El psicólogo Thomas Gilovich lo explicó en un
 libro de 1991.
 
 ## Ejemplo
@@ -78,7 +78,7 @@ final de la temporada, se cuentan. Esta vez la diana se pinta **antes** de dispa
 
 <div class="caja">
 
-**Ojo: buscar patrones (cosas que se repiten o van juntas) no es malo.** Así empieza mucha ciencia: alguien nota algo raro y se pregunta
+**Ojo: buscar [patrones](/glosario/#patron) (cosas que se repiten o van juntas) no es malo.** Así empieza mucha ciencia: alguien nota algo raro y se pregunta
 por qué. El problema no es ver un dibujo, sino **darlo por probado** sin más.
 
 La diferencia está en el orden. Primero se plantea una [hipótesis](/glosario/#hipotesis): una idea que
