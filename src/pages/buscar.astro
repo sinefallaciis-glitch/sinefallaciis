@@ -35,20 +35,64 @@ import { publicos } from '../data/secciones';
   async function cargar() {
     if (!indice) {
       const r = await fetch('/buscar.json');
-      indice = (await r.json()).map((f) => ({ ...f, nt: normal(f.t), nr: normal(f.r), nk: normal(f.k + ' ' + f.s), nx: normal(f.x) }));
+      indice = (await r.json()).map((f) => ({ ...f, nt: normal(f.t), nr: normal(f.r), nk: normal(f.k + ' ' + f.s + ' ' + (f.p || []).map((x) => publicos[x]).join(' ')), nx: normal(f.x) }));
     }
     return indice;
+  }
+
+  // Otras palabras con las que la gente busca lo mismo (sin tildes y en singular).
+  // Ej.: «lógica» también encuentra «argumento»; «profesor», el material para docentes.
+  const sinonimos = {
+    logica: ['razonamiento', 'argumento'],
+    argumento: ['razonamiento', 'argumenta'],
+    razonamiento: ['argumento'],
+    trampa: ['falacia', 'engano'],
+    engano: ['falacia', 'trampa', 'bulo'],
+    error: ['falacia', 'sesgo'],
+    fallo: ['falacia', 'sesgo', 'error'],
+    prejuicio: ['sesgo'],
+    nino: ['peque', 'cuento', 'nina'],
+    nina: ['peque', 'cuento', 'nino'],
+    hijo: ['peque', 'familia', 'nino'],
+    infantil: ['peque', 'cuento'],
+    peque: ['cuento', 'nino'],
+    joven: ['adolescente'],
+    adolescente: ['joven'],
+    instituto: ['adolescente', 'clase'],
+    profesor: ['docente', 'clase'],
+    profesora: ['docente', 'clase'],
+    maestro: ['docente', 'clase'],
+    maestra: ['docente', 'clase'],
+    colegio: ['cole', 'clase'],
+    aula: ['clase', 'docente'],
+    publicidad: ['anuncio'],
+    anuncio: ['publicidad'],
+    internet: ['redes', 'bulo'],
+    fake: ['bulo', 'falso'],
+    noticia: ['bulo', 'compartir'],
+    actividad: ['ejercicio', 'reto', 'acertijo'],
+    ejercicio: ['actividad', 'reto', 'acertijo'],
+    juego: ['reto', 'acertijo', 'actividad'],
+  };
+
+  function puntosDe(f, p) {
+    let pts = 0;
+    if (f.nt.includes(p)) pts += 10;
+    if (f.nk.includes(p)) pts += 5;
+    if (f.nr.includes(p)) pts += 3;
+    if (f.nx.includes(p)) pts += 1;
+    return pts;
   }
 
   function puntuar(f, palabras) {
     let total = 0;
     for (const p of palabras) {
-      let pts = 0;
-      if (f.nt.includes(p)) pts += 10;
-      if (f.nk.includes(p)) pts += 5;
-      if (f.nr.includes(p)) pts += 3;
-      if (f.nx.includes(p)) pts += 1;
-      if (pts === 0) return 0; // todas las palabras tienen que aparecer
+      let pts = puntosDe(f, p);
+      // Si la palabra exacta no aparece, vale un sinónimo (puntúa un poco menos)
+      if (pts === 0) {
+        for (const s of sinonimos[p] || sinonimos[p.replace(/e$/, '')] || []) pts = Math.max(pts, puntosDe(f, s) * 0.8);
+      }
+      if (pts === 0) return 0; // todas las palabras (o un sinónimo) tienen que aparecer
       total += pts;
     }
     return total;

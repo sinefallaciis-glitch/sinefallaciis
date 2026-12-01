@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: seis cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los seis cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: siete cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los siete cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -14,9 +14,10 @@ fuentes:
 <p class="no-imprimir"><em>Usad la opción «Imprimir» del navegador (Ctrl+P o Cmd+P): se imprimirá solo
 la guía, sin menús.</em></p>
 
-Esta guía sirve para leer los seis cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+Esta guía sirve para leer los siete cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
 casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
-contar en vez de repetir, o preguntar a quien sabe de verdad del tema.
+contar en vez de repetir, preguntar a quien sabe de verdad del tema, o dar razones en vez de pedir solo
+con pena.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -36,6 +37,7 @@ otro.
 | [La morsa que nunca vino](/cuentos/la-morsa-que-nunca-vino/) | Un mensaje cambia al pasar de boca en boca | ¿Quién lo dijo primero? | 20-25 min |
 | [Los dos tarros de la rana Rita](/cuentos/los-dos-tarros-de-la-rana-rita/) | Que lo digan muchos no lo hace verdad | ¿Lo contamos? | 20-25 min |
 | [El ruiseñor Tino y la pipa de girasol](/cuentos/el-ruisenor-tino-y-la-pipa/) | Saber mucho de una cosa no es saber de todo | ¿Sabe de esto? | 20-25 min |
+| [La nutria Lupe y el columpio rojo](/cuentos/la-nutria-lupe-y-el-columpio/) | Las lágrimas dicen que alguien está triste, no quién tiene razón | ¿Y por qué? | 20-25 min |
 
 ## 1. El misterio del bocadillo de la osa Olga
 
@@ -194,6 +196,37 @@ cada pregunta con quien más sabe de eso y explicad por qué. ¿Hay alguien que 
   no de las pipas de picar) en una maceta junto a una ventana soleada y apuntad cuántos días tarda en asomar.
   Lavaos las manos después: esas semillas no son para comer.
 
+## 7. La nutria Lupe y el columpio rojo
+
+**La idea, para el adulto:** Lupe y Teo quieren el mismo columpio y los dos acaban llorando. La abuela Petra
+primero los abraza, porque su pena es real; luego les pide una razón, porque las lágrimas no dicen de quién es
+el turno. Con dos razones deciden turnos de veinte idas y vueltas. Al final, Lupe no deja de sentir: siente y,
+además, da una razón.
+
+**Antes de leer:** «Si dos personas quieren lo mismo a la vez, ¿cómo se puede decidir?».
+
+**Durante:**
+- Cuando los dos lloran a ver quién llora más fuerte: «¿Sabe ya la abuela de quién es el turno?».
+- Cuando al final Lupe empieza con «porfa, porfa…» y se para: «¿Qué crees que va a decir ahora?».
+
+**Después:**
+1. ¿Qué hizo primero la abuela cuando los dos lloraban? ¿Y después?
+2. ¿Qué razón dio Teo? ¿Y Lupe? ¿Te parecen buenas razones?
+3. Al final, ¿por qué crees que la abuela dijo que sí a veinte idas y vueltas más?
+
+**Actividad: ¿«porfa» o razón?** Un adulto propone algo que un peque podría querer («elegir el cuento de hoy»,
+«sentarme junto a la ventana», «jugar con la pelota»). Un voluntario lo pide primero en modo «porfa, porfa», con
+mucho teatro, y luego en modo razón («porque ayer eligió otro», «porque la pelota está libre»). ¿Con cuál es más
+fácil decidir? Después, poned nombre a lo que se siente cuando no nos dan algo: pena, enfado, rabia.
+
+El teatro es un juego, no una burla: nadie imita a un compañero ni recuerda una vez que alguien lloró de verdad.
+Sentir pena está bien; lo que buscamos es añadir una razón.
+
+- **4-5 años:** el adulto hace primero de «porfa, porfa» exagerado y los peques le ayudan a encontrar una razón.
+  Contad juntos veinte idas y vueltas de un columpio imaginario, como Lupe y Teo.
+- **7-8 años:** por parejas, que inventen dos razones para lo mismo y digan cuál ayuda más a decidir, y por qué.
+  Una buena razón no garantiza un sí: ayuda a decidir, nada más.
+
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
 La pregunta de la topo Mía sirve para todo el curso. Escribidla en un cartel. Cuando alguien diga «todo el
@@ -209,6 +242,7 @@ Fijaos en señales como estas:
 - Distinguen entre «lo creo» y «lo he visto».
 - Antes de culpar a alguien, buscan qué ha pasado.
 - Aceptan que se equivocaban con humor, como Ramón o Bruno.
+- Cuando quieren algo, además de pedirlo, dan una razón.
 
 Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestre, mirad cómo han cambiado.
 
@@ -220,6 +254,7 @@ Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestr
 - [Sesgo de confirmación](/sesgos/sesgo-de-confirmacion/): por qué recordamos lo que nos da la razón.
 - [Generalización apresurada](/falacias/generalizacion-apresurada/): la trampa de Bruno y la de quienes culpan al zorro Leo.
 - [Ad hominem](/falacias/ad-hominem/): no escuchar una idea por quién la dice.
+- [Apelación a la emoción](/falacias/apelacion-a-la-emocion/): la pena de Lupe y Teo, y la de muchos anuncios.
 - [Hans, el caballo que sabía contar](/historias/el-caballo-hans/): un caso real de acertar sin saber por qué.
 - [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/) y
   [Detectives de falacias](/recursos/detectives-de-falacias/), para cuando crezcan.

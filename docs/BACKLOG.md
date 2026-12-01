@@ -8,17 +8,17 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: falsa equivalencia, pregunta compleja (ya citada en «Petición de principio»), falacia de la falacia.
-- **Peques sigue siendo el público con menos fichas (6)**: otro cuento (apelación a la emoción: pedir con pena vs. dar una razón).
+- Más falacias habituales: pregunta compleja (ya citada en «Petición de principio»), falacia de la falacia.
+- **Peques sigue siendo el público con menos fichas (7)**: otro cuento (correlación no es causa con otro ejemplo, o generalización apresurada).
 
 ## P2
 - Valorar «Tu quoque» en la ruta de adolescentes de «Empieza aquí» y «Petición de principio» en alguna.
-- Buscador: si se usa, añadir sinónimos (p. ej. «lógica», «argumento») y buscar también en los otros nombres del público.
+- Buscador: hechos sinónimos y búsqueda por público; si se usa, ampliar la lista de sinónimos con lo que busque la gente.
 - Para docentes: material de clase sobre el sesgo del superviviente (actividad «¿quién no aparece en la foto?»).
 - Guía didáctica de las fichas de 9-12 (falacias y «Detectives»), como la de los cuentos.
 - Cuentos largos para 4 años: «La morsa que nunca vino» (~1.080 palabras) y «Los dos tarros» (~940) superan las 600 de la guía de estilo; valorar versión más corta o partir la lectura en dos.
 - Añadir cada falacia nueva a la ruta que toque en `src/pages/empieza.astro` (las rutas se eligen a mano). «Causa falsa» aún no está en ninguna ruta (todas tienen 5 paradas); valorar si sustituye a otra en la de 9-12 o adolescentes. Ya aparece en `/para/`.
-- Guía didáctica de cuentos: al publicar cada cuento nuevo, añadir su sección (ya están los seis).
+- Guía didáctica de cuentos: al publicar cada cuento nuevo, añadir su sección (ya están los siete).
 - Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
 - Más cuentos para peques (ya hay 6): correlación no es causa con otro ejemplo.
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
@@ -28,7 +28,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Más historias: John Snow y el cólera, el efecto placebo, la talidomida y los ensayos clínicos, el engaño del hombre de Piltdown.
 
 - KPI de fichas huérfanas: solo cuenta enlaces desde otras fichas, no desde «Empieza aquí» ni `/para/` (está bien así: obliga a enlazar entre fichas).
-- Cuento para peques sobre la apelación a la emoción (pedir con pena vs. dar una razón).
+- Añadir «Falsa equivalencia» a la ruta de adolescentes de «Empieza aquí» (va bien con redes y debates).
+- Glosario: «analogía» y «equilibrio falso», enlazados desde la ficha de falsa equivalencia.
 
 - Cuento o reto para 9-12 sobre el anclaje («¿cuántos caramelos hay en el bote?»), para que el sesgo llegue también a ese público.
 
