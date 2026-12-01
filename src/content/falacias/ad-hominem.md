@@ -14,7 +14,7 @@ orden: 1
 ## Qué es
 
 Se comete cuando, en vez de discutir lo que alguien dice, se intenta desacreditar a la persona: su
-aspecto, su pasado, su ideología o sus intereses. El argumento queda sin responder, pero parece derrotado.
+aspecto, su pasado, su ideología o sus intereses. El [argumento](/glosario/#argumento) queda sin responder, pero parece derrotado.
 
 ## Ejemplo
 
@@ -34,8 +34,8 @@ propio: [tu quoque](/falacias/tu-quoque/) («tú también»).
 
 <div class="caja">
 
-**Ojo: no todo lo personal es falacia.** Si alguien tiene un conflicto de intereses o un historial de
-mentir sobre el tema, es razonable pedir más pruebas. La falacia está en usar eso *como si refutara* el
+**Ojo: no todo lo personal es [falacia](/glosario/#falacia).** Si alguien tiene un conflicto de intereses o un historial de
+mentir sobre el tema, es razonable pedir más pruebas. La falacia está en usar eso *como si [refutara](/glosario/#refutar)* el
 argumento.
 
 </div>

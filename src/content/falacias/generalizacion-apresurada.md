@@ -17,7 +17,7 @@ Ves una cosa una vez, o dos, y ya lo dices de todo. Pasas de «algunos» a «tod
 probar una cucharada del borde de la olla, que se ha enfriado, y decir que toda la sopa está fría. Sin
 remover, esa cucharada no se parece al resto.
 
-El problema no es generalizar. El problema es hacerlo **con prisa**: con muy pocos casos o con casos
+El problema no es [generalizar](/glosario/#generalizacion). El problema es hacerlo **con prisa**: con muy pocos casos o con casos
 que no representan al resto.
 
 ## Ejemplo
@@ -48,7 +48,7 @@ ahora». Pero solo has visto un vídeo.
 - Pregúntate: **¿cuántos casos he visto de verdad?** ¿Uno, dos, cinco?
 - Pregúntate también: **¿esos casos se parecen al resto?** Si solo preguntas a tus amigos, sabrás lo
   que piensan tus amigos, no lo que piensa todo el mundo.
-- Fíjate si la conclusión llega muy rápido, justo después de algo que te ha sorprendido o molestado.
+- Fíjate si la [conclusión](/glosario/#conclusion) llega muy rápido, justo después de algo que te ha sorprendido o molestado.
 
 ## Cómo responder
 
@@ -61,7 +61,7 @@ vi». Suena menos rotundo, pero es más verdad.
 <div class="caja">
 
 **Generalizar no es malo.** Lo hacemos todo el rato y nos ayuda: si cada vez que has visto el cielo
-muy negro y con truenos ha acabado lloviendo, haces bien en coger el paraguas. La clave está en la muestra: cuantos más
+muy negro y con truenos ha acabado lloviendo, haces bien en coger el paraguas. La clave está en la [muestra](/glosario/#muestra): cuantos más
 casos, y cuanto más variados, más fiable es la conclusión. Y no es lo mismo decir «algunos» que
 «todos»: con un solo caso que no encaje, el «todos» ya se cae.
 

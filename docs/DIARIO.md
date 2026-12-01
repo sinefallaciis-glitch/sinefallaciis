@@ -2,6 +2,36 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-01 (martes, 2.ª) · Petición de principio y glosario enlazado desde las fichas
+
+**Hecho**
+- **Nueva falacia: «Petición de principio»** (*petitio principii*, razonamiento circular; 9-12, adolescentes,
+  adultos): el champú «el mejor porque ninguno es mejor», Nora y Lucas («es de fiar porque él dice que nunca
+  miente»), la serie «aburrida porque no tiene nada interesante» y su prima la pregunta cargada («¿por qué los
+  videojuegos de ahora son peores?»). Caja: las definiciones no son argumentos, una razón parecida puede aportar un
+  dato, fiarse de quien ya ha cumplido no es un círculo y «eso plantea una pregunta» no es la falacia. Rigor: VISTO
+  BUENO con correcciones (Aristóteles, Primeros analíticos II 16 y Tópicos VIII 13; Walton 1991 en Westport; la
+  pregunta compleja aclarada como falacia aparte; relación con el sesgo de confirmación suavizada). Lector
+  escéptico: apta con cambios (fuera la regañina «el móvil te vuelve vago», el reto ya no sugiere que los gustos
+  necesiten pruebas). Pedagógico: apta (quitado el ejemplo de trabajo, ~960 palabras), INFLESZ 81,1. Enlazada desde
+  «Falso dilema», «Apelación a la autoridad» y el glosario (premisa, conclusión).
+- **Glosario enlazado desde las fichas**: 35 enlaces en 18 fichas (no en los cuentos) a la primera aparición de
+  cada término con su sentido técnico, máximo 3 por ficha y sin cambiar el texto (se evitan «muestra» como verbo o
+  «prueba» como test). QA: apto, los 39 enlaces al glosario apuntan a términos que existen; sin desbordes en móvil.
+- Arreglo pequeño: «Pendiente resbaladiza» entra en la ruta de adultos de «Empieza aquí» (sustituye a «Apelación
+  a la autoridad», que sigue en la de 9-12).
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde (200) con la versión de la PR #14.
+
+**KPIs antes → después**
+- Fichas 23 → 24 · falacias 10 → 11 · públicos 5/5 ✅ · páginas 40 → 41 · huérfanas 0 · enlaces rotos 0.
+- Enlaces internos por ficha 4,8 → 4,9 (el KPI no cuenta los del glosario).
+- INFLESZ: 9-12 82,4 → 82,3 · adolescentes 79,5 → 79,6 · adultos 78,7 → 78,9. Ninguna en alarma.
+- Lighthouse: 100 en todo en portada, `/empieza/`, `/falacias/`, `/para/9-12/`, `/glosario/`; fichas 100/100/96/100
+  (el 96, solo en local, por el antispam).
+- Páginas por visita: 1 ⚠️ (sin datos nuevos de audiencia).
+
+**Siguiente**: cuento para peques (el público con menos fichas: 5); `lighthouse` que mida también las fichas nuevas;
+falsa equivalencia o francotirador.
 ## 2026-12-01 (martes) · Tu quoque y glosario
 
 **Hecho**

@@ -16,7 +16,7 @@ orden: 10
 ## Qué es
 
 Alguien te critica o te da un consejo. Y tú, en vez de pensar si tiene razón, respondes:
-**«¡Pues anda que tú!»**. Esa es la falacia *tu quoque*, que en latín significa «tú también».
+**«¡Pues anda que tú!»**. Esa es la [falacia](/glosario/#falacia) *tu quoque*, que en latín significa «tú también».
 
 Es una variante del [ad hominem](/falacias/ad-hominem/): en lugar de responder a lo que se dice, se mira a
 la persona que lo dice. En este caso, para señalar que ella hace lo mismo.

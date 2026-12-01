@@ -13,7 +13,7 @@ orden: 2
 ## Qué es
 
 Consiste en sustituir lo que alguien ha dicho por una versión exagerada, simplificada o ridícula, y
-después rebatir esa versión. Como el muñeco es de paja, cae fácil; pero el argumento real sigue en pie.
+después rebatir esa versión. Como el muñeco es de paja, cae fácil; pero el [argumento](/glosario/#argumento) real sigue en pie.
 
 ## Ejemplo
 

@@ -17,7 +17,7 @@ Su idea central: la ciencia no es un conjunto de datos, sino una forma de pensar
 
 ## Por qué leerlo
 
-- Incluye su famoso «kit para detectar camelos»: una caja de herramientas de preguntas y falacias
+- Incluye su famoso «kit para detectar camelos»: una caja de herramientas de preguntas y [falacias](/glosario/#falacia)
   habituales, muy útil como punto de partida.
 - Está escrito con cariño hacia el lector, sin arrogancia.
 - Sigue de plena actualidad en la era de las redes sociales.

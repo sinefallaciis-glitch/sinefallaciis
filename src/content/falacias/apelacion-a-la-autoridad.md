@@ -15,7 +15,7 @@ orden: 5
 
 ## Qué es
 
-Se comete cuando usamos el nombre, la fama o el título de alguien **como si fuera la prueba** de que algo
+Se comete cuando usamos el nombre, la fama o el título de alguien **como si fuera la [prueba](/glosario/#prueba)** de que algo
 es verdad. En lugar de razones, se ofrece una persona: «lo ha dicho Fulanito, así que es así».
 
 Fiarse de quien sabe no tiene nada de malo; lo hacemos constantemente. El problema aparece cuando esa
@@ -81,7 +81,7 @@ lo dijo.
 su cuenta: si te duele una muela, lo sensato es ir al dentista, no buscar en internet cómo curártela tú solo. Y
 cuando los especialistas en un tema están de acuerdo, lo prudente es tomarlos muy en serio.
 
-La falacia no es escuchar a quien sabe. Es usar una autoridad **que no sabe del tema, que no es quien dice ser o que va contra casi todos los
+La [falacia](/glosario/#falacia) no es escuchar a quien sabe. Es usar una autoridad **que no sabe del tema, que no es quien dice ser o que va contra casi todos los
 demás expertos** como si su palabra fuera la prueba definitiva. Y cuidado con el error contrario: rechazar a todos los
 expertos «porque sí» tampoco es pensar críticamente. Es justo lo contrario del
 [ad hominem](/falacias/ad-hominem/): allí se descarta una idea por *quién* la dice; aquí se acepta por
@@ -109,4 +109,4 @@ justo lo que ya pensabas, ten el doble de cuidado: es terreno del
 
 **Relacionadas:** el [ad hominem](/falacias/ad-hominem/) es su reflejo en el espejo; la
 [generalización apresurada](/falacias/generalizacion-apresurada/) también saca conclusiones con muy pocas
-pruebas. ¿Quieres practicar? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).
+pruebas; y fiarse de alguien solo porque él mismo dice que nunca se equivoca es dar vueltas en círculo, la [petición de principio](/falacias/peticion-de-principio/). ¿Quieres practicar? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).

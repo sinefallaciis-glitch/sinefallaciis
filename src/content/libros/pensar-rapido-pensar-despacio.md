@@ -19,8 +19,8 @@ el día a día, pero también es el origen de muchos sesgos.
 
 ## Por qué leerlo
 
-- Es la referencia básica para entender los sesgos cognitivos.
-- Cada capítulo incluye ejemplos y pequeños experimentos que puedes hacerte a ti mismo.
+- Es la referencia básica para entender los [sesgos cognitivos](/glosario/#sesgo-cognitivo).
+- Cada capítulo incluye ejemplos y pequeños [experimentos](/glosario/#experimento) que puedes hacerte a ti mismo.
 
 ## Para quién
 

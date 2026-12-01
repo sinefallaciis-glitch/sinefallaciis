@@ -32,7 +32,7 @@ quien preguntaba mientras golpeaba, y el leve gesto de alivio al llegar al núme
 ## Qué nos enseña
 
 - **Que funcione no explica por qué funciona.** Hans acertaba de verdad; la explicación era otra.
-- **Podemos influir en un resultado sin saberlo.** Por eso hoy muchos experimentos son «a ciegas»: quien
+- **Podemos influir en un resultado sin saberlo.** Por eso hoy muchos [experimentos](/glosario/#experimento) son «a ciegas»: quien
   mide no sabe qué espera encontrar.
 - **Las buenas preguntas cambian las condiciones.** No basta con repetir la prueba; hay que diseñar una que
   pueda salir mal.

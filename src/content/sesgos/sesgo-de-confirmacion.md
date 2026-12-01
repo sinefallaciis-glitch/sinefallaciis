@@ -29,7 +29,7 @@ agradable: nos hace sentir que teníamos razón.
 
 - Pregúntate: **¿qué tendría que ver para cambiar de opinión?** Si la respuesta es «nada», no es una
   opinión, es una creencia blindada.
-- Busca a propósito la mejor fuente que *no* esté de acuerdo contigo.
+- Busca a propósito la mejor [fuente](/glosario/#fuente) que *no* esté de acuerdo contigo.
 - Cuenta también los casos que no encajan, no solo los que sí. Y pregúntate si hay casos que ni siquiera
   te llegan: es el [sesgo del superviviente](/sesgos/sesgo-del-superviviente/).
 

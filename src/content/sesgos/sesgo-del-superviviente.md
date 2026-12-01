@@ -13,12 +13,12 @@ orden: 2
 ## Qué es
 
 Cuando solo vemos a los que **siguen ahí** (los que ganaron, los que duraron, los que triunfaron) es fácil
-creer que lo que tienen en común es la causa de su éxito. Pero falta la otra parte de la historia, a menudo
+creer que lo que tienen en común es la [causa](/glosario/#causa) de su éxito. Pero falta la otra parte de la historia, a menudo
 la más grande: los que hicieron lo mismo y se quedaron por el camino. Como ya no están, no salen en las
 fotos, no dan entrevistas y no escriben libros.
 
-El error no está en lo que vemos, sino en **lo que no llega a nuestros ojos**. La muestra viene filtrada:
-solo pasan los supervivientes. Y con una muestra así, hasta una conclusión equivocada parece confirmada.
+El error no está en lo que vemos, sino en **lo que no llega a nuestros ojos**. La [muestra](/glosario/#muestra) viene filtrada:
+solo pasan los supervivientes. Y con una muestra así, hasta una [conclusión](/glosario/#conclusion) equivocada parece confirmada.
 
 ## Ejemplo
 
