@@ -60,7 +60,9 @@ Hazte estas preguntas:
 - **¿Podría ser al revés?** «Los alumnos que van a clases de refuerzo sacan peores notas. ¡El refuerzo
   empeora!» Más bien es al contrario: van al refuerzo *porque* les cuesta la asignatura.
 - **¿Puede ser casualidad?** Si pasa una o dos veces, puede ser suerte. Con pocos casos no se puede
-  concluir nada; es pariente de la [generalización apresurada](/falacias/generalizacion-apresurada/).
+  concluir nada; es pariente de la [generalización apresurada](/falacias/generalizacion-apresurada/). Y si
+  el grupo «sospechoso» se eligió después de mirar los datos, ojo con la
+  [falacia del francotirador](/falacias/falacia-del-francotirador/).
 - **¿Se habría pasado solo?** Muchas cosas mejoran sin hacer nada: un resfriado, un mal día, una racha de
   derrotas.
 

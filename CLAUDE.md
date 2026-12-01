@@ -38,14 +38,20 @@ Lee antes de trabajar: `docs/ESTRATEGIA.md` (qué y para quién), `docs/KPIS.md`
 5. **Comprobar**: `npm run build` sin errores, KPIs técnicos en verde, revisa visualmente las páginas tocadas
    (captura con Chrome sin cabeza si está disponible) y que los enlaces nuevos funcionan.
 6. **Proponer** (no publicar): todo el trabajo del día va a una rama `revision-AAAA-MM-DD` con una *pull request*
-   hacia `main` (cambios de la web, diario, backlog y KPIs juntos). Cloudflare crea para ella una **vista previa**
-   (enlace en el comentario de Cloudflare de la PR). Comprueba que la vista previa compila y abre bien. **Nunca
+   hacia `main` (cambios de la web, diario, backlog y KPIs juntos). Cloudflare crea para ella una **vista previa** en
+   `https://<rama>-sinefallaciis.sinefallaciis.workers.dev/` (p. ej.
+   `https://revision-2026-12-01-sinefallaciis.sinefallaciis.workers.dev/falacias/causa-falsa/`). Ese enlace por rama a
+   veces no se activa: lo seguro es el enlace «Preview» del comentario de Cloudflare en la PR
+   (`https://<código>-sinefallaciis.sinefallaciis.workers.dev/`), que puede tardar unos minutos tras el último *push*.
+   Espera a ese comentario (consulta los comentarios de la PR cada pocos minutos, hasta ~10) y usa su enlace; si no
+   llega, usa la fórmula por rama y avisa a Miguel de que podría fallar. Pon los enlaces directos en la PR. **Nunca
    fusiones la PR ni hagas *push* a `main`**: solo Miguel aprueba y publica. Si hay PRs anteriores sin aprobar, no
    las toques salvo para corregir algo que Miguel haya pedido en ellas; la nueva parte de `main`.
 7. **Registrar**: añade la entrada del día arriba en `docs/DIARIO.md` (hecho, KPIs antes→después, siguiente paso)
    y actualiza `docs/BACKLOG.md` (quita lo hecho, añade ideas nuevas con prioridad).
-8. **Informar** a Miguel con un resumen breve: qué cambiaría en la web, **enlace a la vista previa** de las páginas
-   tocadas y a la PR para aprobarla, KPIs clave y si necesita decidir algo más.
+8. **Informar** a Miguel con un resumen breve: qué cambiaría en la web, **un enlace directo a la vista previa de cada
+   página nueva o cambiada** (obligatorio: Miguel valida leyendo esas páginas; sin ellos no puede aprobar) y a la PR
+   para aprobarla, KPIs clave y si necesita decidir algo más.
 
 ## Roles (agentes)
 

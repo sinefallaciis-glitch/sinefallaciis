@@ -8,7 +8,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: falacia del francotirador, falsa equivalencia, pregunta compleja (ya citada en «Petición de principio»).
+- Más falacias habituales: falsa equivalencia, pregunta compleja (ya citada en «Petición de principio»), falacia de la falacia.
 - **Peques sigue siendo el público con menos fichas (6)**: otro cuento (apelación a la emoción: pedir con pena vs. dar una razón).
 
 ## P2
@@ -18,11 +18,11 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Guía didáctica de las fichas de 9-12 (falacias y «Detectives»), como la de los cuentos.
 - Cuentos largos para 4 años: «La morsa que nunca vino» (~1.080 palabras) y «Los dos tarros» (~940) superan las 600 de la guía de estilo; valorar versión más corta o partir la lectura en dos.
 - Añadir cada falacia nueva a la ruta que toque en `src/pages/empieza.astro` (las rutas se eligen a mano). «Causa falsa» aún no está en ninguna ruta (todas tienen 5 paradas); valorar si sustituye a otra en la de 9-12 o adolescentes. Ya aparece en `/para/`.
-- Guía didáctica de cuentos: añadir «El ruiseñor Tino y la pipa de girasol» (hoy dice «cinco cuentos»; ya hay seis).
+- Guía didáctica de cuentos: al publicar cada cuento nuevo, añadir su sección (ya están los seis).
 - Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
 - Más cuentos para peques (ya hay 6): correlación no es causa con otro ejemplo.
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
-- Imagen para compartir por ficha (con su título), si las de sección se quedan cortas. La 404 declara `og:url` y canónica `/404/`: quitarlas en esa página.
+- Imagen para compartir por ficha (con su título), si las de sección se quedan cortas.
 - Glosario: añadir términos nuevos (ensayo controlado, placebo, mediana, ancla) y enlazarlos desde las fichas nuevas al escribirlas.
 - Más sesgos (ya hay 3): disponibilidad, efecto Dunning-Kruger (con sus matices), efecto halo, falacia del coste hundido.
 - Más historias: John Snow y el cólera, el efecto placebo, la talidomida y los ensayos clínicos, el engaño del hombre de Piltdown.
@@ -31,6 +31,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuento para peques sobre la apelación a la emoción (pedir con pena vs. dar una razón).
 
 - Cuento o reto para 9-12 sobre el anclaje («¿cuántos caramelos hay en el bote?»), para que el sesgo llegue también a ese público.
+
+- Ruta de «Empieza aquí»: valorar «Falacia del francotirador» en la de adolescentes (va bien con *youtubers* y predicciones).
+- Glosario: añadir «patrón» y «azar» y enlazarlos desde la ficha del francotirador.
 
 ## P3
 - Segunda tanda de «Detectives de falacias»: ya hay falacias suficientes (autoridad, *ad populum*, causa falsa, generalización).
