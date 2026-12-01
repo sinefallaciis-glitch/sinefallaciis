@@ -16,7 +16,7 @@ orden: 6
 
 ## Qué es
 
-Se comete cuando usamos el número de personas que creen, compran o hacen algo **como si fuera la prueba**
+Se comete cuando usamos el número de personas que creen, compran o hacen algo **como si fuera la [prueba](/glosario/#prueba)**
 de que ese algo es verdad, bueno o conveniente. En lugar de razones, se ofrece una multitud: «si lo
 piensa todo el mundo, por algo será».
 
@@ -52,7 +52,7 @@ sueño necesitas tú para estar despierto en clase. La pregunta útil es esa, no
 Hazte estas preguntas:
 
 - **¿Se dan razones o solo cifras de gente?** «Lo más vendido», «número uno en tendencias», «todo el mundo
-  lo sabe», «millones de personas no pueden estar equivocadas»… son números, no argumentos.
+  lo sabe», «millones de personas no pueden estar equivocadas»… son números, no [argumentos](/glosario/#argumento).
 - **¿La popularidad tiene que ver con lo que se afirma?** Que algo sea popular demuestra que es popular.
   Para saber si es verdad, sano, útil o justo hacen falta otras pruebas.
 - **¿Quién es «todo el mundo»?** ¿Cuántos son, en realidad? ¿Lo han comprobado o solo lo repiten? En
@@ -70,7 +70,7 @@ Sin burlarte de nadie, devuelve la conversación a las razones:
 - «¿Se lo ha preguntado alguien a la profe? Mejor salir de dudas.»
 
 Y vigílate a ti: es muy fácil dejarse llevar. En los años cincuenta, el psicólogo Solomon Asch hizo un
-experimento famoso: pedía a varias personas que dijeran en voz alta cuál de tres líneas medía lo mismo que
+[experimento](/glosario/#experimento) famoso: pedía a varias personas que dijeran en voz alta cuál de tres líneas medía lo mismo que
 otra. Todos menos uno estaban compinchados y, en algunas rondas, daban a propósito una respuesta
 claramente equivocada. Muchos participantes acabaron repitiendo, al menos alguna vez, el error del grupo,
 aunque la respuesta correcta estaba delante de sus ojos. En cambio, quienes respondían solos, sin el grupo,

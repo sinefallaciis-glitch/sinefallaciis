@@ -15,7 +15,7 @@ cereales. Hoy tú eres quien investiga. Lee cada caso, piensa y, solo después, 
 
 1. ¿Se habla de la **idea** o de la **persona**?
 2. ¿De verdad **solo hay** esas opciones?
-3. ¿Hay **pruebas** de verdad, o solo lo parece?
+3. ¿Hay **[pruebas](/glosario/#prueba)** de verdad, o solo lo parece?
 4. ¿Es eso **lo que dijo** el otro, o lo han cambiado?
 
 ## Caso 1: La regla de Marcos
@@ -119,7 +119,7 @@ Leo se rasca la cabeza. De esas no se acuerda.
 
 <details><summary>Ver la solución</summary>
 
-No es una falacia, sino un sesgo (un atajo del cerebro que nos despista): el **[sesgo de confirmación](/sesgos/sesgo-de-confirmacion/)**. Leo ya cree que el traje funciona, así
+No es una [falacia](/glosario/#falacia), sino un sesgo (un atajo del cerebro que nos despista): el **[sesgo de confirmación](/sesgos/sesgo-de-confirmacion/)**. Leo ya cree que el traje funciona, así
 que recuerda las victorias y olvida las derrotas. A todos nos pasa: solemos fijarnos más en lo que nos da la razón y recordarlo mejor.
 
 Una forma amable de responder: «Apunta todas las partidas, las buenas y las malas. Luego contamos».

@@ -15,12 +15,12 @@ fuentes:
 la guía, sin menús.</em></p>
 
 Esta guía sirve para leer los cinco cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
-casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la fuente o
+casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente) o
 contar en vez de repetir.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
-falta aprender el nombre de ninguna falacia. Lo que buscamos es una costumbre: antes de creer algo, mirar.
+falta aprender el nombre de ninguna [falacia](/glosario/#falacia). Lo que buscamos es una costumbre: antes de creer algo, mirar.
 
 Fallar una predicción es parte del juego: celebrad que se compruebe, no quién acierta, y que nadie quede en
 evidencia por equivocarse. Con 4 años, mejor en dos ratos cortos: el cuento y las preguntas un día, la actividad

@@ -8,10 +8,11 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: petición de principio, falacia del francotirador, falsa equivalencia.
+- Más falacias habituales: falacia del francotirador, falsa equivalencia, pregunta compleja (ya citada en «Petición de principio»).
+- **Peques es el público con menos fichas (5)**: un cuento nuevo (p. ej. apelación a la emoción o autoridad que no sabe del tema).
 
 ## P2
-- Añadir «Pendiente resbaladiza» a la ruta de 9-12 o adolescentes de «Empieza aquí»; valorar «Tu quoque» en la de adolescentes.
+- Valorar «Tu quoque» en la ruta de adolescentes de «Empieza aquí» y «Petición de principio» en alguna.
 - Buscador: si se usa, añadir sinónimos (p. ej. «lógica», «argumento») y buscar también en los otros nombres del público.
 - Para docentes: material de clase sobre el sesgo del superviviente (actividad «¿quién no aparece en la foto?»).
 - Guía didáctica de las fichas de 9-12 (falacias y «Detectives»), como la de los cuentos.
@@ -22,7 +23,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Más cuentos para peques (ya hay 5): correlación no es causa con otro ejemplo.
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imagen para compartir en redes (Open Graph) por sección.
-- Glosario: enlazar cada término la primera vez que aparece en las fichas (p. ej. «muestra», «correlación») y añadir términos nuevos (anécdota, ensayo controlado, placebo).
+- Glosario: añadir términos nuevos (anécdota, ensayo controlado, placebo, razonamiento circular) y enlazarlos desde las fichas nuevas al escribirlas.
+- `npm run lighthouse` solo mide la primera ficha de cada sección: que mida también las fichas nuevas o acepte páginas por argumento.
 - Más sesgos: anclaje, disponibilidad, efecto Dunning-Kruger (con sus matices), efecto halo, falacia del coste hundido.
 - Más historias: John Snow y el cólera, el efecto placebo, la talidomida y los ensayos clínicos, el engaño del hombre de Piltdown.
 

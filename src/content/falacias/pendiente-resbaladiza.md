@@ -26,7 +26,7 @@ Pero en la vida real las fichas no siempre están tan juntas. Muchas veces hay s
 > «Si hoy te dejo acostarte a las diez y media, mañana querrás a las once, luego a las doce, y al final
 > no dormirás nada y suspenderás todo.»
 
-Lo dice un padre, no un niño: esta falacia la cometemos a cualquier edad. El padre tiene razón en que
+Lo dice un padre, no un niño: esta [falacia](/glosario/#falacia) la cometemos a cualquier edad. El padre tiene razón en que
 dormir importa, pero una noche especial no obliga a cambiar la norma para siempre. Entre «un día a las diez
 y media» y «suspenderlo todo» hay muchas decisiones, y en todas puede decir «hoy no».
 
@@ -61,7 +61,7 @@ Hazte estas preguntas:
 - **¿Hay sitio para pararse?** En casi todas las cadenas hay personas que deciden. Si en cada paso alguien
   puede decir «hasta aquí», el final no es inevitable.
 - **¿El final es muy exagerado?** Cuanto más lejano y exagerado es el desastre, y más pasos hay
-  hasta él, más pruebas hacen falta para creérselo.
+  hasta él, más [pruebas](/glosario/#prueba) hacen falta para creérselo.
 - **¿Se cambia lo que se pide?** A veces alguien pide algo pequeño y el otro responde como si hubiera
   pedido lo más extremo. Eso se parece mucho al [hombre de paja](/falacias/hombre-de-paja/).
 
@@ -82,7 +82,7 @@ resbaladiza. Y si eres tú quien avisa de un peligro, intenta explicar cada paso
 <div class="caja">
 
 **Ojo: no toda cadena de consecuencias es una falacia.** A veces un paso sí lleva a otro, y avisar es lo
-sensato. Si cada eslabón tiene **buenas razones** y es **bastante probable**, el argumento es razonable.
+sensato. Si cada eslabón tiene **buenas razones** y es **bastante probable**, el [argumento](/glosario/#argumento) es razonable.
 Por ejemplo: «Si dejas la leche fuera de la nevera toda la tarde, se estropeará, y si te la bebes, te
 puede sentar mal». Ahí la cadena es corta y cada paso es fácil de comprobar.
 

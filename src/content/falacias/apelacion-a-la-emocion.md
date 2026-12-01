@@ -92,11 +92,11 @@ Una ONG (una organización que ayuda a otros sin buscar ganar dinero) puede ense
 malo. Pero conviene comprobar a qué se destina el dinero y si la organización es de fiar. La emoción te
 mueve a ayudar. Las razones te ayudan a ayudar bien.
 
-La falacia está en que la emoción **sustituya** a las razones, o en que se use una emoción que no tiene
+La [falacia](/glosario/#falacia) está en que la emoción **sustituya** a las razones, o en que se use una emoción que no tiene
 nada que ver con lo que se pide.
 
 Y cuidado con el error contrario: decir «eso es emocional, así que no vale» tampoco es pensar bien. Un
-argumento puede emocionar **y además** tener buenas razones. La pregunta no es «¿me emociona?», sino
+[argumento](/glosario/#argumento) puede emocionar **y además** tener buenas razones. La pregunta no es «¿me emociona?», sino
 «¿qué razones hay, además de lo que siento?». Además, solemos creernos antes lo que encaja con lo que ya
 pensábamos, sobre todo si nos emociona: es el
 [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/).

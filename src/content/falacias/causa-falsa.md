@@ -18,8 +18,8 @@ orden: 7
 
 Se comete cuando damos por hecho que una cosa **causa** otra solo porque pasó **antes**, o porque las dos
 **suelen aparecer juntas**. La primera trampa se llama *post hoc* («después de esto, luego por esto»). La
-segunda, *cum hoc* («con esto, luego por esto»). Para la segunda hay una frase famosa: **correlación no es
-causa**. «Correlación» quiere decir que dos cosas suben o bajan a la vez.
+segunda, *cum hoc* («con esto, luego por esto»). Para la segunda hay una frase famosa: **[correlación](/glosario/#correlacion) no es
+[causa](/glosario/#causa)**. «Correlación» quiere decir que dos cosas suben o bajan a la vez.
 
 Nuestro cerebro busca causas todo el rato. Es muy útil: así aprendemos que el fuego quema. Pero a veces
 une dos cosas que solo coinciden. Y entonces sacamos una conclusión que no está probada.
@@ -84,7 +84,7 @@ necesario, pero no basta. Y que dos cosas vayan juntas puede ser una buena razó
 Los científicos descubren causas de verdad. Para eso no se fían de una coincidencia: **comparan**. Por
 ejemplo, forman dos grupos al azar. Uno recibe lo que se quiere probar y el otro no. Si el primer grupo
 mejora más, hay una buena razón para pensar que fue eso. A esto se le llama *ensayo aleatorizado con
-grupo de control* («aleatorizado» quiere decir que los grupos se hacen al azar).
+[grupo de control](/glosario/#grupo-de-control)* («aleatorizado» quiere decir que los grupos se hacen al azar).
 
 Cuidado también con el error contrario: decir «correlación no es causa» a todo, para no creer nada. A
 veces una cosa sí causa otra, y hay pruebas. La pregunta no es «¿coinciden?», sino «¿cómo se ha
