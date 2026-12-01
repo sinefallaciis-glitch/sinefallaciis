@@ -34,14 +34,51 @@ Registro de cada revisión. Lo más reciente, arriba.
   la toca. sinefallaciis.com responde (200) con la versión de la PR #18.
 
 **KPIs antes → después**
-- Fichas 27 → 29 · sesgos 3 → 4 · historias 1 → 2 · públicos 5/5 ✅ · páginas 44 → 46 · huérfanas 0 ·
+- Fichas 27 → 31 (con las dos de la PR #19) · sesgos 3 → 4 · historias 1 → 2 · públicos 5/5 ✅ · páginas 44 → 48 · huérfanas 0 ·
   enlaces rotos 0 · enlaces internos por ficha 5,1 → 5,2 · fichas sin imagen para compartir 0.
 - INFLESZ: 9-12 82,4 → 81,8 · adolescentes 79,5 → 79,1 · adultos 78,8 → 78,6. Ninguna en alarma.
 - Lighthouse: fichas nuevas 100/100/96/100 (el 96, solo en local, por el antispam); glosario e Historias 100.
 - Páginas por visita: 1 ⚠️ (sin datos nuevos de audiencia).
 
 **Siguiente**: reto del bote de caramelos (anclaje para 9-12); John Snow como historia; cuento para peques
-(correlación no es causa). Al fusionar la PR #19, ejecutar `npm run og` para las dos fichas que trae.
+(correlación no es causa).
+
+Miguel aprobó las PR #19 y #20; se fusionaron juntas, se combinaron diario y KPIs y se generaron las imágenes
+para compartir de las dos fichas de la #19.
+## 2026-12-01 (martes, 6.ª) · Falsa equivalencia, cuento de la nutria Lupe y buscador con sinónimos
+
+**Hecho**
+- **Nueva falacia: «Falsa equivalencia»** (9-12, adolescentes y adultos): Iker compara olvidar los deberes con
+  copiar en un examen, dos faltas leves frente a veinte duras, las galletas «con fruta» que «son como una manzana» y
+  el vídeo de redes frente a la dentista sobre el limón. Caja: comparar no es malo; diferencia con la falsa analogía
+  y con el «y tú más»; el «equilibrio falso» en los medios (debate inventado con la Tierra plana y el estudio de
+  Boykoff y Boykoff 2004 sobre la prensa de EE. UU. y el calentamiento global); y no gritar «¡falsa equivalencia!» a
+  la ligera. Reto «la balanza». Rigor: VISTO BUENO con correcciones (datos exactos del estudio: 636 artículos de
+  cuatro periódicos, 1988-2002, más de la mitad con espacio parecido a dos posturas; fuentes SEP, Govier 2010 y
+  Boykoff comprobadas). Lector escéptico: apta con cambios (fuera la pareja zumo/refresco, que en realidad se
+  parecen en azúcar; falsa analogía y *tu quoque* mejor separadas). Pedagógico: apta, INFLESZ 82,6, ~1.160 palabras.
+  Enlazada desde «Tu quoque» y «Falso dilema».
+- **Nuevo cuento para peques (4-8): «La nutria Lupe y el columpio rojo»** (apelación a la emoción: la pena dice que
+  alguien está triste, no de quién es el turno). Primero el abrazo, después las razones; al final Lupe da una
+  razón… a favor de Teo. ~550 palabras. Rigor y lector escéptico: apto con cambios (frenar antes de bajarse, contar
+  desde el banco, nadie empuja, la broma es sobre la regla absurda y no sobre el llanto, frase de crianza
+  suavizada). Pedagógico: apta, INFLESZ 92,9 (la abuela pasa a ser nutria, como su nieta). Enlazado desde
+  «Apelación a la emoción».
+- **Buscador más listo**: entiende sinónimos (lógica → argumento, profesor → docente y clase, trampa → falacia,
+  publicidad ↔ anuncio, juego → reto y acertijo…) y busca también por público («adolescentes», «niños», «docentes»).
+  QA: sin errores, Lighthouse 100 en todo.
+- Arreglo pequeño: la **guía didáctica de cuentos** incluye el séptimo cuento, y se quitan las frases que contaban
+  los cuentos con un número ya falso («los otros cuatro», «los cinco cuentos»).
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde (200) con la versión de la PR #18.
+
+**KPIs antes → después**
+- Fichas 27 → 29 · falacias 12 → 13 · cuentos 6 → 7 · peques 6 → 7 · públicos 5/5 ✅ · páginas 44 → 46 ·
+  huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,1 → 5,2.
+- INFLESZ: peques 93,4 → 93,1 · adolescentes 79,5 → 79,7 · adultos 78,8 → 79,0. Ninguna en alarma.
+- Lighthouse: fichas nuevas 100/100/96/100 (el 96, solo en local, por el antispam); buscador 100 en todo.
+- Páginas por visita: 1 ⚠️ (sin datos nuevos de audiencia).
+
+**Siguiente**: sesgo de disponibilidad; reto del bote de caramelos (anclaje para 9-12); glosario «patrón» y «azar».
 ## 2026-12-01 (martes, 5.ª) · Falacia del francotirador, guía con el sexto cuento y la 404 fuera de buscadores
 
 **Hecho**
