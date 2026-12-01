@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Auditoría Lighthouse (rendimiento, accesibilidad, buenas prácticas, SEO) de varias páginas.
-# Uso: npm run build && bash scripts/lighthouse.sh
+# Uso: npm run build && npm run lighthouse [-- /ruta/ /otra-ruta/]
 # Necesita Google Chrome o Chromium. Si no hay navegador, avisa y termina sin error.
 set -u
 CHROME="${CHROME_PATH:-$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)}"
@@ -13,8 +13,19 @@ PID=$!
 trap 'kill $PID 2>/dev/null' EXIT
 sleep 2
 
-# Portada, un listado y la primera ficha de cada sección
-PAGINAS="/ /empieza/ /falacias/ /para/9-12/ /falacias/causa-falsa/ $(for D in src/content/*/; do ls "$D"*.md 2>/dev/null | head -1; done | sed -E 's#src/content/([^/]+)/([^/]+)\.md#/\1/\2/#')"
+# Qué páginas se miden:
+# - Si se pasan rutas como argumento (npm run lighthouse -- /glosario/ /cuentos/x/), solo esas.
+# - Si no: portada, algunos listados, la primera ficha de cada sección y, además, las fichas nuevas o
+#   cambiadas en esta rama respecto a main (así cada revisión mide lo que ha tocado).
+if [ "$#" -gt 0 ]; then
+  PAGINAS="$*"
+else
+  BASE="/ /empieza/ /falacias/ /para/9-12/ /glosario/ /falacias/causa-falsa/"
+  PRIMERAS="$(for D in src/content/*/; do ls "$D"*.md 2>/dev/null | head -1; done)"
+  CAMBIADAS="$( { git diff --name-only origin/main -- src/content 2>/dev/null; git ls-files --others --exclude-standard -- src/content 2>/dev/null; } | grep '\.md$' )"
+  FICHAS="$(printf '%s\n%s\n' "$PRIMERAS" "$CAMBIADAS" | grep -v '^$' | sed -E 's#src/content/([^/]+)/([^/]+)\.md#/\1/\2/#')"
+  PAGINAS="$(printf '%s\n' $BASE $FICHAS | awk '!visto[$0]++')"
+fi
 echo "| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO |"
 echo "|---|---|---|---|---|"
 for P in $PAGINAS; do

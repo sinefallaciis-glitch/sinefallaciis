@@ -51,6 +51,9 @@ Tu profe puede saber muchísimo de ecuaciones, y en mates haces bien en fiarte d
 los perros sabe lo que haya leído, como cualquiera. Para eso hay que preguntar a quienes estudian la
 vista de los animales (y, por cierto, han comprobado que los perros sí distinguen algunos colores).
 
+Con peques se puede hablar de esto con el cuento [El ruiseñor Tino y la pipa de girasol](/cuentos/el-ruisenor-tino-y-la-pipa/):
+el mejor cantante del bosque no es quien más sabe de plantar.
+
 ## Cómo detectarla
 
 Hazte estas preguntas:
