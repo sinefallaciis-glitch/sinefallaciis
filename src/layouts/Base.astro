@@ -11,6 +11,13 @@ interface Props {
 const { titulo, descripcion = 'Herramientas para pensar mejor: falacias, sesgos, historias, libros y cuentos sobre pensamiento crítico.' } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} · Sine Fallaciis` : 'Sine Fallaciis · Pensamiento crítico';
 const ruta = Astro.url.pathname;
+// Imagen para compartir en redes: la de la sección (public/og/<sección>.png) o la general.
+// Se generan con `npm run og`.
+const partes = ruta.split('/').filter(Boolean);
+const seccion = secciones.find((s) => s.id === partes[0]);
+const imagenOg = new URL(`/og/${seccion ? seccion.id : 'sine-fallaciis'}.png`, Astro.site);
+const altOg = seccion ? `${seccion.nombre} · Sine Fallaciis` : 'Sine Fallaciis · Pensamiento crítico para todas las edades';
+const esFicha = Boolean(seccion) && partes.length >= 2;
 ---
 
 <!doctype html>
@@ -25,8 +32,15 @@ const ruta = Astro.url.pathname;
     <link rel="canonical" href={new URL(ruta, Astro.site)} />
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descripcion} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={esFicha ? 'article' : 'website'} />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Sine Fallaciis" />
+    <meta property="og:url" content={new URL(ruta, Astro.site)} />
+    <meta property="og:image" content={imagenOg} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={altOg} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <header class="cabecera">

@@ -10,6 +10,13 @@ type Termino = { id: string; termino: string; definicion: string; ejemplo: strin
 
 const terminos: Termino[] = [
   {
+    id: 'anecdota',
+    termino: 'Anécdota',
+    definicion: 'Un caso concreto que alguien cuenta porque le pasó a él o a alguien que conoce. Sirve para ilustrar una idea, pero un solo caso no basta para sacar una regla general.',
+    ejemplo: '«Mi primo aprobó Mates sin estudiar, así que estudiar no hace falta». Es una anécdota: no dice nada de cuántos lo intentaron sin estudiar y suspendieron.',
+    mas: ['falacias/generalizacion-apresurada', 'sesgos/sesgo-del-superviviente'],
+  },
+  {
     id: 'argumento',
     termino: 'Argumento',
     definicion: 'Una o varias razones que se dan para apoyar una idea. No es lo mismo que una pelea: es explicar por qué piensas algo.',
@@ -120,6 +127,13 @@ const terminos: Termino[] = [
     mas: ['cuentos/el-bocadillo-de-la-osa-olga'],
   },
   {
+    id: 'razonamiento-circular',
+    termino: 'Razonamiento circular',
+    definicion: 'Un argumento que da como razón lo mismo que quiere demostrar, dicho con otras palabras. Parece que avanza, pero vuelve al punto de partida.',
+    ejemplo: '«Este libro es el más divertido porque ningún otro libro es tan divertido». La razón y la conclusión dicen lo mismo.',
+    mas: ['falacias/peticion-de-principio'],
+  },
+  {
     id: 'refutar',
     termino: 'Refutar',
     definicion: 'Demostrar con razones o pruebas que una idea o un argumento es incorrecto. Se refuta lo que alguien dice, no a la persona.',
@@ -131,7 +145,7 @@ const terminos: Termino[] = [
     termino: 'Sesgo cognitivo',
     definicion: 'Una tendencia de la mente a equivocarse una y otra vez en la misma dirección, normalmente sin darnos cuenta. Nos pasa a todos.',
     ejemplo: 'Si crees que tu equipo es el mejor, te fijas más en sus victorias y te olvidas de sus derrotas.',
-    mas: ['sesgos/sesgo-de-confirmacion', 'libros/pensar-rapido-pensar-despacio'],
+    mas: ['sesgos/sesgo-de-confirmacion', 'sesgos/efecto-anclaje', 'libros/pensar-rapido-pensar-despacio'],
   },
 ];
 

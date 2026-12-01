@@ -22,13 +22,15 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
 - Más cuentos para peques (ya hay 6): correlación no es causa con otro ejemplo.
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
-- Imagen para compartir en redes (Open Graph) por sección.
-- Glosario: añadir términos nuevos (anécdota, ensayo controlado, placebo, razonamiento circular) y enlazarlos desde las fichas nuevas al escribirlas.
-- Más sesgos: anclaje, disponibilidad, efecto Dunning-Kruger (con sus matices), efecto halo, falacia del coste hundido.
+- Imagen para compartir por ficha (con su título), si las de sección se quedan cortas. La 404 declara `og:url` y canónica `/404/`: quitarlas en esa página.
+- Glosario: añadir términos nuevos (ensayo controlado, placebo, mediana, ancla) y enlazarlos desde las fichas nuevas al escribirlas.
+- Más sesgos (ya hay 3): disponibilidad, efecto Dunning-Kruger (con sus matices), efecto halo, falacia del coste hundido.
 - Más historias: John Snow y el cólera, el efecto placebo, la talidomida y los ensayos clínicos, el engaño del hombre de Piltdown.
 
 - KPI de fichas huérfanas: solo cuenta enlaces desde otras fichas, no desde «Empieza aquí» ni `/para/` (está bien así: obliga a enlazar entre fichas).
 - Cuento para peques sobre la apelación a la emoción (pedir con pena vs. dar una razón).
+
+- Cuento o reto para 9-12 sobre el anclaje («¿cuántos caramelos hay en el bote?»), para que el sesgo llegue también a ese público.
 
 ## P3
 - Segunda tanda de «Detectives de falacias»: ya hay falacias suficientes (autoridad, *ad populum*, causa falsa, generalización).
