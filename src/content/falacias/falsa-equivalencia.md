@@ -92,7 +92,7 @@ esquiva una crítica señalando al que critica: «tú también lo haces, así qu
 equivalencia aparece cuando se añade «y es lo mismo»: aunque los dos hayan hecho algo mal, puede que no
 sea igual de grave.
 
-**El equilibrio falso.** A veces un programa o un artículo da el mismo tiempo a dos posturas para parecer
+**El [equilibrio falso](/glosario/#equilibrio-falso).** A veces un programa o un artículo da el mismo tiempo a dos posturas para parecer
 justo. Eso está bien cuando las dos tienen apoyo parecido. Pero si en un lado hay muchísimas pruebas y en
 el otro casi ninguna, darles el mismo espacio hace creer que el asunto está «a medias». Imagina un debate
 de televisión con una astrónoma y una persona que dice que la Tierra es plana, cinco minutos cada una,

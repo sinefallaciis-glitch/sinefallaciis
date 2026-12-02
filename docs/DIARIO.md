@@ -2,6 +2,45 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-02 (miércoles, 3.ª) · Falacia «pregunta compleja», «Hombre de paja» ampliado y rutas al día
+
+**Hecho**
+- **Nueva falacia: «Pregunta compleja»** (9-12, adolescentes y adultos): preguntas que esconden algo no
+  demostrado («¿Ya has dejado de comerte las uñas?»). Ejemplos: los juguetes en el salón, una encuesta de zumos
+  sin opción «no me gusta», el comentario «¿cuánto te han pagado…?» y un debate de clase sobre los deberes. Cómo
+  responder con frases naturales, caja con matices (presuposiciones normales, primas: petición de principio,
+  falso dilema, hombre de paja; el «¡contesta sí o no!») y el experimento de Loftus y Palmer (1974). Reto
+  «desarma la pregunta». ~990 palabras. Rigor: VISTO BUENO con corrección (los cristales rotos son de una
+  segunda prueba con «se estrellaron», «golpearon» o sin pregunta; Aristóteles citado por capítulos). Lector
+  escéptico: apta con cambios (responder a un padre sin replicar, encuesta y eslogan creíbles, distinguir
+  «¿es un vídeo patrocinado?» de la pregunta cargada). Pedagógico: apta con retoques, INFLESZ 85,4. QA: OK. A petición de Miguel, el reto final pasa a ser
+  «¿trampa o pregunta normal?»: avisa de que hay preguntas normales, da la regla, pone cada pregunta en una
+  escena y trae soluciones desplegables.
+- **«Hombre de paja» ampliado** (de ~300 a ~1.040 palabras; ahora también para 9-12): cuatro formas de
+  fabricar el muñeco (exagerar, quitar condiciones, elegir al peor defensor, inventar una postura), cinco
+  ejemplos cotidianos (pantallas, trabajo en grupo, reseña de un móvil, titular que pierde la condición,
+  anuncio), cómo no hacerlo tú (reglas de Rapoport según Dennett) y matices. Fuentes nuevas: Talisse y Aikin
+  (2006), Aikin y Casey (2011), Dennett (2013). Rigor: VISTO BUENO (Rapoport descrito con exactitud). Lector
+  escéptico: apta con cambios (el ejemplo de clase ya no acusa a un niño de vago; el titular del zumo ahora tiene
+  quien ataca la frase deformada y no deja la idea de «zumo = fruta»). Pedagógico: apta, INFLESZ 82,2. Misma URL.
+- **Mejora de la web: rutas de «Empieza aquí» al día.** 9-12: «El bote de caramelos» en lugar de «El caballo
+  Hans» (que sigue en adultos y docentes). Adolescentes: «Pregunta compleja» en lugar de «Sesgo de
+  confirmación» (sigue en adultos). Docentes: «El bote de caramelos» como quinta parada (experimento de clase).
+- Arreglo pequeño: **glosario con «Equilibrio falso» y «Presuposición»**, enlazados desde «Falsa equivalencia»
+  y «Pregunta compleja». «Petición de principio» enlaza ya a la ficha nueva.
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde con la versión de la PR #22.
+
+**KPIs antes → después**
+- Fichas 33 → 34 · falacias 13 → 14 · 9-12 16 → 18 · adolescentes 21 → 22 · adultos 22 → 23 · públicos 5/5 ✅ ·
+  páginas 50 → 51 · huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,2 → 5,3 · palabras medias
+  811 → 840.
+- INFLESZ: 9-12 82,3 → 82,4 · adolescentes 79,4 → 79,7 · adultos 78,8 → 79,2. Ninguna en alarma.
+- Lighthouse: todo 100 salvo «buenas prácticas» 96 en fichas (solo en local, por el antispam).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️.
+
+**Siguiente**: ampliar *Ad hominem* (la siguiente de las fichas de 1 minuto); John Snow como historia; otro
+cuento para peques (falso dilema).
+
 ## 2026-12-02 (miércoles, 2.ª) · Reto «El bote de caramelos», tiempo de lectura y datos para buscadores
 
 **Hecho**
