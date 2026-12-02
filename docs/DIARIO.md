@@ -13,7 +13,9 @@ Registro de cada revisión. Lo más reciente, arriba.
   «desarma la pregunta». ~990 palabras. Rigor: VISTO BUENO con corrección (los cristales rotos son de una
   segunda prueba con «se estrellaron», «golpearon» o sin pregunta; Aristóteles citado por capítulos). Lector
   escéptico: apta con cambios (responder a un padre sin replicar, encuesta y eslogan creíbles, distinguir
-  «¿es un vídeo patrocinado?» de la pregunta cargada). Pedagógico: apta con retoques, INFLESZ 85,4. QA: OK.
+  «¿es un vídeo patrocinado?» de la pregunta cargada). Pedagógico: apta con retoques, INFLESZ 85,4. QA: OK. A petición de Miguel, el reto final pasa a ser
+  «¿trampa o pregunta normal?»: avisa de que hay preguntas normales, da la regla, pone cada pregunta en una
+  escena y trae soluciones desplegables.
 - **«Hombre de paja» ampliado** (de ~300 a ~1.040 palabras; ahora también para 9-12): cuatro formas de
   fabricar el muñeco (exagerar, quitar condiciones, elegir al peor defensor, inventar una postura), cinco
   ejemplos cotidianos (pantallas, trabajo en grupo, reseña de un móvil, titular que pierde la condición,

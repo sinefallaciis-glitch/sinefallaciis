@@ -110,15 +110,36 @@ una pregunta compleja, pero muestra lo mismo: **lo que va dentro de la pregunta 
 
 ## Para pensar
 
-**Reto «desarma la pregunta»:** para cada pregunta, escribe (1) qué da por hecho, (2) si eso está
-demostrado o no, y (3) cómo responderías sin caer en la trampa.
+**Reto «¿trampa o pregunta normal?»:** no todas estas preguntas son tramposas; alguna es de lo más
+normal. La regla: una pregunta es **trampa** si da por hecho algo que no es verdad o que nadie ha
+demostrado; es **normal** si lo que da por hecho ya lo sabéis los dos. Para cada una, busca qué da por
+hecho y decide. Si es una trampa, ¿cómo responderías sin caer en ella?
 
-1. «¿Por qué siempre llegas tarde?»
-2. «¿Cuántas horas al día pierdes con el móvil?»
-3. «¿Qué te ha parecido lo mejor del campamento?»
-4. «¿Sigues copiando los deberes de tu amigo?»
+1. Tu prima vuelve del campamento y te dice que se lo ha pasado genial. Le preguntas: «¿Qué es lo que
+   más te ha gustado?».
+2. En el recreo, un compañero te suelta delante de todos: «¿Sigues copiando los deberes de tu amigo?».
+   Tú nunca has copiado.
+3. Llegas diez minutos tarde al parque, la primera vez en meses. Tu amigo te recibe con: «¿Por qué
+   siempre llegas tarde?».
+4. Tu tía, que te ve poco, te pregunta: «¿Cuántas horas al día pierdes con el móvil?».
 
-Pista: no todas son igual de tramposas. ¿Alguna es normal si los dos ya sabéis lo que da por hecho?
-¿Cómo reescribirías las demás para que fueran justas?
+<details><summary>Ver las soluciones</summary>
+
+1. **Pregunta normal.** Da por hecho que algo le gustó, y ella misma acaba de decirlo. No hay trampa:
+   es una forma amable de pedirle que te lo cuente.
+2. **Trampa**, como la de las uñas. Da por hecho que antes copiabas. Si dices «sí», reconoces que copias;
+   si dices «no», que antes copiabas. Mejor: «¿Cómo que "sigo"? Yo nunca he copiado». Una pregunta
+   justa sería «¿Los deberes los haces tú solo?».
+3. **Trampa, escondida en «siempre».** Hoy sí has llegado tarde, pero la pregunta da por hecho que te
+   pasa siempre. Puedes decir: «Hoy he llegado tarde, vale. Pero ¿siempre? Si es la primera vez en
+   meses». Pregunta justa: «Hoy has llegado tarde, ¿ha pasado algo?».
+4. **Trampa, escondida en «pierdes».** Da por hecho que todo ese tiempo está perdido. Puedes responder:
+   «Lo uso un rato, pero no todo es perder el tiempo: también hablo con los abuelos o busco cosas del
+   cole». Pregunta justa: «¿Cuántas horas al día usas el móvil?».
+
+</details>
+
+Ahora inventa tú dos preguntas: una normal y otra con trampa. Pásaselas a alguien. ¿Distingue cuál es
+cuál?
 
 ¿Quieres practicar más? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).
