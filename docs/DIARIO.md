@@ -2,6 +2,42 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-02 (miércoles, 7.ª) · Historia «John Snow y la fuente de Broad Street» y recuadro «Palabras de esta ficha»
+
+**Hecho**
+- **Nueva historia: «John Snow y la fuente de Broad Street»** (9-12, adolescentes y adultos; ~950 palabras).
+  El brote de cólera de Londres en 1854: la teoría del «mal aire», los casos que no encajaban (la cervecería,
+  el asilo con pozo propio, la señora de Hampstead que pedía agua de esa bomba), por qué quitar la manivela no
+  demostró nada por sí solo (el brote ya bajaba: enlaza con *causa falsa*), la comparación de las dos compañías
+  de agua como «experimento natural» y Henry Whitehead, el escéptico que cambió de opinión. Termina con «Qué nos
+  enseña» y una actividad («¿quien se sienta en primera fila saca mejores notas?»). Fuentes: Snow (1855), Brody
+  et al. (2000, *The Lancet*), Vinten-Johansen et al. (2003), UCLA y OMS. Rigor: VISTO BUENO con correcciones
+  (la señora de Hampstead no había vivido en Broad Street; la cifra de 8-9 veces vale para las siete primeras
+  semanas; el pozo negro estaba a menos de un metro). Lector escéptico: apta con cambios (actividad del desayuno
+  sustituida para no señalar a familias; matiz sobre la cerveza; frase tranquilizadora: hoy el cólera se trata
+  y el agua del grifo se analiza). Pedagógico: apta con retoques, INFLESZ 78,2. QA: OK.
+- **Mejora de la web: recuadro «Palabras de esta ficha».** Al final de cada ficha (no en los cuentos) salen,
+  como botones, las palabras del glosario que aparecen en el texto (hasta 6), con enlace a su explicación. Se
+  detectan solas: al añadir un término al glosario, aparece en todas las fichas que lo usan. Las palabras con
+  otro significado corriente («fuente» de agua, «muestra» del verbo mostrar, «prueba» del verbo probar) solo
+  cuentan en formas sin ambigüedad. La lista de términos pasa a `src/data/glosario.ts`; la página /glosario/
+  queda idéntica. Sale en 27 páginas. QA: OK (25 pruebas de detección, contraste 5,9:1, botones de 41 px, no
+  sale al imprimir).
+- Arreglo pequeño: quitadas las líneas «Usad la opción Imprimir del navegador…» de la guía de cuentos y de «Tres
+  preguntas antes de compartir» (el botón «Imprimir esta ficha» ya lo cubre). «Causa falsa» enlaza a la
+  historia nueva (salía huérfana).
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde con la versión de la PR #26.
+
+**KPIs antes → después**
+- Fichas 37 → 38 · historias 2 → 3 · 9-12 21 → 22 · adolescentes 23 → 24 · adultos 24 → 25 · públicos 5/5 ✅ ·
+  páginas 54 → 55 · huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,5 · palabras medias 951 → 950.
+- INFLESZ: 9-12 83,4 → 83,1 · adolescentes 81,3 → 81,1 · adultos 80,7 → 80,6. Ninguna en alarma.
+- Lighthouse: todo 100 salvo «buenas prácticas» 96 en fichas (solo en local, por el antispam).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (sin datos nuevos).
+
+**Siguiente**: apelación a la ignorancia; otro cuento para peques (apelación a la emoción o carga de la
+prueba); añadir al glosario «experimento natural» y «brote».
+
 ## 2026-12-02 (miércoles, 6.ª) · Cuento «Las piedras del mapache Toni», «Sesgo de confirmación» ampliado y botón «Imprimir»
 
 **Hecho**

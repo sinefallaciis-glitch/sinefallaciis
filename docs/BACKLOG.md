@@ -12,7 +12,6 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Peques sigue siendo el público con menos fichas (10)**: otro cuento (apelación a la emoción o carga de la prueba).
 
 ## P2
-- Quitar las líneas «Usad la opción Imprimir del navegador…» de la guía de cuentos y de «Tres preguntas antes de compartir»: el botón «Imprimir esta ficha» ya lo cubre.
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
 - «Sesgo de confirmación» (ampliado) en la futura guía didáctica de 9-12.
 - Valorar «Tu quoque» en la ruta de adolescentes de «Empieza aquí» y «Petición de principio» en alguna.
@@ -27,7 +26,11 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, placebo, mediana, ancla) y enlazarlos desde las fichas nuevas al escribirlas.
 - Más sesgos (ya hay 4): efecto Dunning-Kruger (con sus matices), efecto halo, falacia del coste hundido.
-- **Más historias (solo hay 2)**: John Snow y el cólera, el efecto placebo, la talidomida y los ensayos clínicos.
+- **Más historias (hay 3)**: el efecto placebo, la talidomida y los ensayos clínicos.
+- Glosario: añadir «experimento natural» y «brote» (salen en la historia de John Snow); el recuadro «Palabras de esta ficha» los mostrará solo.
+- Recuadro «Palabras de esta ficha»: si se ve poco útil en falacias (casi todas muestran «Falacia» y «Argumento»), valorar ocultar los términos que salen en más de la mitad de las fichas.
+- Historia de John Snow (~950 palabras) supera un poco las 900 de la guía para 9-12: si se lee poco en esa edad, recortar «Qué pasó después».
+- Ruta de 9-12 o adultos de «Empieza aquí»: valorar «John Snow» (comparar grupos).
 
 - KPI de fichas huérfanas: solo cuenta enlaces desde otras fichas, no desde «Empieza aquí» ni `/para/` (está bien así: obliga a enlazar entre fichas).
 

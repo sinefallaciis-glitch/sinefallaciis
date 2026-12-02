@@ -130,6 +130,17 @@ main { padding: 2.5rem 0 4rem; }
 .comentario .estado { font-family: var(--sans); font-size: 0.95rem; min-height: 1.4em; }
 .oculto { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
+/* Recuadro «Palabras de esta ficha» (enlaces al glosario) */
+.palabras-glosario { margin-top: 2rem; padding: 1rem 1.25rem; border: 1px solid var(--linea); border-radius: 10px; }
+.palabras-glosario h2 { margin: 0; font-size: 1.1rem; }
+.palabras-glosario .meta { margin: 0.3rem 0 0.6rem; }
+.palabras-glosario ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; font-family: var(--sans); }
+.palabras-glosario a {
+  display: inline-block; padding: 0.45rem 0.8rem; min-height: 1.5rem; border: 1px solid #b9ae98; border-radius: 99px;
+  text-decoration: none; font-size: 0.95rem; background: #fffdf9;
+}
+.palabras-glosario a:hover { border-color: var(--acento); }
+
 /* Bloque «Sigue pensando» (fichas relacionadas) al pie de cada ficha */
 .relacionadas { margin-top: 2.5rem; }
 .relacionadas h2 { margin-bottom: 0; }
