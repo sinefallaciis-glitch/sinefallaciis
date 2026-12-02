@@ -84,7 +84,7 @@ corazón mueve la sangre como una bomba mueve el agua». Una comparación es bue
 **en lo que importa** para lo que queremos explicar. Una pista: busca las diferencias. Si las hay, pregúntate
 si cambian la conclusión.
 
-**Primas cercanas.** La falsa equivalencia está muy cerca de la *falsa analogía*. En la falsa analogía,
+**Primas cercanas.** La falsa equivalencia está muy cerca de la *falsa [analogía](/glosario/#analogia)*. En la falsa analogía,
 como dos cosas se parecen, se pasa una conclusión de una a otra («el coche y el caballo sirven para
 viajar; si el coche necesita gasolina, el caballo también»). En la falsa equivalencia se dice que las dos cosas **valen lo mismo** o son **igual de
 graves**. Y se mezcla a menudo con el [tu quoque](/falacias/tu-quoque/), el «y tú más». El tu quoque

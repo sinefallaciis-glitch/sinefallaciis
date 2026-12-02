@@ -20,7 +20,7 @@ Para saber si algo pasa mucho o poco, casi nunca miramos datos. Hacemos algo má
 ejemplos en la memoria. Si salen muchos y deprisa, concluimos que es frecuente. Si cuesta encontrarlos,
 pensamos que es raro.
 
-Ese atajo se llama **heurística de disponibilidad**. Lo describieron Tversky y Kahneman (1973). Funciona
+Ese atajo se llama **[heurística](/glosario/#heuristica) de disponibilidad**. Lo describieron Tversky y Kahneman (1973). Funciona
 bastante bien, porque lo que pasa a menudo suele ser fácil de recordar. El problema es que a la memoria
 también llega con facilidad lo **reciente, lo llamativo y lo que nos han repetido**. Y eso no siempre es
 lo frecuente. Cuando el atajo falla, tenemos un [sesgo cognitivo](/glosario/#sesgo-cognitivo): el sesgo

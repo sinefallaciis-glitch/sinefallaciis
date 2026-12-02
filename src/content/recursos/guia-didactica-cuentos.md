@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: siete cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los siete cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: ocho cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los ocho cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -14,10 +14,10 @@ fuentes:
 <p class="no-imprimir"><em>Usad la opción «Imprimir» del navegador (Ctrl+P o Cmd+P): se imprimirá solo
 la guía, sin menús.</em></p>
 
-Esta guía sirve para leer los siete cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+Esta guía sirve para leer los ocho cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
 casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
-contar en vez de repetir, preguntar a quien sabe de verdad del tema, o dar razones en vez de pedir solo
-con pena.
+contar en vez de repetir, preguntar a quien sabe de verdad del tema, dar razones en vez de pedir solo
+con pena, o comprobar qué nos dijeron de verdad antes de enfadarnos.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -38,6 +38,7 @@ otro.
 | [Los dos tarros de la rana Rita](/cuentos/los-dos-tarros-de-la-rana-rita/) | Que lo digan muchos no lo hace verdad | ¿Lo contamos? | 20-25 min |
 | [El ruiseñor Tino y la pipa de girasol](/cuentos/el-ruisenor-tino-y-la-pipa/) | Saber mucho de una cosa no es saber de todo | ¿Sabe de esto? | 20-25 min |
 | [La nutria Lupe y el columpio rojo](/cuentos/la-nutria-lupe-y-el-columpio/) | Las lágrimas dicen que alguien está triste, no quién tiene razón | ¿Y por qué? | 20-25 min |
+| [El pingüino Pepe y las palabras exactas](/cuentos/el-pinguino-pepe-y-las-palabras-exactas/) | Lo que entendemos puede ser más grande que lo que nos dijeron | ¿Ha dicho eso o ha dicho otra cosa? | 20-25 min |
 
 ## 1. El misterio del bocadillo de la osa Olga
 
@@ -226,6 +227,36 @@ Sentir pena está bien; lo que buscamos es añadir una razón.
   Contad juntos veinte idas y vueltas de un columpio imaginario, como Lupe y Teo.
 - **7-8 años:** por parejas, que inventen dos razones para lo mismo y digan cuál ayuda más a decidir, y por qué.
   Una buena razón no garantiza un sí: ayuda a decidir, nada más.
+
+## 8. El pingüino Pepe y las palabras exactas
+
+**La idea, para el adulto:** Jacinta dice «hoy no me apetece jugar al pilla-pilla, prefiero pintar». Pepe, dolido,
+lo cuenta tres veces y la frase crece cada vez: pierde el «hoy» y el «pilla-pilla» y acaba en «ya no es mi
+amiga». Se enfada con esa versión. La elefanta
+Ema primero entiende cómo se siente y luego le propone preguntar a Jacinta y repasar sus palabras una a una. Al final, Pepe se disculpa y es él quien pregunta: «¿Has dicho “a lo mejor” o
+“seguro”?».
+
+**Antes de leer:** «Si un amigo te dice "hoy no", ¿quiere decir "nunca"?».
+
+**Durante:**
+- Cuando Pepe se lo cuenta a Kiko, a Marta y a Ema: «¿Lo cuenta igual cada vez? ¿Qué palabra ha cambiado?».
+- Cuando Ema dice «¿Se lo preguntamos?»: «¿Qué crees que dirá Jacinta?».
+
+**Después:**
+1. ¿Qué dijo Jacinta de verdad? ¿Qué entendió Pepe?
+2. ¿Qué hizo Pepe cuando supo lo que Jacinta había dicho?
+3. Al final, ¿por qué pregunta Pepe si ha dicho «a lo mejor» o «seguro»?
+
+**Actividad: ¿es eso lo que has dicho?** Por parejas, uno dice una frase corta sobre sí mismo («hoy prefiero
+dibujar que correr»). El otro la repite con sus palabras y el primero responde «sí, es eso» o «no, he dicho
+otra cosa». Si cambia, buscad juntos la palabra que se ha colado («nunca», «nada», «siempre»).
+
+Las frases son sobre gustos o planes («prefiero dibujar», «hoy no tengo hambre»), nunca sobre un compañero ni
+sobre algo que alguien dijo de verdad en clase.
+
+- **4-5 años:** el adulto dice la frase y la repite mal a propósito, con una palabra grande («¡dices que no te
+  gusta NADA!»); los peques le corrigen.
+- **7-8 años:** que escriban una frase y su versión «hinchada», y expliquen qué palabra la cambia.
 
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
