@@ -144,3 +144,19 @@ main { padding: 2.5rem 0 4rem; }
   .ficha th, .ficha td { min-width: 9rem; }
 }
 .ver-todo { font-family: var(--sans); margin-top: 0.5rem; }
+
+/* Filtro por edad en los listados de sección */
+.filtro-edad { margin: 1.5rem 0 1rem; }
+.filtro-titulo { margin: 0 0 0.5rem; font-weight: 600; }
+.filtro-botones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filtro-botones button {
+  font: inherit; font-family: var(--sans); font-size: 0.95rem; padding: 0.45rem 0.9rem; min-height: 44px;
+  border: 1px solid #8f8576; border-radius: 999px; background: transparent; color: var(--tinta); cursor: pointer;
+}
+.filtro-botones button:hover { border-color: var(--acento); }
+.filtro-botones button[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: var(--papel); }
+.filtro-botones button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.filtro-estado { margin: 0.5rem 0 0; color: var(--tinta-suave); font-size: 0.95rem; min-height: 1.2em; }
+.tarjeta .tarjeta-para { margin-top: 0.6rem; font-size: 0.85rem; color: var(--tinta-suave); }
+.rejilla li[hidden] { display: none; }
+@media print { .filtro-edad { display: none; } }

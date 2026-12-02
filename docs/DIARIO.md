@@ -2,6 +2,49 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-02 (miércoles, 4.ª) · Cuento «La pelota de Carola», *Ad hominem* ampliado y edades en los listados
+
+**Hecho**
+- **Nuevo cuento para peques: «La pelota de Carola y la torre de Tomás»** (falso dilema, ~525 palabras). La
+  cebra Carola quiere pelota y el hipopótamo Tomás, torre: «o lo mío, o no juego». La caracola Sole solo
+  pregunta cuántos juegos caben en una pelota y unos bloques, y ellos encuentran bolos, portería y una torre con
+  cucurucho; al final Tomás cambia su «o… o…» por muchos «o». Caja para adultos (a veces sí hay solo dos
+  opciones) y sección 9 en la guía didáctica. Rigor: VISTO BUENO con corrección («pata», no «pezuña», en una
+  cebra). Lector escéptico: apto con cambios (los goles se paran con las patas y no con la tripa; sin cuerda en
+  la actividad para 4-5 años; ejemplo de la caja cambiado por uno de cumpleaños; coherencia entre cuento y guía
+  sobre quién tiene cada idea). Pedagógico: apto, INFLESZ 88,2. QA: OK.
+- **«Ad hominem» ampliado** (de ~300 a ~1.110 palabras; ahora también para 9-12): cuatro variantes (ataque
+  directo, circunstancial, *tu quoque* y envenenar el pozo), cinco ejemplos cotidianos (juego de mesa, casco en
+  una tienda de bicis, reunión de trabajo, vídeo de ahorro, anuncio de champú), «prueba del cambio», cómo
+  responder y cómo no hacerlo tú, caja «a veces la persona sí importa» (testigos, intereses, saber del tema,
+  historial) y reto «¿persona o idea?» con soluciones. Fuentes: Walton (1998, 2008), Copi, Cohen y McMahon
+  (2011). Rigor: VISTO BUENO con corrección (el reto de Iker no chocaba con la caja del historial). Lector
+  escéptico: apta con cambios (el amigo del casco ahora sí rechaza el consejo; ejemplos de la compañera y del
+  vídeo de ahorro con rasgos de verdad irrelevantes; respuesta que un niño puede decir a un adulto). Pedagógico:
+  apta, INFLESZ 85,3. Misma URL.
+- **Mejora de la web: edades en los listados.** Cada tarjeta de /falacias/, /cuentos/, /recursos/… dice para
+  quién es («Para: 9-12 · Adolescentes · Adultos»). En las secciones con edades distintas (hoy Cuentos y
+  Recursos) salen botones «¿Para quién?» que filtran; se recuerda en la dirección (`?para=9-12`) y sin
+  JavaScript se ve todo. QA: OK con arreglos (el filtro solo sale donde filtra algo; borde de botones con más
+  contraste).
+- Arreglo pequeño: **«Falso dilema» enlaza al cuento nuevo** como versión para peques.
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde con la versión de la PR #23.
+
+**KPIs antes → después**
+- Fichas 34 → 35 · cuentos 8 → 9 · peques 8 → 9 · 9-12 18 → 19 · educadores 11 → 12 · públicos 5/5 ✅ ·
+  páginas 51 → 52 · huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,3 → 5,4 · palabras medias
+  847 → 883.
+- INFLESZ: peques 92,6 → 92,1 · 9-12 82,6 → 82,7 · adolescentes 79,8 → 80,2 · adultos 79,2 → 79,6. Ninguna en alarma.
+- Lighthouse: todo 100 salvo «buenas prácticas» 96 en fichas (solo en local, por el antispam).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️.
+
+**Visto de paso**: todas las falacias y todos los sesgos tienen los mismos públicos (9-12, adolescentes,
+adultos), así que en esas secciones el filtro no aportaría nada y no se muestra. Si alguna ficha se marca solo
+para adultos o adolescentes, el filtro aparecerá solo.
+
+**Siguiente**: ampliar *Falso dilema* (la siguiente de las fichas de 1 minuto); John Snow como historia; acertijo
+de pregunta compleja en «Detectives».
+
 ## 2026-12-02 (miércoles, 3.ª) · Falacia «pregunta compleja», «Hombre de paja» ampliado y rutas al día
 
 **Hecho**

@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: ocho cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los ocho cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: nueve cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los nueve cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -14,10 +14,11 @@ fuentes:
 <p class="no-imprimir"><em>Usad la opción «Imprimir» del navegador (Ctrl+P o Cmd+P): se imprimirá solo
 la guía, sin menús.</em></p>
 
-Esta guía sirve para leer los ocho cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+Esta guía sirve para leer los nueve cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
 casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
 contar en vez de repetir, preguntar a quien sabe de verdad del tema, dar razones en vez de pedir solo
-con pena, o comprobar qué nos dijeron de verdad antes de enfadarnos.
+con pena, comprobar qué nos dijeron de verdad antes de enfadarnos, o buscar más opciones cuando parece que
+solo hay dos.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -39,6 +40,7 @@ otro.
 | [El ruiseñor Tino y la pipa de girasol](/cuentos/el-ruisenor-tino-y-la-pipa/) | Saber mucho de una cosa no es saber de todo | ¿Sabe de esto? | 20-25 min |
 | [La nutria Lupe y el columpio rojo](/cuentos/la-nutria-lupe-y-el-columpio/) | Las lágrimas dicen que alguien está triste, no quién tiene razón | ¿Y por qué? | 20-25 min |
 | [El pingüino Pepe y las palabras exactas](/cuentos/el-pinguino-pepe-y-las-palabras-exactas/) | Lo que entendemos puede ser más grande que lo que nos dijeron | ¿Ha dicho eso o ha dicho otra cosa? | 20-25 min |
+| [La pelota de Carola y la torre de Tomás](/cuentos/la-pelota-de-carola-y-la-torre-de-tomas/) | Cuando parece que solo hay dos opciones, a menudo hay más | ¿Seguro que solo hay dos? | 20-25 min |
 
 ## 1. El misterio del bocadillo de la osa Olga
 
@@ -258,6 +260,35 @@ sobre algo que alguien dijo de verdad en clase.
   gusta NADA!»); los peques le corrigen.
 - **7-8 años:** que escriban una frase y su versión «hinchada», y expliquen qué palabra la cambia.
 
+## 9. La pelota de Carola y la torre de Tomás
+
+**La idea, para el adulto:** Carola quiere jugar a la pelota y Tomás, hacer una torre. «O lo mío, o no juego»,
+dicen los dos, y acaban sentados sin jugar a nada. La caracola Sole no da la solución: pregunta cuántos juegos se
+pueden hacer con una pelota y unos bloques. Ellos mismos encuentran los bolos, la portería y el cucurucho; Sole
+solo añade repartir el rato. Y cuando se despiden, Tomás empieza un «o esto…» y lo termina con muchos «o».
+
+**Antes de leer:** «Si tú quieres jugar a una cosa y tu amigo a otra, ¿qué se puede hacer?».
+
+**Durante:**
+- Cuando Carola dice «solo hay dos juegos»: «¿Tú crees que solo hay dos? ¿Se te ocurre otro?».
+- Cuando Tomás pone los bloques en fila: «¿A qué crees que se parecen?».
+
+**Después:**
+1. ¿Por qué se sentaron sin jugar a nada? ¿Lo estaban pasando bien?
+2. ¿Cuántos juegos encontraron al final? ¿Quién tuvo cada idea?
+3. Al final, ¿por qué se para Tomás cuando dice «o jugamos a los bolos…»?
+
+**Actividad: ¿solo dos?** Poned encima de la mesa dos objetos sencillos (una caja de cartón y un pañuelo, un cubo y una
+pelota blanda) y contad entre todos cuántos juegos se os ocurren con ellos. Cada idea, una raya en la pizarra,
+como Sole con las antenas. Antes de empezar, que cada uno diga cuántos cree que saldrán.
+
+Todas las ideas cuentan y no se vota cuál es la mejor; si alguna no es segura (lanzar cosas fuertes, subirse
+encima), se cambia entre todos por otra que sí lo sea.
+
+- **4-5 años:** con objetos grandes y blandos, y el adulto haciendo las rayas en voz alta: «¡Ya van cinco!».
+- **7-8 años:** que piensen en una frase de «o esto, o lo otro» de su día («o me sale perfecto, o lo tiro») y
+  busquen una tercera y una cuarta opción.
+
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
 La pregunta de la topo Mía sirve para todo el curso. Escribidla en un cartel. Cuando alguien diga «todo el
@@ -274,6 +305,7 @@ Fijaos en señales como estas:
 - Antes de culpar a alguien, buscan qué ha pasado.
 - Aceptan que se equivocaban con humor, como Ramón o Bruno.
 - Cuando quieren algo, además de pedirlo, dan una razón.
+- Ante un «o esto, o lo otro», buscan una tercera opción.
 
 Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestre, mirad cómo han cambiado.
 
@@ -286,6 +318,7 @@ Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestr
 - [Generalización apresurada](/falacias/generalizacion-apresurada/): la trampa de Bruno y la de quienes culpan al zorro Leo.
 - [Ad hominem](/falacias/ad-hominem/): no escuchar una idea por quién la dice.
 - [Apelación a la emoción](/falacias/apelacion-a-la-emocion/): la pena de Lupe y Teo, y la de muchos anuncios.
+- [Falso dilema](/falacias/falso-dilema/): el «o lo mío, o no juego» de Carola y Tomás, en versión adulta.
 - [Hans, el caballo que sabía contar](/historias/el-caballo-hans/): un caso real de acertar sin saber por qué.
 - [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/) y
   [Detectives de falacias](/recursos/detectives-de-falacias/), para cuando crezcan.
