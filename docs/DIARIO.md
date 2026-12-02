@@ -2,6 +2,37 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-02 (miércoles) · Cuento del pingüino Pepe, rutas de «Empieza aquí» al día y glosario
+
+**Hecho**
+- **Nuevo cuento para peques (4-8): «El pingüino Pepe y las palabras exactas»** (primer paso del hombre de paja:
+  entender algo más grande de lo que se dijo y enfadarse con esa versión). Jacinta dice «hoy no me apetece jugar
+  al pilla-pilla, prefiero pintar»; Pepe lo cuenta tres veces y acaba en «ya no es mi amiga». La elefanta Ema
+  propone preguntárselo a Jacinta y repasar sus palabras una a una; Pepe pide perdón y al final pregunta él solo
+  «¿has dicho "a lo mejor" o "seguro"?». ~580 palabras. Rigor: VISTO BUENO con correcciones (la caja distingue
+  malentendido y falacia; la frase que lo enlaza desde «Hombre de paja» ya no dice «la misma idea»). Lector
+  escéptico: apto con cambios (que se pregunte a Jacinta en vez de depender de una testigo que lo oye todo, que
+  Pepe pida perdón, «a lo mejor» en vez de «igual», Jacinta invita a pintar desde el principio). Pedagógico: apto,
+  INFLESZ de peques 92,6.
+- **«Empieza aquí» al día**: las rutas no incluían las fichas de los últimos días. Peques + Pepe, 9-12 + «Causa
+  falsa», adolescentes + «Falsa equivalencia», adultos + «Sesgo de disponibilidad» (rutas de 6 paradas).
+  Pedagógico: apto con retoques en los textos.
+- **Guía didáctica de cuentos**: sección 8 (Pepe) con la actividad «¿es eso lo que has dicho?»; ahora «ocho
+  cuentos».
+- Arreglo pequeño: **glosario con «Analogía» y «Heurística»**, enlazados desde «Falsa equivalencia» y «Sesgo de
+  disponibilidad».
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde (200) con la versión de la PR #20.
+
+**KPIs antes → después**
+- Fichas 31 → 32 · cuentos 7 → 8 · peques 7 → 8 · educadores 9 → 10 · públicos 5/5 ✅ · páginas 48 → 49 ·
+  huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,3 · fichas sin imagen para compartir 0.
+- INFLESZ: peques 93,1 → 92,6 · adultos 78,7 → 78,8 · educadores 90,9 → 90,7. Ninguna en alarma.
+- Lighthouse: todo 100 salvo «buenas prácticas» 96 en fichas (solo en local, por el antispam).
+- Audiencia: 30 visitas en 7 días, páginas por visita 1 ⚠️ (siguen pareciendo robots).
+
+**Siguiente**: reto del bote de caramelos (anclaje para 9-12); John Snow como historia; falacia «pregunta
+compleja».
+
 ## 2026-12-01 (martes, 7.ª) · Sesgo de disponibilidad, historia del hombre de Piltdown e imágenes por ficha
 
 **Hecho**

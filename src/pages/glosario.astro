@@ -10,6 +10,13 @@ type Termino = { id: string; termino: string; definicion: string; ejemplo: strin
 
 const terminos: Termino[] = [
   {
+    id: 'analogia',
+    termino: 'Analogía',
+    definicion: 'Comparar dos cosas que se parecen en algo para explicar una de ellas o sacar una conclusión. Una analogía es buena si se parecen justo en lo que importa para lo que se quiere decir.',
+    ejemplo: '«El corazón funciona como una bomba de agua» ayuda a entender que empuja la sangre. Pero no sirve para concluir que el corazón se arregla con una llave inglesa.',
+    mas: ['falacias/falsa-equivalencia'],
+  },
+  {
     id: 'anecdota',
     termino: 'Anécdota',
     definicion: 'Un caso concreto que alguien cuenta porque le pasó a él o a alguien que conoce. Sirve para ilustrar una idea, pero un solo caso no basta para sacar una regla general.',
@@ -104,6 +111,13 @@ const terminos: Termino[] = [
     definicion: 'Una afirmación sobre un hecho se puede comprobar, y resulta verdadera o falsa. Una opinión expresa lo que alguien piensa o siente, y otra persona puede pensar distinto.',
     ejemplo: '«El partido terminó 2 a 1» es un hecho. «Fue el partido más emocionante del año» es una opinión.',
     mas: ['cuentos/los-dos-tarros-de-la-rana-rita'],
+  },
+  {
+    id: 'heuristica',
+    termino: 'Heurística',
+    definicion: 'Un atajo mental: una regla rápida que usamos para decidir sin pararnos a pensar despacio. Ahorra tiempo y muchas veces funciona bien, pero en algunos casos nos lleva a equivocarnos sin darnos cuenta.',
+    ejemplo: 'Pensar que algo es frecuente porque te vienen a la cabeza muchos casos es una heurística. Suele funcionar, pero falla si esos casos los recuerdas porque salieron mucho en las noticias.',
+    mas: ['sesgos/sesgo-de-disponibilidad', 'sesgos/efecto-anclaje'],
   },
   {
     id: 'hipotesis',

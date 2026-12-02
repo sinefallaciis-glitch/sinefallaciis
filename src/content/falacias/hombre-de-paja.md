@@ -42,4 +42,4 @@ crítica será mucho más sólida.
 
 </div>
 
-**Relacionadas:** el [ad hominem](/falacias/ad-hominem/) ataca a la persona en vez de a la idea; el [falso dilema](/falacias/falso-dilema/) deja solo dos salidas cuando hay más. Las tres simplifican o desvían la discusión en lugar de afrontar el argumento de verdad. ¿Quieres practicar? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).
+**Relacionadas:** el [ad hominem](/falacias/ad-hominem/) ataca a la persona en vez de a la idea; el [falso dilema](/falacias/falso-dilema/) deja solo dos salidas cuando hay más. Las tres simplifican o desvían la discusión en lugar de afrontar el argumento de verdad. ¿Quieres practicar? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/). Para peques, un cuento sobre el primer paso de este error (entender algo más grande de lo que se dijo): [El pingüino Pepe y las palabras exactas](/cuentos/el-pinguino-pepe-y-las-palabras-exactas/).

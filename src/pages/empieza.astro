@@ -22,6 +22,7 @@ const rutas: Ruta[] = [
       { ficha: 'cuentos/la-encuesta-del-brocoli', porque: 'Preguntar solo a dos amigos no basta para saber qué piensan todos.' },
       { ficha: 'cuentos/los-dos-tarros-de-la-rana-rita', porque: 'Que lo diga todo el mundo no lo hace verdad: mejor contar.' },
       { ficha: 'cuentos/la-morsa-que-nunca-vino', porque: 'Los rumores cambian por el camino: hay que ir a quien lo dijo primero.' },
+      { ficha: 'cuentos/el-pinguino-pepe-y-las-palabras-exactas', porque: 'Una frase pequeña que crece al contarla: ¿qué se dijo de verdad?' },
     ],
   },
   {
@@ -34,6 +35,7 @@ const rutas: Ruta[] = [
       { ficha: 'falacias/falso-dilema', porque: 'Cuando te dicen que solo hay dos opciones… y hay más.' },
       { ficha: 'falacias/generalizacion-apresurada', porque: 'Sacar una regla de dos o tres casos.' },
       { ficha: 'falacias/apelacion-a-la-autoridad', porque: '¿Sabe de verdad de esto quien lo dice?' },
+      { ficha: 'falacias/causa-falsa', porque: 'Que dos cosas pasen juntas no quiere decir que una cause la otra.' },
       { ficha: 'recursos/detectives-de-falacias', porque: 'Seis acertijos para cazar trampas en frases del día a día.' },
       { ficha: 'historias/el-caballo-hans', porque: 'Un caballo que «sabía contar» y cómo se descubrió el truco.' },
     ],
@@ -49,6 +51,7 @@ const rutas: Ruta[] = [
       { ficha: 'falacias/ad-hominem', porque: 'Atacar a la persona en vez de a lo que dice.' },
       { ficha: 'falacias/apelacion-a-la-mayoria', porque: '«Me gusta», «lo más vendido» y «todo el mundo lo hace».' },
       { ficha: 'falacias/apelacion-a-la-emocion', porque: 'Anuncios que emocionan y cadenas que te hacen sentir culpable.' },
+      { ficha: 'falacias/falsa-equivalencia', porque: '«Es lo mismo», cuando no lo es: comparaciones tramposas en debates y redes.' },
       { ficha: 'sesgos/sesgo-de-confirmacion', porque: 'Por qué te convence más lo que ya pensabas.' },
     ],
   },
@@ -62,6 +65,7 @@ const rutas: Ruta[] = [
       { ficha: 'sesgos/sesgo-de-confirmacion', porque: 'Un sesgo que influye mucho en cómo leemos las noticias.' },
       { ficha: 'falacias/hombre-de-paja', porque: 'Reconocerlo y responder sin convertir la charla en pelea.' },
       { ficha: 'falacias/pendiente-resbaladiza', porque: 'Distinguir un aviso razonable de una cadena de catástrofes.' },
+      { ficha: 'sesgos/sesgo-de-disponibilidad', porque: 'Por qué las noticias nos hacen creer que pasa más a menudo lo que más vemos.' },
       { ficha: 'historias/el-caballo-hans', porque: 'Un caso real sobre cómo poner a prueba lo que creemos.' },
       { ficha: 'libros/pensar-rapido-pensar-despacio', porque: 'Para ir más a fondo en cómo decide la mente.' },
     ],
@@ -102,7 +106,7 @@ const resueltas = rutas.map((r) => ({
     <p class="antetitulo">Empieza aquí</p>
     <h1>¿Por dónde empiezo?</h1>
     <p class="resumen">
-      Elige quién va a leer. Cada ruta tiene cuatro o cinco paradas, en un orden pensado para ir de lo más
+      Elige quién va a leer. Cada ruta tiene entre cuatro y seis paradas, en un orden pensado para ir de lo más
       sencillo a lo más retador.
     </p>
     <p class="meta">¿Te encuentras una palabra que no conoces, como «premisa» o «correlación»? Está explicada en el <a href="/glosario/">glosario</a>.</p>
