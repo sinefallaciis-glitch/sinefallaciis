@@ -12,8 +12,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Ampliar las primeras fichas, que se leen en 1 minuto** (~300 palabras): Hombre de paja, *Ad hominem*, Falso
   dilema y Sesgo de confirmación. Son de las más buscadas y las más flojas frente a las nuevas: más ejemplos de
   redes y publicidad, «Cómo responder» con frases concretas, caja con matices y fuentes revisadas. Una por revisión.
-  Hecha: Hombre de paja (02-12). Quedan *Ad hominem*, Falso dilema y Sesgo de confirmación.
-- **Peques sigue siendo el público con menos fichas (8)**: otro cuento (falso dilema: «o rojo o azul»; o generalización apresurada con otro ejemplo).
+  Hechas: Hombre de paja y *Ad hominem* (02-12). Quedan Falso dilema y Sesgo de confirmación.
+- **Peques sigue siendo el público con menos fichas (9)**: otro cuento (sesgo de confirmación, o apelación a la emoción).
 
 ## P2
 - Valorar «Tu quoque» en la ruta de adolescentes de «Empieza aquí» y «Petición de principio» en alguna.
@@ -41,6 +41,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Historia de Piltdown (~1.050 palabras) supera las 900 de la guía para 9-12: si se lee poco en esa edad, valorar recortar «Qué nos enseña».
 
 - Cuento «El pingüino Pepe» (~580 palabras) roza el máximo de 600: si se alarga al revisarlo, recortar.
+- Filtro por edad en listados: medir si se usa (`?para=` en visitas). Valorar marcar con más precisión el público de
+  falacias y sesgos (hoy todas son 9-12 + adolescentes + adultos) para que el filtro sirva también ahí.
+- «La pelota de Carola» en la ruta de peques de «Empieza aquí» (sustituyendo una parada).
 - Rutas de «Empieza aquí»: si crecen más, valorar mostrar 4-5 paradas y un «ver más».
 
 ## P3

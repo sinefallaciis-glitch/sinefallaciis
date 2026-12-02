@@ -1,7 +1,10 @@
 ---
 // Listado de una sección (p. ej. /falacias/)
+// Cada tarjeta dice para qué edades es y, si la sección tiene fichas para varias edades, unos botones
+// permiten filtrar por edad (sin JavaScript se ven todas; el filtro se recuerda en la dirección: ?para=9-12).
 import Base from '../../layouts/Base.astro';
-import { secciones, getSeccion } from '../../data/secciones';
+import { secciones, getSeccion, publicos, paginasPublico } from '../../data/secciones';
+import type { PublicoId } from '../../data/secciones';
 import { fichasDe } from '../../data/contenido';
 
 export function getStaticPaths() {
@@ -10,6 +13,21 @@ export function getStaticPaths() {
 
 const seccion = getSeccion(Astro.params.seccion!);
 const fichas = await fichasDe(seccion.id);
+
+// Nombres cortos de cada público para las tarjetas y los botones
+const corto: Record<PublicoId, string> = {
+  ninos: 'Peques',
+  mayores: '9-12',
+  jovenes: 'Adolescentes',
+  adultos: 'Adultos',
+  educadores: 'Docentes',
+};
+const orden = Object.keys(publicos) as PublicoId[];
+const presentes = orden.filter((p) => fichas.some((f) => (f.data.publico as string[]).includes(p)));
+// Solo hay filtro si sirve: más de 3 fichas, más de un público y al menos un público que no tengan todas
+// (si todas las fichas son para las mismas edades, los botones no ocultarían nada).
+const filtraAlgo = presentes.some((p) => fichas.some((f) => !(f.data.publico as string[]).includes(p)));
+const conFiltro = presentes.length > 1 && fichas.length > 3 && filtraAlgo;
 ---
 
 <Base titulo={seccion.nombre} descripcion={seccion.descripcion}>
@@ -20,18 +38,61 @@ const fichas = await fichasDe(seccion.id);
   {fichas.length === 0 ? (
     <p class="caja">Todavía no hay nada aquí. Pronto.</p>
   ) : (
-    <ul class="rejilla">
-      {fichas.map((f) => (
-        <li>
-          <a class="tarjeta" href={`/${seccion.id}/${f.id}/`}>
-            <h2>{f.data.titulo}</h2>
-            <p>{f.data.resumen}</p>
-            {f.data.etiquetas.length > 0 && (
-              <div class="meta">{f.data.etiquetas.map((e) => <span class="etiqueta">{e}</span>)}</div>
-            )}
-          </a>
-        </li>
-      ))}
-    </ul>
+    <>
+      {conFiltro && (
+        <div class="filtro-edad" data-filtro hidden>
+          <p class="filtro-titulo" id="filtro-titulo">¿Para quién?</p>
+          <div class="filtro-botones" role="group" aria-labelledby="filtro-titulo">
+            <button type="button" data-para="" aria-pressed="true">Todas</button>
+            {presentes.map((p) => (
+              <button type="button" data-para={paginasPublico[p].slug} aria-pressed="false">{corto[p]}</button>
+            ))}
+          </div>
+          <p class="filtro-estado" aria-live="polite" data-estado></p>
+        </div>
+      )}
+      <ul class="rejilla">
+        {fichas.map((f) => (
+          <li data-publicos={(f.data.publico as PublicoId[]).map((p) => paginasPublico[p].slug).join(' ')}>
+            <a class="tarjeta" href={`/${seccion.id}/${f.id}/`}>
+              <h2>{f.data.titulo}</h2>
+              <p>{f.data.resumen}</p>
+              <p class="tarjeta-para">Para: {orden.filter((p) => (f.data.publico as string[]).includes(p)).map((p) => corto[p]).join(' · ')}</p>
+              {f.data.etiquetas.length > 0 && (
+                <div class="meta">{f.data.etiquetas.map((e) => <span class="etiqueta">{e}</span>)}</div>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
   )}
 </Base>
+
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-filtro]');
+  if (caja) {
+    const botones = Array.from(caja.querySelectorAll<HTMLButtonElement>('button[data-para]'));
+    const items = Array.from(document.querySelectorAll<HTMLElement>('li[data-publicos]'));
+    const estado = caja.querySelector<HTMLElement>('[data-estado]')!;
+    const aplicar = (para: string, guardar: boolean) => {
+      if (!botones.some((b) => b.dataset.para === para)) para = '';
+      let visibles = 0;
+      for (const li of items) {
+        const ver = !para || li.dataset.publicos!.split(' ').includes(para);
+        li.hidden = !ver;
+        if (ver) visibles++;
+      }
+      for (const b of botones) b.setAttribute('aria-pressed', String(b.dataset.para === para));
+      estado.textContent = para ? `${visibles} de ${items.length} fichas` : '';
+      if (guardar) {
+        const url = new URL(location.href);
+        if (para) url.searchParams.set('para', para); else url.searchParams.delete('para');
+        history.replaceState(null, '', url);
+      }
+    };
+    botones.forEach((b) => b.addEventListener('click', () => aplicar(b.dataset.para ?? '', true)));
+    caja.hidden = false;
+    aplicar(new URLSearchParams(location.search).get('para') ?? '', false);
+  }
+</script>
