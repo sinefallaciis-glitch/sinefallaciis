@@ -123,4 +123,6 @@ Pista: también vale buscarlas en lo que dices tú. Todos razonamos en círculo 
 estamos muy seguros de algo. Eso sí: para decir que algo te gusta no hace falta probar nada. El círculo
 importa cuando alguien quiere convencer a otro.
 
+Pariente cercana: la [carga de la prueba](/falacias/carga-de-la-prueba/), cuando alguien no da razones y además te pide que demuestres tú que se equivoca.
+
 ¿Quieres practicar más? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).

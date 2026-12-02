@@ -2,6 +2,47 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-02 (miércoles, 5.ª) · Falacia «Carga de la prueba», «Falso dilema» ampliado y rutas al día
+
+**Hecho**
+- **Nueva falacia: «Carga de la prueba»** (9-12, adolescentes y adultos; ~1.120 palabras): «demuéstrame tú que
+  no». Ejemplos: una pulsera magnética anunciada en redes, el rumor de que se cancela un examen, un compañero de
+  oficina que «sabe» que apagar el ordenador lo estropea y el dragón invisible del armario del hermano pequeño.
+  Metáfora de la mochila (la lleva quien afirma), cómo responder con frases amables, caja con matices (lo
+  extraordinario pide más pruebas; buscar bien y no encontrar sí es una pista; relación con la apelación a la
+  ignorancia; la presunción de inocencia como regla elegida a propósito) y reto «¿Quién tiene que demostrarlo?»
+  con dos escenas sin trampa. Se quitó la tetera de Russell para no rozar temas religiosos (el dragón cubre la
+  idea). Fuentes: Walton (1988, 2008), Copi, Cohen y McMahon (2011). Rigor: VISTO BUENO con corrección («juicios
+  penales»). Lector escéptico: apta con cambios (rumor del examen más realista, reto del bocadillo sin
+  conclusión de más, «mostrar» en vez de «enseñar» al perro, frase sobre lo incomprobable suavizada).
+  Pedagógico: apta con retoques, INFLESZ 84,2. QA: OK.
+- **«Falso dilema» ampliado** (de ~330 a ~1.150 palabras): variantes (extremos sin término medio, opciones que
+  se pueden hacer a la vez, «solo hoy»), cinco ejemplos (cumple, excursión, informe de trabajo, seguro, vídeo de
+  «come como yo o te envenenas»), cinco preguntas para detectarlo, cómo responder, «regla del tres» para tus
+  decisiones, caja «contradictorios y contrarios» y reto «¿dilema de verdad o falso dilema?» (incluye una norma
+  de casa que no es falacia y un dilema real). Fuentes: Walton (2008), Copi et al. (2011), Damer (2009), Engel
+  (2000); Tindale se retiró porque no trata el falso dilema. Rigor: VISTO BUENO con correcciones (fuentes).
+  Lector escéptico: apta con cambios (un ejemplo con castigo chocaba con el reto; seguro sin «ahorra por tu
+  cuenta»; consejo de preguntar en casa o al médico sobre comida; «cuéntaselo a un adulto» si el chat se pone
+  feo). Pedagógico: apta con retoques, INFLESZ 86,3. Misma URL.
+- **Mejora de la web: rutas de «Empieza aquí».** Peques: «La pelota de Carola» en lugar de «La morsa que nunca
+  vino» (más larga de lo que pide la guía; sigue enlazada desde otras fichas). Adolescentes: «Carga de la
+  prueba» en lugar de «Falsa equivalencia» (rumores y productos milagro).
+- Arreglo pequeño: el glosario («Carga de la prueba») enlaza a la ficha nueva, y «Petición de principio» y
+  «Apelación a la autoridad» también (la ficha nueva salía huérfana).
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde con la versión de la PR #24.
+
+**KPIs antes → después**
+- Fichas 35 → 36 · falacias 14 → 15 · 9-12 19 → 20 · adolescentes 22 → 23 · adultos 23 → 24 · públicos 5/5 ✅ ·
+  páginas 52 → 53 · huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,4 → 5,5 · palabras medias
+  883 → 915.
+- INFLESZ: 9-12 82,7 → 83,4 · adolescentes 80,2 → 80,9 · adultos 79,6 → 80,3. Ninguna en alarma.
+- Lighthouse: todo 100 salvo «buenas prácticas» 96 en fichas (solo en local, por el antispam).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (sin datos nuevos).
+
+**Siguiente**: ampliar *Sesgo de confirmación* (la última de las fichas de 1 minuto); John Snow como historia;
+cuento para peques sobre apelación a la emoción o sesgo de confirmación.
+
 ## 2026-12-02 (miércoles, 4.ª) · Cuento «La pelota de Carola», *Ad hominem* ampliado y edades en los listados
 
 **Hecho**
