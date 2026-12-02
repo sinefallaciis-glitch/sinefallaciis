@@ -2,6 +2,40 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-02 (miércoles, 6.ª) · Cuento «Las piedras del mapache Toni», «Sesgo de confirmación» ampliado y botón «Imprimir»
+
+**Hecho**
+- **Nuevo cuento para peques: «Las piedras del mapache Toni»** (sesgo de confirmación, ~566 palabras). Toni
+  decide que es «un día de mala suerte»; la urraca Clara le propone guardar una piedra gris por cada cosa mala y
+  una blanca por cada cosa buena, todas. Al contar salen 5 grises y 6 blancas: las grises «valen» (no es «piensa
+  en positivo»), y al día siguiente, con sol, Toni tampoco decide antes de contar. Caja para adultos y sección 10
+  en la guía didáctica (actividad «los dos botes»). Rigor: VISTO BUENO. Lector escéptico: apto con cambios (Toni
+  no podía «no haber visto» piedras que guardó él: ahora «creía que eran poquitas»; «la ayuda de Pipo»).
+  Pedagógico: apto, INFLESZ 94,3. QA: OK.
+- **«Sesgo de confirmación» ampliado** (de ~300 a ~1.150 palabras; ahora también para 9-12): las tres formas
+  (buscar, interpretar, recordar), ejemplos de cole, casa, redes y compras, la tarea 2-4-6 de Wason (1960),
+  cómo protegerse, caja de matices (con Klayman y Ha, 1987) y reto «¿sesgo o buena comprobación?» con
+  soluciones. Enlaza al cuento nuevo. Rigor: VISTO BUENO con corrección (Klayman y Ha no dicen «empezar»;
+  comprobado en los artículos originales). Lector escéptico: apta. Pedagógico: apta con retoque, INFLESZ 83,2.
+  Misma URL. Con esto quedan ampliadas las cuatro fichas «de 1 minuto».
+- **Mejora de la web: botón «Imprimir esta ficha»** en todas las fichas (para docentes y familias). Al imprimir
+  se despliegan las soluciones de los retos y después se vuelven a plegar; en papel no salen menú, formulario ni
+  «Sigue pensando», y los recuadros no se parten entre páginas. Sin JavaScript el botón no aparece. QA: OK con
+  arreglos (las soluciones se quedaban abiertas si el navegador avisaba dos veces; la frase «se muestran las
+  soluciones» solo sale en fichas que las tienen).
+- Arreglo pequeño: en el ejemplo de las compras, se dice en qué forma actúa el sesgo (como en los demás).
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde con la versión de la PR #25.
+
+**KPIs antes → después**
+- Fichas 36 → 37 · cuentos 9 → 10 · peques 9 → 10 · 9-12 20 → 21 · educadores 12 → 13 · públicos 5/5 ✅ ·
+  páginas 53 → 54 · huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,5 · palabras medias 916 → 951.
+- INFLESZ: peques 92,1 → 92,2 · 9-12 83,4 · adolescentes 80,9 → 81,3 · adultos 80,3 → 80,7. Ninguna en alarma.
+- Lighthouse: todo 100 salvo «buenas prácticas» 96 en fichas (solo en local, por el antispam).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (sin datos nuevos).
+
+**Siguiente**: John Snow como historia; apelación a la ignorancia; quitar las líneas «Usad la opción Imprimir
+del navegador…» de la guía de cuentos y de «Tres preguntas», ahora redundantes con el botón.
+
 ## 2026-12-02 (miércoles, 5.ª) · Falacia «Carga de la prueba», «Falso dilema» ampliado y rutas al día
 
 **Hecho**

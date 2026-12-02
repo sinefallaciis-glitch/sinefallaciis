@@ -9,13 +9,12 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales: falacia de la falacia (*argumentum ad logicam*), apelación a la ignorancia (*ad ignorantiam*; enlazar desde «Carga de la prueba», que ya la explica en su caja).
-- **Ampliar las primeras fichas, que se leen en 1 minuto** (~300 palabras): Hombre de paja, *Ad hominem*, Falso
-  dilema y Sesgo de confirmación. Son de las más buscadas y las más flojas frente a las nuevas: más ejemplos de
-  redes y publicidad, «Cómo responder» con frases concretas, caja con matices y fuentes revisadas. Una por revisión.
-  Hechas: Hombre de paja, *Ad hominem* y Falso dilema (02-12). Queda Sesgo de confirmación.
-- **Peques sigue siendo el público con menos fichas (9)**: otro cuento (sesgo de confirmación, o apelación a la emoción).
+- **Peques sigue siendo el público con menos fichas (10)**: otro cuento (apelación a la emoción o carga de la prueba).
 
 ## P2
+- Quitar las líneas «Usad la opción Imprimir del navegador…» de la guía de cuentos y de «Tres preguntas antes de compartir»: el botón «Imprimir esta ficha» ya lo cubre.
+- Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
+- «Sesgo de confirmación» (ampliado) en la futura guía didáctica de 9-12.
 - Valorar «Tu quoque» en la ruta de adolescentes de «Empieza aquí» y «Petición de principio» en alguna.
 - Buscador: hechos sinónimos y búsqueda por público; si se usa, ampliar la lista de sinónimos con lo que busque la gente.
 - Para docentes: material de clase sobre el sesgo del superviviente (actividad «¿quién no aparece en la foto?»).

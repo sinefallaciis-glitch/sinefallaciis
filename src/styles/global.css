@@ -160,3 +160,23 @@ main { padding: 2.5rem 0 4rem; }
 .tarjeta .tarjeta-para { margin-top: 0.6rem; font-size: 0.85rem; color: var(--tinta-suave); }
 .rejilla li[hidden] { display: none; }
 @media print { .filtro-edad { display: none; } }
+
+/* Botón «Imprimir esta ficha» y versión en papel */
+.imprimir { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: 1rem 0 1.5rem; }
+.imprimir[hidden] { display: none; }
+.imprimir .meta { margin: 0; }
+.boton-secundario {
+  font: inherit; font-family: var(--sans); font-size: 0.95rem; font-weight: 600; min-height: 44px;
+  padding: 0.45rem 1rem; border: 1px solid #8f8576; border-radius: 8px; background: transparent; color: var(--tinta); cursor: pointer;
+}
+.boton-secundario:hover { border-color: var(--acento); }
+.boton-secundario:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+@media print {
+  .ficha { max-width: none; }
+  .ficha a { color: inherit; text-decoration: underline; }
+  .ficha h2, .ficha h3 { break-after: avoid; page-break-after: avoid; }
+  .caja, .ficha details, .ficha blockquote, .ficha table, .ficha li { break-inside: avoid; page-break-inside: avoid; }
+  .ficha details > summary { list-style: none; font-weight: 600; }
+  .ficha details > summary::-webkit-details-marker { display: none; }
+  .etiqueta { border: 0; padding: 0 0.4rem 0 0; }
+}
