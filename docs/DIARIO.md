@@ -2,6 +2,42 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-02 (miércoles, 2.ª) · Reto «El bote de caramelos», tiempo de lectura y datos para buscadores
+
+**Hecho**
+- **Nuevo reto para 9-12 y docentes: «El bote de caramelos»** (el efecto anclaje llega por fin a los niños de
+  9-12). En la feria del cole, Nora pregunta a 5.ºA «¿más o menos de 600?» y Bruno a 5.ºB «¿más o menos de 80?»;
+  las dos clases miran el mismo bote y escriben cifras muy distintas. Solución desplegable, tres retos más
+  (zapatillas con precio tachado, deberes, cambio de cromos), cómo esquivar el ancla, experimento para clase con
+  garbanzos y papeles de dos colores (comparando medianas) y caja para docentes con el estudio de la rueda de la
+  fortuna (Tversky y Kahneman, 1974) y Many Labs (2014). ~900 palabras. Rigor: VISTO BUENO con correcciones
+  (capas y no filas para estimar; mediana con número par; el paso «¿mayor o menor?» del experimento original;
+  cuántos objetos meter; matiz de que el efecto es de los mejor replicados). Lector escéptico: apta con cambios
+  (que el 600 y el 80 no parezcan pistas: el número está en un sobre que nadie del puesto conoce; reto de los
+  deberes creíble; hacer el experimento antes de leer la ficha; 20 segundos para mirar el bote). Pedagógico:
+  apta con retoques, INFLESZ 88,6. QA: OK (precio tachado que se partía en móvil, arreglado). Enlazada desde
+  «Efecto anclaje» y el glosario.
+- **Mejora de la web: tiempo de lectura y datos para buscadores.** Cada ficha muestra «Lectura: unos X min»
+  (en los cuentos, «El cuento, en voz alta: unos X min», contando solo el cuento). Además, cada página lleva
+  datos estructurados (schema.org) que explican a Google qué es: artículo, fecha, público, imagen y migas
+  (Inicio › Sección › Ficha); en la portada, el sitio y su buscador. No cambia nada visible salvo la línea de
+  lectura. QA: JSON-LD válido en las 33 fichas; `/buscar/?q=anclaje` funciona.
+- Arreglo pequeño: **glosario con «Ancla» y «Mediana»**, enlazados desde «Efecto anclaje» y el reto.
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde (200) con la versión de la PR #21.
+
+**KPIs antes → después**
+- Fichas 32 → 33 · recursos 3 → 4 · 9-12 15 → 16 · educadores 10 → 11 · públicos 5/5 ✅ · páginas 49 → 50 ·
+  huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,3 → 5,2 · fichas sin imagen para compartir 0.
+- INFLESZ: 9-12 81,8 → 82,3 · educadores 90,7 → 90,5. Ninguna en alarma.
+- Lighthouse: todo 100 salvo «buenas prácticas» 96 en fichas (solo en local, por el antispam).
+- Audiencia: 30 visitas en 7 días, páginas por visita 1 ⚠️ (siguen pareciendo robots).
+
+**Visto de paso**: el tiempo de lectura destapa que las primeras fichas (Hombre de paja, *Ad hominem*, Falso
+dilema, Sesgo de confirmación) se leen en 1 minuto: son las más buscadas y las más cortas. Añadido al backlog.
+
+**Siguiente**: ampliar «Hombre de paja» (o *Ad hominem*) al nivel de las fichas nuevas; falacia «pregunta
+compleja»; John Snow como historia.
+
 ## 2026-12-02 (miércoles) · Cuento del pingüino Pepe, rutas de «Empieza aquí» al día y glosario
 
 **Hecho**
