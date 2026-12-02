@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Comentario from '../../components/Comentario.astro';
 import { secciones, getSeccion, publicos, urlPublico } from '../../data/secciones';
 import { fichasDe, formatoFecha, relacionadas } from '../../data/contenido';
+import { terminosEn } from '../../data/glosario';
 
 export async function getStaticPaths() {
   const rutas = [];
@@ -21,6 +22,8 @@ const seccion = getSeccion(f.collection);
 const { Content } = await render(f);
 const d = f.data as Record<string, any>;
 const sugeridas = await relacionadas(f);
+// Palabras del glosario que salen en el texto (no en los cuentos, que son para peques).
+const palabrasGlosario = f.collection === 'cuentos' ? [] : terminosEn(f.body ?? '');
 
 // Tiempo de lectura aproximado: palabras del texto (sin marcas de Markdown ni direcciones de enlaces).
 // Los cuentos se leen en voz alta con niños, más despacio (~130 palabras/min), y solo cuenta el cuento
@@ -111,6 +114,16 @@ const datosEstructurados = [
         <h2>Fuentes</h2>
         <ul>{d.fuentes.map((f: string) => <li>{f}</li>)}</ul>
       </section>
+    )}
+
+    {palabrasGlosario.length > 0 && (
+      <aside class="palabras-glosario no-imprimir" aria-labelledby="palabras-glosario">
+        <h2 id="palabras-glosario">Palabras de esta ficha</h2>
+        <p class="meta">Si alguna no te suena, está explicada con un ejemplo en el glosario:</p>
+        <ul>
+          {palabrasGlosario.map((t) => <li><a href={`/glosario/#${t.id}`}>{t.termino}</a></li>)}
+        </ul>
+      </aside>
     )}
 
     <hr />

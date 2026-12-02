@@ -8,9 +8,6 @@ etiquetas: [noticias, redes sociales, imprimible]
 orden: 1
 ---
 
-<p class="no-imprimir"><em>Usa la opción «Imprimir» de tu navegador (Ctrl+P o Cmd+P): se imprimirá solo
-la ficha, sin menús.</em></p>
-
 ## Antes de compartir algo, pregúntate:
 
 ### 1. ¿Quién lo dice y cómo lo sabe?

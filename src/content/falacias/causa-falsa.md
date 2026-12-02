@@ -100,7 +100,9 @@ comprobado?». Y no vale fiarse solo de que lo diga alguien importante: eso es l
 En el cuento [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/), Ramón cree que su
 canto despierta al sol. La pollita Pita no discute: hace dos pruebas. Cantar de noche y callarse por la
 mañana. Así descubren la verdad. Y en [Hans, el caballo que sabía contar](/historias/el-caballo-hans/),
-hicieron falta pruebas bien pensadas para descubrir qué pasaba de verdad.
+hicieron falta pruebas bien pensadas para descubrir qué pasaba de verdad. En [John Snow y la fuente de
+Broad Street](/historias/john-snow-y-el-colera/), un médico comparó casos para saber si el culpable era el
+mal olor o el agua.
 
 **Reto:** piensa en algo que tú, tu familia o tus amigos creáis que «trae suerte» (un amuleto, una manía
 antes de un partido o de un examen). Mejor que no sea una medicina ni algo de salud: eso lo comprueban los
