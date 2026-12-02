@@ -21,9 +21,61 @@ const seccion = getSeccion(f.collection);
 const { Content } = await render(f);
 const d = f.data as Record<string, any>;
 const sugeridas = await relacionadas(f);
+
+// Tiempo de lectura aproximado: palabras del texto (sin marcas de Markdown ni direcciones de enlaces).
+// Los cuentos se leen en voz alta con niños, más despacio (~130 palabras/min), y solo cuenta el cuento
+// (lo que va antes de «Para hablar después»); el resto se lee entero, a ~200 palabras/min.
+const enVozAlta = f.collection === 'cuentos';
+const cuerpo = enVozAlta ? (f.body ?? '').split(/^## Para hablar después/m)[0] : (f.body ?? '');
+const contar = (t: string) => t
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/\]\([^)]*\)/g, ']')
+  .replace(/[#>*_~`\[\]|-]/g, ' ')
+  .split(/\s+/).filter((p) => /[\p{L}\p{N}]/u.test(p)).length;
+const palabrasLectura = contar(cuerpo);
+const palabras = contar(f.body ?? '');
+const minutos = Math.max(1, Math.round(palabrasLectura / (enVozAlta ? 130 : 200)));
+const lectura = enVozAlta
+  ? `El cuento, en voz alta: unos ${minutos} min`
+  : minutos <= 1 ? 'Lectura: 1 minuto' : `Lectura: unos ${minutos} min`;
+
+// Datos para buscadores (schema.org): qué es la página, para quién, cuándo se publicó y dónde está en la web.
+const url = new URL(`/${seccion.id}/${f.id}/`, Astro.site).href;
+const roles: Record<string, string> = { ninos: 'niños hasta 8 años', mayores: 'niños de 9 a 12 años', jovenes: 'adolescentes', adultos: 'adultos', educadores: 'docentes y familias' };
+const sitio = { '@type': 'Organization', name: 'Sine Fallaciis', url: new URL('/', Astro.site).href };
+const datosEstructurados = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.titulo,
+    description: d.resumen,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: 'es-ES',
+    datePublished: d.fecha.toISOString().slice(0, 10),
+    image: new URL(`/og/${seccion.id}/${f.id}.png`, Astro.site).href,
+    author: sitio,
+    publisher: sitio,
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    keywords: d.etiquetas.join(', '),
+    wordCount: palabras,
+    timeRequired: `PT${minutos}M`,
+    ...(d.publico?.length ? { audience: d.publico.map((p: string) => ({ '@type': 'Audience', audienceType: roles[p] ?? p })) } : {}),
+    ...(f.collection === 'libros' && d.autor ? { about: { '@type': 'Book', name: d.titulo, author: { '@type': 'Person', name: d.autor } } } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: seccion.nombre, item: new URL(`/${seccion.id}/`, Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: d.titulo, item: url },
+    ],
+  },
+];
 ---
 
-<Base titulo={d.titulo} descripcion={d.resumen}>
+<Base titulo={d.titulo} descripcion={d.resumen} datosEstructurados={datosEstructurados}>
   <article class="ficha">
     <nav class="migas"><a href={`/${seccion.id}/`}>← {seccion.nombre}</a></nav>
 
@@ -34,6 +86,7 @@ const sugeridas = await relacionadas(f);
     {d.edad && <p class="meta">Para leer con niños de {d.edad}</p>}
     {d.epoca && <p class="meta">{d.epoca}</p>}
     <p class="resumen">{d.resumen}</p>
+    <p class="meta lectura">{lectura}</p>
     {d.publico?.length > 0 && !d.edad && (
       <p class="meta">Para: {d.publico.map((p: keyof typeof publicos, i: number) => <>{i > 0 && ' · '}<a href={urlPublico(p)}>{publicos[p]}</a></>)}</p>
     )}

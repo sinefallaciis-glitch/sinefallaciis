@@ -19,7 +19,7 @@ orden: 3
 
 Cuando calculamos algo que no sabemos (un precio, una nota, una distancia), la primera cifra que aparece se
 convierte en **punto de partida**. A partir de ahí ajustamos hacia arriba o hacia abajo,
-pero nos quedamos cortos: la respuesta final sigue cerca de esa primera cifra. Esa cifra es el **ancla**.
+pero nos quedamos cortos: la respuesta final sigue cerca de esa primera cifra. Esa cifra es el **[ancla](/glosario/#ancla)**.
 
 Lo curioso es que a menudo funciona aunque el ancla sea absurda, aunque sepamos que está puesta para
 influirnos y aunque seamos expertos en el tema. Es un
@@ -43,7 +43,7 @@ la mitad del camino sin que nadie te haya dado una razón.
 - **La rueda de la fortuna.** En un estudio clásico, Tversky y Kahneman (1974) giraban delante de los
   participantes una rueda de la fortuna que se paraba en 10 o en 65 (Kahneman contó después que estaba
   trucada). Después les preguntaban si el porcentaje de países de la ONU que eran africanos era mayor o
-  menor que ese número, y cuál creían que era. Con el 10, la respuesta típica (la mediana) fue un 25 %; con
+  menor que ese número, y cuál creían que era. Con el 10, la respuesta típica (la [mediana](/glosario/#mediana)) fue un 25 %; con
   el 65, un 45 %. Y eso que la rueda no tenía nada que ver con la pregunta.
 - **Agentes inmobiliarios.** Northcraft y Neale (1987) enseñaron una misma casa a agentes inmobiliarios y a
   estudiantes. Todos recibían la misma información, salvo el precio de venta anunciado: los investigadores
@@ -108,6 +108,9 @@ encontrado efecto (Shanks y otros, 2020).
 mitad pregúntales antes «¿más o menos de 1 millón?»; a la otra mitad, «¿más o menos de 20 millones?».
 Compara las respuestas de los dos grupos y, al final, cuéntales el truco. (Solución: Noruega tiene unos
 5,6 millones de habitantes.)
+
+¿Lo quieres probar con niños de 9 a 12 años? El reto [El bote de caramelos](/recursos/el-bote-de-caramelos/) trae
+una versión para clase con un bote, garbanzos y papeles de dos colores.
 
 Para saber más, lee [Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/). Y antes de
 reenviar una cifra llamativa, pásala por las [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/).

@@ -8,9 +8,10 @@ import { join } from 'node:path';
 interface Props {
   titulo?: string;
   descripcion?: string;
+  datosEstructurados?: Record<string, unknown>[]; // datos para buscadores (schema.org), p. ej. los de una ficha
 }
 
-const { titulo, descripcion = 'Herramientas para pensar mejor: falacias, sesgos, historias, libros y cuentos sobre pensamiento crítico.' } = Astro.props;
+const { titulo, descripcion = 'Herramientas para pensar mejor: falacias, sesgos, historias, libros y cuentos sobre pensamiento crítico.', datosEstructurados = [] } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} · Sine Fallaciis` : 'Sine Fallaciis · Pensamiento crítico';
 const ruta = Astro.url.pathname;
 // Imagen para compartir en redes: la de la ficha (public/og/<sección>/<ficha>.png) si existe,
@@ -26,6 +27,24 @@ const altOg = tieneOgFicha && titulo
   : seccion ? `${seccion.nombre} · Sine Fallaciis` : 'Sine Fallaciis · Pensamiento crítico para todas las edades';
 // La página de error no debe declararse como página propia ante buscadores y redes.
 const esError = ruta.replace(/\/$/, '') === '/404' || ruta === '/404.html';
+// Datos estructurados (schema.org) para que Google y otros buscadores entiendan qué es cada página.
+// En la portada: el sitio y su buscador. En las fichas: los que pase la página (artículo y migas).
+const datosSitio = ruta === '/'
+  ? [{
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Sine Fallaciis',
+      url: new URL('/', Astro.site).href,
+      inLanguage: 'es-ES',
+      description: descripcion,
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: { '@type': 'EntryPoint', urlTemplate: new URL('/buscar/', Astro.site).href + '?q={search_term_string}' },
+        'query-input': 'required name=search_term_string',
+      },
+    }]
+  : [];
+const jsonLd = esError ? [] : [...datosSitio, ...datosEstructurados];
 ---
 
 <!doctype html>
@@ -50,6 +69,7 @@ const esError = ruta.replace(/\/$/, '') === '/404' || ruta === '/404.html';
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={altOg} />
     <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
   </head>
   <body>
     <header class="cabecera">

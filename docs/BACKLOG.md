@@ -9,6 +9,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales: pregunta compleja (ya citada en «Petición de principio»), falacia de la falacia.
+- **Ampliar las primeras fichas, que se leen en 1 minuto** (~300 palabras): Hombre de paja, *Ad hominem*, Falso
+  dilema y Sesgo de confirmación. Son de las más buscadas y las más flojas frente a las nuevas: más ejemplos de
+  redes y publicidad, «Cómo responder» con frases concretas, caja con matices y fuentes revisadas. Una por revisión.
 - **Peques sigue siendo el público con menos fichas (8)**: otro cuento (falso dilema: «o rojo o azul»; o generalización apresurada con otro ejemplo).
 
 ## P2
@@ -29,7 +32,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - KPI de fichas huérfanas: solo cuenta enlaces desde otras fichas, no desde «Empieza aquí» ni `/para/` (está bien así: obliga a enlazar entre fichas).
 - Glosario: «equilibrio falso», enlazado desde la ficha de falsa equivalencia.
 
-- Cuento o reto para 9-12 sobre el anclaje («¿cuántos caramelos hay en el bote?»), para que el sesgo llegue también a ese público.
+- «El bote de caramelos» en la ruta de 9-12 de «Empieza aquí» (sustituyendo una parada) y en la futura guía didáctica de 9-12.
+- Datos estructurados: cuando haya Search Console (🔒), comprobar que Google lee bien artículos y migas.
 
 - Ruta de «Empieza aquí»: valorar «Falacia del francotirador» en la de adolescentes (va bien con *youtubers* y predicciones).
 - Glosario: «fósil» (ya se explica dentro de la historia de Piltdown; baja prioridad).
