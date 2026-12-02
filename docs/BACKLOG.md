@@ -8,11 +8,11 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: falacia de la falacia (*argumentum ad logicam*), carga de la prueba.
+- Más falacias habituales: falacia de la falacia (*argumentum ad logicam*), apelación a la ignorancia (*ad ignorantiam*; enlazar desde «Carga de la prueba», que ya la explica en su caja).
 - **Ampliar las primeras fichas, que se leen en 1 minuto** (~300 palabras): Hombre de paja, *Ad hominem*, Falso
   dilema y Sesgo de confirmación. Son de las más buscadas y las más flojas frente a las nuevas: más ejemplos de
   redes y publicidad, «Cómo responder» con frases concretas, caja con matices y fuentes revisadas. Una por revisión.
-  Hechas: Hombre de paja y *Ad hominem* (02-12). Quedan Falso dilema y Sesgo de confirmación.
+  Hechas: Hombre de paja, *Ad hominem* y Falso dilema (02-12). Queda Sesgo de confirmación.
 - **Peques sigue siendo el público con menos fichas (9)**: otro cuento (sesgo de confirmación, o apelación a la emoción).
 
 ## P2
@@ -43,7 +43,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuento «El pingüino Pepe» (~580 palabras) roza el máximo de 600: si se alarga al revisarlo, recortar.
 - Filtro por edad en listados: medir si se usa (`?para=` en visitas). Valorar marcar con más precisión el público de
   falacias y sesgos (hoy todas son 9-12 + adolescentes + adultos) para que el filtro sirva también ahí.
-- «La pelota de Carola» en la ruta de peques de «Empieza aquí» (sustituyendo una parada).
+- Ruta de adultos de «Empieza aquí»: valorar «Carga de la prueba» (productos milagro, rumores en el trabajo).
+- «Carga de la prueba» y «Falso dilema» (ampliado) en la futura guía didáctica de 9-12; acertijo de carga de la prueba en la segunda tanda de «Detectives».
 - Rutas de «Empieza aquí»: si crecen más, valorar mostrar 4-5 paradas y un «ver más».
 
 ## P3

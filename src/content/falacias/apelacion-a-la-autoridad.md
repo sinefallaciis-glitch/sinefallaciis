@@ -112,4 +112,4 @@ justo lo que ya pensabas, ten el doble de cuidado: es terreno del
 
 **Relacionadas:** el [ad hominem](/falacias/ad-hominem/) es su reflejo en el espejo; la
 [generalización apresurada](/falacias/generalizacion-apresurada/) también saca conclusiones con muy pocas
-pruebas; y fiarse de alguien solo porque él mismo dice que nunca se equivoca es dar vueltas en círculo, la [petición de principio](/falacias/peticion-de-principio/). ¿Quieres practicar? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).
+pruebas; y fiarse de alguien solo porque él mismo dice que nunca se equivoca es dar vueltas en círculo, la [petición de principio](/falacias/peticion-de-principio/). Y si alguien con fama te dice «demuéstrame tú que me equivoco», recuerda que las pruebas le tocan a quien afirma: es la [carga de la prueba](/falacias/carga-de-la-prueba/). ¿Quieres practicar? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).
