@@ -99,6 +99,11 @@ const datosEstructurados = [
       <p class="no-imprimir"><a class="boton" href={d.archivo} download>Descargar{d.formato ? ` (${d.formato})` : ''}</a></p>
     )}
 
+    <p class="imprimir no-imprimir" data-imprimir hidden>
+      <button type="button" class="boton-secundario">Imprimir esta ficha</button>
+      <span class="meta">Para clase o para casa.<span data-soluciones> Al imprimir se muestran también las soluciones.</span></span>
+    </p>
+
     <Content />
 
     {d.fuentes?.length > 0 && (
@@ -131,4 +136,27 @@ const datosEstructurados = [
     )}
     <Comentario titulo={d.titulo} pagina={`/${seccion.id}/${f.id}/`} />
   </article>
+  <script>
+    // Botón «Imprimir esta ficha» (sin JavaScript no aparece) y, al imprimir, desplegar las soluciones
+    // (<details>) para que salgan en papel; al terminar se vuelven a cerrar las que estaban cerradas.
+    const bloque = document.querySelector<HTMLElement>('[data-imprimir]');
+    if (bloque) {
+      bloque.hidden = false;
+      bloque.querySelector('button')?.addEventListener('click', () => window.print());
+      // Si la ficha no tiene soluciones plegadas, no prometemos que salgan al imprimir.
+      if (!document.querySelector('.ficha details')) bloque.querySelector('[data-soluciones]')?.remove();
+    }
+    let abiertas: HTMLDetailsElement[] = [];
+    window.addEventListener('beforeprint', () => {
+      // Se acumula (no se sustituye) por si el navegador lanza «beforeprint» dos veces seguidas.
+      document.querySelectorAll<HTMLDetailsElement>('.ficha details:not([open])').forEach((d) => {
+        d.open = true;
+        abiertas.push(d);
+      });
+    });
+    window.addEventListener('afterprint', () => {
+      abiertas.forEach((d) => (d.open = false));
+      abiertas = [];
+    });
+  </script>
 </Base>

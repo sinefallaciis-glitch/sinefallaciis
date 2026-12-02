@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: nueve cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los nueve cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: diez cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los diez cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -14,11 +14,11 @@ fuentes:
 <p class="no-imprimir"><em>Usad la opción «Imprimir» del navegador (Ctrl+P o Cmd+P): se imprimirá solo
 la guía, sin menús.</em></p>
 
-Esta guía sirve para leer los nueve cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+Esta guía sirve para leer los diez cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
 casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
 contar en vez de repetir, preguntar a quien sabe de verdad del tema, dar razones en vez de pedir solo
-con pena, comprobar qué nos dijeron de verdad antes de enfadarnos, o buscar más opciones cuando parece que
-solo hay dos.
+con pena, comprobar qué nos dijeron de verdad antes de enfadarnos, buscar más opciones cuando parece que
+solo hay dos, o contarlo todo, también lo que no encaja con lo que ya creemos.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -41,6 +41,7 @@ otro.
 | [La nutria Lupe y el columpio rojo](/cuentos/la-nutria-lupe-y-el-columpio/) | Las lágrimas dicen que alguien está triste, no quién tiene razón | ¿Y por qué? | 20-25 min |
 | [El pingüino Pepe y las palabras exactas](/cuentos/el-pinguino-pepe-y-las-palabras-exactas/) | Lo que entendemos puede ser más grande que lo que nos dijeron | ¿Ha dicho eso o ha dicho otra cosa? | 20-25 min |
 | [La pelota de Carola y la torre de Tomás](/cuentos/la-pelota-de-carola-y-la-torre-de-tomas/) | Cuando parece que solo hay dos opciones, a menudo hay más | ¿Seguro que solo hay dos? | 20-25 min |
+| [Las piedras del mapache Toni](/cuentos/las-piedras-del-mapache-toni/) | Si solo contamos lo que encaja con lo que ya creemos, nos perdemos el resto | ¿Lo hemos contado todo? | 20-25 min |
 
 ## 1. El misterio del bocadillo de la osa Olga
 
@@ -289,6 +290,37 @@ encima), se cambia entre todos por otra que sí lo sea.
 - **7-8 años:** que piensen en una frase de «o esto, o lo otro» de su día («o me sale perfecto, o lo tiro») y
   busquen una tercera y una cuarta opción.
 
+## 10. Las piedras del mapache Toni
+
+**La idea, para el adulto:** Toni se pone el jersey del revés, ve que llueve y decide que es un día de mala
+suerte. Desde ese momento, cada cosa mala «lo demuestra» y las buenas «no cuentan». La urraca Clara le propone
+guardar una piedra gris por cada cosa mala y una blanca por cada cosa buena, todas. Al contar, salen cinco grises
+y seis blancas. Las grises no desaparecen: eran de verdad. Y a la mañana siguiente, con sol, Toni tampoco decide
+nada antes de contar.
+
+**Antes de leer:** «¿Alguna vez has pensado por la mañana que el día iba a salir mal? ¿Salió todo mal?».
+
+**Durante:**
+- Cuando Toni dice que saltar en los charcos «no cuenta»: «¿Tú qué piedra le darías? ¿Por qué no la quiere guardar?».
+- Cuando vacían los bolsillos en la mesa: «¿Qué crees que habrá más, grises o blancas?».
+
+**Después:**
+1. ¿Por qué estaba Toni tan seguro de que era un día de mala suerte?
+2. ¿Por qué creía Toni que había poquitas piedras blancas? ¿Estaban ahí?
+3. A la mañana siguiente hacía sol. ¿Por qué Toni no dijo «hoy es un día de buena suerte»?
+
+**Actividad: los dos botes.** Elegid una frase que se oiga en clase o en casa («los lunes siempre llueve», «a
+mí nunca me toca ser el primero»). Durante una semana, poned una pinza en un bote cada vez que pasa y otra en
+otro bote cada vez que no pasa. Antes de empezar, cada uno dice qué cree que saldrá. El viernes, contad los dos
+botes. Celebrad que no se haya quedado fuera ninguna, no quién acertó.
+
+Elegid frases sobre el tiempo, turnos o rutinas, nunca sobre un compañero concreto («fulanito siempre…»).
+
+- **4-5 años:** con pinzas de la ropa grandes o pegatinas en dos cartulinas de colores (no piedras ni botones
+  pequeños), y solo durante un día, como Toni.
+- **7-8 años:** que apunten cada caso con una raya y una palabra, y comparen lo que creían al principio con lo
+  que salió. ¿Recordaban igual los casos que encajaban y los que no?
+
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
 La pregunta de la topo Mía sirve para todo el curso. Escribidla en un cartel. Cuando alguien diga «todo el
@@ -306,6 +338,7 @@ Fijaos en señales como estas:
 - Aceptan que se equivocaban con humor, como Ramón o Bruno.
 - Cuando quieren algo, además de pedirlo, dan una razón.
 - Ante un «o esto, o lo otro», buscan una tercera opción.
+- Antes de decir «siempre» o «nunca», cuentan también las veces que no pasó.
 
 Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestre, mirad cómo han cambiado.
 
@@ -314,7 +347,7 @@ Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestr
 ## Para seguir leyendo (adultos)
 
 - [Empieza aquí](/empieza/): un recorrido por la web.
-- [Sesgo de confirmación](/sesgos/sesgo-de-confirmacion/): por qué recordamos lo que nos da la razón.
+- [Sesgo de confirmación](/sesgos/sesgo-de-confirmacion/): por qué recordamos lo que nos da la razón, como Toni con sus piedras grises.
 - [Generalización apresurada](/falacias/generalizacion-apresurada/): la trampa de Bruno y la de quienes culpan al zorro Leo.
 - [Ad hominem](/falacias/ad-hominem/): no escuchar una idea por quién la dice.
 - [Apelación a la emoción](/falacias/apelacion-a-la-emocion/): la pena de Lupe y Teo, y la de muchos anuncios.
