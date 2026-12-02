@@ -57,8 +57,8 @@ Esta falacia tiene una prima cercana, la **pregunta cargada**, que esconde la id
 > «¿Por qué los videojuegos de ahora son mucho peores que los de antes?»
 
 La pregunta ya da por hecho que son peores. Si contestas a ese «por qué», aceptas la idea sin que nadie
-la haya probado. Muchos manuales de lógica la tratan como una falacia aparte (la llaman **pregunta
-compleja**), pero se parecen: las dos dan por supuesto algo que nadie ha demostrado.
+la haya probado. Muchos manuales de lógica la tratan como una falacia aparte (la llaman **[pregunta
+compleja](/falacias/pregunta-compleja/)**), pero se parecen: las dos dan por supuesto algo que nadie ha demostrado.
 
 ## Cómo detectarla
 
