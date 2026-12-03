@@ -34,6 +34,9 @@ const conFiltro = presentes.length > 1 && fichas.length > 3 && filtraAlgo;
   <p class="antetitulo">Sección</p>
   <h1>{seccion.nombre}</h1>
   <p class="lema" style="color: var(--tinta-suave); font-size: 1.2rem; max-width: 40rem;">{seccion.descripcion}</p>
+  {seccion.id === 'falacias' && fichas.length > 0 && (
+    <p class="ver-todo">¿Las quieres todas en una hoja? <a href="/falacias/chuleta/">Chuleta de falacias para imprimir</a></p>
+  )}
 
   {fichas.length === 0 ? (
     <p class="caja">Todavía no hay nada aquí. Pronto.</p>

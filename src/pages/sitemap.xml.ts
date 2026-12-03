@@ -6,7 +6,7 @@ import { fichasDe } from '../data/contenido';
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site!.toString().replace(/\/$/, '');
-  const urls: { loc: string; lastmod?: string }[] = [{ loc: '/' }, { loc: '/empieza/' }, { loc: '/sobre/' }, { loc: '/glosario/' }, { loc: '/buscar/' }];
+  const urls: { loc: string; lastmod?: string }[] = [{ loc: '/' }, { loc: '/empieza/' }, { loc: '/sobre/' }, { loc: '/glosario/' }, { loc: '/buscar/' }, { loc: '/falacias/chuleta/' }];
   for (const p of Object.values(paginasPublico)) urls.push({ loc: `/para/${p.slug}/` });
   for (const s of secciones) {
     const fichas = await fichasDe(s.id);

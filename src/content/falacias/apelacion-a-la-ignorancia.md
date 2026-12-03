@@ -119,6 +119,10 @@ hacer** cuando no hay pruebas suficientes. No afirma que esté demostrado que la
 hizo. Por eso, si las pruebas no bastan, se absuelve al acusado, aunque nadie haya demostrado
 que es inocente.
 
+**Un error parecido: la [falacia de la falacia](/falacias/falacia-de-la-falacia/).** Consiste en pillar
+un fallo en el argumento de alguien y concluir por eso que lo que dice es falso. Un mal argumento,
+igual que la falta de pruebas, no demuestra lo contrario.
+
 </div>
 
 ## Para pensar

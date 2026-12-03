@@ -8,8 +8,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: falacia de la falacia (*argumentum ad logicam*), falacia genética, apelación a la tradición.
-- **Peques sigue siendo el público con menos fichas (11)**: otro cuento (ideas sin cuento aún: hombre de paja, *ad hominem*, pendiente resbaladiza, sesgo del superviviente).
+- Más falacias habituales: falacia genética, apelación a la tradición.
+- **Peques sigue siendo el público con menos fichas (11)**: otro cuento (ideas sin cuento aún: *ad hominem*, pendiente resbaladiza, sesgo del superviviente; el hombre de paja ya tiene dos).
 
 ## P2
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
@@ -20,7 +20,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Guía didáctica de las fichas de 9-12 (falacias y «Detectives»), como la de los cuentos.
 - Cuentos largos para 4 años: «La morsa que nunca vino» (~1.080 palabras) y «Los dos tarros» (~940) superan las 600 de la guía de estilo; valorar versión más corta o partir la lectura en dos.
 - Añadir cada falacia nueva a la ruta que toque en `src/pages/empieza.astro` (las rutas se eligen a mano). Las rutas ya tienen 6 paradas: a partir de ahora, sustituir en vez de añadir.
-- Guía didáctica de cuentos: al publicar cada cuento nuevo, añadir su sección (ya están los ocho).
+- Guía didáctica de cuentos: al publicar cada cuento nuevo, añadir su sección (ya están los doce).
 - Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
@@ -50,6 +50,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Rutas de «Empieza aquí»: valorar «Apelación a la ignorancia» en la de adolescentes (rumores y audios reenviados).
 - Cuento «El lagarto Gil» (~550 palabras): si se usa en clase, valorar una versión de la actividad «¿Me lo enseñas?» imprimible.
 - Rutas de «Empieza aquí»: si crecen más, valorar mostrar 4-5 paradas y un «ver más».
+
+- Chuleta de falacias (/falacias/chuleta/): medir si se visita; si gusta, hacer otra de sesgos y una versión para 9-12 con lenguaje más sencillo. Hoy cabe en 1 hoja A4 con un 20 % libre: al pasar de ~22 falacias ocupará 2.
+- «Falacia de la falacia» (~1.300 palabras) es larga para 9-12: si se lee poco en esa edad, quitar uno de los cinco ejemplos. Valorarla en la ruta de adolescentes de «Empieza aquí».
 
 ## P3
 - Segunda tanda de «Detectives de falacias»: ya hay falacias suficientes (autoridad, *ad populum*, causa falsa, generalización).
