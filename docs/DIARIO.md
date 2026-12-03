@@ -2,6 +2,45 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-03 (jueves) · Falacia «Apelación a la ignorancia», cuento «El lagarto Gil» y recuadro de palabras más útil
+
+**Hecho**
+- **Nueva falacia: «Apelación a la ignorancia»** (9-12, adolescentes y adultos; ~1.200 palabras): «nadie ha
+  demostrado que sea falso, así que es verdad» y su forma inversa. Ejemplos: un audio en el grupo familiar, la
+  etiqueta de un batido, un dibujo acusado de copia, un horario nuevo en la oficina y el último yogur. Sección
+  propia para distinguirla de la carga de la prueba, caja de matices (cuándo la falta de pruebas sí cuenta:
+  «si fuera verdad, ¿lo habríamos encontrado?»; la presunción de inocencia como regla para decidir) y reto
+  «¿Salto o búsqueda?» con soluciones. Rigor: VISTO BUENO con corrección (Locke usó el nombre en 1690 con un
+  sentido algo distinto al de hoy). Lector escéptico: apta con cambios (ejemplo de la lluvia con «mira si el
+  suelo está mojado»; el yogur, más realista; los fantasmas del reto cambiados por un monstruo del lago para no
+  rozar creencias). Pedagógico: apta, INFLESZ 84,3. QA: OK.
+- **Nuevo cuento para peques: «El lagarto Gil y las nubes de algodón de azúcar»** (carga de la prueba, ~550
+  palabras). Gil suelta ideas sorprendentes y a cada «¿cómo lo sabes?» responde «¡demuéstrame tú que no!». La
+  tejona Bea le devuelve la frase con un guiño y luego enseña ella lo que dijo (luciérnagas, de noche y con la
+  mamá de Gil, mirando sin tocar). Al día siguiente Gil trae él mismo la prueba de lo que cuenta. Sección 11 en
+  la guía didáctica (actividad «¿Me lo enseñas?»). Rigor: VISTO BUENO (luciérnagas y caracoles comprobados).
+  Lector escéptico: apto con cambios (lo del gorro sí se puede comprobar: ahora es pregunta para pensar; aviso
+  en la caja de que «enseñar» también puede ser «lo leí en un libro», para no fomentar desconfiar de todo).
+  Pedagógico: apto, INFLESZ 94.
+- **Mejora de la web: recuadro «Palabras de esta ficha» más útil.** Ya no sale el término que es el propio
+  título de la ficha; los términos que aparecen en más de la mitad de las fichas («Falacia», «Prueba») solo
+  rellenan huecos; un término no cuenta si solo aparece dentro de otro más largo («experimento» dentro de
+  «experimento natural»); orden alfabético, como en el glosario. QA: OK con ese arreglo.
+- Arreglo pequeño: glosario con «Brote» y «Experimento natural» (salen en la historia de John Snow).
+  «Carga de la prueba» enlaza a la falacia y al cuento nuevos.
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde con la versión de la PR #27.
+
+**KPIs antes → después**
+- Fichas 38 → 40 · falacias 15 → 16 · cuentos 10 → 11 · peques 10 → 11 · 9-12 22 → 23 · adolescentes 24 → 25 ·
+  adultos 25 → 26 · educadores 13 → 14 · públicos 5/5 ✅ · páginas 55 → 57 · huérfanas 0 · enlaces rotos 0 ·
+  enlaces internos por ficha 5,5 → 5,6 · palabras medias 950 → 968.
+- INFLESZ: peques 92,2 → 92,1 · 9-12 83,1 → 83,2 · adolescentes 81,1 → 81,3 · adultos 80,6 → 80,7. Ninguna en alarma.
+- Lighthouse (páginas tocadas): 100 / 100 / 96 / 100 (el 96 de buenas prácticas, como siempre, solo en local).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (sin datos nuevos).
+
+**Siguiente**: falacia de la falacia (*ad logicam*); un sesgo nuevo (coste hundido o efecto halo); guía
+didáctica de 9-12.
+
 ## 2026-12-02 (miércoles, 7.ª) · Historia «John Snow y la fuente de Broad Street» y recuadro «Palabras de esta ficha»
 
 **Hecho**

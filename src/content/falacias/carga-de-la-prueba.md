@@ -89,7 +89,7 @@ parque» sí.
 Si has mirado en toda la mochila y las llaves no están, es razonable pensar que no están en la
 mochila. Lo que no vale es no buscar y decir «como nadie lo ha negado, es verdad».
 
-**Su prima: la apelación a la ignorancia.** Se llama así (en latín, *ad ignorantiam*) a concluir
+**Su prima: la [apelación a la ignorancia](/falacias/apelacion-a-la-ignorancia/).** Se llama así (en latín, *ad ignorantiam*) a concluir
 que algo es verdad porque no se ha demostrado que sea falso, o al revés. Invertir la carga de la
 prueba suele ir de la mano: primero se exige al otro que demuestre lo contrario y, cuando no puede,
 se da la idea por buena.
@@ -138,4 +138,5 @@ decirla en casa con un «demuéstrame que no». ¿Alguien te devuelve la mochila
 [apelación a la autoridad](/falacias/apelacion-a-la-autoridad/) ·
 [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/) (por qué nos cuesta pedir pruebas de lo que
 ya nos gusta creer). ¿Quieres practicar más? Prueba los acertijos de
-[Detectives de falacias](/recursos/detectives-de-falacias/).
+[Detectives de falacias](/recursos/detectives-de-falacias/). Para peques, el cuento
+[El lagarto Gil y las nubes de algodón de azúcar](/cuentos/el-lagarto-gil-y-las-nubes/).

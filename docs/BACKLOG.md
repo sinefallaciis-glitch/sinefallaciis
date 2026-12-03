@@ -8,8 +8,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: falacia de la falacia (*argumentum ad logicam*), apelación a la ignorancia (*ad ignorantiam*; enlazar desde «Carga de la prueba», que ya la explica en su caja).
-- **Peques sigue siendo el público con menos fichas (10)**: otro cuento (apelación a la emoción o carga de la prueba).
+- Más falacias habituales: falacia de la falacia (*argumentum ad logicam*), falacia genética, apelación a la tradición.
+- **Peques sigue siendo el público con menos fichas (11)**: otro cuento (ideas sin cuento aún: hombre de paja, *ad hominem*, pendiente resbaladiza, sesgo del superviviente).
 
 ## P2
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
@@ -27,8 +27,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Glosario: añadir términos nuevos (ensayo controlado, placebo, mediana, ancla) y enlazarlos desde las fichas nuevas al escribirlas.
 - Más sesgos (ya hay 4): efecto Dunning-Kruger (con sus matices), efecto halo, falacia del coste hundido.
 - **Más historias (hay 3)**: el efecto placebo, la talidomida y los ensayos clínicos.
-- Glosario: añadir «experimento natural» y «brote» (salen en la historia de John Snow); el recuadro «Palabras de esta ficha» los mostrará solo.
-- Recuadro «Palabras de esta ficha»: si se ve poco útil en falacias (casi todas muestran «Falacia» y «Argumento»), valorar ocultar los términos que salen en más de la mitad de las fichas.
+- Recuadro «Palabras de esta ficha»: ya prioriza términos específicos, pero muchas falacias solo tienen «Falacia» y «Argumento». Añadir al glosario términos que sí salen en sus textos (premisa, presunción de inocencia, refutar…).
+- Glosario: las formas «el brote»/«del brote» saltarían también con el brote de una planta; vigilar si alguna ficha lo usa así.
 - Historia de John Snow (~950 palabras) supera un poco las 900 de la guía para 9-12: si se lee poco en esa edad, recortar «Qué pasó después».
 - Ruta de 9-12 o adultos de «Empieza aquí»: valorar «John Snow» (comparar grupos).
 
@@ -46,7 +46,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Filtro por edad en listados: medir si se usa (`?para=` en visitas). Valorar marcar con más precisión el público de
   falacias y sesgos (hoy todas son 9-12 + adolescentes + adultos) para que el filtro sirva también ahí.
 - Ruta de adultos de «Empieza aquí»: valorar «Carga de la prueba» (productos milagro, rumores en el trabajo).
-- «Carga de la prueba» y «Falso dilema» (ampliado) en la futura guía didáctica de 9-12; acertijo de carga de la prueba en la segunda tanda de «Detectives».
+- «Carga de la prueba», «Apelación a la ignorancia» y «Falso dilema» (ampliado) en la futura guía didáctica de 9-12; acertijo de carga de la prueba en la segunda tanda de «Detectives».
+- Rutas de «Empieza aquí»: valorar «Apelación a la ignorancia» en la de adolescentes (rumores y audios reenviados).
+- Cuento «El lagarto Gil» (~550 palabras): si se usa en clase, valorar una versión de la actividad «¿Me lo enseñas?» imprimible.
 - Rutas de «Empieza aquí»: si crecen más, valorar mostrar 4-5 paradas y un «ver más».
 
 ## P3

@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: diez cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los diez cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: once cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los once cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -11,11 +11,11 @@ fuentes:
   - "Raghubir, P. y Krishna, A. (1999). Vital Dimensions in Volume Perception: Can the Eye Fool the Stomach? Journal of Marketing Research, 36(3), 313-326."
 ---
 
-Esta guía sirve para leer los diez cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+Esta guía sirve para leer los once cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
 casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
 contar en vez de repetir, preguntar a quien sabe de verdad del tema, dar razones en vez de pedir solo
 con pena, comprobar qué nos dijeron de verdad antes de enfadarnos, buscar más opciones cuando parece que
-solo hay dos, o contarlo todo, también lo que no encaja con lo que ya creemos.
+solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, o enseñar por qué lo decimos cuando decimos algo sorprendente.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -39,6 +39,7 @@ otro.
 | [El pingüino Pepe y las palabras exactas](/cuentos/el-pinguino-pepe-y-las-palabras-exactas/) | Lo que entendemos puede ser más grande que lo que nos dijeron | ¿Ha dicho eso o ha dicho otra cosa? | 20-25 min |
 | [La pelota de Carola y la torre de Tomás](/cuentos/la-pelota-de-carola-y-la-torre-de-tomas/) | Cuando parece que solo hay dos opciones, a menudo hay más | ¿Seguro que solo hay dos? | 20-25 min |
 | [Las piedras del mapache Toni](/cuentos/las-piedras-del-mapache-toni/) | Si solo contamos lo que encaja con lo que ya creemos, nos perdemos el resto | ¿Lo hemos contado todo? | 20-25 min |
+| [El lagarto Gil y las nubes de algodón de azúcar](/cuentos/el-lagarto-gil-y-las-nubes/) | Quien dice algo sorprendente es quien tiene que enseñar por qué | ¿Me lo enseñas? | 20-25 min |
 
 ## 1. El misterio del bocadillo de la osa Olga
 
@@ -318,6 +319,39 @@ Elegid frases sobre el tiempo, turnos o rutinas, nunca sobre un compañero concr
 - **7-8 años:** que apunten cada caso con una raya y una palabra, y comparen lo que creían al principio con lo
   que salió. ¿Recordaban igual los casos que encajaban y los que no?
 
+## 11. El lagarto Gil y las nubes de algodón de azúcar
+
+**La idea, para el adulto:** Gil dice cosas sorprendentes (las nubes son de algodón de azúcar, su gorro le hace
+saltar el doble, los caracoles cantan cuando nadie los oye) y, si le preguntan «¿cómo lo sabes?», contesta
+«demuéstrame tú que no». Como la tejona Bea no puede, Gil lo da por verdad. Bea le devuelve el juego con un
+guiño: «en el prado hay bichitos que brillan». Gil protesta: «¡Lo has dicho tú, enséñamelo tú!». Y Bea se lo
+enseña: luciérnagas. Al día siguiente, Gil trae él mismo la prueba de lo que dice.
+
+**Antes de leer:** «Si alguien te dice algo muy raro, como que su perro habla, ¿qué le preguntarías?».
+
+**Durante:**
+- Cuando Gil dice «¡Entonces es verdad!» por segunda vez: «¿Tú crees que es verdad? ¿Por qué?».
+- Cuando Gil dice «¡Así no vale!»: «¿Por qué crees que ahora le parece que no vale?».
+
+**Después:**
+1. ¿Qué contestaba Gil cuando le preguntaban «¿cómo lo sabes?»? ¿Daba alguna razón?
+2. ¿Quién enseñó los bichitos que brillan? ¿Por qué le tocaba a Bea?
+3. Al final, ¿qué hizo Gil distinto con lo de los caracoles? ¿Y qué dijo de las nubes?
+
+**Actividad: ¿Me lo enseñas?** En corro, por turnos, cada uno dice algo sorprendente que pueda enseñar en ese
+momento («sé dar una palmada con los ojos cerrados», «mi zapato tiene un dibujo debajo»). Los demás preguntan
+con amabilidad: «¿Me lo enseñas?». Y quien lo dijo, lo enseña. Si alguien dice algo que no puede enseñar ahí, se
+apunta en un papel de «para cuando tenga pruebas», como las nubes de Gil.
+
+Las cosas sorprendentes son sobre uno mismo o sobre objetos, nunca sobre un compañero, y se enseñan sin
+peligro (nada de subirse a sitios ni probar cosas raras).
+
+- **4-5 años:** el adulto empieza con dos o tres ejemplos («sé silbar», «tengo un botón con forma de flor») para
+  que vean cómo funciona.
+- **7-8 años:** que piensen en algo que se pueda enseñar al día siguiente (una foto, un objeto de casa, un
+  dato de un libro) y lo traigan. ¿Qué cosas son fáciles de enseñar y cuáles no se pueden enseñar nunca, como los
+  caracoles que cantan cuando nadie los oye?
+
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
 La pregunta de la topo Mía sirve para todo el curso. Escribidla en un cartel. Cuando alguien diga «todo el
@@ -336,6 +370,7 @@ Fijaos en señales como estas:
 - Cuando quieren algo, además de pedirlo, dan una razón.
 - Ante un «o esto, o lo otro», buscan una tercera opción.
 - Antes de decir «siempre» o «nunca», cuentan también las veces que no pasó.
+- Cuando dicen algo sorprendente, lo enseñan o explican cómo lo saben, sin esperar a que se lo pidan.
 
 Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestre, mirad cómo han cambiado.
 
@@ -349,6 +384,7 @@ Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestr
 - [Ad hominem](/falacias/ad-hominem/): no escuchar una idea por quién la dice.
 - [Apelación a la emoción](/falacias/apelacion-a-la-emocion/): la pena de Lupe y Teo, y la de muchos anuncios.
 - [Falso dilema](/falacias/falso-dilema/): el «o lo mío, o no juego» de Carola y Tomás, en versión adulta.
+- [Carga de la prueba](/falacias/carga-de-la-prueba/): el «demuéstrame tú que no» de Gil, en versión adulta.
 - [Hans, el caballo que sabía contar](/historias/el-caballo-hans/): un caso real de acertar sin saber por qué.
 - [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/) y
   [Detectives de falacias](/recursos/detectives-de-falacias/), para cuando crezcan.

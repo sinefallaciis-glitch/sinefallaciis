@@ -5,25 +5,28 @@ import Base from '../../layouts/Base.astro';
 import Comentario from '../../components/Comentario.astro';
 import { secciones, getSeccion, publicos, urlPublico } from '../../data/secciones';
 import { fichasDe, formatoFecha, relacionadas } from '../../data/contenido';
-import { terminosEn } from '../../data/glosario';
+import { palabrasDeFichas } from '../../data/glosario';
 
 export async function getStaticPaths() {
-  const rutas = [];
-  for (const s of secciones) {
-    for (const f of await fichasDe(s.id)) {
-      rutas.push({ params: { seccion: s.id, ficha: f.id }, props: { f } });
-    }
-  }
-  return rutas;
+  const todas = (await Promise.all(secciones.map((s) => fichasDe(s.id)))).flat();
+  // Palabras del glosario de cada ficha (no en los cuentos, que son para peques). Se calculan aquí,
+  // una sola vez, porque para elegirlas hace falta saber qué términos salen en todas las fichas.
+  const palabras = palabrasDeFichas(
+    todas
+      .filter((f) => f.collection !== 'cuentos')
+      .map((f) => ({ clave: `${f.collection}/${f.id}`, titulo: f.data.titulo, texto: f.body ?? '' })),
+  );
+  return todas.map((f) => ({
+    params: { seccion: f.collection, ficha: f.id },
+    props: { f, palabrasGlosario: palabras.get(`${f.collection}/${f.id}`) ?? [] },
+  }));
 }
 
-const { f } = Astro.props;
+const { f, palabrasGlosario } = Astro.props;
 const seccion = getSeccion(f.collection);
 const { Content } = await render(f);
 const d = f.data as Record<string, any>;
 const sugeridas = await relacionadas(f);
-// Palabras del glosario que salen en el texto (no en los cuentos, que son para peques).
-const palabrasGlosario = f.collection === 'cuentos' ? [] : terminosEn(f.body ?? '');
 
 // Tiempo de lectura aproximado: palabras del texto (sin marcas de Markdown ni direcciones de enlaces).
 // Los cuentos se leen en voz alta con niños, más despacio (~130 palabras/min), y solo cuenta el cuento
