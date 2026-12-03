@@ -1,11 +1,23 @@
 // Glosario: palabras básicas del pensamiento crítico (las usa /glosario/ y el recuadro
-// «Palabras del glosario» de cada ficha).
+// «Palabras de esta ficha» de cada ficha, salvo los cuentos).
 //
 // Cada término puede enlazar a fichas reales («sección/id»): si una no existe, la compilación falla.
 // Para el recuadro de las fichas, cada término se reconoce en el texto por su nombre y su plural
 // (sin distinguir mayúsculas). Las palabras con otros significados corrientes («fuente» de agua,
 // «muestra» del verbo mostrar, «prueba» del verbo probar…) y los términos compuestos tienen sus
 // formas en `formasEspeciales`, al final de este archivo. Un término nuevo funciona sin tocar nada más.
+//
+// Qué términos salen en el recuadro «Palabras de esta ficha» (máximo 6, ver `palabrasDeFichas`):
+// 1. Se buscan todos los términos que aparecen en el texto de la ficha. Se quita el que coincide con
+//    el título de la propia ficha (en «Carga de la prueba» no aporta enseñar «Carga de la prueba»).
+// 2. Se cuenta en cuántas fichas con recuadro sale cada término. Los que salen en más de la mitad
+//    («Falacia», «Argumento», «Prueba»…) son «comunes»: casi todo el mundo los ve en todas partes.
+// 3. Primero entran los términos específicos, empezando por los menos frecuentes en la web (los más
+//    propios de esa ficha). Los comunes solo rellenan los huecos que queden: no quitan sitio a palabras
+//    más útiles, pero una ficha con pocos términos sigue enseñando, por ejemplo, «Falacia» a quien no la
+//    conozca.
+// 4. Los elegidos se muestran en orden alfabético, como en /glosario/.
+// Todo se calcula al compilar la web, así que se ajusta solo cuando se añaden fichas o términos.
 
 export type Termino = {
   id: string;
@@ -50,6 +62,13 @@ export const terminos: Termino[] = [
     definicion: 'Lo que pasa por casualidad, sin que nada lo cause a propósito ni se pueda prever. Cuando hay muchos intentos, el azar también produce rachas y coincidencias que parecen tener un motivo.',
     ejemplo: 'Si tiras una moneda diez veces, puede salir cara cuatro veces seguidas. No significa que la moneda esté trucada: con suficientes tiradas, las rachas son normales.',
     mas: ['falacias/falacia-del-francotirador', 'falacias/causa-falsa'],
+  },
+  {
+    id: 'brote',
+    termino: 'Brote',
+    definicion: 'Cuando una enfermedad aparece de golpe en muchas más personas de lo normal, en un mismo sitio y en poco tiempo. (Las plantas también echan brotes, pero aquí hablamos de enfermedades.)',
+    ejemplo: 'Si muchos invitados de una misma boda se ponen malos de la tripa al día siguiente, es un brote. Los médicos preguntan qué comió cada uno para encontrar qué tenían en común los que enfermaron.',
+    mas: ['historias/john-snow-y-el-colera', 'falacias/falacia-del-francotirador'],
   },
   {
     id: 'carga-de-la-prueba',
@@ -99,6 +118,13 @@ export const terminos: Termino[] = [
     definicion: 'Una prueba preparada para comprobar una idea: se cambia algo a propósito y se observa qué pasa. En los más sencillos se cambia una sola cosa y se deja todo lo demás igual, para saber a qué se debe el resultado.',
     ejemplo: 'Siembras semillas iguales en dos macetas, con la misma tierra y la misma agua, pero pones una al sol y otra a oscuras, para ver si la luz influye en cómo crecen.',
     mas: ['historias/el-caballo-hans', 'cuentos/el-gallo-ramon-y-el-sol'],
+  },
+  {
+    id: 'experimento-natural',
+    termino: 'Experimento natural',
+    definicion: 'Una situación en la que, sin que nadie lo prepare, la vida real separa a las personas en grupos muy parecidos que solo se diferencian en una cosa. Comparar esos grupos ayuda a saber si esa cosa influye. Como nadie lo ha controlado, hay que comprobar bien que los grupos se parecen de verdad.',
+    ejemplo: 'Por una avería, una parte de un pueblo se queda un mes sin farolas y la otra no. Si en las calles a oscuras hay más tropiezos de noche, y antes de la avería había los mismos en las dos partes, eso apunta a que la luz ayuda. Nadie apagó las farolas para averiguarlo.',
+    mas: ['historias/john-snow-y-el-colera', 'falacias/causa-falsa'],
   },
   {
     id: 'falacia',
@@ -227,6 +253,10 @@ const formasEspeciales: Record<string, string[]> = {
   'carga-de-la-prueba': ['carga de la prueba'],
   'equilibrio-falso': ['equilibrio falso'],
   'grupo-de-control': ['grupo de control', 'grupos de control'],
+  'experimento-natural': ['experimento natural', 'experimentos naturales'],
+  // «Brote» sola también es el de una planta: solo se reconocen formas que hablan de enfermedades
+  // o de un brote ya mencionado («el brote», «del brote»).
+  brote: ['brote de cólera', 'brotes de cólera', 'brote de una enfermedad', 'brotes de enfermedades', 'el brote', 'del brote'],
 };
 
 const plural = (t: string) => (/[aeiouáéó]$/.test(t) ? `${t}s` : `${t}es`);
@@ -246,18 +276,70 @@ const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const limpiar = (t: string) =>
   t.replace(/<[^>]+>/g, ' ').replace(/\]\([^)]*\)/g, ']').replace(/[#>*_~`\[\]|]/g, ' ');
 
-/** Términos del glosario que aparecen en un texto, en el orden en que salen por primera vez. */
-export function terminosEn(texto: string, max = 6): Termino[] {
+/**
+ * Términos del glosario que aparecen en un texto, en el orden en que salen por primera vez.
+ * Si un término solo aparece dentro de otro más largo («experimento» dentro de «experimento
+ * natural», «prueba» dentro de «carga de la prueba»), no cuenta: solo cuenta el largo.
+ */
+export function terminosEn(texto: string): Termino[] {
   const limpio = limpiar(texto);
-  const hallados: { t: Termino; pos: number }[] = [];
-  for (const t of terminos) {
-    let pos = -1;
+  // Todas las apariciones de cada término (inicio y fin en el texto).
+  const apariciones = terminos.map((t) => {
+    const trozos: { ini: number; fin: number }[] = [];
     for (const forma of formasDe(t)) {
-      const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapar(forma)}(?![\\p{L}\\p{N}])`, 'iu');
-      const m = re.exec(limpio);
-      if (m && (pos === -1 || m.index < pos)) pos = m.index;
+      const re = new RegExp(`(?<![\\p{L}\\p{N}])${escapar(forma)}(?![\\p{L}\\p{N}])`, 'giu');
+      for (const m of limpio.matchAll(re)) trozos.push({ ini: m.index!, fin: m.index! + m[0].length });
     }
-    if (pos >= 0) hallados.push({ t, pos });
+    return { t, trozos };
+  });
+  const dentroDeOtro = (yo: Termino, a: { ini: number; fin: number }) =>
+    apariciones.some(
+      (o) =>
+        o.t !== yo &&
+        o.trozos.some((b) => b.ini <= a.ini && b.fin >= a.fin && b.fin - b.ini > a.fin - a.ini),
+    );
+  const hallados: { t: Termino; pos: number }[] = [];
+  for (const { t, trozos } of apariciones) {
+    const validos = trozos.filter((a) => !dentroDeOtro(t, a)).map((a) => a.ini);
+    if (validos.length > 0) hallados.push({ t, pos: Math.min(...validos) });
   }
-  return hallados.sort((a, b) => a.pos - b.pos).slice(0, max).map((h) => h.t);
+  return hallados.sort((a, b) => a.pos - b.pos).map((h) => h.t);
+}
+
+// Para comparar sin mayúsculas ni tildes («Generalización» = «generalizacion»).
+const normal = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+
+/**
+ * Elige los términos del recuadro «Palabras de esta ficha» de cada ficha (reglas en la cabecera
+ * de este archivo). Recibe todas las fichas con recuadro y devuelve, para cada `clave`, su lista.
+ */
+export function palabrasDeFichas(
+  fichas: { clave: string; titulo: string; texto: string }[],
+  max = 6,
+): Map<string, Termino[]> {
+  // 1. Términos de cada ficha, sin el que repite su título.
+  const halladosPorFicha = fichas.map((f) => ({
+    clave: f.clave,
+    hallados: terminosEn(f.texto).filter((t) => normal(t.termino) !== normal(f.titulo)),
+  }));
+
+  // 2. En cuántas fichas sale cada término; cuentan las fichas que tienen al menos uno.
+  const conRecuadro = halladosPorFicha.filter((f) => f.hallados.length > 0).length;
+  const veces = new Map<string, number>();
+  for (const f of halladosPorFicha) for (const t of f.hallados) veces.set(t.id, (veces.get(t.id) ?? 0) + 1);
+  const esComun = (t: Termino) => (veces.get(t.id) ?? 0) > conRecuadro / 2;
+
+  // 3. Primero los específicos (los menos frecuentes antes) y, si queda sitio, los comunes.
+  //    Con la misma frecuencia, va antes el que sale antes en el texto (el orden de `hallados`).
+  const porFrecuencia = (lista: Termino[]) =>
+    [...lista].sort((a, b) => (veces.get(a.id) ?? 0) - (veces.get(b.id) ?? 0));
+  const resultado = new Map<string, Termino[]>();
+  for (const f of halladosPorFicha) {
+    const especificos = porFrecuencia(f.hallados.filter((t) => !esComun(t)));
+    const comunes = porFrecuencia(f.hallados.filter(esComun));
+    const elegidos = [...especificos, ...comunes].slice(0, max);
+    // 4. Se muestran en orden alfabético.
+    resultado.set(f.clave, elegidos.sort((a, b) => a.termino.localeCompare(b.termino, 'es')));
+  }
+  return resultado;
 }
