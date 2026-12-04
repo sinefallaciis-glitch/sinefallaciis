@@ -33,6 +33,9 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
   {id === 'educadores' && (
     <p class="ver-todo">Para la pared de clase: la <a href="/falacias/chuleta/">chuleta con todas las falacias en una hoja</a>.</p>
   )}
+  {(['mayores', 'jovenes', 'educadores'] as PublicoId[]).includes(id) && (
+    <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? 10 casos cortos para ponerte a prueba</a>.</p>
+  )}
 
   {grupos.map((g) => (
     <section class="grupo-publico">

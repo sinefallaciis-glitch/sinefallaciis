@@ -9,7 +9,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales: falacia genética, apelación a la tradición.
-- **Peques sigue siendo el público con menos fichas (11)**: otro cuento (ideas sin cuento aún: *ad hominem*, pendiente resbaladiza, sesgo del superviviente; el hombre de paja ya tiene dos).
+- **Peques sigue siendo el público con menos fichas (13)**: otro cuento (ideas sin cuento aún: pendiente resbaladiza, sesgo del superviviente, tu quoque; el hombre de paja ya tiene dos).
 
 ## P2
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
@@ -54,9 +54,11 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Chuleta de falacias (/falacias/chuleta/): medir si se visita; si gusta, hacer otra de sesgos y una versión para 9-12 con lenguaje más sencillo. Hoy cabe en 1 hoja A4 con un 20 % libre: al pasar de ~22 falacias ocupará 2.
 - «Falacia de la falacia» (~1.300 palabras) es larga para 9-12: si se lee poco en esa edad, quitar uno de los cinco ejemplos. Valorarla en la ruta de adolescentes de «Empieza aquí».
 
+- Ejercicio «¿Qué falacia es?» (/practica/): medir si se visita; si gusta, segunda tanda con más casos y otra de sesgos. Al publicar una falacia nueva, valorar añadir un caso. La explicación de «el-movil-de-900-euros» tiene una frase algo larga (INFLESZ 62 en solo 30 palabras): pulir si se revisa.
+- Cuento «El armadillo Rufo» (~571 palabras): en la naturaleza solo el armadillo de tres bandas se hace bola entera; es licencia de cuento, pero se podría decir en la caja si algún lector lo pregunta.
+
 ## P3
 - Segunda tanda de «Detectives de falacias»: ya hay falacias suficientes (autoridad, *ad populum*, causa falsa, generalización).
-- Ejercicio interactivo «¿Qué falacia es?» con puntuación.
 - Versión en audio de los cuentos.
 - 🔒 Activar Cloudflare Web Analytics y medir audiencia.
 - 🔒 Boletín por correo.

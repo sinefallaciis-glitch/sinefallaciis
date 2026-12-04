@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: doce cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los doce cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: trece cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los trece cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -11,11 +11,11 @@ fuentes:
   - "Raghubir, P. y Krishna, A. (1999). Vital Dimensions in Volume Perception: Can the Eye Fool the Stomach? Journal of Marketing Research, 36(3), 313-326."
 ---
 
-Esta guía sirve para leer los doce cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+Esta guía sirve para leer los trece cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
 casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
 contar en vez de repetir, preguntar a quien sabe de verdad del tema, dar razones en vez de pedir solo
 con pena, comprobar qué nos dijeron de verdad antes de enfadarnos, buscar más opciones cuando parece que
-solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente o contestar a lo que el otro pidió de verdad, no a una versión agrandada.
+solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente contestar a lo que el otro pidió de verdad, no a una versión agrandada, o mirar la idea y no quién la dice.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -41,6 +41,7 @@ otro.
 | [Las piedras del mapache Toni](/cuentos/las-piedras-del-mapache-toni/) | Si solo contamos lo que encaja con lo que ya creemos, nos perdemos el resto | ¿Lo hemos contado todo? | 20-25 min |
 | [El lagarto Gil y las nubes de algodón de azúcar](/cuentos/el-lagarto-gil-y-las-nubes/) | Quien dice algo sorprendente es quien tiene que enseñar por qué | ¿Me lo enseñas? | 20-25 min |
 | [El hipopótamo Hugo y el paso de cebra](/cuentos/el-hipopotamo-hugo-y-el-paso-de-cebra/) | Agrandar lo que pide otro sirve para decirle que no, pero no contesta a lo que pidió | ¿A qué le estás diciendo que no? | 20-25 min |
+| [El armadillo Rufo y la torre de bloques](/cuentos/el-armadillo-rufo-y-la-torre-de-bloques/) | Quién dice una idea no la hace buena ni mala: hay que mirar la idea | ¿Qué ha dicho, no quién? | 20-25 min |
 
 ## 1. El misterio del bocadillo de la osa Olga
 
@@ -382,6 +383,36 @@ ni sobre algo que alguien dijo de verdad en clase.
 - **4-5 años:** el adulto hace siempre de «agrandador», con voz divertida, y los peques hacen de loro a coro.
 - **7-8 años:** que escriban una propuesta y su versión agrandada, y digan cuál es más fácil de contestar.
 
+## 13. El armadillo Rufo y la torre de bloques
+
+**La idea, para el adulto:** la torre de bloques de Rufo se cae una y otra vez porque pone los pequeños abajo y
+el grande arriba. La marmota Matilde le propone poner los grandes abajo, pero Rufo no quiere ni oírla: esta
+mañana Matilde le ha ganado a las canicas. La mariquita Dora le pregunta qué ha dicho Matilde (no quién) y le
+propone probarlo. La torre aguanta, Rufo pide perdón y le pide a Matilde que le enseñe a tirar canicas.
+
+**Antes de leer:** «Si un amigo con el que estás enfadado te da una buena idea, ¿la probarías?».
+
+**Durante:**
+- Cuando Rufo dice «¡con MI canica azul!»: «¿Qué tienen que ver las canicas con la torre?».
+- Cuando Rufo empieza la torre con el bloque rojo abajo: «¿Qué crees que pasará ahora?».
+
+**Después:**
+1. ¿Por qué no quería Rufo probar la idea de Matilde? ¿Era por la torre o por otra cosa?
+2. ¿Qué preguntó Dora? ¿Y qué le propuso hacer?
+3. Al final, ¿qué le pidió Rufo a Matilde? ¿Por qué crees que se lo pidió?
+
+**Actividad: ¿Quién o qué?** El adulto dice una idea sencilla que se pueda probar en clase («si soplamos fuerte,
+la pluma llega más lejos», «la pelota bota más en el suelo que en la alfombra») y después dos respuestas: una
+que habla de la idea («¡vamos a probarlo!») y otra que habla de quien la dijo, con un motivo tonto e inventado
+(«no, porque ayer me ganaste al parchís»). Los peques gritan «¡qué!» o «¡quién!». Luego se prueba la idea.
+
+Las respuestas del «quién» las dice siempre el adulto, con motivos inventados y divertidos, nunca sobre un
+compañero real ni sobre su aspecto, su familia o algo que le pueda doler.
+
+- **4-5 años:** basta con dos o tres ideas, y probar al menos una de verdad.
+- **7-8 años:** que inventen ellos las ideas y las respuestas del «qué», y que expliquen por qué la del
+  «quién» no sirve para saber si la idea funciona.
+
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
 La pregunta de la topo Mía sirve para todo el curso. Escribidla en un cartel. Cuando alguien diga «todo el
@@ -402,6 +433,7 @@ Fijaos en señales como estas:
 - Antes de decir «siempre» o «nunca», cuentan también las veces que no pasó.
 - Cuando dicen algo sorprendente, lo enseñan o explican cómo lo saben, sin esperar a que se lo pidan.
 - Antes de decir «¡pues no!», repiten lo que el otro ha pedido de verdad.
+- Prueban la idea de un compañero aunque estén enfadados con él.
 
 Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestre, mirad cómo han cambiado.
 
@@ -412,7 +444,7 @@ Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestr
 - [Empieza aquí](/empieza/): un recorrido por la web.
 - [Sesgo de confirmación](/sesgos/sesgo-de-confirmacion/): por qué recordamos lo que nos da la razón, como Toni con sus piedras grises.
 - [Generalización apresurada](/falacias/generalizacion-apresurada/): la trampa de Bruno y la de quienes culpan al zorro Leo.
-- [Ad hominem](/falacias/ad-hominem/): no escuchar una idea por quién la dice.
+- [Ad hominem](/falacias/ad-hominem/): no escuchar una idea por quién la dice, como Rufo con Matilde.
 - [Apelación a la emoción](/falacias/apelacion-a-la-emocion/): la pena de Lupe y Teo, y la de muchos anuncios.
 - [Falso dilema](/falacias/falso-dilema/): el «o lo mío, o no juego» de Carola y Tomás, en versión adulta.
 - [Carga de la prueba](/falacias/carga-de-la-prueba/): el «demuéstrame tú que no» de Gil, en versión adulta.

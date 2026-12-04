@@ -2,6 +2,42 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-04 (viernes, 2.ª) · Cuento «El armadillo Rufo», ejercicio «¿Qué falacia es?» y enlace a practicar
+
+**Hecho**
+- **Nuevo cuento para peques: «El armadillo Rufo y la torre de bloques»** (ataque a la persona, ~571 palabras).
+  La torre de Rufo se cae una y otra vez; la marmota Matilde propone poner los bloques grandes abajo y Rufo dice
+  que no porque esa mañana ella le ganó a las canicas. La mariquita Dora pregunta qué ha dicho Matilde, no quién
+  lo dice («los bloques no saben quién ha ganado a las canicas»). Lo prueban, la torre aguanta y Rufo pide perdón.
+  Distinto del bocadillo de la osa Olga (allí, prejuicio sobre un grupo; aquí, un enfado personal). Sección 13 en
+  la guía didáctica (actividad «¿Quién o qué?», siempre con motivos inventados y nunca sobre un compañero real).
+  Rigor: VISTO BUENO (sin búsqueda web en esta sesión; datos de marmotas, mariquitas y estabilidad comprobados
+  con las fichas y conocimiento general). Lector escéptico: apto con cambios (Rufo habla a Matilde, no de ella;
+  Dora no se ríe de él; pregunta personal sin señalar a nadie; ejemplo de la actividad sin aludir al aspecto).
+  Pedagógico: apto con cambios (preguntas más abiertas), INFLESZ 86,6.
+- **Mejora de la web: ejercicio interactivo «¿Qué falacia es?»** (/practica/; 9-12, adolescentes y docentes):
+  10 casos cotidianos con 3 opciones; al pulsar, se marca acierto o fallo (con texto e icono, no solo color), se
+  explica y al final sale «Has acertado X de 10» con un mensaje amable y «Volver a empezar». Sin JavaScript, cada
+  caso tiene su «Ver la solución». No guarda datos del lector ni usa servicios externos. Los nombres de las falacias
+  salen de sus fichas y la compilación falla si alguno no existe. Enlazado desde /falacias/, /para/9-12/,
+  /para/adolescentes/, /para/docentes/ y el sitemap; no está en el menú. Rigor: VISTO BUENO. Lector escéptico:
+  apto con un cambio (explicación del caso de la cantante). Pedagógico: apto, INFLESZ 85. QA: OK (Lighthouse
+  100/100/100/100, teclado y móvil 360 px).
+- Arreglo pequeño: «Empieza aquí» termina invitando a practicar con el ejercicio; «Ataque a la persona» enlaza al
+  cuento nuevo.
+- Sin *issues*. PR #30 (revisión de esta mañana) sigue pendiente; esta rama parte de `main` y es independiente.
+  No se pudo comprobar sinefallaciis.com desde aquí (sin acceso a la web en esta sesión).
+
+**KPIs antes → después**
+- Fichas 42 → 43 · cuentos 12 → 13 · peques 12 → 13 · educadores 15 → 16 · públicos 5/5 ✅ · páginas 60 → 62 ·
+  huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,8 → 5,8.
+- INFLESZ: peques 91,8 → 91,5 · 9-12 83,1 · adolescentes 81,3 · adultos 80,8. Ninguna en alarma.
+- Lighthouse: /practica/ 100/100/100/100; cuento 100/100/96/100 (el 96, como siempre, solo en local).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (sin datos nuevos; parecen robots).
+
+**Siguiente**: medir si se usa /practica/ y ampliarla con una segunda tanda (sesgos, más casos); falacia
+«apelación a la tradición»; guía didáctica de 9-12.
+
 ## 2026-12-03 (jueves, 2.ª) · Falacia de la falacia, cuento «El hipopótamo Hugo» y chuleta de falacias
 
 **Hecho**
