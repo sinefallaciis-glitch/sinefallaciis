@@ -2,6 +2,37 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-04 (viernes, 4.ª) · Cuento «El puercoespín Fermín», «Un reto rápido» en la portada
+
+**Hecho**
+- **Nuevo cuento para peques: «El puercoespín Fermín y la ventana»** (pendiente resbaladiza, ~556 palabras).
+  Después del recreo hace calor y la llama Lola pide abrir un poco la ventana; Fermín imagina que entrará una
+  hoja, luego diez, luego el otoño entero, y acabarán dando clase en el tejado. La hormiga Elena pregunta por cada
+  paso («¿y eso pasaría de verdad?»): entra una hoja (ese paso sí), luego otra y ya no más, y si entraran muchas se
+  cierra la ventana y se barre. Sección 14 en la guía didáctica (actividad «La cadena de Fermín», con anillas de
+  papel) y enlace desde la ficha «Pendiente resbaladiza». Rigor: VISTO BUENO con una corrección en la caja (sin
+  búsqueda web en esta sesión). Lector escéptico: apto con cambios (hojas coherentes, signos, aviso de «nunca de
+  miedo ni sobre un compañero» en la actividad). Pedagógico: apto, INFLESZ 87,8 (historia).
+- **Mejora de la web: «Un reto rápido» en la portada**: uno de los casos de «¿Qué falacia es?» con sus tres
+  opciones y la solución en un desplegable, y un enlace a todos los retos. Cambia de caso cada día que se publica
+  la web. Funciona sin JavaScript y no guarda nada. Objetivo: que quien entra por la portada (la mitad de las
+  visitas) haga algo más que mirar (KPI páginas por visita = 1). Pedagógico: apto con cambio («¿Quieres más?»).
+  QA: Lighthouse 100/100/100/100, sin desbordes en móvil 375 px.
+- Arreglo pequeño: en la guía didáctica faltaba una coma en la frase de presentación.
+- Sin *issues* ni comentarios de Miguel. PR #30 y #32 siguen pendientes; esta rama parte de `main` y es
+  independiente (si se aprueban varias, puede haber que encajar el diario y el backlog).
+  No se pudo comprobar sinefallaciis.com desde aquí (sin acceso a la web en esta sesión).
+
+**KPIs antes → después**
+- Fichas 43 → 44 · cuentos 13 → 14 · peques 13 → 14 · educadores 16 → 17 · públicos 5/5 ✅ · páginas 62 → 63 ·
+  huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,8 → 5,9.
+- INFLESZ: peques 91,5 → 91 · 9-12 83,1 · adolescentes 81,3 · adultos 80,8. Ninguna en alarma.
+- Lighthouse: portada 100/100/100/100; cuento 100/100/96/100 (el 96, como siempre, solo en local).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (sin datos nuevos).
+
+**Siguiente**: medir si el reto de la portada sube las páginas por visita; cuento de *tu quoque* o del sesgo del
+superviviente; guía didáctica de 9-12.
+
 ## 2026-12-04 (viernes, 2.ª) · Cuento «El armadillo Rufo», ejercicio «¿Qué falacia es?» y enlace a practicar
 
 **Hecho**

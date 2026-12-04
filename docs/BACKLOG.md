@@ -9,7 +9,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales: falacia genética, apelación a la tradición.
-- **Peques sigue siendo el público con menos fichas (13)**: otro cuento (ideas sin cuento aún: pendiente resbaladiza, sesgo del superviviente, tu quoque; el hombre de paja ya tiene dos).
+- **Peques sigue siendo el público con menos fichas (13)**: otro cuento (ideas sin cuento aún: sesgo del superviviente, tu quoque; el hombre de paja ya tiene dos).
 
 ## P2
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
@@ -56,6 +56,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 - Ejercicio «¿Qué falacia es?» (/practica/): medir si se visita; si gusta, segunda tanda con más casos y otra de sesgos. Al publicar una falacia nueva, valorar añadir un caso. La explicación de «el-movil-de-900-euros» tiene una frase algo larga (INFLESZ 62 en solo 30 palabras): pulir si se revisa.
 - Cuento «El armadillo Rufo» (~571 palabras): en la naturaleza solo el armadillo de tres bandas se hace bola entera; es licencia de cuento, pero se podría decir en la caja si algún lector lo pregunta.
+
+- «Un reto rápido» (portada): medir si suben las visitas a /practica/ y las páginas por visita. Si funciona, poner un reto parecido en /para/9-12/ y /para/adolescentes/.
+- Cuento «El puercoespín Fermín» (~556 palabras): «olía a carrera» y «daba los pasos de uno en uno» quizá no los capten los de 4 años; vigilar si los docentes lo comentan.
 
 ## P3
 - Segunda tanda de «Detectives de falacias»: ya hay falacias suficientes (autoridad, *ad populum*, causa falsa, generalización).
