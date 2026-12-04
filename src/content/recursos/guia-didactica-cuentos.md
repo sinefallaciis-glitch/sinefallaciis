@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: trece cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los trece cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: catorce cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los catorce cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -11,11 +11,11 @@ fuentes:
   - "Raghubir, P. y Krishna, A. (1999). Vital Dimensions in Volume Perception: Can the Eye Fool the Stomach? Journal of Marketing Research, 36(3), 313-326."
 ---
 
-Esta guía sirve para leer los trece cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+Esta guía sirve para leer los catorce cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
 casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
 contar en vez de repetir, preguntar a quien sabe de verdad del tema, dar razones en vez de pedir solo
 con pena, comprobar qué nos dijeron de verdad antes de enfadarnos, buscar más opciones cuando parece que
-solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente contestar a lo que el otro pidió de verdad, no a una versión agrandada, o mirar la idea y no quién la dice.
+solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente, contestar a lo que el otro pidió de verdad, no a una versión agrandada, mirar la idea y no quién la dice, o mirar paso a paso si una cadena de consecuencias pasaría de verdad.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -42,6 +42,7 @@ otro.
 | [El lagarto Gil y las nubes de algodón de azúcar](/cuentos/el-lagarto-gil-y-las-nubes/) | Quien dice algo sorprendente es quien tiene que enseñar por qué | ¿Me lo enseñas? | 20-25 min |
 | [El hipopótamo Hugo y el paso de cebra](/cuentos/el-hipopotamo-hugo-y-el-paso-de-cebra/) | Agrandar lo que pide otro sirve para decirle que no, pero no contesta a lo que pidió | ¿A qué le estás diciendo que no? | 20-25 min |
 | [El armadillo Rufo y la torre de bloques](/cuentos/el-armadillo-rufo-y-la-torre-de-bloques/) | Quién dice una idea no la hace buena ni mala: hay que mirar la idea | ¿Qué ha dicho, no quién? | 20-25 min |
+| [El puercoespín Fermín y la ventana](/cuentos/el-puercoespin-fermin-y-la-ventana/) | Que un paso pequeño pueda traer otro no quiere decir que acabe en desastre: hay que mirar cada paso | ¿Y eso pasaría de verdad? | 20-25 min |
 
 ## 1. El misterio del bocadillo de la osa Olga
 
@@ -413,6 +414,38 @@ compañero real ni sobre su aspecto, su familia o algo que le pueda doler.
 - **7-8 años:** que inventen ellos las ideas y las respuestas del «qué», y que expliquen por qué la del
   «quién» no sirve para saber si la idea funciona.
 
+## 14. El puercoespín Fermín y la ventana
+
+**La idea, para el adulto:** después del recreo hace calor y la llama Lola pide abrir un poco la ventana. El
+puercoespín Fermín imagina una cadena: entrará una hoja, luego diez, luego el otoño entero, la clase se llenará
+hasta el techo y tendrán que dar clase en el tejado. La hormiga Elena le propone mirar paso a paso. La seño abre
+un palmo: entra una hoja (ese paso sí pasa), luego otra, y nada más. El otoño no cabe por el hueco y, si entraran
+muchas hojas, se cerraría la ventana. Pensar en las consecuencias está bien; la trampa es dar por segura toda la
+cadena.
+
+**Antes de leer:** «Si abres un poquito la ventana, ¿qué crees que puede pasar? ¿Y después?».
+
+**Durante:**
+- Cuando Fermín habla de dar clase en el tejado: «¿Qué parte os parece más difícil que ocurra de verdad?».
+- Cuando la seño abre la ventana: «¿Entrará una hoja? ¿Y diez? ¿Y el otoño entero?».
+
+**Después:**
+1. ¿Qué creía Fermín que iba a pasar? ¿Qué pasos ocurrieron de verdad?
+2. ¿Qué pregunta hacía Elena en cada paso?
+3. Si un día entraran muchas hojas, ¿qué podrían hacer?
+
+**Actividad: la cadena de Fermín.** El adulto dice un primer paso pequeño y sin importancia («si hoy me pongo los
+calcetines de colores…») y cada peque añade un paso, cada vez más disparatado, mientras se pega una anilla de
+papel a la cadena. Después se recorre la cadena anilla por anilla preguntando «¿y esto pasaría de verdad?».
+Donde la respuesta sea «no», se abre la anilla y se mira cuánto quedaba de cadena de verdad.
+
+Los primeros pasos son sobre cosas o planes sencillos, nunca sobre un compañero, y los finales son divertidos y
+absurdos (palomas que no saben sumar), no de miedo ni de accidentes.
+
+- **4-5 años:** cadenas de tres o cuatro anillas, y el adulto propone los pasos si cuesta inventarlos.
+- **7-8 años:** que señalen qué paso sí podría pasar y piensen qué se podría hacer para pararlo, como cerrar la
+  ventana.
+
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
 La pregunta de la topo Mía sirve para todo el curso. Escribidla en un cartel. Cuando alguien diga «todo el
@@ -434,6 +467,7 @@ Fijaos en señales como estas:
 - Cuando dicen algo sorprendente, lo enseñan o explican cómo lo saben, sin esperar a que se lo pidan.
 - Antes de decir «¡pues no!», repiten lo que el otro ha pedido de verdad.
 - Prueban la idea de un compañero aunque estén enfadados con él.
+- Ante un «y luego… y luego…», preguntan si cada paso pasaría de verdad.
 
 Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestre, mirad cómo han cambiado.
 
@@ -445,6 +479,7 @@ Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestr
 - [Sesgo de confirmación](/sesgos/sesgo-de-confirmacion/): por qué recordamos lo que nos da la razón, como Toni con sus piedras grises.
 - [Generalización apresurada](/falacias/generalizacion-apresurada/): la trampa de Bruno y la de quienes culpan al zorro Leo.
 - [Ad hominem](/falacias/ad-hominem/): no escuchar una idea por quién la dice, como Rufo con Matilde.
+- [Pendiente resbaladiza](/falacias/pendiente-resbaladiza/): la cadena de «y luego… y luego…» de Fermín, en versión adulta.
 - [Apelación a la emoción](/falacias/apelacion-a-la-emocion/): la pena de Lupe y Teo, y la de muchos anuncios.
 - [Falso dilema](/falacias/falso-dilema/): el «o lo mío, o no juego» de Carola y Tomás, en versión adulta.
 - [Carga de la prueba](/falacias/carga-de-la-prueba/): el «demuéstrame tú que no» de Gil, en versión adulta.

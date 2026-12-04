@@ -115,4 +115,8 @@ está explicado, o porque el final encaja con lo que ya pensaba o me conviene? S
 con el [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/): solemos aceptar sin revisar lo que
 encaja con lo que ya creíamos.
 
+Para leer con peques: en [El puercoespín Fermín y la ventana](/cuentos/el-puercoespin-fermin-y-la-ventana/),
+Fermín está seguro de que, si abren un poco la ventana, entrará el otoño entero, hasta que la hormiga Elena
+le propone mirar la cadena paso a paso.
+
 ¿Quieres practicar? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).
