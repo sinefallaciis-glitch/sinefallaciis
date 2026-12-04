@@ -2,6 +2,37 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-04 (viernes, 5.ª) · Sesgo «Efecto halo» y «Un reto rápido» en las páginas por edad
+
+**Hecho**
+- **Nuevo sesgo: «Efecto halo»** (9-12, adolescentes y adultos; ~1.280 palabras): una cualidad que nos gusta
+  (simpatía, fama, un envase bonito) tiñe todo lo demás. Ejemplos: un futbolista que anuncia un banco, un móvil
+  bonito y su batería, el compañero simpático en el trabajo de grupo, una entrevista de trabajo y una *influencer*
+  con una crema. Experimentos de Thorndike (1920) y Nisbett y Wilson (1977), caja de matices (efecto cuerno; a
+  veces dos rasgos sí van juntos: «pista, no prueba») y actividades: reto del anuncio y experimento de la
+  redacción limpia o con borrones. Sesgos 4 → 5 (la fase 1 pide 8). «Apelación a la autoridad» lo enlaza.
+  Rigor: VISTO BUENO con correcciones (Thorndike no «inventó» el fenómeno, solo lo bautizó; resultados de Nisbett
+  y Wilson ajustados al estudio; sin búsqueda web en esta sesión). Lector escéptico: apto con un cambio (el
+  experimento cambiaba dos cosas a la vez y cada persona veía las dos versiones). Pedagógico: apto con cambios
+  (resumen a 25 palabras; el experimento ya no da la respuesta), INFLESZ 80,4.
+- **Mejora de la web: «Un reto rápido» también en /para/9-12/ y /para/adolescentes/**. El bloque de la portada
+  pasa a ser un componente reutilizable; cada página muestra un caso distinto el mismo día. Objetivo: que quien
+  entra por su edad practique antes de elegir ficha (KPI páginas por visita = 1). QA: Lighthouse 100 en
+  /para/9-12/ y la portada, sin desbordes en móvil 375 px.
+- Arreglo pequeño: en /practica/, la explicación del «móvil de 900 euros» partida en frases más cortas.
+- Sin *issues* ni comentarios de Miguel. PR #30 y #32 siguen pendientes; esta rama parte de `main`.
+  No se pudo comprobar sinefallaciis.com desde aquí (sin acceso a la web en esta sesión).
+
+**KPIs antes → después**
+- Fichas 44 → 45 · sesgos 4 → 5 · 9-12 24 → 25 · adolescentes 26 → 27 · adultos 27 → 28 · públicos 5/5 ✅ ·
+  páginas 63 → 64 · huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,9.
+- INFLESZ: peques 91 · 9-12 83,1 → 83 · adolescentes 81,3 · adultos 80,8. Ninguna en alarma.
+- Lighthouse: portada y /para/9-12/ 100/100/100/100; efecto halo 100/100/96/100 (el 96, como siempre, solo en local).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (sin datos nuevos).
+
+**Siguiente**: otro sesgo (Dunning-Kruger o encuadre) hacia los 8 de la fase 1; cuento de *tu quoque*; guía
+didáctica de 9-12.
+
 ## 2026-12-04 (viernes, 4.ª) · Cuento «El puercoespín Fermín», «Un reto rápido» en la portada
 
 **Hecho**

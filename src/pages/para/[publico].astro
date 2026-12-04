@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import { secciones, paginasPublico, urlPublico, type PublicoId } from '../../data/secciones';
 import { fichasDe } from '../../data/contenido';
+import RetoRapido from '../../components/RetoRapido.astro';
 
 export function getStaticPaths() {
   return (Object.keys(paginasPublico) as PublicoId[]).map((id) => ({
@@ -36,6 +37,8 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
   {(['mayores', 'jovenes', 'educadores'] as PublicoId[]).includes(id) && (
     <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? 10 casos cortos para ponerte a prueba</a>.</p>
   )}
+  {/* Un caso distinto del de la portada el mismo día (desfase 3 o 6), para que quien llega aquí practique antes de elegir ficha. */}
+  {(['mayores', 'jovenes'] as PublicoId[]).includes(id) && <RetoRapido desfase={id === 'mayores' ? 3 : 6} />}
 
   {grupos.map((g) => (
     <section class="grupo-publico">

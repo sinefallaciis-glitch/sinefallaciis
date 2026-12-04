@@ -66,6 +66,8 @@ Hazte estas preguntas:
   sola voz, por famosa que sea, no basta.
 - **¿Da razones o solo su nombre?** Un buen experto explica por qué piensa lo que piensa.
 - **¿Gana algo diciéndolo?** Si le pagan, vende el producto o le da fama, conviene pedir más pruebas.
+- **¿Me fío por lo que sabe o porque me cae bien?** Que alguien brille en una cosa nos hace creer que brilla en
+  todas: es el [efecto halo](/sesgos/efecto-halo/).
 
 ## Cómo responder
 
