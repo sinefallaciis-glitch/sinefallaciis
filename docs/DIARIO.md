@@ -2,6 +2,45 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-03 (jueves, 2.ª) · Falacia de la falacia, cuento «El hipopótamo Hugo» y chuleta de falacias
+
+**Hecho**
+- **Nueva falacia: «Falacia de la falacia»** (*argumentum ad logicam*; 9-12, adolescentes y adultos; ~1.300
+  palabras): concluir que algo es falso porque el argumento que lo defendía era malo. Ejemplos: las ballenas, la
+  caries, el casco de bici, un anuncio de zapatillas y un proveedor en la oficina. Lema: «falla el camino, no el
+  destino». Caja de matices (un mal argumento sí es motivo para no dejarse convencer todavía: «aún no lo sé»;
+  carga de la prueba) y reto de 5 casos con soluciones. Rigor: VISTO BUENO con correcciones (quitada una fuente
+  que no trataba esta falacia —Pirie—; añadidas Fischer 1970 y The Fallacy Files; traducción «argumento a la
+  lógica»; ejemplo de las zapatillas rehecho porque no ilustraba la falacia; solución de la rodilla suavizada).
+  Lector escéptico: apta con cambios (equivocarse no es mentir; frases más claras). Pedagógico: apta, INFLESZ
+  82,5. QA: OK.
+- **Nuevo cuento para peques: «El hipopótamo Hugo y el paso de cebra»** (hombre de paja, ~557 palabras). Zoe
+  pide «un caminito libre» en el atasco de coches de juguete de Hugo; él se lo cuenta al loro Leo cada vez más
+  grande («¡que nadie juegue nunca más con coches, ni los domingos!»). Zoe pregunta a qué le está diciendo que
+  no, Leo repite lo que pidió de verdad y Hugo inventa un paso de cebra. A diferencia del pingüino Pepe
+  (malentendido), aquí se agranda a propósito. Rigor: VISTO BUENO (cita de la caja corregida). Lector
+  escéptico: apto con cambios (Zoe mira a los dos lados antes de cruzar; loro coherente; pregunta de Zoe más
+  sencilla; pregunta personal en «Para hablar después»). Pedagógico: apto, INFLESZ 90,2. Sección 12 en la
+  guía didáctica de cuentos (actividad «el loro Leo»), revisada por pedagógico y lector escéptico.
+- **Mejora de la web: «Chuleta de falacias» para imprimir** (/falacias/chuleta/): las 17 falacias en una hoja
+  A4 a dos columnas (nombre, resumen y otros nombres) con «Tres preguntas que sirven para la mayoría». Se genera
+  sola: cada falacia nueva aparece sin tocar nada. Enlazada desde /falacias/ y /para/docentes/, y en el mapa
+  del sitio. No está en el menú. QA: OK (Lighthouse 100/100/100/100, 1 hoja A4, sin desbordes en móvil).
+- Arreglo pequeño: «Hombre de paja» enlaza al cuento nuevo; «Apelación a la ignorancia» explica en su caja el
+  error parecido (falacia de la falacia) y la enlaza.
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde con la versión de la PR #28.
+
+**KPIs antes → después**
+- Fichas 40 → 42 · falacias 16 → 17 · cuentos 11 → 12 · peques 11 → 12 · 9-12 23 → 24 · adolescentes 25 → 26 ·
+  adultos 26 → 27 · educadores 14 → 15 · públicos 5/5 ✅ · páginas 57 → 60 · huérfanas 0 · enlaces rotos 0 ·
+  enlaces internos por ficha 5,6 → 5,8 · palabras medias 968 → 977.
+- INFLESZ: peques 92,1 → 91,8 · 9-12 83,2 → 83,1 · adolescentes 81,3 → 81,3 · adultos 80,7 → 80,8. Ninguna en alarma.
+- Lighthouse: 100 / 100 / 100 / 100 en la chuleta; 100 / 100 / 96 / 100 en las fichas nuevas (el 96, como
+  siempre, solo en local).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (sin datos nuevos).
+
+**Siguiente**: un sesgo nuevo (coste hundido o efecto halo); guía didáctica de 9-12; medir si se visita la chuleta.
+
 ## 2026-12-03 (jueves) · Falacia «Apelación a la ignorancia», cuento «El lagarto Gil» y recuadro de palabras más útil
 
 **Hecho**

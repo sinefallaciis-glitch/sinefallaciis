@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: once cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los once cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: doce cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los doce cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -11,11 +11,11 @@ fuentes:
   - "Raghubir, P. y Krishna, A. (1999). Vital Dimensions in Volume Perception: Can the Eye Fool the Stomach? Journal of Marketing Research, 36(3), 313-326."
 ---
 
-Esta guía sirve para leer los once cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+Esta guía sirve para leer los doce cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
 casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
 contar en vez de repetir, preguntar a quien sabe de verdad del tema, dar razones en vez de pedir solo
 con pena, comprobar qué nos dijeron de verdad antes de enfadarnos, buscar más opciones cuando parece que
-solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, o enseñar por qué lo decimos cuando decimos algo sorprendente.
+solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente o contestar a lo que el otro pidió de verdad, no a una versión agrandada.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -40,6 +40,7 @@ otro.
 | [La pelota de Carola y la torre de Tomás](/cuentos/la-pelota-de-carola-y-la-torre-de-tomas/) | Cuando parece que solo hay dos opciones, a menudo hay más | ¿Seguro que solo hay dos? | 20-25 min |
 | [Las piedras del mapache Toni](/cuentos/las-piedras-del-mapache-toni/) | Si solo contamos lo que encaja con lo que ya creemos, nos perdemos el resto | ¿Lo hemos contado todo? | 20-25 min |
 | [El lagarto Gil y las nubes de algodón de azúcar](/cuentos/el-lagarto-gil-y-las-nubes/) | Quien dice algo sorprendente es quien tiene que enseñar por qué | ¿Me lo enseñas? | 20-25 min |
+| [El hipopótamo Hugo y el paso de cebra](/cuentos/el-hipopotamo-hugo-y-el-paso-de-cebra/) | Agrandar lo que pide otro sirve para decirle que no, pero no contesta a lo que pidió | ¿A qué le estás diciendo que no? | 20-25 min |
 
 ## 1. El misterio del bocadillo de la osa Olga
 
@@ -352,6 +353,35 @@ peligro (nada de subirse a sitios ni probar cosas raras).
   dato de un libro) y lo traigan. ¿Qué cosas son fáciles de enseñar y cuáles no se pueden enseñar nunca, como los
   caracoles que cantan cuando nadie los oye?
 
+## 12. El hipopótamo Hugo y el paso de cebra
+
+**La idea, para el adulto:** la cebra Zoe pide un caminito libre en el atasco de coches de juguete de Hugo. Hugo
+se lo cuenta al loro Leo cada vez más grande («quiere quitarme los coches», «que nadie juegue nunca más») para
+contestar «¡pues no!». Leo solo repite «caminito libre». Zoe pregunta a qué le dice que no y, al escuchar lo que
+pidió de verdad, Hugo inventa un paso de cebra.
+
+**Antes de leer:** «Si alguien te pide "déjame un sitio", ¿te está pidiendo todo el sitio?».
+
+**Durante:**
+- Cuando Hugo se lo cuenta a Leo por segunda vez: «¿Es eso lo que ha pedido Zoe? ¿Qué ha cambiado?».
+- Cuando Zoe hace su pregunta: «¿Qué crees que contestará Hugo?».
+
+**Después:**
+1. ¿Qué pidió Zoe de verdad? ¿Qué le contaba Hugo a Leo?
+2. ¿Era más fácil decir que no a lo de verdad o a lo exagerado?
+3. ¿Qué se le ocurrió a Hugo cuando escuchó lo que había pedido Zoe?
+
+**Actividad: el loro Leo.** En grupos de tres. Uno propone algo pequeño («¿apagamos la tele cuando acabe este
+capítulo?»). Otro hace de loro y lo repite tal cual. El tercero lo agranda a propósito («¡quiere tirar la tele!»)
+y todos buscan qué ha cambiado. Luego se contesta a la frase del loro. Los papeles
+rotan: agrandar es parte del juego, no cosa de «el que se porta mal».
+
+Las propuestas son sobre planes o cosas («recoger las pinturas», «cambiar de canción»), nunca sobre un compañero
+ni sobre algo que alguien dijo de verdad en clase.
+
+- **4-5 años:** el adulto hace siempre de «agrandador», con voz divertida, y los peques hacen de loro a coro.
+- **7-8 años:** que escriban una propuesta y su versión agrandada, y digan cuál es más fácil de contestar.
+
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
 La pregunta de la topo Mía sirve para todo el curso. Escribidla en un cartel. Cuando alguien diga «todo el
@@ -371,6 +401,7 @@ Fijaos en señales como estas:
 - Ante un «o esto, o lo otro», buscan una tercera opción.
 - Antes de decir «siempre» o «nunca», cuentan también las veces que no pasó.
 - Cuando dicen algo sorprendente, lo enseñan o explican cómo lo saben, sin esperar a que se lo pidan.
+- Antes de decir «¡pues no!», repiten lo que el otro ha pedido de verdad.
 
 Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestre, mirad cómo han cambiado.
 

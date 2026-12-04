@@ -1,0 +1,92 @@
+---
+// Chuleta de falacias (/falacias/chuleta/): todas las falacias de la web en una sola página, pensada para
+// imprimir en una hoja (pared de clase, nevera, carpeta). Se genera sola al compilar: cada falacia nueva
+// aparece aquí sin tocar nada. De cada una salen su nombre, su resumen y hasta 3 de sus otros nombres.
+// Esta página fija tiene prioridad sobre /falacias/[ficha]/, así que ninguna ficha puede llamarse «chuleta».
+import Base from '../../layouts/Base.astro';
+import { fichasDe } from '../../data/contenido';
+
+const falacias = await fichasDe('falacias');
+---
+
+<Base
+  titulo="Chuleta de falacias"
+  descripcion={`Las ${falacias.length} falacias de Sine Fallaciis en una sola hoja para imprimir: qué es cada una en una frase y cómo se suele oír.`}
+>
+  <div class="chuleta">
+    <p class="antetitulo no-imprimir"><a href="/falacias/">Falacias</a></p>
+    <h1>Chuleta de falacias</h1>
+    <p class="chuleta-intro">
+      Las {falacias.length} falacias de la web, cada una en una frase. Para tenerlas a mano: en la pared de clase, en la
+      nevera o en la carpeta. Si una no te queda clara, pulsa su nombre y lee la ficha entera.
+    </p>
+    <p class="imprimir no-imprimir" data-imprimir hidden>
+      <button type="button" class="boton-secundario">Imprimir la chuleta</button>
+      <span class="meta">Cabe en una o dos hojas.</span>
+    </p>
+
+    <ol class="chuleta-lista">
+      {falacias.map((f) => {
+        const d: any = f.data;
+        // Algunos nombres ya traen comillas en la ficha («o blanco o negro»): se quitan para no duplicarlas.
+        const otros: string[] = (d.tambienLlamada ?? []).slice(0, 3).map((o: string) => o.replace(/^[«"“]+|[»"”]+$/g, ''));
+        return (
+          <li>
+            <h2><a href={`/falacias/${f.id}/`}>{d.titulo}</a></h2>
+            <p>{d.resumen}</p>
+            {otros.length > 0 && <p class="chuleta-otros">También: {otros.map((o) => `«${o}»`).join(' · ')}</p>}
+          </li>
+        );
+      })}
+    </ol>
+
+    <div class="caja chuleta-preguntas">
+      <p><strong>Tres preguntas que sirven para la mayoría</strong></p>
+      <ol>
+        <li>¿Se habla de lo que de verdad se ha dicho, o de quién lo dice?</li>
+        <li>¿Qué pruebas hay y quién tiene que darlas?</li>
+        <li>¿Hay más opciones o más casos que no se están contando?</li>
+      </ol>
+    </div>
+
+    <p class="chuleta-pie">sinefallaciis.com · Puedes imprimirla y compartirla citando la web (licencia CC BY 4.0).</p>
+  </div>
+  <script>
+    // Botón «Imprimir la chuleta» (sin JavaScript no aparece; se puede imprimir desde el navegador).
+    const bloque = document.querySelector<HTMLElement>('[data-imprimir]');
+    if (bloque) {
+      bloque.hidden = false;
+      bloque.querySelector('button')?.addEventListener('click', () => window.print());
+    }
+  </script>
+</Base>
+
+<style>
+  .chuleta-intro { color: var(--tinta-suave); max-width: 40rem; }
+  .chuleta-lista {
+    list-style: none; margin: 1.5rem 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.9rem;
+  }
+  .chuleta-lista li { border: 1px solid var(--linea); border-radius: 10px; padding: 0.8rem 1rem; background: #fffdf9; }
+  .chuleta-lista h2 { margin: 0 0 0.3rem; font-size: 1.1rem; line-height: 1.3; }
+  .chuleta-lista p { margin: 0; font-size: 1rem; line-height: 1.45; }
+  .chuleta-lista .chuleta-otros { margin-top: 0.4rem; font-family: var(--sans); font-size: 0.85rem; color: var(--tinta-suave); }
+  .chuleta-preguntas ol { margin: 0.3rem 0 0; }
+  .chuleta-pie { font-family: var(--sans); font-size: 0.85rem; color: var(--tinta-suave); }
+
+  @media print {
+    /* Objetivo: una sola hoja A4 a dos columnas con ~17-20 falacias; si crecen mucho, pasa a dos hojas. */
+    @page { size: A4; margin: 1cm; }
+    .chuleta h1 { font-size: 16pt; margin: 0 0 0.1rem; }
+    .chuleta-intro { font-size: 9.5pt; line-height: 1.3; margin: 0 0 0.3rem; max-width: none; }
+    .chuleta-lista { display: block; columns: 2; column-gap: 0.7cm; margin: 0.3rem 0; }
+    .chuleta-lista li { break-inside: avoid; page-break-inside: avoid; border: 0; border-bottom: 1px solid #ccc; border-radius: 0; padding: 0.18rem 0; background: none; }
+    .chuleta-lista h2 { font-size: 10.5pt; line-height: 1.2; margin: 0; }
+    .chuleta-lista p { font-size: 9pt; line-height: 1.25; }
+    .chuleta-lista .chuleta-otros { font-size: 8pt; margin-top: 0.05rem; }
+    .chuleta-lista a { color: inherit; text-decoration: none; }
+    .chuleta-preguntas { font-size: 9.5pt; line-height: 1.3; break-inside: avoid; padding: 0.3rem 0.7rem; margin: 0.3rem 0; }
+    .chuleta-preguntas ol { margin: 0.1rem 0 0; }
+    .chuleta-pie { font-size: 8pt; margin: 0.2rem 0 0; }
+  }
+</style>
