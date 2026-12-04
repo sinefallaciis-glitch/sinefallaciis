@@ -1,0 +1,46 @@
+---
+// Bloque «Un reto rápido»: uno de los casos del ejercicio /practica/, distinto cada día que se publica la web
+// (se elige por el día del año al compilar). Funciona sin JavaScript: la solución va en un desplegable.
+// `desfase` hace que cada página muestre un caso distinto el mismo día (portada 0, /para/9-12/ 3…).
+import { fichasDe } from '../data/contenido';
+import { casosPractica } from '../data/practica';
+
+interface Props {
+  desfase?: number;
+  idTitulo?: string;
+}
+const { desfase = 0, idTitulo = 'titulo-reto' } = Astro.props;
+
+const nombreFalacia = new Map((await fichasDe('falacias')).map((f) => [f.id, f.data.titulo as string]));
+const hoy = new Date();
+const diaDelAnio = Math.floor((Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - Date.UTC(hoy.getFullYear(), 0, 0)) / 86400000);
+const reto = casosPractica[(diaDelAnio + desfase) % casosPractica.length];
+for (const s of [...reto.opciones, reto.correcta]) {
+  if (!nombreFalacia.has(s)) throw new Error(`Reto rápido: el caso «${reto.id}» usa la falacia «${s}», que no existe.`);
+}
+---
+
+<section class="reto caja" aria-labelledby={idTitulo}>
+  <h2 id={idTitulo}>Un reto rápido</h2>
+  <p>{reto.caso}</p>
+  <p><strong>¿Qué falacia es?</strong></p>
+  <ul class="reto-opciones">
+    {reto.opciones.map((s) => <li>{nombreFalacia.get(s)}</li>)}
+  </ul>
+  <details>
+    <summary>Ver la solución</summary>
+    <p><strong>Respuesta: {nombreFalacia.get(reto.correcta)}.</strong> {reto.explicacion}</p>
+    <p><a href={`/falacias/${reto.correcta}/`}>Lee la ficha: {nombreFalacia.get(reto.correcta)}</a></p>
+  </details>
+  <p class="reto-mas">¿Quieres más? <a href="/practica/">Prueba los {casosPractica.length} retos de «¿Qué falacia es?»</a></p>
+</section>
+
+<style>
+  .reto { margin: 2rem 0; }
+  .reto h2 { margin-top: 0; }
+  .reto-opciones { margin: 0.25rem 0 0.75rem; padding-left: 1.25rem; }
+  .reto details { margin: 0.5rem 0; }
+  .reto summary { cursor: pointer; font-weight: 600; font-family: var(--sans); color: var(--acento-oscuro); }
+  .reto summary:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .reto-mas { font-family: var(--sans); }
+</style>

@@ -25,7 +25,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, placebo, mediana, ancla) y enlazarlos desde las fichas nuevas al escribirlas.
-- Más sesgos (ya hay 4): efecto Dunning-Kruger (con sus matices), efecto halo, falacia del coste hundido.
+- **Más sesgos (hay 5; la fase 1 pide 8)**: efecto Dunning-Kruger (con sus matices), sesgo de grupo (endogrupo), efecto de encuadre. El coste hundido espera en la PR #30.
 - **Más historias (hay 3)**: el efecto placebo, la talidomida y los ensayos clínicos.
 - Recuadro «Palabras de esta ficha»: ya prioriza términos específicos, pero muchas falacias solo tienen «Falacia» y «Argumento». Añadir al glosario términos que sí salen en sus textos (premisa, presunción de inocencia, refutar…).
 - Glosario: las formas «el brote»/«del brote» saltarían también con el brote de una planta; vigilar si alguna ficha lo usa así.
@@ -54,10 +54,11 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Chuleta de falacias (/falacias/chuleta/): medir si se visita; si gusta, hacer otra de sesgos y una versión para 9-12 con lenguaje más sencillo. Hoy cabe en 1 hoja A4 con un 20 % libre: al pasar de ~22 falacias ocupará 2.
 - «Falacia de la falacia» (~1.300 palabras) es larga para 9-12: si se lee poco en esa edad, quitar uno de los cinco ejemplos. Valorarla en la ruta de adolescentes de «Empieza aquí».
 
-- Ejercicio «¿Qué falacia es?» (/practica/): medir si se visita; si gusta, segunda tanda con más casos y otra de sesgos. Al publicar una falacia nueva, valorar añadir un caso. La explicación de «el-movil-de-900-euros» tiene una frase algo larga (INFLESZ 62 en solo 30 palabras): pulir si se revisa.
+- Ejercicio «¿Qué falacia es?» (/practica/): medir si se visita; si gusta, segunda tanda con más casos y otra de sesgos. Al publicar una falacia nueva, valorar añadir un caso.
 - Cuento «El armadillo Rufo» (~571 palabras): en la naturaleza solo el armadillo de tres bandas se hace bola entera; es licencia de cuento, pero se podría decir en la caja si algún lector lo pregunta.
 
-- «Un reto rápido» (portada): medir si suben las visitas a /practica/ y las páginas por visita. Si funciona, poner un reto parecido en /para/9-12/ y /para/adolescentes/.
+- «Un reto rápido» (portada, /para/9-12/ y /para/adolescentes/; es el componente `RetoRapido.astro`): medir si suben las visitas a /practica/ y las páginas por visita. Si se usa, hacer una tanda de casos de sesgos para ponerlo también en /para/adultos/.
+- «Efecto halo»: añadirlo a la ruta de adolescentes de «Empieza aquí» (*influencers*, anuncios) sustituyendo otra parada; caso del halo para una futura tanda de «¿Qué sesgo es?». Glosario: «efecto cuerno».
 - Cuento «El puercoespín Fermín» (~556 palabras): «olía a carrera» y «daba los pasos de uno en uno» quizá no los capten los de 4 años; vigilar si los docentes lo comentan.
 
 ## P3
