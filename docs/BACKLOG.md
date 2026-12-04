@@ -8,7 +8,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: falacia genética, apelación a la tradición.
+- Más falacias habituales: falacia genética, apelación a la novedad (la inversa de la tradición).
 - **Peques sigue siendo el público con menos fichas (13)**: otro cuento (ideas sin cuento aún: pendiente resbaladiza, sesgo del superviviente, tu quoque; el hombre de paja ya tiene dos).
 
 ## P2
@@ -54,8 +54,11 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Chuleta de falacias (/falacias/chuleta/): medir si se visita; si gusta, hacer otra de sesgos y una versión para 9-12 con lenguaje más sencillo. Hoy cabe en 1 hoja A4 con un 20 % libre: al pasar de ~22 falacias ocupará 2.
 - «Falacia de la falacia» (~1.300 palabras) es larga para 9-12: si se lee poco en esa edad, quitar uno de los cinco ejemplos. Valorarla en la ruta de adolescentes de «Empieza aquí».
 
-- Ejercicio «¿Qué falacia es?» (/practica/): medir si se visita; si gusta, segunda tanda con más casos y otra de sesgos. Al publicar una falacia nueva, valorar añadir un caso. La explicación de «el-movil-de-900-euros» tiene una frase algo larga (INFLESZ 62 en solo 30 palabras): pulir si se revisa.
+- Ejercicio «¿Qué falacia es?» (/practica/): medir si se visita; si gusta, segunda tanda con más casos y otra de sesgos. Al publicar una falacia nueva, valorar añadir un caso.
 - Cuento «El armadillo Rufo» (~571 palabras): en la naturaleza solo el armadillo de tres bandas se hace bola entera; es licencia de cuento, pero se podría decir en la caja si algún lector lo pregunta.
+
+- Caja «Ponte a prueba»: solo sale en las 11 falacias con caso en /practica/. Añadir casos de las 7 que faltan (francotirador, falsa equivalencia, petición de principio, pregunta compleja, carga de la prueba, falacia de la falacia, apelación a la emoción) y, cuando haya ejercicio de sesgos, hacer lo mismo en los sesgos.
+- «Apelación a la tradición» (~1.200 palabras): fuente Damer (7.ª ed.) revisada sin búsqueda web; confirmarla cuando haya acceso. Valorarla en la ruta de adultos de «Empieza aquí» (trabajo, «siempre se ha hecho así»).
 
 ## P3
 - Segunda tanda de «Detectives de falacias»: ya hay falacias suficientes (autoridad, *ad populum*, causa falsa, generalización).

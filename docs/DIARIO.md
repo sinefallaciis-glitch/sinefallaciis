@@ -2,6 +2,39 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-04 (viernes, 3.ª) · Falacia «Apelación a la tradición» y caja «Ponte a prueba» en las falacias
+
+**Hecho**
+- **Nueva falacia: «Apelación a la tradición»** (*argumentum ad antiquitatem*; 9-12, adolescentes y adultos;
+  ~1.200 palabras): «siempre se ha hecho así» como única razón. Ejemplos: una reunión de dos horas en la oficina,
+  el bizcocho de la abuela, un anuncio de galletas «de toda la vida», el capitán del equipo del cole y una app de
+  deberes. Dato histórico: Galeno y Harvey (1628). Caja de matices (lo nuevo tampoco gana por ser nuevo; que algo
+  dure es una pista, no una prueba; las costumbres que son gusto están muy bien y unen a familias) y reto
+  «¿Tradición o razón?» con 5 casos. Rigor: VISTO BUENO con correcciones (Galeno explicado con exactitud;
+  quitada una fuente cuya dirección no se pudo confirmar; sin búsqueda web en esta sesión). Lector escéptico:
+  apta con cambios (el caso de guardar dinero en una lata cambiado por el camino al cole; las costumbres, en
+  positivo; «proponer» probar otra forma, no cambiarla por su cuenta). Pedagógico: apta, INFLESZ 85,5.
+- **Mejora de la web: caja «Ponte a prueba» en las fichas de falacias.** Si el ejercicio «¿Qué falacia es?» tiene
+  un caso de esa falacia, la ficha termina con un enlace directo a ese caso (11 fichas la tienen). El caso
+  enlazado se resalta al llegar. Busca más páginas por visita (KPI en rojo). Además, el número de casos ya no está
+  escrito a mano en cuatro sitios: se calcula solo.
+- **Ejercicio: caso 11 nuevo** («La libreta del club», apelación a la tradición). Lector escéptico: apto con
+  cambios (motivo de Lucía más sólido; la explicación reconoce que la libreta puede tener ventajas).
+- Arreglo pequeño: explicación del caso del móvil de 900 euros, en frases más cortas (pendiente del backlog);
+  «Apelación a la mayoría» enlaza a su «prima» la apelación a la tradición; los títulos de las cajas ya no dejan
+  hueco arriba.
+- Sin *issues*. PR #30 (coste hundido) sigue pendiente; esta rama parte de `main` y es independiente.
+  No se pudo comprobar sinefallaciis.com desde aquí (sin acceso a la web en esta sesión).
+
+**KPIs antes → después**
+- Fichas 43 → 44 · falacias 17 → 18 · 9-12 24 → 25 · adolescentes 26 → 27 · adultos 27 → 28 · públicos 5/5 ✅ ·
+  páginas 62 → 63 · huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,8 → 5,9.
+- INFLESZ: peques 91,5 · 9-12 83,1 → 83,2 · adolescentes 81,3 → 81,5 · adultos 80,8 → 80,9. Ninguna en alarma.
+- Lighthouse: ficha nueva 100/100/96/100 (el 96, como siempre, solo en local); /practica/ y /empieza/ 100/100/100/100.
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (sin datos nuevos).
+
+**Siguiente**: falacia genética; un cuento para peques (tu quoque o pendiente resbaladiza); guía didáctica de 9-12.
+
 ## 2026-12-04 (viernes, 2.ª) · Cuento «El armadillo Rufo», ejercicio «¿Qué falacia es?» y enlace a practicar
 
 **Hecho**

@@ -3,6 +3,7 @@
 import Base from '../../layouts/Base.astro';
 import { secciones, paginasPublico, urlPublico, type PublicoId } from '../../data/secciones';
 import { fichasDe } from '../../data/contenido';
+import { casosPractica } from '../../data/practica';
 
 export function getStaticPaths() {
   return (Object.keys(paginasPublico) as PublicoId[]).map((id) => ({
@@ -34,7 +35,7 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
     <p class="ver-todo">Para la pared de clase: la <a href="/falacias/chuleta/">chuleta con todas las falacias en una hoja</a>.</p>
   )}
   {(['mayores', 'jovenes', 'educadores'] as PublicoId[]).includes(id) && (
-    <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? 10 casos cortos para ponerte a prueba</a>.</p>
+    <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos cortos para ponerte a prueba</a>.</p>
   )}
 
   {grupos.map((g) => (
