@@ -25,7 +25,11 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, placebo, mediana, ancla) y enlazarlos desde las fichas nuevas al escribirlas.
-- Más sesgos (ya hay 4): efecto Dunning-Kruger (con sus matices), efecto halo, falacia del coste hundido.
+- Más sesgos (ya hay 5): efecto halo, efecto Dunning-Kruger (con sus matices), sesgo de statu quo.
+- Botón «Compartir esta ficha» (04-12): ver si aparecen visitas desde WhatsApp/redes en la procedencia. Si nadie lo usa en un mes, valorar quitarlo.
+- «Falacia del coste hundido» (~1.350 palabras) es la ficha de sesgos más larga: si se lee poco, recortar el ejemplo del proyecto de trabajo.
+- Rutas de «Empieza aquí»: valorar «Falacia del coste hundido» en la de adolescentes o adultos (videojuegos, suscripciones).
+- Cuento para peques sobre el coste hundido (p. ej. un castillo de arena que ya no gusta).
 - **Más historias (hay 3)**: el efecto placebo, la talidomida y los ensayos clínicos.
 - Recuadro «Palabras de esta ficha»: ya prioriza términos específicos, pero muchas falacias solo tienen «Falacia» y «Argumento». Añadir al glosario términos que sí salen en sus textos (premisa, presunción de inocencia, refutar…).
 - Glosario: las formas «el brote»/«del brote» saltarían también con el brote de una planta; vigilar si alguna ficha lo usa así.
