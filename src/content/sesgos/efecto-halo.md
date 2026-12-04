@@ -45,12 +45,11 @@ Ser simpático y ser responsable son cosas distintas. Hay gente muy graciosa que
 graciosa que no. Lo único que sabemos es que Leo es simpático. Si queremos saber si ha hecho su parte,
 habrá que preguntarle o mirar el trabajo.
 
-> En una entrevista de trabajo, la candidata resulta ser del mismo pueblo que la entrevistadora y
-> las dos son fans del mismo grupo de música.
+> «Es de mi pueblo y le encanta el mismo grupo que a mí. Seguro que es muy buena en su trabajo.»
 
-Eso crea buen ambiente, y no es malo. El problema llega si, sin darse cuenta, la entrevistadora también
-puntúa mejor su experiencia o sus respuestas. El pueblo y el grupo de música no dicen nada sobre si hará
-bien el trabajo.
+Lo piensa una entrevistadora al acabar una entrevista de trabajo. Que tengan cosas en común crea buen
+ambiente, y eso no es malo. El problema llega si, sin darse cuenta, también puntúa mejor la experiencia o
+las respuestas de la candidata. El pueblo y el grupo de música no dicen nada sobre si hará bien el trabajo.
 
 > «Esta *influencer* tiene unas fotos preciosas y una casa de revista. Si recomienda esta crema, será buena.»
 
