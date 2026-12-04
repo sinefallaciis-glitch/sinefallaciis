@@ -111,7 +111,9 @@ llama *falacia de la falacia*.
 El ad hominem tiene familia. El [hombre de paja](/falacias/hombre-de-paja/) también esquiva la idea
 real, pero deformándola. El [falso dilema](/falacias/falso-dilema/) a veces se apoya en él. Y para peques, el cuento
 [El misterio del bocadillo de la osa Olga](/cuentos/el-bocadillo-de-la-osa-olga/) muestra qué pasa
-cuando juzgamos a alguien por lo que es y no por las pistas.
+cuando juzgamos a alguien por lo que es y no por las pistas. Y en [El armadillo Rufo y la torre de
+bloques](/cuentos/el-armadillo-rufo-y-la-torre-de-bloques/), Rufo no quiere probar una buena idea porque
+quien se la da le ha ganado a las canicas.
 
 **Reto «¿persona o idea?»:** en estos casos, ¿se ataca a la persona para no responder a la idea, o lo
 personal sí importa? Piénsalo antes de mirar las soluciones.

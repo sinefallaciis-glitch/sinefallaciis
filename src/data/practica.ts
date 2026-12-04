@@ -1,0 +1,120 @@
+// Casos del ejercicio «¿Qué falacia es?» (/practica/).
+//
+// Cada caso ilustra UNA falacia de la web, de forma que ninguna de las otras dos opciones sea defendible.
+// - opciones y correcta son slugs (nombres de archivo) de src/content/falacias/: el nombre que se ve sale de la
+//   propia ficha, así nunca se descuadra. Si un slug no existe, la compilación falla.
+// - explicacion: 1-3 frases que dicen por qué es esa (y, si hace falta, por qué no la otra tentadora).
+//   No hace falta repetir el nombre de la falacia: la página ya escribe «Respuesta: <nombre>».
+// - Cuidado con pares que se confunden y no deben ir juntos como opciones si el caso admite las dos:
+//   tu quoque / ad hominem, carga de la prueba / apelación a la ignorancia, miedo / pendiente resbaladiza.
+
+export interface CasoPractica {
+  id: string;
+  caso: string;
+  opciones: [string, string, string];
+  correcta: string;
+  explicacion: string;
+}
+
+export const casosPractica: CasoPractica[] = [
+  {
+    id: 'gorro-de-pollo',
+    caso:
+      'En una partida en equipo, Martín propone un plan: «Dos defendemos la base y tres vamos a por la bandera por el río». ' +
+      'Otro jugador contesta: «¿Tú? Si tu personaje lleva un gorro con forma de pollo». Y nadie vuelve a hablar del plan.',
+    opciones: ['falso-dilema', 'ad-hominem', 'apelacion-a-la-autoridad'],
+    correcta: 'ad-hominem',
+    explicacion:
+      'La respuesta habla de Martín (de su gorro), no de su plan. Lo que lleve puesto su personaje no dice nada sobre si la estrategia es buena: para saberlo hay que discutir el plan o probarlo.',
+  },
+  {
+    id: 'el-plato-de-pablo',
+    caso:
+      'Después de cenar, Irene le pide a su hermano Pablo que lleve su plato al lavavajillas. ' +
+      'Pablo responde: «¡Pues anda que tú, que esta mañana has dejado la taza del desayuno en el sofá!». Y el plato se queda en la mesa.',
+    opciones: ['hombre-de-paja', 'falsa-equivalencia', 'tu-quoque'],
+    correcta: 'tu-quoque',
+    explicacion:
+      'Pablo rechaza la petición porque Irene tampoco la cumple siempre («tú también»). Puede que Irene sea despistada con las tazas, pero eso no cambia que el plato tenga que ir al lavavajillas: recoger les toca a los dos.',
+  },
+  {
+    id: 'la-app-de-la-cantante',
+    caso:
+      'Una cantante muy famosa sale en un anuncio de una aplicación para aprender idiomas: «Con ella aprendí inglés en un mes». ' +
+      'Jaime lo tiene claro: «Si lo dice ella, seguro que funciona».',
+    opciones: ['apelacion-a-la-mayoria', 'apelacion-a-la-autoridad', 'apelacion-a-la-emocion'],
+    correcta: 'apelacion-a-la-autoridad',
+    explicacion:
+      'Jaime se fía por la fama de quien lo dice, no por pruebas. Cantar muy bien no convierte a nadie en experta en aprender idiomas, a ella le pagan por el anuncio y lo que le pasó a una persona no dice cómo le irá a los demás. No es apelación a la mayoría: aquí no se habla de cuánta gente usa la aplicación, sino de quién la anuncia.',
+  },
+  {
+    id: 'el-patinete-mas-vendido',
+    caso:
+      'En la tienda de deportes, un cartel enorme dice: «¡El patinete más vendido del año!». ' +
+      'Sofía le dice a su padre: «Tiene que ser el mejor: si lo compra tanta gente, por algo será». Todavía no ha mirado cuánto pesa, cómo frena ni cuánto cuesta.',
+    opciones: ['apelacion-a-la-mayoria', 'generalizacion-apresurada', 'apelacion-a-la-autoridad'],
+    correcta: 'apelacion-a-la-mayoria',
+    explicacion:
+      'Que mucha gente lo compre no demuestra que sea el mejor para ella: puede venderse mucho porque es barato o porque sale en muchos anuncios. Para elegir hay que mirar lo que de verdad importa: el peso, los frenos y el precio.',
+  },
+  {
+    id: 'helados-y-quemaduras',
+    caso:
+      'En clase de matemáticas, la profe enseña una gráfica: los meses en los que más helados se venden son también los meses con más quemaduras de sol. ' +
+      'Lucas levanta la mano: «¡Entonces los helados queman la piel!».',
+    opciones: ['causa-falsa', 'generalizacion-apresurada', 'falacia-del-francotirador'],
+    correcta: 'causa-falsa',
+    explicacion:
+      'Que dos cosas suban a la vez no significa que una cause la otra. En verano hace más calor y hay más sol: por eso se venden más helados y por eso hay más quemaduras. Hay una tercera causa detrás de las dos.',
+  },
+  {
+    id: 'la-camiseta-manchada',
+    caso:
+      'Hugo pide dos camisetas a una tienda de internet. Una llega perfecta y la otra, con una mancha. ' +
+      '«Comprar por internet es un desastre: todo llega estropeado», le dice a su abuela.',
+    opciones: ['pendiente-resbaladiza', 'causa-falsa', 'generalizacion-apresurada'],
+    correcta: 'generalizacion-apresurada',
+    explicacion:
+      'De una sola camiseta de una sola tienda, Hugo salta a «todo» y a «internet». Un caso no basta para saber cómo es el resto (y además la otra camiseta llegó bien). Sí tiene sentido reclamar a esa tienda.',
+  },
+  {
+    id: 'el-movil-de-900-euros',
+    caso:
+      'Elena busca un móvil sencillo para llamar a su familia y hacer fotos. El dependiente le enseña uno: «¿Se lleva este de 900 euros o prefiere uno que se le rompa a la semana?». ' +
+      'En el escaparate hay veinte modelos.',
+    opciones: ['falso-dilema', 'apelacion-a-la-mayoria', 'pendiente-resbaladiza'],
+    correcta: 'falso-dilema',
+    explicacion:
+      'El dependiente solo ofrece dos salidas, una carísima y otra horrible, cuando hay muchas más: el escaparate está lleno. Elena puede responder: «¿Qué otros modelos tienes para lo que necesito?».',
+  },
+  {
+    id: 'moviles-en-la-comida',
+    caso:
+      'El padre de Leo propone: «Me gustaría que en la comida de los sábados dejáramos todos los móviles en otra habitación». ' +
+      'Leo protesta: «¿O sea, que quieres que viva sin móvil, como en la Edad Media?».',
+    opciones: ['hombre-de-paja', 'falso-dilema', 'tu-quoque'],
+    correcta: 'hombre-de-paja',
+    explicacion:
+      'Leo cambia lo que ha dicho su padre (sin móviles en una comida a la semana, y para todos) por algo mucho más exagerado (sin móvil para siempre), que es más fácil de criticar. Para discutir de verdad hay que hablar de la propuesta real.',
+  },
+  {
+    id: 'musica-en-el-recreo',
+    caso:
+      'La clase vota si poner música suave en el recreo de los viernes. Rubén avisa: «Si ponemos música los viernes, luego la querréis todos los días; ' +
+      'luego, a todo volumen, y al final nadie podrá ni hablar en el patio».',
+    opciones: ['peticion-de-principio', 'generalizacion-apresurada', 'pendiente-resbaladiza'],
+    correcta: 'pendiente-resbaladiza',
+    explicacion:
+      'Rubén encadena pasos cada vez peores sin explicar por qué uno tiene que llevar al siguiente. La clase puede decidir solo los viernes, con el volumen bajo, y cambiarlo si molesta.',
+  },
+  {
+    id: 'la-piscina-secreta',
+    caso:
+      'En el patio corre el rumor de que en el sótano del cole hay una piscina secreta. Nadie la ha visto nunca. ' +
+      'Inés lo tiene claro: «Nadie ha demostrado que no exista, así que existe».',
+    opciones: ['falsa-equivalencia', 'apelacion-a-la-ignorancia', 'apelacion-a-la-autoridad'],
+    correcta: 'apelacion-a-la-ignorancia',
+    explicacion:
+      'Que nadie haya demostrado que algo es falso no lo convierte en verdadero. Lo honesto sería decir «no lo sabemos»… y, con una piscina, lo normal es que alguien ya la hubiera visto.',
+  },
+];
