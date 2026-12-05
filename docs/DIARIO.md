@@ -2,6 +2,44 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-05 (sábado, 4.ª) · Historia «James Lind y los doce marineros» y caso de petición de principio
+
+**Hecho**
+- **Nueva historia: «James Lind y los doce marineros»** (9-12, adolescentes y adultos; ~1.020 palabras): en 1747,
+  a bordo del HMS Salisbury, Lind repartió seis remedios contra el escorbuto entre seis parejas de marineros con
+  la misma comida y el mismo sitio; la de las naranjas y el limón mejoró en pocos días. Cuenta la idea de **prueba
+  justa** y **grupo de comparación**, por qué dos por grupo es poco (generalización apresurada), que Lind no sacó
+  la conclusión clara y que la Marina tardó hasta 1795. Actividad sin riesgos: dos aviones de papel, primero dos
+  lanzamientos y luego diez. Historias 3 → 4 (el KR pide 6). La enlazan John Snow y la generalización apresurada.
+  Rigor: VISTO BUENO con correcciones (Lind dio el agua de mar a dos de los más graves; «poco o nada»; el «rob» se
+  calentaba durante horas; en 1795 el reparto se fue extendiendo, no fue «toda la flota de golpe»; resumen sin
+  «el primero»). Sin búsqueda web en esta sesión: se quitaron volumen y páginas de dos artículos por no poder
+  confirmarlos. Lector escéptico: apta con cambios (aclarar que el agua de mar sienta mal y que la sidra lleva
+  alcohol; no decir que Lind «cae» en la generalización; «remedios de costumbre» para que encaje la apelación a
+  la tradición; no había pareja sin remedio). Pedagógico: apta con cambios, INFLESZ 79,4.
+- **Mejora de la web: guía didáctica de cuentos, ir directo a cada apartado.** En la tabla «Resumen», bajo cada
+  título sale «Ver guía ↓», que salta a su apartado y lo abre (el título sigue llevando al cuento). Va bajo el
+  título y no en una columna nueva para que se vea en el móvil sin desplazar la tabla. Con etiqueta accesible
+  («Ver guía de «…»»). Lighthouse 100/100/96/100 (el 96, solo en local).
+- **Arreglo pequeño: caso de petición de principio en /practica/** («El canal más fiable»: es fiable porque no
+  miente y no miente porque es el que más se puede creer). Su ficha ya muestra «Ponte a prueba». Lector
+  escéptico y pedagógico: aptos con cambios (la última respuesta cambia de palabras para que haya que pensar;
+  «probar varios trucos», no «un par»). Falacias con caso 83 % → 89 %.
+- Sin *issues* ni PRs abiertas; la PR #37 de hoy ya está publicada. Esta rama parte de `main`. No se pudo
+  comprobar sinefallaciis.com desde aquí (sin acceso a la web en esta sesión). Sin cuento: esta semana ya hubo.
+
+**KPIs antes → después**
+- Fichas 50 → 51 · historias 3 → 4 · páginas 70 → 71 · huérfanas 0 · enlaces rotos 0.
+- Falacias con caso en /practica/ 83 % → 89 % ✅ · sesgos con caso 100 % ✅.
+- Falacias y sesgos con cuento 46 % (sin cambio; regla de un cuento por semana).
+- Páginas demasiado largas en el móvil 0 ✅ (historia nueva 13,1 de 16; guía 13,7 → 13,8 de 20).
+- INFLESZ: peques 90,8 · 9-12 82,8 · adolescentes 81,4 · adultos 80,9. Ninguna en alarma.
+- Audiencia: 30 visitas en 7 días, páginas por visita 1 ⚠️ (todo «directo»).
+
+**Siguiente**: otra historia (efecto placebo, mejor con búsqueda web); casos de carga de la prueba y falacia de
+la falacia; guía didáctica de 9-12 (O1 KR3). El lunes empieza semana: toca cuento (p. ej. efecto halo o sesgo del
+superviviente).
+
 ## 2026-12-05 (sábado, 3.ª) · Sesgo «Sesgo retrospectivo» y ejercicio «¿Qué sesgo es?»
 
 **Hecho**
