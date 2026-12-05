@@ -6,6 +6,7 @@ resumen: "La torre de Rufo se cae una y otra vez. La marmota Matilde tiene una i
 fecha: 2026-12-04
 etiquetas: [escuchar, comprobar, ataque a la persona]
 orden: 13
+ideas: [falacias/ad-hominem]
 ---
 
 En el rincón de construcciones del cole, el armadillo Rufo quería hacer la torre más alta del mundo.

@@ -8,6 +8,7 @@ resumen: "Toni decide que hoy es un día de mala suerte. La urraca Clara le da d
 fecha: 2026-12-02
 etiquetas: [contar todo, fijarse, sesgo de confirmación]
 orden: 10
+ideas: [sesgos/sesgo-de-confirmacion]
 ---
 
 En el bosque de los castaños vivía el mapache Toni.

@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: catorce cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los catorce cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: quince cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los quince cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -11,11 +11,11 @@ fuentes:
   - "Raghubir, P. y Krishna, A. (1999). Vital Dimensions in Volume Perception: Can the Eye Fool the Stomach? Journal of Marketing Research, 36(3), 313-326."
 ---
 
-Esta guía sirve para leer los catorce cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+Esta guía sirve para leer los quince cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
 casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
 contar en vez de repetir, preguntar a quien sabe de verdad del tema, dar razones en vez de pedir solo
 con pena, comprobar qué nos dijeron de verdad antes de enfadarnos, buscar más opciones cuando parece que
-solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente, contestar a lo que el otro pidió de verdad, no a una versión agrandada, mirar la idea y no quién la dice, o mirar paso a paso si una cadena de consecuencias pasaría de verdad.
+solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente, contestar a lo que el otro pidió de verdad, no a una versión agrandada, mirar la idea y no quién la dice, mirar paso a paso si una cadena de consecuencias pasaría de verdad, o pensar si un consejo es bueno aunque quien lo da tampoco lo cumpla.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -43,6 +43,7 @@ otro.
 | [El hipopótamo Hugo y el paso de cebra](/cuentos/el-hipopotamo-hugo-y-el-paso-de-cebra/) | Agrandar lo que pide otro sirve para decirle que no, pero no contesta a lo que pidió | ¿A qué le estás diciendo que no? | 20-25 min |
 | [El armadillo Rufo y la torre de bloques](/cuentos/el-armadillo-rufo-y-la-torre-de-bloques/) | Quién dice una idea no la hace buena ni mala: hay que mirar la idea | ¿Qué ha dicho, no quién? | 20-25 min |
 | [El puercoespín Fermín y la ventana](/cuentos/el-puercoespin-fermin-y-la-ventana/) | Que un paso pequeño pueda traer otro no quiere decir que acabe en desastre: hay que mirar cada paso | ¿Y eso pasaría de verdad? | 20-25 min |
+| [El koala Nico y los rotuladores](/cuentos/el-koala-nico-y-los-rotuladores/) | Que quien da un consejo tampoco lo cumpla no hace malo el consejo | ¿El consejo es bueno? | 20-25 min (y la prueba, al día siguiente) |
 
 ## 1. El misterio del bocadillo de la osa Olga
 
@@ -446,6 +447,36 @@ absurdos (palomas que no saben sumar), no de miedo ni de accidentes.
 - **7-8 años:** que señalen qué paso sí podría pasar y piensen qué se podría hacer para pararlo, como cerrar la
   ventana.
 
+## 15. El koala Nico y los rotuladores
+
+**La idea, para el adulto:** la ardilla Celia le dice al koala Nico que tape los rotuladores, que se secan. Nico
+contesta tres veces «¡pues anda que tú!», porque ella también se los ha dejado destapados. Celia no se ofende:
+reconoce el fallo y enseña su «verde fantasma». Cuando Nico duda («a lo mejor ya era viejo»), prueban con dos
+rotuladores nuevos iguales, uno con tapa y otro sin ella. Que alguien no cumpla un consejo no hace malo el
+consejo: hay que mirar el consejo, no solo a quien lo da.
+
+**Antes de leer:** «¿Qué pasa si dejamos un rotulador sin tapa? ¿Lo habéis visto alguna vez?».
+
+**Durante:**
+- Después del tercer «¡pues anda que tú!»: «¿Nico está hablando de los rotuladores o de Celia?».
+- Cuando dejan los dos amarillos en la estantería: «¿Qué creéis que pasará mañana con cada uno?».
+
+**Después:**
+1. ¿Tenía razón Nico en lo que decía de Celia? ¿Y tenía razón Celia con su consejo?
+2. ¿Por qué probaron con dos rotuladores nuevos y no con el verde viejo?
+3. ¿Qué hizo Celia cuando Nico le recordó lo del verde?
+
+**Actividad: los dos soles.** Repetid la prueba del cuento con dos rotuladores iguales de un mismo paquete,
+mejor de un color oscuro: uno con tapa y otro sin ella, hasta el día siguiente (según la marca, puede hacer falta
+uno o dos días más para notarlo). Antes, cada peque dice qué cree que pasará; después, pintan un sol con cada uno y
+los comparan. Otro día, jugad a «¿Tiene razón?»: un adulto da un consejo sencillo y otro adulto (o un peluche) responde
+«¡pues anda que tú!». Los peques deciden si esa respuesta dice algo del consejo y piensan cómo podrían comprobarlo.
+
+Los «¡pues anda que tú!» los dicen siempre los adultos o los personajes, nunca un peque sobre un compañero real.
+
+- **4-5 años:** basta con la prueba de los rotuladores y la pregunta «¿cuál pinta mejor?».
+- **7-8 años:** que inventen otro consejo que sirva aunque quien lo dé a veces no lo cumpla, y cómo lo probarían.
+
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
 La pregunta de la topo Mía sirve para todo el curso. Escribidla en un cartel. Cuando alguien diga «todo el
@@ -468,6 +499,7 @@ Fijaos en señales como estas:
 - Antes de decir «¡pues no!», repiten lo que el otro ha pedido de verdad.
 - Prueban la idea de un compañero aunque estén enfadados con él.
 - Ante un «y luego… y luego…», preguntan si cada paso pasaría de verdad.
+- Ante un «¡pues anda que tú!», se preguntan si el consejo era bueno.
 
 Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestre, mirad cómo han cambiado.
 
@@ -480,6 +512,7 @@ Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestr
 - [Generalización apresurada](/falacias/generalizacion-apresurada/): la trampa de Bruno y la de quienes culpan al zorro Leo.
 - [Ad hominem](/falacias/ad-hominem/): no escuchar una idea por quién la dice, como Rufo con Matilde.
 - [Pendiente resbaladiza](/falacias/pendiente-resbaladiza/): la cadena de «y luego… y luego…» de Fermín, en versión adulta.
+- [Tu quoque](/falacias/tu-quoque/): el «¡pues anda que tú!» de Nico, en versión adulta.
 - [Apelación a la emoción](/falacias/apelacion-a-la-emocion/): la pena de Lupe y Teo, y la de muchos anuncios.
 - [Falso dilema](/falacias/falso-dilema/): el «o lo mío, o no juego» de Carola y Tomás, en versión adulta.
 - [Carga de la prueba](/falacias/carga-de-la-prueba/): el «demuéstrame tú que no» de Gil, en versión adulta.

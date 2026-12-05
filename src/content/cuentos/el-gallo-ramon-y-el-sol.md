@@ -6,6 +6,7 @@ resumen: Cada mañana Ramón canta y el sol sale. ¿Lo despierta él? La pollita
 fecha: 2026-11-28
 etiquetas: [causa, pruebas, experimentos]
 orden: 2
+ideas: [falacias/causa-falsa]
 ---
 
 En la granja vivía un gallo. Se llamaba Ramón.

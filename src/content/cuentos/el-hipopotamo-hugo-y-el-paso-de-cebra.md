@@ -6,6 +6,7 @@ resumen: "La cebra Zoe pide algo pequeño. Hugo lo cuenta cada vez más grande p
 fecha: 2026-12-03
 etiquetas: [escuchar, exagerar, hombre de paja]
 orden: 12
+ideas: [falacias/hombre-de-paja]
 ---
 
 En el rincón de juegos del cole, el hipopótamo Hugo estaba construyendo el atasco más largo del mundo.

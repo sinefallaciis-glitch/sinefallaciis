@@ -7,9 +7,12 @@ Prioridad: **P1** = mueve un KPI en rojo · **P2** = mejora clara · **P3** = id
 Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con *pull request*).
 
 ## P1
+- **Guía didáctica de cuentos: 47 pantallas en el móvil** (máx. 20). Partirla: una página índice (tabla «Resumen» y consejos) y la parte de cada cuento dentro de su propio cuento o en páginas cortas; o, como mínimo, cada cuento en un desplegable. Mantener la URL actual.
+- **Práctica de sesgos** («¿Qué sesgo es?», 6-8 casos) y casos de /practica/ para las 7 falacias que no tienen (emoción, carga de la prueba, falacia de la falacia, francotirador, falsa equivalencia, petición de principio, pregunta compleja). Así sube O2.
+- /para/adolescentes/ (9,4 pantallas) y /para/9-12/ (8,8) rozan el máximo de 10: antes de que lo pasen, agrupar por sección con «ver más» o mostrar primero una selección.
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales: falacia genética, apelación a la tradición.
-- **Peques sigue siendo el público con menos fichas (13)**: otro cuento (ideas sin cuento aún: sesgo del superviviente, tu quoque; el hombre de paja ya tiene dos).
+- Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento (ideas sin cuento aún: sesgo del superviviente, efecto halo, falacia de la falacia; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
@@ -58,8 +61,12 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuento «El armadillo Rufo» (~571 palabras): en la naturaleza solo el armadillo de tres bandas se hace bola entera; es licencia de cuento, pero se podría decir en la caja si algún lector lo pregunta.
 
 - «Un reto rápido» (portada, /para/9-12/ y /para/adolescentes/; es el componente `RetoRapido.astro`): medir si suben las visitas a /practica/ y las páginas por visita. Si se usa, hacer una tanda de casos de sesgos para ponerlo también en /para/adultos/.
-- «Efecto halo»: añadirlo a la ruta de adolescentes de «Empieza aquí» (*influencers*, anuncios) sustituyendo otra parada; caso del halo para una futura tanda de «¿Qué sesgo es?». Glosario: «efecto cuerno».
+- «Efecto halo»: caso del halo para una futura tanda de «¿Qué sesgo es?». Glosario: «efecto cuerno».
 - Cuento «El puercoespín Fermín» (~556 palabras): «olía a carrera» y «daba los pasos de uno en uno» quizá no los capten los de 4 años; vigilar si los docentes lo comentan.
+
+- «Idea de fondo» de los cuentos (campo `ideas`): si se usa, añadir en /cuentos/ un filtro o índice «por idea»; valorar si «La morsa que nunca vino» merece una ficha sobre rumores (teléfono escacharrado) para tener idea propia.
+- «Pregunta compleja» salió de la ruta de adolescentes de «Empieza aquí» (entró «Efecto halo»): valorarla en la de adultos.
+- Cuento «El koala Nico» (~509 palabras): la prueba de los rotuladores puede tardar más de una noche según la marca; si algún docente lo comenta, matizarlo también en el cuento.
 
 ## P3
 - Segunda tanda de «Detectives de falacias»: ya hay falacias suficientes (autoridad, *ad populum*, causa falsa, generalización).

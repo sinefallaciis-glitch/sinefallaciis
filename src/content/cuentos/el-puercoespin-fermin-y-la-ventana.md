@@ -6,6 +6,7 @@ resumen: "Hace calor y Lola quiere abrir la ventana. Fermín imagina que entrar�
 fecha: 2026-12-04
 etiquetas: [consecuencias, comprobar, pendiente resbaladiza]
 orden: 14
+ideas: [falacias/pendiente-resbaladiza]
 ---
 
 Después del recreo, la clase de la seño Brígida olía a carrera. A carrera, a bocadillo y a calcetín.

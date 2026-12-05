@@ -38,6 +38,10 @@ export const collections = {
   }),
   cuentos: coleccion('cuentos', {
     edad: z.string().optional(), // p. ej. "4-8 años"
+    // Falacias o sesgos que trabaja el cuento, como "seccion/ficha" (p. ej. "falacias/tu-quoque").
+    // Se muestran en los listados de cuentos y, al revés, en la ficha de esa falacia o sesgo
+    // («Para contárselo a los peques»). Si alguna no existe, la compilación falla.
+    ideas: z.array(z.string().regex(/^(falacias|sesgos)\/[a-z0-9-]+$/)).default([]),
   }),
   recursos: coleccion('recursos', {
     archivo: z.string().optional(), // ruta a un descargable dentro de public/

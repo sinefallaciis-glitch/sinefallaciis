@@ -6,6 +6,7 @@ resumen: "Bruno pregunta a dos amigos y lo tiene claro: ¡el brócoli no le gust
 fecha: 2026-11-29
 etiquetas: [generalizar, preguntar, pruebas]
 orden: 3
+ideas: [falacias/generalizacion-apresurada]
 ---
 
 En el bosque vivía un erizo. Se llamaba Bruno.
