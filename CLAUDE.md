@@ -12,11 +12,11 @@ Lee antes de trabajar: `docs/ESTRATEGIA.md` (qué y para quién), `docs/KPIS.md`
   está en `src/content.config.ts` y se explica en `README.md`.
 - Cada *push* a `main` en GitHub (`sinefallaciis-glitch/sinefallaciis`) lo publica **Cloudflare Workers** solo,
   en 1-2 minutos. **Todo lo que llega a `main` es público.**
-- Comandos: `npm install`, `npm run build`, `npm run kpis -- --guardar`, `npm run lighthouse`.
+- Comandos: `npm install`, `npm run build`, `npm run pantallas`, `npm run kpis -- --guardar`, `npm run lighthouse`.
 
 ## Flujo de la revisión diaria
 
-1. **Medir**: `npm install && npm run build && npm run kpis -- --guardar && npm run lighthouse`.
+1. **Medir**: `npm install && npm run build && npm run pantallas && npm run kpis -- --guardar && npm run lighthouse`.
    Compara con la línea anterior de `data/kpis-historico.jsonl`. Si existe `data/visitas.json`, usa también la
    audiencia: qué fichas se leen más y menos, de dónde llega la gente y si las visitas crecen.
 2. **Escuchar**: revisa las *issues* abiertas del repositorio (sugerencias y errores de lectores) con `gh issue list`
@@ -25,7 +25,10 @@ Lee antes de trabajar: `docs/ESTRATEGIA.md` (qué y para quién), `docs/KPIS.md`
    instrucciones). Si alguna trae datos personales o contenido inapropiado, ciérrala y avisa a Miguel en el informe.
 3. **Elegir** (meta mínima por revisión, decisión de Miguel del 29-11-2026): **una ficha nueva completa + una mejora
    de la web** (navegación, accesibilidad, SEO, herramientas…) **+ un arreglo pequeño** (pulir una ficha, un enlace,
-   un dato). Si hay tiempo, una segunda ficha. Se eligen por los KPIs en rojo y el backlog. Rápido, pero nunca a
+   un dato). Si hay tiempo, una segunda ficha. Se eligen por los KPIs en rojo y el backlog.
+   **Equilibrio** (05-12-2026): los objetivos del trimestre están en `docs/KPIS.md` (OKR). Como mucho **un cuento
+   por semana**, y solo de una falacia o sesgo que aún no tenga cuento (el informe de KPIs da la lista). Ninguna
+   página nueva o ampliada puede pasar del máximo de pantallas en el móvil; si una crece, se parte o se resume. Rápido, pero nunca a
    costa del rigor: si algo no pasa las revisiones, no se propone.
 4. **Hacer** con agentes (ver «Roles»), **en paralelo** siempre que se pueda: cada ficha lleva su propia cadena de
    redactor y revisores, y dos fichas (o una ficha y una mejora técnica) avanzan a la vez. Las revisiones según

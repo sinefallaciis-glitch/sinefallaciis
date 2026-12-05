@@ -7,9 +7,12 @@ Prioridad: **P1** = mueve un KPI en rojo · **P2** = mejora clara · **P3** = id
 Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con *pull request*).
 
 ## P1
+- **Guía didáctica de cuentos: 47 pantallas en el móvil** (máx. 20). Partirla: una página índice (tabla «Resumen» y consejos) y la parte de cada cuento dentro de su propio cuento o en páginas cortas; o, como mínimo, cada cuento en un desplegable. Mantener la URL actual.
+- **Práctica de sesgos** («¿Qué sesgo es?», 6-8 casos) y casos de /practica/ para las 7 falacias que no tienen (emoción, carga de la prueba, falacia de la falacia, francotirador, falsa equivalencia, petición de principio, pregunta compleja). Así sube O2.
+- /para/adolescentes/ (9,4 pantallas) y /para/9-12/ (8,8) rozan el máximo de 10: antes de que lo pasen, agrupar por sección con «ver más» o mostrar primero una selección.
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales: falacia genética, apelación a la tradición.
-- **Peques sigue siendo el público con menos fichas (15)**: otro cuento (ideas sin cuento aún: sesgo del superviviente, efecto halo, falacia de la falacia; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
+- Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento (ideas sin cuento aún: sesgo del superviviente, efecto halo, falacia de la falacia; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).

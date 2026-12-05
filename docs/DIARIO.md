@@ -33,8 +33,15 @@ Registro de cada revisión. Lo más reciente, arriba.
 - Lighthouse: portada 100/100/100/100; /cuentos/ 100/100/100/100; cuento y tu quoque 100/100/96/100.
 - Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (datos del 04-12, sin novedades).
 
-**Siguiente**: otro sesgo (Dunning-Kruger o encuadre) hacia los 8 de la fase 1; cuento del sesgo del
-superviviente; guía didáctica de 9-12.
+**Además (por la tarde, a raíz de una pregunta de Miguel sobre cuentos repetidos y páginas largas)**: nuevos
+objetivos del trimestre (OKR en `docs/KPIS.md`) y nuevos KPIs «Aprender y equilibrio» en `npm run kpis`: cuentos
+por idea (55 % de falacias y sesgos con cuento; 3 ideas con 2 cuentos, ninguna con más), casos de práctica por
+falacia (59 %), equilibrio de lo publicado y largo de cada página en el móvil (script nuevo `npm run pantallas`).
+Primer hallazgo: la guía didáctica de cuentos ocupa 47 pantallas de móvil; el glosario, 19; las fichas, 13-15.
+Regla nueva en CLAUDE.md: como mucho un cuento por semana y solo de ideas sin cuento.
+
+**Siguiente**: partir la guía didáctica (47 pantallas); práctica de sesgos y casos para las falacias que no
+tienen; otro sesgo (encuadre o Dunning-Kruger).
 
 ## 2026-12-04 (viernes, 5.ª) · Sesgo «Efecto halo» y «Un reto rápido» en las páginas por edad
 
