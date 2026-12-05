@@ -29,24 +29,25 @@ otro.
 
 | Cuento | Idea | Pregunta clave | Duración |
 |---|---|---|---|
-| [El misterio del bocadillo de la osa Olga](/cuentos/el-bocadillo-de-la-osa-olga/) | Una opinión sobre alguien no es una pista | ¿Y cómo lo sabemos? | 20-25 min |
-| [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/) | Que algo pase después no quiere decir que pase por eso | ¿Cómo lo podemos probar? | 20-25 min |
-| [La encuesta del brócoli](/cuentos/la-encuesta-del-brocoli/) | Con dos casos no se puede decir «todos» | ¿A cuántos hemos preguntado? | 25-30 min |
-| [La morsa que nunca vino](/cuentos/la-morsa-que-nunca-vino/) | Un mensaje cambia al pasar de boca en boca | ¿Quién lo dijo primero? | 20-25 min |
-| [Los dos tarros de la rana Rita](/cuentos/los-dos-tarros-de-la-rana-rita/) | Que lo digan muchos no lo hace verdad | ¿Lo contamos? | 20-25 min |
-| [El ruiseñor Tino y la pipa de girasol](/cuentos/el-ruisenor-tino-y-la-pipa/) | Saber mucho de una cosa no es saber de todo | ¿Sabe de esto? | 20-25 min |
-| [La nutria Lupe y el columpio rojo](/cuentos/la-nutria-lupe-y-el-columpio/) | Las lágrimas dicen que alguien está triste, no quién tiene razón | ¿Y por qué? | 20-25 min |
-| [El pingüino Pepe y las palabras exactas](/cuentos/el-pinguino-pepe-y-las-palabras-exactas/) | Lo que entendemos puede ser más grande que lo que nos dijeron | ¿Ha dicho eso o ha dicho otra cosa? | 20-25 min |
-| [La pelota de Carola y la torre de Tomás](/cuentos/la-pelota-de-carola-y-la-torre-de-tomas/) | Cuando parece que solo hay dos opciones, a menudo hay más | ¿Seguro que solo hay dos? | 20-25 min |
-| [Las piedras del mapache Toni](/cuentos/las-piedras-del-mapache-toni/) | Si solo contamos lo que encaja con lo que ya creemos, nos perdemos el resto | ¿Lo hemos contado todo? | 20-25 min |
-| [El lagarto Gil y las nubes de algodón de azúcar](/cuentos/el-lagarto-gil-y-las-nubes/) | Quien dice algo sorprendente es quien tiene que enseñar por qué | ¿Me lo enseñas? | 20-25 min |
-| [El hipopótamo Hugo y el paso de cebra](/cuentos/el-hipopotamo-hugo-y-el-paso-de-cebra/) | Agrandar lo que pide otro sirve para decirle que no, pero no contesta a lo que pidió | ¿A qué le estás diciendo que no? | 20-25 min |
-| [El armadillo Rufo y la torre de bloques](/cuentos/el-armadillo-rufo-y-la-torre-de-bloques/) | Quién dice una idea no la hace buena ni mala: hay que mirar la idea | ¿Qué ha dicho, no quién? | 20-25 min |
-| [El puercoespín Fermín y la ventana](/cuentos/el-puercoespin-fermin-y-la-ventana/) | Que un paso pequeño pueda traer otro no quiere decir que acabe en desastre: hay que mirar cada paso | ¿Y eso pasaría de verdad? | 20-25 min |
-| [El koala Nico y los rotuladores](/cuentos/el-koala-nico-y-los-rotuladores/) | Que quien da un consejo tampoco lo cumpla no hace malo el consejo | ¿El consejo es bueno? | 20-25 min (y la prueba, al día siguiente) |
+| [El misterio del bocadillo de la osa Olga](/cuentos/el-bocadillo-de-la-osa-olga/)<br><a href="#1-el-misterio-del-bocadillo-de-la-osa-olga" aria-label="Ver guía de «El misterio del bocadillo de la osa Olga»">Ver guía ↓</a> | Una opinión sobre alguien no es una pista | ¿Y cómo lo sabemos? | 20-25 min |
+| [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/)<br><a href="#2-el-gallo-ramón-y-el-sol-dormilón" aria-label="Ver guía de «El gallo Ramón y el sol dormilón»">Ver guía ↓</a> | Que algo pase después no quiere decir que pase por eso | ¿Cómo lo podemos probar? | 20-25 min |
+| [La encuesta del brócoli](/cuentos/la-encuesta-del-brocoli/)<br><a href="#3-la-encuesta-del-brócoli" aria-label="Ver guía de «La encuesta del brócoli»">Ver guía ↓</a> | Con dos casos no se puede decir «todos» | ¿A cuántos hemos preguntado? | 25-30 min |
+| [La morsa que nunca vino](/cuentos/la-morsa-que-nunca-vino/)<br><a href="#4-la-morsa-que-nunca-vino" aria-label="Ver guía de «La morsa que nunca vino»">Ver guía ↓</a> | Un mensaje cambia al pasar de boca en boca | ¿Quién lo dijo primero? | 20-25 min |
+| [Los dos tarros de la rana Rita](/cuentos/los-dos-tarros-de-la-rana-rita/)<br><a href="#5-los-dos-tarros-de-la-rana-rita" aria-label="Ver guía de «Los dos tarros de la rana Rita»">Ver guía ↓</a> | Que lo digan muchos no lo hace verdad | ¿Lo contamos? | 20-25 min |
+| [El ruiseñor Tino y la pipa de girasol](/cuentos/el-ruisenor-tino-y-la-pipa/)<br><a href="#6-el-ruiseñor-tino-y-la-pipa-de-girasol" aria-label="Ver guía de «El ruiseñor Tino y la pipa de girasol»">Ver guía ↓</a> | Saber mucho de una cosa no es saber de todo | ¿Sabe de esto? | 20-25 min |
+| [La nutria Lupe y el columpio rojo](/cuentos/la-nutria-lupe-y-el-columpio/)<br><a href="#7-la-nutria-lupe-y-el-columpio-rojo" aria-label="Ver guía de «La nutria Lupe y el columpio rojo»">Ver guía ↓</a> | Las lágrimas dicen que alguien está triste, no quién tiene razón | ¿Y por qué? | 20-25 min |
+| [El pingüino Pepe y las palabras exactas](/cuentos/el-pinguino-pepe-y-las-palabras-exactas/)<br><a href="#8-el-pingüino-pepe-y-las-palabras-exactas" aria-label="Ver guía de «El pingüino Pepe y las palabras exactas»">Ver guía ↓</a> | Lo que entendemos puede ser más grande que lo que nos dijeron | ¿Ha dicho eso o ha dicho otra cosa? | 20-25 min |
+| [La pelota de Carola y la torre de Tomás](/cuentos/la-pelota-de-carola-y-la-torre-de-tomas/)<br><a href="#9-la-pelota-de-carola-y-la-torre-de-tomás" aria-label="Ver guía de «La pelota de Carola y la torre de Tomás»">Ver guía ↓</a> | Cuando parece que solo hay dos opciones, a menudo hay más | ¿Seguro que solo hay dos? | 20-25 min |
+| [Las piedras del mapache Toni](/cuentos/las-piedras-del-mapache-toni/)<br><a href="#10-las-piedras-del-mapache-toni" aria-label="Ver guía de «Las piedras del mapache Toni»">Ver guía ↓</a> | Si solo contamos lo que encaja con lo que ya creemos, nos perdemos el resto | ¿Lo hemos contado todo? | 20-25 min |
+| [El lagarto Gil y las nubes de algodón de azúcar](/cuentos/el-lagarto-gil-y-las-nubes/)<br><a href="#11-el-lagarto-gil-y-las-nubes-de-algodón-de-azúcar" aria-label="Ver guía de «El lagarto Gil y las nubes de algodón de azúcar»">Ver guía ↓</a> | Quien dice algo sorprendente es quien tiene que enseñar por qué | ¿Me lo enseñas? | 20-25 min |
+| [El hipopótamo Hugo y el paso de cebra](/cuentos/el-hipopotamo-hugo-y-el-paso-de-cebra/)<br><a href="#12-el-hipopótamo-hugo-y-el-paso-de-cebra" aria-label="Ver guía de «El hipopótamo Hugo y el paso de cebra»">Ver guía ↓</a> | Agrandar lo que pide otro sirve para decirle que no, pero no contesta a lo que pidió | ¿A qué le estás diciendo que no? | 20-25 min |
+| [El armadillo Rufo y la torre de bloques](/cuentos/el-armadillo-rufo-y-la-torre-de-bloques/)<br><a href="#13-el-armadillo-rufo-y-la-torre-de-bloques" aria-label="Ver guía de «El armadillo Rufo y la torre de bloques»">Ver guía ↓</a> | Quién dice una idea no la hace buena ni mala: hay que mirar la idea | ¿Qué ha dicho, no quién? | 20-25 min |
+| [El puercoespín Fermín y la ventana](/cuentos/el-puercoespin-fermin-y-la-ventana/)<br><a href="#14-el-puercoespín-fermín-y-la-ventana" aria-label="Ver guía de «El puercoespín Fermín y la ventana»">Ver guía ↓</a> | Que un paso pequeño pueda traer otro no quiere decir que acabe en desastre: hay que mirar cada paso | ¿Y eso pasaría de verdad? | 20-25 min |
+| [El koala Nico y los rotuladores](/cuentos/el-koala-nico-y-los-rotuladores/)<br><a href="#15-el-koala-nico-y-los-rotuladores" aria-label="Ver guía de «El koala Nico y los rotuladores»">Ver guía ↓</a> | Que quien da un consejo tampoco lo cumpla no hace malo el consejo | ¿El consejo es bueno? | 20-25 min (y la prueba, al día siguiente) |
 
-Debajo, cada cuento tiene su apartado: preguntas para antes, durante y después, y una actividad. Pulsa en el
-título para abrirlo. Al imprimir la guía salen todos abiertos.
+Debajo, cada cuento tiene su apartado: preguntas para antes, durante y después, y una actividad. Pulsa en su
+título para abrirlo. En la tabla, el título lleva al cuento y «Ver guía», directo a su apartado. Al
+imprimir la guía salen todos abiertos.
 
 <details class="guia-cuento" id="1-el-misterio-del-bocadillo-de-la-osa-olga">
 <summary><h2>1. El misterio del bocadillo de la osa Olga</h2></summary>

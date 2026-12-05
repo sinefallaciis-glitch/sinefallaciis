@@ -170,4 +170,14 @@ export const casosPractica: CasoPractica[] = [
     explicacion:
       'La pregunta da por hecho que Celia usaba trucos. Si contesta «sí», reconoce que antes los usaba; si contesta «no», que los sigue usando. Lo mejor es no responder tal como viene: «No he usado trucos nunca. Si quieres, echamos otra partida y lo ves». No es un hombre de paja: Íker no deforma nada de lo que Celia haya dicho; esconde una acusación dentro de la pregunta.',
   },
+  {
+    id: 'el-youtuber-fiable',
+    caso:
+      'En el recreo discuten qué canal de vídeos da los mejores trucos para un juego de construir. Dani lo tiene claro: «El de MaxiBloques, porque es el más fiable». ' +
+      'Sara le pregunta por qué. «Porque nunca dice nada que no sea verdad». «¿Y cómo sabes que nunca dice nada falso?». «Hombre, porque es el que más se puede creer de todos».',
+    opciones: ['apelacion-a-la-mayoria', 'peticion-de-principio', 'generalizacion-apresurada'],
+    correcta: 'peticion-de-principio',
+    explicacion:
+      'Dani da vueltas en círculo: dice que MaxiBloques es fiable porque no miente, y que no miente porque es el más fiable, así que su razón no añade nada nuevo. No es apelación a la mayoría: no dice que lo vea mucha gente. Para salir del círculo hace falta algo comprobable: probar varios de sus trucos o ver si lo que explica coincide con otras fuentes.',
+  },
 ];

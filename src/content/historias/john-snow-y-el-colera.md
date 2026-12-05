@@ -119,4 +119,5 @@ Organización Mundial de la Salud, el agua segura, los desagües y la higiene so
    de una forma más justa?
 
 **Relacionadas:** [Hans, el caballo que sabía contar](/historias/el-caballo-hans/) (otra comparación que
-podía salir mal) y [el hombre de Piltdown](/historias/el-hombre-de-piltdown/) (otra pieza que no encajaba).
+podía salir mal) [el hombre de Piltdown](/historias/el-hombre-de-piltdown/) (otra pieza que no encajaba) y
+[James Lind y los doce marineros](/historias/james-lind-y-el-escorbuto/) (otra prueba comparando grupos, un siglo antes).

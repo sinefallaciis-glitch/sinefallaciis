@@ -7,8 +7,8 @@ Prioridad: **P1** = mueve un KPI en rojo · **P2** = mejora clara · **P3** = id
 Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con *pull request*).
 
 ## P1
-- Casos de /practica/ para las 3 falacias que no tienen (carga de la prueba, falacia de la falacia, petición de principio).
-- **Más historias (hay 3; el KR del trimestre pide 6)**: el efecto placebo, la talidomida y los ensayos clínicos.
+- Casos de /practica/ para las 2 falacias que no tienen (carga de la prueba, falacia de la falacia).
+- **Más historias (hay 4; el KR del trimestre pide 6)**: el efecto placebo, la talidomida y los ensayos clínicos (mejor con búsqueda web para el rigor).
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales: falacia genética, apelación a la novedad (la inversa de la tradición).
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento (ideas sin cuento aún: sesgo del superviviente, efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
@@ -89,3 +89,6 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - 🔒 Boletín por correo.
 - 🔒 Perfil en redes sociales.
 - 🔒 Podcast y vídeos.
+
+- Historia «James Lind y los doce marineros» (05-12, ~1.020 palabras, algo más de las 900 de 9-12): si se lee poco en esa edad, recortar «Lo que Lind no vio». Cuando haya búsqueda web, confirmar volumen y páginas de Bartholomew (2002) y Baron (2009), que se quitaron por no poder verificarlos. Glosario: «ensayo clínico», «grupo de comparación». Valorarla en la ruta de 9-12 de «Empieza aquí» (sustituyendo una parada).
+- Caso «El canal más fiable» (petición de principio, /practica/): si se hace otra tanda, un caso de razonamiento circular más sutil para adolescentes (p. ej. un anuncio).
