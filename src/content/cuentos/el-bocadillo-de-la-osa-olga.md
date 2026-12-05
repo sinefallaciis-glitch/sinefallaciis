@@ -6,6 +6,7 @@ resumen: Alguien se ha comido el bocadillo de Olga y todo el bosque sabe quién 
 fecha: 2026-11-28
 etiquetas: [pruebas, prejuicios, preguntar]
 orden: 1
+ideas: [falacias/generalizacion-apresurada, falacias/ad-hominem]
 ---
 
 La osa Olga dejó su bocadillo de miel encima de una piedra, junto al río, y se fue a beber agua.

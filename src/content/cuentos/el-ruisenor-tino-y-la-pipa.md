@@ -6,6 +6,7 @@ resumen: "Tino canta mejor que nadie en el bosque. Pero ¿sabe también plantar 
 fecha: 2026-12-01
 etiquetas: [autoridad, expertos, preguntar]
 orden: 6
+ideas: [falacias/apelacion-a-la-autoridad]
 ---
 
 En el bosque vivía un ruiseñor. Se llamaba Tino.

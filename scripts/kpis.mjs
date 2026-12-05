@@ -20,7 +20,17 @@ const OBJ = {
   legibilidad: { ninos: 80, mayores: 70, jovenes: 65, adultos: 55, educadores: 55 },
   fichasPorPublico: 5,
   fichasNuevas30d: 8,
+  // Aprender, no solo leer: cada falacia o sesgo debería tener cuento para peques y caso para practicar
+  ideasConCuento: 60, // % de falacias y sesgos con al menos un cuento (campo `ideas` de los cuentos)
+  ideasConPractica: 80, // % de falacias con al menos un caso en /practica/
+  cuentosPorIdeaMax: 2, // más cuentos de una misma idea = repetirse mientras otras no tienen ninguno
+  // Equilibrio: en los últimos 14 días, ninguna sección debería llevarse más de la mitad de lo nuevo
+  equilibrioMaxPct: 50,
+  // Largo en el móvil (pantallas de 375 × 667 px; lo mide `npm run pantallas`)
+  pantallasMax: { listado: 10, ficha: 16, consulta: 20 },
 };
+// Páginas de consulta (se leen a saltos, con índice): pueden ser más largas que una ficha
+const PAGINAS_CONSULTA = ['/glosario/', '/falacias/chuleta/', '/recursos/guia-didactica-cuentos/', '/practica/'];
 const SECCIONES_CON_FUENTES = ['falacias', 'sesgos', 'historias'];
 const MARCAS_ACTIVIDAD = /para hablar despu[eé]s|para pensar|c[oó]mo responder|c[oó]mo protegerse|qu[eé] nos ense[nñ]a|actividad/i;
 
@@ -164,6 +174,50 @@ if (fs.existsSync(DIST)) {
   }
 }
 
+// ---------- aprendizaje y equilibrio ----------
+// Ideas (falacias y sesgos) con cuento para peques y con caso de práctica
+const ideasTodas = fichas.filter((f) => ['falacias', 'sesgos'].includes(f.seccion)).map((f) => f.id);
+const cuentosPorIdea = Object.fromEntries(ideasTodas.map((i) => [i, 0]));
+for (const f of fichas.filter((f) => f.seccion === 'cuentos')) {
+  for (const i of f.datos.ideas || []) if (i in cuentosPorIdea) cuentosPorIdea[i]++;
+}
+const ideasSinCuento = ideasTodas.filter((i) => cuentosPorIdea[i] === 0);
+const ideasRepetidas = Object.entries(cuentosPorIdea).filter(([, n]) => n > OBJ.cuentosPorIdeaMax).map(([i, n]) => `${i} (${n})`);
+const PRACTICA = path.join(RAIZ, 'src/data/practica.ts');
+const casosPorFalacia = {};
+if (fs.existsSync(PRACTICA)) {
+  for (const m of leer(PRACTICA).matchAll(/correcta:\s*'([a-z0-9-]+)'/g)) casosPorFalacia[m[1]] = (casosPorFalacia[m[1]] || 0) + 1;
+}
+const falaciasTodas = ideasTodas.filter((i) => i.startsWith('falacias/'));
+const falaciasSinPractica = falaciasTodas.filter((i) => !casosPorFalacia[i.replace('falacias/', '')]);
+const sesgosSinPractica = ideasTodas.filter((i) => i.startsWith('sesgos/')); // todavía no hay práctica de sesgos
+
+// Equilibrio de lo publicado en los últimos 14 días, por sección
+const nuevas14 = fichas.filter((f) => !isNaN(new Date(f.datos.fecha)) && dias(f.datos.fecha) <= 14);
+const nuevas14PorSeccion = {};
+for (const f of nuevas14) nuevas14PorSeccion[f.seccion] = (nuevas14PorSeccion[f.seccion] || 0) + 1;
+const [seccionDominante, nDominante] = Object.entries(nuevas14PorSeccion).sort((a, b) => b[1] - a[1])[0] || ['—', 0];
+
+// Largo en el móvil (si se ha ejecutado `npm run pantallas` después de la compilación)
+const PANTALLAS = path.join(RAIZ, 'data/pantallas.json');
+let pantallas = null;
+if (fs.existsSync(PANTALLAS)) {
+  const datos = JSON.parse(leer(PANTALLAS));
+  const tipo = (r) => (PAGINAS_CONSULTA.includes(r) ? 'consulta' : r.split('/').filter(Boolean).length >= 2 && !r.startsWith('/para/') ? 'ficha' : 'listado');
+  const largas = Object.entries(datos.paginas)
+    .filter(([r, n]) => n > OBJ.pantallasMax[tipo(r)])
+    .sort((a, b) => b[1] - a[1])
+    .map(([r, n]) => `${r} (${n}; máx. ${OBJ.pantallasMax[tipo(r)]})`);
+  const deTipo = (t) => Object.entries(datos.paginas).filter(([r]) => tipo(r) === t).map(([, n]) => n);
+  pantallas = {
+    fecha: datos.fecha,
+    largas,
+    maxListado: Math.max(...deTipo('listado')),
+    maxFicha: Math.max(...deTipo('ficha')),
+    mediaFicha: media(deTipo('ficha')),
+  };
+}
+
 // ---------- resultado ----------
 const kpis = {
   fecha: HOY.toISOString().slice(0, 10),
@@ -189,6 +243,18 @@ const kpis = {
     fichasHuerfanas: huerfanas.length,
     palabrasMedias: media(fichas.map((f) => f.palabras)),
   },
+  aprendizaje: {
+    pctIdeasConCuento: pct(ideasTodas.length - ideasSinCuento.length, ideasTodas.length),
+    ideasSinCuento,
+    ideasRepetidas,
+    pctFalaciasConPractica: pct(falaciasTodas.length - falaciasSinPractica.length, falaciasTodas.length),
+    falaciasSinPractica,
+    sesgosConPractica: 0,
+    nuevas14PorSeccion,
+    pctSeccionDominante14d: pct(nDominante, nuevas14.length),
+    seccionDominante14d: seccionDominante,
+  },
+  ...(pantallas ? { movil: pantallas } : {}),
   tecnico: {
     paginas: tecnico.paginas,
     enlacesRotos: tecnico.enlacesRotos.length,
@@ -230,6 +296,22 @@ Legibilidad INFLESZ por público (alarma si una ficha baja de: ninos 80, mayores
 ${Object.entries(q.legibilidadPorPublico).map(([k, v]) => `${k} ${v ?? '—'}`).join(' · ')}
 ${q.legibilidadBajaObjetivo.length ? 'Por debajo del objetivo: ' + q.legibilidadBajaObjetivo.join(', ') : ''}
 ${q.sinFuentes.length ? 'Sin fuentes: ' + q.sinFuentes.join(', ') : ''}
+
+## Aprender y equilibrio
+| KPI | Valor | Objetivo |
+|---|---|---|
+| Falacias y sesgos con cuento para peques | ${kpis.aprendizaje.pctIdeasConCuento}% ${ok(kpis.aprendizaje.pctIdeasConCuento >= OBJ.ideasConCuento)} | ≥${OBJ.ideasConCuento}% |
+| Ideas con más de ${OBJ.cuentosPorIdeaMax} cuentos (repetición) | ${kpis.aprendizaje.ideasRepetidas.length} ${ok(kpis.aprendizaje.ideasRepetidas.length === 0)} | 0 |
+| Falacias con caso en /practica/ | ${kpis.aprendizaje.pctFalaciasConPractica}% ${ok(kpis.aprendizaje.pctFalaciasConPractica >= OBJ.ideasConPractica)} | ≥${OBJ.ideasConPractica}% |
+| Sesgos con práctica | 0 ⚠️ | ≥1 tanda |
+| Sección con más fichas nuevas (14 d) | ${kpis.aprendizaje.seccionDominante14d} ${kpis.aprendizaje.pctSeccionDominante14d}% ${ok(kpis.aprendizaje.pctSeccionDominante14d <= OBJ.equilibrioMaxPct)} | ≤${OBJ.equilibrioMaxPct}% |
+${pantallas ? `| Página más larga en el móvil: listados / fichas (pantallas) | ${pantallas.maxListado} / ${pantallas.maxFicha} | ≤${OBJ.pantallasMax.listado} / ≤${OBJ.pantallasMax.ficha} |
+| Páginas demasiado largas en el móvil | ${pantallas.largas.length} ${ok(pantallas.largas.length === 0)} | 0 |` : '| Largo en el móvil | sin medir (ejecuta `npm run pantallas`) | — |'}
+
+Nuevas en 14 días por sección: ${Object.entries(kpis.aprendizaje.nuevas14PorSeccion).map(([k, v]) => `${k} ${v}`).join(' · ') || '—'}
+Sin cuento todavía: ${kpis.aprendizaje.ideasSinCuento.join(', ') || '—'}
+Falacias sin caso de práctica: ${kpis.aprendizaje.falaciasSinPractica.join(', ') || '—'}
+${pantallas?.largas.length ? 'Demasiado largas en el móvil: ' + pantallas.largas.join(', ') : ''}
 
 ## Técnico
 | KPI | Valor | Objetivo |

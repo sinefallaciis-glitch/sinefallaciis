@@ -2,6 +2,147 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-05 (sábado) · Cuento «El koala Nico y los rotuladores» y cuentos enlazados con su falacia
+
+**Hecho**
+- **Nuevo cuento para peques: «El koala Nico y los rotuladores»** (*tu quoque*, ~509 palabras). Celia le dice a
+  Nico que tape los rotuladores; él contesta tres veces «¡pues anda que tú!», porque ella también se los deja
+  destapados. Celia lo reconoce sin ofenderse («verde fantasma») y, cuando Nico duda, prueban con dos amarillos
+  nuevos: uno con tapa y otro sin ella. Sección 15 en la guía didáctica (actividad «Los dos soles» y juego «¿Tiene
+  razón?»). Rigor: VISTO BUENO con una corrección (la actividad avisa de que, según la marca, puede hacer falta más
+  de una noche; mejor un color oscuro; sin búsqueda web en esta sesión). Lector escéptico: apto con un cambio (la
+  tapa perdida va enredada en el pelo, no en la oreja: a esa edad meterse cosas en el oído es un riesgo real).
+  Pedagógico: apto con cambios menores, INFLESZ ~87.
+- **Mejora de la web: cada cuento dice qué idea trabaja, y cada falacia ofrece su cuento.** Campo nuevo `ideas` en
+  los cuentos. Se ve en tres sitios: «Idea de fondo: …» en las tarjetas de /cuentos/ y /para/peques/; «Idea de
+  fondo, para adultos: …» arriba de cada cuento, con enlace; y un recuadro «Para contárselo a los peques» en las 12
+  fichas de falacias y sesgos que tienen cuento. Si un cuento apunta a una ficha que no existe, la compilación
+  falla. Objetivo: más enlaces entre públicos (familias que leen una falacia encuentran el cuento) y páginas por
+  visita. «La morsa que nunca vino» no tiene idea asignada (trata de rumores; no hay ficha que le encaje).
+  Pedagógico: apto con cambios («mayores» → «adultos», «trabaja» → «idea de fondo/muestra»). QA: OK (Lighthouse
+  100/100/96/100 en las fichas, el 96 solo en local; /cuentos/ 100; sin desbordes a 375 px).
+- Arreglo pequeño: en «Empieza aquí», la ruta de adolescentes cambia «Pregunta compleja» por «Efecto halo»
+  (*influencers* y anuncios; la ruta no tenía ningún sesgo). La ficha de pregunta compleja sigue publicada.
+- Sin *issues* ni comentarios de Miguel. PR #30 y #32 siguen pendientes; esta rama parte de `main`.
+  No se pudo comprobar sinefallaciis.com desde aquí (sin acceso a la web en esta sesión).
+
+**KPIs antes → después**
+- Fichas 45 → 46 · cuentos 14 → 15 · peques 14 → 15 · educadores 17 → 18 · públicos 5/5 ✅ · páginas 64 → 65 ·
+  huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,9.
+- INFLESZ: peques 91 → 90,8 · 9-12 83,1 · adolescentes 81,3 · adultos 80,8. Ninguna en alarma.
+- Lighthouse: portada 100/100/100/100; /cuentos/ 100/100/100/100; cuento y tu quoque 100/100/96/100.
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (datos del 04-12, sin novedades).
+
+**Además (por la tarde, a raíz de una pregunta de Miguel sobre cuentos repetidos y páginas largas)**: nuevos
+objetivos del trimestre (OKR en `docs/KPIS.md`) y nuevos KPIs «Aprender y equilibrio» en `npm run kpis`: cuentos
+por idea (55 % de falacias y sesgos con cuento; 3 ideas con 2 cuentos, ninguna con más), casos de práctica por
+falacia (59 %), equilibrio de lo publicado y largo de cada página en el móvil (script nuevo `npm run pantallas`).
+Primer hallazgo: la guía didáctica de cuentos ocupa 47 pantallas de móvil; el glosario, 19; las fichas, 13-15.
+Regla nueva en CLAUDE.md: como mucho un cuento por semana y solo de ideas sin cuento. Se propuso medir los
+aciertos de /practica/ y Miguel lo descartó con buen criterio: empujaría a hacer casos fáciles; los KPIs nuevos
+son avisos, no notas que subir (explicado en `docs/KPIS.md`).
+
+**Siguiente**: partir la guía didáctica (47 pantallas); práctica de sesgos y casos para las falacias que no
+tienen; otro sesgo (encuadre o Dunning-Kruger).
+
+## 2026-12-04 (viernes, 5.ª) · Sesgo «Efecto halo» y «Un reto rápido» en las páginas por edad
+
+**Hecho**
+- **Nuevo sesgo: «Efecto halo»** (9-12, adolescentes y adultos; ~1.280 palabras): una cualidad que nos gusta
+  (simpatía, fama, un envase bonito) tiñe todo lo demás. Ejemplos: un futbolista que anuncia un banco, un móvil
+  bonito y su batería, el compañero simpático en el trabajo de grupo, una entrevista de trabajo y una *influencer*
+  con una crema. Experimentos de Thorndike (1920) y Nisbett y Wilson (1977), caja de matices (efecto cuerno; a
+  veces dos rasgos sí van juntos: «pista, no prueba») y actividades: reto del anuncio y experimento de la
+  redacción limpia o con borrones. Sesgos 4 → 5 (la fase 1 pide 8). «Apelación a la autoridad» lo enlaza.
+  Rigor: VISTO BUENO con correcciones (Thorndike no «inventó» el fenómeno, solo lo bautizó; resultados de Nisbett
+  y Wilson ajustados al estudio; sin búsqueda web en esta sesión). Lector escéptico: apto con un cambio (el
+  experimento cambiaba dos cosas a la vez y cada persona veía las dos versiones). Pedagógico: apto con cambios
+  (resumen a 25 palabras; el experimento ya no da la respuesta), INFLESZ 80,4.
+- **Mejora de la web: «Un reto rápido» también en /para/9-12/ y /para/adolescentes/**. El bloque de la portada
+  pasa a ser un componente reutilizable; cada página muestra un caso distinto el mismo día. Objetivo: que quien
+  entra por su edad practique antes de elegir ficha (KPI páginas por visita = 1). QA: Lighthouse 100 en
+  /para/9-12/ y la portada, sin desbordes en móvil 375 px.
+- Arreglo pequeño: en /practica/, la explicación del «móvil de 900 euros» partida en frases más cortas.
+- Sin *issues* ni comentarios de Miguel. PR #30 y #32 siguen pendientes; esta rama parte de `main`.
+  No se pudo comprobar sinefallaciis.com desde aquí (sin acceso a la web en esta sesión).
+
+**KPIs antes → después**
+- Fichas 44 → 45 · sesgos 4 → 5 · 9-12 24 → 25 · adolescentes 26 → 27 · adultos 27 → 28 · públicos 5/5 ✅ ·
+  páginas 63 → 64 · huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,9.
+- INFLESZ: peques 91 · 9-12 83,1 → 83 · adolescentes 81,3 · adultos 80,8. Ninguna en alarma.
+- Lighthouse: portada y /para/9-12/ 100/100/100/100; efecto halo 100/100/96/100 (el 96, como siempre, solo en local).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (sin datos nuevos).
+
+**Siguiente**: otro sesgo (Dunning-Kruger o encuadre) hacia los 8 de la fase 1; cuento de *tu quoque*; guía
+didáctica de 9-12.
+
+## 2026-12-04 (viernes, 4.ª) · Cuento «El puercoespín Fermín», «Un reto rápido» en la portada
+
+**Hecho**
+- **Nuevo cuento para peques: «El puercoespín Fermín y la ventana»** (pendiente resbaladiza, ~556 palabras).
+  Después del recreo hace calor y la llama Lola pide abrir un poco la ventana; Fermín imagina que entrará una
+  hoja, luego diez, luego el otoño entero, y acabarán dando clase en el tejado. La hormiga Elena pregunta por cada
+  paso («¿y eso pasaría de verdad?»): entra una hoja (ese paso sí), luego otra y ya no más, y si entraran muchas se
+  cierra la ventana y se barre. Sección 14 en la guía didáctica (actividad «La cadena de Fermín», con anillas de
+  papel) y enlace desde la ficha «Pendiente resbaladiza». Rigor: VISTO BUENO con una corrección en la caja (sin
+  búsqueda web en esta sesión). Lector escéptico: apto con cambios (hojas coherentes, signos, aviso de «nunca de
+  miedo ni sobre un compañero» en la actividad). Pedagógico: apto, INFLESZ 87,8 (historia).
+- **Mejora de la web: «Un reto rápido» en la portada**: uno de los casos de «¿Qué falacia es?» con sus tres
+  opciones y la solución en un desplegable, y un enlace a todos los retos. Cambia de caso cada día que se publica
+  la web. Funciona sin JavaScript y no guarda nada. Objetivo: que quien entra por la portada (la mitad de las
+  visitas) haga algo más que mirar (KPI páginas por visita = 1). Pedagógico: apto con cambio («¿Quieres más?»).
+  QA: Lighthouse 100/100/100/100, sin desbordes en móvil 375 px.
+- Arreglo pequeño: en la guía didáctica faltaba una coma en la frase de presentación.
+- Sin *issues* ni comentarios de Miguel. PR #30 y #32 siguen pendientes; esta rama parte de `main` y es
+  independiente (si se aprueban varias, puede haber que encajar el diario y el backlog).
+  No se pudo comprobar sinefallaciis.com desde aquí (sin acceso a la web en esta sesión).
+
+**KPIs antes → después**
+- Fichas 43 → 44 · cuentos 13 → 14 · peques 13 → 14 · educadores 16 → 17 · públicos 5/5 ✅ · páginas 62 → 63 ·
+  huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,8 → 5,9.
+- INFLESZ: peques 91,5 → 91 · 9-12 83,1 · adolescentes 81,3 · adultos 80,8. Ninguna en alarma.
+- Lighthouse: portada 100/100/100/100; cuento 100/100/96/100 (el 96, como siempre, solo en local).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (sin datos nuevos).
+
+**Siguiente**: medir si el reto de la portada sube las páginas por visita; cuento de *tu quoque* o del sesgo del
+superviviente; guía didáctica de 9-12.
+
+## 2026-12-04 (viernes, 2.ª) · Cuento «El armadillo Rufo», ejercicio «¿Qué falacia es?» y enlace a practicar
+
+**Hecho**
+- **Nuevo cuento para peques: «El armadillo Rufo y la torre de bloques»** (ataque a la persona, ~571 palabras).
+  La torre de Rufo se cae una y otra vez; la marmota Matilde propone poner los bloques grandes abajo y Rufo dice
+  que no porque esa mañana ella le ganó a las canicas. La mariquita Dora pregunta qué ha dicho Matilde, no quién
+  lo dice («los bloques no saben quién ha ganado a las canicas»). Lo prueban, la torre aguanta y Rufo pide perdón.
+  Distinto del bocadillo de la osa Olga (allí, prejuicio sobre un grupo; aquí, un enfado personal). Sección 13 en
+  la guía didáctica (actividad «¿Quién o qué?», siempre con motivos inventados y nunca sobre un compañero real).
+  Rigor: VISTO BUENO (sin búsqueda web en esta sesión; datos de marmotas, mariquitas y estabilidad comprobados
+  con las fichas y conocimiento general). Lector escéptico: apto con cambios (Rufo habla a Matilde, no de ella;
+  Dora no se ríe de él; pregunta personal sin señalar a nadie; ejemplo de la actividad sin aludir al aspecto).
+  Pedagógico: apto con cambios (preguntas más abiertas), INFLESZ 86,6.
+- **Mejora de la web: ejercicio interactivo «¿Qué falacia es?»** (/practica/; 9-12, adolescentes y docentes):
+  10 casos cotidianos con 3 opciones; al pulsar, se marca acierto o fallo (con texto e icono, no solo color), se
+  explica y al final sale «Has acertado X de 10» con un mensaje amable y «Volver a empezar». Sin JavaScript, cada
+  caso tiene su «Ver la solución». No guarda datos del lector ni usa servicios externos. Los nombres de las falacias
+  salen de sus fichas y la compilación falla si alguno no existe. Enlazado desde /falacias/, /para/9-12/,
+  /para/adolescentes/, /para/docentes/ y el sitemap; no está en el menú. Rigor: VISTO BUENO. Lector escéptico:
+  apto con un cambio (explicación del caso de la cantante). Pedagógico: apto, INFLESZ 85. QA: OK (Lighthouse
+  100/100/100/100, teclado y móvil 360 px).
+- Arreglo pequeño: «Empieza aquí» termina invitando a practicar con el ejercicio; «Ataque a la persona» enlaza al
+  cuento nuevo.
+- Sin *issues*. PR #30 (revisión de esta mañana) sigue pendiente; esta rama parte de `main` y es independiente.
+  No se pudo comprobar sinefallaciis.com desde aquí (sin acceso a la web en esta sesión).
+
+**KPIs antes → después**
+- Fichas 42 → 43 · cuentos 12 → 13 · peques 12 → 13 · educadores 15 → 16 · públicos 5/5 ✅ · páginas 60 → 62 ·
+  huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,8 → 5,8.
+- INFLESZ: peques 91,8 → 91,5 · 9-12 83,1 · adolescentes 81,3 · adultos 80,8. Ninguna en alarma.
+- Lighthouse: /practica/ 100/100/100/100; cuento 100/100/96/100 (el 96, como siempre, solo en local).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (sin datos nuevos; parecen robots).
+
+**Siguiente**: medir si se usa /practica/ y ampliarla con una segunda tanda (sesgos, más casos); falacia
+«apelación a la tradición»; guía didáctica de 9-12.
+
 ## 2026-12-04 (viernes) · Sesgo «Falacia del coste hundido» y botón «Compartir esta ficha»
 
 **Hecho**
@@ -31,7 +172,48 @@ Registro de cada revisión. Lo más reciente, arriba.
 - Lighthouse: todo 100 salvo «buenas prácticas» 96 en fichas (solo en local, como siempre).
 - Audiencia: 40 visitas en 7 días, todas directas, páginas por visita 1 ⚠️ (sin datos nuevos).
 
+*(Propuesta en la PR #30; publicada el 05-12-2026 junto a lo posterior.)*
+
 **Siguiente**: otro sesgo (efecto halo); apelación a la tradición o falacia genética; guía didáctica de 9-12.
+
+## 2026-12-03 (jueves, 2.ª) · Falacia de la falacia, cuento «El hipopótamo Hugo» y chuleta de falacias
+
+**Hecho**
+- **Nueva falacia: «Falacia de la falacia»** (*argumentum ad logicam*; 9-12, adolescentes y adultos; ~1.300
+  palabras): concluir que algo es falso porque el argumento que lo defendía era malo. Ejemplos: las ballenas, la
+  caries, el casco de bici, un anuncio de zapatillas y un proveedor en la oficina. Lema: «falla el camino, no el
+  destino». Caja de matices (un mal argumento sí es motivo para no dejarse convencer todavía: «aún no lo sé»;
+  carga de la prueba) y reto de 5 casos con soluciones. Rigor: VISTO BUENO con correcciones (quitada una fuente
+  que no trataba esta falacia —Pirie—; añadidas Fischer 1970 y The Fallacy Files; traducción «argumento a la
+  lógica»; ejemplo de las zapatillas rehecho porque no ilustraba la falacia; solución de la rodilla suavizada).
+  Lector escéptico: apta con cambios (equivocarse no es mentir; frases más claras). Pedagógico: apta, INFLESZ
+  82,5. QA: OK.
+- **Nuevo cuento para peques: «El hipopótamo Hugo y el paso de cebra»** (hombre de paja, ~557 palabras). Zoe
+  pide «un caminito libre» en el atasco de coches de juguete de Hugo; él se lo cuenta al loro Leo cada vez más
+  grande («¡que nadie juegue nunca más con coches, ni los domingos!»). Zoe pregunta a qué le está diciendo que
+  no, Leo repite lo que pidió de verdad y Hugo inventa un paso de cebra. A diferencia del pingüino Pepe
+  (malentendido), aquí se agranda a propósito. Rigor: VISTO BUENO (cita de la caja corregida). Lector
+  escéptico: apto con cambios (Zoe mira a los dos lados antes de cruzar; loro coherente; pregunta de Zoe más
+  sencilla; pregunta personal en «Para hablar después»). Pedagógico: apto, INFLESZ 90,2. Sección 12 en la
+  guía didáctica de cuentos (actividad «el loro Leo»), revisada por pedagógico y lector escéptico.
+- **Mejora de la web: «Chuleta de falacias» para imprimir** (/falacias/chuleta/): las 17 falacias en una hoja
+  A4 a dos columnas (nombre, resumen y otros nombres) con «Tres preguntas que sirven para la mayoría». Se genera
+  sola: cada falacia nueva aparece sin tocar nada. Enlazada desde /falacias/ y /para/docentes/, y en el mapa
+  del sitio. No está en el menú. QA: OK (Lighthouse 100/100/100/100, 1 hoja A4, sin desbordes en móvil).
+- Arreglo pequeño: «Hombre de paja» enlaza al cuento nuevo; «Apelación a la ignorancia» explica en su caja el
+  error parecido (falacia de la falacia) y la enlaza.
+- Sin *issues* ni PR abiertas. sinefallaciis.com responde con la versión de la PR #28.
+
+**KPIs antes → después**
+- Fichas 40 → 42 · falacias 16 → 17 · cuentos 11 → 12 · peques 11 → 12 · 9-12 23 → 24 · adolescentes 25 → 26 ·
+  adultos 26 → 27 · educadores 14 → 15 · públicos 5/5 ✅ · páginas 57 → 60 · huérfanas 0 · enlaces rotos 0 ·
+  enlaces internos por ficha 5,6 → 5,8 · palabras medias 968 → 977.
+- INFLESZ: peques 92,1 → 91,8 · 9-12 83,2 → 83,1 · adolescentes 81,3 → 81,3 · adultos 80,7 → 80,8. Ninguna en alarma.
+- Lighthouse: 100 / 100 / 100 / 100 en la chuleta; 100 / 100 / 96 / 100 en las fichas nuevas (el 96, como
+  siempre, solo en local).
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (sin datos nuevos).
+
+**Siguiente**: un sesgo nuevo (coste hundido o efecto halo); guía didáctica de 9-12; medir si se visita la chuleta.
 
 ## 2026-12-03 (jueves) · Falacia «Apelación a la ignorancia», cuento «El lagarto Gil» y recuadro de palabras más útil
 

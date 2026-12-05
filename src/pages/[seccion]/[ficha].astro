@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Comentario from '../../components/Comentario.astro';
 import { secciones, getSeccion, publicos, urlPublico } from '../../data/secciones';
-import { fichasDe, formatoFecha, relacionadas } from '../../data/contenido';
+import { fichasDe, formatoFecha, relacionadas, ideasDeCuento, cuentosSobre } from '../../data/contenido';
 import { palabrasDeFichas } from '../../data/glosario';
 
 export async function getStaticPaths() {
@@ -27,6 +27,10 @@ const seccion = getSeccion(f.collection);
 const { Content } = await render(f);
 const d = f.data as Record<string, any>;
 const sugeridas = await relacionadas(f);
+// Cuentos y falacias/sesgos se enlazan entre sí: el cuento dice qué idea trabaja (campo `ideas`)
+// y la ficha de esa idea ofrece el cuento a quien tenga peques en casa o en clase.
+const ideas = f.collection === 'cuentos' ? await ideasDeCuento(f) : [];
+const cuentosPeques = ['falacias', 'sesgos'].includes(f.collection) ? await cuentosSobre(f.collection, f.id) : [];
 
 // Tiempo de lectura aproximado: palabras del texto (sin marcas de Markdown ni direcciones de enlaces).
 // Los cuentos se leen en voz alta con niños, más despacio (~130 palabras/min), y solo cuenta el cuento
@@ -90,6 +94,9 @@ const datosEstructurados = [
     {d.nombreLatin && <p class="meta"><em>{d.nombreLatin}</em></p>}
     {d.autor && <p class="meta">{d.autor}{d.anio ? ` · ${d.anio}` : ''}</p>}
     {d.edad && <p class="meta">Para leer con niños de {d.edad}</p>}
+    {ideas.length > 0 && (
+      <p class="meta">Idea de fondo, para adultos: {ideas.map((i, n) => <>{n > 0 && ' · '}<a href={`/${i.collection}/${i.id}/`}>{i.data.titulo}</a></>)}</p>
+    )}
     {d.epoca && <p class="meta">{d.epoca}</p>}
     <p class="resumen">{d.resumen}</p>
     <p class="meta lectura">{lectura}</p>
@@ -116,6 +123,16 @@ const datosEstructurados = [
     </p>
 
     <Content />
+
+    {cuentosPeques.length > 0 && (
+      <aside class="para-peques no-imprimir" aria-labelledby="para-peques">
+        <h2 id="para-peques">Para contárselo a los peques</h2>
+        <p class="meta">{cuentosPeques.length === 1 ? 'Este cuento muestra' : 'Estos cuentos muestran'} la misma idea a niños de 4 a 8 años, con preguntas para hablar después:</p>
+        <ul>
+          {cuentosPeques.map((c) => <li><a href={`/cuentos/${c.id}/`}>{c.data.titulo}</a></li>)}
+        </ul>
+      </aside>
+    )}
 
     {d.fuentes?.length > 0 && (
       <section class="fuentes">

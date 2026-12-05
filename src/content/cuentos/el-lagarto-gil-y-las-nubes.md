@@ -9,6 +9,7 @@ resumen: "El lagarto Gil dice cosas sorprendentes y, si le preguntan, contesta �
 fecha: 2026-12-03
 etiquetas: [pruebas, enseñar razones, carga de la prueba]
 orden: 11
+ideas: [falacias/carga-de-la-prueba]
 ---
 
 En el bosque de los robles vivía el lagarto Gil. Gil tenía un gorro de lana a rayas, una cola muy larga y muchas

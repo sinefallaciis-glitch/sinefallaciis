@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: once cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los once cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: quince cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los quince cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -11,11 +11,11 @@ fuentes:
   - "Raghubir, P. y Krishna, A. (1999). Vital Dimensions in Volume Perception: Can the Eye Fool the Stomach? Journal of Marketing Research, 36(3), 313-326."
 ---
 
-Esta guía sirve para leer los once cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+Esta guía sirve para leer los quince cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
 casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
 contar en vez de repetir, preguntar a quien sabe de verdad del tema, dar razones en vez de pedir solo
 con pena, comprobar qué nos dijeron de verdad antes de enfadarnos, buscar más opciones cuando parece que
-solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, o enseñar por qué lo decimos cuando decimos algo sorprendente.
+solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente, contestar a lo que el otro pidió de verdad, no a una versión agrandada, mirar la idea y no quién la dice, mirar paso a paso si una cadena de consecuencias pasaría de verdad, o pensar si un consejo es bueno aunque quien lo da tampoco lo cumpla.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -40,6 +40,10 @@ otro.
 | [La pelota de Carola y la torre de Tomás](/cuentos/la-pelota-de-carola-y-la-torre-de-tomas/) | Cuando parece que solo hay dos opciones, a menudo hay más | ¿Seguro que solo hay dos? | 20-25 min |
 | [Las piedras del mapache Toni](/cuentos/las-piedras-del-mapache-toni/) | Si solo contamos lo que encaja con lo que ya creemos, nos perdemos el resto | ¿Lo hemos contado todo? | 20-25 min |
 | [El lagarto Gil y las nubes de algodón de azúcar](/cuentos/el-lagarto-gil-y-las-nubes/) | Quien dice algo sorprendente es quien tiene que enseñar por qué | ¿Me lo enseñas? | 20-25 min |
+| [El hipopótamo Hugo y el paso de cebra](/cuentos/el-hipopotamo-hugo-y-el-paso-de-cebra/) | Agrandar lo que pide otro sirve para decirle que no, pero no contesta a lo que pidió | ¿A qué le estás diciendo que no? | 20-25 min |
+| [El armadillo Rufo y la torre de bloques](/cuentos/el-armadillo-rufo-y-la-torre-de-bloques/) | Quién dice una idea no la hace buena ni mala: hay que mirar la idea | ¿Qué ha dicho, no quién? | 20-25 min |
+| [El puercoespín Fermín y la ventana](/cuentos/el-puercoespin-fermin-y-la-ventana/) | Que un paso pequeño pueda traer otro no quiere decir que acabe en desastre: hay que mirar cada paso | ¿Y eso pasaría de verdad? | 20-25 min |
+| [El koala Nico y los rotuladores](/cuentos/el-koala-nico-y-los-rotuladores/) | Que quien da un consejo tampoco lo cumpla no hace malo el consejo | ¿El consejo es bueno? | 20-25 min (y la prueba, al día siguiente) |
 
 ## 1. El misterio del bocadillo de la osa Olga
 
@@ -352,6 +356,127 @@ peligro (nada de subirse a sitios ni probar cosas raras).
   dato de un libro) y lo traigan. ¿Qué cosas son fáciles de enseñar y cuáles no se pueden enseñar nunca, como los
   caracoles que cantan cuando nadie los oye?
 
+## 12. El hipopótamo Hugo y el paso de cebra
+
+**La idea, para el adulto:** la cebra Zoe pide un caminito libre en el atasco de coches de juguete de Hugo. Hugo
+se lo cuenta al loro Leo cada vez más grande («quiere quitarme los coches», «que nadie juegue nunca más») para
+contestar «¡pues no!». Leo solo repite «caminito libre». Zoe pregunta a qué le dice que no y, al escuchar lo que
+pidió de verdad, Hugo inventa un paso de cebra.
+
+**Antes de leer:** «Si alguien te pide "déjame un sitio", ¿te está pidiendo todo el sitio?».
+
+**Durante:**
+- Cuando Hugo se lo cuenta a Leo por segunda vez: «¿Es eso lo que ha pedido Zoe? ¿Qué ha cambiado?».
+- Cuando Zoe hace su pregunta: «¿Qué crees que contestará Hugo?».
+
+**Después:**
+1. ¿Qué pidió Zoe de verdad? ¿Qué le contaba Hugo a Leo?
+2. ¿Era más fácil decir que no a lo de verdad o a lo exagerado?
+3. ¿Qué se le ocurrió a Hugo cuando escuchó lo que había pedido Zoe?
+
+**Actividad: el loro Leo.** En grupos de tres. Uno propone algo pequeño («¿apagamos la tele cuando acabe este
+capítulo?»). Otro hace de loro y lo repite tal cual. El tercero lo agranda a propósito («¡quiere tirar la tele!»)
+y todos buscan qué ha cambiado. Luego se contesta a la frase del loro. Los papeles
+rotan: agrandar es parte del juego, no cosa de «el que se porta mal».
+
+Las propuestas son sobre planes o cosas («recoger las pinturas», «cambiar de canción»), nunca sobre un compañero
+ni sobre algo que alguien dijo de verdad en clase.
+
+- **4-5 años:** el adulto hace siempre de «agrandador», con voz divertida, y los peques hacen de loro a coro.
+- **7-8 años:** que escriban una propuesta y su versión agrandada, y digan cuál es más fácil de contestar.
+
+## 13. El armadillo Rufo y la torre de bloques
+
+**La idea, para el adulto:** la torre de bloques de Rufo se cae una y otra vez porque pone los pequeños abajo y
+el grande arriba. La marmota Matilde le propone poner los grandes abajo, pero Rufo no quiere ni oírla: esta
+mañana Matilde le ha ganado a las canicas. La mariquita Dora le pregunta qué ha dicho Matilde (no quién) y le
+propone probarlo. La torre aguanta, Rufo pide perdón y le pide a Matilde que le enseñe a tirar canicas.
+
+**Antes de leer:** «Si un amigo con el que estás enfadado te da una buena idea, ¿la probarías?».
+
+**Durante:**
+- Cuando Rufo dice «¡con MI canica azul!»: «¿Qué tienen que ver las canicas con la torre?».
+- Cuando Rufo empieza la torre con el bloque rojo abajo: «¿Qué crees que pasará ahora?».
+
+**Después:**
+1. ¿Por qué no quería Rufo probar la idea de Matilde? ¿Era por la torre o por otra cosa?
+2. ¿Qué preguntó Dora? ¿Y qué le propuso hacer?
+3. Al final, ¿qué le pidió Rufo a Matilde? ¿Por qué crees que se lo pidió?
+
+**Actividad: ¿Quién o qué?** El adulto dice una idea sencilla que se pueda probar en clase («si soplamos fuerte,
+la pluma llega más lejos», «la pelota bota más en el suelo que en la alfombra») y después dos respuestas: una
+que habla de la idea («¡vamos a probarlo!») y otra que habla de quien la dijo, con un motivo tonto e inventado
+(«no, porque ayer me ganaste al parchís»). Los peques gritan «¡qué!» o «¡quién!». Luego se prueba la idea.
+
+Las respuestas del «quién» las dice siempre el adulto, con motivos inventados y divertidos, nunca sobre un
+compañero real ni sobre su aspecto, su familia o algo que le pueda doler.
+
+- **4-5 años:** basta con dos o tres ideas, y probar al menos una de verdad.
+- **7-8 años:** que inventen ellos las ideas y las respuestas del «qué», y que expliquen por qué la del
+  «quién» no sirve para saber si la idea funciona.
+
+## 14. El puercoespín Fermín y la ventana
+
+**La idea, para el adulto:** después del recreo hace calor y la llama Lola pide abrir un poco la ventana. El
+puercoespín Fermín imagina una cadena: entrará una hoja, luego diez, luego el otoño entero, la clase se llenará
+hasta el techo y tendrán que dar clase en el tejado. La hormiga Elena le propone mirar paso a paso. La seño abre
+un palmo: entra una hoja (ese paso sí pasa), luego otra, y nada más. El otoño no cabe por el hueco y, si entraran
+muchas hojas, se cerraría la ventana. Pensar en las consecuencias está bien; la trampa es dar por segura toda la
+cadena.
+
+**Antes de leer:** «Si abres un poquito la ventana, ¿qué crees que puede pasar? ¿Y después?».
+
+**Durante:**
+- Cuando Fermín habla de dar clase en el tejado: «¿Qué parte os parece más difícil que ocurra de verdad?».
+- Cuando la seño abre la ventana: «¿Entrará una hoja? ¿Y diez? ¿Y el otoño entero?».
+
+**Después:**
+1. ¿Qué creía Fermín que iba a pasar? ¿Qué pasos ocurrieron de verdad?
+2. ¿Qué pregunta hacía Elena en cada paso?
+3. Si un día entraran muchas hojas, ¿qué podrían hacer?
+
+**Actividad: la cadena de Fermín.** El adulto dice un primer paso pequeño y sin importancia («si hoy me pongo los
+calcetines de colores…») y cada peque añade un paso, cada vez más disparatado, mientras se pega una anilla de
+papel a la cadena. Después se recorre la cadena anilla por anilla preguntando «¿y esto pasaría de verdad?».
+Donde la respuesta sea «no», se abre la anilla y se mira cuánto quedaba de cadena de verdad.
+
+Los primeros pasos son sobre cosas o planes sencillos, nunca sobre un compañero, y los finales son divertidos y
+absurdos (palomas que no saben sumar), no de miedo ni de accidentes.
+
+- **4-5 años:** cadenas de tres o cuatro anillas, y el adulto propone los pasos si cuesta inventarlos.
+- **7-8 años:** que señalen qué paso sí podría pasar y piensen qué se podría hacer para pararlo, como cerrar la
+  ventana.
+
+## 15. El koala Nico y los rotuladores
+
+**La idea, para el adulto:** la ardilla Celia le dice al koala Nico que tape los rotuladores, que se secan. Nico
+contesta tres veces «¡pues anda que tú!», porque ella también se los ha dejado destapados. Celia no se ofende:
+reconoce el fallo y enseña su «verde fantasma». Cuando Nico duda («a lo mejor ya era viejo»), prueban con dos
+rotuladores nuevos iguales, uno con tapa y otro sin ella. Que alguien no cumpla un consejo no hace malo el
+consejo: hay que mirar el consejo, no solo a quien lo da.
+
+**Antes de leer:** «¿Qué pasa si dejamos un rotulador sin tapa? ¿Lo habéis visto alguna vez?».
+
+**Durante:**
+- Después del tercer «¡pues anda que tú!»: «¿Nico está hablando de los rotuladores o de Celia?».
+- Cuando dejan los dos amarillos en la estantería: «¿Qué creéis que pasará mañana con cada uno?».
+
+**Después:**
+1. ¿Tenía razón Nico en lo que decía de Celia? ¿Y tenía razón Celia con su consejo?
+2. ¿Por qué probaron con dos rotuladores nuevos y no con el verde viejo?
+3. ¿Qué hizo Celia cuando Nico le recordó lo del verde?
+
+**Actividad: los dos soles.** Repetid la prueba del cuento con dos rotuladores iguales de un mismo paquete,
+mejor de un color oscuro: uno con tapa y otro sin ella, hasta el día siguiente (según la marca, puede hacer falta
+uno o dos días más para notarlo). Antes, cada peque dice qué cree que pasará; después, pintan un sol con cada uno y
+los comparan. Otro día, jugad a «¿Tiene razón?»: un adulto da un consejo sencillo y otro adulto (o un peluche) responde
+«¡pues anda que tú!». Los peques deciden si esa respuesta dice algo del consejo y piensan cómo podrían comprobarlo.
+
+Los «¡pues anda que tú!» los dicen siempre los adultos o los personajes, nunca un peque sobre un compañero real.
+
+- **4-5 años:** basta con la prueba de los rotuladores y la pregunta «¿cuál pinta mejor?».
+- **7-8 años:** que inventen otro consejo que sirva aunque quien lo dé a veces no lo cumpla, y cómo lo probarían.
+
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
 La pregunta de la topo Mía sirve para todo el curso. Escribidla en un cartel. Cuando alguien diga «todo el
@@ -371,6 +496,10 @@ Fijaos en señales como estas:
 - Ante un «o esto, o lo otro», buscan una tercera opción.
 - Antes de decir «siempre» o «nunca», cuentan también las veces que no pasó.
 - Cuando dicen algo sorprendente, lo enseñan o explican cómo lo saben, sin esperar a que se lo pidan.
+- Antes de decir «¡pues no!», repiten lo que el otro ha pedido de verdad.
+- Prueban la idea de un compañero aunque estén enfadados con él.
+- Ante un «y luego… y luego…», preguntan si cada paso pasaría de verdad.
+- Ante un «¡pues anda que tú!», se preguntan si el consejo era bueno.
 
 Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestre, mirad cómo han cambiado.
 
@@ -381,7 +510,9 @@ Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestr
 - [Empieza aquí](/empieza/): un recorrido por la web.
 - [Sesgo de confirmación](/sesgos/sesgo-de-confirmacion/): por qué recordamos lo que nos da la razón, como Toni con sus piedras grises.
 - [Generalización apresurada](/falacias/generalizacion-apresurada/): la trampa de Bruno y la de quienes culpan al zorro Leo.
-- [Ad hominem](/falacias/ad-hominem/): no escuchar una idea por quién la dice.
+- [Ad hominem](/falacias/ad-hominem/): no escuchar una idea por quién la dice, como Rufo con Matilde.
+- [Pendiente resbaladiza](/falacias/pendiente-resbaladiza/): la cadena de «y luego… y luego…» de Fermín, en versión adulta.
+- [Tu quoque](/falacias/tu-quoque/): el «¡pues anda que tú!» de Nico, en versión adulta.
 - [Apelación a la emoción](/falacias/apelacion-a-la-emocion/): la pena de Lupe y Teo, y la de muchos anuncios.
 - [Falso dilema](/falacias/falso-dilema/): el «o lo mío, o no juego» de Carola y Tomás, en versión adulta.
 - [Carga de la prueba](/falacias/carga-de-la-prueba/): el «demuéstrame tú que no» de Gil, en versión adulta.
