@@ -143,6 +143,39 @@ superviviente; guía didáctica de 9-12.
 **Siguiente**: medir si se usa /practica/ y ampliarla con una segunda tanda (sesgos, más casos); falacia
 «apelación a la tradición»; guía didáctica de 9-12.
 
+## 2026-12-04 (viernes) · Sesgo «Falacia del coste hundido» y botón «Compartir esta ficha»
+
+**Hecho**
+- **Nuevo sesgo: «Falacia del coste hundido»** (9-12, adolescentes y adultos; ~1.350 palabras): seguir con algo
+  solo porque ya hemos puesto en ello dinero, tiempo o esfuerzo. Ejemplos: un concierto pagado con fiebre y
+  lluvia, un videojuego de 40 horas que ya no gusta, la guitarra como extraescolar, la reparación del coche y un
+  proyecto de trabajo. Experimentos de Arkes y Blumer (1985: abonos de teatro y viaje de esquí) y Staw (1976:
+  escalada del compromiso), el origen del nombre «falacia del Concorde» y el hallazgo de que los niños pequeños
+  caen menos (Arkes y Ayton, 1999). Caja de matices: no confundir con la perseverancia; a veces seguir es lo
+  sensato; el efecto es más débil con dinero real (Friedman y otros, 2007). Reto de cuatro casos con soluciones.
+  Rigor: VISTO BUENO con correcciones (Dawkins y Carlisle compararon el error con el Concorde, pero no acuñaron la
+  expresión; el Concorde «no estaba claro que fuera a ser rentable», no «ya se veía»). Lector escéptico: apta con
+  cambios (con fiebre: «¿te pondrás peor?, ¿contagiarás?»; la guitarra no es «si cuesta, déjalo»; las averías
+  del coche sí informan del futuro). Pedagógico: apta con retoques, INFLESZ 82,9. QA: OK.
+- **Mejora de la web: botón «Compartir esta ficha»** en todas las fichas, debajo de «Imprimir». En el móvil abre
+  el menú de compartir del teléfono (WhatsApp, correo…); en el ordenador copia el enlace y lo avisa. Sin servicios
+  externos ni recogida de datos. Sin JavaScript no aparece y no sale al imprimir. QA: OK (44 px de alto,
+  contraste 15:1, aviso accesible para lectores de pantalla). Busca el KPI de alcance (fase 4).
+- Arreglo pequeño: término «Coste hundido» en el glosario; «Efecto anclaje» enlaza al sesgo nuevo.
+- Sin *issues*. La PR #29 (03-12, 2.ª) sigue pendiente de Miguel: esta rama parte de `main` y no la toca.
+  sinefallaciis.com responde con la versión de la PR #28.
+
+**KPIs antes → después**
+- Fichas 40 → 41 · sesgos 4 → 5 · 9-12 23 → 24 · adolescentes 25 → 26 · adultos 26 → 27 · públicos 5/5 ✅ ·
+  páginas 57 → 58 · huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,6 · palabras medias 968 → 978.
+- INFLESZ: adultos 80,7 → 80,8; resto igual. Ninguna en alarma.
+- Lighthouse: todo 100 salvo «buenas prácticas» 96 en fichas (solo en local, como siempre).
+- Audiencia: 40 visitas en 7 días, todas directas, páginas por visita 1 ⚠️ (sin datos nuevos).
+
+*(Propuesta en la PR #30; publicada el 05-12-2026 junto a lo posterior.)*
+
+**Siguiente**: otro sesgo (efecto halo); apelación a la tradición o falacia genética; guía didáctica de 9-12.
+
 ## 2026-12-03 (jueves, 2.ª) · Falacia de la falacia, cuento «El hipopótamo Hugo» y chuleta de falacias
 
 **Hecho**

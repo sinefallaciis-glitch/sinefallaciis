@@ -99,6 +99,13 @@ export const terminos: Termino[] = [
     mas: ['falacias/hombre-de-paja'],
   },
   {
+    id: 'coste-hundido',
+    termino: 'Coste hundido',
+    definicion: 'Lo que ya has gastado (dinero, tiempo o esfuerzo) y no puedes recuperar decidas lo que decidas. Como no cambia, no debería pesar al elegir qué hacer a partir de ahora: lo que cuenta es lo que viene.',
+    ejemplo: 'Pagaste la entrada de una película y a la media hora te aburre. Esos euros ya no vuelven, te quedes o te vayas. La pregunta útil es: ¿qué prefiero hacer con la hora y media que queda?',
+    mas: ['sesgos/coste-hundido'],
+  },
+  {
     id: 'correlacion',
     termino: 'Correlación',
     definicion: 'Cuando dos cosas suelen cambiar a la vez. Que vayan juntas no significa que una cause la otra: puede haber una tercera cosa detrás, o ser casualidad.',
@@ -254,6 +261,7 @@ const formasEspeciales: Record<string, string[]> = {
   'equilibrio-falso': ['equilibrio falso'],
   'grupo-de-control': ['grupo de control', 'grupos de control'],
   'experimento-natural': ['experimento natural', 'experimentos naturales'],
+  'coste-hundido': ['coste hundido', 'costes hundidos'],
   // «Brote» sola también es el de una planta: solo se reconocen formas que hablan de enfermedades
   // o de un brote ya mencionado («el brote», «del brote»).
   brote: ['brote de cólera', 'brotes de cólera', 'brote de una enfermedad', 'brotes de enfermedades', 'el brote', 'del brote'],

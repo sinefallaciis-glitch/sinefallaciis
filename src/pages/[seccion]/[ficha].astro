@@ -117,6 +117,11 @@ const datosEstructurados = [
       <span class="meta">Para clase o para casa.<span data-soluciones> Al imprimir se muestran también las soluciones.</span></span>
     </p>
 
+    <p class="compartir no-imprimir" data-compartir hidden>
+      <button type="button" class="boton-secundario">Compartir esta ficha</button>
+      <span class="meta" role="status" aria-live="polite" data-compartir-aviso></span>
+    </p>
+
     <Content />
 
     {cuentosPeques.length > 0 && (
@@ -178,6 +183,33 @@ const datosEstructurados = [
       bloque.querySelector('button')?.addEventListener('click', () => window.print());
       // Si la ficha no tiene soluciones plegadas, no prometemos que salgan al imprimir.
       if (!document.querySelector('.ficha details')) bloque.querySelector('[data-soluciones]')?.remove();
+    }
+    // Botón «Compartir esta ficha» (sin JavaScript no aparece). En el móvil abre el menú de compartir del
+    // propio teléfono (WhatsApp, correo…); en el ordenador copia el enlace. No usa servicios externos ni
+    // guarda nada: solo pasa la dirección de la página.
+    const compartir = document.querySelector<HTMLElement>('[data-compartir]');
+    const aviso = compartir?.querySelector<HTMLElement>('[data-compartir-aviso]');
+    const enlace = location.origin + location.pathname;
+    if (compartir && (navigator.share || navigator.clipboard)) {
+      compartir.hidden = false;
+      compartir.querySelector('button')?.addEventListener('click', async () => {
+        if (aviso) aviso.textContent = '';
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: document.title, url: enlace });
+            return;
+          } catch (e) {
+            // Si la persona cierra el menú, no hacemos nada más.
+            if ((e as DOMException).name === 'AbortError') return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(enlace);
+          if (aviso) aviso.textContent = 'Enlace copiado. Pégalo donde quieras compartirlo.';
+        } catch {
+          if (aviso) aviso.textContent = 'No se ha podido copiar. Copia la dirección de la barra del navegador.';
+        }
+      });
     }
     let abiertas: HTMLDetailsElement[] = [];
     window.addEventListener('beforeprint', () => {

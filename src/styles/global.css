@@ -181,6 +181,11 @@ main { padding: 2.5rem 0 4rem; }
 .imprimir { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: 1rem 0 1.5rem; }
 .imprimir[hidden] { display: none; }
 .imprimir .meta { margin: 0; }
+/* Botón «Compartir esta ficha»: debajo de «Imprimir», con el mismo aspecto */
+.compartir { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; margin: 1rem 0 1.5rem; }
+.compartir[hidden] { display: none; }
+.compartir .meta { margin: 0; }
+.imprimir:not([hidden]) + .compartir { margin-top: -0.75rem; }
 .boton-secundario {
   font: inherit; font-family: var(--sans); font-size: 0.95rem; font-weight: 600; min-height: 44px;
   padding: 0.45rem 1rem; border: 1px solid #8f8576; border-radius: 8px; background: transparent; color: var(--tinta); cursor: pointer;
