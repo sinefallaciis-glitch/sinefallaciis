@@ -6,6 +6,7 @@ resumen: Jacinta dice que hoy prefiere pintar. Pepe entiende que ya no quiere se
 fecha: 2026-12-02
 etiquetas: [escuchar, amistad, palabras]
 orden: 8
+ideas: [falacias/hombre-de-paja]
 ---
 
 En el cole del bosque, el recreo empezaba con un ¡riiin!

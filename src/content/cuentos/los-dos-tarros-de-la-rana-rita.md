@@ -9,6 +9,7 @@ resumen: "En el cole del prado todos gritan lo mismo: ¡el tarro alto tiene más
 fecha: 2026-11-29
 etiquetas: [mayoría, comprobar, contar]
 orden: 4
+ideas: [falacias/apelacion-a-la-mayoria]
 ---
 
 En el prado había un cole. El profe era un tejón y se llamaba Gus.

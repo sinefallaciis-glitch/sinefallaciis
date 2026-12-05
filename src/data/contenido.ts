@@ -48,3 +48,23 @@ export async function relacionadas(f: { id: string; collection: string; body?: s
     );
   return candidatas.slice(0, n).map((c) => c.o);
 }
+
+/**
+ * Falacias y sesgos que trabaja un cuento (campo `ideas`), como fichas completas.
+ * Si un cuento apunta a una ficha que no existe, la compilación falla para que no quede un enlace roto.
+ */
+export async function ideasDeCuento(cuento: { id: string; data: any }) {
+  const ideas: string[] = cuento.data.ideas ?? [];
+  const fichas = (await Promise.all([fichasDe('falacias'), fichasDe('sesgos')])).flat();
+  return ideas.map((ruta) => {
+    const ficha = fichas.find((f) => `${f.collection}/${f.id}` === ruta);
+    if (!ficha) throw new Error(`El cuento «${cuento.id}» dice que trabaja «${ruta}», pero esa ficha no existe.`);
+    return ficha;
+  });
+}
+
+/** Cuentos que trabajan una falacia o sesgo dado (para «Para contárselo a los peques»). */
+export async function cuentosSobre(collection: string, id: string) {
+  const cuentos = await fichasDe('cuentos');
+  return cuentos.filter((c) => ((c.data as any).ideas ?? []).includes(`${collection}/${id}`));
+}

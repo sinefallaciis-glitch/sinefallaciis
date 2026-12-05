@@ -2,6 +2,40 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-05 (sábado) · Cuento «El koala Nico y los rotuladores» y cuentos enlazados con su falacia
+
+**Hecho**
+- **Nuevo cuento para peques: «El koala Nico y los rotuladores»** (*tu quoque*, ~509 palabras). Celia le dice a
+  Nico que tape los rotuladores; él contesta tres veces «¡pues anda que tú!», porque ella también se los deja
+  destapados. Celia lo reconoce sin ofenderse («verde fantasma») y, cuando Nico duda, prueban con dos amarillos
+  nuevos: uno con tapa y otro sin ella. Sección 15 en la guía didáctica (actividad «Los dos soles» y juego «¿Tiene
+  razón?»). Rigor: VISTO BUENO con una corrección (la actividad avisa de que, según la marca, puede hacer falta más
+  de una noche; mejor un color oscuro; sin búsqueda web en esta sesión). Lector escéptico: apto con un cambio (la
+  tapa perdida va enredada en el pelo, no en la oreja: a esa edad meterse cosas en el oído es un riesgo real).
+  Pedagógico: apto con cambios menores, INFLESZ ~87.
+- **Mejora de la web: cada cuento dice qué idea trabaja, y cada falacia ofrece su cuento.** Campo nuevo `ideas` en
+  los cuentos. Se ve en tres sitios: «Idea de fondo: …» en las tarjetas de /cuentos/ y /para/peques/; «Idea de
+  fondo, para adultos: …» arriba de cada cuento, con enlace; y un recuadro «Para contárselo a los peques» en las 12
+  fichas de falacias y sesgos que tienen cuento. Si un cuento apunta a una ficha que no existe, la compilación
+  falla. Objetivo: más enlaces entre públicos (familias que leen una falacia encuentran el cuento) y páginas por
+  visita. «La morsa que nunca vino» no tiene idea asignada (trata de rumores; no hay ficha que le encaje).
+  Pedagógico: apto con cambios («mayores» → «adultos», «trabaja» → «idea de fondo/muestra»). QA: OK (Lighthouse
+  100/100/96/100 en las fichas, el 96 solo en local; /cuentos/ 100; sin desbordes a 375 px).
+- Arreglo pequeño: en «Empieza aquí», la ruta de adolescentes cambia «Pregunta compleja» por «Efecto halo»
+  (*influencers* y anuncios; la ruta no tenía ningún sesgo). La ficha de pregunta compleja sigue publicada.
+- Sin *issues* ni comentarios de Miguel. PR #30 y #32 siguen pendientes; esta rama parte de `main`.
+  No se pudo comprobar sinefallaciis.com desde aquí (sin acceso a la web en esta sesión).
+
+**KPIs antes → después**
+- Fichas 45 → 46 · cuentos 14 → 15 · peques 14 → 15 · educadores 17 → 18 · públicos 5/5 ✅ · páginas 64 → 65 ·
+  huérfanas 0 · enlaces rotos 0 · enlaces internos por ficha 5,9.
+- INFLESZ: peques 91 → 90,8 · 9-12 83,1 · adolescentes 81,3 · adultos 80,8. Ninguna en alarma.
+- Lighthouse: portada 100/100/100/100; /cuentos/ 100/100/100/100; cuento y tu quoque 100/100/96/100.
+- Audiencia: 40 visitas en 7 días, páginas por visita 1 ⚠️ (datos del 04-12, sin novedades).
+
+**Siguiente**: otro sesgo (Dunning-Kruger o encuadre) hacia los 8 de la fase 1; cuento del sesgo del
+superviviente; guía didáctica de 9-12.
+
 ## 2026-12-04 (viernes, 5.ª) · Sesgo «Efecto halo» y «Un reto rápido» en las páginas por edad
 
 **Hecho**

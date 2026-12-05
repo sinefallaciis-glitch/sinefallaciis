@@ -5,7 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import { secciones, getSeccion, publicos, paginasPublico } from '../../data/secciones';
 import type { PublicoId } from '../../data/secciones';
-import { fichasDe } from '../../data/contenido';
+import { fichasDe, ideasDeCuento } from '../../data/contenido';
 
 export function getStaticPaths() {
   return secciones.map((s) => ({ params: { seccion: s.id } }));
@@ -23,6 +23,10 @@ const corto: Record<PublicoId, string> = {
   educadores: 'Docentes',
 };
 const orden = Object.keys(publicos) as PublicoId[];
+// En los cuentos, qué falacia o sesgo trabaja cada uno (para que familias y docentes elijan por idea).
+const ideas = new Map(
+  await Promise.all(fichas.map(async (f) => [f.id, seccion.id === 'cuentos' ? (await ideasDeCuento(f)).map((i) => i.data.titulo) : []] as const)),
+);
 const presentes = orden.filter((p) => fichas.some((f) => (f.data.publico as string[]).includes(p)));
 // Solo hay filtro si sirve: más de 3 fichas, más de un público y al menos un público que no tengan todas
 // (si todas las fichas son para las mismas edades, los botones no ocultarían nada).
@@ -60,6 +64,7 @@ const conFiltro = presentes.length > 1 && fichas.length > 3 && filtraAlgo;
             <a class="tarjeta" href={`/${seccion.id}/${f.id}/`}>
               <h2>{f.data.titulo}</h2>
               <p>{f.data.resumen}</p>
+              {(ideas.get(f.id)?.length ?? 0) > 0 && <p class="tarjeta-para">Idea de fondo: {ideas.get(f.id)!.join(' · ')}</p>}
               <p class="tarjeta-para">Para: {orden.filter((p) => (f.data.publico as string[]).includes(p)).map((p) => corto[p]).join(' · ')}</p>
               {f.data.etiquetas.length > 0 && (
                 <div class="meta">{f.data.etiquetas.map((e) => <span class="etiqueta">{e}</span>)}</div>
