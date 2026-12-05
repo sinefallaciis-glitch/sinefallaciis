@@ -112,5 +112,8 @@ Compara las respuestas de los dos grupos y, al final, cuéntales el truco. (Solu
 ¿Lo quieres probar con niños de 9 a 12 años? El reto [El bote de caramelos](/recursos/el-bote-de-caramelos/) trae
 una versión para clase con un bote, garbanzos y papeles de dos colores.
 
+Otro error con el dinero de por medio: seguir con algo solo porque ya lo pagaste. Es la
+[falacia del coste hundido](/sesgos/coste-hundido/).
+
 Para saber más, lee [Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/). Y antes de
 reenviar una cifra llamativa, pásala por las [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/).

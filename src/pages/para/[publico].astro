@@ -2,7 +2,8 @@
 // Página por público (p. ej. /para/9-12/): todas las fichas pensadas para esa edad, agrupadas por sección.
 import Base from '../../layouts/Base.astro';
 import { secciones, paginasPublico, urlPublico, type PublicoId } from '../../data/secciones';
-import { fichasDe } from '../../data/contenido';
+import { fichasDe, ideasDeCuento } from '../../data/contenido';
+import RetoRapido from '../../components/RetoRapido.astro';
 import { casosPractica } from '../../data/practica';
 
 export function getStaticPaths() {
@@ -22,6 +23,10 @@ const grupos = (
     })),
   )
 ).filter((g) => g.fichas.length > 0);
+// En los cuentos, qué falacia o sesgo trabaja cada uno (para que familias y docentes elijan por idea).
+const ideasCuentos = new Map(
+  await Promise.all((await fichasDe('cuentos')).map(async (c) => [c.id, (await ideasDeCuento(c)).map((i) => i.data.titulo)] as const)),
+);
 const total = grupos.reduce((n, g) => n + g.fichas.length, 0);
 const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== id);
 ---
@@ -37,6 +42,8 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
   {(['mayores', 'jovenes', 'educadores'] as PublicoId[]).includes(id) && (
     <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos cortos para ponerte a prueba</a>.</p>
   )}
+  {/* Un caso distinto del de la portada el mismo día (desfase 3 o 6), para que quien llega aquí practique antes de elegir ficha. */}
+  {(['mayores', 'jovenes'] as PublicoId[]).includes(id) && <RetoRapido desfase={id === 'mayores' ? 3 : 6} />}
 
   {grupos.map((g) => (
     <section class="grupo-publico">
@@ -47,6 +54,9 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
             <a class="tarjeta" href={`/${g.seccion.id}/${f.id}/`}>
               <h3>{f.data.titulo}</h3>
               <p>{f.data.resumen}</p>
+              {g.seccion.id === 'cuentos' && (ideasCuentos.get(f.id)?.length ?? 0) > 0 && (
+                <p class="tarjeta-para">Idea de fondo: {ideasCuentos.get(f.id)!.join(' · ')}</p>
+              )}
             </a>
           </li>
         ))}

@@ -6,6 +6,7 @@ resumen: "Carola quiere jugar a la pelota y Tomás, hacer una torre. «Solo hay 
 fecha: 2026-12-02
 etiquetas: [opciones, decidir, jugar juntos]
 orden: 9
+ideas: [falacias/falso-dilema]
 ---
 
 En el prado, junto a la charca, vivían dos amigos.

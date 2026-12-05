@@ -6,6 +6,7 @@ resumen: "Lupe y Teo quieren el mismo columpio y los dos lloran. La abuela Petra
 fecha: 2026-12-01
 etiquetas: [emociones, razones, turnos]
 orden: 7
+ideas: [falacias/apelacion-a-la-emocion]
 ---
 
 En el parque del río había un columpio. Uno solo. Era rojo y hacía ñiii, ñiii.

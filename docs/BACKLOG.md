@@ -7,9 +7,12 @@ Prioridad: **P1** = mueve un KPI en rojo · **P2** = mejora clara · **P3** = id
 Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con *pull request*).
 
 ## P1
+- **Guía didáctica de cuentos: 47 pantallas en el móvil** (máx. 20). Partirla: una página índice (tabla «Resumen» y consejos) y la parte de cada cuento dentro de su propio cuento o en páginas cortas; o, como mínimo, cada cuento en un desplegable. Mantener la URL actual.
+- **Práctica de sesgos** («¿Qué sesgo es?», 6-8 casos) y casos de /practica/ para las 7 falacias que no tienen (emoción, carga de la prueba, falacia de la falacia, francotirador, falsa equivalencia, petición de principio, pregunta compleja). Así sube O2.
+- /para/adolescentes/ (9,4 pantallas) y /para/9-12/ (8,8) rozan el máximo de 10: antes de que lo pasen, agrupar por sección con «ver más» o mostrar primero una selección.
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales: falacia genética, apelación a la novedad (la inversa de la tradición).
-- **Peques sigue siendo el público con menos fichas (13)**: otro cuento (ideas sin cuento aún: pendiente resbaladiza, sesgo del superviviente, tu quoque; el hombre de paja ya tiene dos).
+- Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento (ideas sin cuento aún: sesgo del superviviente, efecto halo, falacia de la falacia; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
@@ -25,7 +28,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, placebo, mediana, ancla) y enlazarlos desde las fichas nuevas al escribirlas.
-- Más sesgos (ya hay 4): efecto Dunning-Kruger (con sus matices), efecto halo, falacia del coste hundido.
+- **Más sesgos (hay 6; la fase 1 pide 8)**: efecto Dunning-Kruger (con sus matices), sesgo de grupo (endogrupo), efecto de encuadre. (Con el coste hundido ya hay 6.)
 - **Más historias (hay 3)**: el efecto placebo, la talidomida y los ensayos clínicos.
 - Recuadro «Palabras de esta ficha»: ya prioriza términos específicos, pero muchas falacias solo tienen «Falacia» y «Argumento». Añadir al glosario términos que sí salen en sus textos (premisa, presunción de inocencia, refutar…).
 - Glosario: las formas «el brote»/«del brote» saltarían también con el brote de una planta; vigilar si alguna ficha lo usa así.
@@ -57,7 +60,20 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Ejercicio «¿Qué falacia es?» (/practica/): medir si se visita; si gusta, segunda tanda con más casos y otra de sesgos. Al publicar una falacia nueva, valorar añadir un caso.
 - Cuento «El armadillo Rufo» (~571 palabras): en la naturaleza solo el armadillo de tres bandas se hace bola entera; es licencia de cuento, pero se podría decir en la caja si algún lector lo pregunta.
 
-- Caja «Ponte a prueba»: solo sale en las 11 falacias con caso en /practica/. Añadir casos de las 7 que faltan (francotirador, falsa equivalencia, petición de principio, pregunta compleja, carga de la prueba, falacia de la falacia, apelación a la emoción) y, cuando haya ejercicio de sesgos, hacer lo mismo en los sesgos.
+- «Un reto rápido» (portada, /para/9-12/ y /para/adolescentes/; es el componente `RetoRapido.astro`): medir si suben las visitas a /practica/ y las páginas por visita. Si se usa, hacer una tanda de casos de sesgos para ponerlo también en /para/adultos/.
+- «Efecto halo»: caso del halo para una futura tanda de «¿Qué sesgo es?». Glosario: «efecto cuerno».
+- Cuento «El puercoespín Fermín» (~556 palabras): «olía a carrera» y «daba los pasos de uno en uno» quizá no los capten los de 4 años; vigilar si los docentes lo comentan.
+
+- «Idea de fondo» de los cuentos (campo `ideas`): si se usa, añadir en /cuentos/ un filtro o índice «por idea»; valorar si «La morsa que nunca vino» merece una ficha sobre rumores (teléfono escacharrado) para tener idea propia.
+- «Pregunta compleja» salió de la ruta de adolescentes de «Empieza aquí» (entró «Efecto halo»): valorarla en la de adultos.
+- Cuento «El koala Nico» (~509 palabras): la prueba de los rotuladores puede tardar más de una noche según la marca; si algún docente lo comenta, matizarlo también en el cuento.
+
+- Botón «Compartir esta ficha» (04-12): ver si aparecen visitas desde WhatsApp/redes en la procedencia. Si nadie lo usa en un mes, valorar quitarlo.
+- «Falacia del coste hundido» (~1.350 palabras) es la ficha de sesgos más larga: si se lee poco, recortar el ejemplo del proyecto de trabajo.
+- Rutas de «Empieza aquí»: valorar «Falacia del coste hundido» en la de adolescentes o adultos (videojuegos, suscripciones).
+- Cuento para peques sobre el coste hundido (p. ej. un castillo de arena que ya no gusta).
+
+- Caja «Ponte a prueba»: solo sale en las falacias con caso en /practica/. Añadir casos de las 7 que faltan (francotirador, falsa equivalencia, petición de principio, pregunta compleja, carga de la prueba, falacia de la falacia, apelación a la emoción) y, cuando haya ejercicio de sesgos, hacer lo mismo en los sesgos.
 - «Apelación a la tradición» (~1.200 palabras): fuente Damer (7.ª ed.) revisada sin búsqueda web; confirmarla cuando haya acceso. Valorarla en la ruta de adultos de «Empieza aquí» (trabajo, «siempre se ha hecho así»).
 
 ## P3

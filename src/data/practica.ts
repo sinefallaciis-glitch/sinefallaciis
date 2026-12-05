@@ -85,7 +85,7 @@ export const casosPractica: CasoPractica[] = [
     opciones: ['falso-dilema', 'apelacion-a-la-mayoria', 'pendiente-resbaladiza'],
     correcta: 'falso-dilema',
     explicacion:
-      'El dependiente solo ofrece dos salidas: una carísima y otra horrible. Pero hay muchas más, y el escaparate está lleno de ellas. Elena puede responder: «¿Qué otros modelos tienes para lo que necesito?».',
+      'El dependiente solo ofrece dos salidas: una carísima y otra horrible. Pero hay muchas más, porque el escaparate está lleno. Elena puede responder: «¿Qué otros modelos tienes para lo que necesito?».',
   },
   {
     id: 'moviles-en-la-comida',

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { secciones, getSeccion, paginasPublico, urlPublico, type PublicoId } from '../data/secciones';
 import { fichasDe, ultimasFichas } from '../data/contenido';
+import RetoRapido from '../components/RetoRapido.astro';
 
 const recuentos = Object.fromEntries(
   await Promise.all(secciones.map(async (s) => [s.id, (await fichasDe(s.id)).length]))
@@ -16,6 +17,7 @@ const porEdad = (Object.keys(paginasPublico) as PublicoId[]).map((p) => ({
   intro: paginasPublico[p].intro,
   total: todasFichas.filter((f) => (f.data.publico as string[]).includes(p)).length,
 }));
+
 ---
 
 <Base>
@@ -46,6 +48,8 @@ const porEdad = (Object.keys(paginasPublico) as PublicoId[]).map((p) => ({
       </li>
     ))}
   </ul>
+
+  <RetoRapido />
 
   <h2>Secciones</h2>
   <ul class="rejilla">
