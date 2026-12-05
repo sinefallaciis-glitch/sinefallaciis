@@ -24,15 +24,19 @@ de usar. Se revisan a final de febrero (decisión del 05-12-2026).
 **O2. Pasar de leer a practicar.** Se aprende haciendo, no leyendo.
 - KR1: falacias con al menos un caso en /practica/ ≥80 % (hoy 59 %).
 - KR2: una tanda de práctica de sesgos («¿Qué sesgo es?»).
-- KR3: páginas por visita ≥2 (hoy 1) cuando haya visitas reales.
+- KR3: páginas por visita ≥2 (hoy 1) cuando haya visitas reales (aviso, no meta: ver abajo).
 
 **O3. Cómoda de leer en el móvil.** Que nadie se pierda haciendo *scroll*.
 - KR1: 0 páginas por encima del máximo de pantallas en el móvil (hoy 1: la guía didáctica, 47 pantallas).
 - KR2: Lighthouse ≥95 en todo y 0 enlaces rotos (se mantiene).
 
-**Lo que todavía no se puede medir: si la gente aprende.** Lo ideal sería saber cuántos aciertan en /practica/
-la primera vez y si mejoran al repetir. Eso exige guardar resultados anónimos de los ejercicios, y recoger datos
-necesita la aprobación de Miguel 🔒. Mientras tanto se usan los indicadores indirectos de arriba.
+**Si la gente aprende no se mide con un número, y es a propósito** (decisión de Miguel, 05-12-2026). Se descartó
+guardar los aciertos de /practica/: no sabemos quién juega por primera vez, fallar un caso difícil puede enseñar
+más que acertar uno fácil y, si «más aciertos» fuera un objetivo, la forma más fácil de cumplirlo sería hacer
+casos más obvios. Por eso los indicadores de arriba son **avisos para no dejar huecos, no notas que subir** (igual
+que la legibilidad). Que un caso sea bueno, y no demasiado fácil, lo decide el lector escéptico. Para saber si la
+web ayuda se usan señales cualitativas: lo que escriben los lectores en el formulario de las fichas, lo que
+cuentan familias y docentes y, cuando haya visitas reales, si la gente vuelve y pasa de leer a practicar.
 
 ## Indicador principal (North Star)
 

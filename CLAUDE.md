@@ -69,7 +69,8 @@ Usa subagentes independientes para que el trabajo no se corrija a sí mismo:
 - **Lector escéptico** (subagente que NO ha visto la redacción): lee como un padre, un docente y un niño de esa
   edad. Busca ejemplos que no ilustran bien la idea (p. ej. que el rasgo «irrelevante» en realidad sí importe),
   falta de realismo (¿lo diría o haría así una persona real de esa edad, con ese motivo?), falta de sentido común, conductas peligrosas o poco recomendables normalizadas (comida, salud, seguridad),
-  humillación o estereotipos, y soluciones de acertijos que admiten otra lectura. Obligatorio en cuentos, acertijos
+  humillación o estereotipos, soluciones de acertijos que admiten otra lectura y casos de práctica tan obvios que no
+  hacen pensar. Obligatorio en cuentos, acertijos
   y cualquier ficha para menores.
 - **QA técnico**: compilación, enlaces, accesibilidad, aspecto en móvil.
 

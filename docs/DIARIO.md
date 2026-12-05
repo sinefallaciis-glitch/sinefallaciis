@@ -38,7 +38,9 @@ objetivos del trimestre (OKR en `docs/KPIS.md`) y nuevos KPIs «Aprender y equil
 por idea (55 % de falacias y sesgos con cuento; 3 ideas con 2 cuentos, ninguna con más), casos de práctica por
 falacia (59 %), equilibrio de lo publicado y largo de cada página en el móvil (script nuevo `npm run pantallas`).
 Primer hallazgo: la guía didáctica de cuentos ocupa 47 pantallas de móvil; el glosario, 19; las fichas, 13-15.
-Regla nueva en CLAUDE.md: como mucho un cuento por semana y solo de ideas sin cuento.
+Regla nueva en CLAUDE.md: como mucho un cuento por semana y solo de ideas sin cuento. Se propuso medir los
+aciertos de /practica/ y Miguel lo descartó con buen criterio: empujaría a hacer casos fáciles; los KPIs nuevos
+son avisos, no notas que subir (explicado en `docs/KPIS.md`).
 
 **Siguiente**: partir la guía didáctica (47 pantallas); práctica de sesgos y casos para las falacias que no
 tienen; otro sesgo (encuadre o Dunning-Kruger).
