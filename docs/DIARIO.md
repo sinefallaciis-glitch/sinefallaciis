@@ -2,6 +2,46 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-05 (sábado, 2.ª) · Sesgo «Efecto de encuadre», guía didáctica plegable y tres casos de práctica
+
+**Hecho**
+- **Nuevo sesgo: «Efecto de encuadre»** (9-12, adolescentes y adultos; ~1.200 palabras): lo mismo dicho de dos
+  formas («75 % magra» o «25 % grasa», «se salvan 200» o «mueren 400») nos hace decidir distinto. Ejemplos: una
+  nota contada en casa, las valoraciones de un móvil, una oferta, el yogur «0 % azúcares añadidos» (como pariente
+  cercano: elegir qué poner delante). Estudios: Tversky y Kahneman (1981), Levin y Gaeth (1988), McNeil et al.
+  (1982), McKenzie y Nelson (2003). Caja de matices (todo va en algún marco; a veces el marco da información) y
+  actividades: reto del súper o del móvil y experimento en clase con dos tarjetas. Sesgos 6 → 7 (la fase 1 pide 8).
+  Rigor: VISTO BUENO con una corrección (en Levin y Gaeth, unos probaron la carne y otros solo la vieron
+  descrita; sin búsqueda web en esta sesión). Lector escéptico: apta con cambios («1 de cada 20 valoraciones no
+  es positiva», no «compradores»; el yogur pasa al final; el experimento, con gente que no haya leído la ficha).
+  Pedagógico: apta con cambios («lo apetecible» en vez de «lo sano», «magra» explicada). «Efecto anclaje» y
+  «Efecto halo» la enlazan.
+- **Mejora de la web: la guía didáctica de cuentos ya no es eterna en el móvil** (47,5 → 13,7 pantallas). Cada
+  cuento va en un desplegable (título con flecha); la tabla «Resumen», los consejos y el final siguen a la vista.
+  Al imprimir salen todos abiertos (PDF de 14 páginas) y los enlaces directos a un apartado (#3-la-encuesta…) lo
+  abren solos. La URL no cambia. QA: Lighthouse 100/100/96/100 (el 96, solo en local), teclado y foco visibles.
+- **Mejora de la web (forzada por la regla de pantallas): /para/adolescentes/ pasaba a 10,1 pantallas** con la
+  ficha nueva. En las páginas por edad con más de 20 fichas, las secciones largas enseñan las 6 primeras (las
+  básicas) y un botón «Ver 12 falacias más». Adolescentes 9,4 → 7,4; 9-12 8,8 → 6,9; adultos 8,8 → 6,8. Peques y
+  docentes se ven enteras, como antes.
+- **Arreglo pequeño: tres casos nuevos en /practica/** (falsa equivalencia: el reparto de tareas de casa;
+  francotirador: la lista de «preguntas que van a caer»; apelación a la emoción: el vídeo de la mochila). Sus
+  fichas ya muestran la caja «Ponte a prueba». Lector escéptico y pedagógico: aptos (dos retoques de redacción).
+- Sin *issues* ni PRs abiertas; las PR #30, #32 y #35 ya están publicadas. Esta rama parte de `main`.
+  No se pudo comprobar sinefallaciis.com desde aquí (sin acceso a la web en esta sesión).
+
+**KPIs antes → después**
+- Fichas 48 → 49 · sesgos 6 → 7 · páginas 67 → 68 · huérfanas 0 · enlaces rotos 0 · enlaces internos 5,9.
+- Páginas demasiado largas en el móvil 1 → 0 ✅ (O3 KR1 cumplido).
+- Falacias con caso en /practica/ 61 % → 78 % ⚠️ (falta uno para el 80 %).
+- Falacias y sesgos con cuento 50 % → 48 % ⚠️ (baja porque el sesgo nuevo aún no tiene cuento; normal).
+- INFLESZ: peques 90,8 · 9-12 83,2 · adolescentes 81,6 · adultos 81,1. Ninguna en alarma.
+- Lighthouse: todas las páginas medidas 99-100 en rendimiento, 100 en accesibilidad y SEO.
+- Audiencia: 30 visitas en 7 días, páginas por visita 1 ⚠️ (todo «directo»).
+
+**Siguiente**: un caso de práctica de petición de principio o pregunta compleja (pasa el 80 %); tanda «¿Qué sesgo
+es?»; octavo sesgo (Dunning-Kruger o endogrupo).
+
 ## 2026-12-05 (sábado) · Cuento «El koala Nico y los rotuladores» y cuentos enlazados con su falacia
 
 **Hecho**

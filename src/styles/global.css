@@ -202,3 +202,19 @@ main { padding: 2.5rem 0 4rem; }
   .ficha details > summary::-webkit-details-marker { display: none; }
   .etiqueta { border: 0; padding: 0 0.4rem 0 0; }
 }
+
+/* Guía didáctica de cuentos: cada cuento en un desplegable para que la página no sea eterna en el móvil.
+   Al imprimir se abren todos (ver el script de [ficha].astro) y se pueden partir entre páginas. */
+.ficha details.guia-cuento { border-top: 1px solid var(--linea); padding: 0.2rem 0; }
+.ficha details.guia-cuento:last-of-type { border-bottom: 1px solid var(--linea); }
+.ficha details.guia-cuento > summary { cursor: pointer; padding: 0.7rem 0; display: flex; gap: 0.6rem; align-items: baseline; list-style: none; }
+.ficha details.guia-cuento > summary::-webkit-details-marker { display: none; }
+.ficha details.guia-cuento > summary::before { content: '▸'; color: var(--acento); flex: none; transition: transform 0.15s; }
+.ficha details.guia-cuento[open] > summary::before { transform: rotate(90deg); }
+.ficha details.guia-cuento > summary h2 { display: inline; margin: 0; font-size: 1.2rem; }
+.ficha details.guia-cuento > summary:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+@media print {
+  .ficha details.guia-cuento { break-inside: auto; page-break-inside: auto; border: 0; }
+  .ficha details.guia-cuento > summary::before { content: none; }
+  .ficha details.guia-cuento > summary h2 { font-size: 1.3rem; }
+}

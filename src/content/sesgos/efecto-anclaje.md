@@ -113,7 +113,8 @@ Compara las respuestas de los dos grupos y, al final, cuéntales el truco. (Solu
 una versión para clase con un bote, garbanzos y papeles de dos colores.
 
 Otro error con el dinero de por medio: seguir con algo solo porque ya lo pagaste. Es la
-[falacia del coste hundido](/sesgos/coste-hundido/).
+[falacia del coste hundido](/sesgos/coste-hundido/). Y si te fijas no en la cifra sino en cómo te la cuentan («ahorras» o «pagas de más»),
+mira el [efecto de encuadre](/sesgos/efecto-de-encuadre/).
 
 Para saber más, lee [Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/). Y antes de
 reenviar una cifra llamativa, pásala por las [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/).

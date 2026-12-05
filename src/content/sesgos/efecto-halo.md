@@ -99,7 +99,8 @@ nuevo, puede que la marca le pague.
 - **Usa la misma lista para todos.** En clase, en un concurso o en una entrevista, decide antes qué vas a
   valorar y con qué criterios. Así es más difícil que una buena impresión lo mezcle todo.
 - **Fíjate en quién paga.** Si alguien famoso anuncia algo, pregúntate si cobra por ello. Muchas veces el
-  halo es precisamente lo que se está comprando.
+  halo es precisamente lo que se está comprando. Y fíjate también en cómo te lo cuentan: es el
+  [efecto de encuadre](/sesgos/efecto-de-encuadre/).
 
 <div class="caja">
 
