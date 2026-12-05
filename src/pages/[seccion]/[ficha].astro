@@ -194,8 +194,9 @@ const datosEstructurados = [
     if (bloque) {
       bloque.hidden = false;
       bloque.querySelector('button')?.addEventListener('click', () => window.print());
-      // Si la ficha no tiene soluciones plegadas, no prometemos que salgan al imprimir.
-      if (!document.querySelector('.ficha details')) bloque.querySelector('[data-soluciones]')?.remove();
+      // Si la ficha no tiene soluciones plegadas, no prometemos que salgan al imprimir (los desplegables de la
+      // guía didáctica no son soluciones: también se abren al imprimir, pero no hace falta avisar).
+      if (!document.querySelector('.ficha details:not(.guia-cuento)')) bloque.querySelector('[data-soluciones]')?.remove();
     }
     // Botón «Compartir esta ficha» (sin JavaScript no aparece). En el móvil abre el menú de compartir del
     // propio teléfono (WhatsApp, correo…); en el ordenador copia el enlace. No usa servicios externos ni
@@ -224,6 +225,19 @@ const datosEstructurados = [
         }
       });
     }
+    // Si se llega con un enlace a un apartado que está dentro de un desplegable cerrado (p. ej.
+    // /recursos/guia-didactica-cuentos/#3-la-encuesta-del-brócoli), se abre y se va hasta él.
+    const abrirDesdeEnlace = () => {
+      if (!location.hash) return;
+      const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const plegado = destino?.closest('details');
+      if (destino && plegado && !plegado.open) {
+        plegado.open = true;
+        destino.scrollIntoView();
+      }
+    };
+    abrirDesdeEnlace();
+    window.addEventListener('hashchange', abrirDesdeEnlace);
     let abiertas: HTMLDetailsElement[] = [];
     window.addEventListener('beforeprint', () => {
       // Se acumula (no se sustituye) por si el navegador lanza «beforeprint» dos veces seguidas.

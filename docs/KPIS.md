@@ -17,17 +17,17 @@ de usar. Se revisan a final de febrero (decisión del 05-12-2026).
 
 **O1. Cada idea, para cada edad.** Que una falacia o un sesgo se pueda trabajar en casa con peques, en clase con
 9-12 años y a solas siendo adulto.
-- KR1: falacias y sesgos con cuento para peques ≥60 % (hoy 55 %), sin repetir idea mientras otras no tengan cuento.
-- KR2: 8 sesgos (hoy 5) y 6 historias (hoy 3).
+- KR1: falacias y sesgos con cuento para peques ≥60 % (hoy 48 %), sin repetir idea mientras otras no tengan cuento.
+- KR2: 8 sesgos (hoy 7) y 6 historias (hoy 3).
 - KR3: guía didáctica para 9-12 años publicada.
 
 **O2. Pasar de leer a practicar.** Se aprende haciendo, no leyendo.
-- KR1: falacias con al menos un caso en /practica/ ≥80 % (hoy 59 %).
+- KR1: falacias con al menos un caso en /practica/ ≥80 % (hoy 78 %).
 - KR2: una tanda de práctica de sesgos («¿Qué sesgo es?»).
 - KR3: páginas por visita ≥2 (hoy 1) cuando haya visitas reales (aviso, no meta: ver abajo).
 
 **O3. Cómoda de leer en el móvil.** Que nadie se pierda haciendo *scroll*.
-- KR1: 0 páginas por encima del máximo de pantallas en el móvil (hoy 1: la guía didáctica, 47 pantallas).
+- KR1: 0 páginas por encima del máximo de pantallas en el móvil (hoy 0 ✅: la guía didáctica pasó de 47 a 14 con desplegables).
 - KR2: Lighthouse ≥95 en todo y 0 enlaces rotos (se mantiene).
 
 **Si la gente aprende no se mide con un número, y es a propósito** (decisión de Miguel, 05-12-2026). Se descartó

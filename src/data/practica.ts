@@ -127,4 +127,37 @@ export const casosPractica: CasoPractica[] = [
     explicacion:
       'El monitor no dice qué tiene de bueno la libreta ni qué tiene de malo la hoja: solo que es lo de siempre. Que algo se haga desde hace años no demuestra que sea lo mejor. Puede que la libreta tenga ventajas de verdad (no hay que encender nada), pero entonces habría que decirlas y compararlas. No es apelación a la mayoría: no habla de cuánta gente lo hace, sino de cuánto tiempo lleva haciéndose.',
   },
+  {
+    id: 'la-basura-y-la-ropa',
+    caso:
+      'Sus padres les piden a Paula y a su hermano Gael que se repartan dos tareas de casa para esta semana. ' +
+      'Paula se adelanta: «Yo bajo la basura y tú te encargas de la ropa. Una tarea cada uno: más justo, imposible». ' +
+      'Bajar la basura son dos minutos por la noche. Encargarse de la ropa es poner la lavadora, tender la ropa, recogerla y doblarla.',
+    opciones: ['falsa-equivalencia', 'falso-dilema', 'generalizacion-apresurada'],
+    correcta: 'falsa-equivalencia',
+    explicacion:
+      'Paula mete las dos tareas en el mismo saco porque las dos son «una tarea». Pero para repartir con justicia lo que importa es cuánto trabajo da cada una, y en eso no se parecen nada. No es un falso dilema: Paula no obliga a Gael a elegir entre dos salidas. Gael puede responder: «Vale, una cada uno, pero ¿cuánto tiempo lleva cada una?». Y proponer, por ejemplo, hacer la ropa a medias.',
+  },
+  {
+    id: 'las-preguntas-de-bruno',
+    caso:
+      'Antes de cada examen, Bruno escribe en el grupo de clase una lista de unas veinte preguntas: «Estas son las que van a caer». ' +
+      'Después del examen, sube una captura con las dos o tres que sí salieron: «¡Otra vez acertando!». De las demás no vuelve a hablar. ' +
+      'Noa está convencida: «Bruno siempre sabe lo que va a caer. Para el próximo examen, estudio solo su lista».',
+    opciones: ['generalizacion-apresurada', 'falacia-del-francotirador', 'causa-falsa'],
+    correcta: 'falacia-del-francotirador',
+    explicacion:
+      'Bruno enseña solo los aciertos y esconde los fallos: es como pintar la diana después de disparar. Con veinte preguntas sobre los mismos temas, acertar dos o tres tiene poco mérito. No es una generalización apresurada: el problema no es que haya pocos casos, sino que se eligen los buenos después de ver el examen. Noa puede preguntarle: «¿Cuántas de tu lista salieron y cuántas no?». O guardar la lista entera antes del próximo examen y contar al final.',
+  },
+  {
+    id: 'la-mochila-del-video',
+    caso:
+      'Alba necesita una mochila nueva para el cole. Su padre ve en el móvil un vídeo de una marca: un niño llega nervioso a su primer día de clase, ' +
+      'su abuela le da un abrazo y una mochila, y él entra sonriendo mientras suena un piano. Al final aparece la frase «Para que llegue lejos». ' +
+      'Al padre se le escapa una lagrimilla: «Ya está, Alba. Esta es la que hay que comprar». Todavía no sabe cuánto pesa ni cuánto cuesta.',
+    opciones: ['apelacion-a-la-mayoria', 'apelacion-a-la-tradicion', 'apelacion-a-la-emocion'],
+    correcta: 'apelacion-a-la-emocion',
+    explicacion:
+      'El vídeo emociona, pero no da ni una razón sobre la mochila: funcionaría igual con cualquier otra. El sentimiento ocupa el sitio de lo que importa, como el peso, si aguanta la lluvia o el precio. No es apelación a la mayoría (no dice cuánta gente la compra) ni a la tradición (no dice que sea la de toda la vida). Emocionarse no tiene nada de malo. Antes de comprar, Alba y su padre pueden comparar varias mochilas por lo que pesan, lo que aguantan y lo que cuestan.',
+  },
 ];

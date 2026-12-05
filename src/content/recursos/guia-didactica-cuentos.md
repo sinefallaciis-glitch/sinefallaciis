@@ -45,7 +45,11 @@ otro.
 | [El puercoespín Fermín y la ventana](/cuentos/el-puercoespin-fermin-y-la-ventana/) | Que un paso pequeño pueda traer otro no quiere decir que acabe en desastre: hay que mirar cada paso | ¿Y eso pasaría de verdad? | 20-25 min |
 | [El koala Nico y los rotuladores](/cuentos/el-koala-nico-y-los-rotuladores/) | Que quien da un consejo tampoco lo cumpla no hace malo el consejo | ¿El consejo es bueno? | 20-25 min (y la prueba, al día siguiente) |
 
-## 1. El misterio del bocadillo de la osa Olga
+Debajo, cada cuento tiene su apartado: preguntas para antes, durante y después, y una actividad. Pulsa en el
+título para abrirlo. Al imprimir la guía salen todos abiertos.
+
+<details class="guia-cuento" id="1-el-misterio-del-bocadillo-de-la-osa-olga">
+<summary><h2>1. El misterio del bocadillo de la osa Olga</h2></summary>
 
 **La idea, para el adulto:** todos culpan al zorro Leo por ser zorro, sin una sola pista; la topo Mía busca
 pistas de verdad.
@@ -69,7 +73,10 @@ que está. Después, seguid las huellas. ¿Acertamos adivinando o siguiendo pist
   habitación. Con un grupo grande, que busquen por equipos pequeños y por turnos.
 - **7-8 años:** que dibujen las pistas en una hoja y expliquen cuál fue la que demostró dónde estaba.
 
-## 2. El gallo Ramón y el sol dormilón
+</details>
+
+<details class="guia-cuento" id="2-el-gallo-ramón-y-el-sol-dormilón">
+<summary><h2>2. El gallo Ramón y el sol dormilón</h2></summary>
 
 **La idea, para el adulto:** Ramón canta y después sale el sol, así que cree que lo despierta él. La pollita
 Pita propone dos pruebas: cantar de noche y no cantar por la mañana.
@@ -94,7 +101,10 @@ el interruptor, y que el cómplice lo toque sin aplausos. ¿Qué ha pasado?
 - **7-8 años:** que piensen otra cosa que «trae suerte» en el juego (un calcetín, un lápiz, soplar el dado) y
   diseñen su propia prueba, con y sin ella. Mejor objetos de juego que creencias o amuletos de la familia.
 
-## 3. La encuesta del brócoli
+</details>
+
+<details class="guia-cuento" id="3-la-encuesta-del-brócoli">
+<summary><h2>3. La encuesta del brócoli</h2></summary>
 
 **La idea, para el adulto:** el erizo Bruno pregunta a dos ardillas que están comiendo pastel y concluye que
 el brócoli no le gusta a nadie. La tortuga Nita propone preguntar a más, a otros y a otra hora.
@@ -120,7 +130,10 @@ Elegid algo corriente, y que nadie tenga que explicar por qué no come algo en c
 - **4-5 años:** con pegatinas o bloques grandes (no piedras ni botones pequeños), y solo dos columnas.
 - **7-8 años:** que escriban una frase con el resultado sin usar «todos» ni «nadie» si no es verdad.
 
-## 4. La morsa que nunca vino
+</details>
+
+<details class="guia-cuento" id="4-la-morsa-que-nunca-vino">
+<summary><h2>4. La morsa que nunca vino</h2></summary>
 
 **La idea, para el adulto:** la gaviota Greta dice «tarta de moras», el cangrejo Quique oye «morsas» y, de
 boca en boca, acaba llegando una morsa gigante que baila con sombrero. Nadie miente: cada uno cambia un
@@ -148,7 +161,10 @@ Como en el cuento, nadie lo hace mal: se busca cómo cambió, no a quién culpar
 - **7-8 años:** cada uno apunta en secreto lo que oyó y, al final, se busca dónde cambió (casi siempre
   cambia un poquito en varios pasos).
 
-## 5. Los dos tarros de la rana Rita
+</details>
+
+<details class="guia-cuento" id="5-los-dos-tarros-de-la-rana-rita">
+<summary><h2>5. Los dos tarros de la rana Rita</h2></summary>
 
 **La idea, para el adulto:** Dani dice que el tarro alto tiene más nueces porque lo ve alto, y el resto de la
 clase lo repite porque lo dice el de al lado. La rana Rita propone contarlas. Con la piña y la pluma aciertan
@@ -176,7 +192,10 @@ en el mismo vaso. Con agua, lejos de enchufes y con un trapo a mano.
 - **7-8 años:** que inventen su propio truco para engañar al ojo (filas largas, vasos raros) y lo prueben con
   la familia. A los adultos también les pasa: los envases alargados nos suelen parecer más grandes.
 
-## 6. El ruiseñor Tino y la pipa de girasol
+</details>
+
+<details class="guia-cuento" id="6-el-ruiseñor-tino-y-la-pipa-de-girasol">
+<summary><h2>6. El ruiseñor Tino y la pipa de girasol</h2></summary>
 
 **La idea, para el adulto:** Nuri y Bruno preguntan cómo plantar una pipa a Tino, el cantante más famoso del
 bosque. Tino contesta muy seguro… y se equivoca. La coneja Berta, que tiene huerto, no pide que la crean: les
@@ -202,7 +221,10 @@ cada pregunta con quien más sabe de eso y explicad por qué. ¿Hay alguien que 
   no de las pipas de picar) en una maceta junto a una ventana soleada y apuntad cuántos días tarda en asomar.
   Lavaos las manos después: esas semillas no son para comer.
 
-## 7. La nutria Lupe y el columpio rojo
+</details>
+
+<details class="guia-cuento" id="7-la-nutria-lupe-y-el-columpio-rojo">
+<summary><h2>7. La nutria Lupe y el columpio rojo</h2></summary>
 
 **La idea, para el adulto:** Lupe y Teo quieren el mismo columpio y los dos acaban llorando. La abuela Petra
 primero los abraza, porque su pena es real; luego les pide una razón, porque las lágrimas no dicen de quién es
@@ -233,7 +255,10 @@ Sentir pena está bien; lo que buscamos es añadir una razón.
 - **7-8 años:** por parejas, que inventen dos razones para lo mismo y digan cuál ayuda más a decidir, y por qué.
   Una buena razón no garantiza un sí: ayuda a decidir, nada más.
 
-## 8. El pingüino Pepe y las palabras exactas
+</details>
+
+<details class="guia-cuento" id="8-el-pingüino-pepe-y-las-palabras-exactas">
+<summary><h2>8. El pingüino Pepe y las palabras exactas</h2></summary>
 
 **La idea, para el adulto:** Jacinta dice «hoy no me apetece jugar al pilla-pilla, prefiero pintar». Pepe, dolido,
 lo cuenta tres veces y la frase crece cada vez: pierde el «hoy» y el «pilla-pilla» y acaba en «ya no es mi
@@ -263,7 +288,10 @@ sobre algo que alguien dijo de verdad en clase.
   gusta NADA!»); los peques le corrigen.
 - **7-8 años:** que escriban una frase y su versión «hinchada», y expliquen qué palabra la cambia.
 
-## 9. La pelota de Carola y la torre de Tomás
+</details>
+
+<details class="guia-cuento" id="9-la-pelota-de-carola-y-la-torre-de-tomás">
+<summary><h2>9. La pelota de Carola y la torre de Tomás</h2></summary>
 
 **La idea, para el adulto:** Carola quiere jugar a la pelota y Tomás, hacer una torre. «O lo mío, o no juego»,
 dicen los dos, y acaban sentados sin jugar a nada. La caracola Sole no da la solución: pregunta cuántos juegos se
@@ -292,7 +320,10 @@ encima), se cambia entre todos por otra que sí lo sea.
 - **7-8 años:** que piensen en una frase de «o esto, o lo otro» de su día («o me sale perfecto, o lo tiro») y
   busquen una tercera y una cuarta opción.
 
-## 10. Las piedras del mapache Toni
+</details>
+
+<details class="guia-cuento" id="10-las-piedras-del-mapache-toni">
+<summary><h2>10. Las piedras del mapache Toni</h2></summary>
 
 **La idea, para el adulto:** Toni se pone el jersey del revés, ve que llueve y decide que es un día de mala
 suerte. Desde ese momento, cada cosa mala «lo demuestra» y las buenas «no cuentan». La urraca Clara le propone
@@ -323,7 +354,10 @@ Elegid frases sobre el tiempo, turnos o rutinas, nunca sobre un compañero concr
 - **7-8 años:** que apunten cada caso con una raya y una palabra, y comparen lo que creían al principio con lo
   que salió. ¿Recordaban igual los casos que encajaban y los que no?
 
-## 11. El lagarto Gil y las nubes de algodón de azúcar
+</details>
+
+<details class="guia-cuento" id="11-el-lagarto-gil-y-las-nubes-de-algodón-de-azúcar">
+<summary><h2>11. El lagarto Gil y las nubes de algodón de azúcar</h2></summary>
 
 **La idea, para el adulto:** Gil dice cosas sorprendentes (las nubes son de algodón de azúcar, su gorro le hace
 saltar el doble, los caracoles cantan cuando nadie los oye) y, si le preguntan «¿cómo lo sabes?», contesta
@@ -356,7 +390,10 @@ peligro (nada de subirse a sitios ni probar cosas raras).
   dato de un libro) y lo traigan. ¿Qué cosas son fáciles de enseñar y cuáles no se pueden enseñar nunca, como los
   caracoles que cantan cuando nadie los oye?
 
-## 12. El hipopótamo Hugo y el paso de cebra
+</details>
+
+<details class="guia-cuento" id="12-el-hipopótamo-hugo-y-el-paso-de-cebra">
+<summary><h2>12. El hipopótamo Hugo y el paso de cebra</h2></summary>
 
 **La idea, para el adulto:** la cebra Zoe pide un caminito libre en el atasco de coches de juguete de Hugo. Hugo
 se lo cuenta al loro Leo cada vez más grande («quiere quitarme los coches», «que nadie juegue nunca más») para
@@ -385,7 +422,10 @@ ni sobre algo que alguien dijo de verdad en clase.
 - **4-5 años:** el adulto hace siempre de «agrandador», con voz divertida, y los peques hacen de loro a coro.
 - **7-8 años:** que escriban una propuesta y su versión agrandada, y digan cuál es más fácil de contestar.
 
-## 13. El armadillo Rufo y la torre de bloques
+</details>
+
+<details class="guia-cuento" id="13-el-armadillo-rufo-y-la-torre-de-bloques">
+<summary><h2>13. El armadillo Rufo y la torre de bloques</h2></summary>
 
 **La idea, para el adulto:** la torre de bloques de Rufo se cae una y otra vez porque pone los pequeños abajo y
 el grande arriba. La marmota Matilde le propone poner los grandes abajo, pero Rufo no quiere ni oírla: esta
@@ -415,7 +455,10 @@ compañero real ni sobre su aspecto, su familia o algo que le pueda doler.
 - **7-8 años:** que inventen ellos las ideas y las respuestas del «qué», y que expliquen por qué la del
   «quién» no sirve para saber si la idea funciona.
 
-## 14. El puercoespín Fermín y la ventana
+</details>
+
+<details class="guia-cuento" id="14-el-puercoespín-fermín-y-la-ventana">
+<summary><h2>14. El puercoespín Fermín y la ventana</h2></summary>
 
 **La idea, para el adulto:** después del recreo hace calor y la llama Lola pide abrir un poco la ventana. El
 puercoespín Fermín imagina una cadena: entrará una hoja, luego diez, luego el otoño entero, la clase se llenará
@@ -447,7 +490,10 @@ absurdos (palomas que no saben sumar), no de miedo ni de accidentes.
 - **7-8 años:** que señalen qué paso sí podría pasar y piensen qué se podría hacer para pararlo, como cerrar la
   ventana.
 
-## 15. El koala Nico y los rotuladores
+</details>
+
+<details class="guia-cuento" id="15-el-koala-nico-y-los-rotuladores">
+<summary><h2>15. El koala Nico y los rotuladores</h2></summary>
 
 **La idea, para el adulto:** la ardilla Celia le dice al koala Nico que tape los rotuladores, que se secan. Nico
 contesta tres veces «¡pues anda que tú!», porque ella también se los ha dejado destapados. Celia no se ofende:
@@ -476,6 +522,8 @@ Los «¡pues anda que tú!» los dicen siempre los adultos o los personajes, nun
 
 - **4-5 años:** basta con la prueba de los rotuladores y la pregunta «¿cuál pinta mejor?».
 - **7-8 años:** que inventen otro consejo que sirva aunque quien lo dé a veces no lo cumpla, y cómo lo probarían.
+
+</details>
 
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
