@@ -2,6 +2,50 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-05 (sábado, 3.ª) · Sesgo «Sesgo retrospectivo» y ejercicio «¿Qué sesgo es?»
+
+**Hecho**
+- **Nuevo sesgo: «Sesgo retrospectivo»** (el efecto «ya lo sabía yo»; 9-12, adolescentes y adultos; ~1.250
+  palabras): cuando ya sabemos cómo acabó algo, nos parece que se veía venir y «recordamos» que lo sabíamos.
+  Ejemplos: la final que Hugo daba por ganada y el lunes «se veía venir» perdida, el tema del examen, las pistas de
+  una serie al volver a verla y la excursión con un 20 % de probabilidad de lluvia (mala suerte, no mala decisión).
+  Estudios: Fischhoff (1975), Fischhoff y Beyth (1975), Guilbault et al. (2004, metaanálisis), Roese y Vohs (2012).
+  Actividades: «reto del adivino» (apuntar predicciones antes y comprobar sin mirar) y experimento en clase (¿Roma o
+  Nueva York, cuál está más al norte?). Sesgos 7 → 8: **cumple la fase 1 y el KR2 de sesgos del trimestre**.
+  Rigor: VISTO BUENO con una corrección («imaginar otros finales» *suele* reducir el sesgo; si cuesta imaginar
+  muchos, puede aumentarlo; sin búsqueda web en esta sesión). Lector escéptico: apta con cambios (se quita una
+  frase sobre el coste hundido que despistaba; el experimento de la ballena se cambió porque todos acertarían y
+  no enseñaba nada; diferencia con el sesgo de confirmación más clara). Pedagógico: apta con cambios (apartado de
+  experimentos más sencillo), INFLESZ 77,5. La enlazan el sesgo de confirmación y la falacia del francotirador.
+- **Mejora de la web: ejercicio nuevo «¿Qué sesgo es?»** (/practica/sesgos/): 8 casos, uno por sesgo (un libro
+  aburrido que costó 18 €, cómics del mercadillo y una subasta de 2.000 €, una academia que «aprueba el 80 %» o
+  «suspende uno de cada cinco», la goleadora que guardará el bote, los calcetines de la suerte, el grupo de clase
+  tras un examen, la encuesta de una academia de baile y la tienda de juegos de mesa que «estaba cantado» que
+  cerraría). El motor del ejercicio pasa a ser un componente reutilizable (`Ejercicio.astro`) que usan las dos
+  prácticas; /practica/ se ve igual que antes. Las 8 fichas de sesgos muestran ya la caja «Ponte a prueba»;
+  enlaces nuevos en /sesgos/ y en las páginas de 9-12, adolescentes, adultos y docentes. Lector escéptico: aptos
+  con cambios (la goleadora «llegó al equipo este año», para que la confianza no venga de conocerla; a Lola el
+  examen le ha ido bien, para que no exagere por su nota; la tienda de patinetes pasa a juegos de mesa, porque
+  las cuestas sí podían importar). Pedagógico: aptos. QA: OK, Lighthouse 100/100/100/100 en /practica/sesgos/ y
+  /practica/; la ficha nueva 100/100/96/100 (el 96, solo en local por el antispam del formulario).
+- **Arreglo pequeño: caso de pregunta compleja en /practica/** («¿Ya has dejado de usar trucos?» a quien gana
+  tres carreras seguidas). Su ficha ya muestra «Ponte a prueba». Falacias con caso 78 % → 83 %.
+- **Mejora del sistema**: el KPI «Sesgos con práctica (≥1 tanda)» pasa a «Sesgos con caso en /practica/sesgos/
+  (≥80 %)», igual que el de falacias, para que cada sesgo nuevo traiga su caso.
+- Sin *issues* ni PRs abiertas; las PR #35 y #36 de hoy ya están publicadas. Esta rama parte de `main`.
+  No se pudo comprobar sinefallaciis.com desde aquí (sin acceso a la web en esta sesión).
+
+**KPIs antes → después**
+- Fichas 49 → 50 · sesgos 7 → 8 ✅ · páginas 68 → 70 · huérfanas 0 · enlaces rotos 0.
+- Falacias con caso en /practica/ 78 % → 83 % ✅ (O2 KR1 cumplido) · sesgos con práctica 0 → 100 % ✅ (O2 KR2).
+- Falacias y sesgos con cuento 48 % → 46 % ⚠️ (baja porque el sesgo nuevo aún no tiene cuento; esta semana ya hubo cuento).
+- Páginas demasiado largas en el móvil 0 ✅ (ficha nueva 15,1 de 16; /practica/sesgos/ 9,3 de 20).
+- INFLESZ: peques 90,8 · 9-12 82,9 · adolescentes 81,4 · adultos 81. Ninguna en alarma.
+- Audiencia: 30 visitas en 7 días, páginas por visita 1 ⚠️ (todo «directo»).
+
+**Siguiente**: historias (hay 3; el KR pide 6): el efecto placebo o la talidomida y los ensayos clínicos; caso de
+práctica de petición de principio; guía didáctica de 9-12 (O1 KR3).
+
 ## 2026-12-05 (sábado, 2.ª) · Sesgo «Efecto de encuadre», guía didáctica plegable y tres casos de práctica
 
 **Hecho**

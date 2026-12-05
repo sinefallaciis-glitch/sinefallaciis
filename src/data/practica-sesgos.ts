@@ -1,0 +1,93 @@
+// Casos del ejercicio «¿Qué sesgo es?» (/practica/sesgos/).
+//
+// Mismo formato que src/data/practica.ts, pero opciones y correcta son slugs de src/content/sesgos/.
+// Cada caso ilustra UN sesgo, de forma que ninguna de las otras dos opciones sea defendible.
+// Pares que se confunden y no deben ir juntos como opciones si el caso admite las dos:
+//   confirmación / disponibilidad, superviviente / disponibilidad, anclaje / encuadre, retrospectivo / confirmación.
+
+import type { CasoPractica } from './practica';
+
+export const casosSesgos: CasoPractica[] = [
+  {
+    id: 'el-libro-de-carla',
+    caso:
+      'Carla se compró por 18 € el primer libro de una saga de fantasía. Lleva 120 páginas y se aburre tanto que cada noche lo abre sin ganas y apenas avanza. ' +
+      '«Me costó mi dinero: me lo termino aunque tarde dos meses». Mientras, en la estantería esperan dos libros que le apetecen muchísimo.',
+    opciones: ['sesgo-de-confirmacion', 'coste-hundido', 'efecto-anclaje'],
+    correcta: 'coste-hundido',
+    explicacion:
+      'Los 18 € ya están gastados, lo termine o no. Lo que decide ahora es en qué pasa sus próximas noches de lectura: ¿le compensa seguir con este o empezar uno de los que le apetecen? Puede dejarlo, prestarlo o cambiarlo. No es efecto anclaje: el precio no le sirve para calcular ninguna otra cifra, sino que la ata a una decisión pasada.',
+  },
+  {
+    id: 'los-comics-de-valeria',
+    caso:
+      'Valeria va a vender sus cómics viejos en el mercadillo solidario del cole. Pensaba pedir 1 € por cada uno. ' +
+      'Esa mañana, su primo le enseña una noticia: un cómic antiguo de superhéroes se ha subastado por 2.000 €. ' +
+      'Valeria cambia las etiquetas a 8 € y aun así le parecen una ganga.',
+    opciones: ['efecto-anclaje', 'efecto-de-encuadre', 'efecto-halo'],
+    correcta: 'efecto-anclaje',
+    explicacion:
+      'Una cifra que no tiene nada que ver con sus cómics (la de una pieza rarísima de coleccionista) se le ha quedado pegada y ha arrastrado sus precios hacia arriba. Al lado de 2.000 €, 8 € parece poco; al lado de lo que suele costar un cómic usado en un mercadillo, es mucho. Para poner precio, mejor mirar a cuánto se venden cómics parecidos de segunda mano. No es efecto de encuadre: nadie le ha contado el mismo dato de otra forma; es una cifra ajena que le sirve de punto de partida.',
+  },
+  {
+    id: 'la-academia-de-ingles',
+    caso:
+      'Andrea duda si apuntarse a una academia de inglés para preparar el examen oficial. Su prima le cuenta: «Allí aprueba el 80 %», y Andrea piensa: «¡Me apunto!». ' +
+      'Al día siguiente, un vecino le dice de la misma academia: «Ojo, que allí suspende uno de cada cinco». Y a Andrea se le quitan las ganas.',
+    opciones: ['efecto-anclaje', 'coste-hundido', 'efecto-de-encuadre'],
+    correcta: 'efecto-de-encuadre',
+    explicacion:
+      'Que aprueben 80 de cada 100 y que suspenda uno de cada cinco es exactamente el mismo dato: solo cambia si se cuenta lo bueno o lo malo. Andrea puede darle la vuelta a la frase cada vez que oiga un porcentaje y decidir por lo que importa: el precio, el horario, cómo explican los profesores o cómo les va a los alumnos de otras academias. No es efecto anclaje: ninguna cifra le sirve de punto de partida para calcular otra; es la misma cifra contada de dos maneras.',
+  },
+  {
+    id: 'el-bote-del-equipo',
+    caso:
+      'El equipo de fútbol sala de Claudia tiene que elegir quién guarda el bote para la cena de fin de temporada: cada jugadora pone 10 € al mes. ' +
+      'Casi todas votan a Vera, que llegó al equipo este año: «Es la máxima goleadora de la liga. Con lo bien que juega, seguro que lleva las cuentas perfectas».',
+    opciones: ['sesgo-de-disponibilidad', 'efecto-halo', 'sesgo-de-confirmacion'],
+    correcta: 'efecto-halo',
+    explicacion:
+      'Meter goles es un mérito enorme, pero no tiene nada que ver con apuntar pagos ni guardar dinero: el brillo del campo se extiende a algo distinto. El equipo podría preguntarse quién es ordenada con el dinero o quién lo ha hecho bien otras veces, y apuntar las cuentas en una hoja que vean todas. No es sesgo de confirmación: nadie tenía antes una idea sobre Vera y las cuentas que ahora quiera confirmar; es una cualidad que tiñe otra que no tiene que ver.',
+  },
+  {
+    id: 'los-calcetines-de-german',
+    caso:
+      'Germán está convencido de que sus calcetines naranjas le dan suerte en baloncesto. Si su equipo gana con ellos puestos: «¿Veis? Los calcetines». ' +
+      'Si pierde con ellos: «Es que hoy el árbitro estaba fatal». Y si gana sin ellos: «Hoy hemos tenido suerte, nada más».',
+    opciones: ['sesgo-de-confirmacion', 'sesgo-de-disponibilidad', 'efecto-de-encuadre'],
+    correcta: 'sesgo-de-confirmacion',
+    explicacion:
+      'Germán ya tiene una idea y explica cada resultado de forma que encaje con ella: lo que le da la razón cuenta como prueba y lo que se la quita, como excepción. Podría hacer la prueba en serio: apuntar todos los partidos, con y sin calcetines, y contar al final de la temporada. No es sesgo de disponibilidad: el problema no es qué recuerda con más facilidad, sino cómo interpreta cada partido en el momento.',
+  },
+  {
+    id: 'el-examen-de-mates',
+    caso:
+      'Después del examen de mates, en el grupo de la clase no paran los audios y los memes de quienes creen que les ha salido fatal. Los demás casi no escriben. ' +
+      'A Lola le ha salido bastante bien, pero le dice a su padre: «Ha suspendido casi toda la clase». Una semana después salen las notas: han suspendido 4 de 26.',
+    opciones: ['efecto-de-encuadre', 'sesgo-retrospectivo', 'sesgo-de-disponibilidad'],
+    correcta: 'sesgo-de-disponibilidad',
+    explicacion:
+      'Lola calcula cuántos han suspendido por lo que más ha visto y oído, no por un dato. Quienes están preocupados hacen mucho ruido y nadie escribe «a mí me ha salido normal». Antes de decir «casi todos», podría preguntarse: ¿cuántos han escrito de verdad? ¿Y cuántos somos en clase? No es sesgo retrospectivo: Lola no dice después que el resultado se veía venir; se equivoca al calcular antes de tenerlo.',
+  },
+  {
+    id: 'la-encuesta-de-baile',
+    caso:
+      'En junio, la academia de baile del barrio pregunta a sus alumnos qué tal el curso, y al 95 % le encanta. Lo pone en un cartel. ' +
+      'Jimena lo lee y piensa: «Si le encanta a casi todo el mundo, me apunto». En septiembre se habían apuntado 40 alumnos; en junio quedaban 22.',
+    opciones: ['efecto-anclaje', 'sesgo-del-superviviente', 'coste-hundido'],
+    correcta: 'sesgo-del-superviviente',
+    explicacion:
+      'La encuesta solo pregunta a quienes siguen. Los 18 que lo dejaron por el camino, quizá porque no les gustaba, no salen en el cartel. Ese 95 % de 22 son unos 21 alumnos: más o menos la mitad de los 40 que empezaron. Jimena podría preguntar: «¿Cuántos empezaron y por qué se fueron los que se fueron?», o pedir una clase de prueba. No es efecto anclaje: el 95 % no le sirve de punto de partida para calcular otra cifra; el problema es a quién se le preguntó.',
+  },
+  {
+    id: 'la-tienda-de-juegos',
+    caso:
+      'En marzo abre una tienda de juegos de mesa en la calle de Sergio. Su padre comenta: «Buena idea: por aquí pasa muchísima gente». ' +
+      'En septiembre la tienda cierra. Al ver el cartel, el padre dice muy seguro: «Estaba cantado. ¿Quién va a comprar juegos de mesa hoy en día, con tanto móvil?». ' +
+      'Los móviles ya existían en marzo.',
+    opciones: ['sesgo-retrospectivo', 'efecto-halo', 'coste-hundido'],
+    correcta: 'sesgo-retrospectivo',
+    explicacion:
+      'Saber cómo ha acabado hace que el padre de Sergio vea el cierre como evidente y se olvide de que en marzo le parecía un acierto. Con lo que se sabía entonces, la tienda podía salir bien o mal; puede haber cerrado por la competencia de las pantallas, por el alquiler o por otra cosa. Una buena pregunta es: «¿Qué pensaba yo antes de saber el final?». No es coste hundido: nadie sigue con nada por lo ya gastado; lo que cambia es cómo se recuerda lo que parecía probable.',
+  },
+];

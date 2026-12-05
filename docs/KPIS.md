@@ -18,12 +18,12 @@ de usar. Se revisan a final de febrero (decisión del 05-12-2026).
 **O1. Cada idea, para cada edad.** Que una falacia o un sesgo se pueda trabajar en casa con peques, en clase con
 9-12 años y a solas siendo adulto.
 - KR1: falacias y sesgos con cuento para peques ≥60 % (hoy 48 %), sin repetir idea mientras otras no tengan cuento.
-- KR2: 8 sesgos (hoy 7) y 6 historias (hoy 3).
+- KR2: 8 sesgos (hoy 8 ✅) y 6 historias (hoy 3).
 - KR3: guía didáctica para 9-12 años publicada.
 
 **O2. Pasar de leer a practicar.** Se aprende haciendo, no leyendo.
-- KR1: falacias con al menos un caso en /practica/ ≥80 % (hoy 78 %).
-- KR2: una tanda de práctica de sesgos («¿Qué sesgo es?»).
+- KR1: falacias con al menos un caso en /practica/ ≥80 % (hoy 83 % ✅).
+- KR2: una tanda de práctica de sesgos («¿Qué sesgo es?», /practica/sesgos/: hecha el 05-12 ✅, un caso por sesgo).
 - KR3: páginas por visita ≥2 (hoy 1) cuando haya visitas reales (aviso, no meta: ver abajo).
 
 **O3. Cómoda de leer en el móvil.** Que nadie se pierda haciendo *scroll*.
@@ -85,9 +85,9 @@ está documentado (G. Law, LINGUIST List, 2011). Las cifras de legibilidad anter
 | Falacias y sesgos con cuento para peques (campo `ideas` de los cuentos) | ≥60 %, subiendo | Cada idea llega también a los más pequeños |
 | Ideas con más de 2 cuentos | 0 | No repetir mientras otras ideas no tienen ninguno |
 | Falacias con caso en /practica/ | ≥80 % | Practicar cada idea, no solo leerla |
-| Sesgos con práctica | ≥1 tanda | Hoy solo se practican falacias |
+| Sesgos con caso en /practica/sesgos/ | ≥80 % | Practicar también las trampas de la propia mente (hoy 100 %: al publicar un sesgo nuevo, añadir su caso) |
 | Sección con más fichas nuevas en 14 días | ≤50 % de lo nuevo | Que la web crezca equilibrada (no solo cuentos o solo falacias). Tiene sentido desde mediados de diciembre: antes, todo es «nuevo» |
-| Páginas demasiado largas en el móvil (`npm run pantallas`) | 0 | Cuántas pantallas de móvil hay que bajar para verla entera. Máximo: listados 10, fichas 16, páginas de consulta (glosario, guías, chuleta, práctica) 20 |
+| Páginas demasiado largas en el móvil (`npm run pantallas`) | 0 | Cuántas pantallas de móvil hay que bajar para verla entera. Máximo: listados 10, fichas 16, páginas de consulta (glosario, guías, chuleta, las dos prácticas) 20 |
 
 Una «pantalla» es lo que cabe en un móvil normal (375 × 667 px). Una ficha de falacia hoy ocupa 13-15; la lista
 de cuentos, 8.

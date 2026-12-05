@@ -102,7 +102,8 @@ Esta falacia es prima de otras. Si te fijas solo en los aciertos y olvidas los f
 [sesgo del superviviente](/sesgos/sesgo-del-superviviente/). Si de unos pocos casos sacas una regla, es
 una [generalización apresurada](/falacias/generalizacion-apresurada/). Y si crees que la camiseta
 *causa* las victorias, mira la [causa falsa](/falacias/causa-falsa/). Lo propio del francotirador es
-que la diana (el grupo, la fecha o la zona del mapa) se elige **después** de ver los resultados.
+que la diana (el grupo, la fecha o la zona del mapa) se elige **después** de ver los resultados. Y si, sabiendo ya el final, juras que «se veía venir» sin haber elegido nada, es el
+[sesgo retrospectivo](/sesgos/sesgo-retrospectivo/): no es una trampa al argumentar, sino la memoria que se reescribe.
 
 **Reto «pinta la diana antes»:**
 

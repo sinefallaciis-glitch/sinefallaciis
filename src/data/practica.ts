@@ -160,4 +160,14 @@ export const casosPractica: CasoPractica[] = [
     explicacion:
       'El vídeo emociona, pero no da ni una razón sobre la mochila: funcionaría igual con cualquier otra. El sentimiento ocupa el sitio de lo que importa, como el peso, si aguanta la lluvia o el precio. No es apelación a la mayoría (no dice cuánta gente la compra) ni a la tradición (no dice que sea la de toda la vida). Emocionarse no tiene nada de malo. Antes de comprar, Alba y su padre pueden comparar varias mochilas por lo que pesan, lo que aguantan y lo que cuestan.',
   },
+  {
+    id: 'los-trucos-de-celia',
+    caso:
+      'Celia lleva semanas practicando el mismo circuito de un juego de carreras, y hoy gana tres partidas seguidas a sus compañeros de clase. ' +
+      'Íker le escribe en el grupo, delante de todos: «Oye, ¿ya has dejado de usar trucos o qué?». Celia no ha usado trucos nunca.',
+    opciones: ['tu-quoque', 'pregunta-compleja', 'hombre-de-paja'],
+    correcta: 'pregunta-compleja',
+    explicacion:
+      'La pregunta da por hecho que Celia usaba trucos. Si contesta «sí», reconoce que antes los usaba; si contesta «no», que los sigue usando. Lo mejor es no responder tal como viene: «No he usado trucos nunca. Si quieres, echamos otra partida y lo ves». No es un hombre de paja: Íker no deforma nada de lo que Celia haya dicho; esconde una acusación dentro de la pregunta.',
+  },
 ];

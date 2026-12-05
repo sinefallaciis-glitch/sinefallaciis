@@ -1,0 +1,50 @@
+---
+// Ejercicio «¿Qué sesgo es?» (/practica/sesgos/): un caso por sesgo, con 3 opciones cada uno.
+// Los casos están en src/data/practica-sesgos.ts; el ejercicio es el mismo componente que «¿Qué falacia es?».
+import Base from '../../layouts/Base.astro';
+import Ejercicio from '../../components/Ejercicio.astro';
+import { casosSesgos } from '../../data/practica-sesgos';
+
+const total = casosSesgos.length;
+---
+
+<Base
+  titulo="¿Qué sesgo es?"
+  descripcion={`Ejercicio para practicar: ${total} casos cortos de casa, el cole, las tiendas y el deporte. Descubre qué sesgo cognitivo engaña a cada persona y mira la explicación.`}
+>
+  <div class="practica">
+    <p class="antetitulo"><a href="/sesgos/">Sesgos</a> · Práctica</p>
+    <h1>¿Qué sesgo es?</h1>
+    <p class="practica-intro">
+      Las falacias son trampas al discutir. Los sesgos son trampas de nuestra propia mente: atajos que nos fallan a
+      todos, también a quien los conoce. Aquí tienes {total} casos cortos. En cada uno, alguien cae en un sesgo sin darse
+      cuenta. Lee el caso, elige entre las tres opciones y mira la explicación. Lo importante no es acertar el nombre,
+      sino ver <em>qué pregunta</em> habría ayudado a esa persona.
+    </p>
+    <p class="meta practica-aviso" data-aviso-js hidden>
+      Pulsa la opción que creas correcta. Tus respuestas no se guardan ni se envían a ningún sitio.
+    </p>
+
+    <Ejercicio casos={casosSesgos} coleccion="sesgos" pregunta="¿Qué sesgo es?" />
+
+    <div class="caja">
+      <p><strong>Tres preguntas contra casi todos los sesgos</strong></p>
+      <ol>
+        <li>¿Qué datos me faltan? (¿A quién no se ha preguntado? ¿Qué no estoy viendo?)</li>
+        <li>¿Pensaría lo mismo si me lo contaran de otra forma, o si no supiera cómo acabó?</li>
+        <li>¿Qué tendría que pasar para que cambiara de opinión?</li>
+      </ol>
+    </div>
+
+    <h2>¿Quieres más?</h2>
+    <ul>
+      <li>Todos los <a href="/sesgos/">sesgos cognitivos</a>, con sus experimentos y cómo protegerse.</li>
+      <li>Para practicar las trampas al discutir: <a href="/practica/">¿Qué falacia es?</a></li>
+      <li>Reto: durante una semana, apunta cada vez que pilles un sesgo (tuyo o en un anuncio). ¿Cuál sale más?</li>
+    </ul>
+    <p class="meta">
+      <strong>En clase o en casa:</strong> leed un caso en voz alta, votad a mano alzada antes de pulsar y, después,
+      pensad juntos qué podría haber hecho la persona del caso para no caer.
+    </p>
+  </div>
+</Base>

@@ -137,5 +137,6 @@ cómo un investigador lo esquivó diseñando pruebas que podían salir mal. En c
 bien con lo esperado que nadie la mira de cerca. Para el día a día, la ficha
 [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/), y para profundizar,
 [Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/). Cuando lo que nos arrastra es
-una cifra que oímos primero, es el [efecto anclaje](/sesgos/efecto-anclaje/). Para peques: el cuento
+una cifra que oímos primero, es el [efecto anclaje](/sesgos/efecto-anclaje/). Y cuando, sabiendo cómo acabó algo,
+«recordamos» que lo veíamos venir, es el [sesgo retrospectivo](/sesgos/sesgo-retrospectivo/). Para peques: el cuento
 [«Las piedras del mapache Toni»](/cuentos/las-piedras-del-mapache-toni/).

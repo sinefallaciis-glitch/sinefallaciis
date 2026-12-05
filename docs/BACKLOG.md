@@ -7,10 +7,11 @@ Prioridad: **P1** = mueve un KPI en rojo · **P2** = mejora clara · **P3** = id
 Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con *pull request*).
 
 ## P1
-- **Práctica de sesgos** («¿Qué sesgo es?», 6-8 casos, incluido uno de encuadre y uno de halo) y casos de /practica/ para las 4 falacias que no tienen (carga de la prueba, falacia de la falacia, petición de principio, pregunta compleja); con uno más se pasa del 80 %. Así sube O2.
+- Casos de /practica/ para las 3 falacias que no tienen (carga de la prueba, falacia de la falacia, petición de principio).
+- **Más historias (hay 3; el KR del trimestre pide 6)**: el efecto placebo, la talidomida y los ensayos clínicos.
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales: falacia genética, apelación a la novedad (la inversa de la tradición).
-- Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento (ideas sin cuento aún: sesgo del superviviente, efecto halo, falacia de la falacia; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
+- Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento (ideas sin cuento aún: sesgo del superviviente, efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
@@ -26,8 +27,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, placebo, mediana, ancla) y enlazarlos desde las fichas nuevas al escribirlas.
-- **Más sesgos (hay 7; la fase 1 pide 8)**: efecto Dunning-Kruger (con sus matices), sesgo de grupo (endogrupo).
-- **Más historias (hay 3)**: el efecto placebo, la talidomida y los ensayos clínicos.
+- Más sesgos (ya hay 8, fase 1 cumplida): efecto Dunning-Kruger (con sus matices, mejor con búsqueda web para el rigor), sesgo de grupo (endogrupo).
 - Recuadro «Palabras de esta ficha»: ya prioriza términos específicos, pero muchas falacias solo tienen «Falacia» y «Argumento». Añadir al glosario términos que sí salen en sus textos (premisa, presunción de inocencia, refutar…).
 - Glosario: las formas «el brote»/«del brote» saltarían también con el brote de una planta; vigilar si alguna ficha lo usa así.
 - Historia de John Snow (~950 palabras) supera un poco las 900 de la guía para 9-12: si se lee poco en esa edad, recortar «Qué pasó después».
@@ -78,6 +78,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Páginas por edad (05-12): con más de 20 fichas, cada sección larga enseña 6 y «Ver N más». Si la lista de cuentos de peques pasa de 10 pantallas, bajar el umbral. Las 6 primeras son las de menor `orden`: revisar que sean las mejores para empezar.
 - «Efecto de encuadre»: caso para la tanda «¿Qué sesgo es?»; cuento para peques (p. ej. «medio lleno o medio vacío»); glosario: «encuadre», «aversión a la pérdida». Valorarla en la ruta de adultos de «Empieza aquí» (compras, ofertas).
 - Caso «La mochila del vídeo» (/practica/) se parece al anuncio de coches de la ficha de apelación a la emoción: si se hace otra tanda, variar el escenario.
+- «¿Qué sesgo es?» (/practica/sesgos/, 05-12): al publicar un sesgo nuevo, añadir su caso en `src/data/practica-sesgos.ts`. Medir si se visita; si gusta, segunda tanda (dos casos por sesgo) y ponerlo en «Un reto rápido» de /para/adultos/. En las opciones, el coste hundido sale como «Falacia del coste hundido» (título de su ficha): si confunde en un ejercicio de sesgos, valorar un nombre corto para la práctica.
+- «Sesgo retrospectivo» (~1.250 palabras, 15,1 pantallas de 16): no alargarla; si crece, resumir «Lo que dicen los experimentos». Rigor sin búsqueda web: confirmar que Roese y Vohs (2012) recogen que pedir muchos finales alternativos puede aumentar el sesgo. Valorarla en la ruta de adolescentes o adultos de «Empieza aquí» (resultados deportivos, decisiones). Glosario: «retrospectivo». Cuento para peques posible (p. ej. «yo ya sabía que llovería»).
 - `npm run pantallas` a veces da una medida absurda (1 pantalla en una ficha de 13): si sale una cifra rara, repetir.
 
 ## P3
