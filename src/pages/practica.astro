@@ -1,23 +1,11 @@
 ---
-// Ejercicio «¿Qué falacia es?» (/practica/): casos cortos (hoy 14) con 3 opciones cada uno.
-// Los casos están en src/data/practica.ts. Los nombres de las opciones salen de las fichas de falacias, por su
-// slug: si un slug no existe (o la respuesta correcta no está entre las opciones), la compilación falla.
-// Sin JavaScript, cada caso muestra las opciones y un «Ver la solución» desplegable. Con JavaScript, las opciones
-// se convierten en botones, se corrige al pulsar y se cuenta el resultado al final. No se guarda nada del lector.
+// Ejercicio «¿Qué falacia es?» (/practica/): casos cortos con 3 opciones cada uno.
+// Los casos están en src/data/practica.ts; el ejercicio (lista, botones, marcador) es el componente Ejercicio.astro,
+// que también usa «¿Qué sesgo es?» (/practica/sesgos/).
 import Base from '../layouts/Base.astro';
-import { fichasDe } from '../data/contenido';
+import Ejercicio from '../components/Ejercicio.astro';
 import { casosPractica } from '../data/practica';
 
-const falacias = await fichasDe('falacias');
-const nombre = new Map(falacias.map((f) => [f.id, f.data.titulo as string]));
-
-for (const c of casosPractica) {
-  for (const s of [...c.opciones, c.correcta]) {
-    if (!nombre.has(s)) throw new Error(`practica.ts: el caso «${c.id}» usa la falacia «${s}», que no existe en src/content/falacias/.`);
-  }
-  if (!c.opciones.includes(c.correcta)) throw new Error(`practica.ts: en el caso «${c.id}» la respuesta correcta no está entre las opciones.`);
-  if (new Set(c.opciones).size !== c.opciones.length) throw new Error(`practica.ts: el caso «${c.id}» repite una opción.`);
-}
 const total = casosPractica.length;
 ---
 
@@ -37,35 +25,7 @@ const total = casosPractica.length;
       Pulsa la opción que creas correcta. Tus respuestas no se guardan ni se envían a ningún sitio.
     </p>
 
-    <ol class="casos">
-      {casosPractica.map((c, i) => (
-        <li class="caso" id={`caso-${c.id}`} data-caso data-correcta={c.correcta}>
-          <h2 tabindex="-1">Caso {i + 1}</h2>
-          <p class="caso-texto">{c.caso}</p>
-          <p class="caso-pregunta" id={`pregunta-${c.id}`}>¿Qué falacia es?</p>
-          <ul class="opciones" aria-labelledby={`pregunta-${c.id}`} data-opciones>
-            {c.opciones.map((s) => (
-              <li><span class="opcion" data-opcion={s}>{nombre.get(s)}</span></li>
-            ))}
-          </ul>
-          <details class="solucion" data-solucion>
-            <summary>Ver la solución</summary>
-            <div data-explicacion>
-              <p><strong>Respuesta: {nombre.get(c.correcta)}.</strong> {c.explicacion}</p>
-              <p class="leer-ficha"><a href={`/falacias/${c.correcta}/`}>Lee la ficha: {nombre.get(c.correcta)}</a></p>
-            </div>
-          </details>
-          <div class="respuesta" aria-live="polite" data-respuesta></div>
-        </li>
-      ))}
-    </ol>
-
-    <section class="marcador caja" data-marcador hidden aria-labelledby="titulo-marcador">
-      <h2 id="titulo-marcador">Tu resultado</h2>
-      <p data-progreso>Llevas 0 de {total} casos.</p>
-      <p class="marcador-final" aria-live="polite" data-final></p>
-      <p><button type="button" class="boton-secundario" data-reiniciar>Volver a empezar</button></p>
-    </section>
+    <Ejercicio casos={casosPractica} coleccion="falacias" pregunta="¿Qué falacia es?" />
 
     <div class="caja">
       <p><strong>Tres preguntas que sirven para casi todo</strong></p>
@@ -79,6 +39,7 @@ const total = casosPractica.length;
     <h2>¿Quieres más?</h2>
     <ul>
       <li>Todas las falacias en una hoja: la <a href="/falacias/chuleta/">chuleta de falacias</a>.</li>
+      <li>¿Y las trampas de nuestra propia mente? <a href="/practica/sesgos/">¿Qué sesgo es?</a>: casos para practicar los sesgos.</li>
       <li>Seis acertijos más largos, con personajes: <a href="/recursos/detectives-de-falacias/">Detectives de falacias</a>.</li>
       <li>Reto: inventa tu propio caso con una de las <a href="/falacias/">falacias</a> y pruébalo con alguien. ¿La descubre?</li>
     </ul>
@@ -87,152 +48,4 @@ const total = casosPractica.length;
       pedid que alguien explique por qué <em>no</em> es ninguna de las otras dos opciones.
     </p>
   </div>
-
-  <script>
-    // Convierte las opciones en botones y corrige al pulsar. Sin JavaScript, la página funciona con «Ver la solución».
-    const casos = Array.from(document.querySelectorAll<HTMLElement>('[data-caso]'));
-    const marcador = document.querySelector<HTMLElement>('[data-marcador]');
-    const progreso = document.querySelector<HTMLElement>('[data-progreso]');
-    const final = document.querySelector<HTMLElement>('[data-final]');
-    const aviso = document.querySelector<HTMLElement>('[data-aviso-js]');
-    const total = casos.length;
-    const respondidos = new Map<HTMLElement, boolean>();
-
-    function mensaje(aciertos: number) {
-      if (aciertos === total) return '¡Pleno! Tienes ojo de detective. Reto extra: inventa un caso nuevo y ponlo a prueba con alguien.';
-      if (aciertos >= total * 0.7) return '¡Muy bien! Lee las explicaciones de los que se te escaparon: ahí está lo más interesante.';
-      if (aciertos >= total * 0.4) return 'Buen trabajo. Algunas trampas se parecen mucho entre sí; sus fichas ayudan a distinguirlas.';
-      return 'Estas trampas engañan a mucha gente: por eso funcionan. Lee las explicaciones y vuelve a intentarlo; la segunda vez se ven mucho mejor.';
-    }
-
-    function actualizarMarcador() {
-      if (!progreso || !final) return;
-      const n = respondidos.size;
-      const aciertos = Array.from(respondidos.values()).filter(Boolean).length;
-      if (n < total) {
-        progreso.textContent = `Llevas ${n} de ${total} casos. Cuando respondas todos, aquí verás tu resultado.`;
-        final.textContent = '';
-      } else {
-        progreso.textContent = `Has respondido los ${total} casos.`;
-        final.textContent = `Has acertado ${aciertos} de ${total}. ${mensaje(aciertos)}`;
-      }
-    }
-
-    function marcar(boton: HTMLButtonElement, texto: string, clase: string) {
-      boton.classList.add(clase);
-      const etiqueta = document.createElement('span');
-      etiqueta.className = 'etiqueta';
-      etiqueta.textContent = texto;
-      boton.append(etiqueta);
-    }
-
-    function responder(caso: HTMLElement, elegido: HTMLButtonElement) {
-      if (respondidos.has(caso)) return;
-      const correcta = caso.dataset.correcta;
-      const acierto = elegido.dataset.opcion === correcta;
-      respondidos.set(caso, acierto);
-      caso.querySelectorAll<HTMLButtonElement>('button[data-opcion]').forEach((b) => {
-        b.setAttribute('aria-disabled', 'true');
-        if (b.dataset.opcion === correcta) marcar(b, b === elegido ? '✓ Tu respuesta: correcta' : '✓ Correcta', 'es-correcta');
-        else if (b === elegido) marcar(b, '✗ Tu respuesta', 'es-fallo');
-      });
-      const caja = caso.querySelector<HTMLElement>('[data-respuesta]');
-      const explicacion = caso.querySelector<HTMLElement>('[data-explicacion]');
-      if (caja && explicacion) {
-        caja.className = `respuesta ${acierto ? 'acierto' : 'fallo'}`;
-        const titular = document.createElement('p');
-        titular.className = 'respuesta-titular';
-        titular.textContent = acierto ? '✓ ¡Bien visto!' : '✗ Esta vez no. Fíjate en la explicación:';
-        caja.replaceChildren(titular, ...Array.from(explicacion.cloneNode(true).childNodes));
-      }
-      actualizarMarcador();
-    }
-
-    function preparar() {
-      respondidos.clear();
-      for (const caso of casos) {
-        const lista = caso.querySelector<HTMLElement>('[data-opciones]');
-        const solucion = caso.querySelector<HTMLDetailsElement>('[data-solucion]');
-        const caja = caso.querySelector<HTMLElement>('[data-respuesta]');
-        if (solucion) solucion.hidden = true; // con JS, la solución aparece al responder
-        if (caja) { caja.className = 'respuesta'; caja.replaceChildren(); }
-        lista?.querySelectorAll<HTMLElement>('[data-opcion]').forEach((el) => {
-          const boton = document.createElement('button');
-          boton.type = 'button';
-          boton.className = 'opcion';
-          boton.dataset.opcion = el.dataset.opcion;
-          boton.textContent = el.dataset.nombre ?? el.textContent ?? '';
-          boton.dataset.nombre = boton.textContent;
-          boton.addEventListener('click', () => responder(caso, boton));
-          el.replaceWith(boton);
-        });
-      }
-      actualizarMarcador();
-    }
-
-    if (casos.length && marcador) {
-      preparar();
-      marcador.hidden = false;
-      if (aviso) aviso.hidden = false;
-      document.querySelector('[data-reiniciar]')?.addEventListener('click', () => {
-        preparar();
-        const primero = casos[0].querySelector<HTMLElement>('h2');
-        primero?.scrollIntoView({ block: 'start' });
-        primero?.focus();
-      });
-    }
-  </script>
 </Base>
-
-<style is:global>
-  /* Global porque los botones y las respuestas los crea el JavaScript (los estilos con ámbito de Astro no les llegan); todo va bajo .practica. */
-  .practica { max-width: var(--ancho-texto); margin: 0 auto; }
-  .practica .practica-intro { color: var(--tinta-suave); }
-  .practica .practica-aviso { margin-top: -0.3rem; }
-  .practica .practica-aviso[hidden], .practica .marcador[hidden], .practica .solucion[hidden] { display: none; }
-
-  .practica .casos { list-style: none; margin: 1.5rem 0; padding: 0; }
-  .practica .caso { border: 1px solid var(--linea); border-radius: 12px; background: #fffdf9; padding: 1rem 1.1rem; margin: 0 0 1.1rem; }
-  .practica .caso:target { border-color: var(--acento); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 25%, transparent); scroll-margin-top: 1rem; }
-  .practica .caso h2 { margin: 0 0 0.4rem; font-size: 1.15rem; font-family: var(--sans); }
-  .practica .caso h2:focus { outline: none; }
-  .practica .caso h2:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
-  .practica .caso-texto { margin: 0 0 0.6rem; }
-  .practica .caso-pregunta { margin: 0 0 0.4rem; font-family: var(--sans); font-weight: 600; font-size: 0.95rem; }
-
-  .practica .opciones { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; gap: 0.5rem; }
-  /* Sin JavaScript: las opciones son una lista de nombres */
-  .practica span.opcion { font-family: var(--sans); font-size: 1rem; }
-  .practica span.opcion::before { content: '○ '; color: var(--tinta-suave); }
-  /* Con JavaScript: botones a todo lo ancho, cómodos de pulsar en móvil */
-  .practica button.opcion {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.2rem 0.8rem;
-    width: 100%; min-height: 44px; padding: 0.55rem 0.9rem; text-align: left; cursor: pointer;
-    font: inherit; font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--tinta);
-    background: var(--papel); border: 2px solid #8f8576; border-radius: 8px;
-  }
-  .practica button.opcion:hover:not([aria-disabled='true']) { border-color: var(--acento); }
-  .practica button.opcion:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
-  .practica button.opcion[aria-disabled='true'] { cursor: default; }
-  .practica button.opcion[aria-disabled='true']:not(.es-correcta):not(.es-fallo) { color: var(--tinta-suave); border-color: var(--linea); }
-  .practica button.opcion.es-correcta { background: #e3f1e6; border-color: #23683a; color: #17452a; }
-  .practica button.opcion.es-fallo { background: #f9e4df; border-color: #a8432a; color: #6e2414; }
-  .practica .opcion .etiqueta { font-size: 0.85rem; font-weight: 700; }
-
-  .practica .solucion summary { font-family: var(--sans); font-weight: 600; cursor: pointer; color: var(--acento); min-height: 44px; display: flex; align-items: center; }
-  .practica .solucion summary:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
-  .practica .solucion p, .practica .respuesta p { margin: 0.4rem 0; }
-  .practica .leer-ficha { font-family: var(--sans); font-size: 0.95rem; }
-
-  .practica .respuesta:empty { display: none; }
-  .practica .respuesta { border-left: 4px solid var(--linea); padding: 0.2rem 0 0.2rem 0.9rem; margin-top: 0.4rem; }
-  .practica .respuesta.acierto { border-left-color: #23683a; }
-  .practica .respuesta.fallo { border-left-color: #a8432a; }
-  .practica .respuesta-titular { font-family: var(--sans); font-weight: 700; }
-  .practica .respuesta.acierto .respuesta-titular { color: #17452a; }
-  .practica .respuesta.fallo .respuesta-titular { color: #6e2414; }
-
-  .practica .marcador h2 { margin: 0 0 0.4rem; font-size: 1.2rem; }
-  .practica .marcador-final:empty { display: none; }
-  .practica .marcador-final { font-weight: 700; }
-</style>

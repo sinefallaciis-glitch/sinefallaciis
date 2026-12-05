@@ -7,6 +7,7 @@ import { secciones, getSeccion, publicos, urlPublico } from '../../data/seccione
 import { fichasDe, formatoFecha, relacionadas, ideasDeCuento, cuentosSobre } from '../../data/contenido';
 import { palabrasDeFichas } from '../../data/glosario';
 import { casosPractica } from '../../data/practica';
+import { casosSesgos } from '../../data/practica-sesgos';
 
 export async function getStaticPaths() {
   const todas = (await Promise.all(secciones.map((s) => fichasDe(s.id)))).flat();
@@ -28,8 +29,13 @@ const seccion = getSeccion(f.collection);
 const { Content } = await render(f);
 const d = f.data as Record<string, any>;
 const sugeridas = await relacionadas(f);
-// «Ponte a prueba»: si el ejercicio /practica/ tiene un caso cuya respuesta es esta falacia, se enlaza a ese caso.
-const casoPractica = f.collection === 'falacias' ? casosPractica.find((c) => c.correcta === f.id) : undefined;
+// «Ponte a prueba»: si el ejercicio /practica/ (falacias) o /practica/sesgos/ tiene un caso cuya respuesta es
+// esta ficha, se enlaza a ese caso.
+const practica =
+  f.collection === 'falacias' ? { casos: casosPractica, url: '/practica/', nombre: '¿Qué falacia es?', cosa: 'trampa' }
+  : f.collection === 'sesgos' ? { casos: casosSesgos, url: '/practica/sesgos/', nombre: '¿Qué sesgo es?', cosa: 'sesgo' }
+  : undefined;
+const casoPractica = practica?.casos.find((c) => c.correcta === f.id);
 // Cuentos y falacias/sesgos se enlazan entre sí: el cuento dice qué idea trabaja (campo `ideas`)
 // y la ficha de esa idea ofrece el cuento a quien tenga peques en casa o en clase.
 const ideas = f.collection === 'cuentos' ? await ideasDeCuento(f) : [];
@@ -148,8 +154,8 @@ const datosEstructurados = [
       <aside class="caja ponte-a-prueba no-imprimir" aria-labelledby="ponte-a-prueba">
         <h2 id="ponte-a-prueba">Ponte a prueba</h2>
         <p>
-          ¿Sabrías reconocer esta trampa en un caso nuevo? <a href={`/practica/#caso-${casoPractica.id}`}>Prueba con
-          un caso del ejercicio «¿Qué falacia es?»</a> y, si te animas, sigue con los demás.
+          ¿Sabrías reconocer este {practica!.cosa === 'trampa' ? 'tipo de trampa' : 'sesgo'} en un caso nuevo? <a href={`${practica!.url}#caso-${casoPractica.id}`}>Prueba con
+          un caso del ejercicio «{practica!.nombre}»</a> y, si te animas, sigue con los demás.
         </p>
       </aside>
     )}

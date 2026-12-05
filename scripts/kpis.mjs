@@ -30,7 +30,7 @@ const OBJ = {
   pantallasMax: { listado: 10, ficha: 16, consulta: 20 },
 };
 // Páginas de consulta (se leen a saltos, con índice): pueden ser más largas que una ficha
-const PAGINAS_CONSULTA = ['/glosario/', '/falacias/chuleta/', '/recursos/guia-didactica-cuentos/', '/practica/'];
+const PAGINAS_CONSULTA = ['/glosario/', '/falacias/chuleta/', '/recursos/guia-didactica-cuentos/', '/practica/', '/practica/sesgos/'];
 const SECCIONES_CON_FUENTES = ['falacias', 'sesgos', 'historias'];
 const MARCAS_ACTIVIDAD = /para hablar despu[eé]s|para pensar|c[oó]mo responder|c[oó]mo protegerse|qu[eé] nos ense[nñ]a|actividad/i;
 
@@ -190,7 +190,14 @@ if (fs.existsSync(PRACTICA)) {
 }
 const falaciasTodas = ideasTodas.filter((i) => i.startsWith('falacias/'));
 const falaciasSinPractica = falaciasTodas.filter((i) => !casosPorFalacia[i.replace('falacias/', '')]);
-const sesgosSinPractica = ideasTodas.filter((i) => i.startsWith('sesgos/')); // todavía no hay práctica de sesgos
+// Práctica de sesgos («¿Qué sesgo es?», /practica/sesgos/): casos en src/data/practica-sesgos.ts
+const PRACTICA_SESGOS = path.join(RAIZ, 'src/data/practica-sesgos.ts');
+const casosPorSesgo = {};
+if (fs.existsSync(PRACTICA_SESGOS)) {
+  for (const m of leer(PRACTICA_SESGOS).matchAll(/correcta:\s*'([a-z0-9-]+)'/g)) casosPorSesgo[m[1]] = (casosPorSesgo[m[1]] || 0) + 1;
+}
+const sesgosTodos = ideasTodas.filter((i) => i.startsWith('sesgos/'));
+const sesgosSinPractica = sesgosTodos.filter((i) => !casosPorSesgo[i.replace('sesgos/', '')]);
 
 // Equilibrio de lo publicado en los últimos 14 días, por sección
 const nuevas14 = fichas.filter((f) => !isNaN(new Date(f.datos.fecha)) && dias(f.datos.fecha) <= 14);
@@ -249,7 +256,8 @@ const kpis = {
     ideasRepetidas,
     pctFalaciasConPractica: pct(falaciasTodas.length - falaciasSinPractica.length, falaciasTodas.length),
     falaciasSinPractica,
-    sesgosConPractica: 0,
+    pctSesgosConPractica: pct(sesgosTodos.length - sesgosSinPractica.length, sesgosTodos.length),
+    sesgosSinPractica,
     nuevas14PorSeccion,
     pctSeccionDominante14d: pct(nDominante, nuevas14.length),
     seccionDominante14d: seccionDominante,
@@ -303,7 +311,7 @@ ${q.sinFuentes.length ? 'Sin fuentes: ' + q.sinFuentes.join(', ') : ''}
 | Falacias y sesgos con cuento para peques | ${kpis.aprendizaje.pctIdeasConCuento}% ${ok(kpis.aprendizaje.pctIdeasConCuento >= OBJ.ideasConCuento)} | ≥${OBJ.ideasConCuento}% |
 | Ideas con más de ${OBJ.cuentosPorIdeaMax} cuentos (repetición) | ${kpis.aprendizaje.ideasRepetidas.length} ${ok(kpis.aprendizaje.ideasRepetidas.length === 0)} | 0 |
 | Falacias con caso en /practica/ | ${kpis.aprendizaje.pctFalaciasConPractica}% ${ok(kpis.aprendizaje.pctFalaciasConPractica >= OBJ.ideasConPractica)} | ≥${OBJ.ideasConPractica}% |
-| Sesgos con práctica | 0 ⚠️ | ≥1 tanda |
+| Sesgos con caso en /practica/sesgos/ | ${kpis.aprendizaje.pctSesgosConPractica}% ${ok(kpis.aprendizaje.pctSesgosConPractica >= OBJ.ideasConPractica)} | ≥${OBJ.ideasConPractica}% |
 | Sección con más fichas nuevas (14 d) | ${kpis.aprendizaje.seccionDominante14d} ${kpis.aprendizaje.pctSeccionDominante14d}% ${ok(kpis.aprendizaje.pctSeccionDominante14d <= OBJ.equilibrioMaxPct)} | ≤${OBJ.equilibrioMaxPct}% |
 ${pantallas ? `| Página más larga en el móvil: listados / fichas (pantallas) | ${pantallas.maxListado} / ${pantallas.maxFicha} | ≤${OBJ.pantallasMax.listado} / ≤${OBJ.pantallasMax.ficha} |
 | Páginas demasiado largas en el móvil | ${pantallas.largas.length} ${ok(pantallas.largas.length === 0)} | 0 |` : '| Largo en el móvil | sin medir (ejecuta `npm run pantallas`) | — |'}
@@ -311,6 +319,7 @@ ${pantallas ? `| Página más larga en el móvil: listados / fichas (pantallas) 
 Nuevas en 14 días por sección: ${Object.entries(kpis.aprendizaje.nuevas14PorSeccion).map(([k, v]) => `${k} ${v}`).join(' · ') || '—'}
 Sin cuento todavía: ${kpis.aprendizaje.ideasSinCuento.join(', ') || '—'}
 Falacias sin caso de práctica: ${kpis.aprendizaje.falaciasSinPractica.join(', ') || '—'}
+Sesgos sin caso de práctica: ${kpis.aprendizaje.sesgosSinPractica.join(', ') || '—'}
 ${pantallas?.largas.length ? 'Demasiado largas en el móvil: ' + pantallas.largas.join(', ') : ''}
 
 ## Técnico
