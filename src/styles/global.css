@@ -98,6 +98,7 @@ main { padding: 2.5rem 0 4rem; }
 }
 .caja p:first-child { margin-top: 0; }
 .caja p:last-child { margin-bottom: 0; }
+.caja > h2:first-child { margin-top: 0; }
 
 .boton {
   display: inline-block; font-family: var(--sans); font-size: 0.95rem; font-weight: 600;

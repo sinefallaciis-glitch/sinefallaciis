@@ -4,6 +4,7 @@
 import Base from '../layouts/Base.astro';
 import { secciones, getSeccion, urlPublico, type PublicoId } from '../data/secciones';
 import { fichasDe } from '../data/contenido';
+import { casosPractica } from '../data/practica';
 
 type Paso = { ficha: string; porque: string };
 type Ruta = { id: string; publico: PublicoId; nombre: string; para: string; consejo: string; pasos: Paso[] };
@@ -138,7 +139,7 @@ const resueltas = rutas.map((r) => ({
     <p>
       ¿Ya has hecho tu ruta? Explora todas las secciones desde la <a href="/">portada</a> o mira las
       <a href="/falacias/">falacias</a> una a una. Y si quieres ponerte a prueba, juega a
-      <a href="/practica/">¿Qué falacia es?</a>: diez casos cortos para practicar.
+      <a href="/practica/">¿Qué falacia es?</a>: {casosPractica.length} casos cortos para practicar.
     </p>
   </article>
 </Base>

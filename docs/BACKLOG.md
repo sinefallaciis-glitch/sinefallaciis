@@ -11,7 +11,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Práctica de sesgos** («¿Qué sesgo es?», 6-8 casos) y casos de /practica/ para las 7 falacias que no tienen (emoción, carga de la prueba, falacia de la falacia, francotirador, falsa equivalencia, petición de principio, pregunta compleja). Así sube O2.
 - /para/adolescentes/ (9,4 pantallas) y /para/9-12/ (8,8) rozan el máximo de 10: antes de que lo pasen, agrupar por sección con «ver más» o mostrar primero una selección.
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: falacia genética, apelación a la tradición.
+- Más falacias habituales: falacia genética, apelación a la novedad (la inversa de la tradición).
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento (ideas sin cuento aún: sesgo del superviviente, efecto halo, falacia de la falacia; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
@@ -72,6 +72,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «Falacia del coste hundido» (~1.350 palabras) es la ficha de sesgos más larga: si se lee poco, recortar el ejemplo del proyecto de trabajo.
 - Rutas de «Empieza aquí»: valorar «Falacia del coste hundido» en la de adolescentes o adultos (videojuegos, suscripciones).
 - Cuento para peques sobre el coste hundido (p. ej. un castillo de arena que ya no gusta).
+
+- Caja «Ponte a prueba»: solo sale en las falacias con caso en /practica/. Añadir casos de las 7 que faltan (francotirador, falsa equivalencia, petición de principio, pregunta compleja, carga de la prueba, falacia de la falacia, apelación a la emoción) y, cuando haya ejercicio de sesgos, hacer lo mismo en los sesgos.
+- «Apelación a la tradición» (~1.200 palabras): fuente Damer (7.ª ed.) revisada sin búsqueda web; confirmarla cuando haya acceso. Valorarla en la ruta de adultos de «Empieza aquí» (trabajo, «siempre se ha hecho así»).
 
 ## P3
 - Segunda tanda de «Detectives de falacias»: ya hay falacias suficientes (autoridad, *ad populum*, causa falsa, generalización).

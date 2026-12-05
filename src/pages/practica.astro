@@ -1,5 +1,5 @@
 ---
-// Ejercicio «¿Qué falacia es?» (/practica/): 10 casos cortos con 3 opciones cada uno.
+// Ejercicio «¿Qué falacia es?» (/practica/): casos cortos (hoy 11) con 3 opciones cada uno.
 // Los casos están en src/data/practica.ts. Los nombres de las opciones salen de las fichas de falacias, por su
 // slug: si un slug no existe (o la respuesta correcta no está entre las opciones), la compilación falla.
 // Sin JavaScript, cada caso muestra las opciones y un «Ver la solución» desplegable. Con JavaScript, las opciones
@@ -193,6 +193,7 @@ const total = casosPractica.length;
 
   .practica .casos { list-style: none; margin: 1.5rem 0; padding: 0; }
   .practica .caso { border: 1px solid var(--linea); border-radius: 12px; background: #fffdf9; padding: 1rem 1.1rem; margin: 0 0 1.1rem; }
+  .practica .caso:target { border-color: var(--acento); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 25%, transparent); scroll-margin-top: 1rem; }
   .practica .caso h2 { margin: 0 0 0.4rem; font-size: 1.15rem; font-family: var(--sans); }
   .practica .caso h2:focus { outline: none; }
   .practica .caso h2:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }

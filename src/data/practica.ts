@@ -117,4 +117,14 @@ export const casosPractica: CasoPractica[] = [
     explicacion:
       'Que nadie haya demostrado que algo es falso no lo convierte en verdadero. Lo honesto sería decir «no lo sabemos»… y, con una piscina, lo normal es que alguien ya la hubiera visto.',
   },
+  {
+    id: 'la-libreta-del-club',
+    caso:
+      'En el club de ajedrez del barrio, los resultados del torneo se apuntan en una libreta. Lucía propone usar una hoja en el ordenador del club, para que no se pierdan y sea fácil buscar los de otros años. ' +
+      'El monitor responde: «Llevamos veinte años con la libreta. Si siempre se ha hecho así, por algo será».',
+    opciones: ['apelacion-a-la-mayoria', 'apelacion-a-la-tradicion', 'hombre-de-paja'],
+    correcta: 'apelacion-a-la-tradicion',
+    explicacion:
+      'El monitor no dice qué tiene de bueno la libreta ni qué tiene de malo la hoja: solo que es lo de siempre. Que algo se haga desde hace años no demuestra que sea lo mejor. Puede que la libreta tenga ventajas de verdad (no hay que encender nada), pero entonces habría que decirlas y compararlas. No es apelación a la mayoría: no habla de cuánta gente lo hace, sino de cuánto tiempo lleva haciéndose.',
+  },
 ];

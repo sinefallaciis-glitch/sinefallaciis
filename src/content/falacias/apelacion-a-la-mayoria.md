@@ -94,7 +94,9 @@ un tema a fondo coincidan se basa en pruebas, no en votos; lo explicamos en
 algo *porque* es popular («si le gusta a todo el mundo, será malo») es la misma trampa del revés. En los
 dos casos se mira a la multitud en vez de mirar las razones. Y si lo que empuja es el miedo a
 quedarse fuera («¡todos lo tienen menos tú!»), la trampa se cruza con la
-[apelación a la emoción](/falacias/apelacion-a-la-emocion/).
+[apelación a la emoción](/falacias/apelacion-a-la-emocion/). Esta trampa tiene una prima cercana que, en vez
+de contar personas, cuenta años («siempre se ha hecho así»): la
+[apelación a la tradición](/falacias/apelacion-a-la-tradicion/).
 
 </div>
 

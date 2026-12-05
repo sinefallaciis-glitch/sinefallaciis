@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import { secciones, getSeccion, publicos, paginasPublico } from '../../data/secciones';
 import type { PublicoId } from '../../data/secciones';
 import { fichasDe, ideasDeCuento } from '../../data/contenido';
+import { casosPractica } from '../../data/practica';
 
 export function getStaticPaths() {
   return secciones.map((s) => ({ params: { seccion: s.id } }));
@@ -39,7 +40,7 @@ const conFiltro = presentes.length > 1 && fichas.length > 3 && filtraAlgo;
   <h1>{seccion.nombre}</h1>
   <p class="lema" style="color: var(--tinta-suave); font-size: 1.2rem; max-width: 40rem;">{seccion.descripcion}</p>
   {seccion.id === 'falacias' && fichas.length > 0 && (
-    <p class="ver-todo">¿Las quieres todas en una hoja? <a href="/falacias/chuleta/">Chuleta de falacias para imprimir</a>. ¿Te pones a prueba? <a href="/practica/">¿Qué falacia es? 10 casos para practicar</a></p>
+    <p class="ver-todo">¿Las quieres todas en una hoja? <a href="/falacias/chuleta/">Chuleta de falacias para imprimir</a>. ¿Te pones a prueba? <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos para practicar</a></p>
   )}
 
   {fichas.length === 0 ? (

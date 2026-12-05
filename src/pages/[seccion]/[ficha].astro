@@ -6,6 +6,7 @@ import Comentario from '../../components/Comentario.astro';
 import { secciones, getSeccion, publicos, urlPublico } from '../../data/secciones';
 import { fichasDe, formatoFecha, relacionadas, ideasDeCuento, cuentosSobre } from '../../data/contenido';
 import { palabrasDeFichas } from '../../data/glosario';
+import { casosPractica } from '../../data/practica';
 
 export async function getStaticPaths() {
   const todas = (await Promise.all(secciones.map((s) => fichasDe(s.id)))).flat();
@@ -27,6 +28,8 @@ const seccion = getSeccion(f.collection);
 const { Content } = await render(f);
 const d = f.data as Record<string, any>;
 const sugeridas = await relacionadas(f);
+// «Ponte a prueba»: si el ejercicio /practica/ tiene un caso cuya respuesta es esta falacia, se enlaza a ese caso.
+const casoPractica = f.collection === 'falacias' ? casosPractica.find((c) => c.correcta === f.id) : undefined;
 // Cuentos y falacias/sesgos se enlazan entre sí: el cuento dice qué idea trabaja (campo `ideas`)
 // y la ficha de esa idea ofrece el cuento a quien tenga peques en casa o en clase.
 const ideas = f.collection === 'cuentos' ? await ideasDeCuento(f) : [];
@@ -139,6 +142,16 @@ const datosEstructurados = [
         <h2>Fuentes</h2>
         <ul>{d.fuentes.map((f: string) => <li>{f}</li>)}</ul>
       </section>
+    )}
+
+    {casoPractica && (
+      <aside class="caja ponte-a-prueba no-imprimir" aria-labelledby="ponte-a-prueba">
+        <h2 id="ponte-a-prueba">Ponte a prueba</h2>
+        <p>
+          ¿Sabrías reconocer esta trampa en un caso nuevo? <a href={`/practica/#caso-${casoPractica.id}`}>Prueba con
+          un caso del ejercicio «¿Qué falacia es?»</a> y, si te animas, sigue con los demás.
+        </p>
+      </aside>
     )}
 
     {palabrasGlosario.length > 0 && (
