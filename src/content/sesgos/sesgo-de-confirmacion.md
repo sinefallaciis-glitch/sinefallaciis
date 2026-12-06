@@ -1,6 +1,7 @@
 ---
 titulo: Sesgo de confirmación
 resumen: Buscamos, interpretamos y recordamos la información de forma que confirme lo que ya creíamos, y lo que no encaja se nos escapa.
+pregunta: "Si esta misma prueba me llevara la contraria, ¿la aceptaría igual?"
 fecha: 2026-11-25
 publico: [mayores, jovenes, adultos]
 fuentes:

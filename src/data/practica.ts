@@ -171,6 +171,26 @@ export const casosPractica: CasoPractica[] = [
       'La pregunta da por hecho que Celia usaba trucos. Si contesta «sí», reconoce que antes los usaba; si contesta «no», que los sigue usando. Lo mejor es no responder tal como viene: «No he usado trucos nunca. Si quieres, echamos otra partida y lo ves». No es un hombre de paja: Íker no deforma nada de lo que Celia haya dicho; esconde una acusación dentro de la pregunta.',
   },
   {
+    id: 'el-cromo-del-mercadillo',
+    caso:
+      'En un mercadillo, Adrián ve un cromo de un futbolista que cuesta 40 euros. El vendedor le explica: «Es de una tirada especial: solo se imprimieron cien». ' +
+      'Adrián le pregunta cómo lo sabe, si hay algún papel o alguna página donde lo ponga. El vendedor se cruza de brazos: «¿Y tú tienes algo que demuestre que no es de esa tirada?».',
+    opciones: ['pregunta-compleja', 'tu-quoque', 'carga-de-la-prueba'],
+    correcta: 'carga-de-la-prueba',
+    explicacion:
+      'Quien asegura que el cromo es especial (y lo cobra como tal) es el vendedor, así que le toca a él enseñar de dónde lo saca; Adrián no tiene que demostrar nada para no fiarse. No es tu quoque: aunque empiece por «¿Y tú…?», Adrián no ha afirmado nada, así que no hay nada que pueda estar haciendo «también». Tampoco es pregunta compleja, porque la pregunta del vendedor no esconde ninguna acusación: solo le pasa a Adrián la tarea de probar.',
+  },
+  {
+    id: 'metro-o-coche',
+    caso:
+      'La familia de Carla va el sábado por la tarde a un concierto en el centro de la ciudad y discute cómo llegar. La tía Rosa propone: «En metro, que es lo más rápido: lo coge todo el mundo». ' +
+      'Carla salta enseguida: «Que lo coja mucha gente no demuestra que sea rápido. Así que es más lento: mejor vamos en coche». ¿Qué falacia comete Carla?',
+    opciones: ['apelacion-a-la-autoridad', 'hombre-de-paja', 'falacia-de-la-falacia'],
+    correcta: 'falacia-de-la-falacia',
+    explicacion:
+      'Carla acierta al ver que la razón de su tía no vale, pero se pasa al concluir que el metro es más lento: un sábado por la tarde en el centro puede haber mucho tráfico y costar aparcar, así que el metro bien puede ser lo más rápido. Una razón mala no convierte en falsa la conclusión. Carla detecta bien la apelación a la mayoría de su tía; su error viene después. Para salir de dudas, basta con mirar en el móvil cuánto se tarda de cada forma.',
+  },
+  {
     id: 'el-youtuber-fiable',
     caso:
       'En el recreo discuten qué canal de vídeos da los mejores trucos para un juego de construir. Dani lo tiene claro: «El de MaxiBloques, porque es el más fiable». ' +
@@ -179,5 +199,15 @@ export const casosPractica: CasoPractica[] = [
     correcta: 'peticion-de-principio',
     explicacion:
       'Dani da vueltas en círculo: dice que MaxiBloques es fiable porque no miente, y que no miente porque es el más fiable, así que su razón no añade nada nuevo. No es apelación a la mayoría: no dice que lo vea mucha gente. Para salir del círculo hace falta algo comprobable: probar varios de sus trucos o ver si lo que explica coincide con otras fuentes.',
+  },
+  {
+    id: 'la-agenda-de-papel',
+    caso:
+      'Hugo apunta los deberes en una agenda de papel y nunca se le olvida ninguno. Su prima Lola, al verla, le dice: ' +
+      '«¿Todavía con eso? Bájate la aplicación de tareas que acaba de salir. Es lo más moderno que hay, así que organiza mucho mejor».',
+    opciones: ['apelacion-a-la-novedad', 'apelacion-a-la-tradicion', 'ad-hominem'],
+    correcta: 'apelacion-a-la-novedad',
+    explicacion:
+      'La única razón de Lola es que la aplicación acaba de salir: no dice qué hace mejor que la agenda, que a Hugo le funciona bien. Quizá la aplicación tenga ventajas, pero para saberlo habría que nombrarlas y probarla. No es ad hominem: Lola no ataca a Hugo, sino a su agenda por vieja. Ni apelación a la tradición: nadie defiende la agenda por ser «la de siempre»; Hugo la usa porque le funciona.',
   },
 ];

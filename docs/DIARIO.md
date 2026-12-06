@@ -2,6 +2,53 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-06 (domingo) · Falacia «Apelación a la novedad», chuleta de sesgos y todas las falacias con caso de práctica
+
+**Hecho**
+- **Nueva falacia: «Apelación a la novedad»** (*argumentum ad novitatem*; 9-12, adolescentes y adultos; ~1.180
+  palabras): dar algo por mejor solo porque es nuevo. Es la trampa contraria a la apelación a la tradición y
+  comparte su error: la edad de una idea no dice si es buena. Ejemplos: la consola «de la generación anterior»,
+  el champú «nueva fórmula», el jefe que cambia la hoja de turnos por una app «más moderna», el diccionario del
+  móvil «pasadísimo» y las zapatillas de esta temporada. Caja de matices (lo nuevo a veces sí es mejor: una
+  actualización que arregla un fallo de seguridad; el gusto no es falacia), reto «¿Novedad o razón?» y actividad
+  de tapar la palabra «nuevo» en un anuncio. La enlaza la apelación a la tradición. Falacias 18 → 19.
+  Rigor: VISTO BUENO con correcciones (nada de «las marcas quieren…», no es «una forma de» apelación a la emoción,
+  rechazar lo nuevo «se parece» a la tradición; sin búsqueda web: la entrada de Bennett queda por confirmar).
+  Lector escéptico: apta con cambios (el ejemplo de una app de mensajes se cambió por un diccionario, porque en
+  una app para hablar con amigos «está todo el mundo» sí es una razón). Pedagógico: apta (una errata).
+- **Mejora de la web: Chuleta de sesgos** (/sesgos/chuleta/): los 8 sesgos en una hoja para imprimir, cada uno
+  con su resumen y una pregunta para no caer («Si no hubiera gastado nada todavía, ¿elegiría esto hoy?»). Se
+  genera sola: cada sesgo nuevo aparece con su campo `pregunta` (nuevo, opcional). Enlazada desde /sesgos/,
+  /para/docentes/, /para/adultos/ y /practica/sesgos/; en el mapa del sitio. QA: Lighthouse 100/100/100/100,
+  4,4 pantallas en el móvil, PDF de 1 hoja A4 con media hoja libre. Pedagógico: apta (la pregunta del
+  superviviente, más clara sin la metáfora de «la foto»).
+- **Arreglo pequeño: tres casos nuevos en /practica/**: carga de la prueba («El cromo del mercadillo»), falacia
+  de la falacia («¿Metro o coche?») y apelación a la novedad («La agenda de papel»). El lector escéptico y el de
+  rigor pararon el del metro: la tía comete una apelación a la mayoría y esa era una opción, así que había dos
+  respuestas buenas; ahora el caso pregunta qué falacia comete Carla y la opción cambió. **Falacias con caso
+  89 % → 100 %.**
+- Sin *issues* ni PRs abiertas; la PR #38 ya está publicada. Esta rama parte de `main`. No se pudo comprobar
+  sinefallaciis.com desde aquí (sin acceso a la web). Sin cuento: el de esta semana fue el del 05-12.
+
+**KPIs antes → después**
+- Fichas 51 → 52 · falacias 18 → 19 · páginas 71 → 73 · huérfanas 0 · enlaces rotos 0.
+- Falacias con caso en /practica/ 89 % → 100 % ✅ · sesgos con caso 100 % ✅.
+- Falacias y sesgos con cuento 46 % → 44 % ⚠️ (baja porque la falacia nueva aún no tiene cuento).
+- Páginas demasiado largas en el móvil 0 ✅ (ficha nueva 13,7 de 16; /practica/ 17,3 de 20; chuleta 4,4).
+- INFLESZ: peques 90,8 · 9-12 82,9 · adolescentes 81,5 · adultos 81,1. Ninguna en alarma.
+- Lighthouse 100 en todo (96 en buenas prácticas en fichas con formulario: solo en local).
+- Audiencia: 30 visitas en 7 días, páginas por visita 1 ⚠️ (todo «directo»).
+
+**Resumen de la semana (30-11 a 06-12)**: la web pasó de 19 a 52 fichas (19 falacias, 8 sesgos, 15 cuentos,
+4 historias), con las dos prácticas («¿Qué falacia es?» y «¿Qué sesgo es?») cubriendo ya todas las ideas, la
+guía didáctica de cuentos, las chuletas, «Empieza aquí» y páginas por edad. Se fijaron los OKR del trimestre.
+Tendencia: calidad y técnica en verde y estables; el hueco está en cuentos por idea (44 %, meta 60 %) e historias
+(4 de 6). **Prioridades de la semana que viene**: (1) cuento de una idea sin cuento (lunes); (2) historias 5 y 6;
+(3) guía didáctica de 9-12 (O1 KR3).
+
+**Siguiente**: lunes, cuento (efecto halo o sesgo del superviviente) y una historia (efecto placebo, mejor con
+búsqueda web).
+
 ## 2026-12-05 (sábado, 4.ª) · Historia «James Lind y los doce marineros» y caso de petición de principio
 
 **Hecho**

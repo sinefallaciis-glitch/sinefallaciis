@@ -28,7 +28,11 @@ export const collections = {
     nombreLatin: z.string().optional(),
     tambienLlamada: z.array(z.string()).default([]),
   }),
-  sesgos: coleccion('sesgos'),
+  sesgos: coleccion('sesgos', {
+    // Una pregunta corta para protegerse del sesgo (sale de su «Cómo protegerse»). Se muestra en la chuleta
+    // de sesgos (/sesgos/chuleta/). Opcional: si falta, la chuleta enseña solo el resumen.
+    pregunta: z.string().optional(),
+  }),
   historias: coleccion('historias', {
     epoca: z.string().optional(),
   }),

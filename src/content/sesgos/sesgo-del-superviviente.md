@@ -1,6 +1,7 @@
 ---
 titulo: Sesgo del superviviente
 resumen: Sacar conclusiones mirando solo los casos que han llegado hasta nosotros y olvidar los que fracasaron o desaparecieron por el camino.
+pregunta: "¿Dónde están los que lo intentaron y no lo consiguieron?"
 fecha: 2026-11-30
 publico: [jovenes, adultos]
 fuentes:

@@ -1,6 +1,7 @@
 ---
 titulo: Falacia del coste hundido
 resumen: Seguir con algo que ya no nos conviene solo porque ya hemos invertido en ello dinero, tiempo o esfuerzo que no vamos a recuperar.
+pregunta: "Si no hubiera gastado nada todavía, ¿elegiría esto hoy?"
 fecha: 2026-12-04
 publico: [mayores, jovenes, adultos]
 fuentes:

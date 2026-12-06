@@ -1,6 +1,7 @@
 ---
 titulo: Efecto halo
 resumen: Una sola cualidad que nos gusta de alguien o de algo tiñe todo lo demás, y juzgamos bien rasgos que no tienen nada que ver.
+pregunta: "¿Qué estoy juzgando exactamente, y qué sé de eso en concreto?"
 fecha: 2026-12-04
 publico: [mayores, jovenes, adultos]
 fuentes:

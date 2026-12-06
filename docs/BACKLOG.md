@@ -7,10 +7,9 @@ Prioridad: **P1** = mueve un KPI en rojo · **P2** = mejora clara · **P3** = id
 Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con *pull request*).
 
 ## P1
-- Casos de /practica/ para las 2 falacias que no tienen (carga de la prueba, falacia de la falacia).
 - **Más historias (hay 4; el KR del trimestre pide 6)**: el efecto placebo, la talidomida y los ensayos clínicos (mejor con búsqueda web para el rigor).
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: falacia genética, apelación a la novedad (la inversa de la tradición).
+- Más falacias habituales: falacia genética, falso dilema de grado (o «término medio»), composición/división.
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento (ideas sin cuento aún: sesgo del superviviente, efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
@@ -52,7 +51,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuento «El lagarto Gil» (~550 palabras): si se usa en clase, valorar una versión de la actividad «¿Me lo enseñas?» imprimible.
 - Rutas de «Empieza aquí»: si crecen más, valorar mostrar 4-5 paradas y un «ver más».
 
-- Chuleta de falacias (/falacias/chuleta/): medir si se visita; si gusta, hacer otra de sesgos y una versión para 9-12 con lenguaje más sencillo. Hoy cabe en 1 hoja A4 con un 20 % libre: al pasar de ~22 falacias ocupará 2.
+- Chuletas de falacias y de sesgos (/falacias/chuleta/, /sesgos/chuleta/ desde el 06-12): medir si se visitan; si gustan, una versión para 9-12 con lenguaje más sencillo. La de sesgos cabe en 1 A4 con casi media hoja libre (sitio para ~6 sesgos más). Al publicar un sesgo nuevo, rellenar su campo `pregunta`. Hoy cabe en 1 hoja A4 con un 20 % libre: al pasar de ~22 falacias ocupará 2.
 - «Falacia de la falacia» (~1.300 palabras) es larga para 9-12: si se lee poco en esa edad, quitar uno de los cinco ejemplos. Valorarla en la ruta de adolescentes de «Empieza aquí».
 
 - Ejercicio «¿Qué falacia es?» (/practica/): medir si se visita; si gusta, segunda tanda con más casos y otra de sesgos. Al publicar una falacia nueva, valorar añadir un caso.
@@ -71,7 +70,6 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Rutas de «Empieza aquí»: valorar «Falacia del coste hundido» en la de adolescentes o adultos (videojuegos, suscripciones).
 - Cuento para peques sobre el coste hundido (p. ej. un castillo de arena que ya no gusta).
 
-- Caja «Ponte a prueba»: solo sale en las falacias con caso en /practica/. Añadir casos de las 4 que faltan (petición de principio, pregunta compleja, carga de la prueba, falacia de la falacia) y, cuando haya ejercicio de sesgos, hacer lo mismo en los sesgos.
 - «Apelación a la tradición» (~1.200 palabras): fuente Damer (7.ª ed.) revisada sin búsqueda web; confirmarla cuando haya acceso. Valorarla en la ruta de adultos de «Empieza aquí» (trabajo, «siempre se ha hecho así»).
 
 - Guía didáctica de cuentos (ahora con desplegables, 05-12): en la tabla «Resumen», valorar un enlace a cada apartado de la guía además de al cuento. Los apartados nuevos se añaden con `<details class="guia-cuento" id="…"><summary><h2>N. Título</h2></summary>` (ver los existentes).
@@ -81,6 +79,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «¿Qué sesgo es?» (/practica/sesgos/, 05-12): al publicar un sesgo nuevo, añadir su caso en `src/data/practica-sesgos.ts`. Medir si se visita; si gusta, segunda tanda (dos casos por sesgo) y ponerlo en «Un reto rápido» de /para/adultos/. En las opciones, el coste hundido sale como «Falacia del coste hundido» (título de su ficha): si confunde en un ejercicio de sesgos, valorar un nombre corto para la práctica.
 - «Sesgo retrospectivo» (~1.250 palabras, 15,1 pantallas de 16): no alargarla; si crece, resumir «Lo que dicen los experimentos». Rigor sin búsqueda web: confirmar que Roese y Vohs (2012) recogen que pedir muchos finales alternativos puede aumentar el sesgo. Valorarla en la ruta de adolescentes o adultos de «Empieza aquí» (resultados deportivos, decisiones). Glosario: «retrospectivo». Cuento para peques posible (p. ej. «yo ya sabía que llovería»).
 - `npm run pantallas` a veces da una medida absurda (1 pantalla en una ficha de 13): si sale una cifra rara, repetir.
+
+- «Apelación a la novedad» (06-12): fuente Bennett (2012) revisada sin búsqueda web; confirmar la entrada «Appeal to Novelty» cuando haya acceso y, si se puede, añadir una segunda fuente. Valorarla en la ruta de adolescentes de «Empieza aquí» (consolas, móviles, modas). Cuento para peques posible (p. ej. un juguete nuevo que hace lo mismo que el viejo).
+- /practica/ ya tiene 19 casos (17,3 pantallas de 20): la próxima falacia nueva con caso la acerca al límite. Valorar partirla en dos tandas («básicas» y «avanzadas») o plegar las explicaciones.
 
 ## P3
 - Segunda tanda de «Detectives de falacias»: ya hay falacias suficientes (autoridad, *ad populum*, causa falsa, generalización).

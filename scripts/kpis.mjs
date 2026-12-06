@@ -30,7 +30,7 @@ const OBJ = {
   pantallasMax: { listado: 10, ficha: 16, consulta: 20 },
 };
 // Páginas de consulta (se leen a saltos, con índice): pueden ser más largas que una ficha
-const PAGINAS_CONSULTA = ['/glosario/', '/falacias/chuleta/', '/recursos/guia-didactica-cuentos/', '/practica/', '/practica/sesgos/'];
+const PAGINAS_CONSULTA = ['/glosario/', '/falacias/chuleta/', '/sesgos/chuleta/', '/recursos/guia-didactica-cuentos/', '/practica/', '/practica/sesgos/'];
 const SECCIONES_CON_FUENTES = ['falacias', 'sesgos', 'historias'];
 const MARCAS_ACTIVIDAD = /para hablar despu[eé]s|para pensar|c[oó]mo responder|c[oó]mo protegerse|qu[eé] nos ense[nñ]a|actividad/i;
 
