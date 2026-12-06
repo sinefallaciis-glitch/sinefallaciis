@@ -18,7 +18,7 @@ de usar. Se revisan a final de febrero (decisión del 05-12-2026).
 **O1. Cada idea, para cada edad.** Que una falacia o un sesgo se pueda trabajar en casa con peques, en clase con
 9-12 años y a solas siendo adulto.
 - KR1: falacias y sesgos con cuento para peques ≥60 % (hoy 48 %), sin repetir idea mientras otras no tengan cuento.
-- KR2: 8 sesgos (hoy 8 ✅) y 6 historias (hoy 4).
+- KR2: 8 sesgos (hoy 8 ✅) y 6 historias (hoy 5).
 - KR3: guía didáctica para 9-12 años publicada.
 
 **O2. Pasar de leer a practicar.** Se aprende haciendo, no leyendo.
@@ -87,7 +87,7 @@ está documentado (G. Law, LINGUIST List, 2011). Las cifras de legibilidad anter
 | Falacias con caso en /practica/ | ≥80 % | Practicar cada idea, no solo leerla |
 | Sesgos con caso en /practica/sesgos/ | ≥80 % | Practicar también las trampas de la propia mente (hoy 100 %: al publicar un sesgo nuevo, añadir su caso) |
 | Sección con más fichas nuevas en 14 días | ≤50 % de lo nuevo | Que la web crezca equilibrada (no solo cuentos o solo falacias). Tiene sentido desde mediados de diciembre: antes, todo es «nuevo» |
-| Páginas demasiado largas en el móvil (`npm run pantallas`) | 0 | Cuántas pantallas de móvil hay que bajar para verla entera. Máximo: listados 10, fichas 16, páginas de consulta (glosario, guías, chuleta, las dos prácticas) 20 |
+| Páginas demasiado largas en el móvil (`npm run pantallas`) | 0 | Cuántas pantallas de móvil hay que bajar para verla entera. Máximo: listados 10, fichas 16, páginas de consulta (glosario, guías, chuletas, las prácticas y cada tanda de /practica/) 20 |
 
 Una «pantalla» es lo que cabe en un móvil normal (375 × 667 px). Una ficha de falacia hoy ocupa 13-15; la lista
 de cuentos, 8.

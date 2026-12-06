@@ -30,7 +30,7 @@ const OBJ = {
   pantallasMax: { listado: 10, ficha: 16, consulta: 20 },
 };
 // Páginas de consulta (se leen a saltos, con índice): pueden ser más largas que una ficha
-const PAGINAS_CONSULTA = ['/glosario/', '/falacias/chuleta/', '/sesgos/chuleta/', '/recursos/guia-didactica-cuentos/', '/practica/', '/practica/sesgos/'];
+const PAGINAS_CONSULTA = ['/glosario/', '/falacias/chuleta/', '/sesgos/chuleta/', '/recursos/guia-didactica-cuentos/', '/practica/', '/practica/sesgos/']; // y las tandas /practica/tanda-N/
 const SECCIONES_CON_FUENTES = ['falacias', 'sesgos', 'historias'];
 const MARCAS_ACTIVIDAD = /para hablar despu[eé]s|para pensar|c[oó]mo responder|c[oó]mo protegerse|qu[eé] nos ense[nñ]a|actividad/i;
 
@@ -210,7 +210,7 @@ const PANTALLAS = path.join(RAIZ, 'data/pantallas.json');
 let pantallas = null;
 if (fs.existsSync(PANTALLAS)) {
   const datos = JSON.parse(leer(PANTALLAS));
-  const tipo = (r) => (PAGINAS_CONSULTA.includes(r) ? 'consulta' : r.split('/').filter(Boolean).length >= 2 && !r.startsWith('/para/') ? 'ficha' : 'listado');
+  const tipo = (r) => (PAGINAS_CONSULTA.includes(r) || /^\/practica\/tanda-\d+\/$/.test(r) ? 'consulta' : r.split('/').filter(Boolean).length >= 2 && !r.startsWith('/para/') ? 'ficha' : 'listado');
   const largas = Object.entries(datos.paginas)
     .filter(([r, n]) => n > OBJ.pantallasMax[tipo(r)])
     .sort((a, b) => b[1] - a[1])

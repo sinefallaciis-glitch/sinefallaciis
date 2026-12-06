@@ -8,6 +8,11 @@
 // - Cuidado con pares que se confunden y no deben ir juntos como opciones si el caso admite las dos:
 //   tu quoque / ad hominem, carga de la prueba / apelación a la ignorancia, miedo / pendiente resbaladiza.
 
+// Tandas: para que la página no se haga eterna en el móvil, los casos se reparten en tandas de
+// CASOS_POR_TANDA, en el orden de esta lista: los 10 primeros en /practica/, los siguientes en
+// /practica/tanda-2/, etc. Los primeros son las falacias más habituales; los casos nuevos se añaden al final
+// y van solos a la última tanda (si se llena, se crea otra página sin tocar nada más).
+
 export interface CasoPractica {
   id: string;
   caso: string;
@@ -108,6 +113,17 @@ export const casosPractica: CasoPractica[] = [
       'Rubén encadena pasos cada vez peores sin explicar por qué uno tiene que llevar al siguiente. La clase puede decidir solo los viernes, con el volumen bajo, y cambiarlo si molesta.',
   },
   {
+    id: 'la-mochila-del-video',
+    caso:
+      'Alba necesita una mochila nueva para el cole. Su padre ve en el móvil un vídeo de una marca: un niño llega nervioso a su primer día de clase, ' +
+      'su abuela le da un abrazo y una mochila, y él entra sonriendo mientras suena un piano. Al final aparece la frase «Para que llegue lejos». ' +
+      'Al padre se le escapa una lagrimilla: «Ya está, Alba. Esta es la que hay que comprar». Todavía no sabe cuánto pesa ni cuánto cuesta.',
+    opciones: ['apelacion-a-la-mayoria', 'apelacion-a-la-tradicion', 'apelacion-a-la-emocion'],
+    correcta: 'apelacion-a-la-emocion',
+    explicacion:
+      'El vídeo emociona, pero no da ni una razón sobre la mochila: funcionaría igual con cualquier otra. El sentimiento ocupa el sitio de lo que importa, como el peso, si aguanta la lluvia o el precio. No es apelación a la mayoría (no dice cuánta gente la compra) ni a la tradición (no dice que sea la de toda la vida). Emocionarse no tiene nada de malo. Antes de comprar, Alba y su padre pueden comparar varias mochilas por lo que pesan, lo que aguantan y lo que cuestan.',
+  },
+  {
     id: 'la-piscina-secreta',
     caso:
       'En el patio corre el rumor de que en el sótano del cole hay una piscina secreta. Nadie la ha visto nunca. ' +
@@ -148,17 +164,6 @@ export const casosPractica: CasoPractica[] = [
     correcta: 'falacia-del-francotirador',
     explicacion:
       'Bruno enseña solo los aciertos y esconde los fallos: es como pintar la diana después de disparar. Con veinte preguntas sobre los mismos temas, acertar dos o tres tiene poco mérito. No es una generalización apresurada: el problema no es que haya pocos casos, sino que se eligen los buenos después de ver el examen. Noa puede preguntarle: «¿Cuántas de tu lista salieron y cuántas no?». O guardar la lista entera antes del próximo examen y contar al final.',
-  },
-  {
-    id: 'la-mochila-del-video',
-    caso:
-      'Alba necesita una mochila nueva para el cole. Su padre ve en el móvil un vídeo de una marca: un niño llega nervioso a su primer día de clase, ' +
-      'su abuela le da un abrazo y una mochila, y él entra sonriendo mientras suena un piano. Al final aparece la frase «Para que llegue lejos». ' +
-      'Al padre se le escapa una lagrimilla: «Ya está, Alba. Esta es la que hay que comprar». Todavía no sabe cuánto pesa ni cuánto cuesta.',
-    opciones: ['apelacion-a-la-mayoria', 'apelacion-a-la-tradicion', 'apelacion-a-la-emocion'],
-    correcta: 'apelacion-a-la-emocion',
-    explicacion:
-      'El vídeo emociona, pero no da ni una razón sobre la mochila: funcionaría igual con cualquier otra. El sentimiento ocupa el sitio de lo que importa, como el peso, si aguanta la lluvia o el precio. No es apelación a la mayoría (no dice cuánta gente la compra) ni a la tradición (no dice que sea la de toda la vida). Emocionarse no tiene nada de malo. Antes de comprar, Alba y su padre pueden comparar varias mochilas por lo que pesan, lo que aguantan y lo que cuestan.',
   },
   {
     id: 'los-trucos-de-celia',
@@ -211,3 +216,21 @@ export const casosPractica: CasoPractica[] = [
       'La única razón de Lola es que la aplicación acaba de salir: no dice qué hace mejor que la agenda, que a Hugo le funciona bien. Quizá la aplicación tenga ventajas, pero para saberlo habría que nombrarlas y probarla. No es ad hominem: Lola no ataca a Hugo, sino a su agenda por vieja. Ni apelación a la tradición: nadie defiende la agenda por ser «la de siempre»; Hugo la usa porque le funciona.',
   },
 ];
+
+export const CASOS_POR_TANDA = 10;
+
+/** Los casos repartidos en tandas (la tanda 1 es casosPractica[0..9], etc.). */
+export const tandasPractica: CasoPractica[][] = Array.from(
+  { length: Math.ceil(casosPractica.length / CASOS_POR_TANDA) },
+  (_, i) => casosPractica.slice(i * CASOS_POR_TANDA, (i + 1) * CASOS_POR_TANDA),
+);
+
+/** Dirección de una tanda (numerada desde 1): /practica/ para la primera, /practica/tanda-N/ para las demás. */
+export const urlTanda = (n: number) => (n === 1 ? '/practica/' : `/practica/tanda-${n}/`);
+
+/** Dirección directa a un caso, en la página de su tanda (p. ej. /practica/tanda-2/#caso-metro-o-coche). */
+export function urlCaso(id: string): string {
+  const i = casosPractica.findIndex((c) => c.id === id);
+  if (i < 0) throw new Error(`Práctica: no existe el caso «${id}».`);
+  return `${urlTanda(Math.floor(i / CASOS_POR_TANDA) + 1)}#caso-${id}`;
+}

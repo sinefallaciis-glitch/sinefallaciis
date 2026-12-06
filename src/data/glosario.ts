@@ -29,6 +29,13 @@ export type Termino = {
 
 export const terminos: Termino[] = [
   {
+    id: 'a-ciegas',
+    termino: 'A ciegas',
+    definicion: 'Una prueba es «a ciegas» cuando quien la recibe no sabe qué le están dando o haciendo. Así es más difícil que lo que espera cambie el resultado. Si tampoco lo saben quienes la preparan y miden, se llama «doble ciego»: así no pueden dar pistas sin querer.',
+    ejemplo: 'Para saber si alguien distingue dos refrescos, se le dan en vasos iguales, en un orden que no conoce. Si quien sirve los vasos tampoco sabe cuál es cuál, es doble ciego.',
+    mas: ['historias/franklin-y-el-magnetismo-animal', 'historias/el-caballo-hans'],
+  },
+  {
     id: 'analogia',
     termino: 'Analogía',
     definicion: 'Comparar dos cosas que se parecen en algo para explicar una de ellas o sacar una conclusión. Una analogía es buena si se parecen justo en lo que importa para lo que se quiere decir.',
@@ -203,6 +210,13 @@ export const terminos: Termino[] = [
     mas: ['falacias/falacia-del-francotirador', 'cuentos/el-gallo-ramon-y-el-sol'],
   },
   {
+    id: 'placebo',
+    termino: 'Placebo',
+    definicion: 'Algo que parece un tratamiento pero no tiene nada que pueda actuar, como una pastilla de azúcar. En los experimentos sirve para comparar: muchas personas mejoran de todos modos, porque esperan mejorar o porque el malestar se pasa solo. Esperar mejorar puede cambiar sobre todo cómo nos sentimos (cuánto nos duele algo), pero no cura enfermedades.',
+    ejemplo: 'Para probar una pastilla contra el dolor de cabeza, unos investigadores reparten a adultos voluntarios en dos grupos: uno toma la de verdad y otro una igual pero de azúcar, sin saber cuál le toca. Si los dos mejoran igual, la pastilla no aporta nada más.',
+    mas: ['historias/franklin-y-el-magnetismo-animal'],
+  },
+  {
     id: 'premisa',
     termino: 'Premisa',
     definicion: 'Cada una de las razones de las que parte un argumento. Si una premisa es falsa, la conclusión puede fallar aunque el razonamiento parezca correcto.',
@@ -262,6 +276,7 @@ const formasEspeciales: Record<string, string[]> = {
   'grupo-de-control': ['grupo de control', 'grupos de control'],
   'experimento-natural': ['experimento natural', 'experimentos naturales'],
   'coste-hundido': ['coste hundido', 'costes hundidos'],
+  'a-ciegas': ['a ciegas', 'doble ciego'],
   // «Brote» sola también es el de una planta: solo se reconocen formas que hablan de enfermedades
   // o de un brote ya mencionado («el brote», «del brote»).
   brote: ['brote de cólera', 'brotes de cólera', 'brote de una enfermedad', 'brotes de enfermedades', 'el brote', 'del brote'],

@@ -11,8 +11,9 @@ interface Props {
   casos: CasoPractica[];
   coleccion: 'falacias' | 'sesgos';
   pregunta: string; // «¿Qué falacia es?»
+  inicio?: number; // número del primer caso (en la tanda 2 de /practica/ se empieza por el 11)
 }
-const { casos, coleccion, pregunta } = Astro.props;
+const { casos, coleccion, pregunta, inicio = 1 } = Astro.props;
 const nombre = new Map((await fichasDe(coleccion)).map((f) => [f.id, f.data.titulo as string]));
 for (const c of casos) {
   for (const s of [...c.opciones, c.correcta]) {
@@ -28,7 +29,7 @@ const total = casos.length;
 <ol class="casos">
   {casos.map((c, i) => (
     <li class="caso" id={`caso-${c.id}`} data-caso data-correcta={c.correcta}>
-      <h2 tabindex="-1">Caso {i + 1}</h2>
+      <h2 tabindex="-1">Caso {inicio + i}</h2>
       <p class="caso-texto">{c.caso}</p>
       <p class="caso-pregunta" id={`pregunta-${c.id}`}>{pregunta}</p>
       <ul class="opciones" aria-labelledby={`pregunta-${c.id}`} data-opciones>

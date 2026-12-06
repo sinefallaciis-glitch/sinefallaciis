@@ -1,51 +1,8 @@
 ---
-// Ejercicio «¿Qué falacia es?» (/practica/): casos cortos con 3 opciones cada uno.
-// Los casos están en src/data/practica.ts; el ejercicio (lista, botones, marcador) es el componente Ejercicio.astro,
-// que también usa «¿Qué sesgo es?» (/practica/sesgos/).
-import Base from '../layouts/Base.astro';
-import Ejercicio from '../components/Ejercicio.astro';
-import { casosPractica } from '../data/practica';
-
-const total = casosPractica.length;
+// Ejercicio «¿Qué falacia es?» (/practica/): primera tanda de casos cortos con 3 opciones cada uno.
+// Las demás tandas están en /practica/tanda-N/ (src/pages/practica/[tanda].astro). Los casos y el reparto en
+// tandas están en src/data/practica.ts; la página es el componente PracticaFalacias.astro.
+import PracticaFalacias from '../components/PracticaFalacias.astro';
 ---
 
-<Base
-  titulo="¿Qué falacia es?"
-  descripcion={`Ejercicio para practicar: ${total} casos cortos del cole, la casa, las tiendas y los videojuegos. Elige qué falacia esconde cada uno y mira la explicación.`}
->
-  <div class="practica">
-    <p class="antetitulo"><a href="/falacias/">Falacias</a> · Práctica</p>
-    <h1>¿Qué falacia es?</h1>
-    <p class="practica-intro">
-      {total} casos cortos, como los que oyes en el cole, en casa o en una tienda. En cada uno se esconde una trampa del
-      razonamiento. Lee el caso, elige entre las tres opciones y mira la explicación. Lo importante no es acertar el
-      nombre, sino entender <em>por qué</em> el razonamiento falla.
-    </p>
-    <p class="meta practica-aviso" data-aviso-js hidden>
-      Pulsa la opción que creas correcta. Tus respuestas no se guardan ni se envían a ningún sitio.
-    </p>
-
-    <Ejercicio casos={casosPractica} coleccion="falacias" pregunta="¿Qué falacia es?" />
-
-    <div class="caja">
-      <p><strong>Tres preguntas que sirven para casi todo</strong></p>
-      <ol>
-        <li>¿Se habla de lo que de verdad se ha dicho, o de quién lo dice?</li>
-        <li>¿Qué pruebas hay y quién tiene que darlas?</li>
-        <li>¿Hay más opciones o más casos que no se están contando?</li>
-      </ol>
-    </div>
-
-    <h2>¿Quieres más?</h2>
-    <ul>
-      <li>Todas las falacias en una hoja: la <a href="/falacias/chuleta/">chuleta de falacias</a>.</li>
-      <li>¿Y las trampas de nuestra propia mente? <a href="/practica/sesgos/">¿Qué sesgo es?</a>: casos para practicar los sesgos.</li>
-      <li>Seis acertijos más largos, con personajes: <a href="/recursos/detectives-de-falacias/">Detectives de falacias</a>.</li>
-      <li>Reto: inventa tu propio caso con una de las <a href="/falacias/">falacias</a> y pruébalo con alguien. ¿La descubre?</li>
-    </ul>
-    <p class="meta">
-      <strong>En clase o en casa:</strong> leed un caso en voz alta, votad a mano alzada antes de pulsar y, después,
-      pedid que alguien explique por qué <em>no</em> es ninguna de las otras dos opciones.
-    </p>
-  </div>
-</Base>
+<PracticaFalacias tanda={1} />
