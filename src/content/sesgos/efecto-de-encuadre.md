@@ -1,6 +1,7 @@
 ---
 titulo: Efecto de encuadre
 resumen: La misma información, contada de dos formas distintas, nos lleva a decidir distinto. «90 % de éxito» suena mejor que «10 % de fracaso».
+pregunta: "¿Y cómo sonaría dicho al revés?"
 fecha: 2026-12-05
 publico: [mayores, jovenes, adultos]
 fuentes:

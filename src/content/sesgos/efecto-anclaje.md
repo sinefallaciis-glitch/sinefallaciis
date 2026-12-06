@@ -1,6 +1,7 @@
 ---
 titulo: Efecto anclaje
 resumen: La primera cifra que vemos u oímos se nos queda pegada y arrastra nuestras estimaciones, aunque sea arbitraria o esté puesta a propósito.
+pregunta: "¿Qué cifra tenía yo pensada antes de ver la suya?"
 fecha: 2026-12-01
 publico: [jovenes, adultos]
 fuentes:

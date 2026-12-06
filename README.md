@@ -42,7 +42,7 @@ Campos comunes opcionales: `publico` (edades: `ninos`, `mayores`, `jovenes`, `ad
 `fuentes` (lista de referencias).
 
 Campos extra según la sección: `nombreLatin` y `tambienLlamada` (falacias), `autor` y `anio` (libros),
-`edad` e `ideas` (cuentos; falacias o sesgos que trabaja, p. ej. `ideas: [falacias/tu-quoque]`: salen como «Idea de fondo» y en el recuadro «Para contárselo a los peques» de esa ficha), `epoca` (historias), `archivo` y `formato` (recursos).
+`edad` e `ideas` (cuentos; falacias o sesgos que trabaja, p. ej. `ideas: [falacias/tu-quoque]`: salen como «Idea de fondo» y en el recuadro «Para contárselo a los peques» de esa ficha), `pregunta` (sesgos: una pregunta corta para protegerse, sale en la chuleta de sesgos), `epoca` (historias), `archivo` y `formato` (recursos).
 
 ## Para desarrolladores
 

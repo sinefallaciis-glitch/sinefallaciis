@@ -1,6 +1,7 @@
 ---
 titulo: Sesgo retrospectivo
 resumen: Cuando ya sabemos cómo acabó algo, nos parece que era fácil de prever y recordamos que «ya lo sabíamos», aunque no fuera así.
+pregunta: "¿Qué se sabía en ese momento, antes de saber cómo acabó?"
 fecha: 2026-12-05
 publico: [mayores, jovenes, adultos]
 fuentes:

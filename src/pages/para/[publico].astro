@@ -42,13 +42,13 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
   <p class="lema" style="color: var(--tinta-suave); font-size: 1.2rem; max-width: 40rem;">{pagina.intro}</p>
   <p class="meta">{total} fichas. ¿No sabes por cuál empezar? Mira la ruta en <a href="/empieza/">Empieza aquí</a>.</p>
   {id === 'educadores' && (
-    <p class="ver-todo">Para la pared de clase: la <a href="/falacias/chuleta/">chuleta con todas las falacias en una hoja</a>.</p>
+    <p class="ver-todo">Para la pared de clase: la <a href="/falacias/chuleta/">chuleta con todas las falacias en una hoja</a> y la <a href="/sesgos/chuleta/">de sesgos</a>.</p>
   )}
   {(['mayores', 'jovenes', 'educadores'] as PublicoId[]).includes(id) && (
     <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos cortos para ponerte a prueba</a> y <a href="/practica/sesgos/">¿Qué sesgo es? {casosSesgos.length} casos</a>.</p>
   )}
   {id === 'adultos' && (
-    <p class="ver-todo">Para practicar: <a href="/practica/sesgos/">¿Qué sesgo es? {casosSesgos.length} casos cortos</a> y <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos</a>.</p>
+    <p class="ver-todo">Para practicar: <a href="/practica/sesgos/">¿Qué sesgo es? {casosSesgos.length} casos cortos</a> y <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos</a>. Y para tenerlos a mano, la <a href="/sesgos/chuleta/">chuleta de sesgos</a> en una hoja.</p>
   )}
   {/* Un caso distinto del de la portada el mismo día (desfase 3 o 6), para que quien llega aquí practique antes de elegir ficha. */}
   {(['mayores', 'jovenes'] as PublicoId[]).includes(id) && <RetoRapido desfase={id === 'mayores' ? 3 : 6} />}

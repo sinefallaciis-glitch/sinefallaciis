@@ -1,6 +1,7 @@
 ---
 titulo: Sesgo de disponibilidad
 resumen: Creer que algo es frecuente o probable solo porque nos viene enseguida a la cabeza, aunque los datos digan otra cosa.
+pregunta: "¿Me acuerdo porque pasa mucho o porque lo he visto mucho?"
 fecha: 2026-12-01
 publico: [jovenes, adultos]
 fuentes:

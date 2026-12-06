@@ -98,7 +98,7 @@ razones o porque estoy acostumbrado? Buscar solo lo que da la razón a lo que ya
 **Ojo: lo antiguo tampoco es malo por ser antiguo.**
 
 - **La trampa al revés existe.** Decir «es nuevo, así que es mejor» es otra falacia: la
-  *apelación a la novedad*. Una app nueva no es mejor por ser nueva. La receta de la abuela no es
+  [apelación a la novedad](/falacias/apelacion-a-la-novedad/). Una app nueva no es mejor por ser nueva. La receta de la abuela no es
   peor por ser vieja. Ni lo viejo ni lo nuevo ganan por la fecha.
 - **A veces, que algo dure mucho sí es una pista.** Si una forma de hacer algo lleva muchos años
   funcionando, quizá ha superado muchas pruebas. Por eso es sensato no cambiarla a lo loco. Pero
@@ -151,7 +151,8 @@ Ahora busca una costumbre de tu casa, tu clase o tu trabajo y pregunta: **¿por 
 Si alguien sabe la respuesta, habrás aprendido algo. Si nadie lo sabe, quizá sea buen momento
 para proponer probar otra forma… y comparar.
 
-**Relacionadas:** [apelación a la mayoría](/falacias/apelacion-a-la-mayoria/) ·
+**Relacionadas:** [apelación a la novedad](/falacias/apelacion-a-la-novedad/) ·
+[apelación a la mayoría](/falacias/apelacion-a-la-mayoria/) ·
 [apelación a la autoridad](/falacias/apelacion-a-la-autoridad/) ·
 [falacia de la falacia](/falacias/falacia-de-la-falacia/) ·
 [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/). ¿Quieres practicar más? Prueba los
