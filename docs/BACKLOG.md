@@ -7,7 +7,8 @@ Prioridad: **P1** = mueve un KPI en rojo · **P2** = mejora clara · **P3** = id
 Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con *pull request*).
 
 ## P1
-- **Más historias (hay 4; el KR del trimestre pide 6)**: el efecto placebo, la talidomida y los ensayos clínicos (mejor con búsqueda web para el rigor).
+- **Más historias (hay 5; el KR del trimestre pide 6)**: la talidomida y los ensayos clínicos, la ilusión de los «rayos N» (Blondlot y Wood, 1904) (mejor con búsqueda web para el rigor).
+- **Glosario al límite (19,9 de 20 pantallas)**: el próximo término lo pasa. Antes de añadir más, solución de fondo: plegar los ejemplos por término, o partir en dos páginas («palabras para razonar» y «palabras de la ciencia»), o mostrar definición corta con «ver ejemplo».
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales: falacia genética, falso dilema de grado (o «término medio»), composición/división.
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento (ideas sin cuento aún: sesgo del superviviente, efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
@@ -25,7 +26,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
-- Glosario: añadir términos nuevos (ensayo controlado, placebo, mediana, ancla) y enlazarlos desde las fichas nuevas al escribirlas.
+- Glosario: añadir términos nuevos (ensayo controlado, grupo de comparación) cuando tenga sitio (ver P1). «A ciegas» y «placebo», hechos el 06-12: vigilar que «a ciegas» en sentido figurado no active el recuadro.
 - Más sesgos (ya hay 8, fase 1 cumplida): efecto Dunning-Kruger (con sus matices, mejor con búsqueda web para el rigor), sesgo de grupo (endogrupo).
 - Recuadro «Palabras de esta ficha»: ya prioriza términos específicos, pero muchas falacias solo tienen «Falacia» y «Argumento». Añadir al glosario términos que sí salen en sus textos (premisa, presunción de inocencia, refutar…).
 - Glosario: las formas «el brote»/«del brote» saltarían también con el brote de una planta; vigilar si alguna ficha lo usa así.
@@ -81,9 +82,10 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - `npm run pantallas` a veces da una medida absurda (1 pantalla en una ficha de 13): si sale una cifra rara, repetir.
 
 - «Apelación a la novedad» (06-12): fuente Bennett (2012) revisada sin búsqueda web; confirmar la entrada «Appeal to Novelty» cuando haya acceso y, si se puede, añadir una segunda fuente. Valorarla en la ruta de adolescentes de «Empieza aquí» (consolas, móviles, modas). Cuento para peques posible (p. ej. un juguete nuevo que hace lo mismo que el viejo).
-- /practica/ ya tiene 19 casos (17,3 pantallas de 20): la próxima falacia nueva con caso la acerca al límite. Valorar partirla en dos tandas («básicas» y «avanzadas») o plegar las explicaciones.
+- /practica/ en tandas de 10 (06-12): medir si la gente pasa a la tanda 2 (visitas a /practica/tanda-2/). Los textos «19 retos» de portada, /empieza/ y /para/ enlazan a la tanda 1; si confunde, decir «en dos tandas».
 
 ## P3
+- Historia «Franklin y el fluido invisible» (06-12, ~1.000 palabras, algo más de las 900 de 9-12): confirmar volumen y páginas de Lopez (1993) y Herr (2005) con búsqueda web. Valorarla en la ruta de 9-12 de «Empieza aquí». Si se confirma en el informe de 1784 que Deslon respondió que todos los árboles tienen algo de fluido, es un buen ejemplo de excusa a posteriori para adolescentes.
 - Segunda tanda de «Detectives de falacias»: ya hay falacias suficientes (autoridad, *ad populum*, causa falsa, generalización).
 - Versión en audio de los cuentos.
 - 🔒 Activar Cloudflare Web Analytics y medir audiencia.

@@ -1,0 +1,98 @@
+---
+// Página de una tanda del ejercicio «¿Qué falacia es?». La usan /practica/ (tanda 1) y
+// /practica/tanda-N/ (src/pages/practica/[tanda].astro). Los casos y el reparto en tandas están en
+// src/data/practica.ts; el ejercicio en sí (botones, marcador) es el componente Ejercicio.astro.
+import Base from '../layouts/Base.astro';
+import Ejercicio from './Ejercicio.astro';
+import { casosPractica, tandasPractica, urlTanda, CASOS_POR_TANDA } from '../data/practica';
+
+interface Props {
+  tanda: number; // desde 1
+}
+const { tanda } = Astro.props;
+const casos = tandasPractica[tanda - 1];
+const numTandas = tandasPractica.length;
+const total = casosPractica.length;
+const inicio = (tanda - 1) * CASOS_POR_TANDA + 1;
+const fin = inicio + casos.length - 1;
+const siguiente = tanda < numTandas ? tanda + 1 : undefined;
+const titulo = tanda === 1 ? '¿Qué falacia es?' : `¿Qué falacia es? (tanda ${tanda})`;
+const descripcion =
+  tanda === 1
+    ? `Ejercicio para practicar: ${casos.length} casos cortos del cole, la casa, las tiendas y los videojuegos (y ${total - casos.length} más en otras tandas). Elige qué falacia esconde cada uno y mira la explicación.`
+    : `Tanda ${tanda} del ejercicio «¿Qué falacia es?»: casos ${inicio} a ${fin}, con trampas menos conocidas. Elige qué falacia esconde cada uno y mira la explicación.`;
+---
+
+<Base titulo={titulo} descripcion={descripcion}>
+  <div class="practica">
+    <p class="antetitulo"><a href="/falacias/">Falacias</a> · Práctica{tanda > 1 && ` · Tanda ${tanda}`}</p>
+    <h1>{titulo}</h1>
+    {tanda === 1 ? (
+      <p class="practica-intro">
+        {casos.length} casos cortos, como los que oyes en el cole, en casa o en una tienda. En cada uno se esconde una
+        trampa del razonamiento. Lee el caso, elige entre las tres opciones y mira la explicación. Lo importante no es
+        acertar el nombre, sino entender <em>por qué</em> el razonamiento falla.
+      </p>
+    ) : (
+      <p class="practica-intro">
+        Casos {inicio} a {fin}. Aquí hay trampas menos conocidas, así que algunas cuestan más: si dudas, piensa
+        por qué <em>no</em> es cada una de las otras opciones. ¿Aún no has hecho la primera tanda?{' '}
+        <a href={urlTanda(1)}>Empieza por ahí</a>.
+      </p>
+    )}
+
+    <nav class="tandas" aria-label="Tandas de casos">
+      <p>
+        {tandasPractica.map((t, i) => {
+          const n = i + 1;
+          const desde = i * CASOS_POR_TANDA + 1;
+          const etiqueta = `Tanda ${n} (casos ${desde}-${desde + t.length - 1})`;
+          return n === tanda
+            ? <span class="tanda-actual" aria-current="page">{etiqueta}</span>
+            : <a href={urlTanda(n)}>{etiqueta}</a>;
+        })}
+      </p>
+    </nav>
+
+    <p class="meta practica-aviso" data-aviso-js hidden>
+      Pulsa la opción que creas correcta. Tus respuestas no se guardan ni se envían a ningún sitio.
+    </p>
+
+    <Ejercicio casos={casos} coleccion="falacias" pregunta="¿Qué falacia es?" inicio={inicio} />
+
+    {siguiente && (
+      <p class="siguiente-tanda caja">
+        <strong>¿Te quedas con ganas?</strong> <a href={urlTanda(siguiente)}>Sigue con la tanda {siguiente}</a>:{' '}
+        {tandasPractica[siguiente - 1].length} casos más, con otras trampas que cuestan un poco más de ver.
+      </p>
+    )}
+
+    <div class="caja">
+      <p><strong>Tres preguntas que sirven para casi todo</strong></p>
+      <ol>
+        <li>¿Se habla de lo que de verdad se ha dicho, o de quién lo dice?</li>
+        <li>¿Qué pruebas hay y quién tiene que darlas?</li>
+        <li>¿Hay más opciones o más casos que no se están contando?</li>
+      </ol>
+    </div>
+
+    <h2>¿Quieres más?</h2>
+    <ul>
+      <li>Todas las falacias en una hoja: la <a href="/falacias/chuleta/">chuleta de falacias</a>.</li>
+      <li>¿Y las trampas de nuestra propia mente? <a href="/practica/sesgos/">¿Qué sesgo es?</a>: casos para practicar los sesgos.</li>
+      <li>Seis acertijos más largos, con personajes: <a href="/recursos/detectives-de-falacias/">Detectives de falacias</a>.</li>
+      <li>Reto: inventa tu propio caso con una de las <a href="/falacias/">falacias</a> y pruébalo con alguien. ¿La descubre?</li>
+    </ul>
+    <p class="meta">
+      <strong>En clase o en casa:</strong> leed un caso en voz alta, votad a mano alzada antes de pulsar y, después,
+      pedid que alguien explique por qué <em>no</em> es ninguna de las otras dos opciones.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .tandas p { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0 0.4rem; font-family: var(--sans); font-size: 0.95rem; }
+  .tandas a, .tandas .tanda-actual { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.8rem; border-radius: 999px; border: 1px solid var(--linea); }
+  .tandas .tanda-actual { font-weight: 700; border-color: var(--tinta-suave); background: #fffdf9; }
+  .siguiente-tanda { margin: 1.2rem 0; }
+</style>

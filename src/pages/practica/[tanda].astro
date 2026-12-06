@@ -1,0 +1,13 @@
+---
+// Tandas 2, 3… del ejercicio «¿Qué falacia es?» (/practica/tanda-2/, …). La tanda 1 es /practica/.
+// Se crean solas según el número de casos de src/data/practica.ts (10 por tanda).
+import PracticaFalacias from '../../components/PracticaFalacias.astro';
+import { tandasPractica } from '../../data/practica';
+
+export function getStaticPaths() {
+  return tandasPractica.slice(1).map((_, i) => ({ params: { tanda: `tanda-${i + 2}` }, props: { n: i + 2 } }));
+}
+const { n } = Astro.props;
+---
+
+<PracticaFalacias tanda={n} />
