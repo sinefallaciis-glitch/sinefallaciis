@@ -6,7 +6,7 @@ import Comentario from '../../components/Comentario.astro';
 import { secciones, getSeccion, publicos, urlPublico } from '../../data/secciones';
 import { fichasDe, formatoFecha, relacionadas, ideasDeCuento, cuentosSobre } from '../../data/contenido';
 import { palabrasDeFichas } from '../../data/glosario';
-import { casosPractica } from '../../data/practica';
+import { casosPractica, urlCaso } from '../../data/practica';
 import { casosSesgos } from '../../data/practica-sesgos';
 
 export async function getStaticPaths() {
@@ -154,7 +154,7 @@ const datosEstructurados = [
       <aside class="caja ponte-a-prueba no-imprimir" aria-labelledby="ponte-a-prueba">
         <h2 id="ponte-a-prueba">Ponte a prueba</h2>
         <p>
-          ¿Sabrías reconocer este {practica!.cosa === 'trampa' ? 'tipo de trampa' : 'sesgo'} en un caso nuevo? <a href={`${practica!.url}#caso-${casoPractica.id}`}>Prueba con
+          ¿Sabrías reconocer este {practica!.cosa === 'trampa' ? 'tipo de trampa' : 'sesgo'} en un caso nuevo? <a href={f.collection === 'falacias' ? urlCaso(casoPractica.id) : `${practica!.url}#caso-${casoPractica.id}`}>Prueba con
           un caso del ejercicio «{practica!.nombre}»</a> y, si te animas, sigue con los demás.
         </p>
       </aside>

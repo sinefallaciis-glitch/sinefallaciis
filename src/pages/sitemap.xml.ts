@@ -3,10 +3,11 @@
 import type { APIRoute } from 'astro';
 import { secciones, paginasPublico } from '../data/secciones';
 import { fichasDe } from '../data/contenido';
+import { tandasPractica, urlTanda } from '../data/practica';
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site!.toString().replace(/\/$/, '');
-  const urls: { loc: string; lastmod?: string }[] = [{ loc: '/' }, { loc: '/empieza/' }, { loc: '/sobre/' }, { loc: '/glosario/' }, { loc: '/buscar/' }, { loc: '/falacias/chuleta/' }, { loc: '/sesgos/chuleta/' }, { loc: '/practica/' }, { loc: '/practica/sesgos/' }];
+  const urls: { loc: string; lastmod?: string }[] = [{ loc: '/' }, { loc: '/empieza/' }, { loc: '/sobre/' }, { loc: '/glosario/' }, { loc: '/buscar/' }, { loc: '/falacias/chuleta/' }, { loc: '/sesgos/chuleta/' }, { loc: '/practica/' }, { loc: '/practica/sesgos/' }, ...tandasPractica.slice(1).map((_, i) => ({ loc: urlTanda(i + 2) }))];
   for (const p of Object.values(paginasPublico)) urls.push({ loc: `/para/${p.slug}/` });
   for (const s of secciones) {
     const fichas = await fichasDe(s.id);

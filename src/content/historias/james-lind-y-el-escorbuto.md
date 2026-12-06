@@ -126,5 +126,6 @@ que toca es ir al médico, no buscar remedios por su cuenta.
    compara. ¿Cambia la conclusión? ¿Qué hiciste igual que Lind para que la prueba fuera justa?
 
 **Relacionadas:** [John Snow y la fuente de Broad Street](/historias/john-snow-y-el-colera/) (otra
-comparación entre grupos), [causa falsa](/falacias/causa-falsa/) y
+comparación entre grupos), [Franklin y el fluido invisible](/historias/franklin-y-el-magnetismo-animal/)
+(unos años después, otra prueba con los ojos vendados), [causa falsa](/falacias/causa-falsa/) y
 [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/) (ver solo lo que encaja con lo que ya crees).

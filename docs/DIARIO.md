@@ -2,6 +2,46 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-06 (domingo, 2.ª) · Historia «Franklin y el fluido invisible», /practica/ en dos tandas y glosario con «placebo» y «a ciegas»
+
+**Hecho**
+- **Nueva historia: «Franklin y el fluido invisible»** (9-12, adolescentes y adultos; ~1.000 palabras): en 1784,
+  una comisión con Franklin, Lavoisier y Bailly puso a prueba el «magnetismo animal» de Mesmer en las sesiones
+  de su discípulo Deslon. Con los ojos vendados, quien creía que lo magnetizaban reaccionaba aunque nadie lo
+  hiciera, y al revés no notaba nada; en el jardín de Franklin en Passy, un chico de 12 años se desmayó junto a un
+  árbol que no estaba «magnetizado». Idea central: **prueba a ciegas** y poder de las expectativas (antecedente
+  del efecto placebo, con el matiz de que no cura enfermedades). Actividad: cata a ciegas de agua del grifo o de
+  botella con diez vasos sorteados con moneda y aviso sobre el azar, más una variante «agua de manantial
+  especial». Historias 4 → 5 (el KR pide 6). La enlazan Hans y James Lind.
+  Rigor: VISTO BUENO con correcciones (la pregunta de la comisión deja de parecer cita literal; «Mesmer se mantuvo
+  al margen» en vez de «no quiso colaborar»; «no hace falta pensar que fingiera»; la expresión «efecto placebo» es
+  posterior; sin búsqueda web: volúmenes y páginas de Lopez 1993 y Herr 2005 por confirmar). Lector escéptico:
+  apta con cambios (con 3 y 3 vasos se podía deducir y acertar por suerte; aclarar que «magnetizar» no es de
+  imanes; «comisarios» sonaba a policía; primera pregunta que haga pensar). Pedagógico: apta con recortes, INFLESZ 78.
+- **Mejora de la web: «¿Qué falacia es?» en dos tandas.** /practica/ (17,3 pantallas de 20, a un caso del
+  límite) se parte en tandas de 10: /practica/ con las falacias más habituales (10,5 pantallas) y
+  /practica/tanda-2/ con las menos conocidas (10,3). Botones para pasar de una tanda a otra, numeración seguida
+  (casos 11-19), marcador por tanda y «Ponte a prueba» de cada falacia enlaza a su caso en la tanda que toque. Los
+  casos nuevos van solos a la última tanda y, al llenarse, se crea otra página sin tocar nada. URL de siempre
+  intacta. En el mapa del sitio. QA: Lighthouse 100 en las dos tandas, ejercicio probado con y sin JavaScript.
+- **Arreglo pequeño: glosario con «A ciegas» y «Placebo»** (estaban en el backlog), enlazados desde la historia.
+  Rigor/pedagógico: apto con cambios (el placebo no cura «las leves» tampoco; en el grupo placebo también mejora
+  quien se cura solo; el doble ciego es que tampoco lo sepa quien prepara, para no dar pistas). Para que el
+  glosario no pasara de 20 pantallas (llegó a 20,9), espaciado más compacto: 19,9.
+- Sin *issues* ni PRs abiertas; la PR #39 de esta mañana ya está publicada y esta rama parte de `main`. No se pudo
+  comprobar sinefallaciis.com desde aquí (sin acceso a la web). Sin cuento: toca el lunes.
+
+**KPIs antes → después**
+- Fichas 52 → 53 · historias 4 → 5 · páginas 73 → 75 · huérfanas 0 · enlaces rotos 0.
+- Página de práctica más larga 17,3 → 10,5 pantallas · glosario 19,6 → 19,9 (máx. 20) · demasiado largas 0 ✅.
+- Falacias y sesgos con cuento 44 % ⚠️ (sin cambio) · con caso de práctica 100 % ✅.
+- INFLESZ: peques 90,8 · 9-12 82,7 · adolescentes 81,4 · adultos 81. Ninguna en alarma.
+- Lighthouse 100 en todo (96 en buenas prácticas en fichas con formulario: solo en local).
+- Audiencia: 20 visitas en 7 días, páginas por visita 1 ⚠️ (todo «directo»).
+
+**Siguiente**: lunes, cuento de una idea sin cuento (efecto halo o sesgo del superviviente); sexta historia
+(cumple el KR); el glosario necesita una solución de fondo antes de añadir más términos.
+
 ## 2026-12-06 (domingo) · Falacia «Apelación a la novedad», chuleta de sesgos y todas las falacias con caso de práctica
 
 **Hecho**
