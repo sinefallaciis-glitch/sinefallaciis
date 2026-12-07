@@ -106,6 +106,13 @@ export const terminos: Termino[] = [
     mas: ['falacias/hombre-de-paja'],
   },
   {
+    id: 'correlacion',
+    termino: 'Correlación',
+    definicion: 'Cuando dos cosas suelen cambiar a la vez. Que vayan juntas no significa que una cause la otra: puede haber una tercera cosa detrás, o ser casualidad.',
+    ejemplo: 'Los días que se venden más helados también hay más quemaduras de sol. Los helados no queman: las dos cosas aumentan porque hace calor.',
+    mas: ['falacias/causa-falsa'],
+  },
+  {
     id: 'coste-hundido',
     termino: 'Coste hundido',
     definicion: 'Lo que ya has gastado (dinero, tiempo o esfuerzo) y no puedes recuperar decidas lo que decidas. Como no cambia, no debería pesar al elegir qué hacer a partir de ahora: lo que cuenta es lo que viene.',
@@ -113,11 +120,11 @@ export const terminos: Termino[] = [
     mas: ['sesgos/coste-hundido'],
   },
   {
-    id: 'correlacion',
-    termino: 'Correlación',
-    definicion: 'Cuando dos cosas suelen cambiar a la vez. Que vayan juntas no significa que una cause la otra: puede haber una tercera cosa detrás, o ser casualidad.',
-    ejemplo: 'Los días que se venden más helados también hay más quemaduras de sol. Los helados no queman: las dos cosas aumentan porque hace calor.',
-    mas: ['falacias/causa-falsa'],
+    id: 'encuadre',
+    termino: 'Encuadre',
+    definicion: 'La forma de presentar una información: las palabras que se eligen, qué se pone delante o si se habla de lo que se gana o de lo que se pierde. Con los mismos datos, un encuadre distinto puede hacer que pensemos o elijamos distinto.',
+    ejemplo: '«9 de cada 10 clientes recomiendan esta mochila» y «1 de cada 10 clientes no la recomienda» dicen lo mismo. Pero la primera frase anima a comprarla y la segunda hace pensar en las quejas. Truco: dale la vuelta a la frase. Si al girarla cambias de opinión, el encuadre te estaba empujando.',
+    mas: ['sesgos/efecto-de-encuadre', 'falacias/apelacion-a-la-emocion'],
   },
   {
     id: 'equilibrio-falso',
