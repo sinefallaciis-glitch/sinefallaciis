@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: quince cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los quince cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: dieciséis cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los dieciséis cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -11,11 +11,11 @@ fuentes:
   - "Raghubir, P. y Krishna, A. (1999). Vital Dimensions in Volume Perception: Can the Eye Fool the Stomach? Journal of Marketing Research, 36(3), 313-326."
 ---
 
-Esta guía sirve para leer los quince cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+Esta guía sirve para leer los dieciséis cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
 casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
 contar en vez de repetir, preguntar a quien sabe de verdad del tema, dar razones en vez de pedir solo
 con pena, comprobar qué nos dijeron de verdad antes de enfadarnos, buscar más opciones cuando parece que
-solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente, contestar a lo que el otro pidió de verdad, no a una versión agrandada, mirar la idea y no quién la dice, mirar paso a paso si una cadena de consecuencias pasaría de verdad, o pensar si un consejo es bueno aunque quien lo da tampoco lo cumpla.
+solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente, contestar a lo que el otro pidió de verdad, no a una versión agrandada, mirar la idea y no quién la dice, mirar paso a paso si una cadena de consecuencias pasaría de verdad, pensar si un consejo es bueno aunque quien lo da tampoco lo cumpla, o preguntarse qué falta cuando solo vemos lo que ha quedado.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -44,6 +44,7 @@ otro.
 | [El armadillo Rufo y la torre de bloques](/cuentos/el-armadillo-rufo-y-la-torre-de-bloques/)<br><a href="#13-el-armadillo-rufo-y-la-torre-de-bloques" aria-label="Ver guía de «El armadillo Rufo y la torre de bloques»">Ver guía ↓</a> | Quién dice una idea no la hace buena ni mala: hay que mirar la idea | ¿Qué ha dicho, no quién? | 20-25 min |
 | [El puercoespín Fermín y la ventana](/cuentos/el-puercoespin-fermin-y-la-ventana/)<br><a href="#14-el-puercoespín-fermín-y-la-ventana" aria-label="Ver guía de «El puercoespín Fermín y la ventana»">Ver guía ↓</a> | Que un paso pequeño pueda traer otro no quiere decir que acabe en desastre: hay que mirar cada paso | ¿Y eso pasaría de verdad? | 20-25 min |
 | [El koala Nico y los rotuladores](/cuentos/el-koala-nico-y-los-rotuladores/)<br><a href="#15-el-koala-nico-y-los-rotuladores" aria-label="Ver guía de «El koala Nico y los rotuladores»">Ver guía ↓</a> | Que quien da un consejo tampoco lo cumpla no hace malo el consejo | ¿El consejo es bueno? | 20-25 min (y la prueba, al día siguiente) |
+| [El conejo Lalo y la caja del abuelo](/cuentos/el-conejo-lalo-y-la-caja-del-abuelo/)<br><a href="#16-el-conejo-lalo-y-la-caja-del-abuelo" aria-label="Ver guía de «El conejo Lalo y la caja del abuelo»">Ver guía ↓</a> | Si solo miramos lo que ha quedado, no vemos lo que se perdió por el camino | ¿Y los que faltan? | 20-25 min |
 
 Debajo, cada cuento tiene su apartado: preguntas para antes, durante y después, y una actividad. Pulsa en su
 título para abrirlo. En la tabla, el título lleva al cuento y «Ver guía», directo a su apartado. Al
@@ -526,6 +527,45 @@ Los «¡pues anda que tú!» los dicen siempre los adultos o los personajes, nun
 
 </details>
 
+<details class="guia-cuento" id="16-el-conejo-lalo-y-la-caja-del-abuelo">
+<summary><h2>16. El conejo Lalo y la caja del abuelo</h2></summary>
+
+**La idea, para el adulto:** al conejo Lalo se le cae un brazo de su robot. El abuelo Anselmo le enseña su caja de
+juguetes de cuando era pequeño: una peonza, un coche de lata y un conejito de trapo, y ninguno está roto. Lalo
+concluye: «¡Antes los juguetes nunca se rompían!». Una foto de su cumpleaños de seis años muestra ocho juguetes.
+Faltan cinco, y a cada uno le pasó algo (el tambor, la pelota, el barco, la cometa, el yoyó): los que se rompían
+o se perdían no llegaban a la caja. En la caja solo quedan los que aguantaron. El cuento no dice que los juguetes de antes fueran
+peores (la peonza sí es fuerte), sino que con la caja sola no se puede saber. Al final, Lalo mete en su caja
+los juguetes que le aguantan y también dibujos de los que se le rompieron, para que se puedan contar todos.
+
+**Antes de leer:** «Si abres una caja de juguetes viejos y todos funcionan, ¿qué piensas de esos juguetes?».
+
+**Durante:**
+- Cuando aparece el conejito con la oreja cosida: «¿Se rompió alguna vez? ¿Por qué creéis que lo guardó?».
+- Cuando Lalo dice «¡Eran superfuertes!»: «¿Tú qué crees? ¿Cómo lo podríamos saber?».
+- Cuando Lalo cuenta ocho juguetes en la foto y tres en la caja: «¿Dónde crees que están los otros?».
+
+**Después:**
+1. ¿Por qué no había ningún juguete roto en la caja del abuelo?
+2. ¿Eran fuertes todos los juguetes del abuelo? ¿Cuál sí y cuál no?
+3. ¿Por qué metió Lalo en su caja dibujos de los juguetes que se le rompieron? ¿Para qué servirán?
+
+**Actividad: el bote de los rotuladores.** Antes, el adulto quita del bote de clase los rotuladores que ya no
+pintan (o usa un bote donde los secos se tiran). Mirad juntos el bote y preguntad: «Si un niño nuevo viera solo
+este bote, ¿qué pensaría de nuestros rotuladores? ¿Se secan alguna vez?». Después, durante una semana, poned en
+una caja aparte (o dibujad en un papel, como Lalo) los que se secan, en vez de tirarlos sin más. El viernes,
+contad los dos montones. Antes de empezar, cada uno dice cuántos cree que habrá en cada uno.
+
+Si alguien quiere preguntar a una persona mayor cuántos juguetes tuvo y cuántos conserva, que sea voluntario: no
+todos los peques tienen abuelos cerca, y vale igual una vecina, un conserje o la propia maestra. Que nadie tenga que decir cuántos juguetes
+tiene; la pregunta es si se podría saber, no cuántos son.
+
+- **4-5 años:** basta con el bote de los rotuladores y la pregunta «¿dónde están los que se secaron?».
+- **7-8 años:** que piensen en otra «caja» que solo guarda lo que aguantó (los juguetes que quedan en el
+  bote del patio, las plantas que siguen en la ventana) y qué pensaríamos si solo miráramos eso.
+
+</details>
+
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
 La pregunta de la topo Mía sirve para todo el curso. Escribidla en un cartel. Cuando alguien diga «todo el
@@ -549,6 +589,7 @@ Fijaos en señales como estas:
 - Prueban la idea de un compañero aunque estén enfadados con él.
 - Ante un «y luego… y luego…», preguntan si cada paso pasaría de verdad.
 - Ante un «¡pues anda que tú!», se preguntan si el consejo era bueno.
+- Ante un «antes todo duraba más», preguntan por los que no llegaron hasta hoy.
 
 Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestre, mirad cómo han cambiado.
 
@@ -562,6 +603,7 @@ Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestr
 - [Ad hominem](/falacias/ad-hominem/): no escuchar una idea por quién la dice, como Rufo con Matilde.
 - [Pendiente resbaladiza](/falacias/pendiente-resbaladiza/): la cadena de «y luego… y luego…» de Fermín, en versión adulta.
 - [Tu quoque](/falacias/tu-quoque/): el «¡pues anda que tú!» de Nico, en versión adulta.
+- [Sesgo del superviviente](/sesgos/sesgo-del-superviviente/): la caja del abuelo de Lalo, en versión adulta.
 - [Apelación a la emoción](/falacias/apelacion-a-la-emocion/): la pena de Lupe y Teo, y la de muchos anuncios.
 - [Falso dilema](/falacias/falso-dilema/): el «o lo mío, o no juego» de Carola y Tomás, en versión adulta.
 - [Carga de la prueba](/falacias/carga-de-la-prueba/): el «demuéstrame tú que no» de Gil, en versión adulta.

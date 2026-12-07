@@ -39,6 +39,10 @@ for (const t of terminos) {
       Las palabras que más usamos para hablar de pensar bien, explicadas en pocas líneas y con un ejemplo de
       andar por casa.
     </p>
+    <p class="meta no-imprimir">
+      Cada palabra tiene un ejemplo: pulsa «Ver un ejemplo» para abrirlo.
+      <button type="button" class="boton-secundario abrir-todos" hidden>Abrir todos los ejemplos</button>
+    </p>
 
     <nav aria-label="Saltar a una letra" class="saltos">
       {letras.map((l) => <a href={`#${l.id}`}>{l.letra}</a>)}
@@ -50,7 +54,10 @@ for (const t of terminos) {
           <dt id={t.id}>{t.termino}</dt>
           <dd>
             <p>{t.definicion}</p>
-            <p class="ejemplo"><strong>Ejemplo:</strong> {t.ejemplo}</p>
+            <details class="ejemplo">
+              <summary>Ver un ejemplo</summary>
+              <p>{t.ejemplo}</p>
+            </details>
             {t.enlaces.length > 0 && (
               <p class="mas">
                 Más en:{' '}
@@ -83,10 +90,56 @@ for (const t of terminos) {
   </article>
 </Base>
 
+<script>
+  // Los ejemplos van plegados para que el glosario no sea eterno en el móvil y pueda seguir creciendo.
+  // Si se llega con un enlace a una palabra (/glosario/#correlacion, desde «Palabras de esta ficha»), su
+  // ejemplo se abre solo. Al imprimir se abren todos.
+  const ejemplos = () => document.querySelectorAll<HTMLDetailsElement>('.terminos details.ejemplo');
+  const abrirDesdeEnlace = () => {
+    if (!location.hash) return;
+    const dt = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const det = dt?.nextElementSibling?.querySelector<HTMLDetailsElement>('details.ejemplo');
+    if (det) det.open = true;
+  };
+  abrirDesdeEnlace();
+  window.addEventListener('hashchange', abrirDesdeEnlace);
+
+  const boton = document.querySelector<HTMLButtonElement>('.abrir-todos');
+  if (boton) {
+    boton.hidden = false;
+    // El texto del botón sigue al estado real: si el lector abre o cierra ejemplos a mano, se actualiza.
+    const rotular = () => {
+      const quedanCerrados = [...ejemplos()].some((d) => !d.open);
+      boton.textContent = quedanCerrados ? 'Abrir todos los ejemplos' : 'Cerrar todos los ejemplos';
+    };
+    boton.addEventListener('click', () => {
+      const abrir = [...ejemplos()].some((d) => !d.open);
+      ejemplos().forEach((d) => (d.open = abrir));
+      rotular();
+    });
+    ejemplos().forEach((d) => d.addEventListener('toggle', rotular));
+    rotular();
+  }
+
+  let abiertos: HTMLDetailsElement[] = [];
+  window.addEventListener('beforeprint', () => {
+    ejemplos().forEach((d) => {
+      if (!d.open) {
+        d.open = true;
+        abiertos.push(d);
+      }
+    });
+  });
+  window.addEventListener('afterprint', () => {
+    abiertos.forEach((d) => (d.open = false));
+    abiertos = [];
+  });
+</script>
+
 <style>
   .saltos { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 1rem; font-family: var(--sans); }
   .saltos a {
-    display: inline-block; min-width: 2.75rem; text-align: center; padding: 0.45rem 0.6rem;
+    display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0.45rem 0.6rem;
     border: 1px solid var(--linea); border-radius: 99px; text-decoration: none; font-size: 0.95rem; background: #fffdf9;
   }
   .saltos a:hover { border-color: var(--acento); }
@@ -98,6 +151,23 @@ for (const t of terminos) {
   .terminos dt:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
   .terminos dd { margin: 0.4rem 0 0; }
   .terminos dd p { margin: 0.3rem 0; }
-  .ejemplo { color: var(--tinta-suave); }
+  .ejemplo { color: var(--tinta-suave); margin: 0.2rem 0; }
+  .ejemplo > summary {
+    cursor: pointer; font-family: var(--sans); font-size: 0.95rem; color: var(--acento);
+    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; list-style: none;
+  }
+  .ejemplo > summary::-webkit-details-marker { display: none; }
+  .ejemplo > summary::before { content: '▸'; transition: transform 0.15s; }
+  .ejemplo[open] > summary::before { transform: rotate(90deg); }
+  .ejemplo > summary:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  .ejemplo > p { margin: 0 0 0.4rem; }
+  .abrir-todos { margin-top: 0.5rem; display: block; }
+  .abrir-todos[hidden] { display: none; }
+  @media print {
+    .abrir-todos { display: none; }
+    .ejemplo > summary { display: none; } /* en papel no se puede pulsar: solo el ejemplo */
+    /* Sin JavaScript no hay «beforeprint»: en los navegadores que lo admiten, el ejemplo se imprime igual. */
+    .ejemplo::details-content { content-visibility: visible; display: contents; }
+  }
   .mas { font-family: var(--sans); font-size: 0.95rem; }
 </style>

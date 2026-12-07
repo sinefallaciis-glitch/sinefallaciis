@@ -2,6 +2,40 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-07 (lunes) · Cuento «El conejo Lalo y la caja del abuelo» y glosario con ejemplos plegables
+
+**Hecho**
+- **Nuevo cuento (el de esta semana): «El conejo Lalo y la caja del abuelo»** (4-8 años; ~540 palabras), primer
+  cuento del **sesgo del superviviente**. En la caja del abuelo Anselmo no hay ningún juguete roto y Lalo concluye
+  que «antes nunca se rompían»; una foto de su sexto cumpleaños muestra ocho juguetes y en la caja hay tres: los
+  que se rompieron o se perdieron no llegaron a la caja. Final sin moraleja: Lalo guarda en su caja los juguetes
+  que aguantan y también dibujos de los que se le rompieron, «para que se puedan contar todos». Apartado 16 en la
+  guía didáctica (actividad «el bote de los rotuladores»). Cuentos 15 → 16.
+  Rigor: VISTO BUENO con correcciones (no igualarlo con el cuento de Toni, que es confirmación; «se rompían o se
+  perdían»; actividad con premisa condicional; fuente de la ficha del sesgo). Lector escéptico: apto con cambios
+  (la caja final de Lalo solo con rotos repetía el error al revés; ceras partidas no se tiran; barco de cartón;
+  pregunta que aplica la idea). Pedagógico: apta (dos retoques en la guía).
+- **Mejora de la web: glosario con ejemplos plegables.** Estaba a 19,9 de 20 pantallas. Ahora cada palabra enseña
+  su definición y «Ver un ejemplo» se abre al pulsar; botón «Abrir todos los ejemplos»; quien llega desde
+  «Palabras de esta ficha» (/glosario/#palabra) ve el ejemplo ya abierto; al imprimir salen todos. **19,9 → 16,8
+  pantallas con un término más**: hay sitio para unos 10 términos más. QA: Lighthouse 100 en todo, probado con y
+  sin JavaScript, teclado y tamaño táctil (los botones de letra pasan de 41 a 44 px).
+- **Arreglo pequeño: término «Encuadre»** en el glosario (estaba en el backlog), con ejemplo de «9 de cada 10
+  recomiendan» frente a «1 de cada 10 no recomienda»; ya sale en «Palabras de esta ficha» del efecto de encuadre.
+  Además, «Correlación» estaba fuera del orden alfabético (después de «Coste hundido»): corregido.
+- Sin *issues* ni PRs abiertas. Esta rama parte de `main`. Sin búsqueda web en esta sesión, así que no se hizo la
+  sexta historia (necesita verificar fechas y datos) ni se pudo comprobar sinefallaciis.com desde aquí.
+
+**KPIs antes → después**
+- Fichas 53 → 54 · cuentos 15 → 16 · páginas 75 → 76 · huérfanas 0 · enlaces rotos 0.
+- Falacias y sesgos con cuento 44 % → 48 % ⚠️ (meta 60 %).
+- Glosario 19,9 → 16,8 pantallas (máx. 20) · demasiado largas 0 ✅ · cuento nuevo 12 de 16.
+- Lighthouse 100 en todo (96 en buenas prácticas en fichas con formulario: solo en local).
+- Audiencia: 20 visitas en 7 días, páginas por visita 1 ⚠️ (todo «directo»).
+
+**Siguiente**: sexta historia (cumple el KR; mejor en una sesión con búsqueda web) y empezar la guía didáctica de
+9-12 (O1 KR3). Próximo cuento, la semana que viene (efecto halo o sesgo retrospectivo).
+
 ## 2026-12-06 (domingo, 2.ª) · Historia «Franklin y el fluido invisible», /practica/ en dos tandas y glosario con «placebo» y «a ciegas»
 
 **Hecho**
