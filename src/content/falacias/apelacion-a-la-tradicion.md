@@ -72,7 +72,8 @@ menos o igual? «Siempre se ha hecho de otra forma» no responde a esa pregunta.
 - **Quita la parte del «siempre».** ¿Queda alguna razón? Si al quitarla no queda ningún
   [argumento](/glosario/#argumento), la idea estaba sostenida solo por la costumbre.
 - **Pregunta por el origen.** ¿Por qué se empezó a hacer así? A veces había un buen motivo que ya
-  no existe. Otras veces, nadie lo sabe.
+  no existe. Otras veces, nadie lo sabe. Eso sí: el origen solo es una pista. Juzgar una costumbre
+  únicamente por cómo empezó es otra trampa, la [falacia genética](/falacias/falacia-genetica/).
 - **Mira si alguien lo ha comprobado.** No es lo mismo «lo hemos probado y funciona mejor» que
   «nunca lo hemos hecho de otra forma».
 - **Fíjate en si se parece a otras trampas.** «Siempre se ha hecho así» se parece mucho a «lo hace
