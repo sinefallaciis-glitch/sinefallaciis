@@ -41,13 +41,12 @@ El accidente explica **cómo** nació la salsa. No dice nada de **a qué sabe**.
 que probarla. Muchas cosas útiles empezaron con un despiste; muchas malas ideas, con un plan
 muy pensado. El origen no decide.
 
-> En el trabajo, Nuria propone pasar la reunión semanal de las seis de la tarde a las nueve de la
-> mañana, para que nadie tenga que quedarse hasta tarde. Un compañero: «Eso es lo que hacen en
-> la empresa de la competencia. Nosotros no vamos a copiarles».
+> Nuria quiere quitar los restos de pegamento de un tarro de cristal. Su padre ha visto un truco en
+> internet: frotar con un poco de aceite. Ella resopla: «Si lo has sacado de internet, no
+> funcionará».
 
-Que lo haga la competencia no lo hace bueno. Tampoco malo. La pregunta que importa es otra:
-**¿a nosotros nos va mejor o peor?** Esa respuesta no está en la otra empresa, sino en los
-calendarios de la gente de aquí.
+En internet hay de todo: trucos que funcionan y bulos. Por eso, que algo venga de internet no
+dice si **este** truco funciona. Y este se comprueba en un minuto: basta con frotar y mirar.
 
 > En casa de Lucía se quitan los zapatos al entrar. Su primo le dice: «Eso empezó porque vuestros
 > abuelos vivían en un pueblo con las calles de tierra. Ahora todo está asfaltado. Es absurdo».

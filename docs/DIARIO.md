@@ -8,7 +8,7 @@ Registro de cada revisión. Lo más reciente, arriba.
 - **Nueva falacia: «Falacia genética»** (o falacia del origen; 9-12, adolescentes y adultos; ~1.200 palabras):
   juzgar una idea solo por de dónde viene, no por sus razones. Aclara al principio que no tiene nada que ver con
   los genes («génesis» = origen). Ejemplos inventados y cotidianos: el truco de las capitales de un videojuego, la
-  salsa que nació de un despiste, la reunión que «no vamos a copiar» a la competencia, descalzarse al entrar en casa y el truco de
+  salsa que nació de un despiste, el truco de internet para quitar pegamento de un tarro, descalzarse al entrar en casa y el truco de
   doblar ropa de un anuncio. Caja de matices: el origen es una pista, no una prueba; a veces el origen es justo la
   pregunta (¿es auténtico este cuadro?); relación con el ad hominem; la trampa al revés. Reto de 5 casos y
   actividad. Caso nuevo en /practica/tanda-2/ («La canción del arcoíris»). La enlaza la apelación a la tradición.
@@ -28,7 +28,9 @@ Registro de cada revisión. Lo más reciente, arriba.
 - **Arreglo pequeño: «Efecto cuerno» en el glosario** (estaba en el backlog): el halo al revés; sale en
   «Palabras de esta ficha» del efecto halo. Glosario 16,8 → 17,2 pantallas.
 - Tras revisar la vista previa, Miguel pidió cambiar el ejemplo del horario «que salió de una broma» por poco
-  realista: ahora el compañero rechaza mover la reunión porque «es lo que hace la competencia».
+  realista; la segunda versión (rechazar mover una reunión «porque lo hace la competencia») tampoco le
+  convenció. Ahora es un ejemplo de casa: «si lo has sacado de internet, no funcionará» (un truco para quitar
+  pegamento de un tarro, que se comprueba en un minuto).
 - Sistema: `scripts/kpis.mjs` mide la guía nueva como página de consulta (máximo 20 pantallas, como la de cuentos).
 - Sin *issues* ni PRs abiertas. Esta rama parte de `main`. Sin búsqueda web ni acceso a sinefallaciis.com desde
   esta sesión. Sin cuento: el de esta semana fue el del 07-12.
