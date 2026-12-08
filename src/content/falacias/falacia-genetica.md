@@ -41,11 +41,13 @@ El accidente explica **cómo** nació la salsa. No dice nada de **a qué sabe**.
 que probarla. Muchas cosas útiles empezaron con un despiste; muchas malas ideas, con un plan
 muy pensado. El origen no decide.
 
-> En el trabajo, Nuria propone cambiar el horario de las reuniones. Un compañero: «Eso se os
-> ocurrió de broma en la comida. No puede ir en serio».
+> En el trabajo, Nuria propone pasar la reunión semanal de las seis de la tarde a las nueve de la
+> mañana, para que nadie tenga que quedarse hasta tarde. Un compañero: «Eso es lo que hacen en
+> la empresa de la competencia. Nosotros no vamos a copiarles».
 
-Quizá salió de una broma. ¿Y qué? La pregunta que importa es otra: **¿el horario nuevo va mejor
-o peor?** Esa respuesta no está en la comida, sino en los calendarios de la gente.
+Que lo haga la competencia no lo hace bueno. Tampoco malo. La pregunta que importa es otra:
+**¿a nosotros nos va mejor o peor?** Esa respuesta no está en la otra empresa, sino en los
+calendarios de la gente de aquí.
 
 > En casa de Lucía se quitan los zapatos al entrar. Su primo le dice: «Eso empezó porque vuestros
 > abuelos vivían en un pueblo con las calles de tierra. Ahora todo está asfaltado. Es absurdo».
