@@ -120,6 +120,13 @@ export const terminos: Termino[] = [
     mas: ['sesgos/coste-hundido'],
   },
   {
+    id: 'efecto-cuerno',
+    termino: 'Efecto cuerno',
+    definicion: 'El efecto halo al revés: un solo rasgo que no nos gusta de alguien o de algo hace que veamos peor todo lo demás, aunque no tenga nada que ver. También se llama «halo inverso».',
+    ejemplo: 'Un compañero nuevo llega el primer día con la camiseta manchada, y desde entonces te parece que todo lo que propone en el trabajo de grupo es peor. La mancha no dice nada de sus ideas.',
+    mas: ['sesgos/efecto-halo'],
+  },
+  {
     id: 'encuadre',
     termino: 'Encuadre',
     definicion: 'La forma de presentar una información: las palabras que se eligen, qué se pone delante o si se habla de lo que se gana o de lo que se pierde. Con los mismos datos, un encuadre distinto puede hacer que pensemos o elijamos distinto.',

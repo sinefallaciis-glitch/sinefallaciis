@@ -9,7 +9,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 ## P1
 - **Más historias (hay 5; el KR del trimestre pide 6)**: la talidomida y los ensayos clínicos, la ilusión de los «rayos N» (Blondlot y Wood, 1904) (mejor con búsqueda web para el rigor).
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: falacia genética, falso dilema de grado (o «término medio»), composición/división.
+- Más falacias habituales: falso dilema de grado (o «término medio»), composición/división.
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento, desde el 14-12 (ideas sin cuento aún: efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
@@ -18,7 +18,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Valorar «Tu quoque» en la ruta de adolescentes de «Empieza aquí» y «Petición de principio» en alguna.
 - Buscador: hechos sinónimos y búsqueda por público; si se usa, ampliar la lista de sinónimos con lo que busque la gente.
 - Para docentes: material de clase sobre el sesgo del superviviente (actividad «¿quién no aparece en la foto?»).
-- Guía didáctica de las fichas de 9-12 (falacias y «Detectives»), como la de los cuentos.
+- Guía didáctica de 9-12 (08-12, ocho sesiones): al publicar una historia nueva, añadir su apartado; valorar un apartado para las fichas de falacias más usadas en clase y otro para «Sesgo de confirmación», «Pregunta compleja» y «Carga de la prueba». Si algún docente lo pide, versión imprimible de las tarjetas A/B/C y de la plantilla de los aviones.
 - Cuentos largos para 4 años: «La morsa que nunca vino» (~1.080 palabras) y «Los dos tarros» (~940) superan las 600 de la guía de estilo; valorar versión más corta o partir la lectura en dos.
 - Añadir cada falacia nueva a la ruta que toque en `src/pages/empieza.astro` (las rutas se eligen a mano). Las rutas ya tienen 6 paradas: a partir de ahora, sustituir en vez de añadir.
 - Guía didáctica de cuentos: al publicar cada cuento nuevo, añadir su sección (ya están los doce).
@@ -58,7 +58,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuento «El armadillo Rufo» (~571 palabras): en la naturaleza solo el armadillo de tres bandas se hace bola entera; es licencia de cuento, pero se podría decir en la caja si algún lector lo pregunta.
 
 - «Un reto rápido» (portada, /para/9-12/ y /para/adolescentes/; es el componente `RetoRapido.astro`): medir si suben las visitas a /practica/ y las páginas por visita. Si se usa, hacer una tanda de casos de sesgos para ponerlo también en /para/adultos/.
-- «Efecto halo»: caso del halo para una futura tanda de «¿Qué sesgo es?». Glosario: «efecto cuerno».
+- «Efecto halo»: caso del halo para una futura tanda de «¿Qué sesgo es?».
 - Cuento «El puercoespín Fermín» (~556 palabras): «olía a carrera» y «daba los pasos de uno en uno» quizá no los capten los de 4 años; vigilar si los docentes lo comentan.
 
 - «Idea de fondo» de los cuentos (campo `ideas`): si se usa, añadir en /cuentos/ un filtro o índice «por idea»; valorar si «La morsa que nunca vino» merece una ficha sobre rumores (teléfono escacharrado) para tener idea propia.
@@ -83,8 +83,10 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «Apelación a la novedad» (06-12): fuente Bennett (2012) revisada sin búsqueda web; confirmar la entrada «Appeal to Novelty» cuando haya acceso y, si se puede, añadir una segunda fuente. Valorarla en la ruta de adolescentes de «Empieza aquí» (consolas, móviles, modas). Cuento para peques posible (p. ej. un juguete nuevo que hace lo mismo que el viejo).
 - /practica/ en tandas de 10 (06-12): medir si la gente pasa a la tanda 2 (visitas a /practica/tanda-2/). Los textos «19 retos» de portada, /empieza/ y /para/ enlazan a la tanda 1; si confunde, decir «en dos tandas».
 
-- Glosario con ejemplos plegables (07-12): 16,8 de 20 pantallas, sitio para ~10 términos. Siguientes: «efecto cuerno», «retrospectivo», «aversión a la pérdida», «ensayo clínico», «premisa»… Si vuelve a llenarse, plegar también «Más en» o partir en dos páginas.
+- Glosario con ejemplos plegables (07-12): 16,8 de 20 pantallas, sitio para ~10 términos. Siguientes: «retrospectivo», «aversión a la pérdida», «ensayo clínico», «premisa»… Si vuelve a llenarse, plegar también «Más en» o partir en dos páginas.
 - Cuento «El conejo Lalo» (07-12): su actividad (rotuladores) va justo después de la del koala Nico, también con rotuladores; si los docentes lo notan, variar (pegamentos de barra secos, ceras). Valorar «El conejo Lalo» para la actividad de docentes «¿quién no aparece en la foto?».
+
+- «Falacia genética» (08-12): fuentes Damer (2013, 7.ª ed.) y Bennett (2012) revisadas sin búsqueda web; confirmar las entradas «Genetic Fallacy» cuando haya acceso. Valorarla en la ruta de adolescentes de «Empieza aquí» (bulos, «eso lo sacó de TikTok»). Cuento para peques posible (p. ej. una canción que se rechaza porque la inventó el hermano pequeño… sin que sea ad hominem).
 
 ## P3
 - Historia «Franklin y el fluido invisible» (06-12, ~1.000 palabras, algo más de las 900 de 9-12): confirmar volumen y páginas de Lopez (1993) y Herr (2005) con búsqueda web. Valorarla en la ruta de 9-12 de «Empieza aquí». Si se confirma en el informe de 1784 que Deslon respondió que todos los árboles tienen algo de fluido, es un buen ejemplo de excusa a posteriori para adolescentes.

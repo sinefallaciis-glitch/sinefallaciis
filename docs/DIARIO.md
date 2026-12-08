@@ -2,6 +2,50 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-08 (martes) · Falacia genética, guía didáctica para 9-12 años y glosario con «Efecto cuerno»
+
+**Hecho**
+- **Nueva falacia: «Falacia genética»** (o falacia del origen; 9-12, adolescentes y adultos; ~1.200 palabras):
+  juzgar una idea solo por de dónde viene, no por sus razones. Aclara al principio que no tiene nada que ver con
+  los genes («génesis» = origen). Ejemplos inventados y cotidianos: el truco de las capitales de un videojuego, la
+  salsa que nació de un despiste, el truco de internet para quitar pegamento de un tarro, descalzarse al entrar en casa y el truco de
+  doblar ropa de un anuncio. Caja de matices: el origen es una pista, no una prueba; a veces el origen es justo la
+  pregunta (¿es auténtico este cuadro?); relación con el ad hominem; la trampa al revés. Reto de 5 casos y
+  actividad. Caso nuevo en /practica/tanda-2/ («La canción del arcoíris»). La enlaza la apelación a la tradición.
+  Falacias 19 → 20. Rigor: VISTO BUENO con correcciones (el ad hominem ataca «a quien defiende la idea», no solo
+  a quien discute; algunos autores lo ven como un tipo de falacia genética; sin búsqueda web: Damer 2013 y
+  Bennett 2012 por confirmar en línea). Lector escéptico: apta con cambios (aclarar «genética» antes, la prueba
+  del truco es probarlo, nada de «dibujos para bebés» en el caso). Pedagógico: apta.
+- **Mejora (OKR O1 KR3): Guía didáctica para 9-12 años** (/recursos/guia-didactica-9-12/, ~4.200 palabras,
+  12 pantallas con desplegables): ocho sesiones de 45-55 min con las cinco historias, «Detectives de falacias»,
+  «El bote de caramelos» y las prácticas; para cada una, la idea para el docente, preguntas antes, durante y
+  después, una actividad de aula y enlaces. Cierra con una secuencia de 8 sesiones (o 4) y una rúbrica de
+  conductas observables que no pone nota. Enlazada desde /para/docentes/, Detectives y la historia de Hans.
+  Rigor: VISTO BUENO con correcciones (Pfungst, la mandíbula de Piltdown, la comparación de Snow en el sur de
+  Londres). Lector escéptico: apta con cambios (la actividad de Hans se rehízo en grupos de tres con tarjetas
+  para que quien pregunta de verdad no sepa el número; votar con tarjetas a la vez, nunca a mano alzada; normas
+  de la cata de agua y alternativa sin beber; tiempos realistas). Pedagógico: apta.
+- **Arreglo pequeño: «Efecto cuerno» en el glosario** (estaba en el backlog): el halo al revés; sale en
+  «Palabras de esta ficha» del efecto halo. Glosario 16,8 → 17,2 pantallas.
+- Tras revisar la vista previa, Miguel pidió cambiar el ejemplo del horario «que salió de una broma» por poco
+  realista; la segunda versión (rechazar mover una reunión «porque lo hace la competencia») tampoco le
+  convenció. Ahora es un ejemplo de casa: «si lo has sacado de internet, no funcionará» (un truco para quitar
+  pegamento de un tarro, que se comprueba en un minuto).
+- Sistema: `scripts/kpis.mjs` mide la guía nueva como página de consulta (máximo 20 pantallas, como la de cuentos).
+- Sin *issues* ni PRs abiertas. Esta rama parte de `main`. Sin búsqueda web ni acceso a sinefallaciis.com desde
+  esta sesión. Sin cuento: el de esta semana fue el del 07-12.
+
+**KPIs antes → después**
+- Fichas 54 → 56 · falacias 19 → 20 · recursos 4 → 5 · páginas 76 → 78 · huérfanas 0 · enlaces rotos 0.
+- Falacias y sesgos con cuento 48 % → 46 % ⚠️ (baja porque la falacia nueva aún no tiene cuento).
+- Falacias con caso de práctica 100 % ✅ · demasiado largas 0 ✅ (ficha nueva 14,4 de 16; guía 12 de 20).
+- O1 KR3 (guía didáctica 9-12): hecha, pendiente de que Miguel la apruebe.
+- Lighthouse 100 en todo (96 en buenas prácticas en fichas con formulario: solo en local).
+- Audiencia: 10 visitas en 7 días, páginas por visita 1 ⚠️ (todo «directo»).
+
+**Siguiente**: sexta historia (cumple O1 KR2; mejor en una sesión con búsqueda web). Próximo cuento desde el 14-12
+(efecto halo, sesgo retrospectivo o falacia genética).
+
 ## 2026-12-07 (lunes) · Cuento «El conejo Lalo y la caja del abuelo» y glosario con ejemplos plegables
 
 **Hecho**

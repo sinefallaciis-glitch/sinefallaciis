@@ -43,6 +43,7 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
   <p class="meta">{total} fichas. ¿No sabes por cuál empezar? Mira la ruta en <a href="/empieza/">Empieza aquí</a>.</p>
   {id === 'educadores' && (
     <p class="ver-todo">Para la pared de clase: la <a href="/falacias/chuleta/">chuleta con todas las falacias en una hoja</a> y la <a href="/sesgos/chuleta/">de sesgos</a>.</p>
+    <p class="ver-todo">Para preparar las clases: la <a href="/recursos/guia-didactica-cuentos/">guía didáctica de los cuentos (4-8 años)</a> y la <a href="/recursos/guia-didactica-9-12/">guía didáctica para 9-12 años</a>.</p>
   )}
   {(['mayores', 'jovenes', 'educadores'] as PublicoId[]).includes(id) && (
     <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos cortos para ponerte a prueba</a> y <a href="/practica/sesgos/">¿Qué sesgo es? {casosSesgos.length} casos</a>.</p>

@@ -19,7 +19,7 @@ de usar. Se revisan a final de febrero (decisión del 05-12-2026).
 9-12 años y a solas siendo adulto.
 - KR1: falacias y sesgos con cuento para peques ≥60 % (hoy 48 %), sin repetir idea mientras otras no tengan cuento.
 - KR2: 8 sesgos (hoy 8 ✅) y 6 historias (hoy 5).
-- KR3: guía didáctica para 9-12 años publicada.
+- KR3: guía didáctica para 9-12 años publicada (propuesta el 08-12: /recursos/guia-didactica-9-12/, pendiente de aprobar).
 
 **O2. Pasar de leer a practicar.** Se aprende haciendo, no leyendo.
 - KR1: falacias con al menos un caso en /practica/ ≥80 % (hoy 89 % ✅).

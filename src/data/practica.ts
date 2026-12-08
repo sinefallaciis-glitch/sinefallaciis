@@ -215,6 +215,16 @@ export const casosPractica: CasoPractica[] = [
     explicacion:
       'La única razón de Lola es que la aplicación acaba de salir: no dice qué hace mejor que la agenda, que a Hugo le funciona bien. Quizá la aplicación tenga ventajas, pero para saberlo habría que nombrarlas y probarla. No es ad hominem: Lola no ataca a Hugo, sino a su agenda por vieja. Ni apelación a la tradición: nadie defiende la agenda por ser «la de siempre»; Hugo la usa porque le funciona.',
   },
+  {
+    id: 'la-cancion-del-arcoiris',
+    caso:
+      'Iván se sabe el orden de los colores del arcoíris. Lo aprendió con una canción de unos dibujos animados para peques. ' +
+      'Su compañera Nerea le dice: «¿Eso lo has sacado de unos dibujos animados? Entonces seguro que el orden está mal». Y no mira si coincide con el de su libro.',
+    opciones: ['ad-hominem', 'falacia-genetica', 'apelacion-a-la-novedad'],
+    correcta: 'falacia-genetica',
+    explicacion:
+      'Nerea juzga el orden de los colores por dónde lo aprendió Iván, no por si es correcto. Y eso se comprueba en un momento: basta con compararlo con el libro. Que venga de unos dibujos no lo hace falso. Tampoco es ad hominem: Nerea no ataca a Iván, sino el sitio de donde salió la canción. Ni apelación a la novedad: nadie habla de si es nuevo o viejo.',
+  },
 ];
 
 export const CASOS_POR_TANDA = 10;
