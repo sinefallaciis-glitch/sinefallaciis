@@ -2,6 +2,45 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-09 (miércoles, 2.ª revisión, lanzada a mano) · Falso término medio, cuentos por idea y «Retrospectivo» en el glosario
+
+**Hecho**
+- **Nueva falacia: «Falso término medio»** (argumento del punto medio, *argumentum ad temperantiam*; 9-12,
+  adolescentes y adultos; ~1.290 palabras): creer que, entre dos posturas, la verdad o lo mejor tiene que estar en
+  el medio solo por estar en el medio. Ejemplos inventados y cotidianos: el puente de 100 o 300 metros («pues
+  200», cuando se puede medir), el tiempo de horno de un bizcocho de sobre, una aplicación que promete «dinero
+  fácil» («será normalita») y la trampa de exagerar a propósito para mover el medio (un comprador de segunda mano
+  que ofrece muy poco para que el «medio» le favorezca, contado desde quien vende, para aprender a reconocerlo; enlaza al efecto anclaje). Petición de Miguel: fuera el ejemplo de la jefa que parte la fecha de
+  entrega y el del reparto de tareas entre hermanos, porque no parecían reales; tampoco convencieron
+  una cuenta de pizzería ni una adolescente que pide de más para volver más tarde (enseñaba a manipular). El caso 3 del reto
+  (una vendedora que pedía de más por un patinete) pasa a ser una foto trucada de un tiburón en una calle
+  inundada, por el mismo motivo y para no repetir escenario. Caja de matices: a veces el medio es lo mejor por buenas razones (media hora de
+  consola cada uno), negociar no es caer en la falacia, el falso dilema es casi su contrario y la falsa
+  equivalencia su pariente. Reto de 5 casos (dos razonan bien) y actividad. Caso nuevo en /practica/tanda-3/
+  («La edad del castillo»). La enlazan el falso dilema y la falsa equivalencia. Falacias 21 → 22.
+  Rigor: VISTO BUENO con correcciones (dos soluciones del reto que no eran lógicamente exactas y el caso 5, que
+  admitía otra lectura; sin búsqueda web: la entrada «Argument to Moderation» de Bennett 2012 queda por confirmar
+  en línea). Lector escéptico: apta con cambios (el ejemplo del «dinero fácil» ya no invita a preguntar «quién la
+  ha probado» y añade que lo prudente es desconfiar y consultar a un adulto de confianza; consola de 1 hora, no 3; el
+  caso de práctica era demasiado obvio). Pedagógico: apta (un «él» → «ella» que quedó suelto; nombre del caso).
+- **Mejora de la web: «Buscar un cuento por idea» en /cuentos/.** Un desplegable (cerrado por defecto, funciona
+  sin JavaScript) con cada falacia o sesgo que tiene cuento y qué cuento lo trabaja (13 ideas, orden alfabético).
+  Para que una familia o un docente que quiere trabajar «causa falsa» encuentre su cuento sin leer todas las
+  tarjetas. Se rellena solo con el campo `ideas` de cada cuento. /cuentos/ 8,1 → 8,3 pantallas (máx. 10).
+- **Arreglo pequeño: «Retrospectivo» en el glosario** (estaba en el backlog): ya sale en «Palabras de esta ficha»
+  del sesgo retrospectivo. Glosario 16,8 → 17,6 pantallas (máx. 20).
+- QA: compilación, 0 enlaces rotos, 0 huérfanas, Lighthouse 100 en listados y 99-100/100/96/100 en fichas (el 96 es
+  el formulario de lectores bloqueado en local), capturas en móvil revisadas.
+- Sin *issues* ni PRs abiertas. La revisión de esta mañana (PR #43) ya estaba publicada; esta rama
+  (`revision-2026-12-09-b`) parte de `main`. Sin búsqueda web ni acceso a sinefallaciis.com desde esta sesión.
+
+**KPIs antes → después**
+- Fichas 57 → 58 · falacias 21 → 22 · huérfanas 0 · enlaces rotos 0 · demasiado largas en móvil 0 ✅.
+- Falacias y sesgos con cuento 45 % → 43 % ⚠️ (la falacia nueva aún no tiene cuento; el próximo, desde el 14-12).
+- Falacias con caso de práctica 100 % ✅.
+
+**Siguiente**: sexta historia (necesita búsqueda web para el rigor). Desde el 14-12, un cuento de una idea sin cuento.
+
 ## 2026-12-09 (miércoles) · Falacia de composición, reto de sesgos para adultos y guía de 9-12 en «Empieza aquí»
 
 **Hecho**

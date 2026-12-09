@@ -29,6 +29,20 @@ const orden = Object.keys(publicos) as PublicoId[];
 const ideas = new Map(
   await Promise.all(fichas.map(async (f) => [f.id, seccion.id === 'cuentos' ? (await ideasDeCuento(f)).map((i) => i.data.titulo) : []] as const)),
 );
+// Índice inverso para /cuentos/: cada falacia o sesgo con los cuentos que lo trabajan (por orden alfabético),
+// para que una familia o un docente que quiere trabajar una idea concreta encuentre su cuento sin leer todas las tarjetas.
+const ideasFichas = seccion.id === 'cuentos'
+  ? await Promise.all(fichas.map(async (f) => ({ cuento: f, ideas: await ideasDeCuento(f) })))
+  : [];
+const porIdea = new Map<string, { ruta: string; titulo: string; cuentos: { id: string; titulo: string }[] }>();
+for (const { cuento, ideas: lista } of ideasFichas) {
+  for (const i of lista) {
+    const ruta = `/${i.collection}/${i.id}/`;
+    if (!porIdea.has(ruta)) porIdea.set(ruta, { ruta, titulo: i.data.titulo, cuentos: [] });
+    porIdea.get(ruta)!.cuentos.push({ id: cuento.id, titulo: cuento.data.titulo });
+  }
+}
+const indiceIdeas = [...porIdea.values()].sort((a, b) => a.titulo.localeCompare(b.titulo, 'es'));
 const presentes = orden.filter((p) => fichas.some((f) => (f.data.publico as string[]).includes(p)));
 // Solo hay filtro si sirve: más de 3 fichas, más de un público y al menos un público que no tengan todas
 // (si todas las fichas son para las mismas edades, los botones no ocultarían nada).
@@ -46,6 +60,18 @@ const conFiltro = presentes.length > 1 && fichas.length > 3 && filtraAlgo;
 
   {seccion.id === 'sesgos' && fichas.length > 0 && (
     <p class="ver-todo">¿Los quieres todos en una hoja? <a href="/sesgos/chuleta/">Chuleta de sesgos para imprimir</a>. ¿Te pones a prueba? <a href="/practica/sesgos/">¿Qué sesgo es? {casosSesgos.length} casos para practicar</a></p>
+  )}
+
+  {indiceIdeas.length > 0 && (
+    <details class="indice-ideas">
+      <summary>Buscar un cuento por idea ({indiceIdeas.length} falacias y sesgos)</summary>
+      <p>¿Quieres trabajar una idea concreta con los peques? Aquí tienes qué cuento la trabaja. El nombre de la idea lleva a su ficha, para adultos.</p>
+      <ul>
+        {indiceIdeas.map((i) => (
+          <li><a href={i.ruta}>{i.titulo}</a>: {i.cuentos.map((c, n) => <>{n > 0 && ' · '}<a href={`/cuentos/${c.id}/`}>{c.titulo}</a></>)}</li>
+        ))}
+      </ul>
+    </details>
   )}
 
   {fichas.length === 0 ? (

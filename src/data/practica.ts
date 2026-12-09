@@ -235,6 +235,16 @@ export const casosPractica: CasoPractica[] = [
     explicacion:
       'Rubén pasa de lo que vale para cada jugador a lo que vale para el equipo entero. Pero un equipo también necesita defensa, portero y que los jugadores se entiendan: ser bueno por separado no garantiza jugar bien juntos. No es generalización apresurada: Rubén no saca una regla de pocos casos, sino que supone que el todo hereda la cualidad de sus partes. Tampoco es apelación a la autoridad: Rubén no se apoya en lo que diga ningún experto.',
   },
+  {
+    id: 'la-edad-del-castillo',
+    caso:
+      'De visita en un castillo, Marta dice que tiene unos 300 años y su primo Joel, que unos 900. ' +
+      'Su amiga Julia los corta: «Ni para ti ni para ti: tendrá 600, y asunto arreglado». Junto a la puerta hay un cartel con la fecha en que se construyó, pero nadie lo lee.',
+    opciones: ['falso-dilema', 'falso-termino-medio', 'apelacion-a-la-mayoria'],
+    correcta: 'falso-termino-medio',
+    explicacion:
+      'Julia da por buena la cifra del medio solo por estar entre las otras dos. Pero la edad del castillo es un dato que se puede comprobar en el cartel, y si una de las dos cifras fuera la buena, la del medio estaría equivocada. No es falso dilema: nadie reduce las opciones a dos, al contrario, Julia se inventa una tercera. Ni apelación a la mayoría: nadie dice qué piensa la mayoría de la gente.',
+  },
 ];
 
 export const CASOS_POR_TANDA = 10;

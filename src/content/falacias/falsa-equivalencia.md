@@ -100,7 +100,8 @@ como si fuera una duda abierta. En un estudio publicado en 2004, los investigado
 Boykoff revisaron más de 600 artículos de cuatro grandes periódicos de Estados Unidos (de 1988 a 2002)
 sobre el calentamiento global. Más de la mitad daban un espacio parecido a dos posturas: que el ser humano
 contribuye al calentamiento y que se debe solo a causas naturales. Y eso, aunque la ciencia ya apuntaba con
-claridad a la primera. Titularon su estudio «El equilibrio como sesgo».
+claridad a la primera. Titularon su estudio «El equilibrio como sesgo». Su pariente cercano es el [falso término medio](/falacias/falso-termino-medio/):
+creer que, entre dos posturas, la verdad tiene que estar justo en el medio.
 
 Y cuidado con el error contrario: decir «¡falsa equivalencia!» cada vez que alguien compara dos cosas que
 no te gusta ver juntas. A veces sí se parecen en lo que importa. La pregunta es siempre la misma: **¿en qué

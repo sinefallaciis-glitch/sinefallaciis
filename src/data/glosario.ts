@@ -266,6 +266,13 @@ export const terminos: Termino[] = [
     mas: ['falacias/ad-hominem', 'falacias/tu-quoque'],
   },
   {
+    id: 'retrospectivo',
+    termino: 'Retrospectivo',
+    definicion: 'Que mira hacia atrás, a lo que ya pasó. Cuando ya sabemos cómo acabó algo, solemos creer que era más fácil de adivinar de lo que era en realidad: eso es el sesgo retrospectivo.',
+    ejemplo: 'Cuando el partido ya ha terminado, alguien dice: «Se veía venir que ganaríamos». Pero antes del partido no lo tenía tan claro.',
+    mas: ['sesgos/sesgo-retrospectivo'],
+  },
+  {
     id: 'sesgo-cognitivo',
     termino: 'Sesgo cognitivo',
     definicion: 'Una tendencia de la mente a equivocarse una y otra vez en la misma dirección, normalmente sin darnos cuenta. Nos pasa a todos.',
