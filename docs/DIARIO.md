@@ -6,7 +6,7 @@ Registro de cada revisión. Lo más reciente, arriba.
 
 **Hecho**
 - **Nueva falacia: «Falacia de composición»** (con su pareja, la falacia de división; 9-12, adolescentes y adultos;
-  ~1.150 palabras): suponer que lo que vale para cada parte vale para el todo, o al revés. Ejemplos inventados y
+  ~1.290 palabras): suponer que lo que vale para cada parte vale para el todo, o al revés. Ejemplos inventados y
   cotidianos: el restaurante con buena fama, los cinco que más encestan, el carro del súper «todo es barato, así que
   hoy gastaré poquísimo», la ropa favorita que junta no pega, el collage de fotos y, de división, el coro premiado
   («estar en un buen coro es una pista, no una garantía»). Caja de matices: a veces sí se transmite (piezas rojas →
@@ -663,7 +663,7 @@ prueba); añadir al glosario «experimento natural» y «brote».
   en la guía didáctica (actividad «los dos botes»). Rigor: VISTO BUENO. Lector escéptico: apto con cambios (Toni
   no podía «no haber visto» piedras que guardó él: ahora «creía que eran poquitas»; «la ayuda de Pipo»).
   Pedagógico: apto, INFLESZ 94,3. QA: OK.
-- **«Sesgo de confirmación» ampliado** (de ~300 a ~1.150 palabras; ahora también para 9-12): las tres formas
+- **«Sesgo de confirmación» ampliado** (de ~300 a ~1.290 palabras; ahora también para 9-12): las tres formas
   (buscar, interpretar, recordar), ejemplos de cole, casa, redes y compras, la tarea 2-4-6 de Wason (1960),
   cómo protegerse, caja de matices (con Klayman y Ha, 1987) y reto «¿sesgo o buena comprobación?» con
   soluciones. Enlaza al cuento nuevo. Rigor: VISTO BUENO con corrección (Klayman y Ha no dicen «empezar»;
@@ -701,7 +701,7 @@ del navegador…» de la guía de cuentos y de «Tres preguntas», ahora redunda
   penales»). Lector escéptico: apta con cambios (rumor del examen más realista, reto del bocadillo sin
   conclusión de más, «mostrar» en vez de «enseñar» al perro, frase sobre lo incomprobable suavizada).
   Pedagógico: apta con retoques, INFLESZ 84,2. QA: OK.
-- **«Falso dilema» ampliado** (de ~330 a ~1.150 palabras): variantes (extremos sin término medio, opciones que
+- **«Falso dilema» ampliado** (de ~330 a ~1.290 palabras): variantes (extremos sin término medio, opciones que
   se pueden hacer a la vez, «solo hoy»), cinco ejemplos (cumple, excursión, informe de trabajo, seguro, vídeo de
   «come como yo o te envenenas»), cinco preguntas para detectarlo, cómo responder, «regla del tres» para tus
   decisiones, caja «contradictorios y contrarios» y reto «¿dilema de verdad o falso dilema?» (incluye una norma
