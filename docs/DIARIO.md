@@ -9,10 +9,12 @@ Registro de cada revisión. Lo más reciente, arriba.
   adolescentes y adultos; ~1.290 palabras): creer que, entre dos posturas, la verdad o lo mejor tiene que estar en
   el medio solo por estar en el medio. Ejemplos inventados y cotidianos: el puente de 100 o 300 metros («pues
   200», cuando se puede medir), el tiempo de horno de un bizcocho de sobre, una aplicación que promete «dinero
-  fácil» («será normalita») y la trampa de exagerar a propósito para mover el medio (una adolescente que pide
-  volver a la 1 para que el «medio» sean las 12, la hora que quería; enlaza al efecto anclaje). Petición de Miguel: fuera el ejemplo de la jefa que parte la fecha de
-  entrega y el del reparto de tareas entre hermanos, porque no parecían reales; tampoco convenció
-  una cuenta de pizzería, y Miguel eligió el de la hora de volver a casa. Caja de matices: a veces el medio es lo mejor por buenas razones (media hora de
+  fácil» («será normalita») y la trampa de exagerar a propósito para mover el medio (un comprador de segunda mano
+  que ofrece muy poco para que el «medio» le favorezca, contado desde quien vende, para aprender a reconocerlo; enlaza al efecto anclaje). Petición de Miguel: fuera el ejemplo de la jefa que parte la fecha de
+  entrega y el del reparto de tareas entre hermanos, porque no parecían reales; tampoco convencieron
+  una cuenta de pizzería ni una adolescente que pide de más para volver más tarde (enseñaba a manipular). El caso 3 del reto
+  (una vendedora que pedía de más por un patinete) pasa a ser una foto trucada de un tiburón en una calle
+  inundada, por el mismo motivo y para no repetir escenario. Caja de matices: a veces el medio es lo mejor por buenas razones (media hora de
   consola cada uno), negociar no es caer en la falacia, el falso dilema es casi su contrario y la falsa
   equivalencia su pariente. Reto de 5 casos (dos razonan bien) y actividad. Caso nuevo en /practica/tanda-3/
   («La edad del castillo»). La enlazan el falso dilema y la falsa equivalencia. Falacias 21 → 22.

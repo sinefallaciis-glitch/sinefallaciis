@@ -48,19 +48,18 @@ preguntar antes a alguien de confianza.
 
 ### La trampa de exagerar a propósito
 
-Hay quien conoce esta falacia y la usa a su favor:
+Esta falacia también se puede usar contra ti. Por eso conviene reconocerla:
 
-> Carla tiene 16 años y quiere volver de una fiesta a las 12. Sabe que sus padres le dirán que a las 11.
-> Así que pregunta: «¿Puedo volver a la 1?». Su madre: «¿A la 1? Ni hablar, a las 11». Al final, su
-> padre corta por lo sano: «Venga, ni la 1 ni las 11: a las 12, y no se hable más». Justo la hora que Carla quería desde el principio.
+> Irene vende su bici en una web de segunda mano por 100 euros, lo que piden por otras parecidas. Un
+> comprador le escribe: «Te doy 30». Ella dice que no. Él insiste: «Venga, lo justo es el medio: ni para ti ni
+> para mí, 65. Y voy hoy a por ella».
 
-Las 12 parecen un buen acuerdo porque están en el medio. Pero ese medio lo ha colocado Carla al **pedir
-de más a propósito**. Cuanto más exagera uno, más le favorece partir la diferencia. La pregunta útil no
-es «¿qué queda en medio?», sino «¿qué hora tiene sentido, y por qué?»: con quién vuelve, cómo, si al
-día siguiente hay clase.
+65 suena a acuerdo razonable. Pero ese «medio» lo ha colocado él al empezar con una oferta muy baja.
+Cuanto más exagera uno, más le favorece partir la diferencia. Irene no tiene por qué partirla: puede
+fijarse en lo que vale la bici de verdad (lo que se paga por otras parecidas) y quedarse ahí. Si al
+comprador no le interesa, ya escribirá otro.
 
-Con los precios pasa igual: quien empieza pidiendo muchísimo arrastra el «medio» hacia arriba. Ese primer
-número que nos marca se llama [ancla](/glosario/#ancla); lo explicamos en el
+Ese primer número exagerado que nos marca se llama [ancla](/glosario/#ancla); lo explicamos en el
 [efecto anclaje](/sesgos/efecto-anclaje/).
 
 ## Cómo detectarla
@@ -115,8 +114,9 @@ razona bien.
 1. «Mi madre dice que la excursión es el martes y mi padre que es el jueves. Seguro que es el miércoles.»
 2. Dos amigas quieren ir al cine. Una prefiere la sesión de las cinco y la otra la de las nueve. Hay una
    a las siete que les viene bien a las dos, y eligen esa.
-3. Ana pide 50 euros por su patinete viejo, que en internet se vende por unos 20. El comprador ofrece 10.
-   «Lo justo es el medio», dice Ana: «30».
+3. En el grupo de clase circula una foto de un tiburón nadando por una calle inundada. Lucía dice que es
+   falsa: ha encontrado la foto original del tiburón, hecha en el mar años antes. Hugo dice que es real
+   porque la ha compartido mucha gente. Marcos zanja: «Ni para ti ni para ti. Estará retocada solo un poco».
 4. En clase, unos tienen frío y otros calor. La profe pone la calefacción a una temperatura intermedia y
    pide a los frioleros que se dejen la chaqueta puesta.
 5. «Unos compañeros dicen que el examen es de los temas 1 al 3 y otros que del 1 al 5. Seguro que entra
@@ -128,10 +128,10 @@ razona bien.
    agenda. Y si uno de los dos tiene razón, el miércoles es justo el día que **no** es.
 2. **Razona bien.** No se discute un dato, sino una preferencia. Eligen las siete porque a las dos les
    va bien, no solo porque esté en el medio.
-3. **Falso término medio** (y un ancla). Ana empezó muy alto. El medio entre su precio inflado y la
-   oferta (30) queda muy por encima de lo que se paga por uno parecido (unos 20). Pedir más es su
-   derecho, eso es negociar; lo tramposo es decir que el medio es **lo justo**. Lo razonable es
-   partir de lo que se paga por uno parecido.
+3. **Falso término medio.** Que la foto esté «un poco retocada» no se apoya en nada: es solo el punto
+   medio. Lucía da una prueba (la foto original) y Hugo, ninguna, porque muchas veces compartida no
+   significa verdadera. Lo que hay que hacer es mirar la prueba; por ejemplo, buscar la imagen en un
+   buscador de imágenes para ver de dónde sale.
 4. **Razona bien.** Aquí no hay una temperatura «verdadera»: hay gente con necesidades distintas. La
    profe busca un arreglo y añade una solución para quien sigue con frío.
 5. **Falso término medio.** Los temas del examen son un dato: se le pregunta a la profe. Y si no se
