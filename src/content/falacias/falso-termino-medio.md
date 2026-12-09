@@ -31,11 +31,11 @@ El puente mide lo que mide. Quizá Leo tenía razón, quizá Sara, quizá ningun
 en un cartel, en un mapa del móvil o contando pasos. Cuando una pregunta tiene respuesta, se busca la
 respuesta, no se reparte.
 
-> En el trabajo, Marta dice que el informe hay que entregarlo el lunes. Jorge cree que es el viernes.
-> Su jefa propone: «Hagamos el miércoles, así nadie se enfada».
+> Paula y su padre hacen un bizcocho de sobre. Paula dice: «Son 20 minutos de horno». Su padre: «Que
+> no, son 40». Su hermano, sin levantar la vista del móvil: «Pues 30, y en paz».
 
-La fecha está en el correo del cliente. Si dijo el lunes, el miércoles llega tarde. «Así nadie se
-enfada» arregla la discusión, pero no el problema.
+El tiempo viene escrito en el sobre. Si eran 40, a los 30 el bizcocho estará crudo por dentro; si eran
+20, se habrá pasado. Partir la diferencia acaba la discusión, pero no hace bien el bizcocho.
 
 > En los comentarios de un vídeo, unos dicen que una aplicación de dinero fácil es un timo. Otros dicen que
 > es la mejor del mundo. Alguien escribe: «Seguro que ni tanto ni tan poco. Será normalita».
@@ -50,12 +50,15 @@ preguntar antes a alguien de confianza.
 
 Hay quien conoce esta falacia y la usa a su favor:
 
-> Elena y su hermano Hugo tienen que repartirse diez tareas de casa esta semana. Hugo propone: «Cinco y
-> cinco». Elena dice: «Yo hago una y tú nueve». Su padre, sin mirar más: «Ni para ti ni para ti. Tres para
-> Elena y siete para Hugo».
+> Seis amigos cenan en una pizzería. Cada uno pide una pizza y una bebida, y la cuenta es de 90 euros:
+> 15 por cabeza. Nico suelta, medio en broma: «Yo pongo 5, que soy el que menos ha comido». (Ha comido
+> lo mismo que todos). Rubén, por no discutir: «Ni 15 ni 5: pon 10 y listo». Y los otros cinco acaban
+> pagando un euro más cada uno.
 
-El reparto justo ya estaba sobre la mesa: cinco y cinco. Pero como Elena **empezó por algo exagerado**, el
-«medio» se ha movido hacia ella. Cuanto más exagera uno, más le favorece partir la diferencia.
+Lo justo ya estaba claro: si todos han tomado lo mismo, 15 cada uno. Pero como Nico **empezó por algo
+exagerado**, el «medio» se ha movido hacia él. Cuanto más exagera uno, más le favorece partir la
+diferencia. (Si a alguien no le llega el dinero, se puede hablar y echarle una mano; eso es otra cosa.
+Lo tramposo es presentar el medio como si fuera lo justo).
 
 Con los precios pasa igual: quien empieza pidiendo muchísimo arrastra el «medio» hacia arriba. Ese primer
 número que nos marca se llama [ancla](/glosario/#ancla); lo explicamos en el

@@ -8,17 +8,17 @@ Registro de cada revisión. Lo más reciente, arriba.
 - **Nueva falacia: «Falso término medio»** (argumento del punto medio, *argumentum ad temperantiam*; 9-12,
   adolescentes y adultos; ~1.290 palabras): creer que, entre dos posturas, la verdad o lo mejor tiene que estar en
   el medio solo por estar en el medio. Ejemplos inventados y cotidianos: el puente de 100 o 300 metros («pues
-  200», cuando se puede medir), la fecha de entrega de un informe, una aplicación que promete «dinero fácil»
-  («será normalita») y la trampa de exagerar a propósito para mover el medio (reparto de tareas entre hermanos;
-  enlaza al efecto anclaje). Caja de matices: a veces el medio es lo mejor por buenas razones (media hora de
+  200», cuando se puede medir), el tiempo de horno de un bizcocho de sobre, una aplicación que promete «dinero
+  fácil» («será normalita») y la trampa de exagerar a propósito para mover el medio (la cuenta de una cena en una
+  pizzería; enlaza al efecto anclaje). Petición de Miguel: fuera el ejemplo de la jefa que parte la fecha de
+  entrega y el del reparto de tareas entre hermanos, porque no parecían reales. Caja de matices: a veces el medio es lo mejor por buenas razones (media hora de
   consola cada uno), negociar no es caer en la falacia, el falso dilema es casi su contrario y la falsa
   equivalencia su pariente. Reto de 5 casos (dos razonan bien) y actividad. Caso nuevo en /practica/tanda-3/
   («La edad del castillo»). La enlazan el falso dilema y la falsa equivalencia. Falacias 21 → 22.
   Rigor: VISTO BUENO con correcciones (dos soluciones del reto que no eran lógicamente exactas y el caso 5, que
   admitía otra lectura; sin búsqueda web: la entrada «Argument to Moderation» de Bennett 2012 queda por confirmar
   en línea). Lector escéptico: apta con cambios (el ejemplo del «dinero fácil» ya no invita a preguntar «quién la
-  ha probado» y añade que lo prudente es desconfiar y consultar a un adulto de confianza; en el reparto de tareas
-  se invirtieron los papeles para no reforzar que la chica hace más tareas de casa; consola de 1 hora, no 3; el
+  ha probado» y añade que lo prudente es desconfiar y consultar a un adulto de confianza; consola de 1 hora, no 3; el
   caso de práctica era demasiado obvio). Pedagógico: apta (un «él» → «ella» que quedó suelto; nombre del caso).
 - **Mejora de la web: «Buscar un cuento por idea» en /cuentos/.** Un desplegable (cerrado por defecto, funciona
   sin JavaScript) con cada falacia o sesgo que tiene cuento y qué cuento lo trabaja (13 ideas, orden alfabético).
