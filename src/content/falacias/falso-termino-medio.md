@@ -50,15 +50,14 @@ preguntar antes a alguien de confianza.
 
 Hay quien conoce esta falacia y la usa a su favor:
 
-> Seis amigos cenan en una pizzería. Cada uno pide una pizza y una bebida, y la cuenta es de 90 euros:
-> 15 por cabeza. Nico suelta, medio en broma: «Yo pongo 5, que soy el que menos ha comido». (Ha comido
-> lo mismo que todos). Rubén, por no discutir: «Ni 15 ni 5: pon 10 y listo». Y los otros cinco acaban
-> pagando un euro más cada uno.
+> Carla tiene 16 años y quiere volver de una fiesta a las 12. Sabe que sus padres le dirán que a las 11.
+> Así que pregunta: «¿Puedo volver a la 1?». Su madre: «¿A la 1? Ni hablar, a las 11». Al final, su
+> padre corta por lo sano: «Venga, ni la 1 ni las 11: a las 12, y no se hable más». Justo la hora que Carla quería desde el principio.
 
-Lo justo ya estaba claro: si todos han tomado lo mismo, 15 cada uno. Pero como Nico **empezó por algo
-exagerado**, el «medio» se ha movido hacia él. Cuanto más exagera uno, más le favorece partir la
-diferencia. (Si a alguien no le llega el dinero, se puede hablar y echarle una mano; eso es otra cosa.
-Lo tramposo es presentar el medio como si fuera lo justo).
+Las 12 parecen un buen acuerdo porque están en el medio. Pero ese medio lo ha colocado Carla al **pedir
+de más a propósito**. Cuanto más exagera uno, más le favorece partir la diferencia. La pregunta útil no
+es «¿qué queda en medio?», sino «¿qué hora tiene sentido, y por qué?»: con quién vuelve, cómo, si al
+día siguiente hay clase.
 
 Con los precios pasa igual: quien empieza pidiendo muchísimo arrastra el «medio» hacia arriba. Ese primer
 número que nos marca se llama [ancla](/glosario/#ancla); lo explicamos en el
