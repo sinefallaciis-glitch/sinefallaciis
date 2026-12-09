@@ -9,7 +9,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 ## P1
 - **Más historias (hay 5; el KR del trimestre pide 6)**: la talidomida y los ensayos clínicos, la ilusión de los «rayos N» (Blondlot y Wood, 1904) (mejor con búsqueda web para el rigor).
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: falso término medio (o «argumento del punto medio»).
+- Más falacias habituales (hay 22): falacia del jugador («ya toca que salga cara»), *non sequitur*, falacia de ambigüedad (equívoco).
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento, desde el 14-12 (ideas sin cuento aún: efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
@@ -61,7 +61,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «Efecto halo»: caso del halo para una futura tanda de «¿Qué sesgo es?».
 - Cuento «El puercoespín Fermín» (~556 palabras): «olía a carrera» y «daba los pasos de uno en uno» quizá no los capten los de 4 años; vigilar si los docentes lo comentan.
 
-- «Idea de fondo» de los cuentos (campo `ideas`): si se usa, añadir en /cuentos/ un filtro o índice «por idea»; valorar si «La morsa que nunca vino» merece una ficha sobre rumores (teléfono escacharrado) para tener idea propia.
+- «Idea de fondo» de los cuentos (campo `ideas`; índice «Buscar un cuento por idea» en /cuentos/ desde el 09-12: medir si se usa). Valorar si «La morsa que nunca vino» merece una ficha sobre rumores (teléfono escacharrado) para tener idea propia.
 - «Pregunta compleja» salió de la ruta de adolescentes de «Empieza aquí» (entró «Efecto halo»): valorarla en la de adultos.
 - Cuento «El koala Nico» (~509 palabras): la prueba de los rotuladores puede tardar más de una noche según la marca; si algún docente lo comenta, matizarlo también en el cuento.
 
@@ -77,19 +77,21 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «Efecto de encuadre»: caso para la tanda «¿Qué sesgo es?»; cuento para peques (p. ej. «medio lleno o medio vacío»); glosario: «encuadre», «aversión a la pérdida». Valorarla en la ruta de adultos de «Empieza aquí» (compras, ofertas).
 - Caso «La mochila del vídeo» (/practica/) se parece al anuncio de coches de la ficha de apelación a la emoción: si se hace otra tanda, variar el escenario.
 - «¿Qué sesgo es?» (/practica/sesgos/, 05-12): al publicar un sesgo nuevo, añadir su caso en `src/data/practica-sesgos.ts`. Medir si se visita; si gusta, segunda tanda (dos casos por sesgo) y ponerlo en «Un reto rápido» de /para/adultos/. En las opciones, el coste hundido sale como «Falacia del coste hundido» (título de su ficha): si confunde en un ejercicio de sesgos, valorar un nombre corto para la práctica.
-- «Sesgo retrospectivo» (~1.250 palabras, 15,1 pantallas de 16): no alargarla; si crece, resumir «Lo que dicen los experimentos». Rigor sin búsqueda web: confirmar que Roese y Vohs (2012) recogen que pedir muchos finales alternativos puede aumentar el sesgo. Valorarla en la ruta de adolescentes o adultos de «Empieza aquí» (resultados deportivos, decisiones). Glosario: «retrospectivo». Cuento para peques posible (p. ej. «yo ya sabía que llovería»).
+- «Sesgo retrospectivo» (~1.250 palabras, 15,1 pantallas de 16): no alargarla; si crece, resumir «Lo que dicen los experimentos». Rigor sin búsqueda web: confirmar que Roese y Vohs (2012) recogen que pedir muchos finales alternativos puede aumentar el sesgo. Valorarla en la ruta de adolescentes o adultos de «Empieza aquí» (resultados deportivos, decisiones). Cuento para peques posible (p. ej. «yo ya sabía que llovería»).
 - `npm run pantallas` a veces da una medida absurda (1 pantalla en una ficha de 13): si sale una cifra rara, repetir.
 
 - «Apelación a la novedad» (06-12): fuente Bennett (2012) revisada sin búsqueda web; confirmar la entrada «Appeal to Novelty» cuando haya acceso y, si se puede, añadir una segunda fuente. Valorarla en la ruta de adolescentes de «Empieza aquí» (consolas, móviles, modas). Cuento para peques posible (p. ej. un juguete nuevo que hace lo mismo que el viejo).
 - /practica/ en tandas de 10 (06-12): medir si la gente pasa a la tanda 2 (visitas a /practica/tanda-2/). Los textos «19 retos» de portada, /empieza/ y /para/ enlazan a la tanda 1; si confunde, decir «en dos tandas».
 
-- Glosario con ejemplos plegables (07-12): 16,8 de 20 pantallas, sitio para ~10 términos. Siguientes: «retrospectivo», «aversión a la pérdida», «ensayo clínico», «premisa»… Si vuelve a llenarse, plegar también «Más en» o partir en dos páginas.
+- Glosario con ejemplos plegables (07-12): 16,8 de 20 pantallas, sitio para ~10 términos. Siguientes («retrospectivo» hecho el 09-12; 17,6 de 20): «aversión a la pérdida», «ensayo clínico», «premisa»… Si vuelve a llenarse, plegar también «Más en» o partir en dos páginas.
 - Cuento «El conejo Lalo» (07-12): su actividad (rotuladores) va justo después de la del koala Nico, también con rotuladores; si los docentes lo notan, variar (pegamentos de barra secos, ceras). Valorar «El conejo Lalo» para la actividad de docentes «¿quién no aparece en la foto?».
 
 - «Falacia genética» (08-12): fuentes Damer (2013, 7.ª ed.) y Bennett (2012) revisadas sin búsqueda web; confirmar las entradas «Genetic Fallacy» cuando haya acceso. Valorarla en la ruta de adolescentes de «Empieza aquí» (bulos, «eso lo sacó de TikTok»). Cuento para peques posible (p. ej. una canción que se rechaza porque la inventó el hermano pequeño… sin que sea ad hominem).
 
 - «Falacia de composición» (09-12): fuentes Damer (2013) y Bennett (2012, entradas «Composition Fallacy» y «Division Fallacy») revisadas sin búsqueda web; confirmar en catálogo. Su caso de práctica («El equipo de estrellas», fútbol) se parece al ejemplo del baloncesto de la ficha: si se hace otra tanda, variar el terreno (p. ej. una canción hecha con «los mejores trozos»). Cuento para peques posible (p. ej. una sopa con todos los ingredientes favoritos que no sabe bien junta, sin mezclas raras). Valorarla en la ruta de 9-12 de «Empieza aquí».
 - Audiencia: si las cifras siguen saliendo en múltiplos de 10, pedir a Cloudflare también el número de muestras sin ajustar (o el intervalo de muestreo) para saber cuántas visitas reales hay.
+
+- «Falso término medio» (09-12, 2.ª revisión): fuente Bennett (2012, entrada «Argument to Moderation») revisada sin búsqueda web; confirmarla y, si se puede, añadir una segunda fuente. Valorarla en la ruta de adultos de «Empieza aquí» (negociaciones, «la verdad está en el medio»). Cuento para peques posible (p. ej. dos amigos discuten cuántos patos hay en el estanque y alguien dice «pues la mitad», cuando basta con contarlos). Caso de práctica «La edad del castillo»: si se hace otra tanda, uno más sutil (alguien que exagera para mover el medio).
 
 ## P3
 - Historia «Franklin y el fluido invisible» (06-12, ~1.000 palabras, algo más de las 900 de 9-12): confirmar volumen y páginas de Lopez (1993) y Herr (2005) con búsqueda web. Valorarla en la ruta de 9-12 de «Empieza aquí». Si se confirma en el informe de 1784 que Deslon respondió que todos los árboles tienen algo de fluido, es un buen ejemplo de excusa a posteriori para adolescentes.

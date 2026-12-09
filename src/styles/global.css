@@ -218,3 +218,11 @@ main { padding: 2.5rem 0 4rem; }
   .ficha details.guia-cuento > summary::before { content: none; }
   .ficha details.guia-cuento > summary h2 { font-size: 1.3rem; }
 }
+
+/* Índice «Buscar un cuento por idea» en /cuentos/ (plegado por defecto para no alargar la lista) */
+.indice-ideas { font-family: var(--sans); margin: 1rem 0 0; border: 1px solid var(--linea); border-radius: 0.5rem; padding: 0.2rem 1rem; }
+.indice-ideas > summary { cursor: pointer; padding: 0.6rem 0; font-weight: 600; color: var(--acento); }
+.indice-ideas > summary:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.indice-ideas ul { padding-left: 1.2rem; margin: 0 0 0.8rem; }
+.indice-ideas li { margin: 0.35rem 0; }
+.indice-ideas p { margin: 0 0 0.5rem; }

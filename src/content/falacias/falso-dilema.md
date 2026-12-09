@@ -33,7 +33,8 @@ Variantes que conviene conocer:
 
 - **Dos extremos sin término medio.** «O te pasas el día estudiando o eres un vago». Hay mil puntos
   intermedios. En encuestas y redes es típico: «¿Esta peli es una obra maestra o una basura?». La
-  mayoría están en medio.
+  mayoría están en medio. (Ojo con la trampa contraria: dar por hecho que la verdad está **siempre** en el
+  medio. Es el [falso término medio](/falacias/falso-termino-medio/)).
 - **Opciones que no se excluyen.** «¿Quieres ser futbolista o sacar buenas notas?». Se pueden hacer las
   dos.
 - **Falsa urgencia.** La publicidad adora el «ahora o nunca»: «Solo hoy». Muchas veces la oferta vuelve
