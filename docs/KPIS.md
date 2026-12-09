@@ -17,7 +17,7 @@ de usar. Se revisan a final de febrero (decisión del 05-12-2026).
 
 **O1. Cada idea, para cada edad.** Que una falacia o un sesgo se pueda trabajar en casa con peques, en clase con
 9-12 años y a solas siendo adulto.
-- KR1: falacias y sesgos con cuento para peques ≥60 % (hoy 48 %), sin repetir idea mientras otras no tengan cuento.
+- KR1: falacias y sesgos con cuento para peques ≥60 % (hoy 45 %), sin repetir idea mientras otras no tengan cuento.
 - KR2: 8 sesgos (hoy 8 ✅) y 6 historias (hoy 5).
 - KR3: guía didáctica para 9-12 años publicada (propuesta el 08-12: /recursos/guia-didactica-9-12/, pendiente de aprobar).
 
@@ -117,6 +117,10 @@ Necesita los secretos `CLOUDFLARE_API_TOKEN` (solo lectura de analítica) y `CLO
 | Fichas más y menos leídas | Revisar cada semana |
 | Procedencia (buscadores, redes, directo) | Diversificar |
 | Sugerencias y errores recibidos (GitHub Issues) | Responder en ≤7 días |
+
+**Ojo con las cifras pequeñas** (09-12-2026): Cloudflare guarda solo una muestra de las visitas y multiplica para
+estimar el total. Con poco tráfico, por eso salen siempre múltiplos de 10: «10 visitas» puede ser una sola visita
+real. Hasta que haya bastante tráfico, estas cifras sirven para ver si llega alguien, no para comparar días.
 
 ## Cómo se usan
 

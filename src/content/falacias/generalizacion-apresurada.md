@@ -65,6 +65,10 @@ muy negro y con truenos ha acabado lloviendo, haces bien en coger el paraguas. L
 casos, y cuanto más variados, más fiable es la conclusión. Y no es lo mismo decir «algunos» que
 «todos»: con un solo caso que no encaje, el «todos» ya se cae.
 
+No la confundas con la [falacia de composición](/falacias/falacia-de-composicion/): aquí se salta de
+algunos casos a todos; allí, de las partes al todo («cada jugador es bueno, así que el equipo será
+bueno»).
+
 </div>
 
 **Reto:** esta semana, cuando oigas (o digas) «siempre» o «nunca», cuenta en silencio cuántas veces lo

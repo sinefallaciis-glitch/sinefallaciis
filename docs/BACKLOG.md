@@ -9,7 +9,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 ## P1
 - **Más historias (hay 5; el KR del trimestre pide 6)**: la talidomida y los ensayos clínicos, la ilusión de los «rayos N» (Blondlot y Wood, 1904) (mejor con búsqueda web para el rigor).
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales: falso dilema de grado (o «término medio»), composición/división.
+- Más falacias habituales: falso término medio (o «argumento del punto medio»).
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento, desde el 14-12 (ideas sin cuento aún: efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
@@ -57,7 +57,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Ejercicio «¿Qué falacia es?» (/practica/): medir si se visita; si gusta, segunda tanda con más casos y otra de sesgos. Al publicar una falacia nueva, valorar añadir un caso.
 - Cuento «El armadillo Rufo» (~571 palabras): en la naturaleza solo el armadillo de tres bandas se hace bola entera; es licencia de cuento, pero se podría decir en la caja si algún lector lo pregunta.
 
-- «Un reto rápido» (portada, /para/9-12/ y /para/adolescentes/; es el componente `RetoRapido.astro`): medir si suben las visitas a /practica/ y las páginas por visita. Si se usa, hacer una tanda de casos de sesgos para ponerlo también en /para/adultos/.
+- «Un reto rápido» (portada, /para/9-12/ y /para/adolescentes/; es el componente `RetoRapido.astro`): medir si suben las visitas a /practica/ y las páginas por visita. En /para/adultos/ sale un caso de sesgos desde el 09-12 (`tipo="sesgos"`); con solo 8 casos se repite cada 8 días: una segunda tanda de sesgos lo haría más variado.
 - «Efecto halo»: caso del halo para una futura tanda de «¿Qué sesgo es?».
 - Cuento «El puercoespín Fermín» (~556 palabras): «olía a carrera» y «daba los pasos de uno en uno» quizá no los capten los de 4 años; vigilar si los docentes lo comentan.
 
@@ -87,6 +87,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuento «El conejo Lalo» (07-12): su actividad (rotuladores) va justo después de la del koala Nico, también con rotuladores; si los docentes lo notan, variar (pegamentos de barra secos, ceras). Valorar «El conejo Lalo» para la actividad de docentes «¿quién no aparece en la foto?».
 
 - «Falacia genética» (08-12): fuentes Damer (2013, 7.ª ed.) y Bennett (2012) revisadas sin búsqueda web; confirmar las entradas «Genetic Fallacy» cuando haya acceso. Valorarla en la ruta de adolescentes de «Empieza aquí» (bulos, «eso lo sacó de TikTok»). Cuento para peques posible (p. ej. una canción que se rechaza porque la inventó el hermano pequeño… sin que sea ad hominem).
+
+- «Falacia de composición» (09-12): fuentes Damer (2013) y Bennett (2012, entradas «Composition Fallacy» y «Division Fallacy») revisadas sin búsqueda web; confirmar en catálogo. Su caso de práctica («El equipo de estrellas», fútbol) se parece al ejemplo del baloncesto de la ficha: si se hace otra tanda, variar el terreno (p. ej. una canción hecha con «los mejores trozos»). Cuento para peques posible (p. ej. una sopa con todos los ingredientes favoritos que no sabe bien junta, sin mezclas raras). Valorarla en la ruta de 9-12 de «Empieza aquí».
+- Audiencia: si las cifras siguen saliendo en múltiplos de 10, pedir a Cloudflare también el número de muestras sin ajustar (o el intervalo de muestreo) para saber cuántas visitas reales hay.
 
 ## P3
 - Historia «Franklin y el fluido invisible» (06-12, ~1.000 palabras, algo más de las 900 de 9-12): confirmar volumen y páginas de Lopez (1993) y Herr (2005) con búsqueda web. Valorarla en la ruta de 9-12 de «Empieza aquí». Si se confirma en el informe de 1784 que Deslon respondió que todos los árboles tienen algo de fluido, es un buen ejemplo de excusa a posteriori para adolescentes.

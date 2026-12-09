@@ -2,6 +2,47 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-09 (miércoles) · Falacia de composición, reto de sesgos para adultos y guía de 9-12 en «Empieza aquí»
+
+**Hecho**
+- **Nueva falacia: «Falacia de composición»** (con su pareja, la falacia de división; 9-12, adolescentes y adultos;
+  ~1.150 palabras): suponer que lo que vale para cada parte vale para el todo, o al revés. Ejemplos inventados y
+  cotidianos: el restaurante con buena fama, los cinco que más encestan, el carro del súper «todo es barato, así que
+  hoy gastaré poquísimo», la ropa favorita que junta no pega, el collage de fotos y, de división, el coro premiado
+  («estar en un buen coro es una pista, no una garantía»). Caja de matices: a veces sí se transmite (piezas rojas →
+  torre roja), cualidades que se suman frente a las que aparecen al combinar, diferencia con la generalización
+  apresurada y «caer en la falacia no hace falsa la conclusión». Reto de 5 casos (dos razonan bien, para que no sea
+  obvio) y actividad. Caso nuevo en /practica/tanda-3/ («El equipo de estrellas»). La enlaza la generalización
+  apresurada. Falacias 20 → 21.
+  Rigor: VISTO BUENO con correcciones («barato» es relativo: el error es creer que gastará poco; el puzle de madera
+  en vez de LEGO, que admitía pegatinas; un ejemplo de actividad que no se sostenía; sin búsqueda web: Damer 2013 y
+  Bennett 2012 por confirmar en catálogo). Lector escéptico: apta con cambios (fuera la pizza de chocolate con
+  anchoas, que invitaba a probar mezclas raras; el collage, para la pared y no para redes, porque la ficha es
+  también para 9-12; baloncesto del cole en vez de «fichar» rivales; diccionarios en vez de libros cualesquiera).
+  Pedagógico: apta (quitó un paréntesis que desvelaba un reto; «a el» → «al»).
+- **Mejora de la web: «Un reto rápido» de sesgos en /para/adultos/.** El bloque de la portada y de 9-12 y
+  adolescentes ahora puede sacar un caso de «¿Qué sesgo es?» (`<RetoRapido tipo="sesgos" />`). En la página de
+  adultos sale uno distinto cada día, con la solución en un desplegable y enlace a la ficha del sesgo y a los 8
+  casos. Funciona sin JavaScript. /para/adultos/ 7,7 → 8,7 pantallas (máx. 10). QA: compilación y enlaces OK,
+  captura en móvil revisada.
+- **Arreglo pequeño: la guía didáctica de 9-12 entra en la ruta de docentes de «Empieza aquí»** (publicada ayer y
+  aún sin parada), en lugar de «Detectives de falacias», que ya está en la ruta de 9-12 y dentro de la propia guía.
+- Sistema: las cifras de audiencia salen siempre en múltiplos de 10 (10 visitas un día, 0 otros). Probablemente es
+  el muestreo de Cloudflare: cada «10» sería una sola visita real multiplicada por 10. Anotado en `docs/KPIS.md`
+  para no sacar conclusiones de esas cifras hasta que haya más tráfico.
+- Sin *issues* ni PRs abiertas. Esta rama parte de `main`. Sin búsqueda web ni acceso a sinefallaciis.com desde esta
+  sesión. Sin cuento: el de esta semana fue el del 07-12.
+
+**KPIs antes → después**
+- Fichas 56 → 57 · falacias 20 → 21 · páginas 78 → 80 · huérfanas 0 · enlaces rotos 0.
+- Falacias y sesgos con cuento 46 % → 45 % ⚠️ (baja porque la falacia nueva aún no tiene cuento).
+- Falacias con caso de práctica 100 % ✅ · demasiado largas 0 ✅ (ficha nueva 14,4 de 16).
+- Lighthouse 100 en todo (96 en buenas prácticas en fichas con formulario: solo en local).
+- Audiencia: 10 visitas en 7 días, páginas por visita 1 ⚠️ (todo «directo»; ver la nota del muestreo).
+
+**Siguiente**: sexta historia (cumple O1 KR2; necesita una sesión con búsqueda web). Desde el 14-12, cuento de una
+idea sin cuento (efecto halo, sesgo retrospectivo, falacia genética o composición).
+
 ## 2026-12-08 (martes) · Falacia genética, guía didáctica para 9-12 años y glosario con «Efecto cuerno»
 
 **Hecho**

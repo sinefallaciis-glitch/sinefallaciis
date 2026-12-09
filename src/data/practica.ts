@@ -225,6 +225,16 @@ export const casosPractica: CasoPractica[] = [
     explicacion:
       'Nerea juzga el orden de los colores por dónde lo aprendió Iván, no por si es correcto. Y eso se comprueba en un momento: basta con compararlo con el libro. Que venga de unos dibujos no lo hace falso. Tampoco es ad hominem: Nerea no ataca a Iván, sino el sitio de donde salió la canción. Ni apelación a la novedad: nadie habla de si es nuevo o viejo.',
   },
+  {
+    id: 'el-equipo-de-estrellas',
+    caso:
+      'Para el torneo de fútbol del barrio, Rubén quiere juntar en su equipo al máximo goleador de cada clase. ' +
+      '«Si cada uno es el que más mete en su clase, seremos el mejor equipo del torneo, seguro», dice. Ninguno de ellos ha jugado nunca de portero ni de defensa.',
+    opciones: ['falacia-de-composicion', 'generalizacion-apresurada', 'apelacion-a-la-autoridad'],
+    correcta: 'falacia-de-composicion',
+    explicacion:
+      'Rubén pasa de lo que vale para cada jugador a lo que vale para el equipo entero. Pero un equipo también necesita defensa, portero y que los jugadores se entiendan: ser bueno por separado no garantiza jugar bien juntos. No es generalización apresurada: Rubén no saca una regla de pocos casos, sino que supone que el todo hereda la cualidad de sus partes. Tampoco es apelación a la autoridad: Rubén no se apoya en lo que diga ningún experto.',
+  },
 ];
 
 export const CASOS_POR_TANDA = 10;
