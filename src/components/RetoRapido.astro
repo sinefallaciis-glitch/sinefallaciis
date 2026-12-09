@@ -2,37 +2,44 @@
 // Bloque «Un reto rápido»: uno de los casos del ejercicio /practica/, distinto cada día que se publica la web
 // (se elige por el día del año al compilar). Funciona sin JavaScript: la solución va en un desplegable.
 // `desfase` hace que cada página muestre un caso distinto el mismo día (portada 0, /para/9-12/ 3…).
+// `tipo="sesgos"` saca el caso del ejercicio «¿Qué sesgo es?» (/practica/sesgos/) en vez del de falacias.
 import { fichasDe } from '../data/contenido';
 import { casosPractica } from '../data/practica';
+import { casosSesgos } from '../data/practica-sesgos';
 
 interface Props {
   desfase?: number;
   idTitulo?: string;
+  tipo?: 'falacias' | 'sesgos';
 }
-const { desfase = 0, idTitulo = 'titulo-reto' } = Astro.props;
+const { desfase = 0, idTitulo = 'titulo-reto', tipo = 'falacias' } = Astro.props;
 
-const nombreFalacia = new Map((await fichasDe('falacias')).map((f) => [f.id, f.data.titulo as string]));
+const esSesgo = tipo === 'sesgos';
+const casos = esSesgo ? casosSesgos : casosPractica;
+const nombre = new Map((await fichasDe(tipo)).map((f) => [f.id, f.data.titulo as string]));
 const hoy = new Date();
 const diaDelAnio = Math.floor((Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - Date.UTC(hoy.getFullYear(), 0, 0)) / 86400000);
-const reto = casosPractica[(diaDelAnio + desfase) % casosPractica.length];
+const reto = casos[(diaDelAnio + desfase) % casos.length];
 for (const s of [...reto.opciones, reto.correcta]) {
-  if (!nombreFalacia.has(s)) throw new Error(`Reto rápido: el caso «${reto.id}» usa la falacia «${s}», que no existe.`);
+  if (!nombre.has(s)) throw new Error(`Reto rápido: el caso «${reto.id}» usa «${s}», que no existe en ${tipo}.`);
 }
+const pregunta = esSesgo ? '¿Qué sesgo es?' : '¿Qué falacia es?';
+const urlPractica = esSesgo ? '/practica/sesgos/' : '/practica/';
 ---
 
 <section class="reto caja" aria-labelledby={idTitulo}>
   <h2 id={idTitulo}>Un reto rápido</h2>
   <p>{reto.caso}</p>
-  <p><strong>¿Qué falacia es?</strong></p>
+  <p><strong>{pregunta}</strong></p>
   <ul class="reto-opciones">
-    {reto.opciones.map((s) => <li>{nombreFalacia.get(s)}</li>)}
+    {reto.opciones.map((s) => <li>{nombre.get(s)}</li>)}
   </ul>
   <details>
     <summary>Ver la solución</summary>
-    <p><strong>Respuesta: {nombreFalacia.get(reto.correcta)}.</strong> {reto.explicacion}</p>
-    <p><a href={`/falacias/${reto.correcta}/`}>Lee la ficha: {nombreFalacia.get(reto.correcta)}</a></p>
+    <p><strong>Respuesta: {nombre.get(reto.correcta)}.</strong> {reto.explicacion}</p>
+    <p><a href={`/${tipo}/${reto.correcta}/`}>Lee la ficha: {nombre.get(reto.correcta)}</a></p>
   </details>
-  <p class="reto-mas">¿Quieres más? <a href="/practica/">Prueba los {casosPractica.length} retos de «¿Qué falacia es?»</a></p>
+  <p class="reto-mas">¿Quieres más? <a href={urlPractica}>Prueba los {casos.length} retos de «{pregunta}»</a></p>
 </section>
 
 <style>

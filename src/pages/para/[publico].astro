@@ -53,6 +53,8 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
   )}
   {/* Un caso distinto del de la portada el mismo día (desfase 3 o 6), para que quien llega aquí practique antes de elegir ficha. */}
   {(['mayores', 'jovenes'] as PublicoId[]).includes(id) && <RetoRapido desfase={id === 'mayores' ? 3 : 6} />}
+  {/* Adultos: un caso de «¿Qué sesgo es?», porque los sesgos (decisiones, compras, trabajo) son lo más útil a esa edad. */}
+  {id === 'adultos' && <RetoRapido tipo="sesgos" />}
 
   {grupos.map((g) => {
     // Secciones largas: se ven las primeras y el resto en un desplegable «Ver N más», para que la página no
