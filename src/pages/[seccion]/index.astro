@@ -48,12 +48,19 @@ const presentes = orden.filter((p) => fichas.some((f) => (f.data.publico as stri
 // (si todas las fichas son para las mismas edades, los botones no ocultarían nada).
 const filtraAlgo = presentes.some((p) => fichas.some((f) => !(f.data.publico as string[]).includes(p)));
 const conFiltro = presentes.length > 1 && fichas.length > 3 && filtraAlgo;
+// Si todas las fichas son para las mismas edades (p. ej. todas las falacias: 9-12, adolescentes y adultos),
+// se dice una sola vez arriba en lugar de repetirlo en cada tarjeta: la lista ocupa menos en el móvil.
+const paraTodas = fichas.length > 1 && !filtraAlgo
+  ? presentes.map((p) => corto[p]).join(' · ')
+  : '';
 ---
 
 <Base titulo={seccion.nombre} descripcion={seccion.descripcion}>
   <p class="antetitulo">Sección</p>
   <h1>{seccion.nombre}</h1>
   <p class="lema" style="color: var(--tinta-suave); font-size: 1.2rem; max-width: 40rem;">{seccion.descripcion}</p>
+  {paraTodas && <p class="para-todas">Todas para: <strong>{paraTodas}</strong></p>}
+
   {seccion.id === 'falacias' && fichas.length > 0 && (
     <p class="ver-todo">¿Las quieres todas en una hoja? <a href="/falacias/chuleta/">Chuleta de falacias para imprimir</a>. ¿Te pones a prueba? <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos para practicar</a></p>
   )}
@@ -97,7 +104,7 @@ const conFiltro = presentes.length > 1 && fichas.length > 3 && filtraAlgo;
               <h2>{f.data.titulo}</h2>
               <p>{f.data.resumen}</p>
               {(ideas.get(f.id)?.length ?? 0) > 0 && <p class="tarjeta-para">Idea de fondo: {ideas.get(f.id)!.join(' · ')}</p>}
-              <p class="tarjeta-para">Para: {orden.filter((p) => (f.data.publico as string[]).includes(p)).map((p) => corto[p]).join(' · ')}</p>
+              {!paraTodas && <p class="tarjeta-para">Para: {orden.filter((p) => (f.data.publico as string[]).includes(p)).map((p) => corto[p]).join(' · ')}</p>}
               {f.data.etiquetas.length > 0 && (
                 <div class="meta">{f.data.etiquetas.map((e) => <span class="etiqueta">{e}</span>)}</div>
               )}

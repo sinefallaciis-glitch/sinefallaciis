@@ -245,6 +245,16 @@ export const casosPractica: CasoPractica[] = [
     explicacion:
       'Julia da por buena la cifra del medio solo por estar entre las otras dos. Pero la edad del castillo es un dato que se puede comprobar en el cartel, y si una de las dos cifras fuera la buena, la del medio estaría equivocada. No es falso dilema: nadie reduce las opciones a dos, al contrario, Julia se inventa una tercera. Ni apelación a la mayoría: nadie dice qué piensa la mayoría de la gente.',
   },
+  {
+    id: 'la-flecha-de-los-temas',
+    caso:
+      'En un juego de preguntas, una flecha giratoria elige el tema: hay seis temas y todos ocupan lo mismo en la rueda. ' +
+      'Los temas que ya han salido no se quitan: siguen en la rueda. Sara quiere que salga Deportes, que es su favorito, pero no ha salido en las últimas ocho vueltas. «Pues la próxima es Deportes seguro», dice. «Ya le toca.»',
+    opciones: ['generalizacion-apresurada', 'falacia-del-jugador', 'falacia-del-francotirador'],
+    correcta: 'falacia-del-jugador',
+    explicacion:
+      'La flecha no recuerda lo que ha salido antes: en cada vuelta, Deportes tiene las mismas posibilidades que siempre, una de seis. Que lleve ocho vueltas sin salir no lo hace más probable. No es generalización apresurada: Sara no saca una regla de pocos casos (eso sería decir «Deportes nunca sale»); al contrario, espera que la racha se rompa. Ni falacia del francotirador: Sara no elige después los resultados que le encajan; solo espera que el azar «compense».',
+  },
 ];
 
 export const CASOS_POR_TANDA = 10;

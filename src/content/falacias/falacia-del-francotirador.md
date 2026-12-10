@@ -101,7 +101,8 @@ Esta falacia es prima de otras. Si te fijas solo en los aciertos y olvidas los f
 [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/). Si solo ves a los que tuvieron éxito, es el
 [sesgo del superviviente](/sesgos/sesgo-del-superviviente/). Si de unos pocos casos sacas una regla, es
 una [generalización apresurada](/falacias/generalizacion-apresurada/). Y si crees que la camiseta
-*causa* las victorias, mira la [causa falsa](/falacias/causa-falsa/). Lo propio del francotirador es
+*causa* las victorias, mira la [causa falsa](/falacias/causa-falsa/). Si ves una racha al azar y piensas
+que «ya toca» que se acabe, es la [falacia del jugador](/falacias/falacia-del-jugador/). Lo propio del francotirador es
 que la diana (el grupo, la fecha o la zona del mapa) se elige **después** de ver los resultados. Y si, sabiendo ya el final, juras que «se veía venir» sin haber elegido nada, es el
 [sesgo retrospectivo](/sesgos/sesgo-retrospectivo/): no es una trampa al argumentar, sino la memoria que se reescribe.
 

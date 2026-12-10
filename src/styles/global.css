@@ -161,6 +161,7 @@ main { padding: 2.5rem 0 4rem; }
   .ficha th, .ficha td { min-width: 9rem; }
 }
 .ver-todo { font-family: var(--sans); margin-top: 0.5rem; }
+.para-todas { font-family: var(--sans); font-size: 0.95rem; color: var(--tinta-suave); margin-top: 0.25rem; }
 
 /* Filtro por edad en los listados de sección */
 .filtro-edad { margin: 1.5rem 0 1rem; }

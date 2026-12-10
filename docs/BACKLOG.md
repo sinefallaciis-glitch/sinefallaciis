@@ -9,7 +9,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 ## P1
 - **Más historias (hay 5; el KR del trimestre pide 6)**: la talidomida y los ensayos clínicos, la ilusión de los «rayos N» (Blondlot y Wood, 1904) (mejor con búsqueda web para el rigor).
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales (hay 22): falacia del jugador («ya toca que salga cara»), *non sequitur*, falacia de ambigüedad (equívoco).
+- Más falacias habituales (hay 23): *non sequitur*, falacia de ambigüedad (equívoco).
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento, desde el 14-12 (ideas sin cuento aún: efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
@@ -30,7 +30,6 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Recuadro «Palabras de esta ficha»: ya prioriza términos específicos, pero muchas falacias solo tienen «Falacia» y «Argumento». Añadir al glosario términos que sí salen en sus textos (premisa, presunción de inocencia, refutar…).
 - Glosario: las formas «el brote»/«del brote» saltarían también con el brote de una planta; vigilar si alguna ficha lo usa así.
 - Historia de John Snow (~950 palabras) supera un poco las 900 de la guía para 9-12: si se lee poco en esa edad, recortar «Qué pasó después».
-- Ruta de 9-12 o adultos de «Empieza aquí»: valorar «John Snow» (comparar grupos).
 
 - KPI de fichas huérfanas: solo cuenta enlaces desde otras fichas, no desde «Empieza aquí» ni `/para/` (está bien así: obliga a enlazar entre fichas).
 
@@ -92,6 +91,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Audiencia: si las cifras siguen saliendo en múltiplos de 10, pedir a Cloudflare también el número de muestras sin ajustar (o el intervalo de muestreo) para saber cuántas visitas reales hay.
 
 - «Falso término medio» (09-12, 2.ª revisión): fuente Bennett (2012, entrada «Argument to Moderation») revisada sin búsqueda web; confirmarla y, si se puede, añadir una segunda fuente. Valorarla en la ruta de adultos de «Empieza aquí» (negociaciones, «la verdad está en el medio»). Cuento para peques posible (p. ej. dos amigos discuten cuántos patos hay en el estanque y alguien dice «pues la mitad», cuando basta con contarlos). Caso de práctica «La edad del castillo»: si se hace otra tanda, uno más sutil (alguien que exagera para mover el medio).
+
+- «Falacia del jugador» (10-12): fuentes Tversky y Kahneman (1971), Croson y Sundali (2005) y Gilovich, Vallone y Tversky (1985) revisadas sin búsqueda web; confirmar volumen y páginas en línea. Cuento para peques posible (p. ej. un dado de juego de mesa que «ya tiene que» sacar el seis, sin apuestas). Valorarla en la ruta de adolescentes de «Empieza aquí». Glosario: «independiente» (sucesos que no dependen unos de otros).
+- Listados: «Todas para…» sale una vez arriba cuando todas las fichas son para las mismas edades (10-12). Si alguna falacia pasa a tener otro público, vuelve a salir en cada tarjeta y /falacias/ crecerá ~1 pantalla: vigilar el máximo de 10.
 
 ## P3
 - Historia «Franklin y el fluido invisible» (06-12, ~1.000 palabras, algo más de las 900 de 9-12): confirmar volumen y páginas de Lopez (1993) y Herr (2005) con búsqueda web. Valorarla en la ruta de 9-12 de «Empieza aquí». Si se confirma en el informe de 1784 que Deslon respondió que todos los árboles tienen algo de fluido, es un buen ejemplo de excusa a posteriori para adolescentes.
