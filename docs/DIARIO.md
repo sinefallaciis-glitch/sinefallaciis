@@ -2,6 +2,47 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-10 (jueves) · Falacia del jugador, listados más compactos y John Snow en la ruta de docentes
+
+**Hecho**
+- **Nueva falacia: «Falacia del jugador»** (falacia de Montecarlo, «ya toca»; 9-12, adolescentes y adultos;
+  ~1.250 palabras, 15 de 16 pantallas): creer que, en sucesos al azar que no dependen unos de otros, lo que ha
+  salido antes cambia lo que saldrá ahora. Ejemplos inventados y cotidianos: el cinco del parchís, un sorteo de
+  plazas de campamento (con el matiz de leer las bases por si dan prioridad) y un aviso sobrio para adultos sobre
+  apuestas y lotería (prohibidas a menores; sin cifras ni nada que las haga atractivas; «si alguien cercano no
+  puede dejar de jugar, hay ayuda»). Explica por qué «a la larga se iguala» no significa que el azar compense:
+  las rachas se diluyen. Caja de matices: cuando las cosas sí dependen unas de otras (caramelos sin devolver a la
+  bolsa) «ya toca» puede ser razonable; la «mano caliente» con su debate científico abierto; y sospechar de un
+  dado que sale demasiado no es caer en la falacia. Reto de 5 casos (dos razonan bien) y actividad de 20 tiradas
+  de moneda sin apostar nada. Caso nuevo en /practica/tanda-3/ («La flecha de los temas»). La enlaza la falacia
+  del francotirador. Falacias 22 → 23.
+  Rigor: VISTO BUENO con correcciones (Montecarlo es un barrio de Mónaco y el nombre viene de su casino; el caso 1
+  no se sostenía sin decir que había salido cruz; sin búsqueda web: volumen y páginas de Tversky y Kahneman 1971,
+  Croson y Sundali 2005 y Gilovich et al. 1985, por confirmar en línea). Lector escéptico: apta con cambios (la
+  actividad podía «demostrar» la falacia con pocas tiradas; fuera el caso de los bebés y el sexo de los hijos, por
+  delicado; galletas «para compartir en el recreo»; tono más suave en «Cómo responder»; el caso de práctica era
+  demasiado fácil y ahora tiene la falacia del francotirador como opción tentadora). Pedagógico: apta (dos frases
+  más claras).
+- **Mejora de la web: listados más compactos en el móvil.** Cuando todas las fichas de una sección son para las
+  mismas edades (falacias e historias), «Todas para: 9-12 · Adolescentes · Adultos» sale una vez arriba en lugar
+  de repetirse en cada tarjeta. /falacias/ estaba en 9,9 de 10 pantallas y la ficha nueva lo habría pasado; ahora,
+  con 23 falacias, ocupa 8,9 y hay sitio para unas cuantas más. En cuentos, sesgos y recursos (edades distintas)
+  todo sigue igual y el filtro por edad funciona.
+- **Arreglo pequeño: «John Snow y la fuente de Broad Street» en la ruta de docentes de «Empieza aquí»** (tenía
+  5 paradas; estaba en el backlog): una historia real para enseñar a comparar grupos.
+- QA: compilación, 0 enlaces rotos (~350 revisados), capturas en móvil y escritorio sin problemas, Lighthouse 100
+  en listados y 99-100/100/96/100 en fichas (el 96 es el formulario de lectores bloqueado en local).
+- Sin *issues* ni PRs abiertas. Esta rama parte de `main`. Sin búsqueda web ni acceso a sinefallaciis.com desde esta
+  sesión. Sin cuento: el de esta semana fue el del 07-12.
+
+**KPIs antes → después**
+- Fichas 58 → 59 · falacias 22 → 23 · huérfanas 0 · enlaces rotos 0 · demasiado largas en móvil 0 ✅.
+- /falacias/ 9,9 → 8,9 pantallas (máx. 10) ✅.
+- Falacias y sesgos con cuento 43 % → 42 % ⚠️ (la falacia nueva aún no tiene cuento; el próximo, desde el 14-12).
+- Falacias con caso de práctica 100 % ✅.
+
+**Siguiente**: desde el 14-12, un cuento de una idea sin cuento. Sexta historia cuando haya búsqueda web.
+
 ## 2026-12-09 (miércoles, 2.ª revisión, lanzada a mano) · Falso término medio, cuentos por idea y «Retrospectivo» en el glosario
 
 **Hecho**
