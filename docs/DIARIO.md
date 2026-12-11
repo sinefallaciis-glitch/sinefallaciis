@@ -2,6 +2,45 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-11 (viernes) · Sesgo de grupo, chuleta de falacias en una hoja y «Sucesos independientes» en el glosario
+
+**Hecho**
+- **Nuevo sesgo: «Sesgo de grupo»** (favoritismo endogrupal, «los nuestros primero»; 9-12, adolescentes y adultos;
+  ~1.320 palabras, 15,5 de 16 pantallas): valoramos mejor, creemos más y tratamos mejor a quienes sentimos de
+  nuestro grupo, aunque el grupo se haya formado por algo sin importancia. Ejemplos inventados y cotidianos (murales
+  de 5.º A y 5.º B, dos cabañas de campamento que se saltan la misma prueba, el penalti según la camiseta, dos
+  equipos de un trabajo, un audio del grupo de la familia). Experimentos de «grupo mínimo» de Tajfel (Bristol,
+  Klee y Kandinsky, reparto al azar). Caja de matices: pertenecer a un grupo no es malo; el sesgo es más favorecer
+  a los nuestros que perjudicar a los otros (Brewer, 1999); diferencia con el efecto halo; generalización
+  apresurada; efecto oveja negra. Actividad «murales sin nombre» pensada para que nadie quede señalado ni sea un
+  concurso. Caso nuevo en /practica/sesgos/ («El plan de la excursión»). La enlazan el efecto halo y el sesgo de
+  confirmación. Sesgos 8 → 9. Sin colectivos reales ni el experimento de la cueva de los ladrones (enfrentamiento).
+  Rigor (sin búsqueda web): VISTO BUENO con correcciones (los chicos sí se conocían, pero trabajaban a solas; sabían
+  el grupo de cada número; también intentaban ser justos; frases tajantes suavizadas). Lector escéptico: apta con
+  cambios (el ejemplo del campamento acusaba sin base; en el caso, Irene no podía desconocer el cartel de su clase
+  → estuvo con gripe; la actividad podía señalar a un niño; penalti más realista; matiz de que fiarse de quien sabe
+  es razonable). Pedagógico: apta con cambios (actividad con el mismo número de trabajos por grupo y sin premio;
+  «cubículo» → «espacio separado»; «murales a ciegas» → «sin nombre», porque activaba el término «A ciegas» del
+  glosario).
+- **Mejora de la web: la chuleta de falacias vuelve a caber en una hoja A4.** Con 23 falacias ya ocupaba dos. Al
+  imprimir, de los «otros nombres» de cada falacia sale solo el primero (en pantalla siguen los tres). Queda sitio
+  para ~2 falacias más; la de sesgos (9) sigue en una hoja.
+- **Arreglo pequeño: «Sucesos independientes» en el glosario** (estaba en el backlog, para la falacia del jugador),
+  enlazado desde esa ficha. Al hacerlo salió un fallo: los términos de varias palabras no se reconocían si el texto
+  los partía en dos líneas o llevaban un enlace en medio. Arreglado: ahora salen también «Muestra» en
+  generalización apresurada y superviviente, y «Fuente» en disponibilidad (todas bien usadas).
+- QA: compilación, 0 enlaces rotos, 0 huérfanas, Lighthouse 99-100/100/96/100 en fichas (el 96 es el formulario de
+  lectores bloqueado en local) y 100 en listados; capturas en móvil revisadas.
+- Sin *issues* ni PRs abiertas. Sin búsqueda web ni acceso a sinefallaciis.com desde esta sesión. Sin cuento: el
+  de esta semana fue el del 07-12.
+
+**KPIs antes → después**
+- Fichas 59 → 60 · sesgos 8 → 9 · huérfanas 0 · enlaces rotos 0 · demasiado largas en móvil 0 ✅.
+- Sesgos con caso de práctica 100 % → 100 % ✅ · chuleta de falacias 2 → 1 hoja ✅ · glosario 17,6 → 18,2 pantallas (máx. 20).
+- Falacias y sesgos con cuento 42 % → 41 % ⚠️ (el sesgo nuevo aún no tiene cuento; el próximo, desde el 14-12).
+
+**Siguiente**: desde el 14-12, un cuento de una idea sin cuento. Sexta historia cuando haya búsqueda web.
+
 ## 2026-12-10 (jueves) · Falacia del jugador, listados más compactos y John Snow en la ruta de docentes
 
 **Hecho**

@@ -95,7 +95,7 @@ Y si eres tú quien piensa «ya me toca», recuerda: la mala racha **no te da pu
 - **Cuando lo de antes cambia lo que queda.** Si en una bolsa hay diez caramelos, cinco de fresa y
   cinco de limón, y sacas cuatro de limón **sin devolverlos**, ahora quedan más de fresa. Que salga
   uno de fresa sí se ha vuelto más probable. Pasa lo mismo con las cartas que ya han salido de una
-  baraja. Aquí las cosas no son independientes: la bolsa sí «recuerda», porque ha cambiado.
+  baraja. Aquí las cosas no son [independientes](/glosario/#sucesos-independientes): la bolsa sí «recuerda», porque ha cambiado.
 - **Su prima al revés: la «mano caliente».** Es pensar «está en racha, seguirá acertando». En 1985,
   Thomas Gilovich, Robert Vallone y Amos Tversky estudiaron los tiros a canasta y concluyeron que esas
   rachas se explicaban por el azar. Pero estudios posteriores han revisado sus cálculos, y hoy los

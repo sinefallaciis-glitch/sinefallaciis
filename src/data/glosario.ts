@@ -279,6 +279,13 @@ export const terminos: Termino[] = [
     ejemplo: 'Si crees que tu equipo es el mejor, te fijas más en sus victorias y te olvidas de sus derrotas.',
     mas: ['sesgos/sesgo-de-confirmacion', 'sesgos/efecto-anclaje', 'sesgos/sesgo-de-disponibilidad', 'libros/pensar-rapido-pensar-despacio'],
   },
+  {
+    id: 'sucesos-independientes',
+    termino: 'Sucesos independientes',
+    definicion: 'Dos cosas que pasan al azar son independientes cuando lo que sale en una no cambia las posibilidades de la otra. La moneda o el dado no «recuerdan» lo que salió antes.',
+    ejemplo: 'Si una moneda ha salido cara tres veces seguidas, en la siguiente tirada sigue teniendo las mismas posibilidades de salir cara que de salir cruz.',
+    mas: ['falacias/falacia-del-jugador', 'falacias/falacia-del-francotirador'],
+  },
 ];
 
 // Formas concretas para los términos ambiguos o compuestos (ver la explicación de arriba).
@@ -298,6 +305,8 @@ const formasEspeciales: Record<string, string[]> = {
   'experimento-natural': ['experimento natural', 'experimentos naturales'],
   'coste-hundido': ['coste hundido', 'costes hundidos'],
   'a-ciegas': ['a ciegas', 'doble ciego'],
+  // «Independiente» sola también es una persona o una fuente independiente: solo cuentan las formas del azar.
+  'sucesos-independientes': ['sucesos independientes', 'suceso independiente', 'son independientes', 'no son independientes'],
   // «Brote» sola también es el de una planta: solo se reconocen formas que hablan de enfermedades
   // o de un brote ya mencionado («el brote», «del brote»).
   brote: ['brote de cólera', 'brotes de cólera', 'brote de una enfermedad', 'brotes de enfermedades', 'el brote', 'del brote'],
@@ -316,9 +325,15 @@ function formasDe(t: Termino): string[] {
 
 const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// Texto legible de una ficha: sin HTML, sin direcciones de enlaces ni marcas de Markdown.
+// Texto legible de una ficha: sin HTML, sin direcciones de enlaces ni marcas de Markdown. Los espacios y
+// saltos de línea seguidos se juntan en uno, para que un término de varias palabras se reconozca aunque
+// el Markdown lo parta en dos líneas o lleve un enlace en medio («no son [independientes](…)»).
 const limpiar = (t: string) =>
-  t.replace(/<[^>]+>/g, ' ').replace(/\]\([^)]*\)/g, ']').replace(/[#>*_~`\[\]|]/g, ' ');
+  t
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\]\([^)]*\)/g, ']')
+    .replace(/[#>*_~`\[\]|]/g, ' ')
+    .replace(/\s+/g, ' ');
 
 /**
  * Términos del glosario que aparecen en un texto, en el orden en que salen por primera vez.

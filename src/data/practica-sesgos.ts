@@ -90,4 +90,15 @@ export const casosSesgos: CasoPractica[] = [
     explicacion:
       'Saber cómo ha acabado hace que el padre de Sergio vea el cierre como evidente y se olvide de que en marzo le parecía un acierto. Con lo que se sabía entonces, la tienda podía salir bien o mal; puede haber cerrado por la competencia de las pantallas, por el alquiler o por otra cosa. Una buena pregunta es: «¿Qué pensaba yo antes de saber el final?». No es coste hundido: nadie sigue con nada por lo ya gastado; lo que cambia es cómo se recuerda lo que parecía probable.',
   },
+  {
+    id: 'el-plan-de-la-excursion',
+    caso:
+      'Para la excursión de fin de curso, cada clase de 3.º cuelga en el pasillo un cartel sin firmar con su plan, y luego vota todo el curso. ' +
+      'Irene estuvo con gripe la semana en que su clase preparó el cartel. Lee el de ir a un parque de aventuras y dice: «Qué plan más visto». ' +
+      'Por la tarde se entera de que ese cartel es el de su clase, 3.º C. Al día siguiente lo relee y ya le parece otro: «Es el más divertido con diferencia. ¿Cómo no lo vi ayer?».',
+    opciones: ['efecto-halo', 'sesgo-de-grupo', 'sesgo-del-superviviente'],
+    correcta: 'sesgo-de-grupo',
+    explicacion:
+      'El plan es exactamente el mismo; lo único que ha cambiado es saber que es de «los suyos». Irene podría hacer lo que hizo sin querer el primer día: leer los carteles sin mirar de quién son y votar el que mejor le parezca por lo que propone (precio, distancia, qué se hace allí). No es efecto halo: no hay ninguna cualidad de una persona que tiña las demás; lo que pesa es a qué grupo pertenece el plan.',
+  },
 ];
