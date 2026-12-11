@@ -22,7 +22,7 @@ const falacias = await fichasDe('falacias');
     </p>
     <p class="imprimir no-imprimir" data-imprimir hidden>
       <button type="button" class="boton-secundario">Imprimir la chuleta</button>
-      <span class="meta">Cabe en una o dos hojas.</span>
+      <span class="meta">Cabe en una hoja.</span>
     </p>
 
     <ol class="chuleta-lista">
@@ -34,7 +34,9 @@ const falacias = await fichasDe('falacias');
           <li>
             <h2><a href={`/falacias/${f.id}/`}>{d.titulo}</a></h2>
             <p>{d.resumen}</p>
-            {otros.length > 0 && <p class="chuleta-otros">También: {otros.map((o) => `«${o}»`).join(' · ')}</p>}
+            {otros.length > 0 && (
+              <p class="chuleta-otros">También: {otros.map((o, i) => <span>{i > 0 ? ' · ' : ''}«{o}»</span>)}</p>
+            )}
           </li>
         );
       })}
@@ -75,7 +77,8 @@ const falacias = await fichasDe('falacias');
   .chuleta-pie { font-family: var(--sans); font-size: 0.85rem; color: var(--tinta-suave); }
 
   @media print {
-    /* Objetivo: una sola hoja A4 a dos columnas con ~17-20 falacias; si crecen mucho, pasa a dos hojas. */
+    /* Objetivo: una sola hoja A4 a dos columnas. Al imprimir, de los otros nombres solo sale el primero
+       (con 23 falacias y los tres nombres ya hacían falta dos hojas; así queda sitio para unas 6 más). */
     @page { size: A4; margin: 1cm; }
     .chuleta h1 { font-size: 16pt; margin: 0 0 0.1rem; }
     .chuleta-intro { font-size: 9.5pt; line-height: 1.3; margin: 0 0 0.3rem; max-width: none; }
@@ -84,6 +87,7 @@ const falacias = await fichasDe('falacias');
     .chuleta-lista h2 { font-size: 10.5pt; line-height: 1.2; margin: 0; }
     .chuleta-lista p { font-size: 9pt; line-height: 1.25; }
     .chuleta-lista .chuleta-otros { font-size: 8pt; margin-top: 0.05rem; }
+    .chuleta-lista .chuleta-otros span + span { display: none; }
     .chuleta-lista a { color: inherit; text-decoration: none; }
     .chuleta-preguntas { font-size: 9.5pt; line-height: 1.3; break-inside: avoid; padding: 0.3rem 0.7rem; margin: 0.3rem 0; }
     .chuleta-preguntas ol { margin: 0.1rem 0 0; }

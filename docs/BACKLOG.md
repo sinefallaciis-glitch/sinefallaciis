@@ -26,7 +26,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, grupo de comparación) cuando tenga sitio (ver P1). «A ciegas» y «placebo», hechos el 06-12: vigilar que «a ciegas» en sentido figurado no active el recuadro.
-- Más sesgos (ya hay 8, fase 1 cumplida): efecto Dunning-Kruger (con sus matices, mejor con búsqueda web para el rigor), sesgo de grupo (endogrupo).
+- Más sesgos (hay 9): efecto Dunning-Kruger (con sus matices, mejor con búsqueda web para el rigor).
 - Recuadro «Palabras de esta ficha»: ya prioriza términos específicos, pero muchas falacias solo tienen «Falacia» y «Argumento». Añadir al glosario términos que sí salen en sus textos (premisa, presunción de inocencia, refutar…).
 - Glosario: las formas «el brote»/«del brote» saltarían también con el brote de una planta; vigilar si alguna ficha lo usa así.
 - Historia de John Snow (~950 palabras) supera un poco las 900 de la guía para 9-12: si se lee poco en esa edad, recortar «Qué pasó después».
@@ -50,7 +50,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuento «El lagarto Gil» (~550 palabras): si se usa en clase, valorar una versión de la actividad «¿Me lo enseñas?» imprimible.
 - Rutas de «Empieza aquí»: si crecen más, valorar mostrar 4-5 paradas y un «ver más».
 
-- Chuletas de falacias y de sesgos (/falacias/chuleta/, /sesgos/chuleta/ desde el 06-12): medir si se visitan; si gustan, una versión para 9-12 con lenguaje más sencillo. La de sesgos cabe en 1 A4 con casi media hoja libre (sitio para ~6 sesgos más). Al publicar un sesgo nuevo, rellenar su campo `pregunta`. Hoy cabe en 1 hoja A4 con un 20 % libre: al pasar de ~22 falacias ocupará 2.
+- Chuletas de falacias y de sesgos (/falacias/chuleta/, /sesgos/chuleta/ desde el 06-12): medir si se visitan; si gustan, una versión para 9-12 con lenguaje más sencillo. La de sesgos cabe en 1 A4 con casi media hoja libre (sitio para ~6 sesgos más). Al publicar un sesgo nuevo, rellenar su campo `pregunta`. La de falacias (23) cabe en 1 hoja desde el 11-12 porque al imprimir solo sale el primero de los «otros nombres»; queda sitio para ~2 más. Si vuelve a pasar a 2 hojas, quitar también ese nombre al imprimir (deja sitio para ~6) o aceptar 2 hojas.
 - «Falacia de la falacia» (~1.300 palabras) es larga para 9-12: si se lee poco en esa edad, quitar uno de los cinco ejemplos. Valorarla en la ruta de adolescentes de «Empieza aquí».
 
 - Ejercicio «¿Qué falacia es?» (/practica/): medir si se visita; si gusta, segunda tanda con más casos y otra de sesgos. Al publicar una falacia nueva, valorar añadir un caso.
@@ -92,8 +92,11 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 - «Falso término medio» (09-12, 2.ª revisión): fuente Bennett (2012, entrada «Argument to Moderation») revisada sin búsqueda web; confirmarla y, si se puede, añadir una segunda fuente. Valorarla en la ruta de adultos de «Empieza aquí» (negociaciones, «la verdad está en el medio»). Cuento para peques posible (p. ej. dos amigos discuten cuántos patos hay en el estanque y alguien dice «pues la mitad», cuando basta con contarlos). Caso de práctica «La edad del castillo»: si se hace otra tanda, uno más sutil (alguien que exagera para mover el medio).
 
-- «Falacia del jugador» (10-12): fuentes Tversky y Kahneman (1971), Croson y Sundali (2005) y Gilovich, Vallone y Tversky (1985) revisadas sin búsqueda web; confirmar volumen y páginas en línea. Cuento para peques posible (p. ej. un dado de juego de mesa que «ya tiene que» sacar el seis, sin apuestas). Valorarla en la ruta de adolescentes de «Empieza aquí». Glosario: «independiente» (sucesos que no dependen unos de otros).
+- «Falacia del jugador» (10-12): fuentes Tversky y Kahneman (1971), Croson y Sundali (2005) y Gilovich, Vallone y Tversky (1985) revisadas sin búsqueda web; confirmar volumen y páginas en línea. Cuento para peques posible (p. ej. un dado de juego de mesa que «ya tiene que» sacar el seis, sin apuestas). Valorarla en la ruta de adolescentes de «Empieza aquí».
 - Listados: «Todas para…» sale una vez arriba cuando todas las fichas son para las mismas edades (10-12). Si alguna falacia pasa a tener otro público, vuelve a salir en cada tarjeta y /falacias/ crecerá ~1 pantalla: vigilar el máximo de 10.
+
+- «Sesgo de grupo» (11-12): fuentes Tajfel (1970), Tajfel et al. (1971), Brewer (1999) y Marques et al. (1988) revisadas sin búsqueda web; confirmar páginas de Tajfel 1970 y el reparto al azar del estudio Klee/Kandinsky. 15,5 de 16 pantallas: no alargarla. Cuento para peques posible (p. ej. dos equipos de colores en el recreo que ven «mejor» la torre propia hasta que se tapan los colores, sin enfrentamiento). Valorarla en la ruta de adolescentes de «Empieza aquí» (bandos en redes, fans). Glosario: «endogrupo».
+- Glosario: desde el 11-12 reconoce términos de varias palabras aunque el texto los parta en dos líneas. Revisar si algún término compuesto aparece ahora donde no toca.
 
 ## P3
 - Historia «Franklin y el fluido invisible» (06-12, ~1.000 palabras, algo más de las 900 de 9-12): confirmar volumen y páginas de Lopez (1993) y Herr (2005) con búsqueda web. Valorarla en la ruta de 9-12 de «Empieza aquí». Si se confirma en el informe de 1784 que Deslon respondió que todos los árboles tienen algo de fluido, es un buen ejemplo de excusa a posteriori para adolescentes.

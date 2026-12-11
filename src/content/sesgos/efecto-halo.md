@@ -109,7 +109,8 @@ nuevo, puede que la marca le pague.
 solo rasgo que no nos gusta lo estropea todo. Alguien es tímido, viste de forma distinta o nos cayó mal el
 primer día, y ya pensamos que hará mal todo lo demás. Es igual de injusto. Y si rechazamos lo que dice una
 persona por algo que no tiene que ver con su argumento, caemos en un
-[ataque personal](/falacias/ad-hominem/).
+[ataque personal](/falacias/ad-hominem/). Si lo que tiñe el juicio no es una cualidad, sino que la persona
+sea «de los nuestros», es el [sesgo de grupo](/sesgos/sesgo-de-grupo/).
 
 Además, una buena impresión **no siempre es un error**. A veces dos rasgos sí van juntos. Una compañera que
 estudia mucho para Mates probablemente también se prepara bien otras asignaturas. Una marca que lleva años
