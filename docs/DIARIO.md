@@ -2,6 +2,44 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-12 (sábado) · Equívoco, buscador por edades y «Endogrupo» en el glosario
+
+**Hecho**
+- **Nueva falacia: «Equívoco»** (falacia de equivocación o de ambigüedad; 9-12, adolescentes y adultos;
+  ~1.300 palabras, 14,9 de 16 pantallas): usar una palabra con un sentido al principio del razonamiento y con
+  otro al final. Ejemplos inventados y cotidianos: el ratón (animal / del ordenador), «recoge tu cuarto»
+  (ordenar / meterlo todo debajo de la cama), un juego «gratis» con gemas de pago, patatas *light* (que en la UE
+  significa al menos un 30 % menos que un producto parecido, no «poco») y «es solo una teoría». Caja de matices:
+  los chistes no son falacia, diferencia con la anfibología, cuándo se junta con el hombre de paja, la letra
+  pequeña que engaña sin cambiar de sentido («hasta un 50 %»), y la falacia de la falacia. Reto de 5 casos (dos
+  razonan bien) y actividad con palabras de anuncios. Caso nuevo en /practica/tanda-3/ («La mente abierta»). La
+  enlaza el hombre de paja. Falacias 23 → 24; la chuleta sigue cabiendo en 1 hoja.
+  Rigor (sin búsqueda web): VISTO BUENO con correcciones (cita de Aristóteles, *Refutaciones sofísticas* cap. 4,
+  solo con su inicio 165b23; en el juego «para seguir rápido» → «para seguir jugando», porque si no Leo tenía
+  razón). Lector escéptico: apta con cambios (el caso «tema libre» era un cambio de alcance, no de sentido →
+  «Entrada libre» del museo; la caja destripaba un caso del reto; fuera «natural», que no era equívoco;
+  «corazonada» → «suposición»; Sergio, el de los 2.000 «amigos», con 16 años). Pedagógico: apta con cambios
+  («haz la prueba de la sustitución» activaba «Prueba» del glosario con otro sentido: reescrito).
+- **Mejora de la web: el buscador filtra por edades.** Debajo de la caja hay botones «¿Para quién?» (Todas ·
+  Peques · 9-12 · Adolescentes · Adultos · Docentes), como en los listados. Se recuerdan en la dirección
+  (/buscar/?q=anuncio&para=9-12), así que se puede enlazar una búsqueda para una edad. Si no hay nada para esa
+  edad pero sí para otras, lo dice. Probado en móvil, escritorio y con teclado.
+- **Arreglo pequeño: «Endogrupo» en el glosario** (estaba en el backlog), con ejemplo del campamento; sale en el
+  recuadro de palabras del sesgo de grupo.
+- QA: compilación, 0 enlaces rotos, 0 huérfanas, Lighthouse 100 en listados, buscador y glosario y
+  100/100/96/100 en fichas (el 96 es el formulario de lectores bloqueado en local).
+- Sin *issues* ni PRs abiertas. Sin búsqueda web ni acceso a sinefallaciis.com desde esta sesión. Sin cuento: el
+  de esta semana fue el del 07-12.
+
+**KPIs antes → después**
+- Fichas 60 → 61 · falacias 23 → 24 · huérfanas 0 · enlaces rotos 0 · demasiado largas en móvil 0 ✅.
+- Falacias con caso de práctica 100 % → 100 % ✅ · /falacias/ 8,9 → 9,3 pantallas (máx. 10) · glosario 18,2 → 18,6 (máx. 20).
+- Falacias y sesgos con cuento 41 % → 39 % ⚠️ (el equívoco aún no tiene cuento; el próximo, desde el 14-12).
+- Visitas últimos 7 días: 0 (datos del 11-12).
+
+**Siguiente**: desde el 14-12, un cuento de una idea sin cuento. /falacias/ ya está en 9,3 de 10 pantallas: antes
+de la próxima falacia, compactar el listado.
+
 ## 2026-12-11 (viernes) · Sesgo de grupo, chuleta de falacias en una hoja y «Sucesos independientes» en el glosario
 
 **Hecho**

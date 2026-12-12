@@ -1,9 +1,14 @@
 ---
 // Buscador sencillo: busca en títulos, resúmenes, etiquetas y texto de todas las fichas.
 // Funciona en el navegador con el índice /buscar.json; no usa servicios externos ni guarda nada.
-// Acepta /buscar/?q=palabra para enlazar una búsqueda o usar el formulario de la portada.
+// Acepta /buscar/?q=palabra para enlazar una búsqueda o usar el formulario de la portada, y
+// &para=9-12 (o peques, adolescentes, adultos, docentes) para buscar solo en las fichas de un público.
 import Base from '../layouts/Base.astro';
-import { publicos } from '../data/secciones';
+import { publicos, paginasPublico } from '../data/secciones';
+
+// Botones «¿Para quién?»: nombres cortos, como en los listados de cada sección.
+const corto: Record<string, string> = { ninos: 'Peques', mayores: '9-12', jovenes: 'Adolescentes', adultos: 'Adultos', educadores: 'Docentes' };
+const slugs = Object.fromEntries(Object.entries(paginasPublico).map(([id, p]) => [p.slug, id]));
 ---
 
 <Base titulo="Buscar" descripcion="Busca entre todas las fichas de Sine Fallaciis: falacias, sesgos, historias, libros, cuentos y recursos.">
@@ -16,6 +21,15 @@ import { publicos } from '../data/secciones';
         <button class="boton" type="submit">Buscar</button>
       </div>
     </form>
+    <div class="filtro-edad" data-filtro hidden>
+      <p class="filtro-titulo" id="filtro-titulo">¿Para quién?</p>
+      <div class="filtro-botones" role="group" aria-labelledby="filtro-titulo">
+        <button type="button" data-para="" aria-pressed="true">Todas</button>
+        {Object.entries(corto).map(([id, nombre]) => (
+          <button type="button" data-para={paginasPublico[id as keyof typeof paginasPublico].slug} aria-pressed="false">{nombre}</button>
+        ))}
+      </div>
+    </div>
     <p id="estado" class="meta" role="status" aria-live="polite"></p>
     <ul id="resultados" class="rejilla"></ul>
     <noscript><p>El buscador necesita JavaScript. Puedes explorar las fichas desde el menú o desde <a href="/empieza/">Empieza aquí</a>.</p></noscript>
@@ -23,10 +37,13 @@ import { publicos } from '../data/secciones';
   </article>
 </Base>
 
-<script is:inline define:vars={{ publicos }}>
+<script is:inline define:vars={{ publicos, slugs }}>
   const campo = document.getElementById('q');
   const estado = document.getElementById('estado');
   const lista = document.getElementById('resultados');
+  const filtro = document.querySelector('[data-filtro]');
+  const botones = Array.from(filtro.querySelectorAll('button[data-para]'));
+  let para = ''; // slug del público elegido ('' = todas)
   let indice = null;
 
   // Minúsculas y sin tildes: «Lógica» y «logica» se buscan igual
@@ -98,7 +115,7 @@ import { publicos } from '../data/secciones';
     return total;
   }
 
-  function pintar(encontradas, consulta) {
+  function pintar(encontradas, consulta, total = encontradas.length) {
     lista.replaceChildren();
     for (const f of encontradas) {
       const li = document.createElement('li');
@@ -117,10 +134,13 @@ import { publicos } from '../data/secciones';
       lista.append(li);
     }
     const n = encontradas.length;
+    const paraQuien = para ? ` para ${publicos[slugs[para]].toLowerCase()}` : '';
     estado.textContent = consulta
       ? n === 0
-        ? `No hay fichas con «${consulta}». Prueba con otra palabra.`
-        : `${n} ${n === 1 ? 'ficha encontrada' : 'fichas encontradas'} con «${consulta}».`
+        ? total > 0
+          ? `No hay fichas${paraQuien} con «${consulta}», pero hay ${total} para ${para === 'docentes' ? 'otros lectores' : 'otras edades'}: pulsa «Todas» para verlas.`
+          : `No hay fichas con «${consulta}». Prueba con otra palabra.`
+        : `${n} ${n === 1 ? 'ficha encontrada' : 'fichas encontradas'}${paraQuien} con «${consulta}».`
       : '';
   }
 
@@ -136,30 +156,48 @@ import { publicos } from '../data/secciones';
     }
     try {
       const fichas = await cargar();
-      const encontradas = fichas
+      const todas = fichas
         .map((f) => ({ f, pts: puntuar(f, palabras) }))
         .filter((x) => x.pts > 0)
         .sort((a, b) => b.pts - a.pts)
         .map((x) => x.f);
-      pintar(encontradas, consulta);
+      const encontradas = para ? todas.filter((f) => (f.p || []).includes(slugs[para])) : todas;
+      pintar(encontradas, consulta, todas.length);
     } catch {
       estado.textContent = 'No se ha podido cargar el buscador. Inténtalo de nuevo en un momento.';
     }
   }
 
+  // Guarda la búsqueda y el público en la dirección, para poder enlazarla o volver a ella
+  function guardar() {
+    const url = new URL(location.href);
+    campo.value.trim() ? url.searchParams.set('q', campo.value.trim()) : url.searchParams.delete('q');
+    para ? url.searchParams.set('para', para) : url.searchParams.delete('para');
+    history.replaceState(null, '', url);
+  }
+
+  function elegir(slug) {
+    para = slugs[slug] ? slug : '';
+    for (const b of botones) b.setAttribute('aria-pressed', String(b.dataset.para === para));
+  }
+
   let espera;
   campo.addEventListener('input', () => {
     clearTimeout(espera);
-    espera = setTimeout(() => {
-      buscar();
-      const url = new URL(location.href);
-      campo.value.trim() ? url.searchParams.set('q', campo.value.trim()) : url.searchParams.delete('q');
-      history.replaceState(null, '', url);
-    }, 200);
+    espera = setTimeout(() => { buscar(); guardar(); }, 200);
   });
   campo.form.addEventListener('submit', (e) => { e.preventDefault(); buscar(); });
+  botones.forEach((b) => b.addEventListener('click', () => {
+    elegir(b.dataset.para || '');
+    guardar();
+    if (campo.value.trim()) buscar();
+    else estado.textContent = para ? `Ahora escribe una palabra: buscaremos solo en las fichas para ${publicos[slugs[para]].toLowerCase()}.` : '';
+  }));
+  filtro.hidden = false;
 
-  const inicial = new URLSearchParams(location.search).get('q');
+  const params = new URLSearchParams(location.search);
+  elegir(params.get('para') || '');
+  const inicial = params.get('q');
   if (inicial) { campo.value = inicial; buscar(); }
 </script>
 

@@ -102,7 +102,8 @@ mejor versión**. Si aun así no te convence, tu crítica será mucho más fuert
 - **Resumir es necesario.** Un resumen es justo si la otra persona lo reconoce como suyo.
 - **A veces sí se dijo algo extremo.** Si alguien dice «los deberes deberían prohibirse siempre», responder
   a eso no es deformarlo. Lo injusto es tratarlo como la opinión de todo el que quiere menos deberes.
-- **Malentender no es hacer trampa.** A veces entendemos mal sin querer, y se arregla preguntando. Es
+- **Malentender no es hacer trampa.** A veces entendemos mal sin querer, y se arregla preguntando. Pasa
+  mucho cuando una palabra tiene dos sentidos: mira el [equívoco](/falacias/equivoco/). Es
   [falacia](/glosario/#falacia) cuando alguien sigue atacando el muñeco después de la aclaración.
 - **«¡Eso es un hombre de paja!» no es un comodín.** Si tu idea, bien entendida, lleva a una
   consecuencia que no te gusta, señalarla no es deformarte, siempre que se siga de verdad. Si se

@@ -134,6 +134,13 @@ export const terminos: Termino[] = [
     mas: ['sesgos/efecto-de-encuadre', 'falacias/apelacion-a-la-emocion'],
   },
   {
+    id: 'endogrupo',
+    termino: 'Endogrupo',
+    definicion: 'El grupo al que sentimos que pertenecemos: «los nuestros». Puede ser la clase, el equipo, el barrio o los fans de algo. A los demás grupos se les llama exogrupos.',
+    ejemplo: 'En un campamento te toca la cabaña azul por sorteo. Al día siguiente ya dices «los azules» como si fuera tu equipo de siempre: es tu endogrupo, aunque se haya formado por casualidad.',
+    mas: ['sesgos/sesgo-de-grupo', 'sesgos/efecto-halo'],
+  },
+  {
     id: 'equilibrio-falso',
     termino: 'Equilibrio falso',
     definicion: 'Dar el mismo espacio o el mismo tiempo a dos posturas como si tuvieran el mismo apoyo, cuando una tiene muchas más pruebas que la otra. Parece justo, pero hace creer que los que saben del tema están divididos, cuando no lo están.',
@@ -307,6 +314,7 @@ const formasEspeciales: Record<string, string[]> = {
   'a-ciegas': ['a ciegas', 'doble ciego'],
   // «Independiente» sola también es una persona o una fuente independiente: solo cuentan las formas del azar.
   'sucesos-independientes': ['sucesos independientes', 'suceso independiente', 'son independientes', 'no son independientes'],
+  endogrupo: ['endogrupo', 'endogrupos', 'endogrupal', 'endogrupales'],
   // «Brote» sola también es el de una planta: solo se reconocen formas que hablan de enfermedades
   // o de un brote ya mencionado («el brote», «del brote»).
   brote: ['brote de cólera', 'brotes de cólera', 'brote de una enfermedad', 'brotes de enfermedades', 'el brote', 'del brote'],

@@ -9,14 +9,14 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 ## P1
 - **Más historias (hay 5; el KR del trimestre pide 6)**: la talidomida y los ensayos clínicos, la ilusión de los «rayos N» (Blondlot y Wood, 1904) (mejor con búsqueda web para el rigor).
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales (hay 23): *non sequitur*, falacia de ambigüedad (equívoco).
+- Más falacias habituales (hay 24): *non sequitur*. Ojo: /falacias/ ocupa 9,3 de 10 pantallas en el móvil; antes de añadir otra, compactar el listado (p. ej. tarjetas sin etiquetas o en dos columnas estrechas).
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento, desde el 14-12 (ideas sin cuento aún: efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
 - «Sesgo de confirmación» (ampliado) en la futura guía didáctica de 9-12.
 - Valorar «Tu quoque» en la ruta de adolescentes de «Empieza aquí» y «Petición de principio» en alguna.
-- Buscador: hechos sinónimos y búsqueda por público; si se usa, ampliar la lista de sinónimos con lo que busque la gente.
+- Buscador: hechos sinónimos y filtro por público (12-12); si se usa, ampliar la lista de sinónimos con lo que busque la gente. /buscar/?q=… saca 83-87 en rendimiento porque el pie baja al llegar los resultados (ya pasaba antes): reservar altura (p. ej. `min-height` en `.buscador`).
 - Para docentes: material de clase sobre el sesgo del superviviente (actividad «¿quién no aparece en la foto?»).
 - Guía didáctica de 9-12 (08-12, ocho sesiones): al publicar una historia nueva, añadir su apartado; valorar un apartado para las fichas de falacias más usadas en clase y otro para «Sesgo de confirmación», «Pregunta compleja» y «Carga de la prueba». Si algún docente lo pide, versión imprimible de las tarjetas A/B/C y de la plantilla de los aviones.
 - Cuentos largos para 4 años: «La morsa que nunca vino» (~1.080 palabras) y «Los dos tarros» (~940) superan las 600 de la guía de estilo; valorar versión más corta o partir la lectura en dos.
@@ -95,8 +95,14 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «Falacia del jugador» (10-12): fuentes Tversky y Kahneman (1971), Croson y Sundali (2005) y Gilovich, Vallone y Tversky (1985) revisadas sin búsqueda web; confirmar volumen y páginas en línea. Cuento para peques posible (p. ej. un dado de juego de mesa que «ya tiene que» sacar el seis, sin apuestas). Valorarla en la ruta de adolescentes de «Empieza aquí».
 - Listados: «Todas para…» sale una vez arriba cuando todas las fichas son para las mismas edades (10-12). Si alguna falacia pasa a tener otro público, vuelve a salir en cada tarjeta y /falacias/ crecerá ~1 pantalla: vigilar el máximo de 10.
 
-- «Sesgo de grupo» (11-12): fuentes Tajfel (1970), Tajfel et al. (1971), Brewer (1999) y Marques et al. (1988) revisadas sin búsqueda web; confirmar páginas de Tajfel 1970 y el reparto al azar del estudio Klee/Kandinsky. 15,5 de 16 pantallas: no alargarla. Cuento para peques posible (p. ej. dos equipos de colores en el recreo que ven «mejor» la torre propia hasta que se tapan los colores, sin enfrentamiento). Valorarla en la ruta de adolescentes de «Empieza aquí» (bandos en redes, fans). Glosario: «endogrupo».
+- «Sesgo de grupo» (11-12): fuentes Tajfel (1970), Tajfel et al. (1971), Brewer (1999) y Marques et al. (1988) revisadas sin búsqueda web; confirmar páginas de Tajfel 1970 y el reparto al azar del estudio Klee/Kandinsky. 15,5 de 16 pantallas: no alargarla. Cuento para peques posible (p. ej. dos equipos de colores en el recreo que ven «mejor» la torre propia hasta que se tapan los colores, sin enfrentamiento). Valorarla en la ruta de adolescentes de «Empieza aquí» (bandos en redes, fans).
 - Glosario: desde el 11-12 reconoce términos de varias palabras aunque el texto los parta en dos líneas. Revisar si algún término compuesto aparece ahora donde no toca.
+
+- «Equívoco» (12-12): fuentes Aristóteles (*Refutaciones sofísticas*, cap. 4), Damer (2013), Bennett (2012) y
+  Reglamento (CE) 1924/2006 revisadas sin búsqueda web; confirmar en línea. Cuento para peques posible (p. ej.
+  «recoge tu cuarto» y todo debajo de la cama, o «roba una carta»). Valorarla en la ruta de 9-12 o adolescentes
+  de «Empieza aquí» (anuncios, «gratis»). La chuleta de falacias sigue en 1 hoja con 24: queda sitio para ~1 más.
+- Glosario: «ambigüedad»/«anfibología» si más fichas hablan de lenguaje; «exogrupo» se menciona dentro de «Endogrupo».
 
 ## P3
 - Historia «Franklin y el fluido invisible» (06-12, ~1.000 palabras, algo más de las 900 de 9-12): confirmar volumen y páginas de Lopez (1993) y Herr (2005) con búsqueda web. Valorarla en la ruta de 9-12 de «Empieza aquí». Si se confirma en el informe de 1784 que Deslon respondió que todos los árboles tienen algo de fluido, es un buen ejemplo de excusa a posteriori para adolescentes.
