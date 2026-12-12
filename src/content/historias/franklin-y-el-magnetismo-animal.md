@@ -126,6 +126,7 @@ personas. ¿Cambiaría el resultado si quien prueba viera la botella?
 manantial especial». ¿Cuál le sabe mejor? Al acabar, contadle el truco y hablad de por qué pasa.
 
 **Relacionadas:** [Hans, el caballo que sabía contar](/historias/el-caballo-hans/) (también lo
-explicaban las expectativas), [James Lind y los doce marineros](/historias/james-lind-y-el-escorbuto/)
+explicaban las expectativas), [Los rayos N](/historias/los-rayos-n/) (un siglo después, un prisma
+retirado en la oscuridad), [James Lind y los doce marineros](/historias/james-lind-y-el-escorbuto/)
 (otra prueba justa), [causa falsa](/falacias/causa-falsa/), [sesgo de
 confirmación](/sesgos/sesgo-de-confirmacion/) y [apelación a la mayoría](/falacias/apelacion-a-la-mayoria/).

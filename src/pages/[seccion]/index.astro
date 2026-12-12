@@ -97,7 +97,7 @@ const paraTodas = fichas.length > 1 && !filtraAlgo
           <p class="filtro-estado" aria-live="polite" data-estado></p>
         </div>
       )}
-      <ul class="rejilla">
+      <ul class="rejilla rejilla-seccion">
         {fichas.map((f) => (
           <li data-publicos={(f.data.publico as PublicoId[]).map((p) => paginasPublico[p].slug).join(' ')}>
             <a class="tarjeta" href={`/${seccion.id}/${f.id}/`}>

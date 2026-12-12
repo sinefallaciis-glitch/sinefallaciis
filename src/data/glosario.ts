@@ -33,7 +33,7 @@ export const terminos: Termino[] = [
     termino: 'A ciegas',
     definicion: 'Una prueba es «a ciegas» cuando quien la recibe no sabe qué le están dando o haciendo. Así es más difícil que lo que espera cambie el resultado. Si tampoco lo saben quienes la preparan y miden, se llama «doble ciego»: así no pueden dar pistas sin querer.',
     ejemplo: 'Para saber si alguien distingue dos refrescos, se le dan en vasos iguales, en un orden que no conoce. Si quien sirve los vasos tampoco sabe cuál es cuál, es doble ciego.',
-    mas: ['historias/franklin-y-el-magnetismo-animal', 'historias/el-caballo-hans'],
+    mas: ['historias/franklin-y-el-magnetismo-animal', 'historias/el-caballo-hans', 'historias/los-rayos-n'],
   },
   {
     id: 'analogia',

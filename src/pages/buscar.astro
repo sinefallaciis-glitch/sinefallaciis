@@ -41,6 +41,10 @@ const slugs = Object.fromEntries(Object.entries(paginasPublico).map(([id, p]) =>
   const campo = document.getElementById('q');
   const estado = document.getElementById('estado');
   const lista = document.getElementById('resultados');
+  // Si se llega con una búsqueda en la dirección (/buscar/?q=…), se reserva sitio para los resultados mientras
+  // se cargan: así el pie no salta hacia abajo cuando llegan (Lighthouse lo penalizaba: rendimiento 83-87).
+  // El hueco se mantiene aunque lleguen pocos resultados: quitarlo haría subir el pie, que también es un salto.
+  if (new URLSearchParams(location.search).get('q')) lista.style.minHeight = '70vh';
   const filtro = document.querySelector('[data-filtro]');
   const botones = Array.from(filtro.querySelectorAll('button[data-para]'));
   let para = ''; // slug del público elegido ('' = todas)
@@ -212,6 +216,7 @@ const slugs = Object.fromEntries(Object.entries(paginasPublico).map(([id, p]) =>
   .caja-busqueda input:focus { outline: 3px solid var(--acento); outline-offset: 1px; }
   .caja-busqueda .boton { border: 0; cursor: pointer; }
   .buscador .tarjeta h2 { font-size: 1.2rem; }
+  #estado { min-height: 1.5em; } /* una línea reservada: el mensaje no empuja la página al aparecer */
   .buscador .tarjeta p { margin: 0; }
   .buscador .tarjeta .meta { margin: 0 0 0.3rem; font-size: 0.85rem; }
   .buscador .tarjeta h2 { margin: 0 0 0.4rem; }
