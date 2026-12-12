@@ -2,6 +2,41 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-12 (sábado, 2.ª ronda, lanzada a mano) · Los rayos N, listados más cortos en el móvil y buscador sin saltos
+
+**Hecho**
+- **Nueva historia: «Los rayos N, la luz que solo veían algunos»** (9-12, adolescentes y adultos; ~1.000
+  palabras, 12,6 de 16 pantallas). Blondlot anuncia en Nancy (1903) unos rayos que se «ven» como un leve aumento
+  de brillo juzgado a ojo; en 1904 R. W. Wood retira a oscuras el prisma de aluminio y Blondlot sigue dando las
+  mismas medidas. Sin burla ni lectura nacional («no fue cosa de un país ni de ser poco listo»). Actividad en
+  grupos de tres: 6 folios (3 con un punto casi invisible), ronda con pistas y ronda a ciegas con un tercero que
+  baraja sin mirar. Pregunta sobre si fue justo hacerlo sin avisar. La enlazan Hans, Franklin y «A ciegas» del
+  glosario. Historias 5 → 6: **cumple el KR2 del trimestre**.
+  Rigor (sin búsqueda web): VISTO BUENO con correcciones (las medidas las daba Blondlot, no «Blondlot y su
+  ayudante»; en Francia el interés tardó unos años más en apagarse; resumen ≤25 palabras). Lector escéptico:
+  apta con cambios (la actividad de 2 folios no podía mostrar el efecto → 6 folios, distancia en la que se duda,
+  ronda a ciegas de verdad; explicar por qué quitar el prisma demuestra algo; «se lo guardó» → «lo apartó»).
+  Pedagógico: apta con cambios (comparación de la actividad con Wood mal hecha; apuntar el número del folio;
+  «las pruebas a ciegas» activaba «Prueba» del glosario con otro sentido → «los experimentos a ciegas»).
+- **Mejora de la web: listados más cortos en el móvil.** En los listados de sección, en pantallas estrechas, las
+  tarjetas ya no enseñan las etiquetas (no eran enlaces) y tienen menos relleno. /falacias/ 9,3 → 6,8 pantallas
+  y /cuentos/ 8,3 → 6,8: ya caben ~6 falacias más sin pasar de 10. En escritorio no cambia nada. El QA pilló que
+  la primera versión ocultaba también la sección en el buscador, los contadores de la portada y «Sigue pensando»:
+  corregido (solo afecta a los listados de sección).
+- **Arreglo pequeño: el buscador ya no salta al llegar los resultados** (estaba en el backlog). Con /buscar/?q=…
+  se reserva sitio mientras cargan. Saltos medidos (CLS): móvil 0 en todos los casos; escritorio de 0,03-0,25 a
+  0-0,13.
+- QA: compilación, 0 enlaces rotos, 0 huérfanas, Lighthouse 100 en listados y 100/100/96/100 en fichas (el 96 es
+  el formulario de lectores bloqueado en local). Sin *issues* ni PRs abiertas (la #47 de esta mañana ya está
+  publicada). Sin búsqueda web en esta sesión.
+
+**KPIs antes → después**
+- Fichas 61 → 62 · historias 5 → 6 ✅ (KR2) · huérfanas 0 · enlaces rotos 0 · demasiado largas en móvil 0 ✅.
+- Listado más largo en el móvil 9,3 → 8,7 pantallas (ahora /empieza/; /falacias/ 6,8).
+- Falacias y sesgos con cuento 39 % ⚠️ (sin cambio; el próximo cuento, desde el 14-12).
+
+**Siguiente**: el 14-12, cuento de una idea sin cuento. Ya hay sitio en /falacias/ para *non sequitur*.
+
 ## 2026-12-12 (sábado) · Equívoco, buscador por edades y «Endogrupo» en el glosario
 
 **Hecho**

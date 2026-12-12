@@ -7,16 +7,22 @@ Prioridad: **P1** = mueve un KPI en rojo · **P2** = mejora clara · **P3** = id
 Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con *pull request*).
 
 ## P1
-- **Más historias (hay 5; el KR del trimestre pide 6)**: la talidomida y los ensayos clínicos, la ilusión de los «rayos N» (Blondlot y Wood, 1904) (mejor con búsqueda web para el rigor).
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales (hay 24): *non sequitur*. Ojo: /falacias/ ocupa 9,3 de 10 pantallas en el móvil; antes de añadir otra, compactar el listado (p. ej. tarjetas sin etiquetas o en dos columnas estrechas).
+- Más falacias habituales (hay 24): *non sequitur*. /falacias/ ocupa 6,8 de 10 pantallas en el móvil desde el 12-12 (sin etiquetas en las tarjetas): sitio para ~6 más. La chuleta de falacias solo tiene sitio para ~1 más en una hoja.
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento, desde el 14-12 (ideas sin cuento aún: efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
+- **Libros recomendados por Miguel (12-12)**: fichas en /libros/ de *Factfulness* (Hans Rosling, con Ola Rosling
+  y Anna Rosling Rönnlund, 2018; en español, *Factfulness*, Deusto) y *The Art of Thinking Clearly* (Rolf
+  Dobelli, 2013; en español, *El arte de pensar*). Para adultos y docentes; cada una enlazando a las fichas que
+  toca (Factfulness: generalización apresurada, sesgo de disponibilidad, efecto de encuadre; Dobelli: sesgos
+  varios). Rigor: confirmar editoriales y años de las ediciones en español; en la de Dobelli, mencionar con
+  neutralidad que es un repaso breve de muchos sesgos (no un estudio) y comprobar si hay críticas conocidas que
+  convenga citar. Resumir con palabras propias, sin citas largas.
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
 - «Sesgo de confirmación» (ampliado) en la futura guía didáctica de 9-12.
 - Valorar «Tu quoque» en la ruta de adolescentes de «Empieza aquí» y «Petición de principio» en alguna.
-- Buscador: hechos sinónimos y filtro por público (12-12); si se usa, ampliar la lista de sinónimos con lo que busque la gente. /buscar/?q=… saca 83-87 en rendimiento porque el pie baja al llegar los resultados (ya pasaba antes): reservar altura (p. ej. `min-height` en `.buscador`).
+- Buscador: hechos sinónimos y filtro por público (12-12); si se usa, ampliar la lista de sinónimos con lo que busque la gente. Desde el 12-12 se reserva altura (70vh) mientras cargan; en escritorio, «anuncio» aún da un salto pequeño (0,13): mirar si es el filtro por edades al aparecer.
 - Para docentes: material de clase sobre el sesgo del superviviente (actividad «¿quién no aparece en la foto?»).
 - Guía didáctica de 9-12 (08-12, ocho sesiones): al publicar una historia nueva, añadir su apartado; valorar un apartado para las fichas de falacias más usadas en clase y otro para «Sesgo de confirmación», «Pregunta compleja» y «Carga de la prueba». Si algún docente lo pide, versión imprimible de las tarjetas A/B/C y de la plantilla de los aviones.
 - Cuentos largos para 4 años: «La morsa que nunca vino» (~1.080 palabras) y «Los dos tarros» (~940) superan las 600 de la guía de estilo; valorar versión más corta o partir la lectura en dos.
@@ -103,6 +109,14 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   «recoge tu cuarto» y todo debajo de la cama, o «roba una carta»). Valorarla en la ruta de 9-12 o adolescentes
   de «Empieza aquí» (anuncios, «gratis»). La chuleta de falacias sigue en 1 hoja con 24: queda sitio para ~1 más.
 - Glosario: «ambigüedad»/«anfibología» si más fichas hablan de lenguaje; «exogrupo» se menciona dentro de «Endogrupo».
+
+- «Los rayos N» (12-12): fuentes Wood (1904, *Nature* 70) y Klotz (1980, *Scientific American*) revisadas sin
+  búsqueda web; confirmar en línea. Pendiente de confirmar si Wood se guardó el prisma en el bolsillo (relatos
+  posteriores) y el premio de la Academia a Blondlot en 1904 (se dejó fuera). Añadir su apartado a la guía
+  didáctica de 9-12 (actividad de los folios). Valorarla en la ruta de 9-12 de «Empieza aquí». Más historias
+  posibles: la talidomida y los ensayos clínicos.
+- Listados: en el móvil las tarjetas ya no enseñan etiquetas (12-12). Si alguien echa de menos filtrar por
+  etiqueta, valorar hacerlas enlaces a /buscar/?q=… en vez de volver a mostrarlas.
 
 ## P3
 - Historia «Franklin y el fluido invisible» (06-12, ~1.000 palabras, algo más de las 900 de 9-12): confirmar volumen y páginas de Lopez (1993) y Herr (2005) con búsqueda web. Valorarla en la ruta de 9-12 de «Empieza aquí». Si se confirma en el informe de 1784 que Deslon respondió que todos los árboles tienen algo de fluido, es un buen ejemplo de excusa a posteriori para adolescentes.
