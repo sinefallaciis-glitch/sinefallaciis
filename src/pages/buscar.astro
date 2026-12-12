@@ -32,6 +32,8 @@ const slugs = Object.fromEntries(Object.entries(paginasPublico).map(([id, p]) =>
     </div>
     <p id="estado" class="meta" role="status" aria-live="polite"></p>
     <ul id="resultados" class="rejilla"></ul>
+    {/* Sin define:vars para que se quede aquí y no al final: reserva el hueco antes de que se pinte el pie. */}
+    <script is:inline>if (new URLSearchParams(location.search).get('q')) document.getElementById('resultados').style.minHeight = '70vh';</script>
     <noscript><p>El buscador necesita JavaScript. Puedes explorar las fichas desde el menú o desde <a href="/empieza/">Empieza aquí</a>.</p></noscript>
     <p class="meta">¿No encuentras lo que buscas? Prueba con otra palabra o mira <a href="/empieza/">Empieza aquí</a>, con rutas de lectura por edad, o el <a href="/glosario/">glosario</a> de palabras clave.</p>
   </article>
@@ -44,7 +46,8 @@ const slugs = Object.fromEntries(Object.entries(paginasPublico).map(([id, p]) =>
   // Si se llega con una búsqueda en la dirección (/buscar/?q=…), se reserva sitio para los resultados mientras
   // se cargan: así el pie no salta hacia abajo cuando llegan (Lighthouse lo penalizaba: rendimiento 83-87).
   // El hueco se mantiene aunque lleguen pocos resultados: quitarlo haría subir el pie, que también es un salto.
-  if (new URLSearchParams(location.search).get('q')) lista.style.minHeight = '70vh';
+  // (Lo hace el script pequeño que va justo después de la lista: Astro deja este al final de la página, después
+  // del pie, y a veces el navegador pintaba el pie antes de reservar el hueco; ver diario del 12-12, 3.ª ronda.)
   const filtro = document.querySelector('[data-filtro]');
   const botones = Array.from(filtro.querySelectorAll('button[data-para]'));
   let para = ''; // slug del público elegido ('' = todas)

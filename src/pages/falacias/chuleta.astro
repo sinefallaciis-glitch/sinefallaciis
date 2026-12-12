@@ -79,13 +79,15 @@ const falacias = await fichasDe('falacias');
   @media print {
     /* Objetivo: una sola hoja A4 a dos columnas. Al imprimir, de los otros nombres solo sale el primero
        (con 23 falacias y los tres nombres ya hacían falta dos hojas; así queda sitio para unas 6 más). */
-    @page { size: A4; margin: 1cm; }
+    /* Con 25 (non sequitur, 12-12) ya no cabía: márgenes y espacios un poco más justos. Medido con Chromium:
+       caben 26; con 27 la caja de preguntas pasa a una segunda hoja (habrá que resumir o quitar «También»). */
+    @page { size: A4; margin: 0.8cm 1cm; }
     .chuleta h1 { font-size: 16pt; margin: 0 0 0.1rem; }
     .chuleta-intro { font-size: 9.5pt; line-height: 1.3; margin: 0 0 0.3rem; max-width: none; }
     .chuleta-lista { display: block; columns: 2; column-gap: 0.7cm; margin: 0.3rem 0; }
-    .chuleta-lista li { break-inside: avoid; page-break-inside: avoid; border: 0; border-bottom: 1px solid #ccc; border-radius: 0; padding: 0.18rem 0; background: none; }
+    .chuleta-lista li { break-inside: avoid; page-break-inside: avoid; border: 0; border-bottom: 1px solid #ccc; border-radius: 0; padding: 0.12rem 0; background: none; }
     .chuleta-lista h2 { font-size: 10.5pt; line-height: 1.2; margin: 0; }
-    .chuleta-lista p { font-size: 9pt; line-height: 1.25; }
+    .chuleta-lista p { font-size: 9pt; line-height: 1.2; }
     .chuleta-lista .chuleta-otros { font-size: 8pt; margin-top: 0.05rem; }
     .chuleta-lista .chuleta-otros span + span { display: none; }
     .chuleta-lista a { color: inherit; text-decoration: none; }

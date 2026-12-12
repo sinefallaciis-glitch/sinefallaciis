@@ -265,6 +265,16 @@ export const casosPractica: CasoPractica[] = [
     explicacion:
       'Nico cambia el sentido de «mente abierta»: para Irene es estar dispuesta a escuchar ideas y pensarlas; para Nico, creerse cualquier cosa sin pruebas. Solo con ese cambio parece que Irene se contradice. No es apelación a la mayoría (nadie dice que mucha gente se lo crea) ni pendiente resbaladiza (no hay una cadena de consecuencias cada vez peores).',
   },
+  {
+    id: 'la-letra-de-mario',
+    caso:
+      'En clase eligen quién organizará la excursión de fin de curso: hay que hacer la lista de quién va, recoger las autorizaciones firmadas y avisar a todos de la hora de salida. ' +
+      'Andrea propone a Mario: «Tiene la letra más bonita de toda la clase. Así que lo organizará mejor que nadie».',
+    opciones: ['generalizacion-apresurada', 'non-sequitur', 'apelacion-a-la-autoridad'],
+    correcta: 'non-sequitur',
+    explicacion:
+      'Puede que Mario tenga una letra preciosa, pero eso dice muy poco de si se acordará de recoger las autorizaciones o de avisar a todos a tiempo: la conclusión no sale de la razón. Como mucho, cuidar la letra sería una pista floja de que es cuidadoso, pero no basta para decir «mejor que nadie». No es generalización apresurada: Andrea no saca una regla a partir de unos pocos casos. Ni apelación a la autoridad: nadie cita a un experto ni a alguien famoso para respaldar la idea.',
+  },
 ];
 
 export const CASOS_POR_TANDA = 10;

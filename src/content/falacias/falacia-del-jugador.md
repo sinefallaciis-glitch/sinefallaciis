@@ -152,6 +152,7 @@ las dos puede ir por delante por pura suerte; con muchas, las dos rondan la mita
 
 **Relacionadas:** [falacia del francotirador](/falacias/falacia-del-francotirador/) ·
 [causa falsa](/falacias/causa-falsa/) ·
+[*non sequitur*](/falacias/non-sequitur/) ·
 [generalización apresurada](/falacias/generalizacion-apresurada/).
 ¿Quieres practicar más? Prueba los acertijos de
 [Detectives de falacias](/recursos/detectives-de-falacias/).
