@@ -2,6 +2,47 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-12 (sábado, 3.ª ronda, lanzada a mano) · Non sequitur, los rayos N en la guía de 9-12 y buscador sin saltos (de verdad)
+
+**Hecho**
+- **Nueva falacia: «Non sequitur»** («no se sigue»; 9-12, adolescentes y adultos; ~1.285 palabras, 14,1 de 16
+  pantallas): la conclusión no sale de las razones, aunque las razones sean ciertas. Ejemplos inventados: la profe
+  simpática que «seguro» no pone examen, la crema en frasco reciclado, Lucía y el mensaje sin contestar, Raúl y el
+  programa bonito. Caja de matices: la «familia grande» de las falacias, afirmar el consecuente (calle mojada:
+  como pista vale, como demostración no), la premisa que no se dice pero es razonable, la diferencia con la
+  conclusión irrelevante, el efecto halo detrás de muchos saltos y la falacia de la falacia. Reto de 5 casos (dos
+  razonan bien; el 3 y el 4 son pareja trampa) y actividad. Caso nuevo en /practica/tanda-3/ («La letra de
+  Mario»). La enlazan equívoco y falacia del jugador. Falacias 24 → 25.
+  Rigor (sin búsqueda web): VISTO BUENO con correcciones (calle mojada y bici como «pista, no prueba»; solución del
+  bolígrafo menos absoluta; tiempos verbales del caso 3; matiz de que no todos los libros separan igual la
+  conclusión irrelevante). Lector escéptico: apta con cambios (casi todos los ejemplos eran efecto halo → caja
+  que lo distingue y enlace; tareas de Mario realistas para un niño; «no tienen nada que ver» exageraba; reto 5
+  admitía otra lectura). Pedagógico: apta con cambios (el reto 2 del euro encontrado se confundía con
+  superstición → «Mi hermana ya ha terminado sus deberes. Así que yo ya puedo ponerme a jugar»).
+- **Mejora de la web: el buscador ya no salta, tampoco en escritorio.** La causa real: el código que reserva el
+  hueco iba al final de la página, después del pie, y a veces el navegador pintaba el pie antes. Ahora un
+  script pequeño va justo tras la lista. Saltos medidos (CLS) con «anuncio», «mayoria» y una búsqueda sin
+  resultados: de hasta 0,12 (escritorio) y 0,26 (móvil) a 0 en todos.
+- **Arreglo pequeño: «Los rayos N» en la guía didáctica de 9-12** (estaba en el backlog). Apartado 8 nuevo con la
+  actividad de los 6 folios adaptada a clase (grupos de tres, sobre cerrado con la clave, recuento por ronda y
+  nunca por persona, tiempos orientativos, debate sobre si fue justo no avisar). La práctica pasa a ser el
+  apartado 9 y ahora menciona la tercera tanda. «Nueve sesiones» en la guía y en «Empieza aquí». Lector
+  escéptico: apta con cambios (acercarse de frente en vez de andar hacia atrás; quien mira en 2.º y 3.º lugar ya
+  conoce el truco; el resultado puede salir al revés y se dice qué hacer).
+- QA: compilación, 0 enlaces rotos (185 revisados), Lighthouse 100 en listados y 100/100/96/100 en fichas (el 96
+  es el formulario de lectores bloqueado en local). El QA pilló que con 25 falacias **la chuleta impresa pasaba a 2
+  hojas**: márgenes e interlineado de impresión algo más ajustados, vuelve a 1 hoja (caben 26; con 27, no).
+  El buscador da 94 en rendimiento en local porque el servidor de prueba no comprime el índice (437 KB); con
+  compresión, como Cloudflare, da 100.
+- Sin *issues* ni PRs abiertas. Sin búsqueda web ni acceso a sinefallaciis.com desde esta sesión.
+
+**KPIs antes → después**
+- Fichas 62 → 63 · falacias 24 → 25 · huérfanas 0 · enlaces rotos 0 · demasiado largas en móvil 0 ✅.
+- Falacias con caso de práctica 100 % → 100 % ✅ · /falacias/ 6,8 → 7 pantallas (máx. 10).
+- Falacias y sesgos con cuento 39 % → 38 % ⚠️ (el próximo cuento, desde el 14-12).
+
+**Siguiente**: el 14-12, cuento de una idea sin cuento. La chuleta de falacias solo admite 1 más en una hoja.
+
 ## 2026-12-12 (sábado, 2.ª ronda, lanzada a mano) · Los rayos N, listados más cortos en el móvil y buscador sin saltos
 
 **Hecho**

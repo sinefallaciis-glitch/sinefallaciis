@@ -1,6 +1,6 @@
 ---
 titulo: "Guía didáctica para 9-12 años"
-resumen: Ocho sesiones con historias reales, acertijos y prácticas de la web para que la clase se acostumbre a preguntar «¿cómo lo sabemos?».
+resumen: Nueve sesiones con historias reales, acertijos y prácticas de la web para que la clase se acostumbre a preguntar «¿cómo lo sabemos?».
 fecha: 2026-12-08
 publico: [educadores]
 formato: guía imprimible
@@ -9,7 +9,7 @@ orden: 5
 ---
 
 Esta guía sirve para trabajar en clase, con chicas y chicos de **9 a 12 años**, el material de la web pensado
-para esa edad: cinco historias reales de la ciencia, dos fichas de acertijos y los ejercicios de práctica. Cada
+para esa edad: seis historias reales de la ciencia, dos fichas de acertijos y los ejercicios de práctica. Cada
 material da para una sesión de **45-55 minutos**. Si no da tiempo, elegid dos preguntas de «Después» y dejad la
 actividad para otro día.
 
@@ -37,7 +37,8 @@ comprobar.
 | [James Lind y los doce marineros](/historias/james-lind-y-el-escorbuto/)<br><a href="#5-james-lind-y-los-doce-marineros" aria-label="Ver guía de «James Lind y los doce marineros»">Ver guía ↓</a> | Para saber qué funciona, compara grupos que solo se diferencien en una cosa | ¿Qué es lo único que cambia? | 50 min (y los aviones, otro día o en Educación Física) |
 | [John Snow y la fuente de Broad Street](/historias/john-snow-y-el-colera/)<br><a href="#6-john-snow-y-la-fuente-de-broad-street" aria-label="Ver guía de «John Snow y la fuente de Broad Street»">Ver guía ↓</a> | Los casos que no encajan son pistas | ¿Qué casos no encajan? | 50 min |
 | [El hombre de Piltdown](/historias/el-hombre-de-piltdown/)<br><a href="#7-el-hombre-de-piltdown" aria-label="Ver guía de «El hombre de Piltdown»">Ver guía ↓</a> | Lo que queremos ver nos hace mirar peor | ¿Lo creo porque hay pruebas o porque me gusta? | 50 min |
-| [¿Qué falacia es?](/practica/) y [¿Qué sesgo es?](/practica/sesgos/)<br><a href="#8-qué-falacia-es-y-qué-sesgo-es" aria-label="Ver guía de «¿Qué falacia es? y ¿Qué sesgo es?»">Ver guía ↓</a> | Repasar lo aprendido con casos nuevos | ¿Qué pregunta habría ayudado? | 45 min |
+| [Los rayos N, la luz que solo veían algunos](/historias/los-rayos-n/)<br><a href="#8-los-rayos-n" aria-label="Ver guía de «Los rayos N»">Ver guía ↓</a> | Ni ser experto ni ser muchos protege de ver lo que se espera | ¿Sabía quien miraba lo que debía ver? | 50-55 min |
+| [¿Qué falacia es?](/practica/) y [¿Qué sesgo es?](/practica/sesgos/)<br><a href="#9-qué-falacia-es-y-qué-sesgo-es" aria-label="Ver guía de «¿Qué falacia es? y ¿Qué sesgo es?»">Ver guía ↓</a> | Repasar lo aprendido con casos nuevos | ¿Qué pregunta habría ayudado? | 45 min |
 
 Debajo, cada material tiene su apartado: la idea para el docente, preguntas para antes, durante y después, una
 actividad y enlaces para ir más allá. Pulsa en su título para abrirlo. En la tabla, el título lleva al material
@@ -334,13 +335,70 @@ Hacedlo con un ejemplo que traiga el docente: un anuncio o una noticia sin polé
 
 </details>
 
-<details class="guia-cuento" id="8-qué-falacia-es-y-qué-sesgo-es">
-<summary><h2>8. ¿Qué falacia es? y ¿Qué sesgo es?</h2></summary>
+<details class="guia-cuento" id="8-los-rayos-n">
+<summary><h2>8. Los rayos N</h2></summary>
 
-**La idea, para el docente:** tres páginas de práctica con casos cortos de casa, el cole, las tiendas, el
+**La idea, para el docente:** en 1903, René Blondlot, un físico serio y respetado de Nancy (Francia), anunció
+unos rayos invisibles: según él, hacían brillar un poco más una lucecita muy débil. Ese brillo se juzgaba a ojo,
+en la oscuridad, y muchos otros científicos dijeron verlo también. En 1904, Robert W. Wood quitó a escondidas el
+prisma del experimento, y Blondlot siguió viendo lo mismo. No hace falta suponer que nadie mintiera: quien mide
+a ojo sabiendo qué espera tiende a verlo. Ni ser experto ni ser muchos protege de eso.
+
+**Antes de leer:** «¿Alguna vez os ha parecido oír que os llamaban, o ver algo en la oscuridad, y luego no
+había nada? ¿Por qué creéis que pasa?».
+
+**Durante:**
+- Cuando muchos científicos dicen que también ven los rayos: «Si tanta gente los ve, ¿ya está demostrado? ¿Y
+  qué pasa con los laboratorios donde no ven nada?».
+- Antes de leer «El prisma que no estaba»: «Si fuerais Wood, ¿qué haríais para saber quién tiene razón sin
+  discutir?». Que voten una idea antes de seguir.
+
+**Después:**
+1. Blondlot sabía mucha física. ¿Por qué eso no le protegió de equivocarse?
+2. ¿Por qué fue tan importante que Blondlot **no supiera** que el prisma ya no estaba?
+3. ¿Cómo podría Blondlot haberse puesto a prueba a sí mismo, sin necesitar a nadie de fuera?
+
+**Actividad: ¿está o no está?** Es la actividad de los 6 folios que propone la historia. Para hacerla en clase:
+
+- Grupos de tres: quien mira, quien enseña los folios y quien anota. Se va rotando, y mira solo quien quiera.
+- Para ganar tiempo, el docente lleva los 6 folios de cada grupo ya preparados como dice la historia (3 con
+  punto y 3 en blanco, numerados por detrás) y la lista de cuáles tienen punto en un sobre cerrado.
+- Quien mira busca la distancia en la que **duda** con un folio con punto. Es más seguro empezar lejos y
+  acercarse despacio, de frente, que caminar hacia atrás entre mesas y mochilas. Marcad el sitio con un estuche
+  o con cinta de carrocero bien pegada. Si el aula es pequeña, apartad mesas o usad el gimnasio; el pasillo,
+  solo si el docente puede ver a todos los grupos. Si vais justos de tiempo, que todo el grupo use la distancia
+  de la primera persona que mira.
+- **Ronda con pistas:** antes de cada folio se dice «este tiene punto, fíjate bien», también con los vacíos.
+  **Ronda a ciegas:** quien anota baraja los folios boca abajo sin mirarlos y los enseña sin decir nada. En las
+  dos, se apunta el número de detrás y la respuesta.
+
+Al final, abrid el sobre y contad cuántas veces se «vio» el punto en un folio vacío en cada ronda. Sumad los
+de todos los grupos por ronda, no por persona: se investiga la prueba, no a nadie (con 6 folios, los números
+de un grupo son pequeños). Ojo: quien ya ha enseñado folios sabe que hay pistas falsas, así que solo la primera
+persona que mira en cada grupo llega sin saberlo. Si podéis, sumad aparte sus rondas: ¿cambia algo saber el
+truco? Si no hay diferencia, o sale al revés (más «sí» en los vacíos a ciegas), también es un resultado: ¿por
+qué podría ser? Quizá alguien sospechó, o son pocos folios. Y recordadlo en voz alta: caer en las pistas falsas
+le pasó a un físico experto.
+
+**Para debatir:** Wood no avisó, y en vuestra ronda con pistas también hubo pistas falsas. ¿Os parece justo?
+¿Se podría haber hecho la prueba avisando antes de que, en algún momento y sin decir cuándo, habría una pista
+falsa (o se quitaría el prisma)?
+
+Tiempos orientativos: lectura, unos 10 minutos; preguntas, unos 10; actividad, unos 25; recuento y debate,
+5-10.
+
+**Para ir más allá:** [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/) y
+[apelación a la mayoría](/falacias/apelacion-a-la-mayoria/).
+
+</details>
+
+<details class="guia-cuento" id="9-qué-falacia-es-y-qué-sesgo-es">
+<summary><h2>9. ¿Qué falacia es? y ¿Qué sesgo es?</h2></summary>
+
+**La idea, para el docente:** cuatro páginas de práctica con casos cortos de casa, el cole, las tiendas, el
 deporte y los videojuegos. En cada caso se elige entre tres opciones y se lee una explicación. Son: la primera
 tanda de [¿Qué falacia es?](/practica/) (las trampas más habituales), la
-[segunda tanda](/practica/tanda-2/) (trampas menos habituales; mejor después de la primera) y
+[segunda](/practica/tanda-2/) y la [tercera tanda](/practica/tanda-3/) (trampas menos habituales; mejor después de la primera) y
 [¿Qué sesgo es?](/practica/sesgos/). Las respuestas no se guardan en ningún sitio.
 
 **Antes:** recordad la lupa de detective de la primera sesión y repasad, sin nombres raros, las ideas del
@@ -370,7 +428,7 @@ para la pared de clase.
 
 ## Secuencia sugerida
 
-Ocho sesiones, una por semana, en el orden de la tabla, más dos ratos opcionales otro día (la fábrica de
+Nueve sesiones, una por semana, en el orden de la tabla, más dos ratos opcionales otro día (la fábrica de
 acertijos y los aviones):
 
 1. **Detectives de falacias:** las primeras trampas y la lupa de detective (la fábrica de acertijos, otro día).
@@ -381,7 +439,8 @@ acertijos y los aviones):
    Física).
 6. **Snow:** los casos que no encajan y «justo después» no es «por culpa de».
 7. **Piltdown:** lo que queremos ver y cómo se corrige la ciencia.
-8. **Práctica:** repaso con casos nuevos.
+8. **Rayos N:** lo que esperamos ver, aunque seamos expertos o muchos, y por qué mirar a ciegas.
+9. **Práctica:** repaso con casos nuevos.
 
 Si tenéis menos tiempo, una versión corta de cuatro sesiones: Detectives, Hans, Lind y la práctica.
 

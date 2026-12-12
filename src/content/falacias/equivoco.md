@@ -150,6 +150,7 @@ Escribid qué entiende la gente al oírla y qué significa en ese anuncio en con
 **Relacionadas:** [hombre de paja](/falacias/hombre-de-paja/) ·
 [falacia de composición](/falacias/falacia-de-composicion/) ·
 [petición de principio](/falacias/peticion-de-principio/) ·
+[*non sequitur*](/falacias/non-sequitur/) ·
 [falacia de la falacia](/falacias/falacia-de-la-falacia/) ·
 [efecto de encuadre](/sesgos/efecto-de-encuadre/). ¿Quieres practicar más? Prueba los acertijos
 de [Detectives de falacias](/recursos/detectives-de-falacias/).
