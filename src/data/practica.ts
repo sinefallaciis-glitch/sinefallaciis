@@ -255,6 +255,16 @@ export const casosPractica: CasoPractica[] = [
     explicacion:
       'La flecha no recuerda lo que ha salido antes: en cada vuelta, Deportes tiene las mismas posibilidades que siempre, una de seis. Que lleve ocho vueltas sin salir no lo hace más probable. No es generalización apresurada: Sara no saca una regla de pocos casos (eso sería decir «Deportes nunca sale»); al contrario, espera que la racha se rompa. Ni falacia del francotirador: Sara no elige después los resultados que le encajan; solo espera que el azar «compense».',
   },
+  {
+    id: 'la-mente-abierta',
+    caso:
+      'Por la mañana, Irene ha dicho en clase que a ella le gusta tener la mente abierta. Por la tarde, Nico manda al grupo de clase una cadena: «Si no la reenvías a diez personas, tendrás mala suerte una semana». ' +
+      'Irene le contesta que eso no tiene sentido. Nico: «¿No decías que tenías la mente abierta? Pues entonces tendrías que creértelo».',
+    opciones: ['apelacion-a-la-mayoria', 'equivoco', 'pendiente-resbaladiza'],
+    correcta: 'equivoco',
+    explicacion:
+      'Nico cambia el sentido de «mente abierta»: para Irene es estar dispuesta a escuchar ideas y pensarlas; para Nico, creerse cualquier cosa sin pruebas. Solo con ese cambio parece que Irene se contradice. No es apelación a la mayoría (nadie dice que mucha gente se lo crea) ni pendiente resbaladiza (no hay una cadena de consecuencias cada vez peores).',
+  },
 ];
 
 export const CASOS_POR_TANDA = 10;
