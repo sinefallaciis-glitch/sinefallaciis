@@ -12,6 +12,13 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento, desde el 14-12 (ideas sin cuento aún: efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
+- **Libros recomendados por Miguel (12-12)**: fichas en /libros/ de *Factfulness* (Hans Rosling, con Ola Rosling
+  y Anna Rosling Rönnlund, 2018; en español, *Factfulness*, Deusto) y *The Art of Thinking Clearly* (Rolf
+  Dobelli, 2013; en español, *El arte de pensar*). Para adultos y docentes; cada una enlazando a las fichas que
+  toca (Factfulness: generalización apresurada, sesgo de disponibilidad, efecto de encuadre; Dobelli: sesgos
+  varios). Rigor: confirmar editoriales y años de las ediciones en español; en la de Dobelli, mencionar con
+  neutralidad que es un repaso breve de muchos sesgos (no un estudio) y comprobar si hay críticas conocidas que
+  convenga citar. Resumir con palabras propias, sin citas largas.
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
 - «Sesgo de confirmación» (ampliado) en la futura guía didáctica de 9-12.
 - Valorar «Tu quoque» en la ruta de adolescentes de «Empieza aquí» y «Petición de principio» en alguna.
