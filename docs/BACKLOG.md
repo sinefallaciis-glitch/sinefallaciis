@@ -7,6 +7,24 @@ Prioridad: **P1** = mueve un KPI en rojo · **P2** = mejora clara · **P3** = id
 Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con *pull request*).
 
 ## P1
+- **Formatos que enganchen (O1, 13-12; uno al mes como mínimo, elegir por impacto):**
+  - **Reto del día**: un caso corto distinto cada día, el mismo para todos, con su explicación; la racha de días
+    seguidos se guarda solo en el propio móvil (sin cuentas ni datos personales; avisar a Miguel igualmente).
+  - **«¿Te la cuelan?»** (adolescentes y adultos): anuncios, mensajes y publicaciones inventados (marcas
+    ficticias) donde hay que tocar la trampa. Y la versión al revés, **«Fábrica de anuncios tramposos»**: crear tú
+    el mensaje engañoso con las técnicas aprendidas. Hay investigación sobre juegos de «vacunación» contra bulos
+    (p. ej. *Bad News*, Roozenbeek y van der Linden, 2019) que sugiere que reconocer las técnicas jugando ayuda:
+    revisar con rigor antes de citarla.
+  - **Carnet de detective**: insignias al completar las tandas de práctica de cada idea (guardadas solo en el
+    dispositivo) y un diploma imprimible para peques o para clase.
+  - **Baraja de falacias imprimible** para clase o familia: carta con nombre, ejemplo y «contraataque»; reglas de
+    juego sencillas (p. ej. una ronda de «¿qué falacia es?» por equipos).
+  - **Historia de elige tu camino** (9-12): las decisiones del lector muestran el sesgo de confirmación.
+  - **Escape room de la lógica** (9-12 y clase): una cadena de acertijos que abre un «candado».
+- **Ideas clave por edad (O1-KR2)**: hacer la lista de las ~10 ideas más útiles para peques, para 9-12 y para
+  adolescentes, y ver cuáles no tienen todavía su puerta de entrada para esa edad. Sustituye al antiguo «% de
+  ideas con cuento».
+- **Arreglar la medida de audiencia** (O2-KR3): hoy parece contar robots (10 visitas/día exactas, solo portada).
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales (hay 25): conclusión irrelevante (*ignoratio elenchi*, la menciona *non sequitur*), afirmar el consecuente si se quiere aparte. /falacias/ ocupa 7 de 10 pantallas en el móvil: sitio para ~5 más. **La chuleta de falacias impresa cabe en 1 hoja con 26 como máximo** (12-12, márgenes ya ajustados): antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento, desde el 14-12 (ideas sin cuento aún: efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
@@ -17,9 +35,6 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   si se confirman, ponerlas en la pregunta. Si se confirma el índice español de Dobelli, se puede decir qué
   sesgos tienen capítulo propio. Más libros posibles:
   *El cisne negro* (Taleb), *Influencia* (Cialdini).
-- 🔒 Regla de cuentos (13-12): con «un cuento por semana» y falacias nuevas casi a diario, el KR1 (≥60 % de ideas
-  con cuento) baja (45 % → 38 % en una semana). Propuesto a Miguel: dos cuentos por semana mientras el KR1 esté
-  por debajo del 50 %, o pausar falacias nuevas hasta que suba.
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
 - «Sesgo de confirmación» (ampliado) en la futura guía didáctica de 9-12.
 - Valorar «Tu quoque» en la ruta de adolescentes de «Empieza aquí» y «Petición de principio» en alguna.

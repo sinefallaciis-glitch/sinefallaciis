@@ -15,20 +15,34 @@ La misión es que gente de todas las edades **aprenda** a pensar mejor, no solo 
 los objetivos miran tres cosas: que cada idea llegue a cada edad, que se pueda practicar y que la web sea cómoda
 de usar. Se revisan a final de febrero (decisión del 05-12-2026).
 
-**O1. Cada idea, para cada edad.** Que una falacia o un sesgo se pueda trabajar en casa con peques, en clase con
-9-12 años y a solas siendo adulto.
-- KR1: falacias y sesgos con cuento para peques ≥60 % (hoy 45 %), sin repetir idea mientras otras no tengan cuento.
-- KR2: 8 sesgos (hoy 9 ✅) y 6 historias (hoy 6 ✅, desde el 12-12).
-- KR3: guía didáctica para 9-12 años publicada (propuesta el 08-12: /recursos/guia-didactica-9-12/, pendiente de aprobar).
+**Revisión del 13-12-2026** (a petición de Miguel): el objetivo es que la gente se interese por pensar
+críticamente y lo practique, no cumplir números. Al revisar los OKR se vio que dos empujaban mal: «≥60 % de ideas
+con cuento» bajaba cada vez que se publicaba una falacia (y empujaba a escribir cuentos por cumplir, incluso de
+ideas que no tienen sentido para peques), y «≥8 fichas al mes» premia el volumen. Con 25 falacias y 9 sesgos, lo
+básico ya está; ahora importa más **que apetezca** y que se practique.
+
+**O1. Que apetezca: formatos que enganchen a cada edad.** Que alguien llegue por curiosidad y se quede jugando.
+- KR1: un formato nuevo y original al mes, más allá de la ficha de texto (reto del día, juego de «pillar» la
+  trampa en anuncios inventados, carnet de detective, baraja imprimible para clase…), probado en el móvil y con
+  el visto bueno del lector escéptico.
+- KR2: las ~10 ideas más útiles para cada edad tienen una puerta de entrada para esa edad (para peques, un cuento
+  o juego; para 9-12, un acertijo o reto; para adolescentes, un caso de redes o publicidad). La lista de esas
+  ideas por edad la decide el equipo editorial y se revisa; no es un porcentaje de todo el contenido.
+- KR3: guía didáctica para 9-12 años publicada ✅ (08-12) y una baraja o material imprimible de clase.
 
 **O2. Pasar de leer a practicar.** Se aprende haciendo, no leyendo.
-- KR1: falacias con al menos un caso en /practica/ ≥80 % (hoy 89 % ✅).
-- KR2: una tanda de práctica de sesgos («¿Qué sesgo es?», /practica/sesgos/: hecha el 05-12 ✅, un caso por sesgo).
-- KR3: páginas por visita ≥2 (hoy 1) cuando haya visitas reales (aviso, no meta: ver abajo).
+- KR1: falacias con al menos un caso en /practica/ ≥80 % (hoy 100 % ✅) y sesgos ≥80 % (hoy 100 % ✅).
+- KR2: que la práctica dé un motivo para volver (un reto nuevo cada día o cada semana).
+- KR3: páginas por visita ≥2 cuando haya visitas reales. Antes, **arreglar la medida**: hoy la audiencia parece
+  contar robots (aviso, no meta).
 
-**O3. Cómoda de leer en el móvil.** Que nadie se pierda haciendo *scroll*.
-- KR1: 0 páginas por encima del máximo de pantallas en el móvil (hoy 0 ✅: la guía didáctica pasó de 47 a 14 con desplegables).
+**O3. Cómoda de leer en el móvil y rigurosa.**
+- KR1: 0 páginas por encima del máximo de pantallas en el móvil (hoy 0 ✅).
 - KR2: Lighthouse ≥95 en todo y 0 enlaces rotos (se mantiene).
+- KR3: comentarios de lectores respondidos en ≤7 días y explicados a Miguel en cada informe.
+
+Ya no son metas, solo datos del informe: número de fichas, fichas nuevas al mes, % de ideas con cuento e
+historias publicadas (el antiguo KR2 de 8 sesgos y 6 historias ya se cumplió).
 
 **Si la gente aprende no se mide con un número, y es a propósito** (decisión de Miguel, 05-12-2026). Se descartó
 guardar los aciertos de /practica/: no sabemos quién juega por primera vez, fallar un caso difícil puede enseñar
@@ -49,7 +63,7 @@ todos los criterios de calidad. Cuando haya analítica (fase 4), pasará a ser *
 |---|---|---|
 | Fichas publicadas | Crecer cada semana | Más herramientas para pensar |
 | Públicos con ≥5 fichas | 5/5 | La web es para todas las edades |
-| Fichas nuevas en 30 días | ≥8 | Ritmo sostenido |
+| Fichas nuevas en 30 días | solo dato (desde el 13-12) | Más fichas no es mejor por sí solo |
 | Días desde la última ficha | ≤7 | La web está viva |
 
 ## 2. Calidad
@@ -82,7 +96,7 @@ está documentado (G. Law, LINGUIST List, 2011). Las cifras de legibilidad anter
 
 | KPI | Objetivo | Por qué importa |
 |---|---|---|
-| Falacias y sesgos con cuento para peques (campo `ideas` de los cuentos) | ≥60 %, subiendo | Cada idea llega también a los más pequeños |
+| Falacias y sesgos con cuento para peques (campo `ideas` de los cuentos) | solo dato (desde el 13-12) | Ver O1-KR2: lo que importa es que las ideas clave para peques tengan su puerta de entrada |
 | Ideas con más de 2 cuentos | 0 | No repetir mientras otras ideas no tienen ninguno |
 | Falacias con caso en /practica/ | ≥80 % | Practicar cada idea, no solo leerla |
 | Sesgos con caso en /practica/sesgos/ | ≥80 % | Practicar también las trampas de la propia mente (hoy 100 %: al publicar un sesgo nuevo, añadir su caso) |

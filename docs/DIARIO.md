@@ -2,6 +2,23 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-13 (domingo, 2.ª ronda, a petición de Miguel) · Revisión de los KPIs y transparencia con los comentarios
+
+**Hecho**
+- **Comentarios de lectores, con transparencia.** Miguel preguntó cómo se sabía que los comentarios del formulario
+  (los dos libros, la bici de *non sequitur*) eran suyos. No se sabía: son anónimos. Se aceptaron por lo que
+  decían (el de la bici tenía razón y pasó las revisiones; el de los libros coincidía con una petición suya del
+  backlog), pero el informe no lo explicaba bien. Desde hoy, CLAUDE.md pide juzgar cada comentario por su
+  contenido y contar en cada informe qué escribió cada lector, qué se decidió y por qué.
+- **KPIs revisados** (docs/KPIS.md): el «% de ideas con cuento» pasa a ser solo un dato (bajaba al publicar
+  falacias y empujaba a escribir cuentos por cumplir); «≥8 fichas al mes», también. El nuevo O1 es «Que apetezca»:
+  un formato nuevo y original al mes (reto del día, juegos, baraja de clase…) y una puerta de entrada para cada
+  edad en las ideas que de verdad le sirven. Retirada la propuesta de «dos cuentos por semana». CLAUDE.md: la
+  pieza diaria puede ser una ficha o un juego/reto/actividad, y decide la misión, no el KPI.
+- Backlog: lista de formatos nuevos en P1.
+
+**Siguiente**: el 14-12, primer formato nuevo (propuesta: reto del día) en vez de un cuento por cumplir.
+
 ## 2026-12-13 (domingo) · Factfulness y El arte de pensar, buscador el doble de ligero y la bici de *non sequitur*
 
 **Hecho**
