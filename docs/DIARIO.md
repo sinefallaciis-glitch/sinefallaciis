@@ -2,6 +2,15 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-13 (domingo, 3.ª ronda, a petición de Miguel) · Cuenta de X
+
+**Hecho**
+- Miguel ha creado la cuenta **@Sinefallaciis** en X. Enlace en el pie de todas las páginas y aviso para que, al
+  compartir una ficha en X, salga la cuenta como autora (`twitter:site`). CLAUDE.md: cada informe termina con
+  una o dos publicaciones listas para copiar; Miguel las publica tras aprobar. Nada se publica solo.
+
+**Siguiente**: medir dentro de un mes si llegan visitas desde X.
+
 ## 2026-12-13 (domingo, 2.ª ronda, a petición de Miguel) · Revisión de los KPIs y transparencia con los comentarios
 
 **Hecho**

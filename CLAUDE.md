@@ -65,6 +65,11 @@ Lee antes de trabajar: `docs/ESTRATEGIA.md` (qué y para quién), `docs/KPIS.md`
 8. **Informar** a Miguel con un resumen breve: qué cambiaría en la web, **un enlace directo a la vista previa de cada
    página nueva o cambiada** (obligatorio: Miguel valida leyendo esas páginas; sin ellos no puede aprobar) y a la PR
    para aprobarla, KPIs clave y si necesita decidir algo más.
+   Al final del informe, **«Para X (@Sinefallaciis)»**: una o dos publicaciones listas para copiar y pegar sobre lo
+   nuevo del día (≤280 caracteres contando el enlace, que va con la dirección definitiva `https://sinefallaciis.com/…`,
+   no la de la vista previa). Que hagan pensar, no solo anuncien: un caso corto con pregunta, un «¿qué falacia es?»
+   o un dato con matiz. Sin política de partidos ni ataques a nadie. Miguel las publica él mismo, y solo después de
+   aprobar los cambios (decisión de Miguel del 13-12-2026). No se publica nada en X de forma automática.
 
 ## Roles (agentes)
 
