@@ -2,6 +2,49 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-13 (domingo) · Factfulness y El arte de pensar, buscador el doble de ligero y la bici de *non sequitur*
+
+**Hecho**
+- **Dos libros nuevos en /libros/** (los pidieron Miguel el 12-12 y un lector en la *issue* #51; adultos y
+  docentes): **«Factfulness»** (Rosling, 2018; ~690 palabras, 10,1 pantallas) y **«El arte de pensar»** (Dobelli,
+  2011; ~600 palabras, 8,9 pantallas). Factfulness: el test inicial, los diez «instintos», «mal y mejor a la vez»,
+  los cuatro niveles de ingresos, el matiz de las críticas a su optimismo (y los cinco riesgos globales que el
+  libro sí toma en serio) y una pregunta de pobreza extrema con nota sobre cómo se mide. Dobelli: divulgación
+  rápida, no un estudio; crítica neutral de que a veces resume ideas ajenas sin citarlas con detalle; aviso del
+  «punto ciego del sesgo» (Pronin, Lin y Ross, 2002) y plan de un sesgo por semana con /practica/sesgos/.
+  Las enlazan «Sesgo de disponibilidad», «Coste hundido» y «Pensar rápido, pensar despacio». Libros 2 → 4.
+  Rigor (sin búsqueda web): VISTO BUENO con correcciones en los dos (la respuesta de pobreza como «la opción que
+  más se acerca», instintos «se parecen a» sesgos, conexiones marcadas como nuestras; «no es psicólogo ni
+  investigador», aviso menos tajante, «aparecen en el libro» en vez de «tienen capítulo»). Lector escéptico:
+  aptas con cambios (pregunta con fechas, «veinte años anteriores a 2017», para que no engañe en 2026; menos tono
+  de reseña; ejemplo del plato → libro). Pedagógico: aptas con cambios (resumen de Factfulness decía que los
+  instintos «ayudan»).
+- **Mejora de la web: el índice del buscador pesa la mitad** (437 → 216 KB; comprimido, 149 → 82 KB). Guarda
+  cada palabra de cada ficha una sola vez, ya sin tildes, y quita las que caben dentro de otra más larga. Encuentra
+  exactamente lo mismo (comprobado con una batería de búsquedas) y los resultados llegan antes en el móvil.
+- **Arreglo: solución 4 del reto de *non sequitur*** (*issue* #50 de un lector, prioridad máxima). Ahora explica
+  que la bici en el patio es una buena pista y que «seguramente ha venido» sería razonable con otra razón más;
+  lo que no se sigue es darlo por hecho. Y la conecta con el ejemplo del pijama de la caja: allí la razón que
+  falta es casi siempre verdad; aquí es dudosa.
+- QA: compilación, 0 enlaces rotos, 0 huérfanas, Lighthouse 100 en listados y 99-100/100/96/100 en fichas (el 96
+  es el formulario de lectores bloqueado en local). Sin búsqueda web ni acceso a sinefallaciis.com desde esta
+  sesión.
+
+**KPIs antes → después**
+- Fichas 63 → 65 · libros 2 → 4 · huérfanas 0 · enlaces rotos 0 · demasiado largas en móvil 0 ✅.
+- *Issues* de lectores abiertas 2 → 0 (se cierran al publicar) ✅ · índice del buscador 437 → 216 KB.
+- Falacias y sesgos con cuento 38 % ⚠️ (sin cambio; el cuento de la semana, desde mañana).
+
+**Resumen de la semana (07-12 → 13-12)**: fichas 54 → 65. Siete falacias (genética, composición, falso término
+medio, jugador, equívoco, *non sequitur*…), un sesgo (grupo), una historia (los rayos N: cumple el KR2), una guía
+didáctica de 9-12, dos libros y un cuento. Técnica: buscador con filtro por edad, sinónimos y sin saltos;
+listados más cortos en el móvil; glosario con ejemplos plegables. Tendencia: calidad técnica estable en verde;
+el porcentaje de ideas con cuento **baja** (45 % → 38 %) porque crecen las falacias más rápido que los cuentos
+(uno por semana). La audiencia sigue sin datos fiables.
+
+**Siguiente**: el 14-12, cuento de una idea sin cuento. Prioridades de la semana: (1) cuento; (2) frenar falacias
+nuevas y dar cuento/práctica a las que ya hay; (3) entender la audiencia (parece contar robots).
+
 ## 2026-12-12 (sábado, 3.ª ronda, lanzada a mano) · Non sequitur, los rayos N en la guía de 9-12 y buscador sin saltos (de verdad)
 
 **Hecho**

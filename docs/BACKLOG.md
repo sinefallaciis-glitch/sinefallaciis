@@ -12,17 +12,18 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento, desde el 14-12 (ideas sin cuento aún: efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
-- **Libros recomendados por Miguel (12-12)**: fichas en /libros/ de *Factfulness* (Hans Rosling, con Ola Rosling
-  y Anna Rosling Rönnlund, 2018; en español, *Factfulness*, Deusto) y *The Art of Thinking Clearly* (Rolf
-  Dobelli, 2013; en español, *El arte de pensar*). Para adultos y docentes; cada una enlazando a las fichas que
-  toca (Factfulness: generalización apresurada, sesgo de disponibilidad, efecto de encuadre; Dobelli: sesgos
-  varios). Rigor: confirmar editoriales y años de las ediciones en español; en la de Dobelli, mencionar con
-  neutralidad que es un repaso breve de muchos sesgos (no un estudio) y comprobar si hay críticas conocidas que
-  convenga citar. Resumir con palabras propias, sin citas largas.
+- Libros «Factfulness» y «El arte de pensar» (13-12): revisados sin búsqueda web; confirmar el título exacto de la
+  edición de Deusto, la ciudad de Ediciones B, y las cifras de pobreza extrema del libro (¿29 % → 9 %, 1997-2017?);
+  si se confirman, ponerlas en la pregunta. Si se confirma el índice español de Dobelli, se puede decir qué
+  sesgos tienen capítulo propio. Más libros posibles:
+  *El cisne negro* (Taleb), *Influencia* (Cialdini).
+- 🔒 Regla de cuentos (13-12): con «un cuento por semana» y falacias nuevas casi a diario, el KR1 (≥60 % de ideas
+  con cuento) baja (45 % → 38 % en una semana). Propuesto a Miguel: dos cuentos por semana mientras el KR1 esté
+  por debajo del 50 %, o pausar falacias nuevas hasta que suba.
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
 - «Sesgo de confirmación» (ampliado) en la futura guía didáctica de 9-12.
 - Valorar «Tu quoque» en la ruta de adolescentes de «Empieza aquí» y «Petición de principio» en alguna.
-- Buscador: hechos sinónimos y filtro por público (12-12); si se usa, ampliar la lista de sinónimos con lo que busque la gente. Saltos (CLS) a 0 desde el 12-12 (3.ª ronda). El índice `buscar.json` pesa 437 KB: si el buscador crece, valorar uno más ligero (sin el texto completo de cada ficha) para que los resultados lleguen antes.
+- Buscador: hechos sinónimos y filtro por público (12-12); si se usa, ampliar la lista de sinónimos con lo que busque la gente. Saltos (CLS) a 0 desde el 12-12 (3.ª ronda). El índice `buscar.json` pesa 216 KB desde el 13-12 (palabras únicas; antes 437): si vuelve a crecer mucho, valorar quitar del índice las palabras muy comunes.
 - Para docentes: material de clase sobre el sesgo del superviviente (actividad «¿quién no aparece en la foto?»).
 - Guía didáctica de 9-12 (08-12, ocho sesiones): al publicar una historia nueva, añadir su apartado; valorar un apartado para las fichas de falacias más usadas en clase y otro para «Sesgo de confirmación», «Pregunta compleja» y «Carga de la prueba». Si algún docente lo pide, versión imprimible de las tarjetas A/B/C y de la plantilla de los aviones.
 - Cuentos largos para 4 años: «La morsa que nunca vino» (~1.080 palabras) y «Los dos tarros» (~940) superan las 600 de la guía de estilo; valorar versión más corta o partir la lectura en dos.

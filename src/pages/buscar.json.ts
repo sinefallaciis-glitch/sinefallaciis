@@ -14,6 +14,22 @@ const textoPlano = (md = '') =>
     .replace(/\s+/g, ' ')
     .trim();
 
+/** Minúsculas y sin tildes, igual que hace /buscar/ con lo que escribe el lector. */
+const normal = (t = '') => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+/**
+ * Índice más ligero (13-12-2026): del texto de cada ficha solo guardamos cada palabra una vez, ya en minúsculas y
+ * sin tildes, y quitamos las que ya están dentro de otra más larga («falacia» está dentro de «falacias»). El
+ * buscador mira si lo que escribes aparece dentro del texto, palabra a palabra, así que encuentra exactamente lo
+ * mismo que con el texto completo, pero el archivo pesa la mitad (437 KB → ~210 KB) y los resultados llegan antes.
+ */
+const palabrasDe = (texto: string) => {
+  const unicas = [...new Set(normal(texto).split(/\s+/).filter((p) => p.length > 1))].sort((a, b) => b.length - a.length);
+  const quedan: string[] = [];
+  for (const p of unicas) if (!quedan.some((q) => q.includes(p))) quedan.push(p);
+  return quedan.join(' ');
+};
+
 export const GET: APIRoute = async () => {
   const fichas = [];
   for (const s of secciones) {
@@ -27,7 +43,7 @@ export const GET: APIRoute = async () => {
         p: d.publico,
         // Palabras clave: etiquetas, otros nombres y nombre latino (pesan más que el texto)
         k: [...d.etiquetas, ...(d.tambienLlamada ?? []), d.nombreLatin ?? '', d.autor ?? ''].join(' '),
-        x: textoPlano(f.body),
+        x: palabrasDe(textoPlano(f.body)),
       });
     }
   }
