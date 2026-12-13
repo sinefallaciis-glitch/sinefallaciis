@@ -145,7 +145,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Versión en audio de los cuentos.
 - 🔒 Activar Cloudflare Web Analytics y medir audiencia.
 - 🔒 Boletín por correo.
-- 🔒 Perfil en redes sociales.
+- Cuenta de X @Sinefallaciis (13-12): enlazada en el pie. Dentro de un mes, mirar en la audiencia si llegan visitas desde x.com / t.co; si funciona, valorar con Miguel publicar de forma automática (🔒, la vía oficial de X puede tener coste).
 - 🔒 Podcast y vídeos.
 
 - Historia «James Lind y los doce marineros» (05-12, ~1.020 palabras, algo más de las 900 de 9-12): si se lee poco en esa edad, recortar «Lo que Lind no vio». Cuando haya búsqueda web, confirmar volumen y páginas de Bartholomew (2002) y Baron (2009), que se quitaron por no poder verificarlos. Glosario: «ensayo clínico», «grupo de comparación». Valorarla en la ruta de 9-12 de «Empieza aquí» (sustituyendo una parada).
