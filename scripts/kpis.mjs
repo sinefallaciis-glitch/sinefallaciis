@@ -20,8 +20,9 @@ const OBJ = {
   legibilidad: { ninos: 80, mayores: 70, jovenes: 65, adultos: 55, educadores: 55 },
   fichasPorPublico: 5,
   fichasNuevas30d: 8,
-  // Aprender, no solo leer: cada falacia o sesgo debería tener cuento para peques y caso para practicar
-  ideasConCuento: 60, // % de falacias y sesgos con al menos un cuento (campo `ideas` de los cuentos)
+  // Aprender, no solo leer. El % de ideas con cuento es solo un dato desde el 13-12-2026 (no tiene meta): bajaba cada
+  // vez que se publicaba una falacia y empujaba a escribir cuentos por cumplir. Y no todas las ideas tienen sentido
+  // para peques (equívoco, petición de principio…). Ver docs/KPIS.md.
   ideasConPractica: 80, // % de falacias con al menos un caso en /practica/
   cuentosPorIdeaMax: 2, // más cuentos de una misma idea = repetirse mientras otras no tienen ninguno
   // Equilibrio: en los últimos 14 días, ninguna sección debería llevarse más de la mitad de lo nuevo
@@ -308,7 +309,7 @@ ${q.sinFuentes.length ? 'Sin fuentes: ' + q.sinFuentes.join(', ') : ''}
 ## Aprender y equilibrio
 | KPI | Valor | Objetivo |
 |---|---|---|
-| Falacias y sesgos con cuento para peques | ${kpis.aprendizaje.pctIdeasConCuento}% ${ok(kpis.aprendizaje.pctIdeasConCuento >= OBJ.ideasConCuento)} | ≥${OBJ.ideasConCuento}% |
+| Falacias y sesgos con cuento para peques (solo dato) | ${kpis.aprendizaje.pctIdeasConCuento}% | — |
 | Ideas con más de ${OBJ.cuentosPorIdeaMax} cuentos (repetición) | ${kpis.aprendizaje.ideasRepetidas.length} ${ok(kpis.aprendizaje.ideasRepetidas.length === 0)} | 0 |
 | Falacias con caso en /practica/ | ${kpis.aprendizaje.pctFalaciasConPractica}% ${ok(kpis.aprendizaje.pctFalaciasConPractica >= OBJ.ideasConPractica)} | ≥${OBJ.ideasConPractica}% |
 | Sesgos con caso en /practica/sesgos/ | ${kpis.aprendizaje.pctSesgosConPractica}% ${ok(kpis.aprendizaje.pctSesgosConPractica >= OBJ.ideasConPractica)} | ≥${OBJ.ideasConPractica}% |
