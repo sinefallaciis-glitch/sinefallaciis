@@ -135,8 +135,13 @@ salto.
 3. **Razona bien.** Si ganar llevaba a la final y no está en la final, es que no ganó. Parece
    el caso 4, pero aquí se niega lo segundo (no está en la final) para negar lo primero, y eso
    sí funciona.
-4. **Salto: afirmar el consecuente.** La bici es una buena pista, pero no una prueba: puede
-   estar ahí por otros motivos. Quizá se la ha prestado a su hermano, o la dejó ayer.
+4. **Salto: afirmar el consecuente.** Las razones dicen que, si Marta viene, su bici está en el
+   patio. No dicen que la bici solo pueda estar ahí si Marta ha venido: quizá se la ha prestado a
+   su hermano, o la dejó ayer. La razón que falta («la bici solo está en el patio si Marta ha
+   venido») no es como la del pijama: aquí es dudosa. Eso sí, la bici es una
+   buena pista: si además sabes que Marta nunca la presta y se la lleva a casa cada día, pensar
+   «seguramente ha venido» es razonable. Pero esa es otra razón que hay que añadir. Sin ella,
+   darlo por hecho es saltar.
 5. **Salto.** La música y la luz hacen bonito el vídeo; no dicen si la receta es buena. Para
    saberlo, mira los ingredientes y los pasos.
 

@@ -126,4 +126,5 @@ Si alguno te preocupa de verdad, háblalo con alguien de confianza.
 Antes de reenviar un caso alarmante, pásalo por las
 [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/). Si te interesa cómo
 otras cifras nos condicionan, mira el [efecto anclaje](/sesgos/efecto-anclaje/). Y para saber más sobre
-estos atajos mentales, lee [Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/).
+estos atajos mentales, lee [Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/). Y para ver cómo las malas
+noticias nos hacen imaginar el mundo peor de lo que dicen los datos, [Factfulness](/libros/factfulness/).

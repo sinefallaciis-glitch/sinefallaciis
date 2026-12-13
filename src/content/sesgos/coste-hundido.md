@@ -148,4 +148,5 @@ persona: ¿el pasado o el futuro?
 volvieras atrás, ¿qué te preguntarías?
 
 Para seguir: el [efecto anclaje](/sesgos/efecto-anclaje/) (una cifra que pesa de más) y el
-[sesgo del superviviente](/sesgos/sesgo-del-superviviente/) (fijarse solo en lo que acabó bien).
+[sesgo del superviviente](/sesgos/sesgo-del-superviviente/) (fijarse solo en lo que acabó bien). Si quieres un repaso breve de muchos sesgos como este, mira
+[El arte de pensar](/libros/el-arte-de-pensar/).
