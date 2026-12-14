@@ -8,8 +8,6 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Formatos que enganchen (O1, 13-12; uno al mes como mínimo, elegir por impacto):**
-  - **Reto del día**: un caso corto distinto cada día, el mismo para todos, con su explicación; la racha de días
-    seguidos se guarda solo en el propio móvil (sin cuentas ni datos personales; avisar a Miguel igualmente).
   - **«¿Te la cuelan?»** (adolescentes y adultos): anuncios, mensajes y publicaciones inventados (marcas
     ficticias) donde hay que tocar la trampa. Y la versión al revés, **«Fábrica de anuncios tramposos»**: crear tú
     el mensaje engañoso con las técnicas aprendidas. Hay investigación sobre juegos de «vacunación» contra bulos
@@ -30,6 +28,12 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento, desde el 14-12 (ideas sin cuento aún: efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
+- **Reto del día** (/reto/, 14-12): 48 casos (14 propios + los 34 de /practica/), da la vuelta el 31-01-2027.
+  Antes, escribir más casos propios y añadirlos AL FINAL de `secuenciaReto` (src/data/reto.ts) para no cambiar
+  los días pasados. Ideas: un reto del día para peques (con dibujo y para leer con un adulto), botón «Compartir
+  el reto de hoy», y medir si /reto/ trae visitas que vuelven. Si gusta, valorar un enlace en el menú (🔒).
+  Si alguien deja la página abierta pasada la medianoche, el caso no cambia hasta recargar (aceptable).
+- Accesibilidad: no hay enlace «Saltar al contenido»; al tabular se recorre todo el menú antes del contenido (QA 14-12).
 - Libros «Factfulness» y «El arte de pensar» (13-12): revisados sin búsqueda web; confirmar el título exacto de la
   edición de Deusto, la ciudad de Ediciones B, y las cifras de pobreza extrema del libro (¿29 % → 9 %, 1997-2017?);
   si se confirman, ponerlas en la pregunta. Si se confirma el índice español de Dobelli, se puede decir qué
