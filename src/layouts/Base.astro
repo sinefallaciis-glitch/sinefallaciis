@@ -72,6 +72,7 @@ const jsonLd = esError ? [] : [...datosSitio, ...datosEstructurados];
     {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
   </head>
   <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
     <header class="cabecera">
       <div class="contenedor">
         <a class="marca" href="/">Sine <span>Fallaciis</span></a>
@@ -84,7 +85,7 @@ const jsonLd = esError ? [] : [...datosSitio, ...datosEstructurados];
       </div>
     </header>
 
-    <main>
+    <main id="contenido" tabindex="-1">
       <div class="contenedor">
         <slot />
       </div>

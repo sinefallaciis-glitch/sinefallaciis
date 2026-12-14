@@ -25,20 +25,16 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Arreglar la medida de audiencia** (O2-KR3): hoy parece contar robots (10 visitas/día exactas, solo portada).
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales (hay 25): conclusión irrelevante (*ignoratio elenchi*, la menciona *non sequitur*), afirmar el consecuente si se quiere aparte. /falacias/ ocupa 7 de 10 pantallas en el móvil: sitio para ~5 más. **La chuleta de falacias impresa cabe en 1 hoja con 26 como máximo** (12-12, márgenes ya ajustados): antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.
-- Cuentos: como mucho uno por semana (regla del 05-12). Siguiente cuento, desde el 14-12 (ideas sin cuento aún: efecto halo, falacia de la falacia, sesgo retrospectivo; el hombre de paja ya tiene dos). Al escribirlo, rellenar su campo `ideas`.
+- Cuentos: como mucho uno por semana (regla del 05-12). El de la semana del 14-12 ya está (falacia del jugador). Siguiente, desde el 21-12 (ideas sin cuento aún con sentido para peques: sesgo retrospectivo «¡ya lo sabía!», sesgo de grupo; efecto halo se parece mucho a «El ruiseñor Tino»). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
+- «La marmota Bárbara» (14-12): si se usa en clase, una hoja imprimible de «los palitos» (seis columnas para apuntar tiradas).
 - **Reto del día** (/reto/, 14-12): 48 casos (14 propios + los 34 de /practica/), da la vuelta el 31-01-2027.
   Antes, escribir más casos propios y añadirlos AL FINAL de `secuenciaReto` (src/data/reto.ts) para no cambiar
   los días pasados. Ideas: un reto del día para peques (con dibujo y para leer con un adulto), botón «Compartir
   el reto de hoy», y medir si /reto/ trae visitas que vuelven. Si gusta, valorar un enlace en el menú (🔒).
   Si alguien deja la página abierta pasada la medianoche, el caso no cambia hasta recargar (aceptable).
-- Accesibilidad: no hay enlace «Saltar al contenido»; al tabular se recorre todo el menú antes del contenido (QA 14-12).
-- Libros «Factfulness» y «El arte de pensar» (13-12): revisados sin búsqueda web; confirmar el título exacto de la
-  edición de Deusto, la ciudad de Ediciones B, y las cifras de pobreza extrema del libro (¿29 % → 9 %, 1997-2017?);
-  si se confirman, ponerlas en la pregunta. Si se confirma el índice español de Dobelli, se puede decir qué
-  sesgos tienen capítulo propio. Más libros posibles:
-  *El cisne negro* (Taleb), *Influencia* (Cialdini).
+- Más libros posibles: *El cisne negro* (Taleb), *Influencia* (Cialdini). Verificarlos con búsqueda web antes de proponerlos.
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
 - «Sesgo de confirmación» (ampliado) en la futura guía didáctica de 9-12.
 - Valorar «Tu quoque» en la ruta de adolescentes de «Empieza aquí» y «Petición de principio» en alguna.
@@ -47,7 +43,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Guía didáctica de 9-12 (08-12, ocho sesiones): al publicar una historia nueva, añadir su apartado; valorar un apartado para las fichas de falacias más usadas en clase y otro para «Sesgo de confirmación», «Pregunta compleja» y «Carga de la prueba». Si algún docente lo pide, versión imprimible de las tarjetas A/B/C y de la plantilla de los aviones.
 - Cuentos largos para 4 años: «La morsa que nunca vino» (~1.080 palabras) y «Los dos tarros» (~940) superan las 600 de la guía de estilo; valorar versión más corta o partir la lectura en dos.
 - Añadir cada falacia nueva a la ruta que toque en `src/pages/empieza.astro` (las rutas se eligen a mano). Las rutas ya tienen 6 paradas: a partir de ahora, sustituir en vez de añadir.
-- Guía didáctica de cuentos: al publicar cada cuento nuevo, añadir su sección (ya están los doce).
+- Guía didáctica de cuentos: al publicar cada cuento nuevo, añadir su sección (ya están los diecisiete).
 - Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
