@@ -1,0 +1,229 @@
+---
+// «Reto del día» (/reto/): un caso corto cada día, el mismo para todos, mezclando falacias y sesgos.
+// Los casos y el orden de los días están en src/data/reto.ts.
+// - Sin JavaScript se ve el caso del día en que se compiló la web, con «Ver la solución» desplegable.
+// - Con JavaScript, el navegador elige el caso de la fecha local del lector (cambia a medianoche aunque no se
+//   publique nada), convierte las opciones en botones y lleva la cuenta de los días seguidos que ha jugado.
+//   Esa racha se guarda SOLO en el propio navegador (localStorage): no se envía a ningún sitio ni hay cuentas.
+//   La racha cuenta días jugados, no aciertos: fallar un caso difícil también enseña (ver docs/KPIS.md).
+import Base from '../layouts/Base.astro';
+import '../styles/practica.css';
+import { fichasDe } from '../data/contenido';
+import { secuenciaReto, diaReto, indiceReto, INICIO_RETO } from '../data/reto';
+
+const nombres = {
+  falacias: new Map((await fichasDe('falacias')).map((f) => [f.id, f.data.titulo as string])),
+  sesgos: new Map((await fichasDe('sesgos')).map((f) => [f.id, f.data.titulo as string])),
+};
+const ids = new Set<string>();
+for (const c of secuenciaReto) {
+  const n = nombres[c.coleccion];
+  for (const s of [...c.opciones, c.correcta]) {
+    if (!n.has(s)) throw new Error(`Reto del día: el caso «${c.id}» usa «${s}», que no existe en src/content/${c.coleccion}/.`);
+  }
+  if (!c.opciones.includes(c.correcta)) throw new Error(`Reto del día: en «${c.id}» la respuesta correcta no está entre las opciones.`);
+  if (ids.has(c.id)) throw new Error(`Reto del día: el caso «${c.id}» está repetido.`);
+  ids.add(c.id);
+}
+const hoy = new Date();
+const fechaCompilacion = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
+const indiceCompilacion = indiceReto(diaReto(fechaCompilacion));
+const total = secuenciaReto.length;
+---
+
+<Base
+  titulo="Reto del día"
+  descripcion="Cada día, un caso corto y el mismo para todos: ¿qué falacia o qué sesgo se esconde? Respóndelo en un minuto, lee la explicación y vuelve mañana."
+>
+  <div class="practica reto-dia" data-reto data-inicio={INICIO_RETO} data-total={total}>
+    <p class="antetitulo"><a href="/practica/">Práctica</a> · Reto del día</p>
+    <h1>Reto del día</h1>
+    <p class="practica-intro">
+      Cada día, un caso nuevo, el mismo para todo el que entre. Unas veces se esconde una trampa al discutir (una
+      falacia) y otras, una trampa de la propia mente (un sesgo). Te lleva un minuto. Lo importante no es acertar
+      el nombre, sino ver <em>por qué</em> falla el razonamiento.
+    </p>
+
+    <p class="meta practica-aviso" data-aviso-js hidden>
+      Pulsa la opción que creas correcta. Mañana, a medianoche, habrá un caso nuevo. La cuenta de días seguidos se
+      guarda solo en este navegador: no se envía a ningún sitio y no hace falta registrarse.
+    </p>
+
+    <div class="casos">
+      {secuenciaReto.map((c, i) => {
+        const n = nombres[c.coleccion];
+        const pregunta = c.coleccion === 'falacias' ? '¿Qué falacia es?' : '¿Qué sesgo es?';
+        return (
+          <article class="caso" id={`reto-${c.id}`} data-caso data-indice={i} data-correcta={c.correcta} hidden={i !== indiceCompilacion}>
+            <h2 tabindex="-1">El reto de hoy <span class="reto-tipo">· {c.coleccion === 'falacias' ? 'Falacias' : 'Sesgos'}</span></h2>
+            <p class="caso-texto">{c.caso}</p>
+            <p class="caso-pregunta" id={`pregunta-${c.id}`}>{pregunta}</p>
+            <ul class="opciones" aria-labelledby={`pregunta-${c.id}`} data-opciones>
+              {c.opciones.map((s) => (
+                <li><span class="opcion" data-opcion={s}>{n.get(s)}</span></li>
+              ))}
+            </ul>
+            <details class="solucion" data-solucion>
+              <summary>Ver la solución</summary>
+              <div data-explicacion>
+                <p><strong>Respuesta: {n.get(c.correcta)}.</strong> {c.explicacion}</p>
+                <p class="leer-ficha"><a href={`/${c.coleccion}/${c.correcta}/`}>Lee la ficha: {n.get(c.correcta)}</a></p>
+              </div>
+            </details>
+            <div class="respuesta" aria-live="polite" data-respuesta></div>
+          </article>
+        );
+      })}
+    </div>
+
+    <p class="reto-racha caja" data-racha hidden aria-live="polite"></p>
+
+    <div class="caja">
+      <p><strong>En clase o en casa</strong></p>
+      <p>
+        Leed el reto en voz alta al empezar el día y votad antes de mirar la solución. Después, pensad juntos: ¿qué
+        tendría que cambiar en el caso para que el razonamiento fuera bueno?
+      </p>
+    </div>
+
+    <h2>¿Te quedas con ganas?</h2>
+    <ul>
+      <li><a href="/practica/">¿Qué falacia es?</a>: casos cortos de trampas al discutir, en varias tandas.</li>
+      <li><a href="/practica/sesgos/">¿Qué sesgo es?</a>: casos de trampas de la propia mente.</li>
+      <li>Reto extra: inventa tú un caso con la trampa de hoy y pruébalo con alguien. ¿La pilla?</li>
+    </ul>
+  </div>
+</Base>
+
+<script>
+  // Elige el caso del día según la fecha local, lo convierte en botones y lleva la racha (solo en este navegador).
+  const raiz = document.querySelector<HTMLElement>('[data-reto]');
+  const CLAVE = 'sinefallaciis-reto';
+
+  function fechaLocal(d: Date) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function msDe(f: string) {
+    const [a, m, d] = f.split('-').map(Number);
+    return Date.UTC(a, m - 1, d);
+  }
+
+  interface Estado { ultimo?: string; racha?: number; mejor?: number; hoy?: { fecha: string; caso: string; opcion: string } }
+  function leer(): Estado {
+    try {
+      const e = JSON.parse(localStorage.getItem(CLAVE) || '{}');
+      return e && typeof e === 'object' && !Array.isArray(e) ? e : {};
+    } catch { return {}; }
+  }
+  function guardar(e: Estado) {
+    try { localStorage.setItem(CLAVE, JSON.stringify(e)); return true; } catch { return false; }
+  }
+
+  if (raiz) {
+    const hoy = fechaLocal(new Date());
+    const total = Number(raiz.dataset.total);
+    const dia = Math.round((msDe(hoy) - msDe(raiz.dataset.inicio || hoy)) / 86400000);
+    const indice = ((dia % total) + total) % total;
+    const casos = Array.from(raiz.querySelectorAll<HTMLElement>('[data-caso]'));
+    const caso = casos.find((c) => Number(c.dataset.indice) === indice) ?? casos[0];
+    casos.forEach((c) => { c.hidden = c !== caso; });
+
+    const cajaRacha = raiz.querySelector<HTMLElement>('[data-racha]');
+    const aviso = raiz.querySelector<HTMLElement>('[data-aviso-js]');
+    if (aviso) aviso.hidden = false;
+
+    // «Ayer» se calcula con fechas de calendario (no restando 24 h), para que el cambio de hora no rompa la racha.
+    function esAyer(f?: string) {
+      return Boolean(f) && Math.round((msDe(hoy) - msDe(f!)) / 86400000) === 1;
+    }
+
+    function pintarRacha(e: Estado, recien: boolean) {
+      if (!cajaRacha) return;
+      const racha = e.ultimo === hoy || esAyer(e.ultimo) ? e.racha ?? 0 : 0;
+      const mejor = Math.max(e.mejor ?? 0, racha);
+      let texto: string;
+      if (e.ultimo === hoy) {
+        texto = racha === 1
+          ? (recien ? (mejor > 1 ? '¡Empiezas otra racha! ' : '¡Primer día! ') : '') + 'Llevas 1 día de reto.' + (mejor > 1 ? ` Tu mejor racha: ${mejor} días.` : '') + ' Vuelve mañana para seguir.'
+          : `🔥 Llevas ${racha} días seguidos.` + (mejor > racha ? ` Tu mejor racha: ${mejor}.` : '') + ' Mañana, otro caso.';
+      } else if (racha > 0) {
+        texto = `🔥 Llevas ${racha} ${racha === 1 ? 'día' : 'días seguidos'}. Responde el de hoy para no perder la racha.`;
+      } else {
+        texto = mejor > 0 ? `Tu mejor racha: ${mejor} ${mejor === 1 ? 'día' : 'días'}. Responde el de hoy y empieza otra.` : '';
+      }
+      cajaRacha.textContent = texto;
+      cajaRacha.hidden = texto === '';
+    }
+
+    function marcar(boton: HTMLButtonElement, texto: string, clase: string) {
+      boton.classList.add(clase);
+      const etiqueta = document.createElement('span');
+      etiqueta.className = 'etiqueta';
+      etiqueta.textContent = texto;
+      boton.append(etiqueta);
+    }
+
+    let respondido = false;
+    function mostrarRespuesta(elegido: HTMLButtonElement) {
+      respondido = true;
+      const correcta = caso.dataset.correcta;
+      const acierto = elegido.dataset.opcion === correcta;
+      caso.querySelectorAll<HTMLButtonElement>('button[data-opcion]').forEach((b) => {
+        b.setAttribute('aria-disabled', 'true');
+        if (b.dataset.opcion === correcta) marcar(b, b === elegido ? '✓ Tu respuesta: correcta' : '✓ Correcta', 'es-correcta');
+        else if (b === elegido) marcar(b, '✗ Tu respuesta', 'es-fallo');
+      });
+      const caja = caso.querySelector<HTMLElement>('[data-respuesta]');
+      const explicacion = caso.querySelector<HTMLElement>('[data-explicacion]');
+      if (caja && explicacion) {
+        caja.className = `respuesta ${acierto ? 'acierto' : 'fallo'}`;
+        const titular = document.createElement('p');
+        titular.className = 'respuesta-titular';
+        titular.textContent = acierto ? '✓ ¡Bien visto!' : '✗ Esta vez no. Fíjate en la explicación:';
+        caja.replaceChildren(titular, ...Array.from(explicacion.cloneNode(true).childNodes));
+      }
+    }
+
+    function responder(elegido: HTMLButtonElement) {
+      if (respondido) return;
+      mostrarRespuesta(elegido);
+      const e = leer();
+      if (e.ultimo !== hoy) {
+        e.racha = esAyer(e.ultimo) ? (e.racha ?? 0) + 1 : 1;
+        e.ultimo = hoy;
+        e.mejor = Math.max(e.mejor ?? 0, e.racha);
+      }
+      e.hoy = { fecha: hoy, caso: caso.id, opcion: elegido.dataset.opcion || '' };
+      if (guardar(e)) pintarRacha(e, true);
+    }
+
+    const solucion = caso.querySelector<HTMLDetailsElement>('[data-solucion]');
+    if (solucion) solucion.hidden = true;
+    const botones: HTMLButtonElement[] = [];
+    caso.querySelectorAll<HTMLElement>('[data-opciones] [data-opcion]').forEach((el) => {
+      const boton = document.createElement('button');
+      boton.type = 'button';
+      boton.className = 'opcion';
+      boton.dataset.opcion = el.dataset.opcion;
+      boton.textContent = el.textContent ?? '';
+      boton.addEventListener('click', () => responder(boton));
+      el.replaceWith(boton);
+      botones.push(boton);
+    });
+
+    // Si ya lo respondió hoy en este navegador, se enseña su respuesta en vez de dejarle volver a pulsar.
+    const estado = leer();
+    if (estado.hoy && estado.hoy.fecha === hoy && estado.hoy.caso === caso.id) {
+      const previo = botones.find((b) => b.dataset.opcion === estado.hoy!.opcion);
+      if (previo) mostrarRespuesta(previo);
+    }
+    pintarRacha(estado, false);
+  }
+</script>
+
+<style is:global>
+  .reto-dia .casos { margin: 1.25rem 0; }
+  .reto-dia .caso[hidden], .reto-dia .reto-racha[hidden] { display: none; }
+  .reto-dia .reto-tipo { font-weight: 400; color: var(--tinta-suave); font-size: 0.95rem; }
+  .reto-dia .reto-racha { font-family: var(--sans); font-weight: 600; margin: 0 0 1rem; }
+</style>

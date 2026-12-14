@@ -1,0 +1,51 @@
+/* Estilos de los ejercicios de práctica (/practica/, /practica/sesgos/ y /reto/).
+ Globales porque los botones y las respuestas los crea el JavaScript; todo va bajo .practica. */
+.practica { max-width: var(--ancho-texto); margin: 0 auto; }
+.practica .practica-intro { color: var(--tinta-suave); }
+.practica .practica-aviso { margin-top: -0.3rem; }
+.practica .practica-aviso[hidden], .practica .marcador[hidden], .practica .solucion[hidden] { display: none; }
+
+.practica .casos { list-style: none; margin: 1.5rem 0; padding: 0; }
+.practica .caso { border: 1px solid var(--linea); border-radius: 12px; background: #fffdf9; padding: 1rem 1.1rem; margin: 0 0 1.1rem; }
+.practica .caso:target { border-color: var(--acento); box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 25%, transparent); scroll-margin-top: 1rem; }
+.practica .caso h2 { margin: 0 0 0.4rem; font-size: 1.15rem; font-family: var(--sans); }
+.practica .caso h2:focus { outline: none; }
+.practica .caso h2:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.practica .caso-texto { margin: 0 0 0.6rem; }
+.practica .caso-pregunta { margin: 0 0 0.4rem; font-family: var(--sans); font-weight: 600; font-size: 0.95rem; }
+
+.practica .opciones { list-style: none; margin: 0 0 0.6rem; padding: 0; display: grid; gap: 0.5rem; }
+/* Sin JavaScript: las opciones son una lista de nombres */
+.practica span.opcion { font-family: var(--sans); font-size: 1rem; }
+.practica span.opcion::before { content: '○ '; color: var(--tinta-suave); }
+/* Con JavaScript: botones a todo lo ancho, cómodos de pulsar en móvil */
+.practica button.opcion {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.2rem 0.8rem;
+  width: 100%; min-height: 44px; padding: 0.55rem 0.9rem; text-align: left; cursor: pointer;
+  font: inherit; font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--tinta);
+  background: var(--papel); border: 2px solid #8f8576; border-radius: 8px;
+}
+.practica button.opcion:hover:not([aria-disabled='true']) { border-color: var(--acento); }
+.practica button.opcion:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.practica button.opcion[aria-disabled='true'] { cursor: default; }
+.practica button.opcion[aria-disabled='true']:not(.es-correcta):not(.es-fallo) { color: var(--tinta-suave); border-color: var(--linea); }
+.practica button.opcion.es-correcta { background: #e3f1e6; border-color: #23683a; color: #17452a; }
+.practica button.opcion.es-fallo { background: #f9e4df; border-color: #a8432a; color: #6e2414; }
+.practica .opcion .etiqueta { font-size: 0.85rem; font-weight: 700; }
+
+.practica .solucion summary { font-family: var(--sans); font-weight: 600; cursor: pointer; color: var(--acento); min-height: 44px; display: flex; align-items: center; }
+.practica .solucion summary:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.practica .solucion p, .practica .respuesta p { margin: 0.4rem 0; }
+.practica .leer-ficha { font-family: var(--sans); font-size: 0.95rem; }
+
+.practica .respuesta:empty { display: none; }
+.practica .respuesta { border-left: 4px solid var(--linea); padding: 0.2rem 0 0.2rem 0.9rem; margin-top: 0.4rem; }
+.practica .respuesta.acierto { border-left-color: #23683a; }
+.practica .respuesta.fallo { border-left-color: #a8432a; }
+.practica .respuesta-titular { font-family: var(--sans); font-weight: 700; }
+.practica .respuesta.acierto .respuesta-titular { color: #17452a; }
+.practica .respuesta.fallo .respuesta-titular { color: #6e2414; }
+
+.practica .marcador h2 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+.practica .marcador-final:empty { display: none; }
+.practica .marcador-final { font-weight: 700; }

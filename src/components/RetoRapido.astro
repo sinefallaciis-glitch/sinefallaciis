@@ -4,7 +4,7 @@
 // `desfase` hace que cada página muestre un caso distinto el mismo día (portada 0, /para/9-12/ 3…).
 // `tipo="sesgos"` saca el caso del ejercicio «¿Qué sesgo es?» (/practica/sesgos/) en vez del de falacias.
 import { fichasDe } from '../data/contenido';
-import { casosPractica } from '../data/practica';
+import { casosPractica, tandasPractica } from '../data/practica';
 import { casosSesgos } from '../data/practica-sesgos';
 
 interface Props {
@@ -39,7 +39,7 @@ const urlPractica = esSesgo ? '/practica/sesgos/' : '/practica/';
     <p><strong>Respuesta: {nombre.get(reto.correcta)}.</strong> {reto.explicacion}</p>
     <p><a href={`/${tipo}/${reto.correcta}/`}>Lee la ficha: {nombre.get(reto.correcta)}</a></p>
   </details>
-  <p class="reto-mas">¿Quieres más? <a href={urlPractica}>Prueba los {casos.length} retos de «{pregunta}»</a></p>
+  <p class="reto-mas">¿Quieres uno cada día? El <a href="/reto/">Reto del día</a> cambia a medianoche y lleva la cuenta de tus días seguidos. Y si quieres más: <a href={urlPractica}>«{pregunta}», {casos.length} casos{esSesgo ? '' : ` en ${tandasPractica.length} tandas`}</a>.</p>
 </section>
 
 <style>

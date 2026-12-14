@@ -2,6 +2,47 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-14 (lunes) · Reto del día: un caso nuevo cada día y racha de días seguidos
+
+**Hecho**
+- **Formato nuevo: «Reto del día»** (/reto/; O1-KR1 de diciembre y O2-KR2, «un motivo para volver»). Cada día, un
+  caso corto, el mismo para todos, que mezcla falacias y sesgos. Lo elige el navegador con la fecha del lector,
+  así que **cambia a medianoche aunque no se publique nada**. Botones, corrección y explicación como en /practica/
+  y una **racha de días seguidos** que cuenta días jugados, no aciertos (fallar uno difícil también enseña). La
+  racha se guarda solo en el propio navegador: sin cuentas, sin cookies, nada se envía. Sin JavaScript se ve el
+  caso del día de la compilación con «Ver la solución». 3,1 pantallas en el móvil.
+  **14 casos nuevos escritos para el reto** (dos semanas; no salen en /practica/): ad hominem, hombre de paja,
+  falso dilema, causa falsa, generalización apresurada, pendiente resbaladiza, mayoría, carga de la prueba, tu
+  quoque, confirmación, disponibilidad, halo, superviviente y anclaje. 6 con adolescentes, 6 con adultos, 2 con
+  niños. Después siguen, alternos, los 34 de /practica/: 48 días antes de repetir.
+  Rigor (sin búsqueda web): VISTO BUENO con correcciones (impresora «mucho más papel», no «el doble»; caso de las
+  libretas tenía dos respuestas defendibles → se cambió la opción de halo; el anclaje con número de participante
+  es el menos sólido en los estudios → caso nuevo de la jirafa con la pregunta «¿más de X, o menos?», como los
+  experimentos clásicos). Lector escéptico: aptos con cambios (tres casos se parecían a otros ya publicados;
+  entrenadora con un dilema más claro; Teo: «no sabes quién hay detrás de esas cuentas»; marcas inventadas
+  quitadas porque no se podía comprobar que no existen; «cuñado» → «hermano» para evitar el tópico; el sushi ya
+  no empuja a comer lo que no gusta). Pedagógico: apto con cambios (en la jirafa, «más o menos de 12 metros» se
+  leía como «unos 12»; la profe avisa de que los números son al azar; tres frases más claras).
+- **Mejora de la web: el reto, enlazado donde se practica.** «Un reto rápido» (portada y /para/), /empieza/,
+  /practica/ y /practica/sesgos/ enlazan el Reto del día, y está en el mapa del sitio. Los estilos de los
+  ejercicios pasan a un archivo común (src/styles/practica.css) para que /reto/ y /practica/ se vean igual.
+- **Arreglo pequeño:** «Un reto rápido» decía «Prueba los 25 retos», pero /practica/ enseña 10 por página. Ahora
+  dice «25 casos en 3 tandas».
+- QA: compilación, 0 enlaces rotos, Lighthouse 100 en /reto/, /practica/ y /practica/sesgos/; racha probada con
+  días seguidos, día saltado, cambio de hora (29-03-2027), almacenamiento bloqueado y datos guardados corruptos
+  (arreglado: ya no da error). Mensaje corregido: tras perder una racha ya no dice «¡Primer día!».
+- Sin *issues* de lectores. PR #54 (cuenta de X) sigue abierta sin comentarios de Miguel: no se ha tocado. Sin
+  búsqueda web ni acceso a sinefallaciis.com desde esta sesión.
+
+**KPIs antes → después**
+- Fichas 65 → 65 (hoy la pieza es un juego, no una ficha) · casos para practicar 34 → 48 · huérfanas 0 · enlaces
+  rotos 0 · demasiado largas en móvil 0 ✅ · Lighthouse 100 en las páginas tocadas.
+- O1-KR1 (un formato nuevo al mes): diciembre ✅ · O2-KR2 (motivo para volver): primer paso ✅.
+- Audiencia: sin datos nuevos fiables (7 días: 0 visitas; 30 días: 40, todas «directo» desde EE. UU.).
+
+**Siguiente**: el 15-12, una puerta de entrada para peques o 9-12 (lista de ideas clave por edad, O1-KR2). El
+reto tiene casos para 48 días; antes del 29-01-2027, añadir casos nuevos al final de la secuencia.
+
 ## 2026-12-13 (domingo, 2.ª ronda, a petición de Miguel) · Revisión de los KPIs y transparencia con los comentarios
 
 **Hecho**
