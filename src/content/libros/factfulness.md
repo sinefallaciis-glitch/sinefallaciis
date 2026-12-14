@@ -8,6 +8,7 @@ publico: [adultos, educadores]
 fuentes:
   - "Rosling, H., Rosling, O. y Rosling Rönnlund, A. (2018). Factfulness: Ten Reasons We're Wrong About the World – and Why Things Are Better Than You Think. Londres: Sceptre."
   - "Rosling, H., Rosling, O. y Rosling Rönnlund, A. (2018). Factfulness. Diez razones por las que estamos equivocados sobre el mundo. Y por qué las cosas están mejor de lo que piensas. Barcelona: Deusto."
+  - "Gapminder. Factfulness: notas del libro y pregunta 3 del test (pobreza extrema; datos del Banco Mundial, umbral de 1,90 dólares al día). https://www.gapminder.org/factfulness-book/notes/"
 etiquetas: [datos, estadística, sesgos, clásico]
 orden: 3
 ---
@@ -60,15 +61,16 @@ crítica de noticias y gráficas. El test inicial puede servir como actividad en
 
 ## Para pensar
 
-Prueba una pregunta parecida a las del test. *En los veinte años anteriores a 2017, la proporción de
-personas del mundo que vivían en pobreza extrema…*
+Prueba una de las preguntas del test (resumida con nuestras palabras; el libro es de 2018). *En los veinte
+años anteriores al libro, la proporción de personas del mundo que vivían en pobreza extrema…*
 
 - a) casi se había duplicado.
 - b) se había mantenido más o menos igual.
 - c) casi se había reducido a la mitad.
 
-Según los datos que recoge el libro, la respuesta es la **c**: es la opción que más se acerca, porque la
-proporción bajó mucho. Si elegiste otra, no eres el único; eso es justo lo que el libro quiere mostrar.
+La respuesta correcta es la **c**. El libro usa datos del Banco Mundial: la proporción pasó del 34 % en 1993
+al 10,7 % en 2013; es decir, bajó incluso más que a la mitad. Si elegiste otra, no eres el único; eso es justo
+lo que el libro quiere mostrar.
 Ojo: «pobreza extrema» se mide con un umbral (una cantidad de dinero al día), y con un umbral más alto la
 mejora sale menor. Preguntar cómo se mide algo es tan importante como mirar la cifra.
 

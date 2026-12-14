@@ -2,6 +2,40 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-14 (lunes, 2.ª ronda) · Cuento del «ya toca», libros verificados con búsqueda web y «Saltar al contenido»
+
+**Hecho**
+- **Cuento nuevo: «La marmota Bárbara y el seis que no llegaba»** (4-8 años, ~560 palabras; primera puerta de
+  entrada para peques a la [falacia del jugador](/falacias/falacia-del-jugador/), O1-KR2). Bárbara lleva cinco
+  tiradas sin el seis que necesita para salir y está segura de que el dado «se lo debe». La lechuza Uma mezcla el
+  dado con otro idéntico recién sacado de la caja: «¿cuál es el que te debe el seis?». Al final salen dos seises
+  seguidos (el seis tampoco «descansa»). Es un juego inventado, no el parchís (allí se sale con un cinco). Con
+  «Para hablar después», caja para adultos (también enlaza a causa falsa por lo de soplar el dado) y actividad de
+  apuntar tiradas con palitos; apartado 17 en la guía didáctica de cuentos. Es el cuento de esta semana.
+  Rigor: VISTO BUENO con cambios (la variante de 7-8 años de la guía podía enseñar lo contrario: con muchas
+  tiradas las diferencias en palitos crecen aunque las proporciones se igualen → ahora compara si algún número se
+  queda sin salir; «casi todos los adultos» → «muchos»). Lector escéptico: apto con cambios (los «dos seises
+  seguidos» no cuadraban con los turnos; «un cinco» distraía a quien juega al parchís; Bárbara deja de soplar el
+  dado; un razonamiento flojo de la caja; pregunta «al revés» tras un seis para no reforzar el «tocaba»; nadie
+  se tapa la risa). Pedagógico: apto con retoques de frases. QA: 12 pantallas en el móvil, Lighthouse 100/100.
+- **Mejora de la web: enlace «Saltar al contenido»** (accesibilidad). Invisible hasta que se pulsa el tabulador;
+  lleva directamente al contenido sin recorrer el menú. No sale al imprimir. Probado en móvil y escritorio.
+- **Arreglo pequeño: «Factfulness» y «El arte de pensar» verificados con búsqueda web** (se publicaron el 13-12
+  sin ella). Confirmados títulos, editoriales, traducciones, los diez instintos, el test y los capítulos de
+  Dobelli. Corregido: la pregunta de pobreza extrema ahora da el dato del libro (Banco Mundial: 34 % en 1993 →
+  10,7 % en 2013) y deja claro que habla de los veinte años anteriores al libro; quitado que la edición inglesa
+  «reúne dos libros alemanes» (no verificable) y los «capítulos de dos o tres páginas»; la crítica a Dobelli,
+  concretada (2013, ideas y pasajes de otros autores sin citar con detalle).
+- Sin *issues* de lectores abiertas. PR #54 (cuenta de X) sigue abierta sin comentarios de Miguel.
+
+**KPIs antes → después**
+- Fichas 65 → 66 · ideas con cuento (solo dato) 38 % → 41 % · enlaces rotos 0 · huérfanas 0 · demasiado largas en
+  el móvil 0 ✅ · Lighthouse 100 en accesibilidad en las páginas tocadas.
+- Audiencia: sin datos nuevos fiables.
+
+**Siguiente**: lista de ideas clave por edad (O1-KR2) para elegir las próximas puertas de entrada; a partir del
+21-12, el siguiente cuento.
+
 ## 2026-12-14 (lunes) · Reto del día: un caso nuevo cada día y racha de días seguidos
 
 **Hecho**

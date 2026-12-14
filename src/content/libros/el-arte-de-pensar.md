@@ -2,7 +2,7 @@
 titulo: El arte de pensar
 autor: Rolf Dobelli
 anio: 2011
-resumen: Un repaso ágil de decenas de sesgos y errores de razonamiento, en capítulos de dos o tres páginas que se leen a ratos.
+resumen: Un repaso ágil de decenas de sesgos y errores de razonamiento, en capítulos muy cortos que se leen a ratos.
 fecha: 2026-12-13
 publico: [adultos, educadores]
 fuentes:
@@ -19,9 +19,9 @@ orden: 4
 Rolf Dobelli es un escritor y empresario suizo; no es psicólogo ni investigador de estos temas. Publicó este libro en alemán en 2011
 (*Die Kunst des klaren Denkens*) y en España lo editó Ediciones B en 2013 con el título *El arte de pensar*
 y el subtítulo «52 errores de lógica que es mejor dejar que cometan otros». La edición inglesa, *The Art of
-Thinking Clearly* (2013), es más larga, con 99 capítulos, porque reúne dos libros alemanes.
+Thinking Clearly* (2013), es más larga, con 99 capítulos.
 
-La fórmula es sencilla: cada capítulo ocupa dos o tres páginas, presenta un error de razonamiento y lo
+La fórmula es sencilla: cada capítulo ocupa unas pocas páginas, presenta un error de razonamiento y lo
 ilustra con una situación cotidiana (una inversión, una compra, una entrevista de trabajo, una cena con
 amigos). Pasan por sus páginas muchos de los [sesgos cognitivos](/glosario/#sesgo-cognitivo) más conocidos,
 como el [sesgo del superviviente](/sesgos/sesgo-del-superviviente/), el [coste hundido](/sesgos/coste-hundido/),
@@ -39,9 +39,9 @@ trampas de razonamiento como la [falacia del jugador](/falacias/falacia-del-juga
 
 Un matiz importante: es divulgación rápida, no un estudio. Muchos capítulos resumen investigaciones de otros
 autores, como Daniel Kahneman y Amos Tversky, Robert Cialdini o Nassim Taleb. Al condensar tanto en tan poco
-espacio, algunos capítulos simplifican, y se le ha criticado que en ocasiones resume ideas ajenas sin citarlas
-con detalle. Si un tema te interesa, conviene ir después a la ficha de ese sesgo en esta web o a las fuentes
-originales; por ejemplo, a [Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/), de
+espacio, algunos capítulos simplifican, y en 2013 se le criticó por reproducir ideas y pasajes de otros
+autores sin citarlos con suficiente detalle. Si un
+tema te interesa, conviene ir después a la ficha de ese sesgo en esta web o a las fuentes originales; por ejemplo, a [Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/), de
 Kahneman.
 
 ## Para quién

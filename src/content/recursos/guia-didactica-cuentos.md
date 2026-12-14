@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: dieciséis cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los dieciséis cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: diecisiete cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los diecisiete cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -11,11 +11,11 @@ fuentes:
   - "Raghubir, P. y Krishna, A. (1999). Vital Dimensions in Volume Perception: Can the Eye Fool the Stomach? Journal of Marketing Research, 36(3), 313-326."
 ---
 
-Esta guía sirve para leer los dieciséis cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+Esta guía sirve para leer los diecisiete cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
 casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
 contar en vez de repetir, preguntar a quien sabe de verdad del tema, dar razones en vez de pedir solo
 con pena, comprobar qué nos dijeron de verdad antes de enfadarnos, buscar más opciones cuando parece que
-solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente, contestar a lo que el otro pidió de verdad, no a una versión agrandada, mirar la idea y no quién la dice, mirar paso a paso si una cadena de consecuencias pasaría de verdad, pensar si un consejo es bueno aunque quien lo da tampoco lo cumpla, o preguntarse qué falta cuando solo vemos lo que ha quedado.
+solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente, contestar a lo que el otro pidió de verdad, no a una versión agrandada, mirar la idea y no quién la dice, mirar paso a paso si una cadena de consecuencias pasaría de verdad, pensar si un consejo es bueno aunque quien lo da tampoco lo cumpla, preguntarse qué falta cuando solo vemos lo que ha quedado, o recordar que un dado no lleva la cuenta de las tiradas.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -45,6 +45,7 @@ otro.
 | [El puercoespín Fermín y la ventana](/cuentos/el-puercoespin-fermin-y-la-ventana/)<br><a href="#14-el-puercoespín-fermín-y-la-ventana" aria-label="Ver guía de «El puercoespín Fermín y la ventana»">Ver guía ↓</a> | Que un paso pequeño pueda traer otro no quiere decir que acabe en desastre: hay que mirar cada paso | ¿Y eso pasaría de verdad? | 20-25 min |
 | [El koala Nico y los rotuladores](/cuentos/el-koala-nico-y-los-rotuladores/)<br><a href="#15-el-koala-nico-y-los-rotuladores" aria-label="Ver guía de «El koala Nico y los rotuladores»">Ver guía ↓</a> | Que quien da un consejo tampoco lo cumpla no hace malo el consejo | ¿El consejo es bueno? | 20-25 min (y la prueba, al día siguiente) |
 | [El conejo Lalo y la caja del abuelo](/cuentos/el-conejo-lalo-y-la-caja-del-abuelo/)<br><a href="#16-el-conejo-lalo-y-la-caja-del-abuelo" aria-label="Ver guía de «El conejo Lalo y la caja del abuelo»">Ver guía ↓</a> | Si solo miramos lo que ha quedado, no vemos lo que se perdió por el camino | ¿Y los que faltan? | 20-25 min |
+| [La marmota Bárbara y el seis que no llegaba](/cuentos/la-marmota-barbara-y-el-seis/)<br><a href="#17-la-marmota-bárbara-y-el-seis-que-no-llegaba" aria-label="Ver guía de «La marmota Bárbara y el seis que no llegaba»">Ver guía ↓</a> | En el azar, lo que salió antes no cambia lo que saldrá ahora: el dado no lleva la cuenta | ¿El dado se acuerda? | 20-25 min |
 
 Debajo, cada cuento tiene su apartado: preguntas para antes, durante y después, y una actividad. Pulsa en su
 título para abrirlo. En la tabla, el título lleva al cuento y «Ver guía», directo a su apartado. Al
@@ -566,6 +567,44 @@ tiene; la pregunta es si se podría saber, no cuántos son.
 
 </details>
 
+<details class="guia-cuento" id="17-la-marmota-bárbara-y-el-seis-que-no-llegaba">
+<summary><h2>17. La marmota Bárbara y el seis que no llegaba</h2></summary>
+
+**La idea, para el adulto:** para sacar la ficha de casa hace falta un seis. La lechuza Uma y el sapo Ciro lo
+sacan a la primera; la marmota Bárbara lleva cinco tiradas sin él y decide que «ya toca», que el dado «se lo
+debe». Ciro le pregunta al dado si se acuerda de algo, y el dado, claro, no contesta. Uma saca de una caja un dado
+nuevo e igual, los mezcla bajo las alas y pregunta cuál es el que le debe el seis: Bárbara no lo sabe, y el dado
+tampoco. El cuento no dice que el seis no vaya a salir; puede salir en cualquier tirada, como antes. Y al final
+salen dos seises seguidos, uno a Ciro y otro a Uma: el seis tampoco «descansa». Cada tirada empieza de cero.
+
+**Antes de leer:** «Cuando juegas a un juego con dado y no te sale el número que quieres, ¿qué piensas?».
+
+**Durante:**
+- Cuando Bárbara dice «este dado me debe uno»: «¿Tú qué crees? ¿Un dado puede deber algo?».
+- Cuando Uma esconde los dos dados bajo las alas: «¿Sabrá Bárbara cuál es el viejo? ¿Importa?».
+- Al final, después del seis de Ciro y antes de que tire Uma: «¿Puede volver a salir un seis?».
+
+**Después:**
+1. ¿Por qué creía Bárbara que ya le tocaba el seis?
+2. ¿Para qué sacó Uma un dado nuevo? ¿Qué descubrió Bárbara?
+3. Salieron dos seises seguidos, uno a Ciro y otro a Uma. ¿Le tocaba al seis descansar?
+
+**Actividad: la hoja de los palitos.** Una hoja con seis columnas, del 1 al 6, y un dado. Por turnos, cada peque
+tira y pone un palito en la columna del número que sale. Cuando el seis lleve un rato sin salir, parad y preguntad:
+«¿Ya le toca? ¿El dado se acuerda?». Y justo después de un seis, al revés: «¿Ahora ya no puede salir?». Cada uno
+dice lo que cree y se tira: salga o no, no es porque «tocara». Al final, contad los palitos: con pocas
+tiradas es normal que unos números salgan más que otros, y también que haya rachas.
+
+Es un juego para mirar: nadie gana ni pierde nada, y celebramos lo que sale, no quién acierta.
+
+- **4-5 años:** basta con un dado grande de espuma y la pregunta «¿el dado se acuerda?».
+- **7-8 años:** que comparen una hoja de 12 tiradas con la de toda la clase junta (60 tiradas o más). En la de 12
+  es fácil que algún número no salga ni una vez; en la grande, todos acaban saliendo bastantes veces, aunque no
+  exactamente las mismas. Para el adulto: no es que el dado «devuelva» lo que faltaba; con muchas tiradas, las
+  rachas se diluyen en el total (lo explica la ficha de la [falacia del jugador](/falacias/falacia-del-jugador/)).
+
+</details>
+
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
 La pregunta de la topo Mía sirve para todo el curso. Escribidla en un cartel. Cuando alguien diga «todo el
@@ -590,6 +629,7 @@ Fijaos en señales como estas:
 - Ante un «y luego… y luego…», preguntan si cada paso pasaría de verdad.
 - Ante un «¡pues anda que tú!», se preguntan si el consejo era bueno.
 - Ante un «antes todo duraba más», preguntan por los que no llegaron hasta hoy.
+- Ante un «ya me toca» en un juego de dados, preguntan si el dado se acuerda.
 
 Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestre, mirad cómo han cambiado.
 
@@ -604,6 +644,7 @@ Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestr
 - [Pendiente resbaladiza](/falacias/pendiente-resbaladiza/): la cadena de «y luego… y luego…» de Fermín, en versión adulta.
 - [Tu quoque](/falacias/tu-quoque/): el «¡pues anda que tú!» de Nico, en versión adulta.
 - [Sesgo del superviviente](/sesgos/sesgo-del-superviviente/): la caja del abuelo de Lalo, en versión adulta.
+- [Falacia del jugador](/falacias/falacia-del-jugador/): el «ya toca» de Bárbara, en versión adulta.
 - [Apelación a la emoción](/falacias/apelacion-a-la-emocion/): la pena de Lupe y Teo, y la de muchos anuncios.
 - [Falso dilema](/falacias/falso-dilema/): el «o lo mío, o no juego» de Carola y Tomás, en versión adulta.
 - [Carga de la prueba](/falacias/carga-de-la-prueba/): el «demuéstrame tú que no» de Gil, en versión adulta.

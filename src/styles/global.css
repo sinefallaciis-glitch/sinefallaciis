@@ -60,6 +60,10 @@ blockquote {
 .menu a:hover, .menu a[aria-current='page'] { color: var(--acento); }
 
 main { padding: 2.5rem 0 4rem; }
+main:focus { outline: none; }
+/* Enlace «Saltar al contenido»: invisible hasta que se llega a él con el tabulador */
+.saltar { position: absolute; left: 0.5rem; top: -3rem; z-index: 10; padding: 0.5rem 0.9rem; background: var(--acento-oscuro); color: #fff; border-radius: 0 0 6px 6px; font-weight: 600; }
+.saltar:focus { top: 0; color: #fff; outline: 3px solid var(--acento); outline-offset: 2px; }
 
 /* Portada */
 .portada { padding: 2.5rem 0 1.5rem; max-width: 46rem; }
@@ -121,7 +125,7 @@ main { padding: 2.5rem 0 4rem; }
 
 /* Impresión: solo el contenido */
 @media print {
-  .cabecera, .pie, .migas, .no-imprimir { display: none !important; }
+  .saltar, .cabecera, .pie, .migas, .no-imprimir { display: none !important; }
   body { background: #fff; font-size: 12pt; }
   main { padding: 0; }
 }
