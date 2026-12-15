@@ -71,7 +71,8 @@ podrían demostrar que te equivocas.
 
 - **Comprobarlo todo cuesta.** Confirmar lo que ya sabemos es rápido.
 - **Equivocarse no gusta.** Tener razón es agradable; reconocer un error, sobre todo si lo dijimos en voz
-  alta, incomoda.
+  alta, incomoda. Y a veces ni lo vemos: si sabemos poco de un tema, cuesta notar los propios
+  fallos (lo estudia el [efecto Dunning-Kruger](/sesgos/efecto-dunning-kruger/)).
 - **Lo que nos llega ya viene filtrado.** Amigos que piensan parecido y aplicaciones que nos enseñan lo
   que nos gusta.
 

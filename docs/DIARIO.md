@@ -2,6 +2,41 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-15 (martes, 3.ª ronda) · «Efecto Dunning-Kruger», índice «En esta ficha» y fuentes de dos falacias
+
+**Hecho**
+- **Ficha nueva: «Efecto Dunning-Kruger»** (adolescentes y adultos; ~1.225 palabras). Quien menos sabe de algo
+  suele sobreestimar su nivel; según los autores, porque le faltan justo las habilidades para ver sus fallos.
+  Cuatro ejemplos (examen de Física, videojuego, paella «a ojo», empleado nuevo), el estudio de 1999 contado con
+  cifras exactas («superaban a 10-13 de cada 100 y creían superar a 55-68») y una caja de matices que la convierte
+  en ejercicio de pensamiento crítico: el debate estadístico sigue abierto (regresión a la media), la curva del
+  «monte de la estupidez» de las redes no sale del estudio, no dice que los que menos saben se crean los mejores,
+  y usar «eso es Dunning-Kruger» para callar a alguien es un ataque personal. Reto de la predicción al final.
+  Caso nuevo en /practica/sesgos/ («El torneo de ajedrez») y pregunta para la chuleta de sesgos. Enlazada desde
+  «Sesgo de confirmación» y «Falacia de la falacia».
+  Rigor (con búsqueda web, las 6 fuentes y las cifras comprobadas en el artículo original): VISTO BUENO con
+  cambios (la explicación de los autores pasa a «según sus autores», porque se discute). Lector escéptico: apto
+  con cambios («puesto 10-13» se leía al revés; jerga de videojuegos; Daniela decía «entre los primeros», que
+  contradecía la propia ficha → «en la mitad de arriba»). Pedagógico: apto con cambios (explicada «regresión a la
+  media», faltaba un espacio en el caso).
+- **Mejora de la web: índice plegable «En esta ficha»** en las fichas con 4 o más apartados (50 páginas; no en
+  cuentos). Lleva directo a «Cómo responder», «Para pensar» o «Fuentes» sin bajar 15 pantallas en el móvil. Plegado,
+  ocupa una línea; no sale al imprimir. QA (móvil y escritorio, teclado, impresión, enlaces con tildes,
+  contraste 5,4:1): todo OK.
+- **Arreglo pequeño: fuentes confirmadas con búsqueda web** de «Falacia genética» (Damer y Bennett, correctas) y
+  «Falacia de composición» (Damer correcta; en Bennett las entradas se llaman «Fallacy of Composition» y «Fallacy
+  of Division»: corregido).
+- Sin *issues* de lectores abiertas. PR #54 (cuenta de X) sigue abierta sin comentarios de Miguel: no se ha tocado.
+
+**KPIs antes → después**
+- Fichas 68 → 69 · sesgos 9 → 10, todos con caso de práctica ✅ · enlaces rotos 0 · huérfanas 0 · demasiado largas
+  en el móvil 0 ✅ (la más larga, 15,7 de 16) · imagen para compartir 0 pendientes. Lighthouse: 100 en rendimiento,
+  accesibilidad y SEO; 96 en «buenas prácticas» en las fichas con formulario (el antirrobots de Cloudflare no carga
+  desde esta sesión).
+- Audiencia: 10 visitas en 7 días, 50 en 30 días (cifras de muestra, poco fiables).
+
+**Siguiente**: lista de ideas clave por edad (O1-KR2); a partir del 21-12, el siguiente cuento.
+
 ## 2026-12-15 (martes, 2.ª ronda) · «Conclusión irrelevante», reverso para la baraja y fuentes de «Non sequitur»
 
 **Hecho**

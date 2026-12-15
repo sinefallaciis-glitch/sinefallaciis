@@ -5,7 +5,7 @@ fecha: 2026-12-09
 publico: [mayores, jovenes, adultos]
 fuentes:
   - "Damer, T. E. (2013). Attacking Faulty Reasoning: A Practical Guide to Fallacy-Free Arguments (7.ª ed.). Boston: Wadsworth, Cengage Learning (apartados «Fallacy of Composition» y «Fallacy of Division»)."
-  - "Bennett, B. (2012). Logically Fallacious: The Ultimate Collection of Over 300 Logical Fallacies. Sudbury (MA): eBookIt.com (entradas «Composition Fallacy» y «Division Fallacy»)."
+  - "Bennett, B. (2012). Logically Fallacious: The Ultimate Collection of Over 300 Logical Fallacies. Sudbury (MA): eBookIt.com (entradas «Fallacy of Composition» y «Fallacy of Division»)."
 etiquetas: [partes y todo, grupos, equipos, compras, división]
 tambienLlamada: [falacia de la composición, «si cada parte…, el todo también»]
 orden: 21
