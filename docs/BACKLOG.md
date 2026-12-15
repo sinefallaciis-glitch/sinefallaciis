@@ -49,8 +49,10 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, grupo de comparación) cuando tenga sitio (ver P1). «A ciegas» y «placebo», hechos el 06-12: vigilar que «a ciegas» en sentido figurado no active el recuadro.
-- Más sesgos (hay 9): efecto Dunning-Kruger (con sus matices, mejor con búsqueda web para el rigor).
-- Recuadro «Palabras de esta ficha»: ya prioriza términos específicos, pero muchas falacias solo tienen «Falacia» y «Argumento». Añadir al glosario términos que sí salen en sus textos (premisa, presunción de inocencia, refutar…).
+- Más sesgos (hay 10; «Efecto Dunning-Kruger» hecho el 15-12): exceso de confianza, efecto Barnum (horóscopos, tests de personalidad de redes), sesgo de punto ciego.
+- «Efecto Dunning-Kruger» (15-12, ~1.225 palabras): no alargarla. Valorarla en la ruta de adolescentes de «Empieza aquí» (videojuegos, exámenes). Su caso de práctica es fácil: si se hace otra tanda de sesgos, uno más sutil.
+- Índice «En esta ficha» (15-12): en la guía didáctica de cuentos solo lista los apartados generales, no los 17 cuentos (la tabla «Resumen» ya lleva a cada uno). Si se usa poco o estorba, quitarlo; si gusta, valorar que se abra solo en escritorio.
+- Recuadro «Palabras de esta ficha»: «premisa» y «refutar» ya están en el glosario; faltan otros que salen en las fichas (presunción de inocencia, regresión a la media…).
 - Glosario: las formas «el brote»/«del brote» saltarían también con el brote de una planta; vigilar si alguna ficha lo usa así.
 - Historia de John Snow (~950 palabras) supera un poco las 900 de la guía para 9-12: si se lee poco en esa edad, recortar «Qué pasó después».
 
@@ -94,7 +96,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 - «Apelación a la tradición» (~1.200 palabras): fuente Damer (7.ª ed.) revisada sin búsqueda web; confirmarla cuando haya acceso. Valorarla en la ruta de adultos de «Empieza aquí» (trabajo, «siempre se ha hecho así»).
 
-- Guía didáctica de cuentos (ahora con desplegables, 05-12): en la tabla «Resumen», valorar un enlace a cada apartado de la guía además de al cuento. Los apartados nuevos se añaden con `<details class="guia-cuento" id="…"><summary><h2>N. Título</h2></summary>` (ver los existentes).
+- Guía didáctica de cuentos (con desplegables, 05-12; la tabla «Resumen» ya enlaza a cada apartado). Los apartados nuevos se añaden con `<details class="guia-cuento" id="…"><summary><h2>N. Título</h2></summary>` (ver los existentes).
 - Páginas por edad (05-12): con más de 20 fichas, cada sección larga enseña 6 y «Ver N más». Si la lista de cuentos de peques pasa de 10 pantallas, bajar el umbral. Las 6 primeras son las de menor `orden`: revisar que sean las mejores para empezar.
 - «Efecto de encuadre»: caso para la tanda «¿Qué sesgo es?»; cuento para peques (p. ej. «medio lleno o medio vacío»); glosario: «encuadre», «aversión a la pérdida». Valorarla en la ruta de adultos de «Empieza aquí» (compras, ofertas).
 - Caso «La mochila del vídeo» (/practica/) se parece al anuncio de coches de la ficha de apelación a la emoción: si se hace otra tanda, variar el escenario.
@@ -108,9 +110,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Glosario con ejemplos plegables (07-12): 16,8 de 20 pantallas, sitio para ~10 términos. Siguientes («retrospectivo» hecho el 09-12; 17,6 de 20): «aversión a la pérdida», «ensayo clínico», «premisa»… Si vuelve a llenarse, plegar también «Más en» o partir en dos páginas.
 - Cuento «El conejo Lalo» (07-12): su actividad (rotuladores) va justo después de la del koala Nico, también con rotuladores; si los docentes lo notan, variar (pegamentos de barra secos, ceras). Valorar «El conejo Lalo» para la actividad de docentes «¿quién no aparece en la foto?».
 
-- «Falacia genética» (08-12): fuentes Damer (2013, 7.ª ed.) y Bennett (2012) revisadas sin búsqueda web; confirmar las entradas «Genetic Fallacy» cuando haya acceso. Valorarla en la ruta de adolescentes de «Empieza aquí» (bulos, «eso lo sacó de TikTok»). Cuento para peques posible (p. ej. una canción que se rechaza porque la inventó el hermano pequeño… sin que sea ad hominem).
+- «Falacia genética» (08-12): fuentes confirmadas con búsqueda web el 15-12. Valorarla en la ruta de adolescentes de «Empieza aquí» (bulos, «eso lo sacó de TikTok»). Cuento para peques posible (p. ej. una canción que se rechaza porque la inventó el hermano pequeño… sin que sea ad hominem).
 
-- «Falacia de composición» (09-12): fuentes Damer (2013) y Bennett (2012, entradas «Composition Fallacy» y «Division Fallacy») revisadas sin búsqueda web; confirmar en catálogo. Su caso de práctica («El equipo de estrellas», fútbol) se parece al ejemplo del baloncesto de la ficha: si se hace otra tanda, variar el terreno (p. ej. una canción hecha con «los mejores trozos»). Cuento para peques posible (p. ej. una sopa con todos los ingredientes favoritos que no sabe bien junta, sin mezclas raras). Valorarla en la ruta de 9-12 de «Empieza aquí».
+- «Falacia de composición» (09-12): fuentes confirmadas con búsqueda web el 15-12. Su caso de práctica («El equipo de estrellas», fútbol) se parece al ejemplo del baloncesto de la ficha: si se hace otra tanda, variar el terreno (p. ej. una canción hecha con «los mejores trozos»). Cuento para peques posible (p. ej. una sopa con todos los ingredientes favoritos que no sabe bien junta, sin mezclas raras). Valorarla en la ruta de 9-12 de «Empieza aquí».
 - Audiencia: si las cifras siguen saliendo en múltiplos de 10, pedir a Cloudflare también el número de muestras sin ajustar (o el intervalo de muestreo) para saber cuántas visitas reales hay.
 
 - «Falso término medio» (09-12, 2.ª revisión): fuente Bennett (2012, entrada «Argument to Moderation») revisada sin búsqueda web; confirmarla y, si se puede, añadir una segunda fuente. Valorarla en la ruta de adultos de «Empieza aquí» (negociaciones, «la verdad está en el medio»). Cuento para peques posible (p. ej. dos amigos discuten cuántos patos hay en el estanque y alguien dice «pues la mitad», cuando basta con contarlos). Caso de práctica «La edad del castillo»: si se hace otra tanda, uno más sutil (alguien que exagera para mover el medio).

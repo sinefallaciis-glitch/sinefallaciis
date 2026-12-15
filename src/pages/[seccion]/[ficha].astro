@@ -26,7 +26,12 @@ export async function getStaticPaths() {
 
 const { f, palabrasGlosario } = Astro.props;
 const seccion = getSeccion(f.collection);
-const { Content } = await render(f);
+const { Content, headings } = await render(f);
+// «En esta ficha»: índice plegado con los apartados principales (títulos ## del texto), para saltar
+// directamente a «Cómo responder» o a la actividad final sin bajar pantalla a pantalla en el móvil.
+// Solo en fichas con 4 o más apartados y nunca en los cuentos (son cortos y se leen de corrido).
+const apartados = f.collection === 'cuentos' ? [] : headings.filter((h) => h.depth === 2);
+const conIndice = apartados.length >= 4;
 const d = f.data as Record<string, any>;
 const sugeridas = await relacionadas(f);
 // «Ponte a prueba»: si el ejercicio /practica/ (falacias) o /practica/sesgos/ tiene un caso cuya respuesta es
@@ -131,6 +136,16 @@ const datosEstructurados = [
       <span class="meta" role="status" aria-live="polite" data-compartir-aviso></span>
     </p>
 
+    {conIndice && (
+      <details class="en-esta-ficha no-imprimir">
+        <summary>En esta ficha</summary>
+        <ol>
+          {apartados.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          {d.fuentes?.length > 0 && <li><a href="#fuentes">Fuentes</a></li>}
+        </ol>
+      </details>
+    )}
+
     <Content />
 
     {cuentosPeques.length > 0 && (
@@ -145,7 +160,7 @@ const datosEstructurados = [
 
     {d.fuentes?.length > 0 && (
       <section class="fuentes">
-        <h2>Fuentes</h2>
+        <h2 id="fuentes">Fuentes</h2>
         <ul>{d.fuentes.map((f: string) => <li>{f}</li>)}</ul>
       </section>
     )}
@@ -202,7 +217,7 @@ const datosEstructurados = [
       bloque.querySelector('button')?.addEventListener('click', () => window.print());
       // Si la ficha no tiene soluciones plegadas, no prometemos que salgan al imprimir (los desplegables de la
       // guía didáctica no son soluciones: también se abren al imprimir, pero no hace falta avisar).
-      if (!document.querySelector('.ficha details:not(.guia-cuento)')) bloque.querySelector('[data-soluciones]')?.remove();
+      if (!document.querySelector('.ficha details:not(.guia-cuento):not(.en-esta-ficha)')) bloque.querySelector('[data-soluciones]')?.remove();
     }
     // Botón «Compartir esta ficha» (sin JavaScript no aparece). En el móvil abre el menú de compartir del
     // propio teléfono (WhatsApp, correo…); en el ordenador copia el enlace. No usa servicios externos ni
@@ -237,7 +252,7 @@ const datosEstructurados = [
       if (!location.hash) return;
       const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
       const plegado = destino?.closest('details');
-      if (destino && plegado && !plegado.open) {
+      if (destino && plegado && !plegado.open && !plegado.classList.contains('en-esta-ficha')) {
         plegado.open = true;
         destino.scrollIntoView();
       }
@@ -247,7 +262,7 @@ const datosEstructurados = [
     let abiertas: HTMLDetailsElement[] = [];
     window.addEventListener('beforeprint', () => {
       // Se acumula (no se sustituye) por si el navegador lanza «beforeprint» dos veces seguidas.
-      document.querySelectorAll<HTMLDetailsElement>('.ficha details:not([open])').forEach((d) => {
+      document.querySelectorAll<HTMLDetailsElement>('.ficha details:not([open]):not(.en-esta-ficha)').forEach((d) => {
         d.open = true;
         abiertas.push(d);
       });

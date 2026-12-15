@@ -293,3 +293,11 @@ main:focus { outline: none; }
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
 }
+
+/* «En esta ficha»: índice de apartados de las fichas largas (plegado para no alargar la página en el móvil) */
+.ficha details.en-esta-ficha { font-family: var(--sans); margin: 1rem 0 0; border: 1px solid var(--linea); border-radius: 0.5rem; padding: 0.1rem 1rem; }
+.ficha details.en-esta-ficha > summary { cursor: pointer; padding: 0.6rem 0; font-weight: 600; color: var(--acento); }
+.ficha details.en-esta-ficha > summary:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.ficha details.en-esta-ficha ol { padding-left: 1.4rem; margin: 0 0 0.8rem; }
+.ficha details.en-esta-ficha li { margin: 0.35rem 0; }
+.ficha :is(h2, h3)[id] { scroll-margin-top: 1rem; }

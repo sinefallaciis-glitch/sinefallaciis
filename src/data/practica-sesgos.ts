@@ -101,4 +101,15 @@ export const casosSesgos: CasoPractica[] = [
     explicacion:
       'El plan es exactamente el mismo; lo único que ha cambiado es saber que es de «los suyos». Irene podría hacer lo que hizo sin querer el primer día: leer los carteles sin mirar de quién son y votar el que mejor le parezca por lo que propone (precio, distancia, qué se hace allí). No es efecto halo: no hay ninguna cualidad de una persona que tiña las demás; lo que pesa es a qué grupo pertenece el plan.',
   },
+  {
+    id: 'el-torneo-de-ajedrez',
+    caso:
+      'Daniela lleva tres semanas aprendiendo ajedrez con una aplicación. Ya le gana a su hermano pequeño y a la aplicación en nivel fácil. ' +
+      'Se apunta al torneo abierto del club de su barrio, donde juega gente que lleva años: «Seguro que quedo en la mitad de arriba, ya controlo bastante». ' +
+      'Todavía no ha jugado nunca contra nadie del club.',
+    opciones: ['efecto-anclaje', 'efecto-dunning-kruger', 'coste-hundido'],
+    correcta: 'efecto-dunning-kruger',
+    explicacion:
+      'Con tres semanas de práctica, Daniela aún no tiene con qué medir su nivel: no ve los errores que un jugador del club detectaría en cada partida, así que no sabe lo que le falta. Una sola persona no demuestra el efecto (es un patrón que se ve al comparar a muchas), pero su caso encaja con lo que describe. Podría jugar antes unas partidas amistosas en el club o pedir a alguien que repase sus partidas con ella, y apuntarse al torneo para aprender, no para ganar. No es efecto anclaje: ninguna cifra le sirve de punto de partida; el problema es que le faltan referencias para juzgarse.',
+  },
 ];

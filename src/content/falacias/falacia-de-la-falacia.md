@@ -83,7 +83,8 @@ el anuncio: ¿el precio que muestra es el que se paga al final?
 - **Prueba de la otra razón:** ¿hay alguna razón mejor para la misma idea? Si la hay, la conclusión puede
   sostenerse aunque el primer argumento se haya caído.
 - **Desconfía de las victorias rápidas.** Si una discusión se «gana» nombrando una falacia, sin mirar el
-  tema, algo falla.
+  tema, algo falla. Pasa igual con los nombres de sesgos: soltar «eso es
+  [Dunning-Kruger](/sesgos/efecto-dunning-kruger/)» no contesta a nada.
 - **Mira a quién se elige para rebatir.** A veces alguien busca al que peor defiende una idea, lo deja en
   evidencia y anuncia que la idea es falsa. Se parece mucho al [hombre de paja](/falacias/hombre-de-paja/):
   se gana contra la versión más débil.
