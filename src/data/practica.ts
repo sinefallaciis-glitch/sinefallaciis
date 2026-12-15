@@ -275,6 +275,16 @@ export const casosPractica: CasoPractica[] = [
     explicacion:
       'Puede que Mario tenga una letra preciosa, pero eso dice muy poco de si se acordará de recoger las autorizaciones o de avisar a todos a tiempo: la conclusión no sale de la razón. Como mucho, cuidar la letra sería una pista floja de que es cuidadoso, pero no basta para decir «mejor que nadie». No es generalización apresurada: Andrea no saca una regla a partir de unos pocos casos. Ni apelación a la autoridad: nadie cita a un experto ni a alguien famoso para respaldar la idea.',
   },
+  {
+    id: 'los-auriculares-del-youtuber',
+    caso:
+      'Un youtuber recomienda unos auriculares en un vídeo y no dice que la marca le ha pagado por anunciarlos. ' +
+      'Cuando se lo reprochan en los comentarios, responde: «Son buenísimos: los uso a diario, la batería dura dos días y suenan de maravilla».',
+    opciones: ['ad-hominem', 'conclusion-irrelevante', 'falso-dilema'],
+    correcta: 'conclusion-irrelevante',
+    explicacion:
+      'Le reprochaban no avisar de que era publicidad pagada, y él demuestra otra cosa: que los auriculares son buenos. Aunque lo sean, el vídeo seguía sin decir que era un anuncio. No es falso dilema, porque no plantea solo dos salidas, ni ad hominem, porque no ataca a quien le critica: habla de los auriculares.',
+  },
 ];
 
 export const CASOS_POR_TANDA = 10;
