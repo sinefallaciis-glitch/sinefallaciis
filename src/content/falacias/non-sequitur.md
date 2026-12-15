@@ -6,7 +6,7 @@ fecha: 2026-12-12
 publico: [mayores, jovenes, adultos]
 fuentes:
   - "Bennett, B. (2012). Logically Fallacious: The Ultimate Collection of Over 300 Logical Fallacies. Sudbury (MA): eBookIt.com (entradas «Non Sequitur» y «Affirming the Consequent»)."
-  - "Copi, I. M., Cohen, C. y McMahon, K. (2011). Introduction to Logic (14.ª ed.). Upper Saddle River (NJ): Pearson Prentice Hall (sobre la falacia formal de afirmar el consecuente y la diferencia entre validez y verdad)."
+  - "Copi, I. M., Cohen, C. y McMahon, K. (2011). Introduction to Logic (14.ª ed.). Upper Saddle River (NJ): Pearson Education (Prentice Hall) (sobre la falacia formal de afirmar el consecuente y la diferencia entre validez y verdad)."
 etiquetas: [argumentos, lógica, publicidad, redes, razones]
 tambienLlamada: [«no se sigue», salto lógico]
 orden: 25
@@ -98,7 +98,7 @@ ocasión de decirla.
 - **Razones que no se dicen.** «Va en pijama, así que no va a salir». Ahí falta una premisa:
   «casi nadie sale a la calle en pijama». Es tan razonable que nadie la dice: no es falacia.
   Hay salto cuando la razón que falta es dudosa o falsa.
-- **No es exactamente lo mismo que cambiar de tema.** En la **conclusión irrelevante** (*ignoratio
+- **No es exactamente lo mismo que cambiar de tema.** En la [**conclusión irrelevante**](/falacias/conclusion-irrelevante/) (*ignoratio
   elenchi*) se discute una cosa y alguien demuestra otra distinta, quizá muy bien. En el *non
   sequitur* la conclusión es la que toca, pero las razones no llegan hasta ella. (No todos los libros las separan igual, pero la
   diferencia ayuda.)

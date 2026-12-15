@@ -22,12 +22,12 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   ideas con cuento».
 - **Arreglar la medida de audiencia** (O2-KR3): hoy parece contar robots (10 visitas/día exactas, solo portada).
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales (hay 25): conclusión irrelevante (*ignoratio elenchi*, la menciona *non sequitur*), afirmar el consecuente si se quiere aparte. /falacias/ ocupa 7 de 10 pantallas en el móvil: sitio para ~5 más. **La chuleta de falacias impresa cabe en 1 hoja con 26 como máximo** (12-12, márgenes ya ajustados): antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.
+- Más falacias habituales (hay 26; «Conclusión irrelevante» hecha el 15-12): afirmar el consecuente si se quiere aparte, pista falsa (*red herring*) aparte de la conclusión irrelevante. /falacias/ cabe en 10 pantallas con ~4 más. **La chuleta de falacias impresa ya tiene 26, su máximo en 1 hoja**: antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.
 - Cuentos: como mucho uno por semana (regla del 05-12). El de la semana del 14-12 ya está (falacia del jugador). Siguiente, desde el 21-12 (ideas sin cuento aún con sentido para peques: sesgo retrospectivo «¡ya lo sabía!», sesgo de grupo; efecto halo se parece mucho a «El ruiseñor Tino»). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
-- **Baraja de falacias** (15-12, 12 cartas): si gusta, segunda baraja con las otras falacias y una de sesgos; un
-  reverso común para imprimir a doble cara; valorarla en la ruta de docentes de «Empieza aquí» (sustituyendo). Al
+- **Baraja de falacias** (15-12, 12 cartas): si gusta, segunda baraja con las otras falacias y una de sesgos (reverso
+  común para recortar y pegar hecho el 15-12; la hoja de reversos vale para cualquier baraja nueva); valorarla en la ruta de docentes de «Empieza aquí» (sustituyendo). Al
   imprimir salen 6 cartas por hoja en las dos primeras (la cabecera ocupa sitio en la 1.ª).
 - Reto del día: botón «Compartir el reto de hoy» hecho el 15-12; ver si llegan visitas a /reto/ desde WhatsApp o redes.
 - «La marmota Bárbara» (14-12): si se usa en clase, una hoja imprimible de «los palitos» (seis columnas para apuntar tiradas).
@@ -135,10 +135,14 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Listados: en el móvil las tarjetas ya no enseñan etiquetas (12-12). Si alguien echa de menos filtrar por
   etiqueta, valorar hacerlas enlaces a /buscar/?q=… en vez de volver a mostrarlas.
 
-- «Non sequitur» (12-12): fuentes Bennett (2012) y Copi, Cohen y McMahon (2011) revisadas sin búsqueda web;
-  confirmar en línea. Caso de práctica en /practica/tanda-3/. Cuento para peques posible (p. ej. «mi hermana ya
+- «Non sequitur» (12-12): fuentes confirmadas con búsqueda web el 15-12. Caso de práctica en /practica/tanda-3/. Cuento para peques posible (p. ej. «mi hermana ya
   ha acabado, así que yo puedo jugar», sin tono de regañina). Valorarla en la ruta de adolescentes de «Empieza
   aquí» (anuncios que juntan dos frases sin relación). Para la guía de 9-12: buena pareja con «Equívoco».
+
+- «Conclusión irrelevante» (15-12): Hamblin (1970, Methuen) no se pudo confirmar en línea con editorial; Aristóteles
+  citado por la traducción de Gredos sin traductor ni año (sin verificar): completarlo con búsqueda web. Valorarla
+  en la ruta de adultos de «Empieza aquí» (respuestas de empresas, reuniones). Caso «Los auriculares del youtuber»
+  (/practica/tanda-3/): buen candidato para el reto del día.
 
 ## P3
 - Historia «Franklin y el fluido invisible» (06-12, ~1.000 palabras, algo más de las 900 de 9-12): confirmar volumen y páginas de Lopez (1993) y Herr (2005) con búsqueda web. Valorarla en la ruta de 9-12 de «Empieza aquí». Si se confirma en el informe de 1784 que Deslon respondió que todos los árboles tienen algo de fluido, es un buen ejemplo de excusa a posteriori para adolescentes.

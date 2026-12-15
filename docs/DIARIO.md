@@ -2,6 +2,41 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-15 (martes, 2.ª ronda) · «Conclusión irrelevante», reverso para la baraja y fuentes de «Non sequitur»
+
+**Hecho**
+- **Ficha nueva: «Conclusión irrelevante»** (*ignoratio elenchi*; 9-12, adolescentes y adultos; ~1.200 palabras,
+  14,8 pantallas). Demostrar otra cosa, a veces muy bien, y presentarla como si zanjara lo que se discutía. Cuatro
+  ejemplos (Daniel llega tarde sin avisar, un trabajo con un párrafo copiado, una marca de juguetes que no contesta
+  lo de las piezas pequeñas, un jefe que responde a un fallo grave hablando del esfuerzo del equipo), caja de
+  matices (diferencias con *non sequitur*, hombre de paja y pista falsa; cuándo lo «otro» sí importa), reto «¿Viene
+  al caso?» con dos casos que no son falacia, y caso nuevo en /practica/tanda-3/ («Los auriculares del youtuber»).
+  «Non sequitur» ya enlaza a ella. La chuleta de falacias sigue en 1 hoja con 26 (era el máximo calculado).
+  Rigor (con búsqueda web): VISTO BUENO con cambios (la cita de Bennett estaba mal: la *ignoratio elenchi* aparece
+  como otro nombre de «Red Herring», y «Missing the Point» como otro nombre de «Avoiding the Issue»; hombre de paja
+  «se parece», no «es un caso concreto»; reto 1 ambiguo). Lector escéptico: apto con cambios (Daniel sonaba a
+  pista falsa → ahora ofrece una conclusión, «¡ha merecido la pena!»; Inés ya no acusa a un compañero en el grupo de
+  clase; reto del hámster admitía otra lectura; distractor «apelación a la tradición» demasiado obvio → ad
+  hominem). Pedagógico: apto con tres retoques de frases.
+- **Mejora de la web: reverso común para la baraja de falacias** (P2 del backlog). Al imprimir, la última hoja trae
+  nueve reversos iguales («?», «Sine Fallaciis · Baraja de falacias», «¿Y cómo lo sabemos?») para recortar y pegar
+  detrás de cada carta: así nadie ve qué carta es cuando están boca abajo. Se pega en vez de imprimir a doble cara
+  porque cada impresora encaja las caras de forma distinta. En pantalla se ve uno de muestra. Hecho solo con bordes
+  y texto, para que salga aunque la impresora no imprima fondos. La baraja impresa pasa de 4 a 5 hojas. El juego 3
+  decía «¡escribidla detrás!»; ahora «¡apuntadla y guardadla con la baraja!».
+- **Arreglo pequeño: fuentes de «Non sequitur» confirmadas con búsqueda web** (Bennett 2012 y Copi, Cohen y
+  McMahon 2011, correctas; afinada la editorial: Pearson Education, sello Prentice Hall, también en la ficha nueva).
+- Sin *issues* de lectores abiertas. PR #54 (cuenta de X) sigue abierta sin comentarios de Miguel: no se ha tocado.
+
+**KPIs antes → después**
+- Fichas 67 → 68 · falacias 25 → 26, todas con caso de práctica ✅ · enlaces rotos 0 · huérfanas 0 · demasiado
+  largas en el móvil 0 ✅ · imagen para compartir 0 pendientes. Lighthouse: 100 en rendimiento, accesibilidad y SEO;
+  96 en «buenas prácticas» en las fichas con formulario (el antirrobots de Cloudflare no carga desde esta sesión).
+- Audiencia: 10 visitas en 7 días, 50 en 30 días (cifras de muestra, poco fiables).
+
+**Siguiente**: lista de ideas clave por edad (O1-KR2); a partir del 21-12, el siguiente cuento. La chuleta de
+falacias ya está llena: antes de la 27.ª falacia, decidir qué se quita al imprimir.
+
 ## 2026-12-15 (martes) · Baraja de falacias para recortar, «Compartir el reto de hoy» y dos fuentes confirmadas
 
 **Hecho**

@@ -264,3 +264,32 @@ main:focus { outline: none; }
   .carta a { text-decoration: none !important; }
   .ficha .baraja + h2 { break-before: page; page-break-before: always; }
 }
+/* Reverso común de la baraja: en pantalla se ve uno de muestra; al imprimir, una hoja final con 3 × 3 reversos
+   para recortar y pegar detrás de cada carta. Solo bordes y texto, para que salga aunque no se impriman fondos. */
+.reversos { margin: 1rem 0 2rem; }
+.reverso {
+  box-sizing: border-box; width: 12rem; height: 16.8rem; margin: 0 auto; padding: 0.7rem;
+  border: 2px solid var(--acento); border-radius: 12px; background: #fffdf9; color: var(--acento-oscuro);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+  font-family: var(--sans); text-align: center;
+  outline: 2px solid var(--acento); outline-offset: -10px;
+}
+.reverso-marca {
+  display: flex; align-items: center; justify-content: center; width: 4.2rem; height: 4.2rem;
+  border: 3px solid var(--acento); border-radius: 50%; font-family: var(--serif); font-size: 2.8rem; font-weight: 700; line-height: 1;
+}
+.reverso-nombre { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; }
+.reverso-sub { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.reverso-lema { font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--tinta-suave); }
+.reverso-impresion { display: none; }
+@media print {
+  .ficha .reversos {
+    break-before: page; page-break-before: always; display: grid; grid-template-columns: repeat(3, 6.3cm);
+    grid-auto-rows: 8.8cm; gap: 0; justify-content: center; margin: 0;
+  }
+  .reverso, .reverso-impresion {
+    display: flex; width: auto; height: auto; margin: 0; border: 1px dashed #777; border-radius: 0; background: #fff;
+    outline: 2px solid var(--acento); outline-offset: -0.35cm; break-inside: avoid; page-break-inside: avoid;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+}

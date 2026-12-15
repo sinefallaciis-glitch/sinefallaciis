@@ -128,7 +128,7 @@ superar la marca.
 4. Cambiad los papeles.
 
 **Se acaba** cuando os quedéis sin cartas. Aquí no gana nadie: es un entrenamiento. Si os sale una respuesta
-mejor que la de la carta, ¡escribidla detrás!
+mejor que la de la carta, ¡apuntadla y guardadla con la baraja!
 
 > **Para docentes:** cada juego dura unos 15-20 minutos y funciona de 9 a 17 años. Con los más pequeños, empezad
 > con solo cinco cartas (ad hominem, hombre de paja, falso dilema, causa falsa y generalización apresurada); con
@@ -142,3 +142,21 @@ mejor que la de la carta, ¡escribidla detrás!
 - ¿Has oído alguna de estas trampas esta semana? ¿Dónde: en casa, en clase, en un anuncio?
 - ¿Qué contraataque te gustaría tener a mano la próxima vez?
 - ¿Alguna vez has usado tú una de estas trampas sin darte cuenta?
+
+## Reverso para las cartas (opcional)
+
+Si quieres que todas las cartas sean iguales por detrás, al imprimir esta ficha la **última hoja** trae nueve
+reversos como este. Como son doce cartas, imprime solo esa hoja dos veces (en el menú de imprimir, elige la última página), recórtalos y
+pega cada carta sobre un reverso. Así, cuando estén boca abajo, nadie sabrá cuál es cuál.
+
+<div class="reversos">
+<div class="reverso" aria-hidden="true"><span class="reverso-marca">?</span><span class="reverso-nombre">Sine Fallaciis</span><span class="reverso-sub">Baraja de falacias</span><span class="reverso-lema">¿Y cómo lo sabemos?</span></div>
+<div class="reverso reverso-impresion" aria-hidden="true"><span class="reverso-marca">?</span><span class="reverso-nombre">Sine Fallaciis</span><span class="reverso-sub">Baraja de falacias</span><span class="reverso-lema">¿Y cómo lo sabemos?</span></div>
+<div class="reverso reverso-impresion" aria-hidden="true"><span class="reverso-marca">?</span><span class="reverso-nombre">Sine Fallaciis</span><span class="reverso-sub">Baraja de falacias</span><span class="reverso-lema">¿Y cómo lo sabemos?</span></div>
+<div class="reverso reverso-impresion" aria-hidden="true"><span class="reverso-marca">?</span><span class="reverso-nombre">Sine Fallaciis</span><span class="reverso-sub">Baraja de falacias</span><span class="reverso-lema">¿Y cómo lo sabemos?</span></div>
+<div class="reverso reverso-impresion" aria-hidden="true"><span class="reverso-marca">?</span><span class="reverso-nombre">Sine Fallaciis</span><span class="reverso-sub">Baraja de falacias</span><span class="reverso-lema">¿Y cómo lo sabemos?</span></div>
+<div class="reverso reverso-impresion" aria-hidden="true"><span class="reverso-marca">?</span><span class="reverso-nombre">Sine Fallaciis</span><span class="reverso-sub">Baraja de falacias</span><span class="reverso-lema">¿Y cómo lo sabemos?</span></div>
+<div class="reverso reverso-impresion" aria-hidden="true"><span class="reverso-marca">?</span><span class="reverso-nombre">Sine Fallaciis</span><span class="reverso-sub">Baraja de falacias</span><span class="reverso-lema">¿Y cómo lo sabemos?</span></div>
+<div class="reverso reverso-impresion" aria-hidden="true"><span class="reverso-marca">?</span><span class="reverso-nombre">Sine Fallaciis</span><span class="reverso-sub">Baraja de falacias</span><span class="reverso-lema">¿Y cómo lo sabemos?</span></div>
+<div class="reverso reverso-impresion" aria-hidden="true"><span class="reverso-marca">?</span><span class="reverso-nombre">Sine Fallaciis</span><span class="reverso-sub">Baraja de falacias</span><span class="reverso-lema">¿Y cómo lo sabemos?</span></div>
+</div>
