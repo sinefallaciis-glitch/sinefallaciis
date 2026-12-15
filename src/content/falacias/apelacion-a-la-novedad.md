@@ -6,6 +6,7 @@ fecha: 2026-12-06
 publico: [mayores, jovenes, adultos]
 fuentes:
   - "Bennett, B. (2012). Logically Fallacious: The Ultimate Collection of Over 300 Logical Fallacies. Sudbury (MA): eBookIt.com (entrada «Appeal to Novelty»)."
+  - "Pirie, M. (2015). How to Win Every Argument: The Use and Abuse of Logic (2.ª ed.). Londres: Bloomsbury (entrada «Argumentum ad novitatem»)."
 etiquetas: [argumentos, publicidad, redes, tecnología, trabajo, cambio]
 tambienLlamada: [argumentum ad novitatem, apelación a lo moderno, «es lo último»]
 orden: 19

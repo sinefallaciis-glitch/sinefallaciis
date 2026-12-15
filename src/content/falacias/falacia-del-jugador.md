@@ -7,6 +7,7 @@ fuentes:
   - "Tversky, A. y Kahneman, D. (1971). «Belief in the law of small numbers». Psychological Bulletin, 76(2), 105-110."
   - "Croson, R. y Sundali, J. (2005). «The gambler's fallacy and the hot hand: Empirical data from casinos». Journal of Risk and Uncertainty, 30(3), 195-209."
   - "Gilovich, T., Vallone, R. y Tversky, A. (1985). «The hot hand in basketball: On the misperception of random sequences». Cognitive Psychology, 17(3), 295-314."
+  - "Miller, J. B. y Sanjurjo, A. (2018). «Surprised by the hot hand fallacy? A truth in the law of small numbers». Econometrica, 86(6), 2019-2047."
 etiquetas: [azar, predicciones, probabilidad, decisiones]
 tambienLlamada: [falacia de Montecarlo, «ya toca», falacia del apostador]
 orden: 23

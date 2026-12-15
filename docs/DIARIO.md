@@ -2,6 +2,43 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-15 (martes) · Baraja de falacias para recortar, «Compartir el reto de hoy» y dos fuentes confirmadas
+
+**Hecho**
+- **Material de clase nuevo: «Baraja de falacias»** (/recursos/baraja-de-falacias/; O1-KR3, «una baraja o material
+  imprimible de clase»). Doce cartas para imprimir y recortar (ad hominem, hombre de paja, falso dilema, causa
+  falsa, generalización apresurada, pendiente resbaladiza, mayoría, autoridad, emoción, tu quoque, carga de la
+  prueba y pregunta compleja). Cada carta: un ejemplo nuevo de cómo suena, una pista para pillarla y un
+  «contraataque» amable. Tres juegos: «¿Qué falacia es?» por equipos, «Inventa la tuya» (en grupo, sin nombres de
+  gente real) y «Contraataque» por parejas (sin ganador). Al imprimir salen como naipes de 6,3 × 8,8 cm con línea
+  de corte, 6 por hoja en las dos primeras (4 hojas en total con las reglas). En el móvil, 12,4 pantallas.
+  Enlazada desde /para/docentes/, la chuleta de falacias y «Detectives de falacias».
+  Rigor (con búsqueda web): VISTO BUENO con cambios (quitada la marca inventada «Mimitos», que se parece a marcas
+  reales de mascotas; la pista de autoridad decía que «fiarse» es la trampa → ahora «usar como prueba»; el falso
+  dilema se leía como «verdadero escocés» → ejemplo nuevo; «9 a 17 años»). Lector escéptico: apto con cambios
+  (pendiente resbaladiza demasiado absurda y parecida al reto de su ficha → ejemplo del balón; carga de la prueba
+  y pregunta compleja se parecían a los de sus fichas → ejemplos nuevos; reglas para 25 alumnos: nombres en la
+  pizarra, portavoz que rota, grupos de 4-5, cartas por pareja; aviso de no usar nombres de compañeros).
+  Pedagógico: apto con cambios (reglas más claras al leerlas en voz alta, «desmientas» → «demuestres que es
+  falso», pregunta final sobre uno mismo).
+- **Mejora de la web: botón «Compartir el reto de hoy»** en /reto/ (P2 del backlog). Comparte el caso y las
+  opciones, **nunca la solución**, para que quien lo reciba pueda pensarlo sin salir del mensaje (misma idea que
+  las publicaciones de X). Con el menú de compartir del móvil o, si no hay, copiando el texto. Probado.
+- **Arreglo pequeño: fuentes confirmadas con búsqueda web** de «Falacia del jugador» (las tres, correctas; añadida
+  Miller y Sanjurjo, 2018, que respalda «estudios posteriores han revisado sus cálculos») y «Apelación a la
+  novedad» (Bennett, correcta; añadida Pirie, 2015, como segunda fuente).
+- Sin *issues* de lectores abiertas. PR #54 (cuenta de X) sigue abierta sin comentarios de Miguel: no se ha tocado.
+  Desde esta sesión no se puede abrir sinefallaciis.com (la red de la sesión no lo permite).
+
+**KPIs antes → después**
+- Fichas 66 → 67 · enlaces rotos 0 · huérfanas 0 · demasiado largas en el móvil 0 ✅ · imagen para compartir 0
+  pendientes. Lighthouse: 100 en rendimiento, accesibilidad y SEO; «buenas prácticas» 96 en las fichas con
+  formulario de comentarios, porque desde esta sesión no carga el antirrobots de Cloudflare (no es un fallo de la web).
+- Audiencia: 0 visitas en 7 días, 40 en 30 días (cifras de muestra, poco fiables).
+
+**Siguiente**: lista de ideas clave por edad (O1-KR2); a partir del 21-12, el siguiente cuento. Si la baraja gusta,
+una segunda baraja de sesgos.
+
 ## 2026-12-14 (lunes, 2.ª ronda) · Cuento del «ya toca», libros verificados con búsqueda web y «Saltar al contenido»
 
 **Hecho**
