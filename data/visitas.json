@@ -1,13 +1,13 @@
 {
-  "actualizado": "2026-12-14T06:09:36.058Z",
+  "actualizado": "2026-12-15T05:59:14.465Z",
   "periodo": {
-    "desde": "2026-11-14",
-    "hasta": "2026-12-13"
+    "desde": "2026-11-15",
+    "hasta": "2026-12-14"
   },
-  "visitas7d": 0,
-  "visitas30d": 40,
-  "paginasVistas7d": 0,
-  "paginasVistas30d": 40,
+  "visitas7d": 10,
+  "visitas30d": 50,
+  "paginasVistas7d": 10,
+  "paginasVistas30d": 50,
   "porDia": [
     {
       "date": "2026-11-27",
@@ -28,6 +28,11 @@
       "date": "2026-12-01",
       "paginasVistas": 10,
       "visitas": 10
+    },
+    {
+      "date": "2026-12-14",
+      "paginasVistas": 10,
+      "visitas": 10
     }
   ],
   "paginasMasVistas": [
@@ -45,27 +50,32 @@
       "requestPath": "/empieza/",
       "paginasVistas": 10,
       "visitas": 10
+    },
+    {
+      "requestPath": "/libros/pensar-rapido-pensar-despacio/",
+      "paginasVistas": 10,
+      "visitas": 10
     }
   ],
   "procedencia": [
     {
       "refererHost": "",
-      "paginasVistas": 40,
-      "visitas": 40
+      "paginasVistas": 50,
+      "visitas": 50
     }
   ],
   "paises": [
     {
       "countryName": "US",
-      "paginasVistas": 40,
-      "visitas": 40
+      "paginasVistas": 50,
+      "visitas": 50
     }
   ],
   "dispositivos": [
     {
       "deviceType": "desktop",
-      "paginasVistas": 30,
-      "visitas": 30
+      "paginasVistas": 40,
+      "visitas": 40
     },
     {
       "deviceType": "mobile",
