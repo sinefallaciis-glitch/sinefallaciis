@@ -78,6 +78,11 @@ const total = secuenciaReto.length;
 
     <p class="reto-racha caja" data-racha hidden aria-live="polite"></p>
 
+    <p class="compartir reto-compartir" data-compartir-reto hidden>
+      <button type="button" class="boton-secundario">Compartir el reto de hoy</button>
+      <span class="meta" role="status" aria-live="polite" data-compartir-aviso></span>
+    </p>
+
     <div class="caja">
       <p><strong>En clase o en casa</strong></p>
       <p>
@@ -218,6 +223,37 @@ const total = secuenciaReto.length;
       if (previo) mostrarRespuesta(previo);
     }
     pintarRacha(estado, false);
+
+    // «Compartir el reto de hoy»: comparte el caso y las opciones, nunca la solución, para que quien lo reciba
+    // pueda pensarlo sin salir del mensaje. Con el menú de compartir del móvil si lo hay; si no, se copia.
+    const compartir = raiz.querySelector<HTMLElement>('[data-compartir-reto]');
+    if (compartir) {
+      const avisoCompartir = compartir.querySelector<HTMLElement>('[data-compartir-aviso]');
+      const textoCaso = caso.querySelector('.caso-texto')?.textContent?.trim() ?? '';
+      const pregunta = caso.querySelector('.caso-pregunta')?.textContent?.trim() ?? '';
+      const opciones = botones.map((b) => b.firstChild?.textContent?.trim() ?? '').filter(Boolean);
+      const lista = opciones.length > 1 ? `${opciones.slice(0, -1).join(', ')} o ${opciones[opciones.length - 1]}` : opciones.join('');
+      const texto = `Reto del día: ${textoCaso}\n\n${pregunta} ¿${lista}?`;
+      const enlace = new URL('/reto/', location.href).href;
+      compartir.hidden = false;
+      compartir.querySelector('button')?.addEventListener('click', async () => {
+        if (avisoCompartir) avisoCompartir.textContent = '';
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'Reto del día · Sine Fallaciis', text: texto, url: enlace });
+            return;
+          } catch (e) {
+            if ((e as DOMException).name === 'AbortError') return;
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(`${texto}\n\n${enlace}`);
+          if (avisoCompartir) avisoCompartir.textContent = 'Reto copiado (sin la solución). Pégalo donde quieras.';
+        } catch {
+          if (avisoCompartir) avisoCompartir.textContent = 'No se ha podido copiar. Copia la dirección de la barra del navegador.';
+        }
+      });
+    }
   }
 </script>
 
@@ -226,4 +262,5 @@ const total = secuenciaReto.length;
   .reto-dia .caso[hidden], .reto-dia .reto-racha[hidden] { display: none; }
   .reto-dia .reto-tipo { font-weight: 400; color: var(--tinta-suave); font-size: 0.95rem; }
   .reto-dia .reto-racha { font-family: var(--sans); font-weight: 600; margin: 0 0 1rem; }
+  .reto-dia .reto-compartir { margin: 0 0 1.5rem; }
 </style>

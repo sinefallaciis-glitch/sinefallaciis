@@ -15,8 +15,6 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
     revisar con rigor antes de citarla.
   - **Carnet de detective**: insignias al completar las tandas de práctica de cada idea (guardadas solo en el
     dispositivo) y un diploma imprimible para peques o para clase.
-  - **Baraja de falacias imprimible** para clase o familia: carta con nombre, ejemplo y «contraataque»; reglas de
-    juego sencillas (p. ej. una ronda de «¿qué falacia es?» por equipos).
   - **Historia de elige tu camino** (9-12): las decisiones del lector muestran el sesgo de confirmación.
   - **Escape room de la lógica** (9-12 y clase): una cadena de acertijos que abre un «candado».
 - **Ideas clave por edad (O1-KR2)**: hacer la lista de las ~10 ideas más útiles para peques, para 9-12 y para
@@ -28,11 +26,14 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuentos: como mucho uno por semana (regla del 05-12). El de la semana del 14-12 ya está (falacia del jugador). Siguiente, desde el 21-12 (ideas sin cuento aún con sentido para peques: sesgo retrospectivo «¡ya lo sabía!», sesgo de grupo; efecto halo se parece mucho a «El ruiseñor Tino»). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
+- **Baraja de falacias** (15-12, 12 cartas): si gusta, segunda baraja con las otras falacias y una de sesgos; un
+  reverso común para imprimir a doble cara; valorarla en la ruta de docentes de «Empieza aquí» (sustituyendo). Al
+  imprimir salen 6 cartas por hoja en las dos primeras (la cabecera ocupa sitio en la 1.ª).
+- Reto del día: botón «Compartir el reto de hoy» hecho el 15-12; ver si llegan visitas a /reto/ desde WhatsApp o redes.
 - «La marmota Bárbara» (14-12): si se usa en clase, una hoja imprimible de «los palitos» (seis columnas para apuntar tiradas).
 - **Reto del día** (/reto/, 14-12): 48 casos (14 propios + los 34 de /practica/), da la vuelta el 31-01-2027.
   Antes, escribir más casos propios y añadirlos AL FINAL de `secuenciaReto` (src/data/reto.ts) para no cambiar
-  los días pasados. Ideas: un reto del día para peques (con dibujo y para leer con un adulto), botón «Compartir
-  el reto de hoy», y medir si /reto/ trae visitas que vuelven. Si gusta, valorar un enlace en el menú (🔒).
+  los días pasados. Ideas: un reto del día para peques (con dibujo y para leer con un adulto) y medir si /reto/ trae visitas que vuelven. Si gusta, valorar un enlace en el menú (🔒).
   Si alguien deja la página abierta pasada la medianoche, el caso no cambia hasta recargar (aceptable).
 - Más libros posibles: *El cisne negro* (Taleb), *Influencia* (Cialdini). Verificarlos con búsqueda web antes de proponerlos.
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
@@ -101,7 +102,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «Sesgo retrospectivo» (~1.250 palabras, 15,1 pantallas de 16): no alargarla; si crece, resumir «Lo que dicen los experimentos». Rigor sin búsqueda web: confirmar que Roese y Vohs (2012) recogen que pedir muchos finales alternativos puede aumentar el sesgo. Valorarla en la ruta de adolescentes o adultos de «Empieza aquí» (resultados deportivos, decisiones). Cuento para peques posible (p. ej. «yo ya sabía que llovería»).
 - `npm run pantallas` a veces da una medida absurda (1 pantalla en una ficha de 13): si sale una cifra rara, repetir.
 
-- «Apelación a la novedad» (06-12): fuente Bennett (2012) revisada sin búsqueda web; confirmar la entrada «Appeal to Novelty» cuando haya acceso y, si se puede, añadir una segunda fuente. Valorarla en la ruta de adolescentes de «Empieza aquí» (consolas, móviles, modas). Cuento para peques posible (p. ej. un juguete nuevo que hace lo mismo que el viejo).
+- «Apelación a la novedad» (06-12): fuentes confirmadas con búsqueda web el 15-12 (Bennett + Pirie). Valorarla en la ruta de adolescentes de «Empieza aquí» (consolas, móviles, modas). Cuento para peques posible (p. ej. un juguete nuevo que hace lo mismo que el viejo).
 - /practica/ en tandas de 10 (06-12): medir si la gente pasa a la tanda 2 (visitas a /practica/tanda-2/). Los textos «19 retos» de portada, /empieza/ y /para/ enlazan a la tanda 1; si confunde, decir «en dos tandas».
 
 - Glosario con ejemplos plegables (07-12): 16,8 de 20 pantallas, sitio para ~10 términos. Siguientes («retrospectivo» hecho el 09-12; 17,6 de 20): «aversión a la pérdida», «ensayo clínico», «premisa»… Si vuelve a llenarse, plegar también «Más en» o partir en dos páginas.
@@ -114,7 +115,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 - «Falso término medio» (09-12, 2.ª revisión): fuente Bennett (2012, entrada «Argument to Moderation») revisada sin búsqueda web; confirmarla y, si se puede, añadir una segunda fuente. Valorarla en la ruta de adultos de «Empieza aquí» (negociaciones, «la verdad está en el medio»). Cuento para peques posible (p. ej. dos amigos discuten cuántos patos hay en el estanque y alguien dice «pues la mitad», cuando basta con contarlos). Caso de práctica «La edad del castillo»: si se hace otra tanda, uno más sutil (alguien que exagera para mover el medio).
 
-- «Falacia del jugador» (10-12): fuentes Tversky y Kahneman (1971), Croson y Sundali (2005) y Gilovich, Vallone y Tversky (1985) revisadas sin búsqueda web; confirmar volumen y páginas en línea. Cuento para peques posible (p. ej. un dado de juego de mesa que «ya tiene que» sacar el seis, sin apuestas). Valorarla en la ruta de adolescentes de «Empieza aquí».
+- «Falacia del jugador» (10-12): fuentes confirmadas con búsqueda web el 15-12. Cuento para peques posible (p. ej. un dado de juego de mesa que «ya tiene que» sacar el seis, sin apuestas). Valorarla en la ruta de adolescentes de «Empieza aquí».
 - Listados: «Todas para…» sale una vez arriba cuando todas las fichas son para las mismas edades (10-12). Si alguna falacia pasa a tener otro público, vuelve a salir en cada tarjeta y /falacias/ crecerá ~1 pantalla: vigilar el máximo de 10.
 
 - «Sesgo de grupo» (11-12): fuentes Tajfel (1970), Tajfel et al. (1971), Brewer (1999) y Marques et al. (1988) revisadas sin búsqueda web; confirmar páginas de Tajfel 1970 y el reparto al azar del estudio Klee/Kandinsky. 15,5 de 16 pantallas: no alargarla. Cuento para peques posible (p. ej. dos equipos de colores en el recreo que ven «mejor» la torre propia hasta que se tapan los colores, sin enfrentamiento). Valorarla en la ruta de adolescentes de «Empieza aquí» (bandos en redes, fans).
