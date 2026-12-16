@@ -19,7 +19,7 @@ Haces un test en redes: «¿Qué personaje de la saga eres?». Contestas diez pr
 «Eres leal con los tuyos, aunque no te abres a cualquiera. A veces dudas de ti, pero cuando algo te
 importa, no hay quien te pare». Y piensas: «Madre mía, es que soy yo».
 
-Ahora léelo otra vez pensando en tu mejor amiga. Y en tu padre. ¿A que también les va?
+Ahora léelo otra vez pensando en tu mejor amiga. Y en tu padre. ¿No les valdría también?
 
 Eso es el efecto Barnum (también llamado **efecto Forer**): **creemos que una descripción habla de
 nosotros en concreto cuando en realidad vale para casi todo el mundo**. Es un
@@ -30,8 +30,8 @@ Las frases que mejor funcionan tienen tres ingredientes:
 
 - **Son vagas.** «A veces te cuesta tomar decisiones». ¿A quién no?
 - **Son halagadoras.** «Tienes más talento del que la gente ve». Apetece creérselo.
-- **Tienen doble cara.** «Puedes ser muy sociable, pero también necesitas tus ratos a solas». Digas lo
-  que digas de ti, una de las dos mitades encaja.
+- **Tienen doble cara.** «Con la gente de confianza te sueltas, pero con desconocidos al principio te
+  cuesta». Vale para quien se ve tímido y para quien se ve abierto: cada uno se queda con su mitad.
 
 ## Ejemplo
 

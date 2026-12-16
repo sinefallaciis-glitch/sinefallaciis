@@ -2,6 +2,19 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-16 (miércoles, 2.ª ronda) · Ejemplo de «doble cara» corregido en «Efecto Barnum»
+
+**Hecho**
+- **Arreglo a petición de Miguel**: el ejemplo de frase «de doble cara» («Puedes ser muy sociable, pero también
+  necesitas tus ratos a solas») no servía: quien se considera tímido no se reconoce en «sociable», y una frase
+  Barnum funciona justo porque nadie se queda fuera. Ahora: «Con la gente de confianza te sueltas, pero con
+  desconocidos al principio te cuesta», que vale para tímidos y abiertos. «¿A que también les va?» → «¿No les
+  valdría también?» (no dar por hecho lo que piensa el lector).
+- Lección para los ejemplos Barnum (y para las publicaciones de X): comprobar que la frase no deja fuera a un
+  grupo grande de gente (tímidos, gente sin hermanos, etc.).
+
+**KPIs**: sin cambios (70 fichas, 0 enlaces rotos).
+
 ## 2026-12-16 (miércoles) · «Efecto Barnum», hoja de los palitos para imprimir y fuentes de «Falso término medio»
 
 **Hecho**
