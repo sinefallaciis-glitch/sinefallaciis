@@ -30,7 +30,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   común para recortar y pegar hecho el 15-12; la hoja de reversos vale para cualquier baraja nueva); valorarla en la ruta de docentes de «Empieza aquí» (sustituyendo). Al
   imprimir salen 6 cartas por hoja en las dos primeras (la cabecera ocupa sitio en la 1.ª).
 - Reto del día: botón «Compartir el reto de hoy» hecho el 15-12; ver si llegan visitas a /reto/ desde WhatsApp o redes.
-- «La marmota Bárbara» (14-12): si se usa en clase, una hoja imprimible de «los palitos» (seis columnas para apuntar tiradas).
+- Hoja de los palitos (/recursos/hoja-de-los-palitos/, 16-12): es una página .astro, no sale en el listado de /recursos/ (se llega desde el cuento y la guía). Si se usa, valorar enlazarla desde /para/docentes/ y hacer hojas parecidas para otros cuentos con actividad.
 - **Reto del día** (/reto/, 14-12): 48 casos (14 propios + los 34 de /practica/), da la vuelta el 31-01-2027.
   Antes, escribir más casos propios y añadirlos AL FINAL de `secuenciaReto` (src/data/reto.ts) para no cambiar
   los días pasados. Ideas: un reto del día para peques (con dibujo y para leer con un adulto) y medir si /reto/ trae visitas que vuelven. Si gusta, valorar un enlace en el menú (🔒).
@@ -49,7 +49,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, grupo de comparación) cuando tenga sitio (ver P1). «A ciegas» y «placebo», hechos el 06-12: vigilar que «a ciegas» en sentido figurado no active el recuadro.
-- Más sesgos (hay 10; «Efecto Dunning-Kruger» hecho el 15-12): exceso de confianza, efecto Barnum (horóscopos, tests de personalidad de redes), sesgo de punto ciego.
+- Más sesgos (hay 11; «Efecto Barnum» hecho el 16-12): exceso de confianza, sesgo de punto ciego.
+- «Efecto Barnum» (16-12, 14,5 pantallas): valorarla en la ruta de adolescentes de «Empieza aquí» (tests de redes, horóscopos de apps). Su caso de práctica («El informe de la letra») es algo fácil: en otra tanda, uno más sutil. Glosario posible: «lectura en frío».
 - «Efecto Dunning-Kruger» (15-12, ~1.225 palabras): no alargarla. Valorarla en la ruta de adolescentes de «Empieza aquí» (videojuegos, exámenes). Su caso de práctica es fácil: si se hace otra tanda de sesgos, uno más sutil.
 - Índice «En esta ficha» (15-12): en la guía didáctica de cuentos solo lista los apartados generales, no los 17 cuentos (la tabla «Resumen» ya lleva a cada uno). Si se usa poco o estorba, quitarlo; si gusta, valorar que se abra solo en escritorio.
 - Recuadro «Palabras de esta ficha»: «premisa» y «refutar» ya están en el glosario; faltan otros que salen en las fichas (presunción de inocencia, regresión a la media…).
@@ -115,7 +116,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «Falacia de composición» (09-12): fuentes confirmadas con búsqueda web el 15-12. Su caso de práctica («El equipo de estrellas», fútbol) se parece al ejemplo del baloncesto de la ficha: si se hace otra tanda, variar el terreno (p. ej. una canción hecha con «los mejores trozos»). Cuento para peques posible (p. ej. una sopa con todos los ingredientes favoritos que no sabe bien junta, sin mezclas raras). Valorarla en la ruta de 9-12 de «Empieza aquí».
 - Audiencia: si las cifras siguen saliendo en múltiplos de 10, pedir a Cloudflare también el número de muestras sin ajustar (o el intervalo de muestreo) para saber cuántas visitas reales hay.
 
-- «Falso término medio» (09-12, 2.ª revisión): fuente Bennett (2012, entrada «Argument to Moderation») revisada sin búsqueda web; confirmarla y, si se puede, añadir una segunda fuente. Valorarla en la ruta de adultos de «Empieza aquí» (negociaciones, «la verdad está en el medio»). Cuento para peques posible (p. ej. dos amigos discuten cuántos patos hay en el estanque y alguien dice «pues la mitad», cuando basta con contarlos). Caso de práctica «La edad del castillo»: si se hace otra tanda, uno más sutil (alguien que exagera para mover el medio).
+- «Falso término medio» (09-12): fuentes confirmadas con búsqueda web el 16-12 (Bennett + Sterling en *Bad Arguments*, 2018). Valorarla en la ruta de adultos de «Empieza aquí» (negociaciones, «la verdad está en el medio»). Cuento para peques posible (p. ej. dos amigos discuten cuántos patos hay en el estanque y alguien dice «pues la mitad», cuando basta con contarlos). Caso de práctica «La edad del castillo»: si se hace otra tanda, uno más sutil (alguien que exagera para mover el medio).
 
 - «Falacia del jugador» (10-12): fuentes confirmadas con búsqueda web el 15-12. Cuento para peques posible (p. ej. un dado de juego de mesa que «ya tiene que» sacar el seis, sin apuestas). Valorarla en la ruta de adolescentes de «Empieza aquí».
 - Listados: «Todas para…» sale una vez arriba cuando todas las fichas son para las mismas edades (10-12). Si alguna falacia pasa a tener otro público, vuelve a salir en cada tarjeta y /falacias/ crecerá ~1 pantalla: vigilar el máximo de 10.

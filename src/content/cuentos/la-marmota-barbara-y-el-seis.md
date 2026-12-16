@@ -146,7 +146,8 @@ salga el seis: eso sería otra trampa, la [causa falsa](/falacias/causa-falsa/),
 [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/). Más actividades, en la
 [guía didáctica](/recursos/guia-didactica-cuentos/).
 
-**Para casa o clase:** coged un dado y una hoja con seis columnas, del 1 al 6. Tirad el dado por turnos y
+**Para casa o clase:** coged un dado y una hoja con seis columnas, del 1 al 6 (aquí tenéis
+[una lista para imprimir](/recursos/hoja-de-los-palitos/)). Tirad el dado por turnos y
 poned un palito en la columna del número que sale. Cada vez que el seis tarde mucho, parad y preguntad:
 «¿Ya le toca? ¿El dado se acuerda?». Y justo después de un seis, al revés: «¿Ahora ya no puede salir?». Luego
 tirad y mirad qué pasa: salga o no, no es porque «tocara». Al final, contad los palitos. Con pocas

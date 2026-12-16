@@ -5,6 +5,7 @@ fecha: 2026-12-09
 publico: [mayores, jovenes, adultos]
 fuentes:
   - "Bennett, B. (2012). Logically Fallacious: The Ultimate Collection of Over 300 Logical Fallacies. Sudbury (MA): eBookIt.com (entrada «Argument to Moderation»)."
+  - "Sterling, G. (2018). Middle Ground. En R. Arp, S. Barbone y M. Bruce (eds.), Bad Arguments: 100 of the Most Important Fallacies in Western Philosophy (pp. 367-368). Hoboken (NJ): Wiley-Blackwell."
 etiquetas: [debate, acuerdos, datos, compras, negociación]
 tambienLlamada: [argumento del punto medio, falacia de la moderación, «la verdad está en el medio»]
 nombreLatin: Argumentum ad temperantiam («apelación a la moderación»)

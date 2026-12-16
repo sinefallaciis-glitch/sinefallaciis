@@ -593,7 +593,8 @@ salen dos seises seguidos, uno a Ciro y otro a Uma: el seis tampoco «descansa»
 tira y pone un palito en la columna del número que sale. Cuando el seis lleve un rato sin salir, parad y preguntad:
 «¿Ya le toca? ¿El dado se acuerda?». Y justo después de un seis, al revés: «¿Ahora ya no puede salir?». Cada uno
 dice lo que cree y se tira: salga o no, no es porque «tocara». Al final, contad los palitos: con pocas
-tiradas es normal que unos números salgan más que otros, y también que haya rachas.
+tiradas es normal que unos números salgan más que otros, y también que haya rachas. La hoja, lista para
+imprimir con las caras del dado: [la hoja de los palitos](/recursos/hoja-de-los-palitos/).
 
 Es un juego para mirar: nadie gana ni pierde nada, y celebramos lo que sale, no quién acierta.
 
