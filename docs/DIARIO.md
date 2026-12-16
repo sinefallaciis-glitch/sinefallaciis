@@ -2,6 +2,40 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-16 (miércoles) · «Efecto Barnum», hoja de los palitos para imprimir y fuentes de «Falso término medio»
+
+**Hecho**
+- **Ficha nueva: «Efecto Barnum»** (adolescentes y adultos; 14,5 pantallas). Por qué nos reconocemos en
+  descripciones que valen para casi cualquiera: test de «qué personaje eres», horóscopo de una app, lectura de la
+  mano en la feria, test de piel de una tienda. El experimento de Forer contado con datos comprobados (1948, mismo
+  informe para todos, frases de un libro de astrología de quiosco, nota media 4,26 sobre 5), el origen del nombre
+  (Meehl, 1956) y el estudio a ciegas de Carlson (1985). Caja de matices respetuosa con quien disfruta del
+  horóscopo y experimento final con cuidado ético (contar el truco enseguida, nada de salud ni dinero). Caso nuevo
+  en /practica/sesgos/ («El informe de la letra»), pregunta para la chuleta y enlace desde «Falacia del
+  francotirador».
+  Rigor (con búsqueda web y el artículo original de Forer): VISTO BUENO con cambios (el experimento fue en 1948;
+  quitado «ni siquiera había mirado sus respuestas», que el artículo no dice; citas de Meehl y Carlson afinadas).
+  Lector escéptico: apto con cambios («la mujer que lee la mano» podía sonar a estereotipo → «quien lee la mano»;
+  una frase sin base convertida en pregunta; el caso hacía subir una foto de la firma a una web desconocida, mal
+  hábito de seguridad → letra a mano). Pedagógico y QA: apto (un retoque de frase).
+- **Mejora de la web: «La hoja de los palitos», lista para imprimir** (/recursos/hoja-de-los-palitos/). La actividad
+  de «La marmota Bárbara» pedía dibujar a mano una hoja con seis columnas; ahora sale hecha, con las caras del dado
+  dibujadas, en un solo folio y sin fondos de color. Notas para el adulto coherentes con la guía (nadie gana ni
+  pierde). Enlazada desde el cuento y la guía didáctica. QA (móvil, escritorio, impresión en 1 hoja, lectores de
+  pantalla) y pedagógico: apto.
+- **Arreglo pequeño: fuentes de «Falso término medio» confirmadas con búsqueda web** (Bennett, «Argument to
+  Moderation», correcta) y segunda fuente añadida (Sterling, capítulo «Middle Ground» de *Bad Arguments*, 2018).
+- Sin *issues* de lectores abiertas. PR #54 (cuenta de X) sigue abierta sin comentarios de Miguel: no se ha tocado.
+
+**KPIs antes → después**
+- Fichas 69 → 70 · sesgos 10 → 11, todos con caso de práctica ✅ · enlaces rotos 0 · huérfanas 0 · demasiado
+  largas en el móvil 0 ✅ · imagen para compartir 0 pendientes. Lighthouse: 100 en rendimiento, accesibilidad y SEO
+  (96 en «buenas prácticas» en fichas con formulario: el antirrobots de Cloudflare no carga desde esta sesión).
+- Audiencia: 10 visitas en 7 días, 50 en 30 días (cifras de muestra, poco fiables).
+
+**Siguiente**: lista de ideas clave por edad (O1-KR2); formato nuevo de enero («¿Te la cuelan?»); a partir del
+21-12, el siguiente cuento.
+
 ## 2026-12-15 (martes, 3.ª ronda) · «Efecto Dunning-Kruger», índice «En esta ficha» y fuentes de dos falacias
 
 **Hecho**

@@ -111,5 +111,15 @@ export const casosSesgos: CasoPractica[] = [
     correcta: 'efecto-dunning-kruger',
     explicacion:
       'Con tres semanas de práctica, Daniela aún no tiene con qué medir su nivel: no ve los errores que un jugador del club detectaría en cada partida, así que no sabe lo que le falta. Una sola persona no demuestra el efecto (es un patrón que se ve al comparar a muchas), pero su caso encaja con lo que describe. Podría jugar antes unas partidas amistosas en el club o pedir a alguien que repase sus partidas con ella, y apuntarse al torneo para aprender, no para ganar. No es efecto anclaje: ninguna cifra le sirve de punto de partida; el problema es que le faltan referencias para juzgarse.',
+  },  {
+    id: 'el-informe-de-la-letra',
+    caso:
+      'Lucía, de 16 años, encuentra una web que «analiza tu personalidad por tu letra». Sube una foto de una frase escrita a mano y a los dos minutos recibe un informe: ' +
+      '«Eres una persona creativa, aunque a veces te frena el miedo a equivocarte. Te gusta estar con gente, pero valoras tus momentos de soledad». ' +
+      'Se lo enseña a su madre: «¡Es increíble, me ha clavado!». Su hermano sube una nota que escribió su abuelo y le llega casi el mismo texto.',
+    opciones: ['efecto-anclaje', 'efecto-barnum', 'sesgo-del-superviviente'],
+    correcta: 'efecto-barnum',
+    explicacion:
+      'Las frases del informe son vagas, halagadoras y de doble cara («te gusta estar con gente, pero valoras la soledad»): valen para casi cualquiera, y por eso Lucía se reconoce en ellas. Lo que le pasó a su hermano es la mejor prueba: si la letra del abuelo da casi el mismo resultado, el texto no sale de la letra. Lucía podría preguntarse qué frase del informe podría haber fallado, o comparar varios informes sin saber de quién es cada uno. No es sesgo del superviviente: no se trata de fijarse solo en los casos que quedan tras una criba, sino de sentir como personal una descripción que vale para todos.',
   },
 ];

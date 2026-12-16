@@ -1,0 +1,148 @@
+---
+// Hoja de los palitos (/recursos/hoja-de-los-palitos/): la hoja de la actividad del cuento «La marmota Bárbara y
+// el seis que no llegaba», lista para imprimir. Al imprimir sale SOLO la hoja (una A4 en vertical): nombre,
+// pregunta de antes, tabla de seis columnas con la cara del dado y la pregunta del final. Lo de «Para el adulto»
+// de la pantalla no se imprime, salvo una línea al pie. Todo es borde y trazo (sin fondos), para que salga
+// aunque la impresora no imprima colores de fondo. Esta página fija tiene prioridad sobre /recursos/[ficha]/,
+// así que ninguna ficha de recursos puede llamarse «hoja-de-los-palitos».
+import Base from '../../layouts/Base.astro';
+
+// Posición de los puntos de cada cara del dado, en un cuadrado de 100 × 100.
+const P = { a: 26, m: 50, z: 74 };
+const puntos: Record<number, [number, number][]> = {
+  1: [[P.m, P.m]],
+  2: [[P.a, P.a], [P.z, P.z]],
+  3: [[P.a, P.a], [P.m, P.m], [P.z, P.z]],
+  4: [[P.a, P.a], [P.z, P.a], [P.a, P.z], [P.z, P.z]],
+  5: [[P.a, P.a], [P.z, P.a], [P.m, P.m], [P.a, P.z], [P.z, P.z]],
+  6: [[P.a, P.a], [P.z, P.a], [P.a, P.m], [P.z, P.m], [P.a, P.z], [P.z, P.z]],
+};
+const caras = [1, 2, 3, 4, 5, 6];
+---
+
+<Base
+  titulo="La hoja de los palitos"
+  descripcion="Hoja para imprimir: tirad un dado, poned un palito debajo del número que sale y mirad si el dado «se acuerda». Para peques de 4 a 8 años."
+>
+  <div class="palitos">
+    <p class="antetitulo no-imprimir"><a href="/recursos/">Recursos</a></p>
+
+    <div class="palitos-pantalla no-imprimir">
+      <h1>La hoja de los palitos</h1>
+      <p>
+        Para jugar después del cuento{' '}
+        <a href="/cuentos/la-marmota-barbara-y-el-seis/">La marmota Bárbara y el seis que no llegaba</a>.
+        Hace falta un dado, un lápiz y esta hoja. Por turnos, cada uno tira el dado y pone un palito debajo del
+        número que ha salido.
+      </p>
+      <p class="imprimir" data-imprimir hidden>
+        <button type="button" class="boton-secundario">Imprimir la hoja</button>
+        <span class="meta">Sale solo la hoja, en un folio.</span>
+      </p>
+    </div>
+
+    <section class="hoja" aria-label="Hoja para rellenar">
+      <p class="hoja-titulo" aria-hidden="true">La hoja de los palitos</p>
+      <p class="hoja-linea">Nombre: <span class="hueco"></span></p>
+      <p class="hoja-linea hoja-antes">
+        <strong>Antes de empezar:</strong> ¿qué número crees que saldrá más? <span class="hueco hueco-corto"></span>
+      </p>
+
+      <table class="tabla-palitos">
+        <caption>Un palito por cada tirada, debajo del número que sale</caption>
+        <thead>
+          <tr>
+            {caras.map((n) => (
+              <th scope="col">
+                <svg class="dado" viewBox="0 0 100 100" role="img" aria-label={String(n)}>
+                  <rect x="5" y="5" width="90" height="90" rx="16" fill="none" stroke="currentColor" stroke-width="6" />
+                  {puntos[n].map(([cx, cy]) => <circle cx={cx} cy={cy} r="9" fill="currentColor" />)}
+                </svg>
+                <span class="numero" aria-hidden="true">{n}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="fila-palitos">
+            {caras.map((n) => <td></td>)}
+          </tr>
+          <tr class="fila-total">
+            {caras.map((n) => <td><span class="total-texto">Total:</span></td>)}
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="hoja-linea hoja-final">
+        <strong>Al final, contad los palitos.</strong> ¿Ha salido alguno muchas más veces? ¿Alguno no ha salido ni una vez?
+      </p>
+      <p class="hoja-pie">
+        Para el adulto: cuando el seis lleve un rato sin salir, parad y preguntad «¿Ya le toca? ¿El dado se acuerda?».
+        Con pocas tiradas es normal que unos números salgan más que otros. Nadie gana ni pierde: es un juego para mirar.
+        · sinefallaciis.com (CC BY 4.0)
+      </p>
+    </section>
+
+    <div class="caja no-imprimir">
+      <p><strong>Para el adulto.</strong> Cuando el seis lleve un rato sin salir, parad y preguntad: «¿Ya le toca? ¿El
+      dado se acuerda?». Y justo después de un seis, al revés: «¿Ahora ya no puede salir?». Cada uno dice lo que cree
+      y se tira: salga o no, no es porque «tocara». Con pocas tiradas es normal que unos números salgan más que otros,
+      y que haya rachas. Aquí nadie gana ni pierde nada: celebramos lo que sale, no quién acierta.</p>
+      <p><strong>Con 7-8 años:</strong> rellenad una hoja con 12 tiradas y otra con las de toda la clase junta (60 o
+      más). En la de 12 es fácil que algún número no salga ni una vez; en la grande, todos acaban saliendo bastantes
+      veces, aunque no exactamente las mismas.</p>
+      <p>Más ideas para este cuento en la <a href="/recursos/guia-didactica-cuentos/#17-la-marmota-bárbara-y-el-seis-que-no-llegaba">guía didáctica de cuentos</a>, y la versión para mayores en la ficha de la{' '}
+      <a href="/falacias/falacia-del-jugador/">falacia del jugador</a>.</p>
+    </div>
+  </div>
+  <script>
+    // Botón «Imprimir la hoja» (sin JavaScript no aparece; se puede imprimir desde el navegador).
+    const bloque = document.querySelector<HTMLElement>('[data-imprimir]');
+    if (bloque) {
+      bloque.hidden = false;
+      bloque.querySelector('button')?.addEventListener('click', () => window.print());
+    }
+  </script>
+</Base>
+
+<style>
+  .palitos { max-width: 44rem; }
+  .hoja { margin: 1.25rem 0 1.5rem; font-family: var(--sans); }
+  .hoja-titulo { display: none; }
+  .hoja-linea { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.5rem; margin: 0 0 0.9rem; font-size: 1.05rem; line-height: 1.45; }
+  .hueco { flex: 1 1 8rem; min-width: 8rem; border-bottom: 2px solid #555; min-height: 1.4em; }
+  .hueco-corto { flex: 0 1 6rem; min-width: 4rem; }
+
+  .tabla-palitos { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0.5rem 0 1rem; }
+  .tabla-palitos caption { caption-side: top; text-align: left; font-size: 0.9rem; color: var(--tinta-suave); padding-bottom: 0.4rem; }
+  .tabla-palitos th, .tabla-palitos td { border: 2px solid #333; text-align: center; padding: 0.3rem 0.15rem; }
+  .tabla-palitos th { color: var(--tinta); }
+  .dado { display: block; width: 100%; max-width: 3.2rem; height: auto; margin: 0 auto 0.15rem; }
+  .numero { display: block; font-size: 1.4rem; font-weight: 700; line-height: 1.1; }
+  .fila-palitos td { height: 16rem; }
+  .fila-total td { height: 2.8rem; vertical-align: top; text-align: left; }
+  .total-texto { font-size: 0.75rem; color: var(--tinta-suave); }
+  .hoja-pie { display: none; }
+
+  @media print {
+    /* Una sola hoja A4 en vertical: solo la hoja, sin cabecera, pie ni notas de pantalla. */
+    @page { size: A4 portrait; margin: 1.2cm 1.3cm; }
+    .palitos { max-width: none; }
+    .hoja { margin: 0; color: #000; }
+    .hoja-titulo { display: block; font-family: var(--serif); font-size: 20pt; font-weight: 700; margin: 0 0 0.5cm; }
+    .hoja-linea { font-size: 14pt; margin: 0 0 0.45cm; }
+    .hueco { border-bottom: 1.5pt solid #000; }
+    .tabla-palitos { margin: 0.2cm 0 0.45cm; }
+    .tabla-palitos caption { font-size: 10pt; color: #000; padding-bottom: 0.15cm; }
+    .tabla-palitos th, .tabla-palitos td { border: 1.5pt solid #000; }
+    .tabla-palitos th { color: #000; padding: 0.2cm 0.1cm; }
+    .dado { max-width: 2cm; }
+    .numero { font-size: 20pt; }
+    .fila-palitos td { height: 13cm; }
+    .fila-total td { height: 1.3cm; }
+    .total-texto { font-size: 9pt; color: #000; }
+    .hoja-final { font-size: 13pt; }
+    .hoja-pie { display: block; font-size: 8.5pt; line-height: 1.3; color: #333; margin: 0.2cm 0 0; }
+    .tabla-palitos, .hoja { break-inside: avoid; page-break-inside: avoid; }
+  }
+</style>

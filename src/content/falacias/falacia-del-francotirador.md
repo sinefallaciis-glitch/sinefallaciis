@@ -62,7 +62,8 @@ es muy probable que alguna parezca especial por puro azar. Si no hubiera sido la
   diez no es lo mismo que diez de cien.
 - **¿Se eligió el grupo a propósito?** Si alguien recorta un trozo del mapa, de las fechas o de los datos
   justo donde «pasa algo», puede estar pintando la diana.
-- **¿Es tan vago que todo encaja?** Frases como «tendrás una sorpresa» aciertan casi siempre.
+- **¿Es tan vago que todo encaja?** Frases como «tendrás una sorpresa» aciertan casi siempre. Por eso
+  nos reconocemos en horóscopos y test de redes (el [efecto Barnum](/sesgos/efecto-barnum/)).
 - **¿Cambian las reglas sobre la marcha?** «Esta vez no cuenta» es una señal de alarma.
 
 ## Cómo responder
