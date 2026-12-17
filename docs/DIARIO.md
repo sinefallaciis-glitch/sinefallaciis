@@ -2,6 +2,41 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-17 (jueves) · «¿Qué sesgo es?» tanda 2, material para imprimir a mano y fuente de «Apelación a la tradición»
+
+**Hecho**
+- **Pieza nueva: tanda 2 de «¿Qué sesgo es?»** (/practica/sesgos/tanda-2/; adolescentes y adultos; 12,1
+  pantallas). Once casos más, uno por sesgo, más sutiles que la tanda 1: nadie dice la frase que delata el truco
+  (un hermano que «ya sabía» que el móvil bajaría, una tienda con cajas bonitas y devoluciones de pago, una
+  aplicación de turnos que no se abandona «ya que hemos llegado hasta aquí», la misma entrada en un partido de
+  veteranos juzgada según la camiseta, una radio de clásicos…). Cada explicación da una pregunta práctica y dice
+  por qué no es la opción más tentadora. Navegación entre tandas en las dos páginas; los recuentos de /sesgos/ y
+  /para/ pasan a 22 casos; «Un reto rápido» de /para/adultos/ usa las dos tandas, y el Reto del día los añade al
+  final de su lista (no cambia ningún día ya pasado; ahora da la vuelta más tarde).
+  Rigor: VISTO BUENO (un retoque: «parece haber olvidado»). Lector escéptico: apto con cambios (el móvil bajaba en
+  noviembre, mes del Black Friday → «tres semanas después, sin ninguna campaña»; «le he sacado más del doble» podía
+  leerse como encuadre; «lo he mirado a fondo» invitaba a Dunning-Kruger; reconocer que el fallo de Marina sí
+  merece estar en la evaluación). Pedagógico: apto con cambios («cuelga» en una venta por mensajes, «un viernes»).
+- **Mejora de la web: material para imprimir más a mano.** /recursos/ abre con una línea «Para imprimir» (chuletas
+  de falacias y sesgos y la hoja de los palitos, que no salía en el listado) y /para/docentes/ enlaza también la
+  hoja. Los estilos de las tandas pasan a la hoja de estilos común (los usan las dos prácticas).
+- **Arreglo pequeño: fuentes comprobadas con búsqueda web.** «Apelación a la tradición»: Damer (7.ª ed., 2013)
+  correcta, con el capítulo añadido a la cita; Bennett y Harvey, correctas. «Sesgo retrospectivo»: todo lo que se
+  atribuye a Roese y Vohs (2012) es fiel, incluido que pedir muchos finales alternativos puede aumentar el sesgo
+  (la ficha ya lo decía). Pendientes del backlog cerrados.
+- **Incluye la PR #61** (ejemplo de «doble cara» en «Efecto Barnum», pedido por Miguel) para que las dos PR no
+  choquen en este diario: se puede aprobar cualquiera de las dos primero.
+- Sin *issues* de lectores abiertas. PR #54 (cuenta de X) sigue abierta sin comentarios de Miguel: no se ha tocado.
+
+**KPIs antes → después**
+- Fichas 70 (sin cambios) · casos de práctica de sesgos 11 → 22 · Reto del día 48 → 59 casos · enlaces rotos 0 ·
+  huérfanas 0 · demasiado largas en el móvil 0 ✅ · Lighthouse 100 en rendimiento, accesibilidad y SEO (96 en
+  «buenas prácticas» en fichas con formulario: el antirrobots de Cloudflare no carga desde esta sesión).
+- Audiencia: 10 visitas en 7 días, 50 en 30 días (cifras de muestra, poco fiables).
+
+**Siguiente**: lista de ideas clave por edad (O1-KR2); formato nuevo de enero («¿Te la cuelan?»); a partir del
+21-12, el siguiente cuento.
+
 ## 2026-12-16 (miércoles, 2.ª ronda) · Ejemplo de «doble cara» corregido en «Efecto Barnum»
 
 **Hecho**

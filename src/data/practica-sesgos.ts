@@ -1,4 +1,4 @@
-// Casos del ejercicio «¿Qué sesgo es?» (/practica/sesgos/).
+// Casos del ejercicio «¿Qué sesgo es?»: tanda 1 en /practica/sesgos/ y tanda 2 (más sutil) en /practica/sesgos/tanda-2/.
 //
 // Mismo formato que src/data/practica.ts, pero opciones y correcta son slugs de src/content/sesgos/.
 // Cada caso ilustra UN sesgo, de forma que ninguna de las otras dos opciones sea defendible.
@@ -123,3 +123,122 @@ export const casosSesgos: CasoPractica[] = [
       'Las frases del informe son vagas, halagadoras y de doble cara («te gusta estar con gente, pero valoras la soledad»): valen para casi cualquiera, y por eso Lucía se reconoce en ellas. Lo que le pasó a su hermano es la mejor prueba: si la letra del abuelo da casi el mismo resultado, el texto no sale de la letra. Lucía podría preguntarse qué frase del informe podría haber fallado, o comparar varios informes sin saber de quién es cada uno. No es sesgo del superviviente: no se trata de fijarse solo en los casos que quedan tras una criba, sino de sentir como personal una descripción que vale para todos.',
   },
 ];
+
+// Tanda 2 (/practica/sesgos/tanda-2/, 17-12-2026): otro caso por sesgo, más sutil (sin la frase que delata el truco).
+// Añadir casos nuevos AL FINAL: el Reto del día (src/data/reto.ts) los usa en este orden.
+export const casosSesgosTanda2: CasoPractica[] = [
+  {
+    id: 'el-movil-de-carmen',
+    caso:
+      'En septiembre, Carmen le pregunta a su hermano Luis si compra ya el móvil que quiere. Luis le contesta por WhatsApp: «Cómpralo ya, que no va a bajar». ' +
+      'Tres semanas después, sin ninguna campaña de por medio, el mismo móvil aparece 60 € más barato. Luis: «Tendrías que haber esperado, estaba clarísimo que lo iban a rebajar».',
+    opciones: ['efecto-anclaje', 'sesgo-retrospectivo', 'coste-hundido'],
+    correcta: 'sesgo-retrospectivo',
+    explicacion:
+      'Ahora que sabe que hubo rebaja, Luis la ve como algo evidente y parece haber olvidado que en septiembre pensaba lo contrario. Con lo que se sabía entonces, el precio podía bajar o no, y él mismo apostaba a que no. El chat de septiembre es justo lo que ayuda: apuntar lo que uno cree antes de saber el final y compararlo después. No es efecto anclaje: hay dos precios, pero ninguno arrastra un cálculo de Luis; lo que cambia es cómo recuerda lo que parecía probable.',
+  },
+  {
+    id: 'la-tienda-de-las-cajas',
+    caso:
+      'Sofía sigue en redes a una tienda online de ropa. Su web es preciosa y en sus vídeos se ve cómo envían cada pedido en cajas recicladas con una nota escrita a mano. ' +
+      'Pide dos pantalones sin leer las condiciones: «Una marca que cuida tanto los detalles no te va a poner pegas». Uno no le vale y descubre que la devolución la paga ella.',
+    opciones: ['sesgo-de-disponibilidad', 'efecto-halo', 'sesgo-de-confirmacion'],
+    correcta: 'efecto-halo',
+    explicacion:
+      'Lo bonito del envoltorio y de los vídeos se extiende a algo que no tiene nada que ver: cómo son sus condiciones de devolución. Una tienda puede cuidar mucho la imagen y tener normas poco favorables, o al revés. Antes de pagar, basta con buscar dos datos: quién paga la devolución y en qué plazo. No es sesgo de confirmación: Sofía no tenía una idea previa que ahora busque confirmar; una cualidad visible tiñe otra que no ha comprobado.',
+  },
+  {
+    id: 'la-aplicacion-de-turnos',
+    caso:
+      'El equipo de Raúl lleva ocho meses programando una aplicación propia para organizar los turnos del almacén, y aún falla a menudo. ' +
+      'La jefa prueba una aplicación gratuita que hace lo mismo y reconoce que va mejor. Aun así, decide seguir con la suya: «Ya que hemos llegado hasta aquí, la terminamos».',
+    opciones: ['sesgo-de-confirmacion', 'coste-hundido', 'efecto-halo'],
+    correcta: 'coste-hundido',
+    explicacion:
+      'Los ocho meses ya están invertidos, sigan o no. La pregunta útil mira hacia delante: a partir de hoy, ¿qué opción da mejores turnos con menos esfuerzo? Lo aprendido programando no se pierde aunque cambien de herramienta. No es sesgo de confirmación: la jefa no descarta las pruebas en contra, al contrario, admite que la otra va mejor; lo que pesa en su decisión es lo que ya han gastado.',
+  },
+  {
+    id: 'el-test-del-viajero',
+    caso:
+      'Rubén hace en la web de una agencia de viajes el test «¿Qué tipo de viajero eres?». Le sale «Explorador equilibrado: te gusta llevar algo planeado, pero dejas hueco para improvisar. ' +
+      'Disfrutas descubriendo rincones con encanto, aunque también necesitas ratos para desconectar». ' +
+      'Rubén: «Soy yo total. Pues me fío y reservo el viaje que me recomiendan».',
+    opciones: ['efecto-barnum', 'efecto-de-encuadre', 'sesgo-de-confirmacion'],
+    correcta: 'efecto-barnum',
+    explicacion:
+      'El perfil está hecho de frases amables y de doble cara (algo planeado, pero hueco para improvisar) en las que casi cualquiera se reconoce, planifique mucho o poco. Por eso le suena tan personal. Rubén podría preguntarse: ¿había algún perfil en ese test que no me pegara? O hacerlo marcando otras opciones y comparar. No es sesgo de confirmación: no defiende una idea previa sobre sí mismo; se reconoce en un texto que vale para casi todos.',
+  },
+  {
+    id: 'la-entrada-de-edu',
+    caso:
+      'En la liga de fútbol de veteranos, un rival se lanza a cortar un balón y se lleva por delante al delantero del equipo de Javi. Javi grita: «¡Eso es tarjeta!». ' +
+      'En la segunda parte, su compañero Edu hace una entrada casi calcada. Javi: «Ha ido al balón, es fútbol. No seáis blanditos».',
+    opciones: ['sesgo-de-grupo', 'efecto-halo', 'efecto-de-encuadre'],
+    correcta: 'sesgo-de-grupo',
+    explicacion:
+      'La jugada es casi la misma; lo único que cambia es la camiseta de quien la hace. Javi juzga con una vara a los suyos y con otra a los rivales. Un truco útil es imaginar la jugada al revés: «Si me la hubieran hecho a mí, ¿qué pitaría?». No es efecto de encuadre: nadie le cuenta la misma jugada con palabras distintas para influirle; es él quien cambia de criterio según el equipo.',
+  },
+  {
+    id: 'la-bici-de-ana',
+    caso:
+      'Ana vende su bici de montaña en una aplicación de segunda mano. Ha mirado anuncios de bicis parecidas y se venden por unos 150 €. ' +
+      'El primer mensaje que recibe dice: «¿Me la dejas en 40 €?». Después de regatear, cierran el trato en 90 € y Ana está contentísima: «Pensaba que no pasaría de 50 o 60; 90 está genial».',
+    opciones: ['efecto-anclaje', 'efecto-de-encuadre', 'efecto-barnum'],
+    correcta: 'efecto-anclaje',
+    explicacion:
+      'La primera cifra, 40 €, se ha convertido en el punto de partida de toda la negociación, y Ana mide su éxito contra ella en vez de contra los 150 € que había averiguado. Ayuda fijar antes un precio mínimo y, ante una oferta muy baja, volver a su cifra: «Se venden por 150; la dejo en 140». No es efecto de encuadre: nadie le presenta el mismo dato de dos formas; es una cifra ajena que arrastra las demás.',
+  },
+  {
+    id: 'la-radio-de-clasicos',
+    caso:
+      'En el coche, el padre de Teresa pone una emisora de clásicos de los ochenta. Suena un éxito tras otro. ' +
+      '«¿Lo ves? Antes casi todas las canciones eran buenas. Ahora pones la radio y la mitad son de usar y tirar». ' +
+      'Teresa, de 15 años, no sabe qué contestar.',
+    opciones: ['sesgo-del-superviviente', 'efecto-de-encuadre', 'sesgo-retrospectivo'],
+    correcta: 'sesgo-del-superviviente',
+    explicacion:
+      'Esa emisora pone las canciones que han aguantado cuarenta años; las miles que se olvidaron enseguida ya no suenan en ninguna parte. Él compara lo mejor de entonces con todo lo de ahora. Que le guste más esa música es cuestión de gustos, pero la radio no lo demuestra. Teresa podría preguntar: «¿Te acuerdas de las canciones que no triunfaron en los ochenta?». No es sesgo retrospectivo: su padre no dice que algo se veía venir; habla solo de lo que ha sobrevivido.',
+  },
+  {
+    id: 'el-fotografo-de-la-boda',
+    caso:
+      'Álvaro lleva un mes haciendo fotos con el móvil y retocándolas con filtros; en redes le ponen bastantes «me gusta». ' +
+      'Su prima comenta que el fotógrafo de su boda cobra 1.200 €, y Álvaro se ofrece: «Eso te lo hago yo igual. Total, es apuntar y disparar con una cámara más cara».',
+    opciones: ['efecto-halo', 'efecto-dunning-kruger', 'sesgo-de-disponibilidad'],
+    correcta: 'efecto-dunning-kruger',
+    explicacion:
+      'Con un mes de práctica, Álvaro aún no ve lo que no sabe: la luz de un salón, los momentos que no se repiten, las copias de seguridad. Por eso el trabajo le parece fácil. Un solo caso no demuestra el efecto, pero encaja con lo que describe. Le ayudaría ver un reportaje completo de boda o acompañar a un fotógrafo un día. No es efecto halo: no es que una cualidad distinta tiña otra; se equivoca al juzgar su nivel en lo mismo.',
+  },
+  {
+    id: 'la-carrera-del-recargo',
+    caso:
+      'El club de atletismo de Lorena organiza cada año una carrera popular. Antes la anunciaba a 20 €, con 5 € de descuento para quien se inscribiera antes del 1 de marzo. ' +
+      'Este año la anuncia a 15 €, «con un recargo de 5 € a partir del 1 de marzo». El grupo del club se llena de quejas: «¡Ahora encima nos cobran recargos!».',
+    opciones: ['sesgo-de-confirmacion', 'efecto-de-encuadre', 'coste-hundido'],
+    correcta: 'efecto-de-encuadre',
+    explicacion:
+      'Las cuentas salen igual: 15 € antes del 1 de marzo y 20 € después, los dos años. Solo ha cambiado la palabra: «descuento» suena a regalo y «recargo», a castigo. Ante un cambio de condiciones, conviene traducirlo a números: ¿cuánto pagaré yo y cuándo? No es sesgo de confirmación: nadie defendía una idea previa sobre la carrera; la misma oferta, contada de otra forma, provoca otra reacción.',
+  },
+  {
+    id: 'la-investigacion-de-iker',
+    caso:
+      'Iker ya ha elegido los auriculares que quiere pedir por su cumpleaños. Antes de decírselo a sus padres, los «investiga»: busca «por qué son los mejores auriculares», ' +
+      've tres vídeos con ese título y, en la tienda online, ordena las opiniones de más a menos estrellas. «Está clarísimo: todo el mundo dice que son geniales».',
+    opciones: ['efecto-dunning-kruger', 'sesgo-de-confirmacion', 'efecto-anclaje'],
+    correcta: 'sesgo-de-confirmacion',
+    explicacion:
+      'Iker ha buscado de forma que solo podía encontrar lo que ya pensaba: la búsqueda, los vídeos y el orden de las opiniones están elegidos para darle la razón. Le habría ayudado buscar también «problemas de» esos auriculares, leer primero las opiniones de dos y tres estrellas y compararlos con otro modelo. No es efecto Dunning-Kruger: no se trata de que se crea más hábil de lo que es; el fallo está en que solo ha buscado lo que le daba la razón.',
+  },
+  {
+    id: 'la-evaluacion-de-marina',
+    caso:
+      'Al rellenar la evaluación anual de Marina, su jefe escribe: «Fiabilidad: mejorable». Está pensando en un viernes de noviembre en que la web estuvo caída dos horas por un error de Marina, del que se habló en toda la empresa. ' +
+      'No abre el registro de tareas, donde constan once meses de entregas a tiempo.',
+    opciones: ['sesgo-retrospectivo', 'sesgo-de-disponibilidad', 'efecto-anclaje'],
+    correcta: 'sesgo-de-disponibilidad',
+    explicacion:
+      'El jefe juzga todo el año por lo que le viene antes a la cabeza: un fallo reciente, llamativo y comentado por todos. Ese fallo merece aparecer en la evaluación, pero es uno solo; once meses de trabajo correcto no hacen ruido y por eso casi no cuentan. Antes de evaluar, ayuda repasar los datos de todo el periodo o apuntar aciertos y fallos a lo largo del año. No es sesgo retrospectivo: el jefe no dice que el error se veía venir; calcula mal lo habitual a partir de lo más fácil de recordar.',
+  },
+];
+
+export const todosCasosSesgos: CasoPractica[] = [...casosSesgos, ...casosSesgosTanda2];

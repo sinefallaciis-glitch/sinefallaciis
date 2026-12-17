@@ -30,7 +30,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   común para recortar y pegar hecho el 15-12; la hoja de reversos vale para cualquier baraja nueva); valorarla en la ruta de docentes de «Empieza aquí» (sustituyendo). Al
   imprimir salen 6 cartas por hoja en las dos primeras (la cabecera ocupa sitio en la 1.ª).
 - Reto del día: botón «Compartir el reto de hoy» hecho el 15-12; ver si llegan visitas a /reto/ desde WhatsApp o redes.
-- Hoja de los palitos (/recursos/hoja-de-los-palitos/, 16-12): es una página .astro, no sale en el listado de /recursos/ (se llega desde el cuento y la guía). Si se usa, valorar enlazarla desde /para/docentes/ y hacer hojas parecidas para otros cuentos con actividad.
+- Hoja de los palitos (/recursos/hoja-de-los-palitos/, 16-12): enlazada desde /recursos/ y /para/docentes/ el 17-12. Si se usa, valorar hacer hojas parecidas para otros cuentos con actividad.
 - **Reto del día** (/reto/, 14-12): 48 casos (14 propios + los 34 de /practica/), da la vuelta el 31-01-2027.
   Antes, escribir más casos propios y añadirlos AL FINAL de `secuenciaReto` (src/data/reto.ts) para no cambiar
   los días pasados. Ideas: un reto del día para peques (con dibujo y para leer con un adulto) y medir si /reto/ trae visitas que vuelven. Si gusta, valorar un enlace en el menú (🔒).
@@ -50,8 +50,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, grupo de comparación) cuando tenga sitio (ver P1). «A ciegas» y «placebo», hechos el 06-12: vigilar que «a ciegas» en sentido figurado no active el recuadro.
 - Más sesgos (hay 11; «Efecto Barnum» hecho el 16-12): exceso de confianza, sesgo de punto ciego.
-- «Efecto Barnum» (16-12, 14,5 pantallas): valorarla en la ruta de adolescentes de «Empieza aquí» (tests de redes, horóscopos de apps). Su caso de práctica («El informe de la letra») es algo fácil: en otra tanda, uno más sutil. Glosario posible: «lectura en frío».
-- «Efecto Dunning-Kruger» (15-12, ~1.225 palabras): no alargarla. Valorarla en la ruta de adolescentes de «Empieza aquí» (videojuegos, exámenes). Su caso de práctica es fácil: si se hace otra tanda de sesgos, uno más sutil.
+- «Efecto Barnum» (16-12, 14,5 pantallas): valorarla en la ruta de adolescentes de «Empieza aquí» (tests de redes, horóscopos de apps). Caso más sutil hecho en la tanda 2 de sesgos (17-12). Glosario posible: «lectura en frío».
+- «Efecto Dunning-Kruger» (15-12, ~1.225 palabras): no alargarla. Valorarla en la ruta de adolescentes de «Empieza aquí» (videojuegos, exámenes). Caso más sutil hecho en la tanda 2 de sesgos (17-12).
 - Índice «En esta ficha» (15-12): en la guía didáctica de cuentos solo lista los apartados generales, no los 17 cuentos (la tabla «Resumen» ya lleva a cada uno). Si se usa poco o estorba, quitarlo; si gusta, valorar que se abra solo en escritorio.
 - Recuadro «Palabras de esta ficha»: «premisa» y «refutar» ya están en el glosario; faltan otros que salen en las fichas (presunción de inocencia, regresión a la media…).
 - Glosario: las formas «el brote»/«del brote» saltarían también con el brote de una planta; vigilar si alguna ficha lo usa así.
@@ -95,14 +95,14 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Rutas de «Empieza aquí»: valorar «Falacia del coste hundido» en la de adolescentes o adultos (videojuegos, suscripciones).
 - Cuento para peques sobre el coste hundido (p. ej. un castillo de arena que ya no gusta).
 
-- «Apelación a la tradición» (~1.200 palabras): fuente Damer (7.ª ed.) revisada sin búsqueda web; confirmarla cuando haya acceso. Valorarla en la ruta de adultos de «Empieza aquí» (trabajo, «siempre se ha hecho así»).
+- «Apelación a la tradición» (~1.200 palabras): fuentes confirmadas con búsqueda web el 17-12. Valorarla en la ruta de adultos de «Empieza aquí» (trabajo, «siempre se ha hecho así»).
 
 - Guía didáctica de cuentos (con desplegables, 05-12; la tabla «Resumen» ya enlaza a cada apartado). Los apartados nuevos se añaden con `<details class="guia-cuento" id="…"><summary><h2>N. Título</h2></summary>` (ver los existentes).
 - Páginas por edad (05-12): con más de 20 fichas, cada sección larga enseña 6 y «Ver N más». Si la lista de cuentos de peques pasa de 10 pantallas, bajar el umbral. Las 6 primeras son las de menor `orden`: revisar que sean las mejores para empezar.
 - «Efecto de encuadre»: caso para la tanda «¿Qué sesgo es?»; cuento para peques (p. ej. «medio lleno o medio vacío»); glosario: «encuadre», «aversión a la pérdida». Valorarla en la ruta de adultos de «Empieza aquí» (compras, ofertas).
 - Caso «La mochila del vídeo» (/practica/) se parece al anuncio de coches de la ficha de apelación a la emoción: si se hace otra tanda, variar el escenario.
-- «¿Qué sesgo es?» (/practica/sesgos/, 05-12): al publicar un sesgo nuevo, añadir su caso en `src/data/practica-sesgos.ts`. Medir si se visita; si gusta, segunda tanda (dos casos por sesgo) y ponerlo en «Un reto rápido» de /para/adultos/. En las opciones, el coste hundido sale como «Falacia del coste hundido» (título de su ficha): si confunde en un ejercicio de sesgos, valorar un nombre corto para la práctica.
-- «Sesgo retrospectivo» (~1.250 palabras, 15,1 pantallas de 16): no alargarla; si crece, resumir «Lo que dicen los experimentos». Rigor sin búsqueda web: confirmar que Roese y Vohs (2012) recogen que pedir muchos finales alternativos puede aumentar el sesgo. Valorarla en la ruta de adolescentes o adultos de «Empieza aquí» (resultados deportivos, decisiones). Cuento para peques posible (p. ej. «yo ya sabía que llovería»).
+- «¿Qué sesgo es?» (/practica/sesgos/, 05-12; tanda 2 más sutil en /practica/sesgos/tanda-2/ desde el 17-12): al publicar un sesgo nuevo, añadir su caso en las dos tandas de `src/data/practica-sesgos.ts` (tanda 2 siempre AL FINAL, por el Reto del día). Medir si alguien pasa a la tanda 2. Si gusta, valorar un «Reto del día» solo para adultos o una tanda 3 con casos de noticias y trabajo. En las opciones, el coste hundido sale como «Falacia del coste hundido» (título de su ficha): si confunde en un ejercicio de sesgos, valorar un nombre corto para la práctica.
+- «Sesgo retrospectivo» (~1.250 palabras, 15,1 pantallas de 16): no alargarla; si crece, resumir «Lo que dicen los experimentos». Roese y Vohs (2012) confirmados con búsqueda web el 17-12. Valorarla en la ruta de adolescentes o adultos de «Empieza aquí» (resultados deportivos, decisiones). Cuento para peques posible (p. ej. «yo ya sabía que llovería»).
 - `npm run pantallas` a veces da una medida absurda (1 pantalla en una ficha de 13): si sale una cifra rara, repetir.
 
 - «Apelación a la novedad» (06-12): fuentes confirmadas con búsqueda web el 15-12 (Bennett + Pirie). Valorarla en la ruta de adolescentes de «Empieza aquí» (consolas, móviles, modas). Cuento para peques posible (p. ej. un juguete nuevo que hace lo mismo que el viejo).

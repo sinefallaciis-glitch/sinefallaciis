@@ -7,7 +7,7 @@ import { secciones, getSeccion, publicos, paginasPublico } from '../../data/secc
 import type { PublicoId } from '../../data/secciones';
 import { fichasDe, ideasDeCuento } from '../../data/contenido';
 import { casosPractica } from '../../data/practica';
-import { casosSesgos } from '../../data/practica-sesgos';
+import { casosSesgos, todosCasosSesgos } from '../../data/practica-sesgos';
 
 export function getStaticPaths() {
   return secciones.map((s) => ({ params: { seccion: s.id } }));
@@ -66,7 +66,11 @@ const paraTodas = fichas.length > 1 && !filtraAlgo
   )}
 
   {seccion.id === 'sesgos' && fichas.length > 0 && (
-    <p class="ver-todo">¿Los quieres todos en una hoja? <a href="/sesgos/chuleta/">Chuleta de sesgos para imprimir</a>. ¿Te pones a prueba? <a href="/practica/sesgos/">¿Qué sesgo es? {casosSesgos.length} casos para practicar</a></p>
+    <p class="ver-todo">¿Los quieres todos en una hoja? <a href="/sesgos/chuleta/">Chuleta de sesgos para imprimir</a>. ¿Te pones a prueba? <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos para practicar</a></p>
+  )}
+
+  {seccion.id === 'recursos' && fichas.length > 0 && (
+    <p class="ver-todo">Para imprimir: la <a href="/falacias/chuleta/">chuleta de falacias</a>, la <a href="/sesgos/chuleta/">de sesgos</a> (una hoja cada una) y <a href="/recursos/hoja-de-los-palitos/">la hoja de los palitos</a>, para hacer con peques el experimento con el dado del cuento de la marmota Bárbara.</p>
   )}
 
   {indiceIdeas.length > 0 && (
