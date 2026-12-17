@@ -49,7 +49,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, grupo de comparación) cuando tenga sitio (ver P1). «A ciegas» y «placebo», hechos el 06-12: vigilar que «a ciegas» en sentido figurado no active el recuadro.
-- Más sesgos (hay 11; «Efecto Barnum» hecho el 16-12): exceso de confianza, sesgo de punto ciego.
+- Más sesgos (hay 12; «Punto ciego del sesgo» hecho el 17-12): exceso de confianza, efecto de mera exposición.
+- «Punto ciego del sesgo» (17-12, 14,9 pantallas de 16): no alargarla. Valorarla en la ruta de adolescentes o de docentes de «Empieza aquí». Su ejemplo del penalti se parece al caso «La entrada de Edu» (sesgo de grupo): si confunde, cambiarlo. Cuento para peques posible (p. ej. «tú haces trampa, yo no» en un juego).
+- «Prueba uno más difícil» (17-12, fichas de sesgos): medir si suben las visitas a /practica/sesgos/tanda-2/. Si funciona, lo mismo en falacias cuando haya una segunda tanda por falacia.
 - «Efecto Barnum» (16-12, 14,5 pantallas): valorarla en la ruta de adolescentes de «Empieza aquí» (tests de redes, horóscopos de apps). Caso más sutil hecho en la tanda 2 de sesgos (17-12). Glosario posible: «lectura en frío».
 - «Efecto Dunning-Kruger» (15-12, ~1.225 palabras): no alargarla. Valorarla en la ruta de adolescentes de «Empieza aquí» (videojuegos, exámenes). Caso más sutil hecho en la tanda 2 de sesgos (17-12).
 - Índice «En esta ficha» (15-12): en la guía didáctica de cuentos solo lista los apartados generales, no los 17 cuentos (la tabla «Resumen» ya lleva a cada uno). Si se usa poco o estorba, quitarlo; si gusta, valorar que se abra solo en escritorio.
@@ -142,8 +144,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   ha acabado, así que yo puedo jugar», sin tono de regañina). Valorarla en la ruta de adolescentes de «Empieza
   aquí» (anuncios que juntan dos frases sin relación). Para la guía de 9-12: buena pareja con «Equívoco».
 
-- «Conclusión irrelevante» (15-12): Hamblin (1970, Methuen) no se pudo confirmar en línea con editorial; Aristóteles
-  citado por la traducción de Gredos sin traductor ni año (sin verificar): completarlo con búsqueda web. Valorarla
+- «Conclusión irrelevante» (15-12): fuentes confirmadas con búsqueda web el 17-12 (Gredos completada). Valorarla
   en la ruta de adultos de «Empieza aquí» (respuestas de empresas, reuniones). Caso «Los auriculares del youtuber»
   (/practica/tanda-3/): buen candidato para el reto del día.
 

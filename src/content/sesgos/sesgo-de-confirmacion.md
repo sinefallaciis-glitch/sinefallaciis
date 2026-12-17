@@ -86,6 +86,8 @@ podrían demostrar que te equivocas.
   hay casos que ni siquiera te llegan: es el [sesgo del superviviente](/sesgos/sesgo-del-superviviente/).
 - **Cambia de bando un momento.** Si esa misma prueba te llevara la contraria, ¿la aceptarías igual de
   rápido?
+- **No te creas a salvo.** Es mucho más fácil ver este sesgo en los demás que en uno mismo: es el
+  [punto ciego del sesgo](/sesgos/punto-ciego-del-sesgo/).
 
 <div class="caja">
 

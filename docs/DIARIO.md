@@ -2,6 +2,41 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-17 (jueves, 2.ª ronda) · «Punto ciego del sesgo», un caso más difícil en cada ficha de sesgos y fuentes de «Conclusión irrelevante»
+
+**Hecho**
+- **Ficha nueva: «Punto ciego del sesgo»** (/sesgos/punto-ciego-del-sesgo/; adolescentes, adultos y docentes; 14,9
+  pantallas). Vemos enseguida los sesgos de los demás y casi nunca los nuestros: el penalti dudoso, el youtuber
+  con el móvil regalado, «la gente se cree cualquier cosa» seguido de compartir sin leer. Experimentos de Pronin,
+  Lin y Ross (2002) y Scopelliti et al. (2015: 661 adultos, más del 85 % lo muestra), ilusión de introspección,
+  realismo ingenuo y una caja de matices clave: «estás sesgado» no es un argumento (ataque personal) y ser listo
+  no te vacuna. Actividad «Encuesta del espejo» para clase, anónima. Casos nuevos en las dos tandas de «¿Qué sesgo
+  es?» (la encuesta de tutoría; el tribunal de Beatriz, más sutil), pregunta para la chuleta (sigue en 1 hoja) y
+  enlaces desde «Sesgo de confirmación» y «El arte de pensar».
+  Rigor (con búsqueda web, las 4 fuentes y todas las cifras comprobadas): VISTO BUENO con un cambio (West et al.
+  midieron capacidad intelectual, no conocer sesgos → «Ser listo no te vacuna», «si acaso»). Lector escéptico:
+  apto con cambios (ejemplos ambiguos, lógica de la encuesta: «los demás de este grupo»; la tanda 2 delataba el
+  truco con «Lo mío es distinto»). Pedagógico: apto con cambios (frases largas, «tiña»). QA: apto.
+- **Mejora de la web: «Prueba uno más difícil»** en el recuadro «Ponte a prueba» de las 12 fichas de sesgos: tras
+  el caso de la tanda 1, lleva directo al caso más sutil de la tanda 2. Antes la tanda 2 solo se encontraba desde
+  /practica/.
+- **Arreglo pequeño: fuentes de «Conclusión irrelevante» comprobadas con búsqueda web.** Gredos completada
+  (traducción de Miguel Candel Sanmartín, 1982, Biblioteca Clásica Gredos 51); Hamblin (Methuen, 1970), Copi y
+  Bennett, correctas; capítulos de Aristóteles correctos.
+- *Issue* #50 (la bici de *non sequitur*) ya se arregló el 13-12 y está publicada, pero seguía abierta: se cierra.
+- PR #54 (cuenta de X) sigue abierta sin comentarios de Miguel: no se ha tocado.
+- El Reto del día cambia el orden a partir del día 37 (19-01-2027) por el caso nuevo de la tanda 1; ningún día
+  pasado ni cercano cambia.
+
+**KPIs antes → después**
+- Fichas 70 → 71 · sesgos 11 → 12, todos con caso en las dos tandas ✅ · casos de sesgos 22 → 24 · enlaces rotos 0 ·
+  huérfanas 0 · demasiado largas en el móvil 0 ✅ · Lighthouse ficha nueva 100/100/96/100 (el 96, como siempre,
+  por el antirrobots de Cloudflare bloqueado en esta sesión).
+- Audiencia: 10 visitas en 7 días, 50 en 30 días (cifras de muestra, poco fiables).
+
+**Siguiente**: lista de ideas clave por edad (O1-KR2); formato nuevo de enero («¿Te la cuelan?»); a partir del
+21-12, el siguiente cuento.
+
 ## 2026-12-17 (jueves) · «¿Qué sesgo es?» tanda 2, material para imprimir a mano y fuente de «Apelación a la tradición»
 
 **Hecho**

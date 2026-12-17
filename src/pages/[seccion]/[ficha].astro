@@ -7,7 +7,7 @@ import { secciones, getSeccion, publicos, urlPublico } from '../../data/seccione
 import { fichasDe, formatoFecha, relacionadas, ideasDeCuento, cuentosSobre } from '../../data/contenido';
 import { palabrasDeFichas } from '../../data/glosario';
 import { casosPractica, urlCaso } from '../../data/practica';
-import { casosSesgos } from '../../data/practica-sesgos';
+import { casosSesgos, casosSesgosTanda2 } from '../../data/practica-sesgos';
 
 export async function getStaticPaths() {
   const todas = (await Promise.all(secciones.map((s) => fichasDe(s.id)))).flat();
@@ -41,6 +41,8 @@ const practica =
   : f.collection === 'sesgos' ? { casos: casosSesgos, url: '/practica/sesgos/', nombre: '¿Qué sesgo es?', cosa: 'sesgo' }
   : undefined;
 const casoPractica = practica?.casos.find((c) => c.correcta === f.id);
+// Los sesgos tienen además un caso más sutil en la tanda 2 (/practica/sesgos/tanda-2/): se ofrece como segundo paso.
+const casoSutil = f.collection === 'sesgos' ? casosSesgosTanda2.find((c) => c.correcta === f.id) : undefined;
 // Cuentos y falacias/sesgos se enlazan entre sí: el cuento dice qué idea trabaja (campo `ideas`)
 // y la ficha de esa idea ofrece el cuento a quien tenga peques en casa o en clase.
 const ideas = f.collection === 'cuentos' ? await ideasDeCuento(f) : [];
@@ -172,6 +174,12 @@ const datosEstructurados = [
           ¿Sabrías reconocer este {practica!.cosa === 'trampa' ? 'tipo de trampa' : 'sesgo'} en un caso nuevo? <a href={f.collection === 'falacias' ? urlCaso(casoPractica.id) : `${practica!.url}#caso-${casoPractica.id}`}>Prueba con
           un caso del ejercicio «{practica!.nombre}»</a> y, si te animas, sigue con los demás.
         </p>
+        {casoSutil && (
+          <p>
+            ¿Te ha parecido fácil? <a href={`/practica/sesgos/tanda-2/#caso-${casoSutil.id}`}>Prueba uno más difícil</a>,
+            en el que nadie dice la frase que delata el truco.
+          </p>
+        )}
       </aside>
     )}
 
