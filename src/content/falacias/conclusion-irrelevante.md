@@ -5,7 +5,7 @@ resumen: Demostrar algo distinto de lo que se discutía, a veces muy bien, y pre
 fecha: 2026-12-15
 publico: [mayores, jovenes, adultos]
 fuentes:
-  - "Aristóteles. Refutaciones sofísticas, caps. 5 y 6 (la «ignorancia de la refutación» entre los engaños que no dependen del lenguaje). Traducción española: Tratados de lógica (Órganon) I. Madrid: Gredos."
+  - "Aristóteles. Refutaciones sofísticas, caps. 5 y 6 (la «ignorancia de la refutación» entre los engaños que no dependen del lenguaje). Traducción española de Miguel Candel Sanmartín en Tratados de lógica (Órganon) I. Madrid: Gredos, 1982 (Biblioteca Clásica Gredos, 51)."
   - "Copi, I. M., Cohen, C. y McMahon, K. (2011). Introduction to Logic (14.ª ed.). Upper Saddle River (NJ): Pearson Education (Prentice Hall) («missing the point» o conclusión irrelevante, entre las falacias de pertinencia)."
   - "Hamblin, C. L. (1970). Fallacies. Londres: Methuen (sobre la historia de la ignoratio elenchi desde Aristóteles)."
   - "Bennett, B. (2012). Logically Fallacious: The Ultimate Collection of Over 300 Logical Fallacies. Sudbury (MA): eBookIt.com (entradas «Red Herring», que recoge ignoratio elenchi e «irrelevant conclusion» como otros nombres, y «Avoiding the Issue», también llamada «missing the point»)."

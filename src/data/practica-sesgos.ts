@@ -122,6 +122,16 @@ export const casosSesgos: CasoPractica[] = [
     explicacion:
       'Las frases del informe son vagas, halagadoras y de doble cara («te gusta estar con gente, pero valoras la soledad»): valen para casi cualquiera, y por eso Lucía se reconoce en ellas. Lo que le pasó a su hermano es la mejor prueba: si la letra del abuelo da casi el mismo resultado, el texto no sale de la letra. Lucía podría preguntarse qué frase del informe podría haber fallado, o comparar varios informes sin saber de quién es cada uno. No es sesgo del superviviente: no se trata de fijarse solo en los casos que quedan tras una criba, sino de sentir como personal una descripción que vale para todos.',
   },
+  {
+    id: 'la-encuesta-de-tutoria',
+    caso:
+      'En tutoría, la profesora explica cinco sesgos y pide a cada alumno que puntúe del 1 al 10 cuánto le afectan a él y cuánto al resto de la clase. ' +
+      'Nico se pone un 2 y a la clase un 7: «Yo es que lo pienso todo mucho; los demás se dejan llevar más». Al recoger los papeles, casi todos han hecho lo mismo que él.',
+    opciones: ['sesgo-de-grupo', 'punto-ciego-del-sesgo', 'efecto-anclaje'],
+    correcta: 'punto-ciego-del-sesgo',
+    explicacion:
+      'Nico, como casi toda la clase, ve los sesgos mucho más en los demás que en sí mismo. Pero si casi todos se ponen por debajo del resto, alguien se equivoca: no pueden estar casi todos por debajo de la media de su propia clase. Una pregunta útil: «¿Qué haría yo para comprobar si me afectan, en vez de fiarme de lo que siento?». No es sesgo de grupo: «los demás» son su propia clase, no un grupo rival; lo que cambia es mirarse a uno mismo o mirar a otros.',
+  },
 ];
 
 // Tanda 2 (/practica/sesgos/tanda-2/, 17-12-2026): otro caso por sesgo, más sutil (sin la frase que delata el truco).
@@ -238,6 +248,16 @@ export const casosSesgosTanda2: CasoPractica[] = [
     correcta: 'sesgo-de-disponibilidad',
     explicacion:
       'El jefe juzga todo el año por lo que le viene antes a la cabeza: un fallo reciente, llamativo y comentado por todos. Ese fallo merece aparecer en la evaluación, pero es uno solo; once meses de trabajo correcto no hacen ruido y por eso casi no cuentan. Antes de evaluar, ayuda repasar los datos de todo el periodo o apuntar aciertos y fallos a lo largo del año. No es sesgo retrospectivo: el jefe no dice que el error se veía venir; calcula mal lo habitual a partir de lo más fácil de recordar.',
+  },
+  {
+    id: 'el-tribunal-de-beatriz',
+    caso:
+      'Beatriz forma parte del tribunal que elige al nuevo técnico del laboratorio. Al ver que un compañero del tribunal fue profesor de uno de los candidatos, pide que no lo entreviste: «Así nadie podrá dudar del resultado». ' +
+      'Esa tarde descubre que otra candidata es la hija de su vecina, a la que conoce desde pequeña. «Yo me fijaré solo en el currículum y en la entrevista». Y la entrevista ella.',
+    opciones: ['efecto-halo', 'punto-ciego-del-sesgo', 'coste-hundido'],
+    correcta: 'punto-ciego-del-sesgo',
+    explicacion:
+      'Beatriz ve enseguida que conocer a un candidato puede influir en su compañero, pero da por hecho que a ella no le pasará: le basta con su intención de ser justa. Su compañero podría haber dicho lo mismo. La pregunta que la ayudaría es: «Si fuera él quien conociera a esta candidata, ¿le pediría que se apartara?». No es efecto halo: nadie está juzgando a un candidato por una cualidad que contagie lo que piensa de las demás; el fallo está en aplicar una vara a los demás y otra a sí misma.',
   },
 ];
 

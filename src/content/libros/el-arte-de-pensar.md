@@ -51,7 +51,7 @@ educadores como fuente de ejemplos para clase, siempre contrastando los datos an
 
 Un aviso: leer de un tirón cincuenta nombres de sesgos, por sí solo, no suele protegerte de ellos. Es fácil
 olvidarlos y, aunque los recuerdes, en el momento de decidir no siempre vienen a la cabeza. Además, solemos ver
-los sesgos mucho mejor en los demás que en nosotros mismos: los psicólogos lo llaman «punto ciego del sesgo». Probablemente ayuda más ir despacio y
+los sesgos mucho mejor en los demás que en nosotros mismos: los psicólogos lo llaman [punto ciego del sesgo](/sesgos/punto-ciego-del-sesgo/). Probablemente ayuda más ir despacio y
 practicar uno cada vez.
 
 ## Para pensar
