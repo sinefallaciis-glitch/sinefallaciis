@@ -1,0 +1,60 @@
+---
+// Ejercicio «¿Qué sesgo es?», tanda 2 (/practica/sesgos/tanda-2/): otro caso por sesgo, más sutil que la tanda 1.
+// Los casos están en src/data/practica-sesgos.ts (casosSesgosTanda2).
+import Base from '../../../layouts/Base.astro';
+import Ejercicio from '../../../components/Ejercicio.astro';
+import { casosSesgos, casosSesgosTanda2 } from '../../../data/practica-sesgos';
+
+const total = casosSesgosTanda2.length;
+const inicio = casosSesgos.length + 1;
+const fin = casosSesgos.length + total;
+---
+
+<Base
+  titulo="¿Qué sesgo es? (tanda 2)"
+  descripcion={`Tanda 2 del ejercicio «¿Qué sesgo es?»: ${total} casos más sutiles, de compras, trabajo, deporte y redes. Descubre qué sesgo cognitivo engaña a cada persona y mira la explicación.`}
+>
+  <div class="practica">
+    <p class="antetitulo"><a href="/sesgos/">Sesgos</a> · Práctica · Tanda 2</p>
+    <h1>¿Qué sesgo es? (tanda 2)</h1>
+    <p class="practica-intro">
+      Otros {total} casos, uno por cada sesgo, pero esta vez nadie dice la frase que delata el truco: hay que fijarse
+      en lo que la persona hace y en lo que deja de mirar. Si dudas entre dos opciones, la explicación también cuenta
+      por qué <em>no</em> es la otra. ¿Aún no has hecho la primera tanda? <a href="/practica/sesgos/">Empieza por ahí</a>.
+    </p>
+
+    <nav class="tandas" aria-label="Tandas de casos">
+      <p>
+        <a href="/practica/sesgos/">Tanda 1 (casos 1-{casosSesgos.length})</a>
+        <span class="tanda-actual" aria-current="page">Tanda 2 (casos {inicio}-{fin}, más sutiles)</span>
+      </p>
+    </nav>
+
+    <p class="meta practica-aviso" data-aviso-js hidden>
+      Pulsa la opción que creas correcta. Tus respuestas no se guardan ni se envían a ningún sitio.
+    </p>
+
+    <Ejercicio casos={casosSesgosTanda2} coleccion="sesgos" pregunta="¿Qué sesgo es?" inicio={inicio} />
+
+    <div class="caja">
+      <p><strong>Tres preguntas contra casi todos los sesgos</strong></p>
+      <ol>
+        <li>¿Qué datos me faltan? (¿A quién no se ha preguntado? ¿Qué no estoy viendo?)</li>
+        <li>¿Pensaría lo mismo si me lo contaran de otra forma, o si no supiera cómo acabó?</li>
+        <li>¿Qué tendría que pasar para que cambiara de opinión?</li>
+      </ol>
+    </div>
+
+    <h2>¿Quieres más?</h2>
+    <ul>
+      <li>Todos los <a href="/sesgos/">sesgos cognitivos</a>, con sus experimentos y cómo protegerse, o en una hoja: la <a href="/sesgos/chuleta/">chuleta de sesgos</a>.</li>
+      <li>Un caso nuevo cada día, mezclando falacias y sesgos: el <a href="/reto/">Reto del día</a>.</li>
+      <li>Para practicar las trampas al discutir: <a href="/practica/">¿Qué falacia es?</a></li>
+      <li>Reto: elige un caso de esta tanda y piensa en una vez en que te pasó algo parecido. ¿Qué te habría ayudado a verlo a tiempo?</li>
+    </ul>
+    <p class="meta">
+      <strong>En clase o en casa:</strong> leed un caso en voz alta y, antes de pulsar, que cada cual diga qué opción
+      descartaría primero y por qué. Suele dar más que hablar que la respuesta correcta.
+    </p>
+  </div>
+</Base>

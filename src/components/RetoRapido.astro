@@ -5,7 +5,7 @@
 // `tipo="sesgos"` saca el caso del ejercicio «¿Qué sesgo es?» (/practica/sesgos/) en vez del de falacias.
 import { fichasDe } from '../data/contenido';
 import { casosPractica, tandasPractica } from '../data/practica';
-import { casosSesgos } from '../data/practica-sesgos';
+import { todosCasosSesgos } from '../data/practica-sesgos';
 
 interface Props {
   desfase?: number;
@@ -15,7 +15,7 @@ interface Props {
 const { desfase = 0, idTitulo = 'titulo-reto', tipo = 'falacias' } = Astro.props;
 
 const esSesgo = tipo === 'sesgos';
-const casos = esSesgo ? casosSesgos : casosPractica;
+const casos = esSesgo ? todosCasosSesgos : casosPractica;
 const nombre = new Map((await fichasDe(tipo)).map((f) => [f.id, f.data.titulo as string]));
 const hoy = new Date();
 const diaDelAnio = Math.floor((Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - Date.UTC(hoy.getFullYear(), 0, 0)) / 86400000);

@@ -6,7 +6,7 @@ fecha: 2026-12-04
 publico: [mayores, jovenes, adultos]
 fuentes:
   - "Bennett, B. (2012). Logically Fallacious: The Ultimate Collection of Over 300 Logical Fallacies. Sudbury (MA): eBookIt.com (entrada «Appeal to Tradition»)."
-  - "Damer, T. E. (2013). Attacking Faulty Reasoning: A Practical Guide to Fallacy-Free Arguments (7.ª ed.). Boston: Wadsworth, Cengage Learning (entrada «Appeal to Tradition»)."
+  - "Damer, T. E. (2013). Attacking Faulty Reasoning: A Practical Guide to Fallacy-Free Arguments (7.ª ed.). Boston: Wadsworth, Cengage Learning (cap. «Fallacies That Violate the Relevance Criterion», entrada «Appeal to Tradition»)."
   - "Harvey, W. (1628). Exercitatio Anatomica de Motu Cordis et Sanguinis in Animalibus. Fráncfort (obra en la que defiende que la sangre circula por el cuerpo)."
 etiquetas: [argumentos, costumbres, publicidad, trabajo, cambio]
 tambienLlamada: [argumentum ad antiquitatem, apelación a la costumbre, «siempre se ha hecho así»]

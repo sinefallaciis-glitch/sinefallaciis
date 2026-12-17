@@ -9,7 +9,7 @@
 // - El día 0 es INICIO_RETO. Cada lector ve el caso de SU fecha local (lo calcula el navegador), así que cambia a
 //   medianoche aunque no se publique la web. Sin JavaScript se ve el caso del día en que se compiló.
 import { casosPractica, type CasoPractica } from './practica';
-import { casosSesgos } from './practica-sesgos';
+import { casosSesgos, casosSesgosTanda2 } from './practica-sesgos';
 export interface CasoReto extends CasoPractica { coleccion: 'falacias' | 'sesgos'; }
 export const casosRetoNuevos: CasoReto[] = [
   {
@@ -187,6 +187,8 @@ export const secuenciaReto: CasoReto[] = [
     casosPractica.map((c) => ({ ...c, coleccion: 'falacias' as const })),
     casosSesgos.map((c) => ({ ...c, coleccion: 'sesgos' as const })),
   ),
+  // Añadidos el 17-12-2026 (tanda 2 de «¿Qué sesgo es?»), al final para no mover los días ya pasados.
+  ...casosSesgosTanda2.map((c) => ({ ...c, coleccion: 'sesgos' as const })),
 ];
 
 /** Número de día (0, 1, 2…) de una fecha 'AAAA-MM-DD' contando desde INICIO_RETO. */

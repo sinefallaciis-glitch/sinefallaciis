@@ -1,16 +1,17 @@
 ---
-// Ejercicio «¿Qué sesgo es?» (/practica/sesgos/): un caso por sesgo, con 3 opciones cada uno.
+// Ejercicio «¿Qué sesgo es?», tanda 1 (/practica/sesgos/): un caso por sesgo, con 3 opciones cada uno.
+// La tanda 2, más sutil, está en ./tanda-2.astro (/practica/sesgos/tanda-2/).
 // Los casos están en src/data/practica-sesgos.ts; el ejercicio es el mismo componente que «¿Qué falacia es?».
-import Base from '../../layouts/Base.astro';
-import Ejercicio from '../../components/Ejercicio.astro';
-import { casosSesgos } from '../../data/practica-sesgos';
+import Base from '../../../layouts/Base.astro';
+import Ejercicio from '../../../components/Ejercicio.astro';
+import { casosSesgos, casosSesgosTanda2 } from '../../../data/practica-sesgos';
 
 const total = casosSesgos.length;
 ---
 
 <Base
   titulo="¿Qué sesgo es?"
-  descripcion={`Ejercicio para practicar: ${total} casos cortos de casa, el cole, las tiendas y el deporte. Descubre qué sesgo cognitivo engaña a cada persona y mira la explicación.`}
+  descripcion={`Ejercicio para practicar: ${total} casos cortos de casa, el cole, las tiendas y el deporte (y ${casosSesgosTanda2.length} más, más sutiles, en la tanda 2). Descubre qué sesgo cognitivo engaña a cada persona y mira la explicación.`}
 >
   <div class="practica">
     <p class="antetitulo"><a href="/sesgos/">Sesgos</a> · Práctica</p>
@@ -21,11 +22,23 @@ const total = casosSesgos.length;
       cuenta. Lee el caso, elige entre las tres opciones y mira la explicación. Lo importante no es acertar el nombre,
       sino ver <em>qué pregunta</em> habría ayudado a esa persona.
     </p>
+    <nav class="tandas" aria-label="Tandas de casos">
+      <p>
+        <span class="tanda-actual" aria-current="page">Tanda 1 (casos 1-{total})</span>
+        <a href="/practica/sesgos/tanda-2/">Tanda 2 (casos {total + 1}-{total + casosSesgosTanda2.length}, más sutiles)</a>
+      </p>
+    </nav>
+
     <p class="meta practica-aviso" data-aviso-js hidden>
       Pulsa la opción que creas correcta. Tus respuestas no se guardan ni se envían a ningún sitio.
     </p>
 
     <Ejercicio casos={casosSesgos} coleccion="sesgos" pregunta="¿Qué sesgo es?" />
+
+    <p class="siguiente-tanda caja">
+      <strong>¿Te quedas con ganas?</strong> <a href="/practica/sesgos/tanda-2/">Sigue con la tanda 2</a>:{' '}
+      {casosSesgosTanda2.length} casos más, uno por sesgo, en los que nadie dice la frase que delata el truco.
+    </p>
 
     <div class="caja">
       <p><strong>Tres preguntas contra casi todos los sesgos</strong></p>

@@ -49,3 +49,9 @@
 .practica .marcador h2 { margin: 0 0 0.4rem; font-size: 1.2rem; }
 .practica .marcador-final:empty { display: none; }
 .practica .marcador-final { font-weight: 700; }
+
+/* Navegación entre tandas (/practica/tanda-N/ y /practica/sesgos/tanda-N/) */
+  .tandas p { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0 0.4rem; font-family: var(--sans); font-size: 0.95rem; }
+  .tandas a, .tandas .tanda-actual { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.8rem; border-radius: 999px; border: 1px solid var(--linea); }
+  .tandas .tanda-actual { font-weight: 700; border-color: var(--tinta-suave); background: #fffdf9; }
+  .siguiente-tanda { margin: 1.2rem 0; }
