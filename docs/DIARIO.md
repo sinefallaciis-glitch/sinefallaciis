@@ -13,7 +13,7 @@ Registro de cada revisión. Lo más reciente, arriba.
   Fazio et al. 2015, Pennycook et al. 2018, Fazio y Sherry 2020 con niños de 5 y 10 años), cómo protegerse y una
   caja de matices: repetido no significa falso, el efecto tiene límites y desmentir un bulo sí funciona (el «efecto
   rebote» es raro). Actividad «El juego del me suena». Casos nuevos en las dos tandas de «¿Qué sesgo es?» (la joroba
-  del camello; los correos largos, más sutil), pregunta para la chuleta (sigue en 1 hoja) y enlaces desde «Sesgo de
+  del camello; el enlace de las ofertas, más sutil), pregunta para la chuleta (sigue en 1 hoja) y enlaces desde «Sesgo de
   disponibilidad» y «Apelación a la mayoría».
   Rigor (con búsqueda web, 7 fuentes y los 5 mitos comprobados): VISTO BUENO con un matiz (pensar si algo es verdad
   al leerlo protege sobre todo si se sabe del tema). Lector escéptico: apto con cambios (la cadena usaba la frase de
@@ -29,6 +29,15 @@ Registro de cada revisión. Lo más reciente, arriba.
 - **Arreglo pequeño: fuentes de «Equívoco» comprobadas con búsqueda web** (Aristóteles cap. 4, Damer 7.ª ed., Bennett
   y Reglamento (CE) 1924/2006: «light» = al menos un 30 % menos; «sin azúcares añadidos» como dice la ficha). Todo
   correcto, sin cambios.
+- **Corrección a petición de Miguel (misma mañana).** Dos textos se colaron mal: en el ejemplo de la oficina
+  («los informes del lunes no los lee nadie») Elena parecía tener razón, y el caso de Óscar tenía frases raras
+  («se ha convertido en frase hecha», «la dice…, y alguien…») y también parecía una decisión sensata. El lector
+  escéptico había visto lo de Elena («podría defenderse») y lo dejó pasar. Ahora: ejemplo del mito del chicle
+  «siete años en el estómago» y caso «El enlace de las ofertas» (frase absoluta sin origen, con los datos a mano).
+  Revisados de nuevo por un lector escéptico independiente: aptos.
+  **Lección**: si un revisor ve que el personaje podría tener razón, el ejemplo se cambia, no se deja; fiarse
+  de compañeros veteranos sobre normas de su empresa es razonable, no un sesgo; y cada caso se lee en voz alta
+  buscando referentes y frases raras antes de proponerlo.
 - Sin *issues* de lectores abiertas. PR #54 (cuenta de X) sigue abierta sin comentarios de Miguel: no se ha tocado.
 
 **KPIs antes → después**

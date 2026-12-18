@@ -49,10 +49,11 @@ vueltas con distintos nombres. Lo único que crece son los reenvíos.
 Una marca inventada repite el mismo eslogan en la tele, en los vídeos y en las paradas del bus. Nadie
 dice con qué lo compara. Pero en el súper, entre cinco zumos parecidos, la frase ya suena a dato.
 
-> «En esta empresa, los informes del lunes no los lee nadie.»
+> «Si te tragas un chicle, se te queda siete años en el estómago.»
 
-Lo dice un compañero el primer día de Elena. Lo repite otro en la comida. A las dos semanas, Elena
-manda el suyo sin repasar. Nadie lo ha comprobado nunca.
+Elena se lo oyó de pequeña a su madre, luego en el patio y, años después, en una película. Hoy se lo dice
+muy seria a su hijo. Nunca lo ha buscado: le suena tanto que ni se le ocurre. Es falso. La goma del chicle no
+se digiere, pero sale del cuerpo en unos días. Eso sí, tragarse muchos seguidos no es buena idea.
 
 ## Por qué ocurre
 

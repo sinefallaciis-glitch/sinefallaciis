@@ -271,15 +271,15 @@ export const casosSesgosTanda2: CasoPractica[] = [
       'Beatriz ve enseguida que conocer a un candidato puede influir en su compañero, pero da por hecho que a ella no le pasará: le basta con su intención de ser justa. Su compañero podría haber dicho lo mismo. La pregunta que la ayudaría es: «Si fuera él quien conociera a esta candidata, ¿le pediría que se apartara?». No es efecto halo: nadie está juzgando a un candidato por una cualidad que contagie lo que piensa de las demás; el fallo está en aplicar una vara a los demás y otra a sí misma.',
   },
   {
-    id: 'los-correos-largos',
+    id: 'el-enlace-de-las-ofertas',
     caso:
-      'En la oficina de Óscar se ha convertido en frase hecha: «Los clientes ya no leen los correos largos». La dice un compañero en el café, una compañera en una reunión, y alguien la pone en una diapositiva. ' +
-      'Al preparar la campaña de primavera, Óscar recorta el boletín a tres líneas sin pensarlo dos veces. Su compañera Inés le pregunta cuántos clientes abren los boletines y cuántos hacen clic. ' +
-      'Óscar se da cuenta de que nunca lo han mirado, aunque el programa de envíos lo calcula solo.',
-    opciones: ['efecto-anclaje', 'sesgo-retrospectivo', 'efecto-de-verdad-ilusoria'],
+      'En la oficina de Óscar se repite mucho una frase: «Los clientes nunca pinchan en los enlaces del final del boletín». Se la ha oído a un compañero en el café y a otro en una reunión, y alguien la puso en una diapositiva sin decir de dónde salía. ' +
+      'Así que, al preparar el boletín de primavera, Óscar quita del final el enlace a las ofertas. Inés le pregunta: «¿Eso de dónde sale? El programa de envíos dice en qué enlaces pincha la gente». ' +
+      'Óscar se da cuenta de que nunca lo ha mirado: la frase le sonaba tanto que no se le ocurrió.',
+    opciones: ['sesgo-de-confirmacion', 'efecto-anclaje', 'efecto-de-verdad-ilusoria'],
     correcta: 'efecto-de-verdad-ilusoria',
     explicacion:
-      'Nadie ha comprobado la frase: a fuerza de oírla en el café, en las reuniones y en las presentaciones, ha pasado a parecer un hecho, y Óscar decide con ella sin dudar. Puede que sea cierta, pero eso lo diría el dato de aperturas y clics, no las veces que se ha repetido. La pregunta útil: «¿Esto lo sabemos o solo lo decimos mucho?». No es efecto anclaje: no hay una cifra de partida que arrastre otra estimación; es una frase que, de tanto oírla, se da por cierta.',
+      'Óscar no tiene ningún dato: solo ha oído la frase varias veces, sin que nadie dijera de dónde salía, y eso le basta para que le suene a hecho. Los clics estaban a la vista en el programa de envíos. La pregunta útil: «¿Esto lo sabemos o solo lo decimos mucho?». No es sesgo de confirmación: Óscar no tenía una idea propia que quisiera defender ni ha buscado pruebas que le den la razón; ni siquiera se lo ha planteado, porque la frase ya le sonaba a verdad.',
   },
 ];
 
