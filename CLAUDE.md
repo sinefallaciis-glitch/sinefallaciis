@@ -82,6 +82,12 @@ Usa subagentes independientes para que el trabajo no se corrija a sí mismo:
   humillación o estereotipos, soluciones de acertijos que admiten otra lectura y casos de práctica tan obvios que no
   hacen pensar. Obligatorio en cuentos, acertijos
   y cualquier ficha para menores.
+  **Si ve que el personaje que «cae» en la trampa podría tener razón** (p. ej. fiarse de compañeros veteranos sobre
+  las normas de su empresa), **el ejemplo se cambia, nunca se deja** como problema menor (decisión de Miguel del
+  18-12-2026).
+- **Lectura en voz alta** (18-12-2026): antes de proponer cada ejemplo o caso nuevo o reescrito, alguien que no lo
+  haya escrito lo lee frase a frase buscando frases raras, errores gramaticales y palabras que no se sabe a qué se
+  refieren («lo», «la», «otra»…).
 - **QA técnico**: compilación, enlaces, accesibilidad, aspecto en móvil.
 
 ## Guía de estilo

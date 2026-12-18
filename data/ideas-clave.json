@@ -1,0 +1,41 @@
+{
+  "_que_es": "Ideas clave por edad (O1-KR2, docs/KPIS.md). Lista editorial de las ~10 ideas más útiles para cada edad y su «puerta de entrada» para esa edad. La decide el equipo editorial (18-12-2026) y se revisa cada mes. `npm run kpis` comprueba que cada puerta existe (página y, si lleva #, el ancla) y avisa de las ideas sin puerta. Peques: cuenta sola cualquier cuento con la idea en su campo `ideas`. 9-12: acertijo, juego, reto o historia. Adolescentes: un caso de redes, publicidad, compras o videojuegos con dirección fija (no vale el Reto del día, que cambia cada día).",
+  "peques": [
+    { "idea": "falacias/causa-falsa", "puertas": [] },
+    { "idea": "falacias/generalizacion-apresurada", "puertas": [] },
+    { "idea": "falacias/ad-hominem", "puertas": [] },
+    { "idea": "falacias/hombre-de-paja", "puertas": [] },
+    { "idea": "falacias/apelacion-a-la-mayoria", "puertas": [] },
+    { "idea": "falacias/apelacion-a-la-autoridad", "puertas": [] },
+    { "idea": "falacias/carga-de-la-prueba", "puertas": [] },
+    { "idea": "falacias/falso-dilema", "puertas": [] },
+    { "idea": "sesgos/sesgo-de-confirmacion", "puertas": [] },
+    { "idea": "sesgos/sesgo-de-grupo", "puertas": [] }
+  ],
+  "9-12": [
+    { "idea": "falacias/causa-falsa", "puertas": ["/historias/john-snow-y-el-colera/"] },
+    { "idea": "falacias/generalizacion-apresurada", "puertas": ["/recursos/baraja-de-falacias/#carta-generalizacion-apresurada"] },
+    { "idea": "falacias/ad-hominem", "puertas": ["/recursos/detectives-de-falacias/", "/recursos/baraja-de-falacias/#carta-ad-hominem"] },
+    { "idea": "falacias/hombre-de-paja", "puertas": ["/recursos/detectives-de-falacias/", "/recursos/baraja-de-falacias/#carta-hombre-de-paja"] },
+    { "idea": "falacias/falso-dilema", "puertas": ["/recursos/detectives-de-falacias/", "/recursos/baraja-de-falacias/#carta-falso-dilema"] },
+    { "idea": "falacias/apelacion-a-la-autoridad", "puertas": ["/historias/el-hombre-de-piltdown/"] },
+    { "idea": "falacias/apelacion-a-la-mayoria", "puertas": ["/historias/los-rayos-n/"] },
+    { "idea": "falacias/carga-de-la-prueba", "puertas": ["/recursos/baraja-de-falacias/#carta-carga-de-la-prueba"] },
+    { "idea": "sesgos/sesgo-de-confirmacion", "puertas": ["/historias/el-caballo-hans/", "/recursos/detectives-de-falacias/"] },
+    { "idea": "sesgos/efecto-anclaje", "puertas": ["/recursos/el-bote-de-caramelos/"] },
+    { "idea": "sesgos/efecto-de-verdad-ilusoria", "puertas": [] }
+  ],
+  "adolescentes": [
+    { "idea": "falacias/apelacion-a-la-autoridad", "puertas": ["/practica/#caso-la-app-de-la-cantante"] },
+    { "idea": "falacias/apelacion-a-la-emocion", "puertas": ["/practica/#caso-la-mochila-del-video"] },
+    { "idea": "falacias/apelacion-a-la-mayoria", "puertas": ["/practica/#caso-el-patinete-mas-vendido"] },
+    { "idea": "falacias/falso-dilema", "puertas": ["/practica/#caso-el-movil-de-900-euros"] },
+    { "idea": "falacias/ad-hominem", "puertas": ["/practica/#caso-gorro-de-pollo"] },
+    { "idea": "falacias/hombre-de-paja", "puertas": [] },
+    { "idea": "sesgos/sesgo-de-confirmacion", "puertas": ["/practica/sesgos/tanda-2/#caso-la-investigacion-de-iker"] },
+    { "idea": "sesgos/efecto-halo", "puertas": ["/practica/sesgos/tanda-2/#caso-la-tienda-de-las-cajas"] },
+    { "idea": "sesgos/efecto-barnum", "puertas": ["/practica/sesgos/tanda-2/#caso-el-test-del-viajero"] },
+    { "idea": "sesgos/efecto-de-verdad-ilusoria", "puertas": [] },
+    { "idea": "sesgos/sesgo-del-superviviente", "puertas": [] }
+  ]
+}

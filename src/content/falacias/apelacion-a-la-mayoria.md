@@ -114,7 +114,8 @@ uno», «millones de personas» o «es tendencia». Para cada uno, responde:
 3. ¿Qué prueba te convencería mejor que la cifra?
 
 Antes de compartir algo «porque lo comparte todo el mundo», repasa las
-[Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/). Y si la mayoría opina
+[Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/): oír algo muchas veces
+no lo hace más cierto, aunque lo parezca (es el [efecto de verdad ilusoria](/sesgos/efecto-de-verdad-ilusoria/)). Y si la mayoría opina
 justo lo que tú ya pensabas, ten el doble de cuidado: es terreno del
 [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/).
 

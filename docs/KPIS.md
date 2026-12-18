@@ -28,6 +28,9 @@ básico ya está; ahora importa más **que apetezca** y que se practique.
 - KR2: las ~10 ideas más útiles para cada edad tienen una puerta de entrada para esa edad (para peques, un cuento
   o juego; para 9-12, un acertijo o reto; para adolescentes, un caso de redes o publicidad). La lista de esas
   ideas por edad la decide el equipo editorial y se revisa; no es un porcentaje de todo el contenido.
+  La lista está en `data/ideas-clave.json` (18-12-2026) y `npm run kpis` dice cuántas tienen puerta y cuáles no
+  (hoy: peques 9/10, 9-12 10/11, adolescentes 8/11). Es un aviso de huecos, no una meta: si una idea de la lista
+  resulta poco útil para esa edad, se cambia la lista, no se fuerza una puerta.
 - KR3: guía didáctica para 9-12 años publicada ✅ (08-12) y una baraja o material imprimible de clase.
 
 **O2. Pasar de leer a practicar.** Se aprende haciendo, no leyendo.

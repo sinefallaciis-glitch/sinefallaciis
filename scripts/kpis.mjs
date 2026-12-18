@@ -200,6 +200,33 @@ if (fs.existsSync(PRACTICA_SESGOS)) {
 const sesgosTodos = ideasTodas.filter((i) => i.startsWith('sesgos/'));
 const sesgosSinPractica = sesgosTodos.filter((i) => !casosPorSesgo[i.replace('sesgos/', '')]);
 
+// Ideas clave por edad (O1-KR2): lista editorial en data/ideas-clave.json. Cada idea necesita una «puerta de
+// entrada» para esa edad que exista de verdad en la web (página y, si lleva #, el ancla). Peques: cuenta sola
+// cualquier cuento con esa idea en su campo `ideas`.
+const IDEAS_CLAVE = path.join(RAIZ, 'data/ideas-clave.json');
+let ideasClave = null;
+if (fs.existsSync(IDEAS_CLAVE)) {
+  const lista = JSON.parse(leer(IDEAS_CLAVE));
+  const cuentosDe = (idea) => fichas.filter((f) => f.seccion === 'cuentos' && (f.datos.ideas || []).includes(idea)).map((f) => `/${f.id}/`);
+  const puertaExiste = (url) => {
+    const [ruta, ancla] = url.split('#');
+    const html = path.join(DIST, ruta, 'index.html');
+    if (!fs.existsSync(html)) return false;
+    return !ancla || leer(html).includes(`id="${ancla}"`);
+  };
+  ideasClave = {};
+  for (const [edad, ideas] of Object.entries(lista).filter(([k]) => !k.startsWith('_'))) {
+    const sinPuerta = [], puertasRotas = [];
+    for (const { idea, puertas } of ideas) {
+      const todas = [...(puertas || []), ...(edad === 'peques' ? cuentosDe(idea) : [])];
+      const buenas = todas.filter(puertaExiste);
+      puertasRotas.push(...todas.filter((u) => !puertaExiste(u)).map((u) => `${idea} → ${u}`));
+      if (!buenas.length) sinPuerta.push(idea);
+    }
+    ideasClave[edad] = { total: ideas.length, conPuerta: ideas.length - sinPuerta.length, sinPuerta, puertasRotas };
+  }
+}
+
 // Equilibrio de lo publicado en los últimos 14 días, por sección
 const nuevas14 = fichas.filter((f) => !isNaN(new Date(f.datos.fecha)) && dias(f.datos.fecha) <= 14);
 const nuevas14PorSeccion = {};
@@ -262,6 +289,7 @@ const kpis = {
     nuevas14PorSeccion,
     pctSeccionDominante14d: pct(nDominante, nuevas14.length),
     seccionDominante14d: seccionDominante,
+    ...(ideasClave ? { ideasClave } : {}),
   },
   ...(pantallas ? { movil: pantallas } : {}),
   tecnico: {
@@ -317,7 +345,10 @@ ${q.sinFuentes.length ? 'Sin fuentes: ' + q.sinFuentes.join(', ') : ''}
 ${pantallas ? `| Página más larga en el móvil: listados / fichas (pantallas) | ${pantallas.maxListado} / ${pantallas.maxFicha} | ≤${OBJ.pantallasMax.listado} / ≤${OBJ.pantallasMax.ficha} |
 | Páginas demasiado largas en el móvil | ${pantallas.largas.length} ${ok(pantallas.largas.length === 0)} | 0 |` : '| Largo en el móvil | sin medir (ejecuta `npm run pantallas`) | — |'}
 
-Nuevas en 14 días por sección: ${Object.entries(kpis.aprendizaje.nuevas14PorSeccion).map(([k, v]) => `${k} ${v}`).join(' · ') || '—'}
+${ideasClave ? `Ideas clave con puerta de entrada para su edad (O1-KR2, data/ideas-clave.json): ${Object.entries(ideasClave).map(([e, v]) => `${e} ${v.conPuerta}/${v.total}${v.conPuerta === v.total ? ' ✅' : ''}`).join(' · ')}
+${Object.entries(ideasClave).filter(([, v]) => v.sinPuerta.length).map(([e, v]) => `Sin puerta (${e}): ${v.sinPuerta.join(', ')}`).join('\n')}
+${Object.values(ideasClave).some((v) => v.puertasRotas.length) ? '⚠️ Puertas que no existen: ' + Object.values(ideasClave).flatMap((v) => v.puertasRotas).join(', ') : ''}
+` : ''}Nuevas en 14 días por sección: ${Object.entries(kpis.aprendizaje.nuevas14PorSeccion).map(([k, v]) => `${k} ${v}`).join(' · ') || '—'}
 Sin cuento todavía: ${kpis.aprendizaje.ideasSinCuento.join(', ') || '—'}
 Falacias sin caso de práctica: ${kpis.aprendizaje.falaciasSinPractica.join(', ') || '—'}
 Sesgos sin caso de práctica: ${kpis.aprendizaje.sesgosSinPractica.join(', ') || '—'}
