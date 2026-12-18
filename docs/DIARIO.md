@@ -2,6 +2,45 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-18 (viernes) · «Efecto de verdad ilusoria», lista de ideas clave por edad y fuentes de «Equívoco»
+
+**Hecho**
+- **Ficha nueva: «Efecto de verdad ilusoria»** (/sesgos/efecto-de-verdad-ilusoria/; 9-12, adolescentes y adultos;
+  ~1.210 palabras, 15,6 pantallas de 16). Lo que oímos muchas veces nos parece más cierto, aunque sea falso: el
+  rumor del examen que llega tres veces desde el mismo sitio, la cadena «reenvía o te cierran la cuenta», el
+  eslogan de una marca inventada y la frase hecha de la oficina. Por qué ocurre (fluidez), en qué se distingue del
+  sesgo de disponibilidad y de la apelación a la mayoría, cinco estudios (Hasher et al. 1977, Dechêne et al. 2010,
+  Fazio et al. 2015, Pennycook et al. 2018, Fazio y Sherry 2020 con niños de 5 y 10 años), cómo protegerse y una
+  caja de matices: repetido no significa falso, el efecto tiene límites y desmentir un bulo sí funciona (el «efecto
+  rebote» es raro). Actividad «El juego del me suena». Casos nuevos en las dos tandas de «¿Qué sesgo es?» (la joroba
+  del camello; los correos largos, más sutil), pregunta para la chuleta (sigue en 1 hoja) y enlaces desde «Sesgo de
+  disponibilidad» y «Apelación a la mayoría».
+  Rigor (con búsqueda web, 7 fuentes y los 5 mitos comprobados): VISTO BUENO con un matiz (pensar si algo es verdad
+  al leerlo protege sobre todo si se sabe del tema). Lector escéptico: apto con cambios (la cadena usaba la frase de
+  la apelación a la mayoría; el eslogan del zumo no afirmaba nada comprobable; la actividad con solo mitos famosos
+  hacía pensar poco; nombres repetidos en la misma tanda). Pedagógico: apto con cambios («marquesinas», «lo dedujo»,
+  «falsos reales»). Resumen suavizado («a veces, aunque sepamos la respuesta»). La abuela crédula → «el tío Andrés»
+  (no asociar edad con credulidad).
+- **Mejora: lista de ideas clave por edad (O1-KR2)** en `data/ideas-clave.json`, con su aviso en `npm run kpis`:
+  ~10 ideas por edad y su puerta de entrada (peques: un cuento; 9-12: acertijo, juego o historia; adolescentes: un
+  caso de redes, publicidad o compras con dirección fija). El script comprueba que cada puerta existe. Resultado:
+  peques 9/10 (falta sesgo de grupo), 9-12 10/11 (falta verdad ilusoria), adolescentes 8/11 (faltan hombre de
+  paja, verdad ilusoria y superviviente). Sustituye al antiguo «% de ideas con cuento» como guía de qué hacer.
+- **Arreglo pequeño: fuentes de «Equívoco» comprobadas con búsqueda web** (Aristóteles cap. 4, Damer 7.ª ed., Bennett
+  y Reglamento (CE) 1924/2006: «light» = al menos un 30 % menos; «sin azúcares añadidos» como dice la ficha). Todo
+  correcto, sin cambios.
+- Sin *issues* de lectores abiertas. PR #54 (cuenta de X) sigue abierta sin comentarios de Miguel: no se ha tocado.
+
+**KPIs antes → después**
+- Fichas 71 → 72 · sesgos 12 → 13, todos con caso en las dos tandas ✅ · casos de sesgos 24 → 26 · enlaces rotos 0 ·
+  huérfanas 0 · demasiado largas en el móvil 0 ✅ · Lighthouse ficha nueva 100/100/96/100 (el 96, como siempre, por
+  el antirrobots de Cloudflare bloqueado en esta sesión) · ideas clave con puerta: 27/32 (dato nuevo).
+- Audiencia: 10 visitas en 7 días, 50 en 30 días (cifras de muestra, poco fiables).
+
+**Siguiente**: cuento de la semana del 21-12 sobre el **sesgo de grupo** (única idea clave de peques sin puerta);
+un caso de redes para adolescentes de hombre de paja, verdad ilusoria y superviviente; formato nuevo de enero
+(«¿Te la cuelan?»).
+
 ## 2026-12-17 (jueves, 2.ª ronda) · «Punto ciego del sesgo», un caso más difícil en cada ficha de sesgos y fuentes de «Conclusión irrelevante»
 
 **Hecho**

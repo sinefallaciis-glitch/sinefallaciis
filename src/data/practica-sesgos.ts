@@ -132,6 +132,17 @@ export const casosSesgos: CasoPractica[] = [
     explicacion:
       'Nico, como casi toda la clase, ve los sesgos mucho más en los demás que en sí mismo. Pero si casi todos se ponen por debajo del resto, alguien se equivoca: no pueden estar casi todos por debajo de la media de su propia clase. Una pregunta útil: «¿Qué haría yo para comprobar si me afectan, en vez de fiarme de lo que siento?». No es sesgo de grupo: «los demás» son su propia clase, no un grupo rival; lo que cambia es mirarse a uno mismo o mirar a otros.',
   },
+  {
+    id: 'la-joroba-del-camello',
+    caso:
+      'Para el trabajo sobre animales del desierto, Maya escribe: «Los camellos guardan agua en la joroba». El profesor le pregunta dónde lo ha leído. ' +
+      '«En ningún sitio concreto, pero lo he oído un montón de veces: en unos dibujos, a mi abuelo, en un concurso de la tele… Si me suena tanto, será verdad». ' +
+      'Al buscarlo en la enciclopedia de clase, descubre que la joroba guarda sobre todo grasa.',
+    opciones: ['sesgo-de-confirmacion', 'efecto-de-verdad-ilusoria', 'efecto-anclaje'],
+    correcta: 'efecto-de-verdad-ilusoria',
+    explicacion:
+      'Maya confunde «me suena» con «es cierto»: ha oído la frase muchas veces, pero nunca ha visto una prueba, y ni siquiera recuerda bien quién se la dijo. Antes de escribir un dato, ayuda preguntarse: ¿de dónde lo sé? ¿Lo he comprobado o solo lo he oído muchas veces? No es sesgo de confirmación: Maya no tenía una idea que quisiera defender ni buscó solo lo que le daba la razón; ha sido la repetición la que ha hecho que la frase le pareciera cierta.',
+  },
 ];
 
 // Tanda 2 (/practica/sesgos/tanda-2/, 17-12-2026): otro caso por sesgo, más sutil (sin la frase que delata el truco).
@@ -258,6 +269,17 @@ export const casosSesgosTanda2: CasoPractica[] = [
     correcta: 'punto-ciego-del-sesgo',
     explicacion:
       'Beatriz ve enseguida que conocer a un candidato puede influir en su compañero, pero da por hecho que a ella no le pasará: le basta con su intención de ser justa. Su compañero podría haber dicho lo mismo. La pregunta que la ayudaría es: «Si fuera él quien conociera a esta candidata, ¿le pediría que se apartara?». No es efecto halo: nadie está juzgando a un candidato por una cualidad que contagie lo que piensa de las demás; el fallo está en aplicar una vara a los demás y otra a sí misma.',
+  },
+  {
+    id: 'los-correos-largos',
+    caso:
+      'En la oficina de Óscar se ha convertido en frase hecha: «Los clientes ya no leen los correos largos». La dice un compañero en el café, una compañera en una reunión, y alguien la pone en una diapositiva. ' +
+      'Al preparar la campaña de primavera, Óscar recorta el boletín a tres líneas sin pensarlo dos veces. Su compañera Inés le pregunta cuántos clientes abren los boletines y cuántos hacen clic. ' +
+      'Óscar se da cuenta de que nunca lo han mirado, aunque el programa de envíos lo calcula solo.',
+    opciones: ['efecto-anclaje', 'sesgo-retrospectivo', 'efecto-de-verdad-ilusoria'],
+    correcta: 'efecto-de-verdad-ilusoria',
+    explicacion:
+      'Nadie ha comprobado la frase: a fuerza de oírla en el café, en las reuniones y en las presentaciones, ha pasado a parecer un hecho, y Óscar decide con ella sin dudar. Puede que sea cierta, pero eso lo diría el dato de aperturas y clics, no las veces que se ha repetido. La pregunta útil: «¿Esto lo sabemos o solo lo decimos mucho?». No es efecto anclaje: no hay una cifra de partida que arrastre otra estimación; es una frase que, de tanto oírla, se da por cierta.',
   },
 ];
 

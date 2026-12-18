@@ -17,13 +17,15 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
     dispositivo) y un diploma imprimible para peques o para clase.
   - **Historia de elige tu camino** (9-12): las decisiones del lector muestran el sesgo de confirmación.
   - **Escape room de la lógica** (9-12 y clase): una cadena de acertijos que abre un «candado».
-- **Ideas clave por edad (O1-KR2)**: hacer la lista de las ~10 ideas más útiles para peques, para 9-12 y para
-  adolescentes, y ver cuáles no tienen todavía su puerta de entrada para esa edad. Sustituye al antiguo «% de
-  ideas con cuento».
+- **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
+  `npm run kpis`): peques → sesgo de grupo (cuento de la semana del 21-12); 9-12 → efecto de verdad ilusoria (un
+  acertijo o reto, p. ej. un rumor del cole que hay que rastrear hasta su origen); adolescentes → hombre de paja,
+  verdad ilusoria y superviviente (casos de redes con dirección fija: p. ej. pasar «La reseña del juego» y «Las
+  libretas de los millonarios» del Reto del día a una tanda de /practica/). Revisar la lista cada mes.
 - **Arreglar la medida de audiencia** (O2-KR3): hoy parece contar robots (10 visitas/día exactas, solo portada).
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales (hay 26; «Conclusión irrelevante» hecha el 15-12): afirmar el consecuente si se quiere aparte, pista falsa (*red herring*) aparte de la conclusión irrelevante. /falacias/ cabe en 10 pantallas con ~4 más. **La chuleta de falacias impresa ya tiene 26, su máximo en 1 hoja**: antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.
-- Cuentos: como mucho uno por semana (regla del 05-12). El de la semana del 14-12 ya está (falacia del jugador). Siguiente, desde el 21-12 (ideas sin cuento aún con sentido para peques: sesgo retrospectivo «¡ya lo sabía!», sesgo de grupo; efecto halo se parece mucho a «El ruiseñor Tino»). Al escribirlo, rellenar su campo `ideas`.
+- Cuentos: como mucho uno por semana (regla del 05-12). El de la semana del 14-12 ya está (falacia del jugador). Siguiente, desde el 21-12: **sesgo de grupo** (idea clave de peques sin puerta; ver arriba). Otras ideas sin cuento con sentido para peques: sesgo retrospectivo «¡ya lo sabía!»; efecto halo se parece mucho a «El ruiseñor Tino»). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
 - **Baraja de falacias** (15-12, 12 cartas): si gusta, segunda baraja con las otras falacias y una de sesgos (reverso
@@ -49,7 +51,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, grupo de comparación) cuando tenga sitio (ver P1). «A ciegas» y «placebo», hechos el 06-12: vigilar que «a ciegas» en sentido figurado no active el recuadro.
-- Más sesgos (hay 12; «Punto ciego del sesgo» hecho el 17-12): exceso de confianza, efecto de mera exposición.
+- Más sesgos (hay 13; «Efecto de verdad ilusoria» hecho el 18-12): exceso de confianza, efecto de mera exposición (ojo: se parece a la verdad ilusoria; distinguir bien gustar de creer).
+- «Efecto de verdad ilusoria» (18-12, 15,6 pantallas de 16): no alargarla. Valorarla en la ruta de adolescentes de «Empieza aquí» (cadenas, audios, bulos) y en la guía didáctica de 9-12 (el juego del «me suena»). Glosario posible: «fluidez». Cuento para peques posible (un rumor del patio que crece al repetirse, sin burla).
 - «Punto ciego del sesgo» (17-12, 14,9 pantallas de 16): no alargarla. Valorarla en la ruta de adolescentes o de docentes de «Empieza aquí». Su ejemplo del penalti se parece al caso «La entrada de Edu» (sesgo de grupo): si confunde, cambiarlo. Cuento para peques posible (p. ej. «tú haces trampa, yo no» en un juego).
 - «Prueba uno más difícil» (17-12, fichas de sesgos): medir si suben las visitas a /practica/sesgos/tanda-2/. Si funciona, lo mismo en falacias cuando haya una segunda tanda por falacia.
 - «Efecto Barnum» (16-12, 14,5 pantallas): valorarla en la ruta de adolescentes de «Empieza aquí» (tests de redes, horóscopos de apps). Caso más sutil hecho en la tanda 2 de sesgos (17-12). Glosario posible: «lectura en frío».

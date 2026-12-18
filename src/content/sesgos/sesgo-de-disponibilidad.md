@@ -84,7 +84,8 @@ razón, se suma el [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/).
   salen? También importa lo que no vemos, como explica el
   [sesgo del superviviente](/sesgos/sesgo-del-superviviente/).
 - **Desconfía de la repetición.** Ver algo muchas veces en redes no lo hace más frecuente. Puede que solo
-  sea el mismo caso compartido mil veces.
+  sea el mismo caso compartido mil veces. Y lo repetido, además, parece más cierto: es el
+  [efecto de verdad ilusoria](/sesgos/efecto-de-verdad-ilusoria/).
 - **Cuidado con las ventas que usan el miedo.** Un anuncio que te recuerda un robo o una enfermedad justo
   antes de ofrecerte un producto quiere que el riesgo te parezca más cercano. Primero mira la probabilidad;
   después decide.
