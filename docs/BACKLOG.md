@@ -18,8 +18,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Historia de elige tu camino** (9-12): las decisiones del lector muestran el sesgo de confirmación.
   - **Escape room de la lógica** (9-12 y clase): una cadena de acertijos que abre un «candado».
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
-  `npm run kpis`): peques → sesgo de grupo (cuento de la semana del 21-12); 9-12 → efecto de verdad ilusoria (un
-  acertijo o reto, p. ej. un rumor del cole que hay que rastrear hasta su origen); adolescentes → hombre de paja,
+  `npm run kpis`): peques → sesgo de grupo (cuento de la semana del 21-12); 9-12 completo desde el 19-12 («El rumor del patio»); adolescentes → hombre de paja,
   verdad ilusoria y superviviente (casos de redes con dirección fija: p. ej. pasar «La reseña del juego» y «Las
   libretas de los millonarios» del Reto del día a una tanda de /practica/). Revisar la lista cada mes.
 - **Arreglar la medida de audiencia** (O2-KR3): hoy parece contar robots (10 visitas/día exactas, solo portada).
@@ -31,6 +30,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Baraja de falacias** (15-12, 12 cartas): si gusta, segunda baraja con las otras falacias y una de sesgos (reverso
   común para recortar y pegar hecho el 15-12; la hoja de reversos vale para cualquier baraja nueva); valorarla en la ruta de docentes de «Empieza aquí» (sustituyendo). Al
   imprimir salen 6 cartas por hoja en las dos primeras (la cabecera ocupa sitio en la 1.ª).
+- Reto del día: retos de días anteriores (/reto/?dia=…) desde el 19-12: medir si alguien los abre (visitas a /reto/ con `?dia=`). Si se usan, valorar un «archivo» completo o que la portada diga «¿te perdiste el de ayer?».
+- «El rumor del patio» (19-12, ~890 palabras, roza las 900): no alargarlo. Valorarlo en la ruta de 9-12 de «Empieza aquí» (sustituyendo) y en la guía didáctica de 9-12 (sesión sobre rumores). Si gusta, versión para peques (cuento) o una hoja imprimible del «mapa de flechas».
 - Reto del día: botón «Compartir el reto de hoy» hecho el 15-12; ver si llegan visitas a /reto/ desde WhatsApp o redes.
 - Hoja de los palitos (/recursos/hoja-de-los-palitos/, 16-12): enlazada desde /recursos/ y /para/docentes/ el 17-12. Si se usa, valorar hacer hojas parecidas para otros cuentos con actividad.
 - **Reto del día** (/reto/, 14-12): 48 casos (14 propios + los 34 de /practica/), da la vuelta el 31-01-2027.
@@ -126,7 +127,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «Falacia del jugador» (10-12): fuentes confirmadas con búsqueda web el 15-12. Cuento para peques posible (p. ej. un dado de juego de mesa que «ya tiene que» sacar el seis, sin apuestas). Valorarla en la ruta de adolescentes de «Empieza aquí».
 - Listados: «Todas para…» sale una vez arriba cuando todas las fichas son para las mismas edades (10-12). Si alguna falacia pasa a tener otro público, vuelve a salir en cada tarjeta y /falacias/ crecerá ~1 pantalla: vigilar el máximo de 10.
 
-- «Sesgo de grupo» (11-12): fuentes Tajfel (1970), Tajfel et al. (1971), Brewer (1999) y Marques et al. (1988) revisadas sin búsqueda web; confirmar páginas de Tajfel 1970 y el reparto al azar del estudio Klee/Kandinsky. 15,5 de 16 pantallas: no alargarla. Cuento para peques posible (p. ej. dos equipos de colores en el recreo que ven «mejor» la torre propia hasta que se tapan los colores, sin enfrentamiento). Valorarla en la ruta de adolescentes de «Empieza aquí» (bandos en redes, fans).
+- «Sesgo de grupo» (11-12): fuentes confirmadas con búsqueda web el 19-12 (también el reparto al azar del estudio Klee/Kandinsky). 15,7 de 16 pantallas: no alargarla. Cuento para peques posible (p. ej. dos equipos de colores en el recreo que ven «mejor» la torre propia hasta que se tapan los colores, sin enfrentamiento). Valorarla en la ruta de adolescentes de «Empieza aquí» (bandos en redes, fans).
 - Glosario: desde el 11-12 reconoce términos de varias palabras aunque el texto los parta en dos líneas. Revisar si algún término compuesto aparece ahora donde no toca.
 
 - «Equívoco» (12-12): fuentes Aristóteles (*Refutaciones sofísticas*, cap. 4), Damer (2013), Bennett (2012) y

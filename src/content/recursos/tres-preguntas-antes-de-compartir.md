@@ -33,6 +33,8 @@ Que una persona adulta elija un mensaje o vídeo que se esté compartiendo mucho
 
 La tercera pregunta sirve para frenar una trampa con nombre propio: el [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/). Si queréis ir más lejos, [El mundo y sus demonios](/libros/el-mundo-y-sus-demonios/) está lleno de preguntas parecidas.
 
+¿Algo os ha llegado «de muchos sitios»? Mirad si son muchas fuentes o una sola repetida, como en el misterio de [El rumor del patio](/recursos/el-rumor-del-patio/).
+
 </div>
 
 ---

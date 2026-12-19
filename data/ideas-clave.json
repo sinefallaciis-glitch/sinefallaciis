@@ -23,7 +23,7 @@
     { "idea": "falacias/carga-de-la-prueba", "puertas": ["/recursos/baraja-de-falacias/#carta-carga-de-la-prueba"] },
     { "idea": "sesgos/sesgo-de-confirmacion", "puertas": ["/historias/el-caballo-hans/", "/recursos/detectives-de-falacias/"] },
     { "idea": "sesgos/efecto-anclaje", "puertas": ["/recursos/el-bote-de-caramelos/"] },
-    { "idea": "sesgos/efecto-de-verdad-ilusoria", "puertas": [] }
+    { "idea": "sesgos/efecto-de-verdad-ilusoria", "puertas": ["/recursos/el-rumor-del-patio/"] }
   ],
   "adolescentes": [
     { "idea": "falacias/apelacion-a-la-autoridad", "puertas": ["/practica/#caso-la-app-de-la-cantante"] },

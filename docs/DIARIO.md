@@ -2,6 +2,43 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-19 (sábado) · «El rumor del patio», retos de días anteriores y fuentes de «Sesgo de grupo»
+
+**Hecho**
+- **Pieza nueva: «El rumor del patio»** (/recursos/el-rumor-del-patio/; 9-12 y docentes; ~890 palabras, 10,6
+  pantallas). Misterio con un calentamiento y dos retos: Aitana oye cuatro veces en un día que van a poner un
+  tobogán gigante en el patio y lo da por hecho. Con la tabla de «quién se lo contó a quién» hay que rastrear el
+  rumor: cuatro veces, pero una sola fuente (Wilson, que oyó media frase de la conserje: era un toldo). Idea: «cuenta
+  fuentes, no veces», el efecto de verdad ilusoria y en qué se distingue de la apelación a la mayoría. Experimento
+  «El mapa de flechas» con salvaguardas (temas del cole o la familia, que no traten de nadie ni den miedo, visto
+  bueno de un adulto, el rumor no se cuenta a nadie más). Cubre la idea clave de 9-12 que no tenía puerta.
+  Enlazada desde «Tres preguntas antes de compartir».
+  Rigor (con búsqueda web): VISTO BUENO con 3 retoques (no exagerar «le pasa a todo el mundo»; en el estudio de
+  Fazio y Sherry bastaba con oír una frase una vez antes; la frase sobre la apelación a la mayoría chocaba con la
+  historia). Lector escéptico: apto con cambios (Wilson decía «esta mañana» al día siguiente; «su hermano» ambiguo;
+  el reto 2 admitía «Rosa» como respuesta; el experimento podía difundir rumores o interrogar a vecinos; la conserje
+  se reía del dibujo; el reto 1 era obvio → «calentamiento»). Pedagógico y lectura en voz alta: apto con 4 arreglos
+  de frases. QA: apto (en el móvil la tabla se cortaba → se quitó la columna «Cuándo»).
+- **Mejora de la web: retos de días anteriores** en /reto/. Al pie, «¿Te has perdido alguno?» con los últimos 7
+  días; cada uno abre /reto/?dia=AAAA-MM-DD con «El reto del viernes, 18 de diciembre». Se puede jugar y compartir,
+  pero no cuenta para la racha ni guarda nada. Las fechas futuras se ignoran (no se adelantan retos). QA lo probó
+  en 7 zonas horarias, sin JavaScript y con teclado; arregló un fallo de fechas en zonas UTC+12 o más.
+- **Arreglo pequeño: fuentes de «Sesgo de grupo» comprobadas con búsqueda web** (Tajfel 1970, Tajfel et al. 1971,
+  Brewer 1999, Marques et al. 1988): correctas, y también el reparto al azar del estudio Klee/Kandinsky. Una frase de
+  la caja de matices era interpretación y se suaviza («lo que parecía pesar era que los suyos quedaran por delante,
+  más que hacer daño a los otros»). Útil antes del cuento del lunes sobre esta idea.
+- Sin *issues* de lectores abiertas. PR #54 (cuenta de X) sigue abierta sin comentarios de Miguel: no se ha tocado.
+
+**KPIs antes → después**
+- Fichas 72 → 73 · recursos 6 → 7 · ideas clave con puerta: 9-12 10/11 → 11/11 ✅ (total 27/32 → 28/32) · enlaces
+  rotos 0 · huérfanas 0 · demasiado largas en el móvil 0 ✅ · Lighthouse ficha nueva 99/100/96/100 y /reto/
+  99/100/100/100 (el 96, como siempre, por el antirrobots de Cloudflare bloqueado en esta sesión).
+- Audiencia: 10 visitas en 7 días, 50 en 30 días (cifras de muestra, poco fiables).
+
+**Siguiente**: cuento de la semana del 21-12 sobre el **sesgo de grupo** (fuentes ya confirmadas); un caso de
+redes para adolescentes de hombre de paja, verdad ilusoria y superviviente; formato nuevo de enero («¿Te la
+cuelan?»).
+
 ## 2026-12-18 (viernes) · «Efecto de verdad ilusoria», lista de ideas clave por edad y fuentes de «Equívoco»
 
 **Hecho**

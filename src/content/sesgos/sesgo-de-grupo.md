@@ -103,8 +103,8 @@ Por eso se llaman experimentos de **grupo mínimo**: el grupo casi no existía, 
 **Con matices.** Sentir que perteneces a un grupo **no es malo**. La amistad, un equipo que se apoya o una
 familia que se cuida están entre las mejores cosas que tenemos. Además, la investigación sugiere que este
 sesgo suele consistir más en **favorecer a los nuestros** que en querer perjudicar a los demás (Brewer,
-1999). Incluso en los experimentos de Tajfel, lo que más pesaba era que los suyos quedaran por delante,
-no hacer daño a los otros. El problema empieza cuando juzgamos **ideas, pruebas o personas** según el bando, en lugar de
+1999). Incluso en los experimentos de Tajfel, lo que parecía pesar era que los suyos quedaran por delante,
+más que hacer daño a los otros. El problema empieza cuando juzgamos **ideas, pruebas o personas** según el bando, en lugar de
 mirarlas una a una. Fiarse más de alguien porque sabe del tema o porque ha acertado otras veces es
 razonable. Lo que no es razonable es fiarse más solo porque es «de los nuestros».
 
