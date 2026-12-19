@@ -6,6 +6,9 @@
 //   publique nada), convierte las opciones en botones y lleva la cuenta de los días seguidos que ha jugado.
 //   Esa racha se guarda SOLO en el propio navegador (localStorage): no se envía a ningún sitio ni hay cuentas.
 //   La racha cuenta días jugados, no aciertos: fallar un caso difícil también enseña (ver docs/KPIS.md).
+// - Retos anteriores (19-12-2026): con ?dia=AAAA-MM-DD se ve el reto de un día YA PASADO (desde INICIO_RETO), para
+//   quien se perdió alguno o recibe uno compartido. Una fecha futura o mal escrita se ignora (nada de adelantar
+//   retos). Los retos pasados no cuentan para la racha. Al pie, enlaces a los últimos días.
 import Base from '../layouts/Base.astro';
 import '../styles/practica.css';
 import { fichasDe } from '../data/contenido';
@@ -49,6 +52,11 @@ const total = secuenciaReto.length;
       guarda solo en este navegador: no se envía a ningún sitio y no hace falta registrarse.
     </p>
 
+    <p class="reto-pasado caja" data-pasado hidden>
+      Este es un reto de otro día: puedes jugarlo, pero no cuenta para la racha.{' '}
+      <a href="/reto/">Ir al reto de hoy</a>.
+    </p>
+
     <div class="casos">
       {secuenciaReto.map((c, i) => {
         const n = nombres[c.coleccion];
@@ -83,6 +91,12 @@ const total = secuenciaReto.length;
       <span class="meta" role="status" aria-live="polite" data-compartir-aviso></span>
     </p>
 
+    <nav class="reto-anteriores" aria-labelledby="titulo-anteriores" data-anteriores hidden>
+      <h2 id="titulo-anteriores">¿Te has perdido alguno?</h2>
+      <p>Los retos de los últimos días:</p>
+      <ul data-lista-anteriores></ul>
+    </nav>
+
     <div class="caja">
       <p><strong>En clase o en casa</strong></p>
       <p>
@@ -112,6 +126,11 @@ const total = secuenciaReto.length;
     const [a, m, d] = f.split('-').map(Number);
     return Date.UTC(a, m - 1, d);
   }
+  // Inversa de msDe: de milisegundos (medianoche UTC) a 'AAAA-MM-DD'. Todo en UTC para que no dependa de la zona
+  // horaria (con fechaLocal, en zonas a UTC+12 o más, como Nueva Zelanda, salía el día siguiente).
+  function fechaDeMs(ms: number) {
+    return new Date(ms).toISOString().slice(0, 10);
+  }
 
   interface Estado { ultimo?: string; racha?: number; mejor?: number; hoy?: { fecha: string; caso: string; opcion: string } }
   function leer(): Estado {
@@ -126,12 +145,49 @@ const total = secuenciaReto.length;
 
   if (raiz) {
     const hoy = fechaLocal(new Date());
+    const inicio = raiz.dataset.inicio || hoy;
     const total = Number(raiz.dataset.total);
-    const dia = Math.round((msDe(hoy) - msDe(raiz.dataset.inicio || hoy)) / 86400000);
+    const diasEntre = (a: string, b: string) => Math.round((msDe(b) - msDe(a)) / 86400000);
+    // ¿Piden el reto de un día pasado? Solo se acepta entre el inicio del reto y ayer.
+    const pedido = new URLSearchParams(location.search).get('dia') || '';
+    const valido = /^\d{4}-\d{2}-\d{2}$/.test(pedido) && !Number.isNaN(msDe(pedido)) && fechaDeMs(msDe(pedido)) === pedido;
+    const fechaReto = valido && diasEntre(inicio, pedido) >= 0 && diasEntre(pedido, hoy) > 0 ? pedido : hoy;
+    const esHoy = fechaReto === hoy;
+    const dia = diasEntre(inicio, fechaReto);
     const indice = ((dia % total) + total) % total;
     const casos = Array.from(raiz.querySelectorAll<HTMLElement>('[data-caso]'));
     const caso = casos.find((c) => Number(c.dataset.indice) === indice) ?? casos[0];
     casos.forEach((c) => { c.hidden = c !== caso; });
+
+    // Nombre del día en español («sábado, 19 de diciembre»), calculado sin depender de la zona horaria.
+    const nombreDia = (f: string) =>
+      new Date(msDe(f)).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    if (!esHoy) {
+      const titulo = caso.querySelector('h2');
+      if (titulo) titulo.firstChild!.textContent = `El reto del ${nombreDia(fechaReto)} `;
+      const avisoPasado = raiz.querySelector<HTMLElement>('[data-pasado]');
+      if (avisoPasado) avisoPasado.hidden = false;
+      document.title = `Reto del ${nombreDia(fechaReto)} · Sine Fallaciis`;
+    }
+
+    // Enlaces a los retos de los últimos días (como mucho 7, y nunca antes del inicio ni el que se está viendo).
+    const listaAnteriores = raiz.querySelector<HTMLElement>('[data-lista-anteriores]');
+    const bloqueAnteriores = raiz.querySelector<HTMLElement>('[data-anteriores]');
+    if (listaAnteriores && bloqueAnteriores) {
+      for (let i = 1; i <= 7; i++) {
+        const f = fechaDeMs(msDe(hoy) - i * 86400000);
+        if (diasEntre(inicio, f) < 0) break;
+        if (f === fechaReto) continue;
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `/reto/?dia=${f}`;
+        const nombre = nombreDia(f);
+        a.textContent = i === 1 ? `Ayer (${nombre})` : nombre.charAt(0).toUpperCase() + nombre.slice(1);
+        li.append(a);
+        listaAnteriores.append(li);
+      }
+      bloqueAnteriores.hidden = listaAnteriores.children.length === 0;
+    }
 
     const cajaRacha = raiz.querySelector<HTMLElement>('[data-racha]');
     const aviso = raiz.querySelector<HTMLElement>('[data-aviso-js]');
@@ -192,6 +248,7 @@ const total = secuenciaReto.length;
     function responder(elegido: HTMLButtonElement) {
       if (respondido) return;
       mostrarRespuesta(elegido);
+      if (!esHoy) return; // los retos pasados no cuentan para la racha ni se guardan
       const e = leer();
       if (e.ultimo !== hoy) {
         e.racha = esAyer(e.ultimo) ? (e.racha ?? 0) + 1 : 1;
@@ -218,11 +275,11 @@ const total = secuenciaReto.length;
 
     // Si ya lo respondió hoy en este navegador, se enseña su respuesta en vez de dejarle volver a pulsar.
     const estado = leer();
-    if (estado.hoy && estado.hoy.fecha === hoy && estado.hoy.caso === caso.id) {
+    if (esHoy && estado.hoy && estado.hoy.fecha === hoy && estado.hoy.caso === caso.id) {
       const previo = botones.find((b) => b.dataset.opcion === estado.hoy!.opcion);
       if (previo) mostrarRespuesta(previo);
     }
-    pintarRacha(estado, false);
+    if (esHoy) pintarRacha(estado, false);
 
     // «Compartir el reto de hoy»: comparte el caso y las opciones, nunca la solución, para que quien lo reciba
     // pueda pensarlo sin salir del mensaje. Con el menú de compartir del móvil si lo hay; si no, se copia.
@@ -233,14 +290,16 @@ const total = secuenciaReto.length;
       const pregunta = caso.querySelector('.caso-pregunta')?.textContent?.trim() ?? '';
       const opciones = botones.map((b) => b.firstChild?.textContent?.trim() ?? '').filter(Boolean);
       const lista = opciones.length > 1 ? `${opciones.slice(0, -1).join(', ')} o ${opciones[opciones.length - 1]}` : opciones.join('');
-      const texto = `Reto del día: ${textoCaso}\n\n${pregunta} ¿${lista}?`;
-      const enlace = new URL('/reto/', location.href).href;
+      const texto = `${esHoy ? 'Reto del día' : `Reto del ${nombreDia(fechaReto)}`}: ${textoCaso}\n\n${pregunta} ¿${lista}?`;
+      const enlace = new URL(esHoy ? '/reto/' : `/reto/?dia=${fechaReto}`, location.href).href;
+      const botonCompartir = compartir.querySelector('button');
+      if (botonCompartir && !esHoy) botonCompartir.textContent = 'Compartir este reto';
       compartir.hidden = false;
       compartir.querySelector('button')?.addEventListener('click', async () => {
         if (avisoCompartir) avisoCompartir.textContent = '';
         if (navigator.share) {
           try {
-            await navigator.share({ title: 'Reto del día · Sine Fallaciis', text: texto, url: enlace });
+            await navigator.share({ title: document.title, text: texto, url: enlace });
             return;
           } catch (e) {
             if ((e as DOMException).name === 'AbortError') return;
@@ -259,7 +318,9 @@ const total = secuenciaReto.length;
 
 <style is:global>
   .reto-dia .casos { margin: 1.25rem 0; }
-  .reto-dia .caso[hidden], .reto-dia .reto-racha[hidden] { display: none; }
+  .reto-dia .caso[hidden], .reto-dia .reto-racha[hidden], .reto-dia [data-pasado][hidden], .reto-dia [data-anteriores][hidden] { display: none; }
+  .reto-dia .reto-pasado { font-family: var(--sans); margin: 0 0 1rem; }
+  .reto-dia .reto-anteriores ul { padding-left: 1.2rem; }
   .reto-dia .reto-tipo { font-weight: 400; color: var(--tinta-suave); font-size: 0.95rem; }
   .reto-dia .reto-racha { font-family: var(--sans); font-weight: 600; margin: 0 0 1rem; }
   .reto-dia .reto-compartir { margin: 0 0 1.5rem; }
