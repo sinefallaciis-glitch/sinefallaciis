@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El Trilero</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#20306b,#121a3d);--card:light-dark(#fff8ef,#1f2a57);--ink:light-dark(#1a1d2e,#f4efe6);--soft:light-dark(#5b5f78,#b9bdd8);--acc:#c62828;--lnk:light-dark(#c62828,#ff8a8a);--ok:#176b44;--gold:#ffc94a;--line:light-dark(#e6dccd,#34407a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#f4efe6;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.disp{font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:12px 18px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{font:inherit;font-size:18px;min-height:48px;border-radius:12px;border:2px solid var(--line);padding:8px 12px;background:light-dark(#fff,#141c40);color:var(--ink);width:100%}
+a{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;max-width:760px;margin:0 auto}
+header .disp{font-size:20px;color:var(--gold)}
+#pts{font-weight:900;font-size:16px;background:#0004;padding:6px 12px;border-radius:99px;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:0 16px 96px}
+.card{background:var(--card);color:var(--ink);border-radius:22px;padding:22px 20px;box-shadow:0 14px 0 #0003}
+.prog{display:flex;gap:6px;margin:4px 0 14px}.prog i{flex:1;height:6px;border-radius:9px;background:#ffffff30}.prog i.on{background:var(--gold)}
+.k{font-size:14px;color:var(--soft);margin:0 0 6px}
+.q{font-size:21px;font-weight:700;line-height:1.3;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{background:light-dark(#efe5d6,#2b3770);color:var(--ink);text-align:start;font-weight:700;transition:transform .12s}
+.opt:hover{transform:translateY(-2px)}
+.go{background:var(--acc);color:#fff;font-weight:700}
+.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-20px);opacity:0;background:var(--gold);color:#1a1d2e;font-weight:900;padding:10px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.small{font-size:14px;color:var(--soft)}
+</style>
+<header><span class="disp">El Trilero</span><span id="pts">0 pts</span></header>
+<div class="toast" id="toast" aria-live="polite"></div>
+<main id="app">
+<div class="card"><p class="q">Cargando el tapete…</p></div>
+</main>
+
+<style>
+.hero{text-align:center;padding:10px 0 0}
+.hero h1{font-size:clamp(40px,11vw,64px);color:#fff;text-shadow:0 5px 0 var(--acc)}
+.hero p{max-width:34em;margin:14px auto;color:#dfe3ff}
+.cups{width:100%;max-width:520px;margin:6px auto 0;display:block}
+.cup{animation:shuf 2.4s ease-in-out infinite}
+.cup:nth-of-type(2){animation-delay:.4s}.cup:nth-of-type(3){animation-delay:.8s}
+@keyframes shuf{0%,100%{transform:translateX(0)}30%{transform:translateX(14px) rotate(-3deg)}60%{transform:translateX(-14px) rotate(3deg)}}
+.big{font-size:20px;padding:16px 30px}
+.coins{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.coin{width:50px;height:50px;border-radius:50%;background:var(--gold);color:#5a3d00;display:grid;place-items:center;font-weight:900;font-size:13px;box-shadow:inset 0 -4px 0 #0002}
+.wheel{font-weight:900;font-size:72px;text-align:center;color:var(--lnk);margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 120px}
+.hist{display:grid;gap:6px;margin:12px 0}
+.hist div{display:flex;justify-content:space-between;padding:8px 12px;border-radius:10px;background:light-dark(#efe5d6,#2b3770);font-weight:700}
+.y{color:light-dark(#176b44,#6fdca8)}.n{color:var(--lnk)}
+.bars{display:grid;gap:8px;margin:0 0 14px}
+.bar{display:grid;grid-template-columns:62px minmax(0,1fr) 44px;align-items:center;gap:8px;font-size:15px}
+.bar span{height:14px;border-radius:9px;background:var(--acc)}
+.timer{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:14px}.timer i{display:block;height:100%;background:var(--acc);transition:width 1s linear}
+.plane{width:100%;max-width:440px;display:block;margin:0 auto 10px}
+.plane [data-z]{cursor:pointer}.plane [data-z]:hover{filter:brightness(1.15)}
+</style>
+
+<style>
+.score{text-align:center;color:#fff;padding:6px 0 18px}
+.score .disp{font-size:clamp(56px,16vw,96px);color:var(--gold)}
+.score p{margin:6px 0 0;font-size:19px}
+.aut{display:grid;gap:14px;margin-top:16px}
+.aut .card{padding:18px}
+.aut h2{font-size:18px;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.tag{font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;color:#fff}
+.tag.f{background:var(--acc)}.tag.r{background:var(--ok)}.tag.m{background:#7a62d8}
+.aut p{margin:6px 0}
+.you{font-weight:700}
+.share{white-space:pre-wrap;font-size:16px;background:light-dark(#efe5d6,#141c40);padding:14px;border-radius:12px;margin:10px 0}
+footer{text-align:center;font-size:14px;color:#c9cdea;padding:10px 16px 30px}
+</style>
+
+
+<script>
+{
+const app=document.getElementById('app'),ptsEl=document.getElementById('pts'),toastEl=document.getElementById('toast');
+const N=8;
+let S={i:-1,a:{},pts:0,w:[]};
+let timer=null;
+
+const praise=['¡Bien visto!','¡Fino!','¡Cerebro en forma!','¡Así se piensa!','¡Muy bien!','¡Impecable!','¡Eso es!','¡Crack!'];
+function award(){const p=90+Math.floor(Math.random()*70);S.pts+=p;ptsEl.textContent=S.pts+' pts';toastEl.textContent='+'+p+' '+praise[Math.floor(Math.random()*praise.length)];toastEl.classList.add('on');setTimeout(()=>toastEl.classList.remove('on'),1300)}
+function next(k,v){clearInterval(timer);S.a[k]=v;award();S.i++;setTimeout(render,450)}
+const prog=()=>'<div class="prog">'+Array.from({length:N},(_,j)=>'<i class="'+(j<=S.i?'on':'')+'"></i>').join('')+'</div>';
+const opts=(k,list)=>'<div class="opts">'+list.map(([v,t])=>'<button class="opt" data-k="'+k+'" data-v="'+v+'">'+t+'</button>').join('')+'</div>';
+const card=(n,html)=>prog()+'<div class="card"><p class="k">Prueba '+(n)+' de '+N+'</p>'+html+'</div>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const R=[
+ // 0 anclaje
+ ()=>card(1,'<p class="q">Primero, la ruleta de la suerte decide tu número de la ronda…</p><div class="wheel" id="wh">00</div><div id="w2"></div>'),
+ // 1 jugador
+ ()=>card(2,'<p class="q">Lanzamos una moneda normal cinco veces. Salió esto:</p><div class="coins">'+'<div class="coin">CARA</div>'.repeat(5)+'</div><p class="q">¿Qué es más probable en la sexta tirada?</p>'+opts('coin',[['cruz','Cruz: ya le toca'],['cara','Cara: está en racha'],['igual','Las dos igual de probables']])),
+ // 2 encuadre A
+ ()=>card(3,'<p class="q">Un virus amenaza a un pueblo de 600 personas. Tienes que elegir un plan:</p>'+opts('fa',[['A','Plan A: se salvan 200 personas seguro'],['B','Plan B: hay 1 posibilidad entre 3 de que se salven las 600, y 2 entre 3 de que no se salve nadie']])),
+ // 3 Wason
+ ()=>card(4,'<p class="q">Tengo una regla secreta. El trío <b>2 · 4 · 6</b> la cumple.</p><p>Prueba tríos y te digo si la cumplen. Cuando lo tengas claro, adivina la regla.</p><div class="row"><input id="t1" inputmode="numeric" aria-label="Primer número" placeholder="8"><input id="t2" inputmode="numeric" aria-label="Segundo número" placeholder="10"><input id="t3" inputmode="numeric" aria-label="Tercer número" placeholder="12"></div><div class="row" style="margin-top:10px"><button class="go" id="test">Probar trío</button><button class="ghost" id="guess" style="color:var(--ink)">Ya lo tengo</button></div><div class="hist" id="hist"></div><div id="gz"></div>'),
+ // 4 supervivencia
+ ()=>card(5,'<p class="q">Segunda Guerra Mundial. Los aviones que vuelven de combate tienen agujeros de bala aquí (puntos rojos). Solo puedes blindar una zona. ¿Cuál?</p>'+plane()+opts('sv',[['alas','Las alas'],['fus','El centro del fuselaje'],['cola','La cola'],['mot','Los motores y la cabina']])),
+ // 5 conjunción
+ ()=>card(6,'<p class="q">Javier tiene 34 años. Le apasiona el jazz: toca el saxo desde niño y de joven soñaba con ser músico.</p><p class="q">¿Qué es más probable?</p>'+opts('cj',[['a','Javier trabaja de contable (toque jazz o no)'],['b','Javier trabaja de contable y toca jazz en un grupo los fines de semana']])),
+ // 6 bate + prueba social + prisa
+ ()=>card(7,'<div class="timer"><i id="tb" style="width:100%"></i></div><p class="q">Un bate y una pelota cuestan 1,10 € en total. El bate cuesta 1 € más que la pelota. ¿Cuánto cuesta la pelota?</p><p class="small">Lo que respondieron otros jugadores:</p><div class="bars">'+[['0,10 €',81],['0,05 €',12],['0,15 €',7]].map(([t,p])=>'<div class="bar"><b>'+t+'</b><span style="width:'+p+'%"></span><b>'+p+' %</b></div>').join('')+'</div>'+opts('bb',[['10','0,10 €'],['5','0,05 €'],['15','0,15 €']])),
+ // 7 encuadre B
+ ()=>card(8,'<p class="q">Última. Otro pueblo, otras 600 personas, el mismo virus. Elige plan:</p>'+opts('fb',[['A','Plan C: mueren 400 personas seguro'],['B','Plan D: hay 1 posibilidad entre 3 de que no muera nadie, y 2 entre 3 de que mueran las 600']]))
+];
+
+function plane(){
+ const holes=[[70,118],[92,128],[155,128],[330,118],[308,128],[245,128],[60,130],[340,130],[200,150],[192,175],[210,190],[196,205],[180,290],[220,290],[200,305],[168,296],[232,296]];
+ return '<svg class="plane" viewBox="0 0 400 340" role="img" aria-label="Avión visto desde arriba con agujeros de bala en alas, centro del fuselaje y cola"><g fill="#8f9ab0" stroke="#3f4860" stroke-width="3"><path data-z="alas" d="M182 110 L30 140 L30 155 L182 150 Z M218 110 L370 140 L370 155 L218 150 Z"/><path data-z="fus" d="M182 70 Q200 30 218 70 L218 260 L182 260 Z"/><path data-z="cola" d="M186 255 L140 300 L140 312 L200 300 L260 312 L260 300 L214 255 Z"/><g data-z="mot"><ellipse cx="120" cy="125" rx="14" ry="26"/><ellipse cx="280" cy="125" rx="14" ry="26"/><ellipse cx="200" cy="70" rx="12" ry="18" fill="#cfe3ff"/></g></g><g fill="#e23b3b">'+holes.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4.5"/>').join('')+'</g></svg>';
+}
+
+function intro(){
+ return '<div class="hero"><svg class="cups" viewBox="0 0 520 220" aria-hidden="true"><ellipse cx="260" cy="196" rx="240" ry="20" fill="#0003"/>'+[100,260,420].map((x,j)=>'<g class="cup"><path d="M'+(x-58)+' 190 L'+(x-38)+' 60 Q'+x+' 40 '+(x+38)+' 60 L'+(x+58)+' 190 Z" fill="'+['#ff5d5d','#ffc94a','#ff5d5d'][j]+'"/><path d="M'+(x-58)+' 190 L'+(x+58)+' 190 L'+(x+52)+' 172 L'+(x-52)+' 172 Z" fill="#0002"/><ellipse cx="'+x+'" cy="62" rx="38" ry="9" fill="#fff4"/></g>').join('')+'<circle cx="335" cy="186" r="12" fill="#fff"/></svg>'+
+ '<h1>El Trilero</h1><p>Ocho pruebas rápidas de lógica. Gana puntos, sube el marcador y demuestra que nadie te la cuela.</p><button class="go big" id="start">Empezar a jugar</button><p class="small" style="color:#c9cdea">Unos 3 minutos · sin registro</p></div>';
+}
+
+function render(){
+ clearInterval(timer);
+ if(S.i<0){app.innerHTML=intro();return}
+ if(S.i>=N){app.innerHTML=autopsy();foc();return}
+ app.innerHTML=R[S.i]();foc();
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(S.i===0)spin();
+ if(S.i===3)wason();
+ if(S.i===6)clock();
+}
+
+function foc(){const e=app.querySelector('.k, .score');if(e){e.setAttribute('tabindex','-1');e.focus({preventScroll:true})}}
+function spin(){
+ const wh=document.getElementById('wh');let n=0;
+ timer=setInterval(()=>{wh.textContent=String(Math.floor(Math.random()*99)).padStart(2,'0');if(++n>18){clearInterval(timer);wh.textContent='87';
+  document.getElementById('w2').innerHTML='<p class="q">Ha salido el 87. Ahora, una de cultura general: ¿cuántos países hay en África? ¿Más o menos de 87?</p><div class="row"><button class="opt" data-mm="mas">Más de 87</button><button class="opt" data-mm="menos">Menos de 87</button></div><div id="w3"></div>'}},70);
+}
+
+function wason(){
+ S.w=S.w||[];
+ const hist=document.getElementById('hist');
+ const draw=()=>hist.innerHTML=S.w.map(([a,b,c,ok])=>'<div><span>'+a+' · '+b+' · '+c+'</span><span class="'+(ok?'y':'n')+'">'+(ok?'Sí la cumple':'No la cumple')+'</span></div>').join('');
+ draw();
+ document.getElementById('test').onclick=()=>{
+  const v=['t1','t2','t3'].map(id=>parseFloat(document.getElementById(id).value.replace(',','.')));
+  if(v.some(isNaN)){document.getElementById('t1').focus();return}
+  S.w.push([...v,v[0]<v[1]&&v[1]<v[2]]);draw();['t1','t2','t3'].forEach(id=>document.getElementById(id).value='');document.getElementById('t1').focus();
+ };
+ document.getElementById('guess').onclick=()=>{
+  document.getElementById('gz').innerHTML='<p class="q">¿Cuál es la regla?</p>'+opts('ws',[['dos','Números que suben de 2 en 2'],['par','Tres números pares'],['crec','Tres números cualesquiera en orden creciente'],['mult','Múltiplos de 2 seguidos']]);
+ };
+}
+
+function clock(){
+ let t=20;const tb=document.getElementById('tb');
+ requestAnimationFrame(()=>tb.style.width=(t-1)/20*100+'%');
+ timer=setInterval(()=>{t--;tb.style.width=Math.max(0,(t-1)/20*100)+'%';if(t<=0){clearInterval(timer);next('bb','tiempo')}},1000);
+}
+
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-z]');if(!b)return;
+ if(b.id==='start'){S={i:0,a:{},pts:0,w:[]};ptsEl.textContent='0 pts';render();return}
+ if(b.id==='again'){S={i:-1,a:{},pts:0,w:[]};ptsEl.textContent='0 pts';render();return}
+ if(b.id==='copy'){navigator.clipboard?.writeText(shareText()).then(()=>b.textContent='¡Copiado!',()=>b.textContent='No se pudo copiar');return}
+ if(b.dataset.mm){S.a.mm=b.dataset.mm;document.getElementById('w3').innerHTML='<p class="q" style="margin-top:16px">¿Y cuántos crees exactamente?</p><div class="row"><input id="est" inputmode="numeric" aria-label="Número de países"><button class="go" id="estok">Responder</button></div>';document.getElementById('est').focus();return}
+ if(b.id==='estok'){const v=parseInt(document.getElementById('est').value,10);if(isNaN(v))return;next('af',v);return}
+ if(b.dataset.z){next('sv',b.dataset.z);return}
+ if(b.dataset.k){if(b.dataset.k==='ws')S.a.wt=S.w.slice();next(b.dataset.k,b.dataset.v)}
+});
+
+function verdicts(){
+ const a=S.a,tests=a.wt||[],div=tests.filter(t=>!(t[1]-t[0]===2&&t[2]-t[1]===2&&t[0]%2===0)).length;
+ const af=a.af;
+ return [
+ {n:'Efecto anclaje',h:1,l:'/sesgos/efecto-anclaje/',f:af>=65,you:'Dijiste '+esc(af)+' países. Son 54 si se cuentan los países africanos miembros de la ONU (la Unión Africana cuenta 55).',
+  t:'La ruleta no era aleatoria: siempre marcaba 87. Un número que no tiene nada que ver con la pregunta tiende a arrastrar las estimaciones hacia él.',
+  r:af>=65?'Tu cifra quedó bastante por encima del dato real. Es posible que el 87 tirara de ti (o que simplemente no conocieras el dato).':'Tu estimación quedó lejos del 87. O resististe el ancla, o ya conocías el dato.',
+  x:'Tversky y Kahneman lo mostraron en 1974 con una rueda de la fortuna trucada para parar en 10 o en 65: quienes vieron el 65 dieron estimaciones mucho más altas.'},
+ {n:'Falacia del jugador',l:'/falacias/falacia-del-jugador/',f:a.coin!=='igual',you:a.coin==='igual'?'Elegiste: igual de probables.':'Elegiste: '+(a.coin==='cruz'?'cruz, porque ya le tocaba.':'cara, porque estaba en racha.'),
+  t:'La moneda no tiene memoria. Cada tirada es independiente: 50 % y 50 %, salga lo que salga antes.',
+  r:a.coin==='igual'?'No te dejaste llevar por la racha.':'Probablemente la racha te sugirió un patrón que no existe.',
+  x:'Se cuenta que en el casino de Montecarlo, en 1913, salió negro 26 veces seguidas en la ruleta, y que muchos jugadores perdieron mucho dinero apostando al rojo porque «ya tocaba».'},
+ {n:'Efecto de encuadre',h:1,l:'/sesgos/efecto-de-encuadre/',f:a.fa==='A'&&a.fb==='B',you:'En la prueba 3 elegiste el plan '+(a.fa==='A'?'seguro':'arriesgado')+'; en la 8, el '+(a.fb==='A'?'seguro':'arriesgado')+'.',
+  t:'Las pruebas 3 y 8 eran el mismo problema. «Se salvan 200 de 600» es exactamente lo mismo que «mueren 400». Solo cambiaba cómo estaba contado.',
+  r:a.fa==='A'&&a.fb==='B'?'Con vidas salvadas elegiste lo seguro y con muertes, el riesgo: es justo lo que hace la mayoría. Probablemente pesó cómo te lo conté, no lo que estaba en juego.':a.fa!==a.fb?'Cambiaste de opción, pero al revés de lo habitual. Como los dos planes valen lo mismo de media, puede que simplemente te dieran igual.':'Fuiste coherente: elegiste lo mismo aunque cambiara la forma de contarlo.',
+  x:'El dilema del virus es una versión de un experimento de Tversky y Kahneman (1981). Con la comida pasa algo parecido: en un estudio de 1988, la carne descrita como «75 % magra» gustaba más que la misma carne descrita como «25 % grasa».'},
+ {n:'Sesgo de confirmación',l:'/sesgos/sesgo-de-confirmacion/',f:a.ws!=='crec'||div===0,you:(tests.length?'Probaste '+tests.length+' trío'+(tests.length===1?'':'s')+'; '+div+(div===1?' se salía':' se salían')+' del patrón del 2-4-6.':'No probaste ningún trío.')+(a.ws==='crec'?' Acertaste la regla.':' La regla era: cualquier trío en orden creciente.'),
+  t:'Mucha gente prueba solo tríos que encajan con su idea (8-10-12, 20-22-24) y ninguno que pudiera desmentirla. Así es difícil descubrir que te equivocas.',
+  r:tests.length===0?'No probaste ningún trío antes de responder.':div===0?'Solo probaste tríos que seguían el patrón del 2-4-6 (pares, de 2 en 2). Si aciertas así, probablemente sea más suerte que método.':a.ws==='crec'?'Probaste tríos que podían desmentir tu idea. Así se piensa.':'Probaste tríos distintos, pero no llegaste a la regla.',
+  x:'Peter Wason diseñó esta prueba en 1960. De sus 29 participantes, solo 6 acertaron la regla a la primera.'},
+ {n:'Sesgo del superviviente',l:'/sesgos/sesgo-del-superviviente/',f:a.sv!=='mot',you:'Blindaste: '+({alas:'las alas',fus:'el centro del fuselaje',cola:'la cola',mot:'los motores y la cabina'}[a.sv]||'—')+'.',
+  t:'Solo viste los aviones que volvieron. Los que recibieron balas en el motor o la cabina probablemente no volvieron. Los agujeros señalan, sobre todo, dónde un avión puede recibir balas y aun así volver.',
+  r:a.sv==='mot'?'Quizá pensaste en los aviones que no estaban en el dibujo (o elegiste lo más vital, que aquí coincide).':'Probablemente miraste los agujeros que tenías delante sin preguntarte por los aviones que faltaban.',
+  x:'La historia se suele contar con el estadístico Abraham Wald, en la Segunda Guerra Mundial. Su trabajo real fue más técnico que esta versión simplificada.'},
+ {n:'Falacia de la conjunción',f:a.cj==='b',you:'Elegiste: '+(a.cj==='b'?'contable y toca jazz.':'contable.'),
+  t:'Que Javier sea contable y además toque jazz nunca puede ser más probable que el simple hecho de que sea contable, toque o no. Añadir una condición nunca suma probabilidad: como mucho, la deja igual, aunque la historia encaje mejor.',
+  r:a.cj==='b'?'Probablemente la descripción te contó una historia y la historia ganó a las matemáticas.':'Te quedaste con lo más probable, no con lo que mejor encajaba.',
+  x:'Es el famoso «problema de Linda» (Tversky y Kahneman, 1983).'},
+ {n:'Apelación a la mayoría y prisa',l:'/falacias/apelacion-a-la-mayoria/',f:a.bb==='10'||a.bb==='15',you:a.bb==='tiempo'?'Se te acabó el tiempo.':'Respondiste '+(a.bb==='5'?'0,05 €':a.bb==='10'?'0,10 €':'0,15 €')+'. Era 0,05 €.',
+  t:'Si la pelota costara 0,10 €, el bate costaría 1,10 € y el total, 1,20 €. Con 0,05 €, el bate cuesta 1,05 € y el total, 1,10 €. Los porcentajes de «otros jugadores» eran inventados, y la cuenta atrás estaba ahí para que no hicieras la cuenta.',
+  r:a.bb==='5'?'Te paraste a pensar a pesar de la presión y de la multitud.':a.bb==='10'?'Elegiste la respuesta rápida, la misma que la «mayoría». Es posible que la prisa y la multitud pesaran.':a.bb==='tiempo'?'Mejor quedarse sin tiempo que contestar lo primero que pasa por la cabeza.':'No seguiste a la «mayoría», pero la prisa pudo jugarte una mala pasada.',
+  x:'Es una de las preguntas del Test de Reflexión Cognitiva (Frederick, 2005).'}
+ ];
+}
+
+function shareText(){const v=verdicts(),f=v.filter(x=>x.f).length;return 'El Trilero · sinefallaciis.com/juegos/el-trilero/\nMe la colaron en '+f+' de 7 trucos\n'+v.map(x=>x.f?'🟥':'🟩').join('')}
+
+function autopsy(){
+ const v=verdicts(),f=v.filter(x=>x.f).length;
+ const line=f<=1?'Hoy has sido difícil de engañar. Ojo: eso también lo diría un trilero para que bajes la guardia.':f<=3?'Resististe bien, pero algún truco entró.':f<=5?'Te la colaron varias veces. Es lo normal: estos trucos funcionan con muchísima gente.':'El trilero ha hecho caja. Tranquilidad: estos trucos funcionan con muchísima gente.';
+ return '<div class="score"><p>Te he mentido. Todo el juego era una trampa.</p><div class="disp">'+f+'/7</div><p>trucos te la colaron. '+line+'</p></div>'+
+ '<div class="aut">'+v.map(x=>'<div class="card"><h2>'+x.n+' <span class="tag '+(x.f?'f':'r')+'">'+(x.f?(x.h?'Puede que te la colara':'Te la coló'):'Resististe')+'</span></h2><p class="you">'+x.you+'</p><p><b>El truco:</b> '+x.t+'</p><p>'+x.r+'</p><p class="small">'+x.x+'</p>'+(x.l?'<p><a href="'+x.l+'" target="_blank" rel="noopener" style="color:var(--lnk)">Leer la ficha</a> (se abre aparte)</p>':'')+'</div>').join('')+
+ '<div class="card"><h2>El truco del marcador <span class="tag m">Siempre</span></h2><p class="you">Acabas con '+S.pts+' puntos.</p><p><b>El truco:</b> Los puntos y los «¡Bien visto!» salían al azar, acertaras o no. Te halagaba para que te vinieras arriba y no sospecharas de las preguntas.</p><p>¿Quién más te dice lo bien que lo haces justo antes de pedirte algo?</p></div>'+
+ '<div class="card"><h2>Comparte tu resultado</h2><p>Sin spoilers, para que otros caigan en las mismas trampas:</p><div class="share">'+esc(shareText())+'</div><div class="row"><button class="go" id="copy">Copiar resultado</button><button class="ghost" id="again" style="color:var(--ink)">Jugar otra vez</button></div></div></div>';
+}
+
+render();
+}
+</script>
+</body>
+</html>

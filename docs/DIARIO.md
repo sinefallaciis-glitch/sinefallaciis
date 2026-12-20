@@ -2,6 +2,42 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-20 (domingo, encargo aparte de Miguel) · Sección «Juegos»: «La Bruma» (3D) y «El Trilero»
+
+**Hecho** (rama `revision-2026-12-20-juegos`, PR aparte de la revisión diaria; si las dos se aprueban, esta entrada
+del diario puede chocar con la de la revisión del día: basta con dejar las dos)
+- **Sección nueva /juegos/** (no está en el menú principal: se llega desde el pie de todas las páginas y desde
+  «¿Quieres más?» de /practica/; está en el mapa del sitio). Cada juego tiene su página con explicación, fichas
+  relacionadas, actividad para clase y cuadro de comentarios; el juego se abre a pantalla completa al pulsar «Jugar»
+  (solo entonces se descarga), con «Salir del juego» y Escape.
+- **«La Bruma»** (/juegos/la-bruma/; desde 9 años): juego en 3D. El jugador recorre una ciudad con una linterna;
+  12 falacias de la web (con sus nombres y enlaces a sus fichas), 24 frases de vecinos. Si aciertas, la bruma se
+  disipa; si fallas, se contagia a otro vecino. Cada opción muestra su definición corta. Récord guardado solo en el
+  dispositivo. Three.js (MIT) servido desde la propia web, sin fuentes ni librerías de fuera. Aviso si el
+  dispositivo no puede mostrar 3D.
+- **«El Trilero»** (/juegos/el-trilero/; adolescentes y adultos): ocho pruebas con trampas escondidas (anclaje,
+  falacia del jugador, encuadre, sesgo de confirmación, superviviente, conjunción, apelación a la mayoría con prisa)
+  y un marcador de puntos falso; al final, una autopsia explica cada truco con hipótesis («probablemente»,
+  «puede que te la colara»), no veredictos, y enlaza a las fichas. La solución para docentes va plegada.
+- **Revisiones.** Rigor (con búsqueda web): VISTO BUENO con cambios (máquina de peluches → podía tener razón;
+  farola y gato → la luz sí influye en la muda; «el jefe tiene razón porque es el jefe» se confundía con autoridad;
+  Montecarlo como «se cuenta»; «95 % libre de grasa vende más» → estudio de Levin y Gaeth sobre valoraciones;
+  Wason sin la frase política, con su dato de 1960; el encuadre solo cuenta el cambio típico seguro→riesgo; 54
+  países de la ONU, 55 según la Unión Africana). Lector escéptico: apto con cambios (fuera «esa chica siempre va
+  despeinada», «turistas maleducados», «agua del grifo envenenada» y los carriles bici; Javier sin el estereotipo
+  de contable y con la opción «toque jazz o no»; Wason valora si probaste tríos fuera del patrón; quedarse sin
+  tiempo ya no cuenta como caer). Pedagógico y lectura en voz alta: apto con 18 retoques (concordancias, «que que»,
+  finales que invitan a pensar). QA: apto con cambios (Escape no cerraba; «Salir» tapaba botones; dos agujeros del
+  avión caían en los motores y contradecían la solución; espacios perdidos antes de enlaces; contraste del rojo y el
+  verde del Trilero; foco al cambiar de prueba). Todo corregido y vuelto a probar.
+- **Medidas:** pantallas /juegos/ 3 (de 10), /juegos/la-bruma/ 4,8 y /juegos/el-trilero/ 2,7 (de 16). Lighthouse
+  de las tres páginas 100/100/96/100 (el 96 es el aviso del formulario de comentarios, igual que en el resto de la
+  web). El juego 3D en sí da 49 de rendimiento por la librería 3D, que solo se descarga al pulsar «Jugar».
+
+**Siguiente paso**
+- Que Miguel pruebe los dos juegos en su móvil y decida si «Juegos» va al menú principal (🔒 cambio de menú).
+- Medir si se visitan. Si gustan: niveles por barrios o «temporadas» de El Trilero con trampas nuevas, y sonido.
+
 ## 2026-12-20 (domingo) · «¿Te la cuelan?», enlaces desde las fichas y fuentes de «Sesgo del superviviente»
 
 **Hecho**

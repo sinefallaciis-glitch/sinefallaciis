@@ -14,6 +14,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
     `src/data/te-la-cuelan.ts` (sus anclas son puertas de entrada). Antes de ~10 publicaciones, partir en tandas. Hay investigación sobre juegos de «vacunación» contra bulos
     (p. ej. *Bad News*, Roozenbeek y van der Linden, 2019) que sugiere que reconocer las técnicas jugando ayuda:
     revisar con rigor antes de citarla.
+  - **Juegos** hechos el 20-12 (/juegos/: «La Bruma» en 3D y «El Trilero»). Siguiente: medir visitas; 🔒 valorar
+    «Juegos» en el menú; ideas: barrios con jefes que encadenan falacias, modo peques, sonido, temporadas del Trilero.
+    Si cambia el nombre o la definición de una ficha, revisar las constantes FAL y CL de `public/juegos/la-bruma/juego.html`.
   - **Carnet de detective**: insignias al completar las tandas de práctica de cada idea (guardadas solo en el
     dispositivo) y un diploma imprimible para peques o para clase.
   - **Historia de elige tu camino** (9-12): las decisiones del lector muestran el sesgo de confirmación.
