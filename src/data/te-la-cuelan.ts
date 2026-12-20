@@ -1,6 +1,10 @@
 // «¿Te la cuelan?» (/practica/te-la-cuelan/, 20-12-2026): publicaciones inventadas (redes, anuncios, grupos de
-// mensajes) partidas en trozos. Exactamente UN trozo de cada publicación es la trampa (trampa: true); los demás
+// mensajes) partidas en trozos. En cada publicación, exactamente UN trozo es la trampa (trampa: true); los demás
 // llevan porQueNo (por qué ese trozo no engaña), que se enseña si el lector lo toca.
+// Publicaciones SIN trampa (sinTrampa: true, petición de Miguel del 20-12-2026): como en la vida real, alguna está
+// bien razonada aunque lo parezca; ningún trozo es trampa y se resuelven con el botón «Aquí no hay trampa». Su
+// `idea` es la trampa a la que SE PARECÍA (la página dice «Parecía…»), y la explicación dice por qué no lo es.
+// No las pongas ni al principio ni al final, para no dar pistas.
 // - idea: «coleccion/slug» de la falacia o el sesgo; si no existe la ficha, la compilación falla.
 // - Marcas, cuentas y personas inventadas (comprobado que no coinciden con marcas o famosos reales).
 // - Las publicaciones nuevas se añaden AL FINAL (sus direcciones #publicacion-<id> se usan como puertas de entrada
@@ -19,6 +23,7 @@ export interface Mensaje {
 export interface Publicacion {
   id: string;
   formato: string;
+  sinTrampa?: true;
   mensajes: Mensaje[];
   idea: string; // 'falacias/hombre-de-paja'
   explicacion: string;
@@ -177,6 +182,45 @@ export const publicacionesTeLaCuelan: Publicacion[] = [
     pregunta: '¿Qué estás juzgando exactamente, y qué sabes de eso en concreto?',
   },
   {
+    id: 'la-regla-de-las-torres',
+    formato: 'Foro de un juego de mesa',
+    sinTrampa: true,
+    mensajes: [
+      {
+        autor: 'Gael',
+        usuario: '@gael.dados',
+        trozos: [
+          {
+            texto: 'En Torres de Sal, ¿se pueden construir dos torres en el mismo turno? En mi grupo lo discutimos en cada partida.',
+            porQueNo: 'Es una pregunta: todavía nadie afirma nada.',
+          },
+        ],
+      },
+      {
+        autor: 'Inés (autora del juego)',
+        usuario: '@ines.torresdesal',
+        trozos: [
+          {
+            texto: 'Soy quien diseñó el juego, así que te lo puedo aclarar: no, solo una torre por turno.',
+            porQueNo: 'Habla de las reglas de su propio juego: de eso sabe más que nadie. Y no pide que la creas sin más, porque luego dice dónde comprobarlo.',
+          },
+          {
+            texto: 'Lo pone en la página 6 del reglamento, en el apartado «Tu turno», por si queréis comprobarlo.',
+            porQueNo: 'Da una fuente que cualquiera puede mirar en su caja. Así no hace falta fiarse de ella, ni siquiera de que sea la autora.',
+          },
+          {
+            texto: 'Lo decidimos así porque, en las partidas de prueba, con dos torres por turno casi siempre ganaba quien empezaba.',
+            porQueNo: 'Explica por qué existe la regla, no intenta demostrar que existe (eso ya lo hace el reglamento). Y probar un juego muchas veces es justo como se ajustan sus reglas.',
+          },
+        ],
+      },
+    ],
+    idea: 'falacias/apelacion-a-la-autoridad',
+    explicacion:
+      'Pero no lo es: Inés habla de las reglas de su propio juego, que es justo de lo que sabe, y además dice dónde comprobarlo. Fiarse de quien sabe del tema no es una trampa. La trampa sería gritar «¡apelación a la autoridad!» y dar por falsa su respuesta: eso es la falacia de la falacia.',
+    pregunta: '¿Sabe de esto quien lo dice, y te da una forma de comprobarlo?',
+  },
+  {
     id: 'el-reloj-valorado-en-300',
     formato: 'Anuncio de una tienda online',
     mensajes: [
@@ -254,6 +298,43 @@ export const publicacionesTeLaCuelan: Publicacion[] = [
     explicacion:
       'Alba se lo cree porque le suena, no porque lo haya comprobado: lo que se oye muchas veces parece más cierto. Y es falso: desde la Estación Espacial, a unos 400 km de altura, la Muralla es muy difícil de distinguir a simple vista, porque es estrecha y de un color parecido al del terreno. En cambio, otras cosas hechas por personas, como las ciudades iluminadas de noche, los aeropuertos o los grandes embalses, se ven mucho mejor. No es apelación a la mayoría: Alba no dice «lo cree todo el mundo», sino que le suena de oírlo muchas veces.',
     pregunta: '¿Te lo crees porque lo has comprobado o porque lo has oído muchas veces?',
+  },
+  {
+    id: 'la-tienda-de-campana',
+    formato: 'Grupo de mensajes de la familia',
+    sinTrampa: true,
+    mensajes: [
+      {
+        autor: 'Leire',
+        trozos: [
+          {
+            texto: 'Para la acampada he encontrado esta tienda de campaña: la Brisa 3, de Quelvia. En la web de Quelvia dicen que no se cala ni con lluvia fuerte.',
+            porQueNo: 'Cuenta lo que ha encontrado y dice de dónde sale la información: de la web de la marca.',
+          },
+        ],
+      },
+      {
+        autor: 'Bruno',
+        trozos: [
+          {
+            texto: 'Ojo: eso lo dice la propia marca, que quiere venderla.',
+            porQueNo: 'Parece un ataque a la marca, pero señala un dato que importa: quien vende algo tiene motivos para hablar bien de ello. Y Bruno no insulta ni desprecia a nadie.',
+          },
+          {
+            texto: 'No digo que sea mentira; digo que no me basta como prueba.',
+            porQueNo: 'Aquí está la diferencia con el ad hominem: no concluye que la Brisa 3 se cale, solo que hace falta algo más para saberlo.',
+          },
+          {
+            texto: '¿Miramos opiniones de gente que haya usado la Brisa 3 con lluvia antes de comprarla?',
+            porQueNo: 'Propone buscar pruebas de otras personas, que no la venden. Es justo lo que conviene hacer.',
+          },
+        ],
+      },
+    ],
+    idea: 'falacias/ad-hominem',
+    explicacion:
+      'Bruno se fija en quién dice algo, pero no lo usa para dar por falso lo que dice la marca, sino para pedir una prueba más, y propone dónde buscarla. Tener en cuenta los intereses de quien habla es prudente; la trampa sería concluir «lo dice la marca, así que es mentira».',
+    pregunta: '¿Se fija en quién lo dice para darlo por falso, o solo para pedir más pruebas?',
   },
   {
     id: 'los-videos-de-recetas',

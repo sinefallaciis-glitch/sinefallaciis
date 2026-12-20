@@ -1,6 +1,7 @@
 ---
 // Ejercicio «¿Qué sesgo es?», tanda 2 (/practica/sesgos/tanda-2/): otro caso por sesgo, más sutil que la tanda 1.
 // Los casos están en src/data/practica-sesgos.ts (casosSesgosTanda2).
+import Comentario from '../../../components/Comentario.astro';
 import Base from '../../../layouts/Base.astro';
 import Ejercicio from '../../../components/Ejercicio.astro';
 import { casosSesgos, casosSesgosTanda2 } from '../../../data/practica-sesgos';
@@ -57,5 +58,6 @@ const fin = casosSesgos.length + total;
       <strong>En clase o en casa:</strong> leed un caso en voz alta y, antes de pulsar, que cada cual diga qué opción
       descartaría primero y por qué. Suele dar más que hablar que la respuesta correcta.
     </p>
+    <Comentario titulo="¿Qué sesgo es? (tanda 2)" pagina="/practica/sesgos/tanda-2/" />
   </div>
 </Base>

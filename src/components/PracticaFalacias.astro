@@ -2,6 +2,7 @@
 // Página de una tanda del ejercicio «¿Qué falacia es?». La usan /practica/ (tanda 1) y
 // /practica/tanda-N/ (src/pages/practica/[tanda].astro). Los casos y el reparto en tandas están en
 // src/data/practica.ts; el ejercicio en sí (botones, marcador) es el componente Ejercicio.astro.
+import Comentario from './Comentario.astro';
 import Base from '../layouts/Base.astro';
 import Ejercicio from './Ejercicio.astro';
 import { casosPractica, tandasPractica, urlTanda, CASOS_POR_TANDA } from '../data/practica';
@@ -89,6 +90,7 @@ const descripcion =
       <strong>En clase o en casa:</strong> leed un caso en voz alta, votad a mano alzada antes de pulsar y, después,
       pedid que alguien explique por qué <em>no</em> es ninguna de las otras dos opciones.
     </p>
+    <Comentario titulo={titulo} pagina={tanda === 1 ? '/practica/' : `/practica/tanda-${tanda}/`} />
   </div>
 </Base>
 

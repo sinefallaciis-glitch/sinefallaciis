@@ -2,6 +2,7 @@
 // Ejercicio «¿Qué sesgo es?», tanda 1 (/practica/sesgos/): un caso por sesgo, con 3 opciones cada uno.
 // La tanda 2, más sutil, está en ./tanda-2.astro (/practica/sesgos/tanda-2/).
 // Los casos están en src/data/practica-sesgos.ts; el ejercicio es el mismo componente que «¿Qué falacia es?».
+import Comentario from '../../../components/Comentario.astro';
 import Base from '../../../layouts/Base.astro';
 import Ejercicio from '../../../components/Ejercicio.astro';
 import { casosSesgos, casosSesgosTanda2 } from '../../../data/practica-sesgos';
@@ -61,5 +62,6 @@ const total = casosSesgos.length;
       <strong>En clase o en casa:</strong> leed un caso en voz alta, votad a mano alzada antes de pulsar y, después,
       pensad juntos qué podría haber hecho la persona del caso para no caer.
     </p>
+    <Comentario titulo="¿Qué sesgo es?" pagina="/practica/sesgos/" />
   </div>
 </Base>

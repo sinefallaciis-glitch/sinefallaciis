@@ -9,6 +9,7 @@
 // - Retos anteriores (19-12-2026): con ?dia=AAAA-MM-DD se ve el reto de un día YA PASADO (desde INICIO_RETO), para
 //   quien se perdió alguno o recibe uno compartido. Una fecha futura o mal escrita se ignora (nada de adelantar
 //   retos). Los retos pasados no cuentan para la racha. Al pie, enlaces a los últimos días.
+import Comentario from '../components/Comentario.astro';
 import Base from '../layouts/Base.astro';
 import '../styles/practica.css';
 import { fichasDe } from '../data/contenido';
@@ -111,6 +112,7 @@ const total = secuenciaReto.length;
       <li><a href="/practica/sesgos/">¿Qué sesgo es?</a>: casos de trampas de la propia mente.</li>
       <li>Reto extra: inventa tú un caso con la trampa de hoy y pruébalo con alguien. ¿La pilla?</li>
     </ul>
+    <Comentario titulo="Reto del día" pagina="/reto/" />
   </div>
 </Base>
 

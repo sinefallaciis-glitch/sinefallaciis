@@ -31,6 +31,18 @@ Registro de cada revisión. Lo más reciente, arriba.
 - No se ha podido abrir sinefallaciis.com desde esta sesión (la red no lo permite), pero la última publicación de
   `main` (PR #65) se compiló y desplegó bien en Cloudflare.
 
+- **Cambios pedidos por Miguel (misma mañana, en la PR).** 1) «¿Te la cuelan?» no tenía cuadro de comentarios: se
+  añade, y también a las demás páginas de práctica y al Reto del día (antes solo lo tenían las fichas). Queda como
+  regla en CLAUDE.md: toda página nueva de contenido lleva el cuadro. 2) «Todos los ejemplos tienen trampa, y en la
+  vida real no es así»: cada publicación tiene ahora un botón «Aquí no hay trampa» y hay dos publicaciones bien
+  razonadas que lo parecen (una autora que aclara una regla de su juego y da la página del reglamento: parece
+  apelación a la autoridad; alguien que desconfía de lo que dice una marca y propone buscar opiniones: parece ad
+  hominem). Su solución explica a qué se parecían y por qué no lo son, y que esperar una trampa hace verla donde no
+  está (algo parecido al sesgo de confirmación). Lector escéptico: eligió 2 de 3 candidatas (descartó una en la que
+  un trozo sí podía verse como trampa) y corrigió las fichas enlazadas; rigor: nombres inventados comprobados
+  («Duna 3» → «Brisa 3»); pedagógico: 4 retoques; QA: apto, Lighthouse 100/100/96/100. 9 publicaciones, 14
+  pantallas.
+
 **KPIs antes → después**
 - Fichas 73 (sin cambio: es una página de práctica) · ideas clave con puerta: adolescentes 8/11 → 11/11 ✅ (total
   28/32 → 31/32; solo falta el cuento del sesgo de grupo) · enlaces rotos 0 · huérfanas 0 · demasiado largas en el
