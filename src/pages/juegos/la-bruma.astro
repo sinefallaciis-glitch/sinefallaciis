@@ -1,0 +1,97 @@
+---
+// «La Bruma» (/juegos/la-bruma/, 20-12-2026): juego en 3D. El juego está en public/juegos/la-bruma/juego.html y usa
+// Three.js (licencia MIT), servido desde la propia web (public/juegos/vendor/). Las frases de los vecinos y los
+// nombres de las falacias están dentro de juego.html (constantes FAL y CL); si se cambia una ficha, revisarlas.
+import Base from '../../layouts/Base.astro';
+import Comentario from '../../components/Comentario.astro';
+import Juego from '../../components/Juego.astro';
+
+const falacias = [
+  ['ad-hominem', 'Ad hominem'],
+  ['hombre-de-paja', 'Hombre de paja'],
+  ['falso-dilema', 'Falso dilema'],
+  ['pendiente-resbaladiza', 'Pendiente resbaladiza'],
+  ['apelacion-a-la-mayoria', 'Apelación a la mayoría'],
+  ['apelacion-a-la-autoridad', 'Apelación a la autoridad'],
+  ['causa-falsa', 'Causa falsa'],
+  ['generalizacion-apresurada', 'Generalización apresurada'],
+  ['tu-quoque', 'Tu quoque'],
+  ['falacia-del-jugador', 'Falacia del jugador'],
+  ['peticion-de-principio', 'Petición de principio'],
+  ['apelacion-a-la-ignorancia', 'Apelación a la ignorancia'],
+];
+---
+
+<Base
+  titulo="La Bruma"
+  descripcion="Juego en 3D: recorre una ciudad con tu linterna y descubre qué falacia comete cada vecino antes de que la bruma de malos razonamientos lo contagie todo."
+>
+  <p class="antetitulo"><a href="/juegos/">Juegos</a> · Desde 9 años, adolescentes y adultos</p>
+  <h1>La Bruma</h1>
+  <div class="bruma-portada" aria-hidden="true">
+    <svg viewBox="0 0 600 220" role="presentation">
+      <rect width="600" height="220" fill="#3a2a55" />
+      <circle cx="470" cy="60" r="34" fill="#ffb38a" opacity=".55" />
+      <g fill="#5b4a7a">
+        <rect x="20" y="70" width="70" height="150" /><rect x="105" y="40" width="60" height="180" />
+        <rect x="390" y="85" width="80" height="135" /><rect x="490" y="50" width="70" height="170" />
+      </g>
+      <g fill="#ffe9a8" opacity=".8">
+        <rect x="35" y="90" width="12" height="14" /><rect x="62" y="120" width="12" height="14" />
+        <rect x="120" y="70" width="12" height="14" /><rect x="140" y="110" width="12" height="14" />
+        <rect x="410" y="110" width="12" height="14" /><rect x="510" y="80" width="12" height="14" />
+      </g>
+      <g fill="#a15cff" opacity=".45">
+        <circle cx="250" cy="170" r="40" /><circle cx="285" cy="150" r="32" /><circle cx="330" cy="175" r="44" />
+      </g>
+      <circle cx="210" cy="190" r="70" fill="#ffc56b" opacity=".18" />
+      <rect x="200" y="160" width="20" height="40" rx="8" fill="#ff5e7e" /><circle cx="210" cy="150" r="10" fill="#f1c7a5" />
+      <circle cx="226" cy="180" r="6" fill="#fff1b8" />
+    </svg>
+  </div>
+
+  <p class="bruma-intro">
+    Una bruma morada de malos razonamientos se extiende por la ciudad. Quien la respira empieza a razonar mal y contagia a sus
+    vecinos. Tú llevas la única linterna que la disipa: acércate a cada vecino envuelto en bruma, escucha lo que dice
+    y descubre qué falacia comete. Si aciertas, la bruma desaparece. Si fallas, la bruma sigue ahí y además se contagia a otro vecino.
+  </p>
+
+  <Juego src="/juegos/la-bruma/juego.html" titulo="La Bruma, juego en 3D" texto="Jugar a La Bruma" />
+
+  <h2>Cómo se juega</h2>
+  <ul>
+    <li><strong>En el móvil:</strong> arrastra el dedo por la pantalla para andar y pulsa «Escuchar» cerca de un vecino con bruma.</li>
+    <li><strong>Con teclado:</strong> WASD o las flechas para andar, y E para escuchar.</li>
+    <li>La flecha de arriba señala la bruma más cercana. La barra muestra cuánta ciudad sigue lúcida.</li>
+    <li>Ganas si no queda nadie con bruma. Pierdes si la bruma alcanza a tres de cada cuatro vecinos.</li>
+  </ul>
+  <p class="meta">
+    Necesita un navegador que muestre gráficos en 3D; en móviles antiguos puede ir lento. Tu mejor tiempo solo se guarda
+    en tu dispositivo.
+  </p>
+
+  <h2>Las falacias del juego</h2>
+  <p>Cada vecino comete una de estas doce. Si dudas con alguna, repasa su ficha antes de jugar:</p>
+  <ul class="bruma-falacias">
+    {falacias.map(([id, nombre]) => <li><a href={`/falacias/${id}/`}>{nombre}</a></li>)}
+  </ul>
+
+  <div class="caja">
+    <p><strong>En clase o en casa:</strong> que una persona juegue y lea en voz alta lo que dice cada vecino. Antes de
+    elegir, el resto vota qué falacia es y alguien explica por qué no es ninguna de las otras dos opciones.</p>
+    <p>Después, un reto: ¿qué le diríais a ese vecino para que lo pensara mejor? Las fichas tienen ideas en «Cómo responder».</p>
+  </div>
+
+  <p class="meta">
+    ¿Te ha gustado? Prueba también <a href="/juegos/el-trilero/">El Trilero</a> o los casos de{' '}
+    <a href="/practica/">¿Qué falacia es?</a>. Hecho con Three.js (licencia MIT).
+  </p>
+
+  <Comentario titulo="La Bruma" pagina="/juegos/la-bruma/" />
+</Base>
+
+<style>
+  .bruma-portada svg { display: block; width: 100%; height: auto; border-radius: 12px; margin: 1rem 0; }
+  .bruma-intro { max-width: var(--ancho-texto); }
+  .bruma-falacias { columns: 2 12rem; }
+</style>

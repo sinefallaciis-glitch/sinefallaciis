@@ -1,0 +1,65 @@
+---
+// «El Trilero» (/juegos/el-trilero/, 20-12-2026): ocho pruebas con trampas de sesgos escondidas; al final, el juego
+// revela cada truco. El juego está en public/juegos/el-trilero/juego.html. La página no destripa las trampas: la
+// solución para docentes va plegada al final.
+import Base from '../../layouts/Base.astro';
+import Comentario from '../../components/Comentario.astro';
+import Juego from '../../components/Juego.astro';
+---
+
+<Base
+  titulo="El Trilero"
+  descripcion="Ocho pruebas rápidas de lógica con un truco escondido. ¿Cuántas veces te la cuela el trilero? Un juego sobre sesgos para adolescentes y adultos."
+>
+  <p class="antetitulo"><a href="/juegos/">Juegos</a> · Para adolescentes y adultos</p>
+  <h1>El Trilero</h1>
+  <div class="trilero-portada" aria-hidden="true">
+    <svg viewBox="0 0 600 200" role="presentation">
+      <rect width="600" height="200" fill="#20306b" />
+      <ellipse cx="300" cy="178" rx="260" ry="16" fill="#0003" />
+      <g><path d="M92 175 L112 60 Q150 44 188 60 L208 175 Z" fill="#ff5d5d" /></g>
+      <g><path d="M242 175 L262 60 Q300 44 338 60 L358 175 Z" fill="#ffc94a" /></g>
+      <g><path d="M392 175 L412 60 Q450 44 488 60 L508 175 Z" fill="#ff5d5d" /></g>
+      <circle cx="370" cy="170" r="11" fill="#fff" />
+    </svg>
+  </div>
+
+  <p class="trilero-intro">
+    Ocho pruebas rápidas de lógica y cultura general. Ganas puntos con cada respuesta. Parece fácil, pero, como en el
+    juego de los cubiletes, hay truco. Al final descubrirás cuántas veces te la ha colado el trilero.
+  </p>
+
+  <Juego src="/juegos/el-trilero/juego.html" titulo="El Trilero, juego de pruebas" texto="Jugar a El Trilero" />
+
+  <p class="meta">Unos 3 minutos. Tus respuestas no se guardan ni se envían a ningún sitio.</p>
+
+  <details class="caja">
+    <summary><strong>Para docentes y curiosos</strong> (contiene la solución: juega antes)</summary>
+    <p>Cada prueba esconde un sesgo o una falacia, y al final el juego explica cuál era y cómo reaccionaste:</p>
+    <ul>
+      <li>Un número «al azar» antes de una estimación: <a href="/sesgos/efecto-anclaje/">efecto anclaje</a>.</li>
+      <li>Una racha de caras con una moneda normal: <a href="/falacias/falacia-del-jugador/">falacia del jugador</a>.</li>
+      <li>El mismo dilema contado dos veces, una con vidas salvadas y otra con muertes: <a href="/sesgos/efecto-de-encuadre/">efecto de encuadre</a>.</li>
+      <li>Adivinar una regla probando tríos de números: <a href="/sesgos/sesgo-de-confirmacion/">sesgo de confirmación</a>.</li>
+      <li>Dónde blindar los aviones que vuelven con balazos: <a href="/sesgos/sesgo-del-superviviente/">sesgo del superviviente</a>.</li>
+      <li>¿Es más probable una cosa sola o esa cosa más otra? La falacia de la conjunción.</li>
+      <li>Una cuenta fácil con cuenta atrás y lo que «respondieron otros jugadores» (inventado): <a href="/falacias/apelacion-a-la-mayoria/">apelación a la mayoría</a> y prisa.</li>
+      <li>Y los puntos: salen al azar, aciertes o no, para que te sientas listo y no sospeches.</li>
+    </ul>
+    <p>
+      <strong>En clase:</strong> que cada alumno juegue sin hablar y anote su resultado. Después, comparad: ¿en qué
+      trampas cayó más gente? ¿Por qué creéis que funcionan? Para terminar, cada grupo inventa una trampa nueva para el
+      trilero.
+    </p>
+  </details>
+
+  <p class="meta">¿Quieres más? Prueba <a href="/juegos/la-bruma/">La Bruma</a> o practica con <a href="/practica/sesgos/">¿Qué sesgo es?</a>.</p>
+
+  <Comentario titulo="El Trilero" pagina="/juegos/el-trilero/" />
+</Base>
+
+<style>
+  .trilero-portada svg { display: block; width: 100%; height: auto; border-radius: 12px; margin: 1rem 0; }
+  .trilero-intro { max-width: var(--ancho-texto); }
+  details.caja summary { cursor: pointer; }
+</style>

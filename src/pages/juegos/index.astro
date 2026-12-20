@@ -1,0 +1,61 @@
+---
+// Sección «Juegos» (/juegos/, 20-12-2026): juegos para practicar falacias y sesgos jugando.
+// Cada juego tiene su página (src/pages/juegos/<juego>.astro) y el juego en sí en public/juegos/<juego>/juego.html.
+import Base from '../../layouts/Base.astro';
+import Comentario from '../../components/Comentario.astro';
+
+const juegos = [
+  {
+    url: '/juegos/la-bruma/',
+    titulo: 'La Bruma',
+    publico: 'Desde 9 años, adolescentes y adultos',
+    texto: 'Un juego en 3D: recorre una ciudad con tu linterna y descubre qué falacia comete cada vecino antes de que la bruma de malos razonamientos se extienda.',
+    duracion: 'De 5 a 10 minutos',
+  },
+  {
+    url: '/juegos/el-trilero/',
+    titulo: 'El Trilero',
+    publico: 'Adolescentes y adultos',
+    texto: 'Ocho pruebas rápidas de lógica. Parece fácil… pero el trilero esconde algo. Al final descubrirás qué.',
+    duracion: 'Unos 3 minutos',
+  },
+];
+---
+
+<Base
+  titulo="Juegos"
+  descripcion="Juegos para practicar el pensamiento crítico: descubre falacias en una ciudad en 3D o pon a prueba tu mente con trampas de sesgos."
+>
+  <p class="antetitulo">Juegos · Para practicar jugando</p>
+  <h1>Juegos</h1>
+  <p class="juegos-intro">
+    Leer sobre una trampa ayuda. Caer en ella y descubrir por qué, todavía más. Estos juegos sirven para practicar las{' '}
+    <a href="/falacias/">falacias</a> y los <a href="/sesgos/">sesgos</a> de la web de otra manera. Funcionan en el
+    navegador, también en el móvil, y no envían nada sobre quien juega (como mucho, guardan tu récord en tu propio dispositivo).
+  </p>
+
+  <ul class="juegos-lista">
+    {juegos.map((j) => (
+      <li class="caja">
+        <h2><a href={j.url}>{j.titulo}</a></h2>
+        <p class="meta">{j.publico} · {j.duracion}</p>
+        <p>{j.texto}</p>
+      </li>
+    ))}
+  </ul>
+
+  <p class="meta">
+    ¿Prefieres algo más tranquilo? Prueba los casos de <a href="/practica/">¿Qué falacia es?</a> o el{' '}
+    <a href="/reto/">Reto del día</a>.
+  </p>
+
+  <Comentario titulo="Juegos" pagina="/juegos/" />
+</Base>
+
+<style>
+  .juegos-intro { max-width: var(--ancho-texto); }
+  .juegos-lista { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .juegos-lista li { margin: 0; }
+  .juegos-lista h2 { margin: 0 0 0.25rem; }
+  .juegos-lista p { margin: 0.4rem 0; }
+</style>
