@@ -8,9 +8,10 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Formatos que enganchen (O1, 13-12; uno al mes como mínimo, elegir por impacto):**
-  - **«¿Te la cuelan?»** (adolescentes y adultos): anuncios, mensajes y publicaciones inventados (marcas
-    ficticias) donde hay que tocar la trampa. Y la versión al revés, **«Fábrica de anuncios tramposos»**: crear tú
-    el mensaje engañoso con las técnicas aprendidas. Hay investigación sobre juegos de «vacunación» contra bulos
+  - **«¿Te la cuelan?»** hecho el 20-12 (/practica/te-la-cuelan/, 7 publicaciones; la «Fábrica de anuncios
+    tramposos» va como actividad final). Siguiente: una segunda tanda (encuadre, Barnum, generalización, causa
+    falsa, apelación a la emoción) y medir si se visita. Las publicaciones nuevas, AL FINAL de
+    `src/data/te-la-cuelan.ts` (sus anclas son puertas de entrada). Antes de ~10 publicaciones, partir en tandas. Hay investigación sobre juegos de «vacunación» contra bulos
     (p. ej. *Bad News*, Roozenbeek y van der Linden, 2019) que sugiere que reconocer las técnicas jugando ayuda:
     revisar con rigor antes de citarla.
   - **Carnet de detective**: insignias al completar las tandas de práctica de cada idea (guardadas solo en el
@@ -18,9 +19,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Historia de elige tu camino** (9-12): las decisiones del lector muestran el sesgo de confirmación.
   - **Escape room de la lógica** (9-12 y clase): una cadena de acertijos que abre un «candado».
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
-  `npm run kpis`): peques → sesgo de grupo (cuento de la semana del 21-12); 9-12 completo desde el 19-12 («El rumor del patio»); adolescentes → hombre de paja,
-  verdad ilusoria y superviviente (casos de redes con dirección fija: p. ej. pasar «La reseña del juego» y «Las
-  libretas de los millonarios» del Reto del día a una tanda de /practica/). Revisar la lista cada mes.
+  `npm run kpis`): peques → sesgo de grupo (cuento de la semana del 21-12); 9-12 completo desde el 19-12 («El rumor del patio») y
+  adolescentes completo desde el 20-12 («¿Te la cuelan?»). Revisar la lista cada mes.
 - **Arreglar la medida de audiencia** (O2-KR3): hoy parece contar robots (10 visitas/día exactas, solo portada).
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales (hay 26; «Conclusión irrelevante» hecha el 15-12): afirmar el consecuente si se quiere aparte, pista falsa (*red herring*) aparte de la conclusión irrelevante. /falacias/ cabe en 10 pantallas con ~4 más. **La chuleta de falacias impresa ya tiene 26, su máximo en 1 hoja**: antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.

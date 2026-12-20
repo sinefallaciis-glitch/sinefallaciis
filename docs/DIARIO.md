@@ -2,6 +2,53 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-20 (domingo) · «¿Te la cuelan?», enlaces desde las fichas y fuentes de «Sesgo del superviviente»
+
+**Hecho**
+- **Pieza nueva y formato nuevo: «¿Te la cuelan?»** (/practica/te-la-cuelan/; adolescentes, adultos y docentes;
+  10,1 pantallas al cargar, 16,1 con todo resuelto, de 20). Siete publicaciones inventadas (grupo de clase,
+  comentarios de un vídeo, anuncios de tiendas online, el vídeo de una cocinera) partidas en trozos: hay que tocar
+  el trozo donde está la trampa. Si se toca uno inocente, se explica por qué no engaña y se sigue buscando; al dar
+  con la trampa, su nombre, la explicación (y en qué se distingue de la que más se confunde), la pregunta para que
+  no te la cuelen y su ficha. Marcador de «pilladas a la primera» (no se guarda nada). Ideas: falso dilema, hombre
+  de paja, apelación a la autoridad, efecto halo, anclaje, verdad ilusoria (el mito de la Muralla china vista desde
+  el espacio, con fuentes de la NASA y Scientific American) y sesgo del superviviente. Cierra con la actividad
+  «Fábrica de anuncios tramposos» y una nota para docentes. Sin JavaScript funciona con «Ver la solución».
+  Cubre las tres ideas clave de adolescentes que no tenían puerta: **adolescentes 8/11 → 11/11**.
+  Rigor (con búsqueda web): VISTO BUENO con cambios (precisar el dato de la Muralla; suavizar «casi todos los vídeos
+  de recetas llevan música»; «Nébula X» se parecía a marcas reales → «Ondina X»). Lector escéptico: apto con
+  cambios (Alba nombraba la trampa ella sola; el trozo «inocente» de los postres podía discutirse → «de media»;
+  dos nombres casi iguales, Marcos y Marco → Hugo; «zapatillas para subir escaleras» no sonaba a invento).
+  Pedagógico y lectura en voz alta: apto con 4 retoques de frases. QA: apto (faltaba un espacio en el recuadro de
+  las fichas; el sombreado se quedaba pegado al tocar en el móvil); Lighthouse 100/100/100/100.
+- **Mejora de la web: enlaces a la práctica de redes.** El recuadro «Ponte a prueba» de las 7 fichas de esas ideas
+  ofrece «¿Y en las redes? Busca la trampa en una publicación inventada», que lleva directo a su publicación. También
+  se enlaza desde /para/adolescentes/, /para/adultos/, /para/docentes/ y los «¿Quieres más?» de las prácticas.
+- **Arreglo pequeño: fuentes de «Sesgo del superviviente» comprobadas con búsqueda web.** Mangel y Samaniego (1984)
+  y Jarry (2020) correctas; se añade Casselman (AMS, 2016), que respalda que los informes de Wald no decían dónde
+  blindar (Jarry cuenta la versión simplificada). «Según revisaron» → «según explican».
+- Sin *issues* de lectores abiertas. PR #54 (cuenta de X) sigue abierta sin comentarios de Miguel: no se ha tocado.
+- No se ha podido abrir sinefallaciis.com desde esta sesión (la red no lo permite), pero la última publicación de
+  `main` (PR #65) se compiló y desplegó bien en Cloudflare.
+
+**KPIs antes → después**
+- Fichas 73 (sin cambio: es una página de práctica) · ideas clave con puerta: adolescentes 8/11 → 11/11 ✅ (total
+  28/32 → 31/32; solo falta el cuento del sesgo de grupo) · enlaces rotos 0 · huérfanas 0 · demasiado largas en el
+  móvil 0 ✅ · Lighthouse página nueva 100/100/100/100.
+- Audiencia: 10 visitas en 7 días, 50 en 30 días (cifras de muestra, poco fiables).
+
+**Resumen de la semana (14-20 de diciembre)**
+- Nuevo: Reto del día (y retos de días anteriores), baraja de falacias, cuento «La marmota Bárbara», hoja de los
+  palitos, «Conclusión irrelevante», «Efecto Dunning-Kruger», «Efecto Barnum», «Punto ciego del sesgo», «Efecto de verdad ilusoria», tanda 2
+  de «¿Qué sesgo es?», «El rumor del patio» y «¿Te la cuelan?». Lista de ideas clave por edad (18-12).
+- Tendencia: fichas 65 → 73; ideas clave con puerta 27/32 (18-12) → 31/32; técnicos siempre en verde; audiencia
+  plana y aún sin medida fiable (parece contar robots).
+- Prioridades de la semana del 21-12: 1) cuento del sesgo de grupo (la única idea clave sin puerta); 2) arreglar la
+  medida de audiencia o proponer a Miguel cómo hacerlo; 3) un material imprimible para clase (KR3: baraja de sesgos u
+  hoja del «mapa de flechas»).
+
+**Siguiente**: cuento de la semana sobre el **sesgo de grupo** (fuentes ya confirmadas el 19-12).
+
 ## 2026-12-19 (sábado) · «El rumor del patio», retos de días anteriores y fuentes de «Sesgo de grupo»
 
 **Hecho**

@@ -48,6 +48,9 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
   {(['mayores', 'jovenes', 'educadores'] as PublicoId[]).includes(id) && (
     <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos cortos para ponerte a prueba</a> y <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos</a>.</p>
   )}
+  {(['jovenes', 'adultos', 'educadores'] as PublicoId[]).includes(id) && (
+    <p class="ver-todo"><strong>Nuevo:</strong> <a href="/practica/te-la-cuelan/">¿Te la cuelan?</a> Anuncios, comentarios y mensajes inventados: toca el trozo donde se esconde la trampa.</p>
+  )}
   {id === 'adultos' && (
     <p class="ver-todo">Para practicar: <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos cortos</a> y <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos</a>. Y para tenerlos a mano, la <a href="/sesgos/chuleta/">chuleta de sesgos</a> en una hoja.</p>
   )}

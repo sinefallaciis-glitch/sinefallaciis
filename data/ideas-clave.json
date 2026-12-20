@@ -31,11 +31,11 @@
     { "idea": "falacias/apelacion-a-la-mayoria", "puertas": ["/practica/#caso-el-patinete-mas-vendido"] },
     { "idea": "falacias/falso-dilema", "puertas": ["/practica/#caso-el-movil-de-900-euros"] },
     { "idea": "falacias/ad-hominem", "puertas": ["/practica/#caso-gorro-de-pollo"] },
-    { "idea": "falacias/hombre-de-paja", "puertas": [] },
+    { "idea": "falacias/hombre-de-paja", "puertas": ["/practica/te-la-cuelan/#publicacion-el-modo-sin-conexion"] },
     { "idea": "sesgos/sesgo-de-confirmacion", "puertas": ["/practica/sesgos/tanda-2/#caso-la-investigacion-de-iker"] },
     { "idea": "sesgos/efecto-halo", "puertas": ["/practica/sesgos/tanda-2/#caso-la-tienda-de-las-cajas"] },
     { "idea": "sesgos/efecto-barnum", "puertas": ["/practica/sesgos/tanda-2/#caso-el-test-del-viajero"] },
-    { "idea": "sesgos/efecto-de-verdad-ilusoria", "puertas": [] },
-    { "idea": "sesgos/sesgo-del-superviviente", "puertas": [] }
+    { "idea": "sesgos/efecto-de-verdad-ilusoria", "puertas": ["/practica/te-la-cuelan/#publicacion-la-muralla-desde-el-espacio"] },
+    { "idea": "sesgos/sesgo-del-superviviente", "puertas": ["/practica/te-la-cuelan/#publicacion-los-videos-de-recetas"] }
   ]
 }

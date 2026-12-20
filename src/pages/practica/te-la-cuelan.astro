@@ -1,0 +1,256 @@
+---
+// «¿Te la cuelan?» (/practica/te-la-cuelan/, 20-12-2026): publicaciones inventadas partidas en trozos; el lector toca
+// el trozo donde cree que está la trampa. Las publicaciones están en src/data/te-la-cuelan.ts.
+// Sin JavaScript, cada publicación muestra un «Ver la solución» desplegable. Con JavaScript, los trozos son botones:
+// si se toca uno inocente, se explica por qué no engaña y se puede seguir probando; al tocar la trampa, se explica.
+// El marcador cuenta las pilladas a la primera. No se guarda nada del lector.
+import Base from '../../layouts/Base.astro';
+import { fichasDe } from '../../data/contenido';
+import { publicacionesTeLaCuelan as publicaciones } from '../../data/te-la-cuelan';
+import '../../styles/practica.css';
+
+const nombres = new Map<string, string>();
+for (const col of ['falacias', 'sesgos'] as const) {
+  for (const f of await fichasDe(col)) nombres.set(`${col}/${f.id}`, f.data.titulo as string);
+}
+for (const p of publicaciones) {
+  if (!nombres.has(p.idea)) throw new Error(`«¿Te la cuelan?»: la publicación «${p.id}» usa la idea «${p.idea}», que no existe.`);
+  const trampas = p.mensajes.flatMap((m) => m.trozos).filter((t) => t.trampa).length;
+  if (trampas !== 1) throw new Error(`«¿Te la cuelan?»: la publicación «${p.id}» tiene ${trampas} trampas (debe tener 1).`);
+  for (const t of p.mensajes.flatMap((m) => m.trozos)) {
+    if (!t.trampa && !t.porQueNo) throw new Error(`«¿Te la cuelan?»: en «${p.id}» falta porQueNo en «${t.texto}».`);
+  }
+}
+const total = publicaciones.length;
+const textoTrampa = (p: (typeof publicaciones)[number]) => p.mensajes.flatMap((m) => m.trozos).find((t) => t.trampa)!.texto;
+const inocentes = (p: (typeof publicaciones)[number]) => p.mensajes.flatMap((m) => m.trozos).filter((t) => !t.trampa);
+---
+
+<Base
+  titulo="¿Te la cuelan?"
+  descripcion="Siete anuncios, comentarios y mensajes inventados con una trampa escondida. Toca la frase tramposa y descubre falacias y sesgos de las redes."
+>
+  <div class="practica te-la-cuelan">
+    <p class="antetitulo"><a href="/practica/">Práctica</a> · Para adolescentes y adultos</p>
+    <h1>¿Te la cuelan?</h1>
+    <p class="practica-intro">
+      {total} publicaciones inventadas, como las que ves cada día: anuncios, comentarios, mensajes de un grupo. En cada
+      una, la trampa está escondida en un solo trozo. Toca el trozo donde crees que está y descubre si la has pillado.
+      Si tocas uno que no es, te diremos por qué y podrás seguir buscando.
+    </p>
+    <p class="meta">Las marcas, cuentas y personas son inventadas.</p>
+    <p class="meta practica-aviso" data-aviso-js hidden>
+      Tus respuestas no se guardan ni se envían a ningún sitio.
+    </p>
+
+    <ol class="casos">
+      {publicaciones.map((p, i) => (
+        <li class="caso publicacion" id={`publicacion-${p.id}`} data-publicacion>
+          <h2 tabindex="-1">Publicación {i + 1} <span class="formato">· {p.formato}</span></h2>
+          <div class="post" role="group" aria-label={`${p.formato}. Toca el trozo con la trampa`}>
+            {p.mensajes.map((m) => (
+              <div class="mensaje">
+                <p class="autor">
+                  <span class="avatar" aria-hidden="true">{m.autor.charAt(0)}</span>
+                  <strong>{m.autor}</strong>{m.usuario && <span class="usuario"> {m.usuario}</span>}
+                </p>
+                <p class="mensaje-texto">
+                  {m.trozos.map((t) => (
+                    <>
+                      <span class="trozo" data-trozo data-trampa={t.trampa ? 'si' : undefined} data-porqueno={t.porQueNo}>{t.texto}</span>{' '}
+                    </>
+                  ))}
+                </p>
+              </div>
+            ))}
+          </div>
+          <details class="solucion" data-solucion>
+            <summary>Ver la solución</summary>
+            <div data-explicacion>
+              <p><strong>La trampa:</strong> «{textoTrampa(p)}»</p>
+              <p><strong>{nombres.get(p.idea)}.</strong> {p.explicacion}</p>
+              <p class="pregunta-clave"><strong>Para que no te la cuelen:</strong> {p.pregunta}</p>
+              <p class="leer-ficha"><a href={`/${p.idea}/`}>Lee la ficha: {nombres.get(p.idea)}</a></p>
+            </div>
+            <div class="sin-js-inocentes">
+              <p><strong>Por qué no engañan los demás trozos:</strong></p>
+              <ul>{inocentes(p).map((t) => <li>«{t.texto}» {t.porQueNo}</li>)}</ul>
+            </div>
+          </details>
+          <div class="respuesta" aria-live="polite" data-respuesta></div>
+        </li>
+      ))}
+    </ol>
+
+    <section class="marcador caja" data-marcador hidden aria-labelledby="titulo-marcador">
+      <h2 id="titulo-marcador">Tu resultado</h2>
+      <p data-progreso>Llevas 0 de {total}.</p>
+      <p class="marcador-final" aria-live="polite" data-final></p>
+      <p><button type="button" class="boton-secundario" data-reiniciar>Volver a empezar</button></p>
+    </section>
+
+    <h2>Fábrica de anuncios tramposos</h2>
+    <p>
+      Ahora te toca a ti. En grupos de tres o cuatro, inventad un producto y una marca que no existan (una mochila que
+      se ordena sola, unas zapatillas que se atan solas…). Escribid su anuncio o su publicación en tres o cuatro
+      frases y esconded en una sola de ellas una de las trampas de esta página. Intercambiad los anuncios con otro
+      grupo: ¿qué frase es la trampa y cómo se llama? Para terminar, reescribid la frase tramposa para que venda sin
+      engañar.
+    </p>
+    <p class="meta">Reglas: nada de marcas, famosos ni personas reales, y nunca sobre compañeros de clase.</p>
+
+    <div class="caja">
+      <p><strong>Para docentes.</strong> Esta página funciona bien proyectada: la clase vota el trozo antes de tocarlo, y
+      quien haya votado uno distinto del más votado explica por qué. Las mejores discusiones salen de los trozos que no
+      son la trampa (por qué una opinión, una pregunta o un dato no engañan). Cada publicación enlaza a su ficha por si
+      queréis profundizar.</p>
+    </div>
+
+    <h2>¿Quieres más?</h2>
+    <ul>
+      <li>Casos cortos con tres opciones: <a href="/practica/">¿Qué falacia es?</a> y <a href="/practica/sesgos/">¿Qué sesgo es?</a></li>
+      <li>Un caso nuevo cada día: el <a href="/reto/">Reto del día</a>.</li>
+      <li>Antes de reenviar algo: <a href="/recursos/tres-preguntas-antes-de-compartir/">Tres preguntas antes de compartir</a>.</li>
+    </ul>
+
+    <section class="fuentes-te-la-cuelan">
+      <h2>Fuentes</h2>
+      <p class="meta">Para el dato de la Gran Muralla (publicación 6):</p>
+      <ul class="meta">
+        <li>NASA Earth Observatory (2005). <a href="https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf">China's Wall Less Great in View from Space</a>.</li>
+        <li>Scientific American (2008). <a href="https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/">Is China's Great Wall Visible from Space?</a></li>
+        <li>NASA. <a href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-international-space-station/">What Is the International Space Station?</a> (altura de unos 400 km).</li>
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style is:global>
+  .te-la-cuelan .formato { font-weight: 400; font-size: 0.9rem; color: var(--tinta-suave); }
+  .te-la-cuelan .post { border: 1px solid var(--linea); border-radius: 10px; background: var(--papel); padding: 0.5rem 0.8rem; margin: 0.3rem 0 0.7rem; }
+  .te-la-cuelan .mensaje + .mensaje { border-top: 1px solid var(--linea); margin-top: 0.4rem; padding-top: 0.4rem; }
+  .te-la-cuelan .autor { margin: 0.2rem 0 0.2rem; font-family: var(--sans); font-size: 0.92rem; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .te-la-cuelan .avatar { display: inline-flex; align-items: center; justify-content: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #e7ddcc; color: #4a3f30; font-weight: 700; font-size: 0.9rem; }
+  .te-la-cuelan .usuario { color: var(--tinta-suave); }
+  .te-la-cuelan .mensaje-texto { margin: 0.1rem 0 0.3rem; line-height: 1.7; }
+  /* Con JavaScript: cada trozo es un botón que se lee como texto, subrayado a puntos */
+  .te-la-cuelan button.trozo {
+    display: inline; font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0.1rem 0.15rem;
+    margin: 0; cursor: pointer; border-radius: 4px; line-height: inherit;
+    text-decoration: underline dotted #8f8576; text-decoration-thickness: 2px; text-underline-offset: 0.25em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  /* Solo con ratón: en el móvil el :hover se queda «pegado» tras tocar y parecería marcado */
+  @media (hover: hover) { .te-la-cuelan button.trozo:hover:not([aria-disabled='true']) { background: #f3ece0; } }
+  .te-la-cuelan button.trozo:focus-visible { outline: 3px solid var(--acento); outline-offset: 1px; }
+  .te-la-cuelan button.trozo[aria-disabled='true'] { cursor: default; text-decoration: none; }
+  .te-la-cuelan button.trozo.es-inocente { background: #ece8e1; color: var(--tinta-suave); text-decoration: line-through; text-decoration-color: #8f8576; }
+  .te-la-cuelan button.trozo.es-trampa { background: #f9e4df; color: #6e2414; text-decoration: none; box-shadow: inset 0 -3px 0 #a8432a; }
+  .te-la-cuelan .respuesta .porqueno { font-family: var(--sans); }
+  .te-la-cuelan .pregunta-clave { font-style: italic; }
+  .te-la-cuelan .sin-js-inocentes ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+  .te-la-cuelan .fuentes-te-la-cuelan h2 { font-size: 1.1rem; }
+  .te-la-cuelan .fuentes-te-la-cuelan a { overflow-wrap: anywhere; }
+</style>
+
+<script>
+  // Convierte los trozos en botones. Sin JavaScript, la página funciona con «Ver la solución».
+  const pubs = Array.from(document.querySelectorAll<HTMLElement>('[data-publicacion]'));
+  const marcador = document.querySelector<HTMLElement>('[data-marcador]');
+  const progreso = document.querySelector<HTMLElement>('[data-progreso]');
+  const final = document.querySelector<HTMLElement>('[data-final]');
+  const aviso = document.querySelector<HTMLElement>('[data-aviso-js]');
+  const total = pubs.length;
+  const resueltas = new Map<HTMLElement, boolean>(); // true = a la primera
+  const fallos = new Map<HTMLElement, number>();
+
+  function mensaje(primera: number) {
+    if (primera === total) return '¡No te han colado ni una! Reto extra: monta tu propia «fábrica de anuncios tramposos».';
+    if (primera >= total * 0.7) return 'Muy buen ojo. Relee las que se te resistieron: ahí está lo más interesante.';
+    if (primera >= total * 0.4) return 'Buen trabajo. Algunas trampas se esconden entre frases muy normales; con práctica se ven antes.';
+    return 'Estas trampas están hechas para pasar desapercibidas: por eso funcionan. Lee las explicaciones y vuelve a intentarlo.';
+  }
+
+  function actualizar() {
+    if (!progreso || !final) return;
+    const n = resueltas.size;
+    const primera = Array.from(resueltas.values()).filter(Boolean).length;
+    if (n < total) {
+      progreso.textContent = `Llevas ${n} de ${total} publicaciones. Cuando las termines, aquí verás tu resultado.`;
+      final.textContent = '';
+    } else {
+      progreso.textContent = `Has terminado las ${total} publicaciones.`;
+      final.textContent = `Has pillado ${primera} de ${total} a la primera. ${mensaje(primera)}`;
+    }
+  }
+
+  function parrafo(texto: string, clase?: string) {
+    const p = document.createElement('p');
+    if (clase) p.className = clase;
+    p.textContent = texto;
+    return p;
+  }
+
+  function tocar(pub: HTMLElement, boton: HTMLButtonElement) {
+    if (resueltas.has(pub) || boton.getAttribute('aria-disabled') === 'true') return;
+    const caja = pub.querySelector<HTMLElement>('[data-respuesta]');
+    if (!caja) return;
+    if (boton.dataset.trampa === 'si') {
+      const aLaPrimera = !fallos.get(pub);
+      resueltas.set(pub, aLaPrimera);
+      boton.classList.add('es-trampa');
+      pub.querySelectorAll<HTMLButtonElement>('button.trozo').forEach((b) => b.setAttribute('aria-disabled', 'true'));
+      const explicacion = pub.querySelector<HTMLElement>('[data-explicacion]');
+      caja.className = 'respuesta acierto';
+      const titular = parrafo(aLaPrimera ? '✓ ¡Pillada a la primera! Esa es la trampa.' : '✓ ¡Ahora sí! Esa es la trampa.', 'respuesta-titular');
+      const resto = explicacion ? Array.from(explicacion.cloneNode(true).childNodes).filter((n) => !(n instanceof HTMLElement && n.textContent?.startsWith('La trampa:'))) : [];
+      caja.replaceChildren(titular, ...resto);
+      actualizar();
+    } else {
+      fallos.set(pub, (fallos.get(pub) ?? 0) + 1);
+      boton.classList.add('es-inocente');
+      boton.setAttribute('aria-disabled', 'true');
+      caja.className = 'respuesta fallo';
+      caja.replaceChildren(
+        parrafo('✗ Ese trozo no es la trampa.', 'respuesta-titular'),
+        parrafo(boton.dataset.porqueno ?? '', 'porqueno'),
+        parrafo('Sigue buscando: toca otro trozo.'),
+      );
+    }
+  }
+
+  function preparar() {
+    resueltas.clear();
+    fallos.clear();
+    for (const pub of pubs) {
+      const solucion = pub.querySelector<HTMLDetailsElement>('[data-solucion]');
+      const caja = pub.querySelector<HTMLElement>('[data-respuesta]');
+      if (solucion) solucion.hidden = true;
+      if (caja) { caja.className = 'respuesta'; caja.replaceChildren(); }
+      pub.querySelectorAll<HTMLElement>('[data-trozo]').forEach((el) => {
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'trozo';
+        boton.setAttribute('data-trozo', '');
+        if (el.dataset.trampa) boton.dataset.trampa = el.dataset.trampa;
+        if (el.dataset.porqueno) boton.dataset.porqueno = el.dataset.porqueno;
+        boton.textContent = el.textContent ?? '';
+        boton.addEventListener('click', () => tocar(pub, boton));
+        el.replaceWith(boton);
+      });
+    }
+    actualizar();
+  }
+
+  if (pubs.length && marcador) {
+    preparar();
+    marcador.hidden = false;
+    if (aviso) aviso.hidden = false;
+    document.querySelector('[data-reiniciar]')?.addEventListener('click', () => {
+      preparar();
+      const primero = pubs[0].querySelector<HTMLElement>('h2');
+      primero?.scrollIntoView({ block: 'start' });
+      primero?.focus();
+    });
+  }
+</script>

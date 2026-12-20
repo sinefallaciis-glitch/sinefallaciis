@@ -1,5 +1,6 @@
 ---
 // Página de una ficha (p. ej. /falacias/hombre-de-paja/)
+import { publicacionesTeLaCuelan, urlPublicacion } from '../../data/te-la-cuelan';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Comentario from '../../components/Comentario.astro';
@@ -43,6 +44,8 @@ const practica =
 const casoPractica = practica?.casos.find((c) => c.correcta === f.id);
 // Los sesgos tienen además un caso más sutil en la tanda 2 (/practica/sesgos/tanda-2/): se ofrece como segundo paso.
 const casoSutil = f.collection === 'sesgos' ? casosSesgosTanda2.find((c) => c.correcta === f.id) : undefined;
+// Y si hay una publicación de «¿Te la cuelan?» (/practica/te-la-cuelan/) con esta idea, se ofrece también.
+const publicacionRedes = publicacionesTeLaCuelan.find((p) => p.idea === `${f.collection}/${f.id}`);
 // Cuentos y falacias/sesgos se enlazan entre sí: el cuento dice qué idea trabaja (campo `ideas`)
 // y la ficha de esa idea ofrece el cuento a quien tenga peques en casa o en clase.
 const ideas = f.collection === 'cuentos' ? await ideasDeCuento(f) : [];
@@ -178,6 +181,12 @@ const datosEstructurados = [
           <p>
             ¿Te ha parecido fácil? <a href={`/practica/sesgos/tanda-2/#caso-${casoSutil.id}`}>Prueba uno más difícil</a>,
             en el que nadie dice la frase que delata el truco.
+          </p>
+        )}
+        {publicacionRedes && (
+          <p>
+            ¿Y en las redes? <a href={urlPublicacion(publicacionRedes.id)}>Busca la trampa en una publicación inventada</a>{' '}
+            de «¿Te la cuelan?».
           </p>
         )}
       </aside>
