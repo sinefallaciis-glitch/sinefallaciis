@@ -7,6 +7,7 @@ publico: [jovenes, adultos]
 fuentes:
   - "Mangel, M. y Samaniego, F. J. (1984). Abraham Wald's Work on Aircraft Survivability. Journal of the American Statistical Association, 79(386), 259-267."
   - "Jarry, J. (2020, 6 de octubre). Tips for Better Thinking: Surviving Is Only Half the Story. Office for Science and Society, Universidad McGill. https://www.mcgill.ca/oss/article/general-science/tips-better-thinking-surviving-only-half-story"
+  - "Casselman, B. (2016, junio). The Legend of Abraham Wald. Feature Column, American Mathematical Society. https://www.ams.org/samplings/feature-column/fc-2016-06"
 etiquetas: [pruebas, información, redes, dinero]
 orden: 2
 ---
@@ -90,7 +91,7 @@ reforzar los aviones donde los que volvían tenían más agujeros de bala, y Wal
 justo donde **no** los había: los aviones alcanzados en esas zonas eran los que no habían regresado.
 
 La idea es correcta, pero el relato está muy simplificado. El conocido dibujo de un avión lleno de puntos
-rojos es una ilustración moderna, no un documento de la época. Y, según revisaron Mangel y Samaniego
+rojos es una ilustración moderna, no un documento de la época. Y, según explican Mangel y Samaniego
 (1984), el trabajo real de Wald fue un análisis matemático bastante más técnico: métodos para estimar, a
 partir de los daños de los aviones que volvían, qué impactos tenían más probabilidad de derribar un
 avión. Sus informes no decían dónde había que poner el blindaje. La lección de fondo se mantiene; la

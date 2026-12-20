@@ -104,6 +104,9 @@ Usa subagentes independientes para que el trabajo no se corrija a sí mismo:
 - Adultos: rigor y fuentes; aplicación práctica.
 - Cada ficha termina con algo que hacer: preguntas, actividad o forma de responder.
 - Rellena siempre: `titulo`, `resumen` (≤25 palabras), `fecha`, `publico`, `etiquetas` y, si hay datos, `fuentes`.
+- **Toda página nueva de contenido** (ficha, juego, reto, práctica, actividad) lleva al pie el cuadro de comentarios
+  (`<Comentario titulo=… pagina=… />`, `src/components/Comentario.astro`), para que cualquiera pueda preguntar o
+  discutir un ejemplo (decisión de Miguel del 20-12-2026). Las fichas ya lo llevan solas.
 - Enlaza al menos 2 fichas relacionadas con enlaces internos (`[hombre de paja](/falacias/hombre-de-paja/)`).
 - Nombre del archivo: minúsculas, sin tildes, con guiones (`pendiente-resbaladiza.md`).
 

@@ -2,6 +2,7 @@
 // Ejercicio «¿Qué sesgo es?», tanda 1 (/practica/sesgos/): un caso por sesgo, con 3 opciones cada uno.
 // La tanda 2, más sutil, está en ./tanda-2.astro (/practica/sesgos/tanda-2/).
 // Los casos están en src/data/practica-sesgos.ts; el ejercicio es el mismo componente que «¿Qué falacia es?».
+import Comentario from '../../../components/Comentario.astro';
 import Base from '../../../layouts/Base.astro';
 import Ejercicio from '../../../components/Ejercicio.astro';
 import { casosSesgos, casosSesgosTanda2 } from '../../../data/practica-sesgos';
@@ -52,6 +53,7 @@ const total = casosSesgos.length;
     <h2>¿Quieres más?</h2>
     <ul>
       <li>Todos los <a href="/sesgos/">sesgos cognitivos</a>, con sus experimentos y cómo protegerse, o en una hoja: la <a href="/sesgos/chuleta/">chuleta de sesgos</a>.</li>
+      <li>Trampas escondidas en anuncios, comentarios y mensajes inventados: <a href="/practica/te-la-cuelan/">¿Te la cuelan?</a></li>
       <li>Un caso nuevo cada día, mezclando falacias y sesgos: el <a href="/reto/">Reto del día</a>.</li>
       <li>Para practicar las trampas al discutir: <a href="/practica/">¿Qué falacia es?</a></li>
       <li>Reto: durante una semana, apunta cada vez que pilles un sesgo (tuyo o en un anuncio). ¿Cuál sale más?</li>
@@ -60,5 +62,6 @@ const total = casosSesgos.length;
       <strong>En clase o en casa:</strong> leed un caso en voz alta, votad a mano alzada antes de pulsar y, después,
       pensad juntos qué podría haber hecho la persona del caso para no caer.
     </p>
+    <Comentario titulo="¿Qué sesgo es?" pagina="/practica/sesgos/" />
   </div>
 </Base>
