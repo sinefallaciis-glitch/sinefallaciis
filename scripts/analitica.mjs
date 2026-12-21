@@ -51,6 +51,36 @@ const [porDia, paginas, procedencia, paises, dispositivos] = await Promise.all([
   consulta('deviceType', 10),
 ]);
 
+// Muestreo: Cloudflare no guarda todas las visitas cuando hay pocas o muchas; guarda una de cada N y multiplica.
+// Si cada día sale exactamente 10, probablemente es 1 visita registrada × 10. Lo pedimos aparte y, si la API no
+// lo admite, seguimos sin él (no debe romper la descarga diaria).
+let muestreo = null;
+try {
+  const query = `query ($cuenta: string!, $desde: Date!, $hasta: Date!) {
+    viewer { accounts(filter: { accountTag: $cuenta }) {
+      rumPageloadEventsAdaptiveGroups(filter: { date_geq: $desde, date_leq: $hasta, bot: 0 }, limit: 100) {
+        count avg { sampleInterval } dimensions { date }
+      }
+    } }
+  }`;
+  const r = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, variables: { cuenta: CUENTA, desde: DESDE, hasta: HASTA } }),
+  });
+  const j = await r.json();
+  if (j.errors?.length) throw new Error(JSON.stringify(j.errors));
+  const filas = j.data?.viewer?.accounts?.[0]?.rumPageloadEventsAdaptiveGroups || [];
+  const intervalos = filas.map((f) => f.avg?.sampleInterval).filter((x) => typeof x === 'number');
+  const registradas = filas.reduce((t, f) => t + (f.avg?.sampleInterval ? f.count / f.avg.sampleInterval : 0), 0);
+  muestreo = {
+    intervaloMedio: intervalos.length ? Math.round((intervalos.reduce((a, b) => a + b, 0) / intervalos.length) * 10) / 10 : null,
+    cargasRegistradas30d: Math.round(registradas),
+  };
+} catch (e) {
+  console.warn('No se pudo leer el muestreo (se sigue sin él):', e.message);
+}
+
 porDia.sort((a, b) => a.date.localeCompare(b.date));
 const total = (xs, k) => xs.reduce((t, x) => t + (x[k] || 0), 0);
 const ultimos = (n) => porDia.filter((d) => d.date >= dia(n));
@@ -67,6 +97,7 @@ const resumen = {
   procedencia,
   paises,
   dispositivos,
+  muestreo,
 };
 resumen.paginasPorVisita30d = resumen.visitas30d ? Math.round((resumen.paginasVistas30d / resumen.visitas30d) * 100) / 100 : null;
 

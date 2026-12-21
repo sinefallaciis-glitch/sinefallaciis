@@ -171,7 +171,9 @@ if (fs.existsSync(DIST)) {
       if (!existe(m[1])) tecnico.enlacesRotos.push(`${pagina} → ${m[1]}`);
     }
     tecnico.imagenesSinAlt += [...html.matchAll(/<img(?![^>]*\balt=)[^>]*>/g)].length;
-    if (!/<meta name="description" content="[^"]{20,}"/.test(html) && !pagina.includes('404')) tecnico.sinDescripcion.push(pagina);
+    // Las páginas con noindex (p. ej. el marco de cada juego, /juegos/*/juego.html) no salen en buscadores: no necesitan descripción.
+    const noIndexar = /<meta name="robots" content="[^"]*noindex/.test(html);
+    if (!/<meta name="description" content="[^"]{20,}"/.test(html) && !pagina.includes('404') && !noIndexar) tecnico.sinDescripcion.push(pagina);
   }
 }
 
@@ -375,6 +377,7 @@ if (fs.existsSync(VISITAS)) {
     visitas30d: v.visitas30d,
     paginasPorVisita30d: v.paginasPorVisita30d,
     top5: (v.paginasMasVistas || []).slice(0, 5).map((p) => `${p.requestPath} (${p.paginasVistas})`),
+    muestreo: v.muestreo ?? null,
   };
   const a = kpis.audiencia;
   console.log(`
@@ -386,7 +389,10 @@ if (fs.existsSync(VISITAS)) {
 | Páginas por visita (30 d) | ${a.paginasPorVisita30d ?? '—'} ${ok((a.paginasPorVisita30d ?? 0) >= 2)} | ≥2 |
 
 Páginas más vistas: ${a.top5.join(' · ') || '—'}
-Procedencia: ${(v.procedencia || []).slice(0, 5).map((r) => `${r.refererHost || 'directo'} (${r.visitas})`).join(' · ') || '—'}`);
+Procedencia: ${(v.procedencia || []).slice(0, 5).map((r) => `${r.refererHost || 'directo'} (${r.visitas})`).join(' · ') || '—'}
+${a.muestreo?.intervaloMedio > 1
+    ? `⚠️ Cifras estimadas por muestreo: Cloudflare registró ${a.muestreo.cargasRegistradas30d} cargas en 30 días y multiplica cada una por ~${a.muestreo.intervaloMedio}. Con tan pocas, las cifras son muy poco fiables.`
+    : a.muestreo ? 'Sin muestreo: cifras reales.' : 'Muestreo: sin dato (aparece tras la próxima descarga diaria).'}`);
 } else {
   console.log('\n## Audiencia\nSin datos todavía (data/visitas.json no existe: falta activar la acción «Analítica diaria» en GitHub).');
 }

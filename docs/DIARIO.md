@@ -2,6 +2,44 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-21 (lunes) · Cuento «El canguro Simón y los pañuelos de colores», muestreo de la audiencia y páginas de los juegos
+
+**Hecho**
+- **Pieza nueva: cuento «El canguro Simón y los pañuelos de colores»** (/cuentos/el-canguro-simon-y-los-panuelos/;
+  4-8 años y docentes; 522 palabras, 12,9 pantallas). Cuento de la semana, sobre el **sesgo de grupo**: la seño
+  sortea pañuelos amarillos y verdes; Simón llama «chulísimo» al pez de los suyos y «normalito» al de Rocío (con
+  veinte burbujas). Se vuelve a sortear y ese mismo pez le parece «superchulísimo». Al final mira los peces sin
+  pañuelos (y descubre que el «pez» que alabó era un pulpo). Con «Para hablar después», caja para adultos
+  (grupo mínimo de Tajfel; Dunham, Baron y Carey 2011 con niños de unos cinco años), actividad «los dibujos sin
+  pañuelo» y su apartado 18 en la guía didáctica de cuentos. **Ideas clave con puerta: peques 9/10 → 10/10; total
+  32/32.**
+  Rigor (con búsqueda web): VISTO BUENO (las tres referencias correctas; se precisa que los chicos de Tajfel tenían
+  14 y 15 años). Lector escéptico: apto con cambios (la seño ya no pone a un solo niño a juzgar a los demás; «metió
+  la pata» se leía como «se equivocó»; solo el canguro tiene bolsillo; el pulpo de Mateo no queda como burla;
+  «Tú sabrás» sonaba cortante; la actividad dejaba dibujos sin comentario y el segundo sorteo no se veía).
+  Pedagógico y lectura en voz alta: apto con 10 retoques (la «foto del mural» no explicaba el segundo paseo; «se
+  me ha olvidado»; la guía contaba cosas que el cuento ya no decía). QA: compila, 0 enlaces rotos, sin errores en
+  la consola, revisado en móvil.
+- **Ajuste por longitud:** «Sesgo de grupo» pasaba a 16,1 pantallas (máx. 16) al sumar el cuento enlazado; se quita
+  el ejemplo del audio del grupo de la familia, que repetía lo que ya dice «Mira la prueba, no al mensajero».
+- **Mejora (medida de audiencia, prioridad 2 de la semana):** las visitas salen siempre en múltiplos exactos de 10.
+  Lo más probable no son robots, sino **muestreo**: con tan pocas visitas, Cloudflare guarda una de cada ~10 y la
+  multiplica. La descarga diaria pide ahora también el intervalo de muestreo (si la API no lo da, sigue sin él) y
+  `npm run kpis` avisa de cuántas cargas se registraron de verdad. Se sabrá tras la descarga de mañana.
+- **Arreglo pequeño:** el KPI «Páginas sin meta descripción» marcaba 2 desde los juegos: eran los marcos
+  `/juegos/*/juego.html`, que no salen en buscadores (noindex). El KPI ya no los cuenta: 2 → 0.
+- Sin *issues* de lectores abiertas. PR #54 (cuenta de X) sigue abierta sin comentarios nuevos: no se ha tocado.
+  Las PR #66 y #67 (juegos) ya están publicadas.
+
+**KPIs antes → después**
+- Fichas 73 → 74 · cuentos 17 → 18 · ideas clave con puerta 31/32 → 32/32 ✅ · páginas sin descripción 2 → 0 ✅ ·
+  enlaces rotos 0 · huérfanas 0 · demasiado largas en el móvil 0 ✅ · Lighthouse (muestra habitual) 100 en
+  listados y 100/100/96/100 en fichas (el 96, como siempre, por el antirrobots de Cloudflare bloqueado aquí).
+- Audiencia: 10 visitas en 7 días, 50 en 30 (probablemente 1 carga registrada por día × 10).
+
+**Siguiente**: comprobar mañana el muestreo en `data/visitas.json`; material imprimible de clase (O1-KR3: baraja de
+sesgos u hoja del «mapa de flechas»); segunda tanda de «¿Te la cuelan?».
+
 ## 2026-12-20 (domingo, encargo aparte de Miguel) · Sección «Juegos»: «La Bruma» (3D) y «El Trilero»
 
 **Hecho** (rama `revision-2026-12-20-juegos`, PR aparte de la revisión diaria; si las dos se aprueban, esta entrada

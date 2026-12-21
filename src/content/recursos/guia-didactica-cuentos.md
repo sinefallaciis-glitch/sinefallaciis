@@ -1,6 +1,6 @@
 ---
-titulo: "Guía didáctica: diecisiete cuentos para pensar"
-resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los diecisiete cuentos de la web con peques de 4 a 8 años.
+titulo: "Guía didáctica: dieciocho cuentos para pensar"
+resumen: Preguntas, paradas y actividades sencillas para leer en clase o en casa los dieciocho cuentos de la web con peques de 4 a 8 años.
 fecha: 2026-11-29
 publico: [educadores]
 formato: guía imprimible
@@ -11,11 +11,11 @@ fuentes:
   - "Raghubir, P. y Krishna, A. (1999). Vital Dimensions in Volume Perception: Can the Eye Fool the Stomach? Journal of Marketing Research, 36(3), 313-326."
 ---
 
-Esta guía sirve para leer los diecisiete cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
+Esta guía sirve para leer los dieciocho cuentos de la web con niñas y niños de **4 a 8 años**, en el aula o en
 casa. Cada cuento trabaja una sola idea: buscar pistas, probar, preguntar a más gente, ir a la [fuente](/glosario/#fuente),
 contar en vez de repetir, preguntar a quien sabe de verdad del tema, dar razones en vez de pedir solo
 con pena, comprobar qué nos dijeron de verdad antes de enfadarnos, buscar más opciones cuando parece que
-solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente, contestar a lo que el otro pidió de verdad, no a una versión agrandada, mirar la idea y no quién la dice, mirar paso a paso si una cadena de consecuencias pasaría de verdad, pensar si un consejo es bueno aunque quien lo da tampoco lo cumpla, preguntarse qué falta cuando solo vemos lo que ha quedado, o recordar que un dado no lleva la cuenta de las tiradas.
+solo hay dos, contarlo todo, también lo que no encaja con lo que ya creemos, enseñar por qué lo decimos cuando decimos algo sorprendente, contestar a lo que el otro pidió de verdad, no a una versión agrandada, mirar la idea y no quién la dice, mirar paso a paso si una cadena de consecuencias pasaría de verdad, pensar si un consejo es bueno aunque quien lo da tampoco lo cumpla, preguntarse qué falta cuando solo vemos lo que ha quedado, recordar que un dado no lleva la cuenta de las tiradas o mirar un dibujo y no el pañuelo de quien lo ha hecho.
 
 **Cómo usarla.** Leed en voz alta, sin prisa. Parad donde se indica y preguntad «¿qué crees que pasará?».
 Escuchad todas las respuestas, también las raras, y **no deis la solución**: el cuento la enseña solo. No hace
@@ -46,6 +46,7 @@ otro.
 | [El koala Nico y los rotuladores](/cuentos/el-koala-nico-y-los-rotuladores/)<br><a href="#15-el-koala-nico-y-los-rotuladores" aria-label="Ver guía de «El koala Nico y los rotuladores»">Ver guía ↓</a> | Que quien da un consejo tampoco lo cumpla no hace malo el consejo | ¿El consejo es bueno? | 20-25 min (y la prueba, al día siguiente) |
 | [El conejo Lalo y la caja del abuelo](/cuentos/el-conejo-lalo-y-la-caja-del-abuelo/)<br><a href="#16-el-conejo-lalo-y-la-caja-del-abuelo" aria-label="Ver guía de «El conejo Lalo y la caja del abuelo»">Ver guía ↓</a> | Si solo miramos lo que ha quedado, no vemos lo que se perdió por el camino | ¿Y los que faltan? | 20-25 min |
 | [La marmota Bárbara y el seis que no llegaba](/cuentos/la-marmota-barbara-y-el-seis/)<br><a href="#17-la-marmota-bárbara-y-el-seis-que-no-llegaba" aria-label="Ver guía de «La marmota Bárbara y el seis que no llegaba»">Ver guía ↓</a> | En el azar, lo que salió antes no cambia lo que saldrá ahora: el dado no lleva la cuenta | ¿El dado se acuerda? | 20-25 min |
+| [El canguro Simón y los pañuelos de colores](/cuentos/el-canguro-simon-y-los-panuelos/)<br><a href="#18-el-canguro-simón-y-los-pañuelos-de-colores" aria-label="Ver guía de «El canguro Simón y los pañuelos de colores»">Ver guía ↓</a> | Lo que hace alguien de nuestro equipo no es mejor por ser de nuestro equipo: hay que mirarlo | ¿Qué ha cambiado: la cosa o el pañuelo? | 20-25 min |
 
 Debajo, cada cuento tiene su apartado: preguntas para antes, durante y después, y una actividad. Pulsa en su
 título para abrirlo. En la tabla, el título lleva al cuento y «Ver guía», directo a su apartado. Al
@@ -606,6 +607,44 @@ Es un juego para mirar: nadie gana ni pierde nada, y celebramos lo que sale, no 
 
 </details>
 
+<details class="guia-cuento" id="18-el-canguro-simón-y-los-pañuelos-de-colores">
+<summary><h2>18. El canguro Simón y los pañuelos de colores</h2></summary>
+
+**La idea, para el adulto:** la seño Alba hace equipos sacando pañuelos de una caja sin mirar. Al canguro Simón
+le toca amarillo y a su amiga, la gacela Rocío, verde. Simón decide que «los amarillos somos los mejores» y, al
+mirar los peces del mural, dice «¡chulísimo!» al de Mateo, que es de los amarillos, y «normalito» a los de los
+verdes, también al de Rocío, que tiene veinte burbujas. Para el patio se vuelve a sortear: ahora a Rocío le toca
+amarillo, y Simón dice que el pez de Rocío, el mismo de antes, es «superchulísimo». Al darse cuenta, mira su
+propio pez (ahora él lleva pañuelo verde) y ve que sigue igual. Al final pide mirar los peces sin pañuelos, se
+fija en lo que tiene cada uno y descubre que el «pez» de Mateo, el que le pareció chulísimo, es un pulpo. El cuento no dice que hacer equipos esté mal: muestra que el color del pañuelo no dice nada del dibujo.
+
+**Antes de leer:** «Si jugáis por equipos, ¿los de tu equipo dibujan mejor que los del otro? ¿Cómo lo sabrías?».
+
+**Durante:**
+- Cuando Simón dice «Los amarillos somos los mejores»: «¿Por qué cree eso? ¿Cómo eligieron los pañuelos?».
+- Cuando Simón dice que el pez de Rocío es «normalito»: «¿Tú qué ves en ese pez?».
+- Cuando la seño vuelve a sortear: «¿Qué creéis que dirá ahora Simón del pez de Rocío?».
+
+**Después:**
+1. ¿Qué cambió entre el primer paseo y el segundo: el pez de Rocío o su pañuelo?
+2. ¿Por qué se quitó Simón el pañuelo para el último paseo?
+3. Sin pañuelos, ¿en qué se fijaba Simón para decir si un pez le gustaba?
+
+**Actividad: los dibujos sin pañuelo.** Haced dos equipos al azar con papelitos de dos colores dentro de una
+bolsa. Cada peque dibuja algo sencillo (un pez, una casa, un monstruo simpático). Colgad los dibujos sin
+nombre ni color, y que cada uno diga una cosa concreta que le guste de los dos dibujos que le diga el adulto (repartidlos para
+que todos reciban algún comentario): «las rayas», «la puerta redonda». Luego preguntad: «¿Sabías de qué equipo era? ¿Te ha hecho
+falta saberlo?». Otro día, volved a sortear los colores, poned junto a cada dibujo un papelito del color nuevo de su autor
+y preguntad: «¿Ha cambiado algún dibujo?».
+
+No es un concurso: nadie gana ni pierde, y nadie tiene que decir qué dibujo le gusta menos.
+
+- **4-5 años:** basta con sortear los colores dos veces y preguntar «¿el dibujo ha cambiado?».
+- **7-8 años:** que piensen en otros «pañuelos» (la clase, el equipo de fútbol, el bloque de pisos) y en si
+  alguna vez algo les ha parecido mejor solo por ser «de los suyos».
+
+</details>
+
 ## Un hábito para el aula: «¿y cómo lo sabemos?»
 
 La pregunta de la topo Mía sirve para todo el curso. Escribidla en un cartel. Cuando alguien diga «todo el
@@ -631,6 +670,7 @@ Fijaos en señales como estas:
 - Ante un «¡pues anda que tú!», se preguntan si el consejo era bueno.
 - Ante un «antes todo duraba más», preguntan por los que no llegaron hasta hoy.
 - Ante un «ya me toca» en un juego de dados, preguntan si el dado se acuerda.
+- Ante un «los de mi equipo lo hacen mejor», miran la cosa y no el pañuelo.
 
 Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestre, mirad cómo han cambiado.
 
@@ -646,6 +686,7 @@ Apuntad de vez en cuando una frase real que hayáis oído. Al final del trimestr
 - [Tu quoque](/falacias/tu-quoque/): el «¡pues anda que tú!» de Nico, en versión adulta.
 - [Sesgo del superviviente](/sesgos/sesgo-del-superviviente/): la caja del abuelo de Lalo, en versión adulta.
 - [Falacia del jugador](/falacias/falacia-del-jugador/): el «ya toca» de Bárbara, en versión adulta.
+- [Sesgo de grupo](/sesgos/sesgo-de-grupo/): los pañuelos de Simón, en versión adulta.
 - [Apelación a la emoción](/falacias/apelacion-a-la-emocion/): la pena de Lupe y Teo, y la de muchos anuncios.
 - [Falso dilema](/falacias/falso-dilema/): el «o lo mío, o no juego» de Carola y Tomás, en versión adulta.
 - [Carga de la prueba](/falacias/carga-de-la-prueba/): el «demuéstrame tú que no» de Gil, en versión adulta.

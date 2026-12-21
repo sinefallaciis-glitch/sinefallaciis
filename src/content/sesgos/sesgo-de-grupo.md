@@ -54,11 +54,6 @@ En el trabajo, dos equipos proponen soluciones a un mismo problema. Se acepta la
 mirarla mucho y se buscan pegas a la del otro. Lo que debería decidir es qué propuesta funciona, no de
 qué equipo viene.
 
-> «Ese audio lo ha mandado alguien del grupo de la familia, así que será verdad.»
-
-Que un mensaje llegue de alguien cercano no lo hace cierto. Esa persona puede haberlo reenviado sin
-comprobarlo.
-
 ### Lo que dicen los experimentos
 
 - **Cuadros y puntos.** Hacia 1970, el psicólogo Henri Tajfel y su equipo hicieron
