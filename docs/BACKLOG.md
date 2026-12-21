@@ -51,7 +51,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuentos largos para 4 años: «La morsa que nunca vino» (~1.080 palabras) y «Los dos tarros» (~940) superan las 600 de la guía de estilo; valorar versión más corta o partir la lectura en dos.
 - Añadir cada falacia nueva a la ruta que toque en `src/pages/empieza.astro` (las rutas se eligen a mano). Las rutas ya tienen 6 paradas: a partir de ahora, sustituir en vez de añadir.
 - Guía didáctica de cuentos: al publicar cada cuento nuevo, añadir su sección (ya están los dieciocho).
-- Cuento «El canguro Simón» (21-12): si gusta, hoja imprimible de la actividad «los dibujos sin pañuelo». La ficha «Sesgo de grupo» está en ~15,9 de 16 pantallas: no alargarla.
+- Cuento «El canguro Simón» (21-12): si gusta, hoja imprimible de la actividad «los dibujos sin pañuelo». La ficha «Sesgo de grupo» está en 15,7 de 16 pantallas: no alargarla.
 - Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, grupo de comparación) cuando tenga sitio (ver P1). «A ciegas» y «placebo», hechos el 06-12: vigilar que «a ciegas» en sentido figurado no active el recuadro.
