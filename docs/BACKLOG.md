@@ -22,12 +22,12 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Historia de elige tu camino** (9-12): las decisiones del lector muestran el sesgo de confirmación.
   - **Escape room de la lógica** (9-12 y clase): una cadena de acertijos que abre un «candado».
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
-  `npm run kpis`): peques → sesgo de grupo (cuento de la semana del 21-12); 9-12 completo desde el 19-12 («El rumor del patio») y
-  adolescentes completo desde el 20-12 («¿Te la cuelan?»). Revisar la lista cada mes.
-- **Arreglar la medida de audiencia** (O2-KR3): hoy parece contar robots (10 visitas/día exactas, solo portada).
+  `npm run kpis`): **32/32 desde el 21-12** (peques completo con «El canguro Simón y los pañuelos de colores»).
+  Revisar la lista cada mes (¿faltan ideas importantes para alguna edad?).
+- **Arreglar la medida de audiencia** (O2-KR3): el 21-12 se vio que las cifras son siempre múltiplos de 10, probablemente por muestreo (1 carga registrada × 10), no robots. Desde el 22-12 `data/visitas.json` trae `muestreo`: comprobarlo. Si se confirma, hay muy pocas visitas reales: la prioridad es darse a conocer (X, docentes), no medir mejor.
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales (hay 26; «Conclusión irrelevante» hecha el 15-12): afirmar el consecuente si se quiere aparte, pista falsa (*red herring*) aparte de la conclusión irrelevante. /falacias/ cabe en 10 pantallas con ~4 más. **La chuleta de falacias impresa ya tiene 26, su máximo en 1 hoja**: antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.
-- Cuentos: como mucho uno por semana (regla del 05-12). El de la semana del 14-12 ya está (falacia del jugador). Siguiente, desde el 21-12: **sesgo de grupo** (idea clave de peques sin puerta; ver arriba). Otras ideas sin cuento con sentido para peques: sesgo retrospectivo «¡ya lo sabía!»; efecto halo se parece mucho a «El ruiseñor Tino»). Al escribirlo, rellenar su campo `ideas`.
+- Cuentos: como mucho uno por semana (regla del 05-12). El de la semana del 21-12 ya está (sesgo de grupo, «El canguro Simón»). Siguiente, desde el 28-12. Otras ideas sin cuento con sentido para peques: sesgo retrospectivo «¡ya lo sabía!»; efecto halo se parece mucho a «El ruiseñor Tino»). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
 - **Baraja de falacias** (15-12, 12 cartas): si gusta, segunda baraja con las otras falacias y una de sesgos (reverso
@@ -50,9 +50,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Guía didáctica de 9-12 (08-12, ocho sesiones): al publicar una historia nueva, añadir su apartado; valorar un apartado para las fichas de falacias más usadas en clase y otro para «Sesgo de confirmación», «Pregunta compleja» y «Carga de la prueba». Si algún docente lo pide, versión imprimible de las tarjetas A/B/C y de la plantilla de los aviones.
 - Cuentos largos para 4 años: «La morsa que nunca vino» (~1.080 palabras) y «Los dos tarros» (~940) superan las 600 de la guía de estilo; valorar versión más corta o partir la lectura en dos.
 - Añadir cada falacia nueva a la ruta que toque en `src/pages/empieza.astro` (las rutas se eligen a mano). Las rutas ya tienen 6 paradas: a partir de ahora, sustituir en vez de añadir.
-- Guía didáctica de cuentos: al publicar cada cuento nuevo, añadir su sección (ya están los diecisiete).
+- Guía didáctica de cuentos: al publicar cada cuento nuevo, añadir su sección (ya están los dieciocho).
+- Cuento «El canguro Simón» (21-12): si gusta, hoja imprimible de la actividad «los dibujos sin pañuelo». La ficha «Sesgo de grupo» está en 15,7 de 16 pantallas: no alargarla.
 - Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
-- Revisar el KPI de audiencia: hoy parece contar robots (10 visitas/día exactas, EE. UU., solo portada).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, grupo de comparación) cuando tenga sitio (ver P1). «A ciegas» y «placebo», hechos el 06-12: vigilar que «a ciegas» en sentido figurado no active el recuadro.
 - Más sesgos (hay 13; «Efecto de verdad ilusoria» hecho el 18-12): exceso de confianza, efecto de mera exposición (ojo: se parece a la verdad ilusoria; distinguir bien gustar de creer).
