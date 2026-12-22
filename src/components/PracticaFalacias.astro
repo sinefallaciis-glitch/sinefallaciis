@@ -24,7 +24,7 @@ const descripcion =
     : `Tanda ${tanda} del ejercicio «¿Qué falacia es?»: casos ${inicio} a ${fin}, con trampas menos conocidas. Elige qué falacia esconde cada uno y mira la explicación.`;
 ---
 
-<Base titulo={titulo} descripcion={descripcion}>
+<Base titulo={titulo} descripcion={descripcion} material={{ tipo: 'ejercicio', publico: ['mayores', 'jovenes', 'adultos'] }}>
   <div class="practica">
     <p class="antetitulo"><a href="/falacias/">Falacias</a> · Práctica{tanda > 1 && ` · Tanda ${tanda}`}</p>
     <h1>{titulo}</h1>

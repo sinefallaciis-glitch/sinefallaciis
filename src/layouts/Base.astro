@@ -9,9 +9,12 @@ interface Props {
   titulo?: string;
   descripcion?: string;
   datosEstructurados?: Record<string, unknown>[]; // datos para buscadores (schema.org), p. ej. los de una ficha
+  // Páginas de práctica, juegos y hojas (no son fichas): se declaran a los buscadores como material educativo
+  // (LearningResource). tipo: «ejercicio», «juego»…; publico: claves de público (ninos, mayores, jovenes, adultos).
+  material?: { tipo: string; publico: string[] };
 }
 
-const { titulo, descripcion = 'Herramientas para pensar mejor: falacias, sesgos, historias, libros y cuentos sobre pensamiento crítico.', datosEstructurados = [] } = Astro.props;
+const { titulo, descripcion = 'Herramientas para pensar mejor: falacias, sesgos, historias, libros y cuentos sobre pensamiento crítico.', datosEstructurados = [], material } = Astro.props;
 const tituloCompleto = titulo ? `${titulo} · Sine Fallaciis` : 'Sine Fallaciis · Pensamiento crítico';
 const ruta = Astro.url.pathname;
 // Imagen para compartir en redes: la de la ficha (public/og/<sección>/<ficha>.png) si existe,
@@ -44,7 +47,26 @@ const datosSitio = ruta === '/'
       },
     }]
   : [];
-const jsonLd = esError ? [] : [...datosSitio, ...datosEstructurados];
+// Material educativo (22-12-2026): ejercicios, juegos y hojas para imprimir, para que salgan en búsquedas de
+// material de aula (los recursos-ficha ya lo declaran en [ficha].astro, con los mismos niveles).
+const nivelesEducativos: Record<string, string> = { ninos: 'Educación Infantil y primeros cursos de Primaria', mayores: 'Educación Primaria (9-12 años)', jovenes: 'Educación Secundaria', adultos: 'Adultos' };
+const datosMaterial = material && titulo
+  ? [{
+      '@context': 'https://schema.org',
+      '@type': 'LearningResource',
+      name: titulo,
+      description: descripcion,
+      url: new URL(ruta, Astro.site).href,
+      inLanguage: 'es-ES',
+      learningResourceType: material.tipo,
+      educationalUse: 'actividad de aula',
+      educationalLevel: material.publico.filter((p) => p in nivelesEducativos).map((p) => nivelesEducativos[p]),
+      isAccessibleForFree: true,
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      publisher: { '@type': 'Organization', name: 'Sine Fallaciis', url: new URL('/', Astro.site).href },
+    }]
+  : [];
+const jsonLd = esError ? [] : [...datosSitio, ...datosMaterial, ...datosEstructurados];
 ---
 
 <!doctype html>

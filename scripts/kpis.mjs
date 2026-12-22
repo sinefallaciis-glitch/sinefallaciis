@@ -154,7 +154,7 @@ const fechas = fichas.map((f) => new Date(f.datos.fecha)).filter((d) => !isNaN(d
 const ultima = fechas.length ? new Date(Math.max(...fechas)) : null;
 
 // ---------- técnico (web generada) ----------
-let tecnico = { paginas: 0, enlacesRotos: [], imagenesSinAlt: 0, sinDescripcion: [] };
+let tecnico = { paginas: 0, enlacesRotos: [], imagenesSinAlt: 0, sinDescripcion: [], fueraDelMapa: [] };
 if (fs.existsSync(DIST)) {
   const htmls = listar(DIST, '.html');
   const existe = (href) => {
@@ -174,6 +174,17 @@ if (fs.existsSync(DIST)) {
     // Las páginas con noindex (p. ej. el marco de cada juego, /juegos/*/juego.html) no salen en buscadores: no necesitan descripción.
     const noIndexar = /<meta name="robots" content="[^"]*noindex/.test(html);
     if (!/<meta name="description" content="[^"]{20,}"/.test(html) && !pagina.includes('404') && !noIndexar) tecnico.sinDescripcion.push(pagina);
+  }
+  // Páginas fuera del mapa del sitio (22-12-2026): toda página pública (index.html, sin noindex ni 404) debe estar
+  // en /sitemap.xml para que los buscadores la encuentren. Se añadió al ver que faltaban las tandas de práctica.
+  const mapa = path.join(DIST, 'sitemap.xml');
+  if (fs.existsSync(mapa)) {
+    const enMapa = new Set([...leer(mapa).matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1]));
+    for (const h of htmls.filter((h) => h.endsWith('index.html'))) {
+      const pagina = '/' + path.relative(DIST, h).replace(/index\.html$/, '');
+      if (pagina.includes('404') || /<meta name="robots" content="[^"]*noindex/.test(leer(h))) continue;
+      if (!enMapa.has(pagina)) tecnico.fueraDelMapa.push(pagina);
+    }
   }
 }
 
@@ -304,6 +315,7 @@ const kpis = {
     detalleEnlacesRotos: tecnico.enlacesRotos.slice(0, 20),
     imagenesSinAlt: tecnico.imagenesSinAlt,
     paginasSinDescripcion: tecnico.sinDescripcion,
+    paginasFueraDelMapa: tecnico.fueraDelMapa,
     // Fichas sin imagen propia para compartir (public/og/<sección>/<ficha>.png): se arregla con `npm run og`
     fichasSinImagenOg: fichas.filter((f) => !fs.existsSync(path.join(RAIZ, 'public/og', `${f.id}.png`))).map((f) => f.id),
   },
@@ -370,7 +382,8 @@ ${pantallas?.largas.length ? 'Demasiado largas en el móvil: ' + pantallas.larga
 | Imágenes sin texto alternativo | ${t.imagenesSinAlt} ${ok(t.imagenesSinAlt === 0)} | 0 |
 | Páginas sin meta descripción | ${t.paginasSinDescripcion.length} ${ok(t.paginasSinDescripcion.length === 0)} | 0 |
 | Fichas sin imagen para compartir | ${t.fichasSinImagenOg.length} ${ok(t.fichasSinImagenOg.length === 0)} | 0 |
-${t.fichasSinImagenOg.length ? '\nSin imagen para compartir (ejecuta `npm run og`): ' + t.fichasSinImagenOg.join(', ') + '\n' : ''}${t.detalleEnlacesRotos.length ? '\nEnlaces rotos:\n' + t.detalleEnlacesRotos.map((e) => '- ' + e).join('\n') : ''}
+| Páginas fuera del mapa del sitio (sitemap.xml) | ${t.paginasFueraDelMapa.length} ${ok(t.paginasFueraDelMapa.length === 0)} | 0 |
+${t.paginasFueraDelMapa.length ? '\nFuera del mapa del sitio: ' + t.paginasFueraDelMapa.join(', ') + '\n' : ''}${t.fichasSinImagenOg.length ? '\nSin imagen para compartir (ejecuta `npm run og`): ' + t.fichasSinImagenOg.join(', ') + '\n' : ''}${t.detalleEnlacesRotos.length ? '\nEnlaces rotos:\n' + t.detalleEnlacesRotos.map((e) => '- ' + e).join('\n') : ''}
 ${t.paginas === 0 ? '\n⚠️ No hay carpeta dist/: ejecuta `npm run build` antes.' : ''}`);
 
 // ---------- audiencia (si la acción de GitHub ha descargado los datos) ----------
