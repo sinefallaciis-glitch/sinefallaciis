@@ -135,6 +135,9 @@ podrían demostrar que te equivocas.
 Ahora piensa en algo de lo que estés muy seguro. ¿Qué tendrías que ver para cambiar de opinión? ¿Lo has
 buscado alguna vez?
 
+¿Lo quieres probar jugando? En el libro-juego [Elige tu camino: el poto mustio](/recursos/elige-tu-camino-el-poto-mustio/)
+tú decides qué pistas buscar.
+
 **Relacionadas:** la historia de [Hans, el caballo que sabía contar](/historias/el-caballo-hans/) muestra
 cómo un investigador lo esquivó diseñando pruebas que podían salir mal. En cambio,
 [el hombre de Piltdown](/historias/el-hombre-de-piltdown/) muestra lo que pasa cuando una pieza encaja tan

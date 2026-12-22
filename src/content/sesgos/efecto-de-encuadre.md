@@ -124,10 +124,10 @@ El problema no es que haya un marco. Es **no darse cuenta de que lo hay** y deci
 2. ¿Qué dato no te están contando?
 3. ¿Quién eligió esa forma de decirlo y qué gana con ella?
 
-**Experimento en clase o en casa** (mejor con gente que aún no haya leído esta ficha): preparad dos tarjetas sobre un mismo bocadillo inventado. Una dice
-«80 % sin grasa»; la otra, «20 % de grasa». Dad una tarjeta distinta a cada mitad del grupo, sin que se vean.
-Pedid que puntúen del 1 al 10 lo apetecible que les parece. ¿Salen notas distintas? Después, contad el truco y
-hablad de ello: ¿qué frase sería más justa?
+**Experimento en clase o en casa** (mejor con gente que aún no haya leído esta ficha): preparad dos tarjetas sobre una misma jugadora de baloncesto inventada. Una dice
+«Encesta 7 de cada 10 tiros libres»; la otra, «Falla 3 de cada 10 tiros libres». Dad una tarjeta a cada mitad del grupo, sin que nadie vea la de los demás.
+Pedid que puntúen del 1 al 10 lo buena que les parece tirando tiros libres. ¿Salen notas distintas? Después, contad el truco y
+hablad de ello: ¿se os ocurre una frase más justa que las dos?
 
 Y una pregunta para ti: piensa en algo que hayas contado hoy en casa (una nota, un partido, un plan). ¿Lo
 contaste en el marco que más te convenía?
