@@ -2,6 +2,44 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-22 (martes) · «¿Te la cuelan?» tanda 2, juegos en las páginas por edad y fuentes de «Equívoco»
+
+**Hecho**
+- **Pieza nueva: «¿Te la cuelan?», tanda 2** (/practica/te-la-cuelan/tanda-2/; adolescentes, adultos y docentes;
+  11 pantallas de 20). Seis publicaciones inventadas (publicaciones 10-15): dos mandos que cuentan sus averías por
+  lados distintos (**efecto de encuadre**), «todas las series de esa plataforma son un tostón» tras un capítulo
+  (**generalización apresurada**), una prueba de miniaturas con reparto al azar que **no tiene trampa** (parecía causa
+  falsa), el «perfil de oyente» de una app de música (**efecto Barnum**), un aspecto dorado del videojuego que «trae
+  la racha» (**causa falsa**) y la pantalla de cancelar una suscripción que da pena con la mascota (**apelación a la
+  emoción**). Cierra con la actividad «Dale la vuelta». Las fichas de esas cinco ideas enlazan ya a su publicación.
+  Rigor (con búsqueda web): VISTO BUENO con cambios (no afirmar que las marcas miden igual; frase ambigua de las
+  miniaturas; no dar por segura la causa alternativa; ningún nombre inventado coincide con marcas reales). Lector
+  escéptico: apto con cambios (el perfil de Marta sí salía de sus datos → perfil nuevo de verdad vago; la réplica de
+  Tomás apuntaba al trozo equivocado; el aspecto ya no se compra, toca en un cofre, y se suaviza el tiempo de juego;
+  la prueba de miniaturas comprueba también que la gente se queda a ver el vídeo). Pedagógico y lectura en voz
+  alta: apto con 18 retoques (concordancias, «lo»/«ahí» sin referente, preguntas que se entienden solas). QA: apto
+  (faltaba un espacio antes de un enlace; porcentajes que se partían en el móvil).
+- **Mejora (navegación):** «¿Te la cuelan?» pasa a funcionar por tandas (un componente, una página por tanda, con
+  navegación entre tandas; la URL de la tanda 1 no cambia). Las páginas por edad enlazan por primera vez a los
+  juegos: La Bruma en 9-12, adolescentes y docentes; El Trilero en adolescentes, adultos y docentes (hasta ahora solo
+  se llegaba desde el pie y desde /practica/).
+- **Arreglos pequeños:** en la tanda 1, la nota de fuentes decía que la Gran Muralla era la «publicación 6» y es la 7
+  (se descuadró al añadir la publicación sin trampa); ahora el número se calcula solo. Fuentes de «Equívoco»
+  confirmadas en línea (rigor): se quita la línea Bekker exacta no verificada (165b23 → 165b), la ciudad no
+  verificada de Damer, y se matiza «*light*… en general, al menos un 30 % menos».
+- **Audiencia:** confirmado el muestreo (intervalo medio 10): en 30 días se registraron **5 cargas de página reales**,
+  y 0 en los últimos 7. Las «50 visitas» son 5 × 10. La medida ya está clara: lo que falta es que la web se conozca.
+- Sin *issues* de lectores abiertas. PR #54 sigue abierta sin comentarios nuevos: no se ha tocado.
+
+**KPIs antes → después**
+- Fichas 74 (sin cambios) · publicaciones de «¿Te la cuelan?» 9 → 15 · enlaces rotos 0 · huérfanas 0 · páginas
+  demasiado largas 0 ✅ (tanda 2: 11 de 20; «Efecto de encuadre» 15,4 → 15,5 de 16) · Lighthouse de las páginas
+  tocadas 100/100/96/100 (el 96, el antirrobots de Cloudflare bloqueado aquí) y 100 en /para/adultos/ y portada.
+- Audiencia: 5 cargas reales en 30 días (10 → 0 visitas estimadas en 7 días).
+
+**Siguiente**: darse a conocer (publicaciones de X con casos de la tanda 2; pensar con Miguel en docentes);
+material imprimible de clase (baraja de sesgos); cuento de la semana desde el 28-12.
+
 ## 2026-12-21 (lunes) · Cuento «El canguro Simón y los pañuelos de colores», muestreo de la audiencia y páginas de los juegos
 
 **Hecho**

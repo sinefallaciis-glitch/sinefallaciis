@@ -1,20 +1,40 @@
 ---
-// «¿Te la cuelan?» (/practica/te-la-cuelan/, 20-12-2026): publicaciones inventadas partidas en trozos; el lector toca
+// «¿Te la cuelan?» (/practica/te-la-cuelan/, 20-12-2026; tanda 2 en /practica/te-la-cuelan/tanda-2/ desde el 22-12):
+// este componente es la página entera de una tanda; las páginas solo dicen qué tanda enseñan.
+// Publicaciones inventadas partidas en trozos; el lector toca
 // el trozo donde cree que está la trampa. Las publicaciones están en src/data/te-la-cuelan.ts.
 // Sin JavaScript, cada publicación muestra un «Ver la solución» desplegable. Con JavaScript, los trozos son botones:
 // si se toca uno inocente, se explica por qué no engaña y se puede seguir probando; al tocar la trampa, se explica.
 // El marcador cuenta las pilladas a la primera. No se guarda nada del lector.
-import Base from '../../layouts/Base.astro';
-import Comentario from '../../components/Comentario.astro';
-import { fichasDe } from '../../data/contenido';
-import { publicacionesTeLaCuelan as publicaciones } from '../../data/te-la-cuelan';
-import '../../styles/practica.css';
+import Base from '../layouts/Base.astro';
+import Comentario from './Comentario.astro';
+import { fichasDe } from '../data/contenido';
+import { publicacionesTeLaCuelan as todas, tandaDe, rutaTanda, TANDAS_TE_LA_CUELAN } from '../data/te-la-cuelan';
+import '../styles/practica.css';
+
+interface Props {
+  tanda: number;
+}
+const { tanda } = Astro.props;
+const publicaciones = todas.filter((p) => tandaDe(p) === tanda);
+const anteriores = todas.filter((p) => tandaDe(p) < tanda).length;
+const tandas = Array.from({ length: TANDAS_TE_LA_CUELAN }, (_, i) => {
+  const n = i + 1;
+  const desde = todas.filter((p) => tandaDe(p) < n).length + 1;
+  const hasta = desde + todas.filter((p) => tandaDe(p) === n).length - 1;
+  return { n, desde, hasta, ruta: rutaTanda(n) };
+});
+const titulo = tanda === 1 ? '¿Te la cuelan?' : `¿Te la cuelan? (tanda ${tanda})`;
+const ruta = rutaTanda(tanda);
+// La publicación de la Gran Muralla lleva fuentes al pie; su número se calcula para que no se desfase al añadir otras.
+const iMuralla = publicaciones.findIndex((p) => p.id === 'la-muralla-desde-el-espacio');
+const numMuralla = iMuralla >= 0 ? anteriores + iMuralla + 1 : 0;
 
 const nombres = new Map<string, string>();
 for (const col of ['falacias', 'sesgos'] as const) {
   for (const f of await fichasDe(col)) nombres.set(`${col}/${f.id}`, f.data.titulo as string);
 }
-for (const p of publicaciones) {
+for (const p of todas) {
   if (!nombres.has(p.idea)) throw new Error(`«¿Te la cuelan?»: la publicación «${p.id}» usa la idea «${p.idea}», que no existe.`);
   const trampas = p.mensajes.flatMap((m) => m.trozos).filter((t) => t.trampa).length;
   const esperadas = p.sinTrampa ? 0 : 1;
@@ -29,12 +49,14 @@ const inocentes = (p: (typeof publicaciones)[number]) => p.mensajes.flatMap((m) 
 ---
 
 <Base
-  titulo="¿Te la cuelan?"
-  descripcion="Anuncios, comentarios y mensajes inventados: ¿dónde está la trampa, si es que la hay? Toca la frase tramposa y descubre falacias y sesgos de las redes."
+  titulo={titulo}
+  descripcion={tanda === 1
+    ? 'Anuncios, comentarios y mensajes inventados: ¿dónde está la trampa, si es que la hay? Toca la frase tramposa y descubre falacias y sesgos de las redes.'
+    : `Tanda ${tanda} de «¿Te la cuelan?»: ${total} publicaciones inventadas más, de compras, apps, series y videojuegos. Toca la frase tramposa, si la hay.`}
 >
   <div class="practica te-la-cuelan">
-    <p class="antetitulo"><a href="/practica/">Práctica</a> · Para adolescentes y adultos</p>
-    <h1>¿Te la cuelan?</h1>
+    <p class="antetitulo"><a href="/practica/">Práctica</a> · Para adolescentes y adultos{tanda > 1 && ` · Tanda ${tanda}`}</p>
+    <h1>{titulo}</h1>
     <p class="practica-intro">
       {total} publicaciones inventadas, como las que ves cada día: anuncios, comentarios, mensajes de un grupo. Cuando
       hay trampa, está escondida en un solo trozo. Toca el trozo donde crees que está y descubre si la has pillado. Si
@@ -44,15 +66,25 @@ const inocentes = (p: (typeof publicaciones)[number]) => p.mensajes.flatMap((m) 
       <strong>Ojo:</strong> como en la vida real, no todas las publicaciones esconden una trampa. Si crees que una está
       bien razonada, toca «Aquí no hay trampa».
     </p>
+    {tanda > 1 && (
+      <p class="practica-intro">¿Aún no has hecho la primera tanda? <a href={rutaTanda(1)}>Empieza por ahí</a>.</p>
+    )}
+    <nav class="tandas" aria-label="Tandas de publicaciones">
+      <p>
+        {tandas.map((t) => t.n === tanda
+          ? <span class="tanda-actual" aria-current="page">Tanda {t.n} (publicaciones {t.desde}-{t.hasta})</span>
+          : <a href={t.ruta}>Tanda {t.n} (publicaciones {t.desde}-{t.hasta})</a>)}
+      </p>
+    </nav>
     <p class="meta">Las marcas, cuentas y personas son inventadas.</p>
     <p class="meta practica-aviso" data-aviso-js hidden>
       Tus respuestas no se guardan ni se envían a ningún sitio.
     </p>
 
-    <ol class="casos">
+    <ol class="casos" start={anteriores + 1}>
       {publicaciones.map((p, i) => (
         <li class="caso publicacion" id={`publicacion-${p.id}`} data-publicacion data-limpia={p.sinTrampa ? 'si' : undefined}>
-          <h2 tabindex="-1">Publicación {i + 1} <span class="formato">· {p.formato}</span></h2>
+          <h2 tabindex="-1">Publicación {anteriores + i + 1} <span class="formato">· {p.formato}</span></h2>
           <div class="post" role="group" aria-label={`${p.formato}. Toca el trozo con la trampa, si la hay`}>
             {p.mensajes.map((m) => (
               <div class="mensaje">
@@ -109,7 +141,9 @@ const inocentes = (p: (typeof publicaciones)[number]) => p.mensajes.flatMap((m) 
       <p><button type="button" class="boton-secundario" data-reiniciar>Volver a empezar</button></p>
     </section>
 
-    <h2>Fábrica de anuncios tramposos</h2>
+    {tanda === 1 ? (
+      <>
+    <h2 id="fabrica-de-anuncios">Fábrica de anuncios tramposos</h2>
     <p>
       Ahora te toca a ti. En grupos de tres o cuatro, inventad un producto y una marca que no existan (una mochila que
       se ordena sola, unas zapatillas que se atan solas…). Escribid su anuncio o su publicación en tres o cuatro
@@ -119,6 +153,19 @@ const inocentes = (p: (typeof publicaciones)[number]) => p.mensajes.flatMap((m) 
       demás, o le encuentran una trampa que no tiene?
     </p>
     <p class="meta">Reglas: nada de marcas, famosos ni personas reales, y nunca sobre compañeros de clase.</p>
+
+      </>
+    ) : (
+      <>
+        <h2>Dale la vuelta</h2>
+        <p>
+          Elige una publicación de esta tanda que tenga trampa y reescribe solo la frase tramposa para que diga lo mismo
+          sin engañar: el dato contado por los dos lados, la conclusión que de verdad se puede sacar o la razón en vez de
+          la culpa. ¿Sigue convenciendo? Si te apetece más, monta tu propia{' '}
+          <a href={`${rutaTanda(1)}#fabrica-de-anuncios`}>Fábrica de anuncios tramposos</a>.
+        </p>
+      </>
+    )}
 
     <div class="caja">
       <p><strong>Para docentes.</strong> Esta página funciona bien proyectada: la clase vota el trozo antes de tocarlo, y
@@ -130,22 +177,27 @@ const inocentes = (p: (typeof publicaciones)[number]) => p.mensajes.flatMap((m) 
 
     <h2>¿Quieres más?</h2>
     <ul>
+      {tandas.filter((t) => t.n !== tanda).map((t) => (
+        <li>{t.n > tanda ? '¿Te has quedado con ganas?' : '¿Te saltaste la primera?'} <a href={t.ruta}>Tanda {t.n} de «¿Te la cuelan?»</a> (publicaciones {t.desde}-{t.hasta}).</li>
+      ))}
       <li>Casos cortos con tres opciones: <a href="/practica/">¿Qué falacia es?</a> y <a href="/practica/sesgos/">¿Qué sesgo es?</a></li>
       <li>Un caso nuevo cada día: el <a href="/reto/">Reto del día</a>.</li>
       <li>Antes de reenviar algo: <a href="/recursos/tres-preguntas-antes-de-compartir/">Tres preguntas antes de compartir</a>.</li>
     </ul>
 
+    {numMuralla > 0 && (
     <section class="fuentes-te-la-cuelan">
       <h2>Fuentes</h2>
-      <p class="meta">Para el dato de la Gran Muralla (publicación 6):</p>
+      <p class="meta">Para el dato de la Gran Muralla (publicación {numMuralla}):</p>
       <ul class="meta">
         <li>NASA Earth Observatory (2005). <a href="https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf">China's Wall Less Great in View from Space</a>.</li>
         <li>Scientific American (2008). <a href="https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/">Is China's Great Wall Visible from Space?</a></li>
         <li>NASA. <a href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-international-space-station/">What Is the International Space Station?</a> (altura de unos 400 km).</li>
       </ul>
     </section>
+    )}
 
-    <Comentario titulo="¿Te la cuelan?" pagina="/practica/te-la-cuelan/" />
+    <Comentario titulo={titulo} pagina={ruta} />
   </div>
 </Base>
 
