@@ -4,8 +4,8 @@ resumen: Usar una misma palabra con dos sentidos distintos dentro de un razonami
 fecha: 2026-12-12
 publico: [mayores, jovenes, adultos]
 fuentes:
-  - "Aristóteles. Refutaciones sofísticas, cap. 4 (165b23 y ss.), sobre los seis tipos de refutaciones aparentes que dependen del lenguaje; el primero es la que juega con los dos sentidos de una palabra."
-  - "Damer, T. E. (2013). Attacking Faulty Reasoning: A Practical Guide to Fallacy-Free Arguments (7.ª ed.). Boston: Wadsworth, Cengage Learning (apartado «Equivocation»)."
+  - "Aristóteles. Refutaciones sofísticas, cap. 4 (165b y ss.), sobre los seis tipos de refutaciones aparentes que dependen del lenguaje; el primero es la que juega con los dos sentidos de una palabra."
+  - "Damer, T. E. (2013). Attacking Faulty Reasoning: A Practical Guide to Fallacy-Free Arguments (7.ª ed.). Wadsworth, Cengage Learning (apartado «Equivocation»)."
   - "Bennett, B. (2012). Logically Fallacious: The Ultimate Collection of Over 300 Logical Fallacies. Sudbury (MA): eBookIt.com (entrada «Equivocation»)."
   - "Reglamento (CE) n.º 1924/2006 del Parlamento Europeo y del Consejo, de 20 de diciembre de 2006, relativo a las declaraciones nutricionales y de propiedades saludables en los alimentos (anexo: condiciones de «light» y «sin azúcares añadidos»)."
 etiquetas: [lenguaje, palabras, publicidad, ciencia, redes]
@@ -51,7 +51,7 @@ eso conviene preguntar: «Gratis, ¿el qué exactamente?».
 > En el súper, Clara coge una bolsa de patatas fritas *light*. «Son light, así que me puedo
 > comer la bolsa entera sin problema.»
 
-En la Unión Europea, que un alimento se anuncie como *light* significa que tiene **al menos un
+En la Unión Europea, que un alimento se anuncie como *light* significa, en general, que tiene **al menos un
 30 % menos** de algo (calorías, grasa, azúcar…) que un producto parecido. No significa que
 tenga **poco**. Unas patatas con bastante menos grasa que las normales pueden seguir teniendo
 mucha. Clara ha pasado de «más ligero que otro» a «ligero» sin más.

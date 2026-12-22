@@ -9,6 +9,9 @@
 // - Marcas, cuentas y personas inventadas (comprobado que no coinciden con marcas o famosos reales).
 // - Las publicaciones nuevas se añaden AL FINAL (sus direcciones #publicacion-<id> se usan como puertas de entrada
 //   en data/ideas-clave.json y desde las fichas).
+// - Tandas (22-12-2026): cada página enseña una tanda (máx. ~10 publicaciones, por el largo en el móvil). Sin campo
+//   `tanda` es la 1 (/practica/te-la-cuelan/); con `tanda: 2`, /practica/te-la-cuelan/tanda-2/. Para abrir una tanda
+//   nueva, sube TANDAS_TE_LA_CUELAN y crea su página en src/pages/practica/te-la-cuelan/ (copia la de la tanda 2).
 
 export interface Trozo {
   texto: string;
@@ -25,6 +28,7 @@ export interface Publicacion {
   formato: string;
   sinTrampa?: true;
   mensajes: Mensaje[];
+  tanda?: number;
   idea: string; // 'falacias/hombre-de-paja'
   explicacion: string;
   pregunta: string;
@@ -374,7 +378,248 @@ export const publicacionesTeLaCuelan: Publicacion[] = [
       'Rita solo mira los vídeos que triunfaron. Muchísimos vídeos de recetas llevan música de fondo, y seguramente también muchos de los que casi nadie vio; pero esos no salen en la lista de los más vistos. Si los que fracasan también llevan música, la música no puede ser el secreto. No es generalización apresurada: el problema no es que 20 sean pocos, sino que la lista solo tiene ganadores. Con sus propios vídeos lo hace mejor, porque los compara todos.',
     pregunta: '¿Dónde están los que hicieron lo mismo y no lo consiguieron?',
   },
+  // --- Tanda 2 (22-12-2026): /practica/te-la-cuelan/tanda-2/ ---
+  {
+    id: 'los-dos-mandos',
+    formato: 'Grupo de mensajes de amigos',
+    tanda: 2,
+    mensajes: [
+      {
+        autor: 'Jon',
+        trozos: [
+          {
+            texto: 'Me quiero pillar un mando nuevo para la consola y dudo entre dos. Cuestan lo mismo, 45 €.',
+            porQueNo: 'Es contexto: qué quiere comprar y que el precio no decide nada, porque es igual.',
+          },
+          {
+            texto: 'Del Tifón, en su web dicen que el 92 % de los compradores no ha tenido ninguna avería en el primer año.',
+            porQueNo: 'Es un dato y dice de dónde sale: de la propia marca, algo que conviene tener en cuenta. Pero Jon solo lo repite tal cual; no saca ninguna conclusión.',
+          },
+          {
+            texto: 'Y del Garra, en la suya, que solo un 5 % ha tenido alguna avería en el primer año.',
+            porQueNo: 'Otro dato sacado de la web de su marca, y sobre lo mismo que el del Tifón: averías en el primer año. Así, al menos, los dos se pueden comparar. El «solo» lo pone la marca para que suene a poco; Jon repite el dato, no elige.',
+          },
+        ],
+      },
+      {
+        autor: 'Maite',
+        trozos: [
+          {
+            texto: 'El Tifón, clarísimo. «92 % sin averías» suena a mando que no falla nunca, y el Garra ya te está hablando de averías.',
+            trampa: true,
+          },
+        ],
+      },
+      {
+        autor: 'Rober',
+        trozos: [
+          {
+            texto: '¿Y cuál aguanta más con la batería? Es lo que más me fastidia del mío.',
+            porQueNo: 'Es una pregunta sobre otra cosa que importa al elegir; no saca ninguna conclusión.',
+          },
+        ],
+      },
+    ],
+    idea: 'sesgos/efecto-de-encuadre',
+    explicacion:
+      'Dale la vuelta a la frase del Tifón: si 92 de cada 100 no han tenido ninguna avería, 8 de cada 100 sí han tenido alguna. Del Garra, 5 de cada 100. Con el mismo precio, y si las dos marcas cuentan las averías igual, el Garra sale mejor. Pero una marca cuenta lo bueno y la otra lo malo, y a Maite le convence la que suena mejor, no la que tiene mejores números. No es efecto anclaje: ninguna cifra sirve de punto de partida para juzgar otra; es que cada dato está contado por un lado distinto.',
+    pregunta: 'Si le doy la vuelta al dato, ¿me sigue sonando igual de bien?',
+  },
+  {
+    id: 'el-primer-capitulo',
+    formato: 'Grupo de mensajes de amigos',
+    tanda: 2,
+    mensajes: [
+      {
+        autor: 'Irene',
+        trozos: [
+          {
+            texto: 'Anoche empecé Los relojes de Ulda, la serie de la que habla todo el mundo.',
+            porQueNo: 'Es contexto: cuenta qué serie ha empezado, sin sacar ninguna conclusión.',
+          },
+          {
+            texto: 'El primer capítulo se me hizo lentísimo: cuarenta minutos y casi no pasa nada. Creo que la dejo.',
+            porQueNo: 'Cuenta su experiencia con lo que ha visto y decide sobre su propio tiempo: dejar una serie que no te engancha es cosa de cada uno.',
+          },
+          {
+            texto: 'Y ya no pruebo nada más de Brizna: las series de esa plataforma son todas un tostón.',
+            trampa: true,
+          },
+        ],
+      },
+      {
+        autor: 'Tomás',
+        trozos: [
+          {
+            texto: 'Pues yo en Brizna he visto una de misterio y otra de cocina, y me han encantado. Aunque esta no la he probado.',
+            porQueNo: 'Cuenta su propia experiencia, reconoce que esta serie no la ha visto y no dice que a todo el mundo le vaya a pasar lo mismo.',
+          },
+        ],
+      },
+    ],
+    idea: 'falacias/generalizacion-apresurada',
+    explicacion:
+      'Irene ha visto un capítulo de una serie y ya opina de todas las series de la plataforma, que tiene muchísimas, de temas muy variados y hechas por equipos distintos. Un caso no dice cómo es el resto. Que deje la serie, o que no le apetezca probar más, es decisión suya; lo tramposo es afirmar que «todas son un tostón» habiendo visto un solo capítulo de una. No es efecto halo: el halo sería pensar que, como el capítulo es lento, también son malos los actores o la música de esa misma serie. Aquí el salto es de un caso a todos.',
+    pregunta: '¿Cuántos casos he visto de verdad, y se parecen al resto?',
+  },
+  {
+    id: 'las-dos-miniaturas',
+    formato: 'Publicación en una red de vídeos',
+    tanda: 2,
+    sinTrampa: true,
+    mensajes: [
+      {
+        autor: 'Mapas con Leo',
+        usuario: '@mapasconleo',
+        trozos: [
+          {
+            texto: 'Llevaba meses dudando si a mis vídeos les iban mejor las miniaturas con el mapa a todo color o las de fondo blanco.',
+            porQueNo: 'Es contexto: plantea una duda, todavía no afirma nada.',
+          },
+          {
+            texto: 'Así que lo he probado: la app tiene una opción que reparte al público al azar en dos mitades y enseña a cada mitad una miniatura distinta.',
+            porQueNo: 'Al repartir al azar, los dos grupos se parecen y ven el mismo vídeo el mismo día: lo único que cambia es la miniatura.',
+          },
+          {
+            texto: 'De 10.000 personas que vieron la de colores, entraron 900. De las 10.000 que vieron la blanca, 500. Y en los dos grupos se quedaron a verlo más o menos el mismo rato.',
+            porQueNo: 'Compara los dos grupos a la vez y con muchísimos casos, en vez de mirar solo qué pasó después de cambiar la miniatura. Y comprueba que quien entra se queda a verlo: la miniatura no engaña.',
+          },
+          {
+            texto: 'Lo he repetido con otros dos vídeos y ha salido parecido, así que en los próximos me paso a los colores.',
+            porQueNo: 'Repite la prueba antes de decidir, y su conclusión se queda en lo que ha probado: sus propios vídeos.',
+          },
+        ],
+      },
+      {
+        autor: 'Sonia',
+        usuario: '@sonia.dibuja',
+        trozos: [
+          {
+            texto: '¡Qué buena idea! ¿Con qué programa haces los mapas?',
+            porQueNo: 'Es una pregunta; no saca ninguna conclusión.',
+          },
+        ],
+      },
+    ],
+    idea: 'falacias/causa-falsa',
+    explicacion:
+      'Pero no lo es: Leo no dice «cambié la miniatura y luego tuve más visitas», que podría deberse a cualquier otra cosa (el tema, el día, la época del año). Compara dos grupos repartidos al azar que ven el mismo vídeo a la vez, así que lo único distinto es la miniatura. Y con miles de personas y tres vídeos, tampoco es una generalización apresurada. La trampa sería despachar la prueba con un «correlación no es causa»: comparar con un grupo parecido repartido al azar es justo como se averigua una causa.',
+    pregunta: '¿Se ha comparado con otro grupo parecido en el que solo cambiaba lo que se quiere probar?',
+  },
+  {
+    id: 'el-perfil-de-oyente',
+    formato: 'Publicación en una red social',
+    tanda: 2,
+    mensajes: [
+      {
+        autor: 'Marta',
+        usuario: '@marta.oye',
+        trozos: [
+          {
+            texto: 'Ya ha salido mi resumen del año en Tararea: 31.000 minutos de música y mi canción más repetida, ¡212 veces!',
+            porQueNo: 'Son datos de lo que ha escuchado: la app los saca de su historial y se pueden comprobar.',
+          },
+          {
+            texto: 'Lo de la canción lo ha clavado: la ponía cada mañana en el bus.',
+            porQueNo: 'Aquí sí acierta, pero porque la app tiene el dato: sabe qué canción puso Marta y cuántas veces. No es una descripción vaga.',
+          },
+          {
+            texto: 'Y mi perfil de oyente: «Sientes la música más que la mayoría. Hay días que te piden energía y otros, calma, y tú siempre encuentras la canción justa». ¡Soy yo total! Esta app me conoce mejor que mis amigas.',
+            trampa: true,
+          },
+        ],
+      },
+      {
+        autor: 'Olga',
+        usuario: '@olga_vinilo',
+        trozos: [
+          {
+            texto: '¿Cuál es la canción? Pásamela, que busco música para el camino a clase.',
+            porQueNo: 'Es una pregunta; no saca ninguna conclusión.',
+          },
+        ],
+      },
+    ],
+    idea: 'sesgos/efecto-barnum',
+    explicacion:
+      'Los minutos y la canción salen del historial de Marta: son datos suyos. El «perfil de oyente», en cambio, valdría para cualquiera: casi todo el mundo cree que la música le llega más que a los demás, y todos tenemos días de marcha y días de calma. Y nada de eso sale del historial: ni los minutos ni la canción dicen cómo siente nadie la música. Los datos exactos hacen que el perfil parezca igual de exacto, pero son cosas distintas. No es sesgo de confirmación: Marta no busca pruebas que le den la razón; es que la frase es tan vaga que encaja con ella como encajaría con cualquiera de sus amigas.',
+    pregunta: '¿Esto vale solo para mí, o para casi cualquier persona?',
+  },
+  {
+    id: 'el-aspecto-dorado',
+    formato: 'Grupo de mensajes de amigos',
+    tanda: 2,
+    mensajes: [
+      {
+        autor: 'Álex',
+        trozos: [
+          {
+            texto: '¡Este mes he subido de Plata a Oro en Asalto Prisma!',
+            porQueNo: 'Es un dato de su perfil del juego; todavía no explica a qué se debe.',
+          },
+          {
+            texto: 'Como el día 1 empezaron las vacaciones, he jugado muchas más partidas que en todo el trimestre.',
+            porQueNo: 'Cuenta cuánto ha jugado: es información, no una conclusión. Y es una pista importante.',
+          },
+          {
+            texto: 'Y el día 1 me tocó en un cofre el aspecto dorado para el arquero. Ya sé que solo cambia el color, pero desde que lo llevo no paro de ganar. Esa racha es cosa del aspecto, os lo digo yo.',
+            trampa: true,
+          },
+        ],
+      },
+      {
+        autor: 'Noa',
+        trozos: [
+          {
+            texto: '¡Enhorabuena! ¿Jugamos una partida esta noche?',
+            porQueNo: 'Es una felicitación y una propuesta; no saca ninguna conclusión.',
+          },
+        ],
+      },
+    ],
+    idea: 'falacias/causa-falsa',
+    explicacion:
+      'Álex gana más desde que lleva el aspecto dorado, pero también desde que empezaron las vacaciones y juega muchas más partidas. Lo que más cambió ese mes fue cuánto practicaba; el aspecto, como él mismo dice, solo cambia el color. Que una cosa llegue antes que otra no la convierte en su causa. No es sesgo de confirmación: Álex no se queda solo con las partidas que le dan la razón (ha subido de verdad); da por causa algo que coincidió en el tiempo con otro cambio que lo explica mucho mejor: cuánto juega.',
+    pregunta: '¿Qué más cambió a la vez, y podría ser eso la causa?',
+  },
+  {
+    id: 'la-gata-que-se-queda-sola',
+    formato: 'Pantalla de una aplicación',
+    tanda: 2,
+    mensajes: [
+      {
+        autor: 'Garabato',
+        trozos: [
+          {
+            texto: 'Vas a cancelar tu suscripción a Garabato Plus (4,99 € al mes).',
+            porQueNo: 'Dice qué estás haciendo y cuánto cuesta: es información.',
+          },
+          {
+            texto: 'Si cancelas, a final de mes dejarás de tener los pinceles premium. Tus dibujos seguirán guardados.',
+            porQueNo: 'Explica qué pierdes y qué no: justo lo que necesitas saber para decidir.',
+          },
+          {
+            texto: 'Mina, tu gata dibujante, se va a quedar muy solita… ¿De verdad quieres abandonarla?',
+            trampa: true,
+          },
+        ],
+      },
+    ],
+    idea: 'falacias/apelacion-a-la-emocion',
+    explicacion:
+      'Mina es solo la mascota dibujada de la app: no se queda sola ni triste. La frase busca que te sientas culpable para que sigas pagando, en lugar de darte una razón para quedarte (por ejemplo, recordarte para qué te sirven los pinceles premium). Lo que sí sirve para decidir ya te lo ha dicho: cuánto cuesta y qué pierdes. No es efecto de encuadre: no cuenta un dato de forma que suene peor; en esa frase no hay ningún dato, solo pena y culpa.',
+    pregunta: 'Aparte de lo que me hace sentir, ¿qué razón me da?',
+  },
 ];
 
-/** Dirección directa a una publicación. */
-export const urlPublicacion = (id: string) => `/practica/te-la-cuelan/#publicacion-${id}`;
+/** Número de tandas (cada una tiene su página). */
+export const TANDAS_TE_LA_CUELAN = 2;
+export const tandaDe = (p: Publicacion) => p.tanda ?? 1;
+export const rutaTanda = (n: number) => (n === 1 ? '/practica/te-la-cuelan/' : `/practica/te-la-cuelan/tanda-${n}/`);
+
+/** Dirección directa a una publicación (en la página de su tanda). */
+export const urlPublicacion = (id: string) => {
+  const p = publicacionesTeLaCuelan.find((x) => x.id === id);
+  if (!p) throw new Error(`«¿Te la cuelan?»: no existe la publicación «${id}».`);
+  return `${rutaTanda(tandaDe(p))}#publicacion-${id}`;
+};

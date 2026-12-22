@@ -8,13 +8,14 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Formatos que enganchen (O1, 13-12; uno al mes como mínimo, elegir por impacto):**
-  - **«¿Te la cuelan?»** hecho el 20-12 (/practica/te-la-cuelan/, 7 publicaciones; la «Fábrica de anuncios
-    tramposos» va como actividad final). Siguiente: una segunda tanda (encuadre, Barnum, generalización, causa
-    falsa, apelación a la emoción) y medir si se visita. Las publicaciones nuevas, AL FINAL de
-    `src/data/te-la-cuelan.ts` (sus anclas son puertas de entrada). Antes de ~10 publicaciones, partir en tandas. Hay investigación sobre juegos de «vacunación» contra bulos
-    (p. ej. *Bad News*, Roozenbeek y van der Linden, 2019) que sugiere que reconocer las técnicas jugando ayuda:
+  - **«¿Te la cuelan?»** hecho el 20-12 (tanda 1, 9 publicaciones) y **tanda 2 el 22-12** (/practica/te-la-cuelan/tanda-2/,
+    6: encuadre, generalización, Barnum, causa falsa, emoción y una sin trampa). Siguiente: medir si se visita; tanda 3
+    cuando haya ideas sin publicación (falsa equivalencia, pendiente resbaladiza, apelación a la mayoría, coste
+    hundido, disponibilidad). Para abrir una tanda: campo `tanda` y `TANDAS_TE_LA_CUELAN` en
+    `src/data/te-la-cuelan.ts` + página en `src/pages/practica/te-la-cuelan/`. Las publicaciones nuevas, AL FINAL.
+    Investigación sobre juegos de «vacunación» contra bulos (*Bad News*, Roozenbeek y van der Linden, 2019):
     revisar con rigor antes de citarla.
-  - **Juegos** hechos el 20-12 (/juegos/: «La Bruma» en 3D y «El Trilero»). Siguiente: medir visitas; 🔒 valorar
+  - **Juegos** hechos el 20-12 (/juegos/: «La Bruma» en 3D y «El Trilero»; enlazados desde /para/ el 22-12; /para/adultos/ en 9,6 de 10 pantallas). Siguiente: medir visitas; 🔒 valorar
     «Juegos» en el menú; ideas: barrios con jefes que encadenan falacias, modo peques, sonido, temporadas del Trilero.
     Si cambia el nombre o la definición de una ficha, revisar las constantes FAL y CL de `public/juegos/la-bruma/juego.html`.
   - **Carnet de detective**: insignias al completar las tandas de práctica de cada idea (guardadas solo en el
@@ -24,7 +25,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
   `npm run kpis`): **32/32 desde el 21-12** (peques completo con «El canguro Simón y los pañuelos de colores»).
   Revisar la lista cada mes (¿faltan ideas importantes para alguna edad?).
-- **Arreglar la medida de audiencia** (O2-KR3): el 21-12 se vio que las cifras son siempre múltiplos de 10, probablemente por muestreo (1 carga registrada × 10), no robots. Desde el 22-12 `data/visitas.json` trae `muestreo`: comprobarlo. Si se confirma, hay muy pocas visitas reales: la prioridad es darse a conocer (X, docentes), no medir mejor.
+- **Darse a conocer** (O2-KR3, 22-12): confirmado el muestreo ×10: 5 cargas reales en 30 días y 0 en 7. Medir mejor ya
+  no es la prioridad; lo es que la web llegue a gente (X, docentes, 🔒 Search Console, 🔒 contactar con centros o
+  asociaciones de profesores). Proponer a Miguel un plan sencillo.
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales (hay 26; «Conclusión irrelevante» hecha el 15-12): afirmar el consecuente si se quiere aparte, pista falsa (*red herring*) aparte de la conclusión irrelevante. /falacias/ cabe en 10 pantallas con ~4 más. **La chuleta de falacias impresa ya tiene 26, su máximo en 1 hoja**: antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.
 - Cuentos: como mucho uno por semana (regla del 05-12). El de la semana del 21-12 ya está (sesgo de grupo, «El canguro Simón»). Siguiente, desde el 28-12. Otras ideas sin cuento con sentido para peques: sesgo retrospectivo «¡ya lo sabía!»; efecto halo se parece mucho a «El ruiseñor Tino»). Al escribirlo, rellenar su campo `ideas`.
@@ -123,7 +126,6 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «Falacia genética» (08-12): fuentes confirmadas con búsqueda web el 15-12. Valorarla en la ruta de adolescentes de «Empieza aquí» (bulos, «eso lo sacó de TikTok»). Cuento para peques posible (p. ej. una canción que se rechaza porque la inventó el hermano pequeño… sin que sea ad hominem).
 
 - «Falacia de composición» (09-12): fuentes confirmadas con búsqueda web el 15-12. Su caso de práctica («El equipo de estrellas», fútbol) se parece al ejemplo del baloncesto de la ficha: si se hace otra tanda, variar el terreno (p. ej. una canción hecha con «los mejores trozos»). Cuento para peques posible (p. ej. una sopa con todos los ingredientes favoritos que no sabe bien junta, sin mezclas raras). Valorarla en la ruta de 9-12 de «Empieza aquí».
-- Audiencia: si las cifras siguen saliendo en múltiplos de 10, pedir a Cloudflare también el número de muestras sin ajustar (o el intervalo de muestreo) para saber cuántas visitas reales hay.
 
 - «Falso término medio» (09-12): fuentes confirmadas con búsqueda web el 16-12 (Bennett + Sterling en *Bad Arguments*, 2018). Valorarla en la ruta de adultos de «Empieza aquí» (negociaciones, «la verdad está en el medio»). Cuento para peques posible (p. ej. dos amigos discuten cuántos patos hay en el estanque y alguien dice «pues la mitad», cuando basta con contarlos). Caso de práctica «La edad del castillo»: si se hace otra tanda, uno más sutil (alguien que exagera para mover el medio).
 
@@ -133,8 +135,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «Sesgo de grupo» (11-12): fuentes confirmadas con búsqueda web el 19-12 (también el reparto al azar del estudio Klee/Kandinsky). 15,7 de 16 pantallas: no alargarla. Cuento para peques posible (p. ej. dos equipos de colores en el recreo que ven «mejor» la torre propia hasta que se tapan los colores, sin enfrentamiento). Valorarla en la ruta de adolescentes de «Empieza aquí» (bandos en redes, fans).
 - Glosario: desde el 11-12 reconoce términos de varias palabras aunque el texto los parta en dos líneas. Revisar si algún término compuesto aparece ahora donde no toca.
 
-- «Equívoco» (12-12): fuentes Aristóteles (*Refutaciones sofísticas*, cap. 4), Damer (2013), Bennett (2012) y
-  Reglamento (CE) 1924/2006 revisadas sin búsqueda web; confirmar en línea. Cuento para peques posible (p. ej.
+- «Equívoco» (12-12): fuentes confirmadas con búsqueda web el 22-12. Cuento para peques posible (p. ej.
   «recoge tu cuarto» y todo debajo de la cama, o «roba una carta»). Valorarla en la ruta de 9-12 o adolescentes
   de «Empieza aquí» (anuncios, «gratis»). La chuleta de falacias sigue en 1 hoja con 24: queda sitio para ~1 más.
 - Glosario: «ambigüedad»/«anfibología» si más fichas hablan de lenguaje; «exogrupo» se menciona dentro de «Endogrupo».
