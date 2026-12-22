@@ -8,11 +8,12 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Formatos que enganchen (O1, 13-12; uno al mes como mínimo, elegir por impacto):**
-  - **«¿Te la cuelan?»** hecho el 20-12 (tanda 1, 9 publicaciones) y **tanda 2 el 22-12** (/practica/te-la-cuelan/tanda-2/,
-    6: encuadre, generalización, Barnum, causa falsa, emoción y una sin trampa). Siguiente: medir si se visita; tanda 3
-    cuando haya ideas sin publicación (falsa equivalencia, pendiente resbaladiza, apelación a la mayoría, coste
-    hundido, disponibilidad). Para abrir una tanda: campo `tanda` y `TANDAS_TE_LA_CUELAN` en
-    `src/data/te-la-cuelan.ts` + página en `src/pages/practica/te-la-cuelan/`. Las publicaciones nuevas, AL FINAL.
+  - **«¿Te la cuelan?»** hecho el 20-12 (tanda 1, 9 publicaciones), **tanda 2 y tanda 3 el 22-12** (/practica/te-la-cuelan/tanda-3/,
+    6: falsa equivalencia, pendiente resbaladiza, apelación a la mayoría, coste hundido, disponibilidad y una sin
+    trampa). Siguiente: medir si se visita antes de una tanda 4 (ideas sin publicación: tu quoque, pregunta compleja,
+    carga de la prueba, sesgo retrospectivo, Dunning-Kruger). Para abrir una tanda: campo `tanda`, `TANDAS_TE_LA_CUELAN`
+    y `temasTanda`/pistas de «Dale la vuelta» en TeLaCuelan.astro + página en `src/pages/practica/te-la-cuelan/`
+    (el mapa del sitio la incluye solo). Las publicaciones nuevas, AL FINAL.
     Investigación sobre juegos de «vacunación» contra bulos (*Bad News*, Roozenbeek y van der Linden, 2019):
     revisar con rigor antes de citarla.
   - **Juegos** hechos el 20-12 (/juegos/: «La Bruma» en 3D y «El Trilero»; enlazados desde /para/ el 22-12; /para/adultos/ en 9,6 de 10 pantallas). Siguiente: medir visitas; 🔒 valorar
@@ -35,6 +36,12 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuentos: como mucho uno por semana (regla del 05-12). El de la semana del 21-12 ya está (sesgo de grupo, «El canguro Simón»). Siguiente, desde el 28-12. Otras ideas sin cuento con sentido para peques: sesgo retrospectivo «¡ya lo sabía!»; efecto halo se parece mucho a «El ruiseñor Tino»). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
+- **Glosario en 19,1 de 20 pantallas** (22-12, «Regresión a la media»): antes de añadir otro término, plegar los
+  ejemplos (desplegables) o partirlo por letras. Fichas en 16,0 justas (coste hundido, verdad ilusoria): la medida
+  varía ±0,3, vigilar que no salten.
+- Mapa del sitio: las páginas sueltas se añaden a mano en `src/pages/sitemap.xml.ts`; el KPI «Páginas fuera del
+  mapa del sitio» (22-12) avisa si falta alguna. Material educativo (`material` en `Base.astro`) para cada juego o
+  ejercicio nuevo.
 - **Baraja de sesgos** hecha el 22-12 (12 cartas; falta el punto ciego, que podría ser un «comodín»). Si gusta, valorar
   las dos barajas en la ruta de docentes de «Empieza aquí» y una hoja de reglas en una sola cara.
 - Ficha «Efecto de encuadre» en 15,6 de 16 pantallas (22-12, tarjeta de tiros libres): no alargarla.

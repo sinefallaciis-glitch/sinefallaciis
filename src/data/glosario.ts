@@ -273,6 +273,13 @@ export const terminos: Termino[] = [
     mas: ['falacias/ad-hominem', 'falacias/tu-quoque'],
   },
   {
+    id: 'regresion-a-la-media',
+    termino: 'Regresión a la media',
+    definicion: 'Cuando algo depende en parte del azar, a un resultado muy extremo suele seguirle otro más cercano a lo normal. Ese regreso a lo normal no necesita una causa especial: la buena (o mala) suerte de la primera vez no suele repetirse.',
+    ejemplo: 'Un jugador que hace el mejor partido de su vida suele jugar peor el siguiente, aunque siga igual de en forma. Si justo en ese partido estrena botas nuevas, es fácil echarles la culpa a las botas. Y al revés: tras un partido malísimo, lo normal es mejorar aunque no se haga nada.',
+    mas: ['sesgos/efecto-dunning-kruger', 'falacias/causa-falsa'],
+  },
+  {
     id: 'retrospectivo',
     termino: 'Retrospectivo',
     definicion: 'Que mira hacia atrás, a lo que ya pasó. Cuando ya sabemos cómo acabó algo, solemos creer que era más fácil de adivinar de lo que era en realidad: eso es el sesgo retrospectivo.',
@@ -312,6 +319,7 @@ const formasEspeciales: Record<string, string[]> = {
   'experimento-natural': ['experimento natural', 'experimentos naturales'],
   'coste-hundido': ['coste hundido', 'costes hundidos'],
   'a-ciegas': ['a ciegas', 'doble ciego'],
+  'regresion-a-la-media': ['regresión a la media'],
   // «Independiente» sola también es una persona o una fuente independiente: solo cuentan las formas del azar.
   'sucesos-independientes': ['sucesos independientes', 'suceso independiente', 'son independientes', 'no son independientes'],
   endogrupo: ['endogrupo', 'endogrupos', 'endogrupal', 'endogrupales'],

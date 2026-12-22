@@ -1,13 +1,17 @@
 // Mapa del sitio para buscadores: /sitemap.xml
-// Se genera solo con todas las páginas públicas (portada, secciones y fichas).
+// Se genera solo con todas las páginas públicas (portada, secciones y fichas). Las páginas sueltas (prácticas,
+// juegos…) se añaden a mano abajo: si se olvida alguna, `npm run kpis` lo avisa («Páginas fuera del mapa del sitio»).
 import type { APIRoute } from 'astro';
 import { secciones, paginasPublico } from '../data/secciones';
 import { fichasDe } from '../data/contenido';
 import { tandasPractica, urlTanda } from '../data/practica';
+import { TANDAS_TE_LA_CUELAN, rutaTanda } from '../data/te-la-cuelan';
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site!.toString().replace(/\/$/, '');
-  const urls: { loc: string; lastmod?: string }[] = [{ loc: '/' }, { loc: '/empieza/' }, { loc: '/sobre/' }, { loc: '/glosario/' }, { loc: '/buscar/' }, { loc: '/falacias/chuleta/' }, { loc: '/sesgos/chuleta/' }, { loc: '/recursos/hoja-de-los-palitos/' }, { loc: '/practica/' }, { loc: '/practica/sesgos/' }, { loc: '/reto/' }, { loc: '/juegos/' }, { loc: '/juegos/la-bruma/' }, { loc: '/juegos/el-trilero/' }, ...tandasPractica.slice(1).map((_, i) => ({ loc: urlTanda(i + 2) }))];
+  const urls: { loc: string; lastmod?: string }[] = [{ loc: '/' }, { loc: '/empieza/' }, { loc: '/sobre/' }, { loc: '/glosario/' }, { loc: '/buscar/' }, { loc: '/falacias/chuleta/' }, { loc: '/sesgos/chuleta/' }, { loc: '/recursos/hoja-de-los-palitos/' }, { loc: '/practica/' }, { loc: '/practica/sesgos/' }, { loc: '/reto/' }, { loc: '/juegos/' }, { loc: '/juegos/la-bruma/' }, { loc: '/juegos/el-trilero/' }, ...tandasPractica.slice(1).map((_, i) => ({ loc: urlTanda(i + 2) })), { loc: '/practica/sesgos/tanda-2/' },
+    // «¿Te la cuelan?»: una página por tanda (22-12-2026). `npm run kpis` avisa si alguna página se queda fuera del mapa.
+    ...Array.from({ length: TANDAS_TE_LA_CUELAN }, (_, i) => ({ loc: rutaTanda(i + 1) }))];
   for (const p of Object.values(paginasPublico)) urls.push({ loc: `/para/${p.slug}/` });
   for (const s of secciones) {
     const fichas = await fichasDe(s.id);

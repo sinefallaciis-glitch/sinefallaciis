@@ -49,7 +49,7 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
     <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos cortos para ponerte a prueba</a> y <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos</a>. Para jugar: <a href="/juegos/la-bruma/">La Bruma</a>, una ciudad en 3D donde cada vecino comete una falacia.</p>
   )}
   {(['jovenes', 'adultos', 'educadores'] as PublicoId[]).includes(id) && (
-    <p class="ver-todo"><strong>Nuevo:</strong> <a href="/practica/te-la-cuelan/">¿Te la cuelan?</a> Anuncios, comentarios y mensajes inventados: toca el trozo donde se esconde la trampa (ya en dos tandas). Y para jugar: <a href="/juegos/el-trilero/">El Trilero</a>, ocho pruebas con un truco escondido.</p>
+    <p class="ver-todo"><strong>Nuevo:</strong> <a href="/practica/te-la-cuelan/">¿Te la cuelan?</a> Anuncios, comentarios y mensajes inventados: toca el trozo donde se esconde la trampa (ya en tres tandas). Y para jugar: <a href="/juegos/el-trilero/">El Trilero</a>, ocho pruebas con un truco escondido.</p>
   )}
   {id === 'adultos' && (
     <p class="ver-todo">Para practicar: <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos cortos</a> y <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos</a>. Y para tenerlos a mano, la <a href="/sesgos/chuleta/">chuleta de sesgos</a> en una hoja.</p>

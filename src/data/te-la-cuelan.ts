@@ -610,10 +610,260 @@ export const publicacionesTeLaCuelan: Publicacion[] = [
       'Mina es solo la mascota dibujada de la app: no se queda sola ni triste. La frase busca que te sientas culpable para que sigas pagando, en lugar de darte una razón para quedarte (por ejemplo, recordarte para qué te sirven los pinceles premium). Lo que sí sirve para decidir ya te lo ha dicho: cuánto cuesta y qué pierdes. No es efecto de encuadre: no cuenta un dato de forma que suene peor; en esa frase no hay ningún dato, solo pena y culpa.',
     pregunta: 'Aparte de lo que me hace sentir, ¿qué razón me da?',
   },
+  // --- Tanda 3 (22-12-2026): /practica/te-la-cuelan/tanda-3/ ---
+  {
+    id: 'la-cafetera-del-piso',
+    formato: 'Grupo de mensajes de un piso compartido',
+    tanda: 3,
+    mensajes: [
+      {
+        autor: 'Sergio',
+        trozos: [
+          {
+            texto: 'Se ha roto la cafetera. En la tienda de abajo hay dos a 60 € cada una: una de cápsulas y otra de café molido.',
+            porQueNo: 'Es información: qué ha pasado y qué opciones hay.',
+          },
+          {
+            texto: 'Me da igual cuál cojamos: las dos hacen café y cuestan lo mismo, así que nos van a salir igual de caras.',
+            trampa: true,
+          },
+        ],
+      },
+      {
+        autor: 'Paula',
+        trozos: [
+          {
+            texto: 'Yo prefiero la de cápsulas: por las mañanas es más rápida y no hay que limpiar nada.',
+            porQueNo: 'Es su preferencia y da razones. La comodidad es una diferencia real, y pagar algo más por ella puede ser razonable si se sabe cuánto más.',
+          },
+        ],
+      },
+      {
+        autor: 'Iván',
+        trozos: [
+          {
+            texto: 'Ojo, que las cápsulas de esa tienda salen a 35 céntimos cada una. Y un paquete de café molido de 3 € da para unas 30 tazas.',
+            porQueNo: 'Son datos concretos que se pueden comprobar en la tienda: justo lo que hace falta para comparar cuánto cuesta cada taza.',
+          },
+        ],
+      },
+    ],
+    idea: 'falacias/falsa-equivalencia',
+    explicacion:
+      'Las dos cafeteras se parecen en algo: hacen café y cuestan lo mismo al comprarlas. Pero se diferencian justo en lo que decide si algo sale caro: lo que se gasta en café cada día. Con las cápsulas de esa tienda, 35 céntimos por taza; con el paquete de 3 €, unos 10 (3 € entre 30 tazas). Con tres cafés al día, esos 25 céntimos de diferencia por taza suman más de 250 € al año. Elegir las cápsulas por comodidad puede tener sentido; lo tramposo es decir que las dos salen igual. No es efecto anclaje: ninguna cifra sirve de punto de partida para juzgar otra; es que Sergio compara solo el precio de la cafetera y deja fuera lo que más cuesta.',
+    pregunta: '¿En qué se parecen las dos opciones, y es eso lo que importa para lo que estamos decidiendo?',
+  },
+  {
+    id: 'la-estanteria-del-portal',
+    formato: 'Grupo de mensajes de los vecinos',
+    tanda: 3,
+    mensajes: [
+      {
+        autor: 'Pilar (2.º B)',
+        trozos: [
+          {
+            texto: 'Propongo poner en el portal una estantería pequeña para dejar y coger libros. La monto yo y la reviso cada semana.',
+            porQueNo: 'Es una propuesta concreta, y dice quién se encarga.',
+          },
+          {
+            texto: 'Si os parece, la probamos tres meses y, si da problemas, la quitamos.',
+            porQueNo: 'Pone un freno desde el principio: un plazo para probar y una forma de echarse atrás.',
+          },
+        ],
+      },
+      {
+        autor: 'Ramón (1.º A)',
+        trozos: [
+          {
+            texto: '¿Dónde iría? El portal es estrecho y con el carro de la compra ya cuesta pasar.',
+            porQueNo: 'Avisa de un problema concreto y cercano, que se comprueba midiendo el portal. No es una cadena de pasos, sino una sola pregunta.',
+          },
+        ],
+      },
+      {
+        autor: 'Julián (3.º A)',
+        trozos: [
+          {
+            texto: 'Hoy son libros; mañana alguien deja una tele vieja, luego bolsas de basura, y en dos meses tenemos cucarachas y el portal hecho un vertedero. Yo voto que no.',
+            trampa: true,
+          },
+        ],
+      },
+    ],
+    idea: 'falacias/pendiente-resbaladiza',
+    explicacion:
+      'Julián encadena pasos sin explicar ninguno: ¿por qué unos libros llevarían a una tele vieja, y una tele a bolsas de basura? Y en cada paso hay sitio para pararse: Pilar revisa la estantería cada semana y, si sale mal, se quita a los tres meses. Que alguien deje algún trasto es posible; que el portal acabe hecho un vertedero no está justificado en absoluto. No es falso dilema: Julián no reduce las opciones a dos; da por seguro que un primer paso pequeño lleva sin remedio a un desastre.',
+    pregunta: '¿Por qué cada paso llevaría al siguiente, y dónde se podría parar?',
+  },
+  {
+    id: 'la-espada-de-cristal',
+    formato: 'Foro de un videojuego',
+    tanda: 3,
+    mensajes: [
+      {
+        autor: 'Tomeu',
+        usuario: '@tomeu.pixel',
+        trozos: [
+          {
+            texto: 'En Sendas de Ámbar, ¿la espada de cristal aparece si hablas con la herrera antes de cruzar el puente? He hecho una encuesta en el foro.',
+            porQueNo: 'Plantea una pregunta y cuenta qué ha hecho para averiguarlo; todavía no concluye nada.',
+          },
+          {
+            texto: 'Han votado 1.400 personas, y el 81 % dice que sí.',
+            porQueNo: 'Es el resultado de la encuesta, contado tal cual: dice cuánta gente cree que sí. El problema estaría en lo que se concluya con ese dato.',
+          },
+          {
+            texto: 'Con tanta gente diciendo que sí, no hace falta probarlo: es así. Ya lo he puesto en la guía del foro.',
+            trampa: true,
+          },
+        ],
+      },
+      {
+        autor: 'Nora',
+        usuario: '@nora.mapas',
+        trozos: [
+          {
+            texto: 'Yo lo intenté anoche: hablé con la herrera, crucé el puente y nada. Igual hice algo mal; esta tarde lo pruebo otra vez y os cuento.',
+            porQueNo: 'Cuenta lo que ha probado ella misma y no saca una regla de un solo intento: propone repetirlo.',
+          },
+        ],
+      },
+    ],
+    idea: 'falacias/apelacion-a-la-mayoria',
+    explicacion:
+      'Votar en una encuesta es un clic: nadie tiene que decir si lo ha probado, y mucha gente vota lo que ha leído en otro comentario. Así que el 81 % dice cuánta gente lo cree, no cuánta lo ha comprobado: es una buena pista para saber qué probar primero, pero no una prueba de que la espada aparezca. Y en un juego comprobarlo cuesta poco: basta con probarlo varias veces, como propone Nora. Lo tramposo es tomar los votos como prueba y, encima, apuntarlo en la guía, que leerán muchos más. No es efecto de verdad ilusoria: Tomeu no se lo cree porque lo haya oído muchas veces, sino porque lo ha votado mucha gente.',
+    pregunta: '¿Cómo lo sabe toda esa gente: lo ha comprobado o solo lo cree?',
+  },
+  {
+    id: 'la-misma-contrasena',
+    formato: 'Grupo de mensajes de la familia',
+    tanda: 3,
+    sinTrampa: true,
+    mensajes: [
+      {
+        autor: 'Andrés',
+        trozos: [
+          {
+            texto: 'Yo uso la misma contraseña para todo: el correo, el banco, las tiendas… Así no se me olvida.',
+            porQueNo: 'Cuenta lo que hace y por qué; todavía no hay ningún razonamiento que juzgar.',
+          },
+        ],
+      },
+      {
+        autor: 'Carmen',
+        trozos: [
+          {
+            texto: 'El problema es este: de vez en cuando roban las contraseñas de alguna web, y eso no depende de ti, sino de lo bien que las proteja esa web.',
+            porQueNo: 'El primer paso está justificado: pasa de vez en cuando, y suele salir en las noticias. Y no dice que le vaya a pasar seguro, sino que puede pasar.',
+          },
+          {
+            texto: 'Quien las roba no se queda ahí: prueba esas mismas contraseñas en correos y en otras webs, con programas que lo hacen solos.',
+            porQueNo: 'Explica por qué un paso lleva al siguiente: probar la misma contraseña en otros sitios es fácil y barato, y por eso se hace.',
+          },
+          {
+            texto: 'Y si entran en tu correo, pueden darle a «he olvidado mi contraseña» en muchas de tus otras cuentas y cambiarlas.',
+            porQueNo: 'Otro paso que cualquiera puede comprobar: muchísimas webs (tiendas, redes) mandan al correo el enlace para cambiar la contraseña. Los bancos suelen pedir algo más.',
+          },
+          {
+            texto: 'Por eso: una contraseña distinta para cada sitio, con un gestor que las recuerde por ti si hace falta. Y la verificación en dos pasos en el correo y en el banco.',
+            porQueNo: 'Propone frenos concretos para cortar la cadena, en vez de solo asustar con el final.',
+          },
+        ],
+      },
+    ],
+    idea: 'falacias/pendiente-resbaladiza',
+    explicacion:
+      'Pero no lo es: la cadena es corta y cada paso tiene su porqué. A veces roban las contraseñas de una web; probarlas en otros sitios es fácil, y por eso se hace; y el correo abre la puerta a cambiar muchas de las demás. Carmen no dice que vaya a pasar sin remedio, sino que repetir la contraseña permite que un solo robo llegue a muchas cuentas, y explica cómo cortar la cadena. Avisar así es sensato; la trampa sería despacharlo con un «eso es una pendiente resbaladiza».',
+    pregunta: '¿Se explica por qué cada paso lleva al siguiente, y se dice cómo pararlo?',
+  },
+  {
+    id: 'la-cena-del-equipo',
+    formato: 'Grupo de mensajes de un equipo de baloncesto',
+    tanda: 3,
+    mensajes: [
+      {
+        autor: 'Marina',
+        trozos: [
+          {
+            texto: 'Para la cena de fin de temporada ya pagué 150 € por el alquiler del reservado del mesón, el viernes 20. No los devuelven.',
+            porQueNo: 'Es información: qué se ha pagado y que no se puede recuperar.',
+          },
+          {
+            texto: 'Pero en la encuesta, de los 14 del equipo, solo 4 podemos el viernes. El sábado 21 podemos casi todos.',
+            porQueNo: 'Es el dato que más importa. Aquí contar votos sí sirve: la cena es para juntarse, y la encuesta dice qué día puede venir más gente.',
+          },
+        ],
+      },
+      {
+        autor: 'Edu',
+        trozos: [
+          {
+            texto: 'El bar de la plaza nos hace la cena el sábado al mismo precio por persona, sin pagar nada por adelantado.',
+            porQueNo: 'Es una opción nueva, y mira hacia delante: lo que costaría cenar el sábado a partir de ahora.',
+          },
+        ],
+      },
+      {
+        autor: 'Marina',
+        trozos: [
+          {
+            texto: 'Ya, pero son 150 €. Mantenemos el viernes aunque seamos cuatro: si no, los habré tirado.',
+            trampa: true,
+          },
+        ],
+      },
+    ],
+    idea: 'sesgos/coste-hundido',
+    explicacion:
+      'Los 150 € no vuelven, se cene el viernes o el sábado. Lo que queda por decidir es qué plan es mejor a partir de ahora: el viernes, cuatro personas; el sábado, casi todo el equipo y al mismo precio. Cenar el viernes no recupera el dinero; solo deja fuera a diez. Otra cosa sería preguntar en el mesón si pueden pasar la reserva al sábado: eso sí mira hacia delante. No es efecto anclaje: los 150 € no sirven de punto de partida para juzgar otro precio; pesan porque ya están gastados.',
+    pregunta: 'Si no hubiéramos pagado nada todavía, ¿qué plan elegiríamos hoy?',
+  },
+  {
+    id: 'los-fines-de-semana-de-lluvia',
+    formato: 'Grupo de mensajes de amigos',
+    tanda: 3,
+    mensajes: [
+      {
+        autor: 'Nuria',
+        trozos: [
+          {
+            texto: '¿Cuándo hacemos por fin la ruta del pantano?',
+            porQueNo: 'Es una pregunta; todavía no afirma nada.',
+          },
+          {
+            texto: 'Yo propongo un miércoles, que aquí los fines de semana llueve siempre. Desde septiembre, la lluvia ya nos ha fastidiado tres planes.',
+            trampa: true,
+          },
+        ],
+      },
+      {
+        autor: 'Leo',
+        trozos: [
+          {
+            texto: 'Entre semana yo trabajo hasta las tres. Si salimos a las cuatro, se nos hace de noche a mitad de ruta.',
+            porQueNo: 'Es un problema práctico y concreto, que se comprueba mirando a qué hora anochece.',
+          },
+        ],
+      },
+      {
+        autor: 'Mario',
+        trozos: [
+          {
+            texto: 'He mirado el historial de la app del tiempo: desde septiembre, de 16 fines de semana ha llovido en 3. ¿No os acordáis de la sierra o del mercadillo medieval? Hizo un sol estupendo.',
+            porQueNo: 'Es un dato que cuenta todos los fines de semana, no solo los que se recuerdan, y además menciona planes que sí salieron bien.',
+          },
+        ],
+      },
+    ],
+    idea: 'sesgos/sesgo-de-disponibilidad',
+    explicacion:
+      'Los fines de semana en que llovió y se fastidió un plan son fáciles de recordar: hubo un disgusto. Los que hizo bueno, como el de la sierra o el del mercadillo, no dejaron huella. Por eso a Nuria le parece que llueve siempre, aunque desde septiembre solo ha llovido en 3 de 16. Para elegir día, sirve más mirar la previsión de esa semana que fiarse de la impresión (y un miércoles también puede llover). No es generalización apresurada: el problema no es que Nuria haya visto pocos casos (ha vivido los 16 fines de semana, y la lluvia solo cayó en 3), sino que unos se le han quedado grabados y los demás no.',
+    pregunta: '¿Me acuerdo porque pasa mucho, o porque me llamó la atención cuando pasó?',
+  },
 ];
 
 /** Número de tandas (cada una tiene su página). */
-export const TANDAS_TE_LA_CUELAN = 2;
+export const TANDAS_TE_LA_CUELAN = 3;
 export const tandaDe = (p: Publicacion) => p.tanda ?? 1;
 export const rutaTanda = (n: number) => (n === 1 ? '/practica/te-la-cuelan/' : `/practica/te-la-cuelan/tanda-${n}/`);
 

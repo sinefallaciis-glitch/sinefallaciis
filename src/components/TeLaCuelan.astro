@@ -1,5 +1,5 @@
 ---
-// «¿Te la cuelan?» (/practica/te-la-cuelan/, 20-12-2026; tanda 2 en /practica/te-la-cuelan/tanda-2/ desde el 22-12):
+// «¿Te la cuelan?» (/practica/te-la-cuelan/, 20-12-2026; tandas 2 y 3 en /practica/te-la-cuelan/tanda-N/ desde el 22-12):
 // este componente es la página entera de una tanda; las páginas solo dicen qué tanda enseñan.
 // Publicaciones inventadas partidas en trozos; el lector toca
 // el trozo donde cree que está la trampa. Las publicaciones están en src/data/te-la-cuelan.ts.
@@ -24,6 +24,13 @@ const tandas = Array.from({ length: TANDAS_TE_LA_CUELAN }, (_, i) => {
   const hasta = desde + todas.filter((p) => tandaDe(p) === n).length - 1;
   return { n, desde, hasta, ruta: rutaTanda(n) };
 });
+// Textos que cambian según la tanda (al abrir una tanda nueva, añade aquí los suyos; si no, se usan los genéricos).
+const temasTanda: Record<number, string> = { 2: 'de compras, apps, series y videojuegos', 3: 'de grupos de amigos, de vecinos y de familia, y de un foro de videojuegos' };
+const pistasDaleLaVuelta: Record<number, string> = {
+  2: 'el dato contado por los dos lados, la conclusión que de verdad se puede sacar o la razón en vez de la culpa',
+  3: 'la diferencia que sí importa, el paso que faltaba por explicar, lo que de verdad dicen los votos o las cuentas, o una decisión que mire solo hacia delante',
+};
+const ordinales = ['primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima', 'octava', 'novena', 'décima'];
 const titulo = tanda === 1 ? '¿Te la cuelan?' : `¿Te la cuelan? (tanda ${tanda})`;
 const ruta = rutaTanda(tanda);
 // La publicación de la Gran Muralla lleva fuentes al pie; su número se calcula para que no se desfase al añadir otras.
@@ -50,9 +57,10 @@ const inocentes = (p: (typeof publicaciones)[number]) => p.mensajes.flatMap((m) 
 
 <Base
   titulo={titulo}
+  material={{ tipo: 'ejercicio', publico: ['jovenes', 'adultos'] }}
   descripcion={tanda === 1
     ? 'Anuncios, comentarios y mensajes inventados: ¿dónde está la trampa, si es que la hay? Toca la frase tramposa y descubre falacias y sesgos de las redes.'
-    : `Tanda ${tanda} de «¿Te la cuelan?»: ${total} publicaciones inventadas más, de compras, apps, series y videojuegos. Toca la frase tramposa, si la hay.`}
+    : `Tanda ${tanda} de «¿Te la cuelan?»: ${total} publicaciones inventadas más${temasTanda[tanda] ? `, ${temasTanda[tanda]}` : ''}. Toca la frase tramposa, si la hay.`}
 >
   <div class="practica te-la-cuelan">
     <p class="antetitulo"><a href="/practica/">Práctica</a> · Para adolescentes y adultos{tanda > 1 && ` · Tanda ${tanda}`}</p>
@@ -160,8 +168,7 @@ const inocentes = (p: (typeof publicaciones)[number]) => p.mensajes.flatMap((m) 
         <h2>Dale la vuelta</h2>
         <p>
           Elige una publicación de esta tanda que tenga trampa y reescribe solo la frase tramposa para que diga lo mismo
-          sin engañar: el dato contado por los dos lados, la conclusión que de verdad se puede sacar o la razón en vez de
-          la culpa. ¿Sigue convenciendo? Si te apetece más, monta tu propia{' '}
+          sin engañar: {pistasDaleLaVuelta[tanda] ?? 'la conclusión que de verdad se puede sacar con lo que se sabe'}. ¿Sigue convenciendo? Si te apetece más, monta tu propia{' '}
           <a href={`${rutaTanda(1)}#fabrica-de-anuncios`}>Fábrica de anuncios tramposos</a>.
         </p>
       </>
@@ -178,7 +185,7 @@ const inocentes = (p: (typeof publicaciones)[number]) => p.mensajes.flatMap((m) 
     <h2>¿Quieres más?</h2>
     <ul>
       {tandas.filter((t) => t.n !== tanda).map((t) => (
-        <li>{t.n > tanda ? '¿Te has quedado con ganas?' : '¿Te saltaste la primera?'} <a href={t.ruta}>Tanda {t.n} de «¿Te la cuelan?»</a> (publicaciones {t.desde}-{t.hasta}).</li>
+        <li>{t.n > tanda ? (t.n === tanda + 1 ? '¿Te has quedado con ganas?' : '¿Y todavía más?') : `¿Te saltaste la ${ordinales[t.n - 1] ? `${ordinales[t.n - 1]} tanda` : `tanda ${t.n}`}?`} <a href={t.ruta}>Tanda {t.n} de «¿Te la cuelan?»</a> (publicaciones {t.desde}-{t.hasta}).</li>
       ))}
       <li>Casos cortos con tres opciones: <a href="/practica/">¿Qué falacia es?</a> y <a href="/practica/sesgos/">¿Qué sesgo es?</a></li>
       <li>Un caso nuevo cada día: el <a href="/reto/">Reto del día</a>.</li>

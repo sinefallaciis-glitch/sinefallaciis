@@ -2,6 +2,45 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-22 (martes, 4.ª revisión) · «¿Te la cuelan?» tanda 3, mapa del sitio y material educativo para buscadores
+
+**Hecho**
+- **Pieza nueva: «¿Te la cuelan?», tanda 3** (/practica/te-la-cuelan/tanda-3/; adolescentes, adultos y docentes; 11,9
+  pantallas de 16). Seis publicaciones inventadas (16-21) de grupos de amigos, vecinos, familia y un foro de
+  videojuegos: la cafetera de cápsulas que «sale igual de cara» (**falsa equivalencia**), la estantería de libros del
+  portal que acabará en «vertedero» (**pendiente resbaladiza**), la encuesta del foro que «no hace falta probar»
+  (**apelación a la mayoría**), una cadena de avisos sobre repetir contraseñas que **no tiene trampa** (parecía
+  pendiente resbaladiza), la cena del equipo que se mantiene el viernes por los 150 € ya pagados (**coste hundido**)
+  y los fines de semana en que «llueve siempre» (**sesgo de disponibilidad**). Las fichas de falsa equivalencia y
+  coste hundido enlazan ya a su publicación (eran las únicas de esas ideas).
+  Rigor (con búsqueda web): VISTO BUENO con cambios (cifras del café atadas al caso: 35 y 10 céntimos de esa tienda;
+  contraseñas: «muchas» cuentas, no «todas», porque los bancos piden algo más; fuentes INCIBE, NCSC y OWASP
+  confirman robo de contraseñas, relleno de credenciales y recuperación por correo; nombres inventados sin
+  coincidencias). Lector escéptico: apto con cambios («dos por 60 €» se leía como oferta; la encuesta es una pista
+  para saber qué probar, no una prueba; la lluvia parecía generalización con 3 de 3 → Mario recuerda los planes con
+  sol; «y un miércoles también puede llover»). Pedagógico y lectura en voz alta: apto con 11 retoques («lo» sin
+  referente, repeticiones, «¿Te saltaste la segunda tanda?»). QA: apto (Lighthouse 100/100/96/100, el 96 por el
+  antirrobots; probado en móvil y escritorio: trampa, no trampa y «Aquí no hay trampa»).
+- **Mejora (SEO para docentes):** los ejercicios, el reto del día, los dos juegos y la hoja de los palitos se declaran
+  ahora a los buscadores como **material educativo** (`LearningResource`, prop `material` en `Base.astro`), como ya
+  se hacía con los recursos. Y el **mapa del sitio** incluye por fin las tres tandas de «¿Te la cuelan?» y la tanda 2
+  de «¿Qué sesgo es?», que faltaban (Google podía no encontrarlas).
+- **Mejora del sistema:** nuevo KPI técnico «Páginas fuera del mapa del sitio» en `npm run kpis` (avisa si una
+  página pública no está en /sitemap.xml). Estaba en 4, ahora 0.
+- **Arreglo pequeño:** glosario con **«Regresión a la media»** (sale en «Efecto Dunning-Kruger» y ya aparece en su
+  recuadro «Palabras de esta ficha»), revisado por rigor (Galton, 1886) y lectura en voz alta. En «¿Te la cuelan?»,
+  «¿Quieres más?» decía «¿Te saltaste la primera?» para cualquier tanda anterior: ahora nombra bien cada tanda.
+- Sin *issues* de lectores. PR #54 sin comentarios nuevos: no se ha tocado.
+
+**KPIs antes → después**
+- Fichas 76 (sin cambios) · publicaciones de «¿Te la cuelan?» 15 → 21 · páginas fuera del mapa del sitio 4 → 0 ✅ ·
+  enlaces rotos 0 · huérfanas 0 · demasiado largas 0 ✅ (glosario 18,6 → 19,1 de 20) · Lighthouse tanda 3
+  100/100/96/100, glosario 100.
+- Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: darse a conocer (X y docentes); el glosario está a 0,9 pantallas del máximo: antes de otro término,
+plegar las definiciones o partirlo; cuento de la semana desde el 28-12.
+
 ## 2026-12-22 (martes, 3.ª revisión) · Libro-juego «Elige tu camino: el poto mustio», ruta de docentes y tarjeta de encuadre
 
 **Hecho**
