@@ -133,8 +133,9 @@ mejor que la de la carta, ¡apuntadla y guardadla con la baraja!
 > **Para docentes:** cada juego dura unos 15-20 minutos y funciona de 9 a 17 años. Con los más pequeños, empezad
 > con solo cinco cartas (ad hominem, hombre de paja, falso dilema, causa falsa y generalización apresurada); con
 > adolescentes, pedid que los ejemplos inventados salgan de redes o anuncios. Para repasar antes de jugar, tenéis
-> [la chuleta de falacias](/falacias/chuleta/); para seguir practicando, [¿Qué falacia es?](/practica/) y los
-> acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).
+> [la chuleta de falacias](/falacias/chuleta/); para seguir practicando, [¿Qué falacia es?](/practica/), los
+> acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/) y, para las trampas de la propia cabeza, la
+> [baraja de sesgos](/recursos/baraja-de-sesgos/).
 
 ## Para pensar
 
@@ -146,8 +147,8 @@ mejor que la de la carta, ¡apuntadla y guardadla con la baraja!
 ## Reverso para las cartas (opcional)
 
 Si quieres que todas las cartas sean iguales por detrás, al imprimir esta ficha la **última hoja** trae nueve
-reversos como este. Como son doce cartas, imprime solo esa hoja dos veces (en el menú de imprimir, elige la última página), recórtalos y
-pega cada carta sobre un reverso. Así, cuando estén boca abajo, nadie sabrá cuál es cuál.
+reversos como este. Como son doce cartas, imprime esa última hoja una vez más (en el menú de imprimir, elige la última página): tendrás
+18 reversos y te sobrarán seis. Recórtalos y pega cada carta sobre un reverso. Así, cuando estén boca abajo, nadie sabrá cuál es cuál.
 
 <div class="reversos">
 <div class="reverso" aria-hidden="true"><span class="reverso-marca">?</span><span class="reverso-nombre">Sine Fallaciis</span><span class="reverso-sub">Baraja de falacias</span><span class="reverso-lema">¿Y cómo lo sabemos?</span></div>
