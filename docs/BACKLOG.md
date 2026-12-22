@@ -20,7 +20,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
     Si cambia el nombre o la definición de una ficha, revisar las constantes FAL y CL de `public/juegos/la-bruma/juego.html`.
   - **Carnet de detective**: insignias al completar las tandas de práctica de cada idea (guardadas solo en el
     dispositivo) y un diploma imprimible para peques o para clase.
-  - **Historia de elige tu camino** (9-12): las decisiones del lector muestran el sesgo de confirmación.
+  - **Libro-juego** hecho el 22-12 (/recursos/elige-tu-camino-el-poto-mustio/, 9-12, sesgo de confirmación; un paso
+    cada vez con CSS, clase `libro-juego` y secciones `paso-N`). Siguiente: si se visita, otro para adolescentes (p. ej.
+    coste hundido o disponibilidad con redes). Los pasos van con títulos `## N` (el índice «En esta ficha» los ignora).
   - **Escape room de la lógica** (9-12 y clase): una cadena de acertijos que abre un «candado».
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
   `npm run kpis`): **32/32 desde el 21-12** (peques completo con «El canguro Simón y los pañuelos de colores»).
@@ -35,8 +37,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 ## P2
 - **Baraja de sesgos** hecha el 22-12 (12 cartas; falta el punto ciego, que podría ser un «comodín»). Si gusta, valorar
   las dos barajas en la ruta de docentes de «Empieza aquí» y una hoja de reglas en una sola cara.
-- Ficha «Efecto de encuadre»: su actividad usa «80 % sin grasa»; en la UE esas etiquetas están prohibidas
-  (Reglamento 1924/2006). Funciona como tarjeta inventada, pero valorar cambiarla (ojo: 15,5 de 16 pantallas).
+- Ficha «Efecto de encuadre» en 15,6 de 16 pantallas (22-12, tarjeta de tiros libres): no alargarla.
 - Datos estructurados `LearningResource` en recursos (22-12): comprobarlos con Search Console cuando la haya (🔒).
 - **Baraja de falacias** (15-12, 12 cartas): si gusta, segunda baraja con las otras falacias (reverso
   común para recortar y pegar hecho el 15-12; la hoja de reversos vale para cualquier baraja nueva); valorarla en la ruta de docentes de «Empieza aquí» (sustituyendo). Al

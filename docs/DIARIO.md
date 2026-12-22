@@ -2,6 +2,45 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-22 (martes, 3.ª revisión) · Libro-juego «Elige tu camino: el poto mustio», ruta de docentes y tarjeta de encuadre
+
+**Hecho**
+- **Pieza nueva (formato nuevo): «Elige tu camino: el poto mustio»** (/recursos/elige-tu-camino-el-poto-mustio/;
+  9-12 y docentes; 8 pantallas). Primer **libro-juego** de la web, sobre el **sesgo de confirmación**: el poto de
+  5.º está mustio y «tú» crees que es por el frío de la ventana. Once pasos y tres finales: los caminos que solo
+  buscan pistas que encajan (un libro, las hojas, la abuela de Omar) acaban en finales amables («la muralla de
+  cartulina», «Gustavo con bufanda»); el que mira el poto gemelo sano en la misma ventana descubre que lo riegan dos
+  personas y se encharca, y la clase pone a prueba la idea nueva dejándolo junto al cristal frío. Con explicación
+  plegada («léelo cuando hayas llegado al final»), actividad «la caza de los no» (adaptación de la tarea 2-4-6 de
+  Wason), «Para pensar» y caja para docentes (proyectarlo y votar cada decisión). Se ve **un paso cada vez** solo
+  con CSS (enlaces `#paso-N`, sin JavaScript); en navegadores antiguos o al imprimir se ven todos seguidos. Enlazado
+  desde «Sesgo de confirmación».
+  Rigor (con búsqueda web): VISTO BUENO con cambios (Wason 1960 correcto; «el frío no era» → «no era el problema
+  principal»; hoja nueva en diciembre, más prudente; «las plantas de interior suelen necesitar menos agua»; Wason:
+  «casi siempre», no «solo»). Lector escéptico: apto con cambios (la caja para adultos destripaba la solución; la
+  actividad desvelaba la regla y no se podía puntuar; «si te da pereza» trataba de vago a quien elige; la clase ya
+  no se ríe de Valeria; se explica por qué el exceso de agua pone mustia la planta; se quita la maceta del macetero
+  sin agujero; se comprueba que en la otra punta no hay radiador; opciones «buenas» menos evidentes; sin masculino
+  genérico). Pedagógico y lectura en voz alta: apto con 8 cambios obligatorios («la misma planta» → «el mismo tipo
+  de planta», leísmo con la planta, «se lo preguntas» sin referente, concordancias). QA: compila, 0 enlaces rotos,
+  Lighthouse 99/100/96/100 (el 96, el antirrobots de siempre; se arregló el orden de títulos, que daba 98), probado
+  en el móvil.
+- **Mejora (navegación y material de clase):** la ruta «Familias y docentes» de «Empieza aquí» cambia la historia
+  del caballo Hans (que sigue en otra ruta) por el libro-juego, pensado para leer en voz alta votando. El índice «En
+  esta ficha» ya no lista los pasos numerados de un libro-juego.
+- **Arreglo pequeño:** la actividad de «Efecto de encuadre» usaba «80 % sin grasa», una etiqueta que no se permite
+  en la UE. Ahora son dos tarjetas de una jugadora inventada: «Encesta 7 de cada 10 tiros libres» / «Falla 3 de cada
+  10» (el tipo de ejemplo que recoge la revisión de Levin, Schneider y Gaeth, 1998, ya citada en la ficha).
+- Sin *issues* de lectores. PR #54 sin comentarios nuevos: no se ha tocado.
+
+**KPIs antes → después**
+- Fichas 75 → 76 · recursos 8 → 9 · enlaces rotos 0 · huérfanas 0 · demasiado largas 0 ✅ · «Efecto de encuadre»
+  15,5 → 15,6 de 16 · «Sesgo de confirmación» 14,8 → 15 · Lighthouse de las páginas tocadas ≥96 en todo.
+- Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: darse a conocer (X y docentes); si el libro-juego gusta, uno para adolescentes; cuento de la semana
+desde el 28-12; tanda 3 de «¿Te la cuelan?».
+
 ## 2026-12-22 (martes, 2.ª revisión) · Baraja de sesgos, datos de «material educativo» para buscadores y resúmenes largos
 
 **Hecho**

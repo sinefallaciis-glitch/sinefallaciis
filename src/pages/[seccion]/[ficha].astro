@@ -31,7 +31,7 @@ const { Content, headings } = await render(f);
 // «En esta ficha»: índice plegado con los apartados principales (títulos ## del texto), para saltar
 // directamente a «Cómo responder» o a la actividad final sin bajar pantalla a pantalla en el móvil.
 // Solo en fichas con 4 o más apartados y nunca en los cuentos (son cortos y se leen de corrido).
-const apartados = f.collection === 'cuentos' ? [] : headings.filter((h) => h.depth === 2);
+const apartados = f.collection === 'cuentos' ? [] : headings.filter((h) => h.depth === 2 && !/^\d+$/.test(h.text)); // los pasos numerados de un libro-juego no cuentan
 const conIndice = apartados.length >= 4;
 const d = f.data as Record<string, any>;
 const sugeridas = await relacionadas(f);
