@@ -72,10 +72,22 @@ const lectura = enVozAlta
 const url = new URL(`/${seccion.id}/${f.id}/`, Astro.site).href;
 const roles: Record<string, string> = { ninos: 'niños hasta 8 años', mayores: 'niños de 9 a 12 años', jovenes: 'adolescentes', adultos: 'adultos', educadores: 'docentes y familias' };
 const sitio = { '@type': 'Organization', name: 'Sine Fallaciis', url: new URL('/', Astro.site).href };
+// Los recursos (barajas, guías, retos para clase) se marcan además como material educativo (LearningResource),
+// para que los buscadores los puedan enseñar a docentes que buscan material de aula.
+const niveles: Record<string, string> = { ninos: 'Educación Infantil y primeros cursos de Primaria', mayores: 'Educación Primaria (9-12 años)', jovenes: 'Educación Secundaria', adultos: 'Adultos' };
+const esRecurso = f.collection === 'recursos';
+const datosEducativos = esRecurso
+  ? {
+      learningResourceType: d.formato ?? 'actividad',
+      educationalUse: 'actividad de aula',
+    }
+  : {};
+const nivelesFicha = (d.publico ?? []).filter((p: string) => p in niveles).map((p: string) => niveles[p]);
+if (esRecurso && nivelesFicha.length) (datosEducativos as any).educationalLevel = nivelesFicha;
 const datosEstructurados = [
   {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': esRecurso ? ['Article', 'LearningResource'] : 'Article',
     headline: d.titulo,
     description: d.resumen,
     url,
@@ -86,6 +98,8 @@ const datosEstructurados = [
     author: sitio,
     publisher: sitio,
     license: 'https://creativecommons.org/licenses/by/4.0/',
+    isAccessibleForFree: true,
+    ...datosEducativos,
     keywords: d.etiquetas.join(', '),
     wordCount: palabras,
     timeRequired: `PT${minutos}M`,

@@ -2,7 +2,7 @@
 titulo: El armadillo Rufo y la torre de bloques
 edad: 4-8 años
 publico: [ninos, educadores]
-resumen: "La torre de Rufo se cae una y otra vez. La marmota Matilde tiene una idea, pero Rufo no quiere ni oírla. ¿Por la idea… o por Matilde?"
+resumen: "La torre de Rufo se cae sin parar. Matilde tiene una idea, pero Rufo no quiere ni oírla. ¿Por la idea… o por Matilde?"
 fecha: 2026-12-04
 etiquetas: [escuchar, comprobar, ataque a la persona]
 orden: 13

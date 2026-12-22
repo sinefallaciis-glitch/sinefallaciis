@@ -33,7 +33,12 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuentos: como mucho uno por semana (regla del 05-12). El de la semana del 21-12 ya está (sesgo de grupo, «El canguro Simón»). Siguiente, desde el 28-12. Otras ideas sin cuento con sentido para peques: sesgo retrospectivo «¡ya lo sabía!»; efecto halo se parece mucho a «El ruiseñor Tino»). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
-- **Baraja de falacias** (15-12, 12 cartas): si gusta, segunda baraja con las otras falacias y una de sesgos (reverso
+- **Baraja de sesgos** hecha el 22-12 (12 cartas; falta el punto ciego, que podría ser un «comodín»). Si gusta, valorar
+  las dos barajas en la ruta de docentes de «Empieza aquí» y una hoja de reglas en una sola cara.
+- Ficha «Efecto de encuadre»: su actividad usa «80 % sin grasa»; en la UE esas etiquetas están prohibidas
+  (Reglamento 1924/2006). Funciona como tarjeta inventada, pero valorar cambiarla (ojo: 15,5 de 16 pantallas).
+- Datos estructurados `LearningResource` en recursos (22-12): comprobarlos con Search Console cuando la haya (🔒).
+- **Baraja de falacias** (15-12, 12 cartas): si gusta, segunda baraja con las otras falacias (reverso
   común para recortar y pegar hecho el 15-12; la hoja de reversos vale para cualquier baraja nueva); valorarla en la ruta de docentes de «Empieza aquí» (sustituyendo). Al
   imprimir salen 6 cartas por hoja en las dos primeras (la cabecera ocupa sitio en la 1.ª).
 - Reto del día: retos de días anteriores (/reto/?dia=…) desde el 19-12: medir si alguien los abre (visitas a /reto/ con `?dia=`). Si se usan, valorar un «archivo» completo o que la portada diga «¿te perdiste el de ayer?».

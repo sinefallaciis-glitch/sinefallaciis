@@ -2,6 +2,40 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-22 (martes, 2.ª revisión) · Baraja de sesgos, datos de «material educativo» para buscadores y resúmenes largos
+
+**Hecho**
+- **Pieza nueva: «Baraja de sesgos»** (/recursos/baraja-de-sesgos/; 9-12, adolescentes, adultos y docentes; 15 de 20
+  pantallas; al imprimir, 5 hojas como la de falacias). Doce cartas, una por sesgo (todos menos el punto ciego, que
+  sale en «Para pensar»), con ejemplo, pista y **antídoto** (la pregunta que conviene hacerse), y tres juegos:
+  «¿Qué sesgo es?», «Me pasó a mí» (contar una vez en que caíste tú, nunca otra persona; se puede pasar) y «El
+  antídoto». Completa O1-KR3 (material imprimible de clase).
+  Rigor (con búsqueda web): VISTO BUENO con cambios (en la UE no se puede etiquetar «X % sin grasa» → el yogur pasa
+  a dos campamentos; la pista del Dunning-Kruger ya no habla de «empezar» sino de saber poco; el antídoto de
+  confirmación apuntaba al lado equivocado; «en clase» mezclaba fiarse de una fuente). Lector escéptico: apto con
+  cambios (en confirmación y coste hundido el personaje podía tener razón → Leo recoge y no se le cree; el libro
+  pasa a monedas de un juego; el primo «que aprendió ayer»; el halo, con el examen de inglés; las cabañas, sin
+  conocer a nadie; reglas: decide un tercero si hay dudas, se puede pasar, la lista de nombres a la vista; la
+  cuenta de los reversos). Pedagógico y lectura en voz alta: apto con 17 retoques («la suya» sin referente, «¡Lo ha
+  clavado!», «repiten» se leía como repetir curso, pasos con varias ideas). QA: apto (una coma; nivel educativo
+  vacío en las guías; 0 enlaces rotos; Lighthouse 100/100/96/100, el 96 como siempre por el antirrobots).
+- **Mejora (SEO para docentes):** los recursos (barajas, guías, retos de clase) se declaran ahora a los buscadores
+  como **material educativo** (`LearningResource`: tipo, uso «actividad de aula» y nivel: Primaria, Secundaria,
+  adultos), y todas las fichas como gratuitas (`isAccessibleForFree`). Ayuda a salir en búsquedas de material de
+  aula, que es por donde pueden llegar docentes (prioridad «darse a conocer»). Enlaces a la baraja nueva desde
+  /para/docentes/, /recursos/, la chuleta de sesgos y la baraja de falacias.
+- **Arreglos pequeños:** el resumen de «El armadillo Rufo» tenía 28 palabras (máx. 25): ahora 24. `npm run kpis`
+  avisa ya de cualquier resumen de más de 25 palabras (nuevo KPI, en 0). En la baraja de falacias, «imprime solo esa
+  hoja dos veces» daba 27 reversos: ahora «una vez más: 18, sobran seis».
+- Sin *issues* de lectores. PR #54 sin comentarios nuevos: no se ha tocado.
+
+**KPIs antes → después**
+- Fichas 74 → 75 · recursos 7 → 8 · resúmenes de más de 25 palabras 1 → 0 ✅ · enlaces rotos 0 · huérfanas 0 ·
+  páginas demasiado largas 0 ✅ · Lighthouse baraja de sesgos 100/100/96/100, /para/docentes/ 100.
+- Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: darse a conocer (X y docentes); cuento de la semana desde el 28-12; tanda 3 de «¿Te la cuelan?».
+
 ## 2026-12-22 (martes) · «¿Te la cuelan?» tanda 2, juegos en las páginas por edad y fuentes de «Equívoco»
 
 **Hecho**

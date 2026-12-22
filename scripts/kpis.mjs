@@ -279,6 +279,10 @@ const kpis = {
     enlacesInternosMedios: media(enlacesPorFicha),
     fichasHuerfanas: huerfanas.length,
     palabrasMedias: media(fichas.map((f) => f.palabras)),
+    // Guía de estilo: resumen de 25 palabras como mucho (sale en listados, buscadores y al compartir).
+    resumenLargo: fichas
+      .filter((f) => String(f.datos.resumen || '').split(/\s+/).filter(Boolean).length > 25)
+      .map((f) => f.id),
   },
   aprendizaje: {
     pctIdeasConCuento: pct(ideasTodas.length - ideasSinCuento.length, ideasTodas.length),
@@ -330,11 +334,13 @@ Por público: ${Object.entries(c.porPublico).map(([k, v]) => `${k} ${v}`).join('
 | Enlaces internos por ficha (media) | ${q.enlacesInternosMedios} ${ok(q.enlacesInternosMedios >= 2)} | ≥2 |
 | Fichas huérfanas (nadie las enlaza) | ${q.fichasHuerfanas} ${ok(q.fichasHuerfanas === 0)} | 0 |
 | Palabras por ficha (media) | ${q.palabrasMedias} | — |
+| Fichas con resumen de más de 25 palabras | ${q.resumenLargo.length} ${ok(q.resumenLargo.length === 0)} | 0 |
 
 Legibilidad INFLESZ por público (alarma si una ficha baja de: ninos 80, mayores 70, jovenes 65, adultos 55):
 ${Object.entries(q.legibilidadPorPublico).map(([k, v]) => `${k} ${v ?? '—'}`).join(' · ')}
 ${q.legibilidadBajaObjetivo.length ? 'Por debajo del objetivo: ' + q.legibilidadBajaObjetivo.join(', ') : ''}
 ${q.sinFuentes.length ? 'Sin fuentes: ' + q.sinFuentes.join(', ') : ''}
+${q.resumenLargo.length ? 'Resumen de más de 25 palabras: ' + q.resumenLargo.join(', ') : ''}
 
 ## Aprender y equilibrio
 | KPI | Valor | Objetivo |
