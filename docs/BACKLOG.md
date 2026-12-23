@@ -17,7 +17,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
     Investigación sobre juegos de «vacunación» contra bulos (*Bad News*, Roozenbeek y van der Linden, 2019):
     revisar con rigor antes de citarla.
   - **Juegos** hechos el 20-12 (/juegos/: «La Bruma» en 3D y «El Trilero»; enlazados desde /para/ el 22-12; /para/adultos/ en 9,6 de 10 pantallas). Siguiente: medir visitas; 🔒 valorar
-    «Juegos» en el menú; ideas: barrios con jefes que encadenan falacias, modo peques, sonido, temporadas del Trilero.
+    «Juegos» en el menú; ideas para mejorarlos (ver la petición de Miguel, abajo): barrios con jefes que encadenan falacias, modo peques, sonido, temporadas del Trilero.
     Si cambia el nombre o la definición de una ficha, revisar las constantes FAL y CL de `public/juegos/la-bruma/juego.html`.
   - **Carnet de detective**: insignias al completar las tandas de práctica de cada idea (guardadas solo en el
     dispositivo) y un diploma imprimible para peques o para clase.
@@ -27,6 +27,13 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Sala de escape** hecha el 23-12 (/recursos/sala-de-escape-el-armario-de-la-musica/, 9-12 y clase). Para otra: escribir
     en la ficha `<form class="candado" data-candado="1234" hidden>` y `<details class="armario">`; `Candado.astro` se carga
     solo. Siguiente: si se usa, una para adolescentes (capturas y mensajes) y abrir el DOI de Wason (1968) para confirmarlo.
+  - **Mejorar los videojuegos y hacerlos más atractivos** (petición de Miguel, 23-12): PRIORIDAD de las próximas revisiones.
+    Jugar a fondo a La Bruma y El Trilero, apuntar qué aburre o no se entiende (sobre todo en el móvil) y mejorarlos.
+  - **Historias con opciones, en formato videojuego** (Miguel, 23-12): le gusta «El poto mustio»; las próximas, con escenas
+    dibujadas, personajes y objetos que se tocan, no solo texto. Valorar rehacer así la del poto como primera prueba.
+  - «El último trozo de tarta» (juegos de sobremesa): **descartado por Miguel el 23-12**. No volver a proponerlo.
+  - **Bloque «Para jugar» en la portada** (23-12; 8,6 de 10 pantallas): cambiar sus cuatro enlaces de vez en cuando
+    (constante `paraJugar` en `src/pages/index.astro`) y, cuando haya visitas, ver cuáles se abren.
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
   `npm run kpis`): **32/32 desde el 21-12** (peques completo con «El canguro Simón y los pañuelos de colores»).
   Revisar la lista cada mes (¿faltan ideas importantes para alguna edad?).
@@ -39,7 +46,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P2
 - **Glosario en 16,7 de 20 pantallas** (23-12, «Más en» dentro del desplegable): sitio para ~8 términos (ensayo controlado,
-  grupo de comparación, encuadre…). /para/9-12/ en 9,8 de 10: no añadir nada sin quitar algo. Fichas en 16,0 justas (coste hundido, verdad ilusoria): la medida
+  grupo de comparación, encuadre…). /para/9-12/ en 9,8 de 10 y /para/adultos/ en 9,9: no añadir nada sin quitar algo. Fichas en 16,0 justas (coste hundido, verdad ilusoria): la medida
   varía ±0,3, vigilar que no salten.
 - Mapa del sitio: las páginas sueltas se añaden a mano en `src/pages/sitemap.xml.ts`; el KPI «Páginas fuera del
   mapa del sitio» (22-12) avisa si falta alguna. Material educativo (`material` en `Base.astro`) para cada juego o
@@ -155,8 +162,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   de «Empieza aquí» (anuncios, «gratis»). La chuleta de falacias sigue en 1 hoja con 24: queda sitio para ~1 más.
 - Glosario: «ambigüedad»/«anfibología» si más fichas hablan de lenguaje; «exogrupo» se menciona dentro de «Endogrupo».
 
-- «Los rayos N» (12-12): fuentes Wood (1904, *Nature* 70) y Klotz (1980, *Scientific American*) revisadas sin
-  búsqueda web; confirmar en línea. Pendiente de confirmar si Wood se guardó el prisma en el bolsillo (relatos
+- «Los rayos N» (12-12): fuentes Wood (1904) y Klotz (1980) confirmadas con búsqueda web el 23-12
+  (la página final de Klotz, 175, solo en Wikipedia). Pendiente de confirmar si Wood se guardó el prisma en el bolsillo (relatos
   posteriores) y el premio de la Academia a Blondlot en 1904 (se dejó fuera). Apartado 8 de la guía de 9-12
   hecho el 12-12: si se usa, valorar una plantilla imprimible de los 6 folios. Valorarla en la ruta de 9-12 de «Empieza aquí». Más historias
   posibles: la talidomida y los ensayos clínicos.
@@ -172,7 +179,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   (/practica/tanda-3/): buen candidato para el reto del día.
 
 ## P3
-- Historia «Franklin y el fluido invisible» (06-12, ~1.000 palabras, algo más de las 900 de 9-12): confirmar volumen y páginas de Lopez (1993) y Herr (2005) con búsqueda web. Valorarla en la ruta de 9-12 de «Empieza aquí». Si se confirma en el informe de 1784 que Deslon respondió que todos los árboles tienen algo de fluido, es un buen ejemplo de excusa a posteriori para adolescentes.
+- Historia «Franklin y el fluido invisible» (06-12, ~1.000 palabras, algo más de las 900 de 9-12): Herr (2005) confirmado con búsqueda web el 23-12; de Lopez (1993) falta confirmar volumen y páginas (mirar PubMed 8209564). Valorarla en la ruta de 9-12 de «Empieza aquí». Si se confirma en el informe de 1784 que Deslon respondió que todos los árboles tienen algo de fluido, es un buen ejemplo de excusa a posteriori para adolescentes.
 - Segunda tanda de «Detectives de falacias»: ya hay falacias suficientes (autoridad, *ad populum*, causa falsa, generalización).
 - Versión en audio de los cuentos.
 - 🔒 Activar Cloudflare Web Analytics y medir audiencia.

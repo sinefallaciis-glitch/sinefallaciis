@@ -2,6 +2,24 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-23 (miércoles, 2.ª revisión) · Juegos en la portada y fuentes confirmadas
+
+**Hecho**
+- **Mejora (navegación): bloque «Para jugar» en la portada**, con cuatro formatos que antes no se veían desde allí (¿Te la
+  cuelan?, La Bruma, El poto mustio y la sala de escape), y apartado «Para jugar en compañía» en /juegos/.
+- **Arreglo pequeño:** fuentes de «Los rayos N» (Wood, Klotz) y «Franklin» (Herr) confirmadas en línea, sin contradicciones con
+  las fichas. De Lopez (1993) siguen sin confirmar volumen y páginas. Textos de /para/adultos/ algo más cortos.
+- **Descartado por Miguel:** la pieza nueva propuesta, «El último trozo de tarta» (juegos de sobremesa). No se publica.
+- **Lo que pide Miguel:** le gusta «El poto mustio»; las próximas historias con opciones, mejor en formato videojuego.
+  Y dedicar tiempo a mejorar los videojuegos. Apuntado en CLAUDE.md y arriba del backlog.
+- Sin *issues* de lectores. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada en esta sesión).
+
+**KPIs antes → después**
+- Fichas 77 (sin cambios) · enlaces rotos 0 · huérfanas 0 · demasiado largas 0 ✅ · portada 7,7 → 8,6 de 10 pantallas.
+- Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: mejorar los videojuegos (La Bruma y El Trilero); cuento de la semana desde el 28-12.
+
 ## 2026-12-23 (miércoles) · «Sala de escape: el armario de la música», glosario más corto y erratas
 
 **Hecho**

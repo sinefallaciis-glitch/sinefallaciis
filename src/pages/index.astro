@@ -18,6 +18,13 @@ const porEdad = (Object.keys(paginasPublico) as PublicoId[]).map((p) => ({
   total: todasFichas.filter((f) => (f.data.publico as string[]).includes(p)).length,
 }));
 
+// Bloque «Para jugar» (23-12-2026): los formatos más allá de la ficha de texto, que antes no se veían desde la portada.
+const paraJugar = [
+  { url: '/practica/te-la-cuelan/', titulo: '¿Te la cuelan?', texto: 'Mensajes y anuncios inventados: toca el trozo donde está la trampa.' },
+  { url: '/juegos/la-bruma/', titulo: 'La Bruma', texto: 'Una ciudad en 3D en la que cada vecino comete una falacia.' },
+  { url: '/recursos/elige-tu-camino-el-poto-mustio/', titulo: 'El poto mustio', texto: 'Una historia en la que decides tú: ¿qué le pasa a la planta de clase? De 9 a 12 años.' },
+  { url: '/recursos/sala-de-escape-el-armario-de-la-musica/', titulo: 'El armario de la música', texto: 'Una sala de escape con un candado de cuatro cifras. De 9 a 12 años.' },
+];
 ---
 
 <Base>
@@ -51,6 +58,14 @@ const porEdad = (Object.keys(paginasPublico) as PublicoId[]).map((p) => ({
 
   <RetoRapido />
 
+  <section class="para-jugar" aria-labelledby="para-jugar">
+    <h2 id="para-jugar">Para jugar</h2>
+    <ul>
+      {paraJugar.map((j) => <li><a href={j.url}>{j.titulo}</a> {j.texto}</li>)}
+    </ul>
+    <p class="meta"><a href="/juegos/">Todos los juegos</a></p>
+  </section>
+
   <h2>Secciones</h2>
   <ul class="rejilla">
     {secciones.map((s) => (
@@ -79,6 +94,10 @@ const porEdad = (Object.keys(paginasPublico) as PublicoId[]).map((p) => ({
 </Base>
 
 <style>
+  .para-jugar { margin-top: 2rem; }
+  .para-jugar ul { list-style: none; padding: 0; margin: 0.75rem 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .para-jugar li { margin: 0; padding: 0.6rem 0.9rem; border-left: 4px solid var(--acento); background: var(--papel-2); border-radius: 0 8px 8px 0; }
+  .para-jugar li a { display: block; font-family: var(--sans); font-weight: 700; padding: 0.2rem 0; }
   .busqueda-rapida { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; font-family: var(--sans); }
   .busqueda-rapida label { width: 100%; font-size: 0.95rem; color: var(--tinta-suave); }
   .busqueda-rapida input {

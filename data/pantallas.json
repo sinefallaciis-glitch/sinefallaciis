@@ -2,7 +2,7 @@
  "fecha": "2026-12-23",
  "altoPantalla": 667,
  "paginas": {
-  "/": 7.7,
+  "/": 8.6,
   "/buscar/": 1.5,
   "/cuentos/": 7.5,
   "/cuentos/el-armadillo-rufo-y-la-torre-de-bloques/": 12.3,
@@ -60,7 +60,7 @@
   "/historias/james-lind-y-el-escorbuto/": 13.4,
   "/historias/john-snow-y-el-colera/": 13.2,
   "/historias/los-rayos-n/": 12.8,
-  "/juegos/": 2.9,
+  "/juegos/": 3.7,
   "/juegos/el-trilero/": 2.7,
   "/juegos/la-bruma/": 4.8,
   "/libros/": 2.5,
