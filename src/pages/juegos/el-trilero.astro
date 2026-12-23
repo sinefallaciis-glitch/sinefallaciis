@@ -1,6 +1,7 @@
 ---
 // «El Trilero» (/juegos/el-trilero/, 20-12-2026): ocho pruebas con trampas de sesgos escondidas; al final, el juego
-// revela cada truco. El juego está en public/juegos/el-trilero/juego.html. La página no destripa las trampas: la
+// revela cada truco. Desde el 23-12 hay tres rondas de cubiletes y una segunda parte, «La revancha» (constante T del juego).
+// El juego está en public/juegos/el-trilero/juego.html. La página no destripa las trampas: la
 // solución para docentes va plegada al final.
 import Base from '../../layouts/Base.astro';
 import Comentario from '../../components/Comentario.astro';
@@ -10,7 +11,7 @@ import Juego from '../../components/Juego.astro';
 <Base
   titulo="El Trilero"
   material={{ tipo: 'juego', publico: ['jovenes', 'adultos'] }}
-  descripcion="Ocho pruebas rápidas de lógica con un truco escondido. ¿Cuántas veces te la cuela el trilero? Un juego sobre sesgos para adolescentes y adultos."
+  descripcion="Tres cubiletes, ocho pruebas rápidas de lógica y un truco escondido. ¿Cuántas veces te la cuelan? Un juego sobre sesgos para adolescentes y adultos."
 >
   <p class="antetitulo"><a href="/juegos/">Juegos</a> · Para adolescentes y adultos</p>
   <h1>El Trilero</h1>
@@ -26,13 +27,17 @@ import Juego from '../../components/Juego.astro';
   </div>
 
   <p class="trilero-intro">
-    Ocho pruebas rápidas de lógica y cultura general. Ganas puntos con cada respuesta. Parece fácil, pero, como en el
-    juego de los cubiletes, hay truco. Al final descubrirás cuántas veces te la ha colado el trilero.
+    Una urraca con bombín mueve los cubiletes y te pone ocho pruebas rápidas de lógica y cultura general. Ganas puntos
+    con cada respuesta. Parece fácil, pero hay truco. Al final descubrirás cuántas veces te la ha colado.
+  </p>
+  <p class="trilero-intro">
+    ¿Ya lo conoces? Ve directamente a <strong>la revancha</strong>: seis tratos en cada partida, unos con trampa y otros
+    limpios. Gana quien sabe distinguirlos, no quien desconfía de todo.
   </p>
 
-  <Juego src="/juegos/el-trilero/juego.html" titulo="El Trilero, juego de pruebas" texto="Jugar a El Trilero" />
+  <Juego src="/juegos/el-trilero/juego.html" titulo="El Trilero, juego de pruebas" texto="Jugar a El Trilero" barra />
 
-  <p class="meta">Unos 3 minutos. Tus respuestas no se guardan ni se envían a ningún sitio.</p>
+  <p class="meta">Unos 5 minutos, y otros 3 la revancha. Tus respuestas no se envían a ningún sitio; tu récord y el sonido se guardan solo en tu dispositivo.</p>
 
   <details class="caja">
     <summary><strong>Para docentes y curiosos</strong> (contiene la solución: juega antes)</summary>
@@ -46,11 +51,18 @@ import Juego from '../../components/Juego.astro';
       <li>¿Es más probable una cosa sola o esa cosa más otra? La falacia de la conjunción.</li>
       <li>Una cuenta fácil con cuenta atrás y lo que «respondieron otros jugadores» (inventado): <a href="/falacias/apelacion-a-la-mayoria/">apelación a la mayoría</a> y prisa.</li>
       <li>Y los puntos: salen al azar, aciertes o no, para que te sientas listo y no sospeches.</li>
+      <li>Las rondas de cubiletes: las dos primeras son de verdad; en la tercera, la bola no está bajo ninguno.</li>
     </ul>
     <p>
-      <strong>En clase:</strong> que cada alumno juegue sin hablar y anote su resultado. Después, comparad: ¿en qué
-      trampas cayó más gente? ¿Por qué creéis que funcionan? Para terminar, cada grupo inventa una trampa nueva para el
-      trilero.
+      <strong>La revancha</strong> tiene 17 tratos: once con trampa y seis limpios. En cada partida salen seis al azar, y tras
+      cada respuesta se explica por qué. Los tratos limpios están a propósito: pensar bien también es reconocer cuándo
+      alguien tiene razón.
+    </p>
+    <p>
+      <strong>En clase:</strong> que cada alumno juegue sin hablar y anote su resultado. Luego, comparad: ¿en qué
+      trampas cayó más gente? ¿Por qué creéis que funcionan? A continuación, jugad la revancha entre todos en la pizarra, votando
+      cada trato antes de levantar el cubilete. Para terminar, cada grupo inventa un trato, con trampa o limpio, y los
+      demás deciden cuál es.
     </p>
   </details>
 
