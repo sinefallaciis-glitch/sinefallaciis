@@ -2,6 +2,39 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-23 (miércoles) · «Sala de escape: el armario de la música», glosario más corto y erratas
+
+**Hecho**
+- **Pieza nueva (formato nuevo): «Sala de escape: el armario de la música»**
+  (/recursos/sala-de-escape-el-armario-de-la-musica/; 9-12 y docentes; 11,9 pantallas de 16). Cuatro sobres, cada uno con una
+  cifra, y un candado que se abre en la propia página: probar cada opción (solo una frase es verdad), qué cajas hay que mirar
+  para saber si se cumple una regla (tarea de selección de Wason, 1968), cuántas personas lo han comprobado de verdad
+  (**apelación a la mayoría**) y cambiar una sola cosa cada vez (**causa falsa**). Pistas plegadas; al tercer intento el
+  candado dice qué sobre repasar. Impresa: cada sobre entero para recortar, sin pistas y con las soluciones en hoja aparte.
+  Sin JavaScript se juega igual, mirando las soluciones al final.
+  Rigor (con búsqueda web): VISTO BUENO con cambios (sobres 1, 2 y 4 resueltos por código: solución única; en el 3 no se sabía
+  quién llevaba los cascos; un *kazoo* no es una flauta; el parecido con el sesgo de confirmación, más prudente; el
+  dato de Wason, solo para la versión clásica). El DOI y el número (3) de la revista no se pudieron abrir desde aquí.
+  Lector escéptico, pedagógico y lectura en voz alta: apto con cambios (la pregunta del sobre 2 no era la que había que
+  contestar; «eso» sin referente; un solo adulto para toda la clase; sobres que se partían al imprimir). QA: apto con
+  cambios (avisos del candado que se quedaban viejos; soluciones al imprimir sin JavaScript).
+- **Mejora: glosario más corto** (19,1 → 16,7 pantallas de 20): las fichas «Más en» van ahora dentro del desplegable del
+  ejemplo. Vuelve a haber sitio para palabras nuevas.
+- **Navegación:** la sala entra en la ruta de 9-12 de «Empieza aquí» (en lugar de «El bote de caramelos», que sigue en la de
+  docentes) y en /para/9-12/ y /para/docentes/. En las páginas por edad, las secciones se pliegan a partir de 8 fichas
+  (antes 9), para no pasar de 10 pantallas.
+- **Arreglos pequeños:** frase repetida en «El poto mustio» («cada uno lee su regla… cada uno dice su regla»); espacios que
+  faltaban en «Empieza aquí» («lasfalacias», «a¿Qué falacia es?») y en el glosario («elbuscador»).
+- Sin *issues* de lectores. PR #54 sin comentarios nuevos: no se ha tocado. No se pudo comprobar sinefallaciis.com desde
+  aquí (dirección bloqueada en esta sesión).
+
+**KPIs antes → después**
+- Fichas 76 → 77 · recursos 9 → 10 · glosario 19,1 → 16,7 pantallas · enlaces rotos 0 · huérfanas 0 · demasiado largas 0 ✅
+  (/para/9-12/ 9,8 de 10) · Lighthouse de las páginas tocadas ≥99/100/96/100 (el 96, el antirrobots de siempre) y 100 en el resto.
+- Audiencia: sin datos nuevos (0 visitas en 7 días, medido el 22-12).
+
+**Siguiente**: darse a conocer (X y docentes, para la vuelta a clase en enero); cuento de la semana desde el 28-12.
+
 ## 2026-12-22 (martes, 4.ª revisión) · «¿Te la cuelan?» tanda 3, mapa del sitio y material educativo para buscadores
 
 **Hecho**

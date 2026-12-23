@@ -332,3 +332,25 @@ main:focus { outline: none; }
     .libro-juego:not(:has(> section:target)) > #paso-1 { display: block; }
   }
 }
+
+/* Salas de escape: candado de cuatro cifras (src/components/Candado.astro). Al imprimir, las soluciones van en hoja aparte. */
+.candado { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 0.4rem 1.1rem 1rem; margin: 1rem 0; }
+.candado[hidden] { display: none; }
+.candado-cifras { display: flex; gap: 0.6rem; margin: 0.6rem 0 1rem; }
+.candado-cifras label { font-family: var(--sans); font-size: 0.85rem; text-align: center; }
+.candado-cifras input {
+  display: block; width: 3.4rem; height: 3.8rem; margin-top: 0.3rem; box-sizing: border-box; text-align: center;
+  font: inherit; font-size: 1.8rem; font-weight: 700; color: var(--tinta); background: #fffdf9; border: 2px solid #8f8576; border-radius: 10px;
+}
+.candado-cifras input:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.boton-candado { font: inherit; font-family: var(--sans); font-weight: 600; min-height: 44px; padding: 0.5rem 1.2rem; border: 0; border-radius: 8px; background: var(--acento); color: #fff; cursor: pointer; }
+.boton-candado:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.candado-aviso { font-family: var(--sans); font-weight: 600; min-height: 1.5em; margin: 0.8rem 0 0; }
+.candado.abierto { border-color: var(--acento); }
+.ficha .sobre table { display: table; width: 100%; table-layout: auto; }
+.ficha .sobre th, .ficha .sobre td { min-width: 0; padding-left: 0.5rem; padding-right: 0.5rem; }
+@media print {
+  .ficha .sobre { break-inside: avoid; page-break-inside: avoid; border-top: 1px dashed #777; padding-top: 0.3rem; }
+  .ficha details.armario { break-before: page; page-break-before: always; break-after: page; page-break-after: always; break-inside: auto; }
+  .ficha details.armario::details-content { content-visibility: visible; display: contents; } /* sin JavaScript también salen */
+}

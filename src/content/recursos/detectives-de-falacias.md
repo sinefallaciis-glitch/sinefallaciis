@@ -157,4 +157,4 @@ esconderla un poco mejor.
 **Para docentes y familias (15-20 minutos):** leed dos o tres casos en voz alta. Dejad un minuto para pensar en
 parejas antes de abrir la solución y pedid que expliquen *por qué* es una trampa, no solo cómo se llama. Para
 terminar, cada pareja inventa un caso nuevo y se lo propone a otra. Lo importante no es acertar el nombre, sino
-aprender a mirar con lupa. Más ideas para el aula, en la [guía didáctica para 9-12 años](/recursos/guia-didactica-9-12/), y para jugar por equipos, la [baraja de falacias](/recursos/baraja-de-falacias/).
+aprender a mirar con lupa. Más ideas para el aula, en la [guía didáctica para 9-12 años](/recursos/guia-didactica-9-12/), y para jugar por equipos, la [baraja de falacias](/recursos/baraja-de-falacias/) y la [sala de escape del armario de la música](/recursos/sala-de-escape-el-armario-de-la-musica/).

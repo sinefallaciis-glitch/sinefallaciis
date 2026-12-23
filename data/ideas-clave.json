@@ -19,7 +19,7 @@
     { "idea": "falacias/hombre-de-paja", "puertas": ["/recursos/detectives-de-falacias/", "/recursos/baraja-de-falacias/#carta-hombre-de-paja"] },
     { "idea": "falacias/falso-dilema", "puertas": ["/recursos/detectives-de-falacias/", "/recursos/baraja-de-falacias/#carta-falso-dilema"] },
     { "idea": "falacias/apelacion-a-la-autoridad", "puertas": ["/historias/el-hombre-de-piltdown/"] },
-    { "idea": "falacias/apelacion-a-la-mayoria", "puertas": ["/historias/los-rayos-n/"] },
+    { "idea": "falacias/apelacion-a-la-mayoria", "puertas": ["/historias/los-rayos-n/", "/recursos/sala-de-escape-el-armario-de-la-musica/"] },
     { "idea": "falacias/carga-de-la-prueba", "puertas": ["/recursos/baraja-de-falacias/#carta-carga-de-la-prueba"] },
     { "idea": "sesgos/sesgo-de-confirmacion", "puertas": ["/historias/el-caballo-hans/", "/recursos/detectives-de-falacias/"] },
     { "idea": "sesgos/efecto-anclaje", "puertas": ["/recursos/el-bote-de-caramelos/"] },
