@@ -2,6 +2,28 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-23 (miércoles, 4.ª revisión) · El Trilero cobra vida y ofrece la revancha
+
+**Hecho** (petición de Miguel del 23-12: dedicar tiempo a los videojuegos y hacerlos más atractivos)
+- **Pieza nueva: «La revancha», segunda parte de El Trilero** (/juegos/el-trilero/). Seis tratos por partida, sacados al azar de 17:
+  once con trampa y seis limpios. Se levanta el cubilete que mejor explica lo que dice la urraca y debajo aparece (o no) la bola, con
+  la explicación y la ficha. Los tratos limpios están para que no gane quien desconfía de todo. Récord solo en el dispositivo.
+- **Mejora: El Trilero deja de ser solo texto.** Una urraca con bombín que habla y reacciona, tres rondas de cubiletes que se mezclan
+  de verdad (en la tercera hace trampa y lo confiesa al final), sonido que se puede quitar y opción «Mezclar despacio y con texto»
+  para quien no puede seguir el movimiento o usa lector de pantalla.
+- **Arreglos en El Trilero:** un doble toque se saltaba la prueba siguiente; los tres números de la regla secreta salían partidos en dos
+  filas en el móvil; el botón de salir va en su propia franja; «5/7 trucos te la colaron» no era una frase correcta.
+- Rigor (con búsqueda web): visto bueno con cambios (catarro: una semana, más o menos; aviso sobre el trile de la calle, más prudente;
+  precio tachado y descargas, sin afirmar de más). De paso, confirmada la cita de Lopez (1993) en «Franklin». Lector escéptico, pedagógico y
+  lectura en voz alta: apto con 24 retoques, casi todos aplicados (el principal: el formato de las opciones delataba la solución).
+- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**KPIs antes → después**
+- Fichas 77 y juegos 3 (sin cambios; uno con segunda parte) · enlaces rotos 0 · fuera del mapa del sitio 0 · demasiado largas 0 ✅ ·
+  Lighthouse de las páginas tocadas 100/100/96/100 (el 96, el antirrobots) y 100. Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: historia con opciones para adolescentes en videojuego (móvil y mensajes); cuento de la semana desde el 28-12.
+
 ## 2026-12-23 (miércoles, 3.ª revisión) · Videojuego «El caso del poto mustio» y La Bruma por niveles
 
 **Hecho** (petición de Miguel del 23-12: historias con opciones en formato videojuego y juegos más atractivos)

@@ -33,11 +33,11 @@ main{max-width:760px;margin:0 auto;padding:0 16px 96px}
 .opt:hover{transform:translateY(-2px)}
 .go{background:var(--acc);color:#fff;font-weight:700}
 .ghost{background:transparent;color:inherit;border:2px solid currentColor}
-.toast{position:fixed;left:50%;top:70px;transform:translate(-50%,-20px);opacity:0;background:var(--gold);color:#1a1d2e;font-weight:900;padding:10px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--gold);color:#1a1d2e;font-weight:900;padding:10px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .small{font-size:14px;color:var(--soft)}
 </style>
-<header><span class="disp">El Trilero</span><span id="pts">0 pts</span></header>
+<header><span class="disp">El Trilero</span><span class="cab"><button id="son" type="button"></button><span id="pts">0 pts</span></span></header>
 <div class="toast" id="toast" aria-live="polite"></div>
 <main id="app">
 <div class="card"><p class="q">Cargando el tapete…</p></div>
@@ -79,6 +79,41 @@ main{max-width:760px;margin:0 auto;padding:0 16px 96px}
 .aut p{margin:6px 0}
 .you{font-weight:700}
 .share{white-space:pre-wrap;font-size:16px;background:light-dark(#efe5d6,#141c40);padding:14px;border-radius:12px;margin:10px 0}
+/* La urraca, los cubiletes y la revancha (23-12-2026) */
+.cab{display:flex;gap:8px;align-items:center}
+#son{min-height:44px;padding:6px 12px;border-radius:99px;background:#0004;color:#f4efe6;font-size:14px;font-weight:700}
+.dice{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:end;margin:0 0 10px}
+.urraca{display:block;width:100%;height:auto}
+.urraca .ala{transform-origin:78px 78px;animation:aleteo 3.2s ease-in-out infinite}
+@keyframes aleteo{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(-16deg)}94%{transform:rotate(6deg)}}
+.bocadillo{position:relative;background:var(--gold);color:#1a1d2e;border-radius:16px;padding:10px 14px;margin:0 0 22px;font-weight:700;line-height:1.35}
+.bocadillo::before{content:"";position:absolute;left:-9px;bottom:12px;border:9px solid transparent;border-left:0;border-right-color:var(--gold)}
+.mesa{position:relative;height:172px;margin:0 0 12px;border-radius:18px;background:linear-gradient(#0000 56%,#176b44 56%);overflow:hidden}
+.cub{position:absolute;left:0;top:0;width:33.333%;height:100%;padding:0;background:none;border-radius:16px}
+.cub:disabled{cursor:default;opacity:1}
+.cub .tapa,.cub .bola{position:absolute;left:50%;display:block}
+.cub .tapa{bottom:16px;width:86px;margin-left:-43px;transition:transform .28s ease-out;z-index:2}
+.cub .tapa svg{display:block;width:100%;height:auto}
+.cub .bola{bottom:20px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d8d2c4);box-shadow:0 2px 3px #0006;visibility:hidden}
+.cub.con .bola{visibility:visible}
+.cub.alto .tapa{transform:translateY(-52px)}
+.cub.elige:hover .tapa{transform:translateY(-6px)}.cub.alto:hover .tapa{transform:translateY(-52px)}
+.aviso{min-height:1.6em;font-weight:700;margin:0 0 12px}
+.trato{font-size:20px;font-weight:700;line-height:1.35;margin:0 0 10px}
+.ops3{display:grid;gap:10px}
+.op3{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;text-align:start;background:light-dark(#efe5d6,#2b3770);color:var(--ink);font-weight:700;padding:12px 14px 12px 10px;min-height:80px;border:3px solid transparent}
+.op3 .mini{position:relative;display:block;height:46px}
+.op3 .mini svg{position:absolute;left:0;bottom:0;width:46px;height:auto;transition:transform .28s ease-out;z-index:2}
+.op3 .mini i{position:absolute;left:15px;bottom:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #5b5f78;visibility:hidden}
+.op3.alto .mini svg{transform:translateY(-14px)}
+.op3.alto.con .mini i{visibility:visible}
+.op3.con.alto{border-color:light-dark(#176b44,#6fdca8)}.op3.fallo{border-color:var(--lnk)}
+.op3:disabled{cursor:default;opacity:1}
+.tras{margin-top:16px;border-top:2px solid var(--line);padding-top:14px}.tras p{margin:0 0 10px}
+.trio>*{flex:1 1 60px}
+.monedas{display:flex;justify-content:center;gap:6px;margin:8px 0}
+.monedas i{width:26px;height:26px;border-radius:50%;border:3px solid var(--gold)}.monedas i.on{background:var(--gold)}
+@media (prefers-reduced-motion:reduce){.con-mov{display:none!important}}
 footer{text-align:center;font-size:14px;color:#c9cdea;padding:10px 16px 30px}
 </style>
 
@@ -87,15 +122,37 @@ footer{text-align:center;font-size:14px;color:#c9cdea;padding:10px 16px 30px}
 {
 const app=document.getElementById('app'),ptsEl=document.getElementById('pts'),toastEl=document.getElementById('toast');
 const N=8;
-let S={i:-1,a:{},pts:0,w:[]};
-let timer=null;
+// Orden de la partida: 'c0'-'c2' son rondas de cubiletes; los números, las pruebas de R.
+const SEQ=['c0',0,1,2,'c1',3,4,5,'c2',6,7];
+const nueva=i=>({i,a:{},pts:0,w:[],cu:[]});
+let S=nueva(-1);
+let timer=null,ses=0,cerrado=false,V=null;
+
+let son=true,ac=null;try{son=localStorage.getItem('trilero-sonido')!=='no'}catch(e){}
+function nota(f,t=0,d=.14,v=.05,tipo='triangle'){if(!son)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime+t;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,q);g.gain.exponentialRampToValueAtTime(.0001,q+d);o.connect(g).connect(ac.destination);o.start(q);o.stop(q+d+.02)}catch(e){}}
+const bien=()=>{nota(523);nota(659,.09);nota(784,.18,.25)},mal=()=>{nota(233,0,.2);nota(175,.14,.3)},toc=()=>nota(150,0,.06,.05,'sine');
+const sonB=document.getElementById('son'),pinSon=()=>{sonB.textContent='Sonido: '+(son?'sí':'no')};pinSon();
+sonB.onclick=()=>{son=!son;try{localStorage.setItem('trilero-sonido',son?'si':'no')}catch(e){}pinSon();nota(523)};
+const espera=ms=>new Promise(ok=>setTimeout(ok,ms));
+const baraja=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
+
+// Una urraca con bombín lleva la mesa. cara: '' normal, 'risa' o 'susto'.
+function urraca(cara){
+ const ojo=cara==='risa'?'<path d="M50 41q5-7 10 0" fill="none" stroke="#1a1d2e" stroke-width="3" stroke-linecap="round"/>':'<circle cx="55" cy="40" r="'+(cara==='susto'?8:6.5)+'" fill="#fff"/><circle cx="53" cy="40" r="'+(cara==='susto'?2.5:3.5)+'" fill="#1a1d2e"/>';
+ return '<svg class="urraca" viewBox="0 0 120 128" aria-hidden="true"><path d="M92 92l26 30-14 2-24-20z" fill="#2c6e8f"/><ellipse cx="66" cy="86" rx="34" ry="36" fill="#1a1d2e"/><ellipse cx="55" cy="94" rx="21" ry="25" fill="#fff"/><circle cx="60" cy="42" r="25" fill="#1a1d2e"/>'+(cara==='susto'?'<path d="M38 38L14 38l22 7zM36 48l-18 6 22 2z" fill="#ff9d2e"/>':'<path d="M38 38L10 47l28 7z" fill="#ff9d2e"/>')+ojo+'<path class="ala" d="M72 66q30 4 26 42-24-4-30-24z" fill="#2c6e8f"/><path d="M36 25q24-10 50 2l3-5Q62 8 33 20z" fill="#8f1d1d"/><path d="M42 18Q42-2 62 0q20 2 18 20-18-8-38-2z" fill="#c62828"/><path d="M52 120v7m14-6v6" stroke="#ff9d2e" stroke-width="4" stroke-linecap="round"/></svg>';
+}
+const dice=(t,cara='')=>'<div class="dice">'+urraca(cara)+'<p class="bocadillo" id="boca">'+t+'</p></div>';
+function habla(t,cara=''){const d=app.querySelector('.dice');if(d)d.outerHTML=dice(t,cara)}
+const FRASES=['Vamos con la ruleta. Hoy te veo con suerte.','Una moneda de lo más normal. Palabra de urraca.','Ahora, una seria. Elige con calma.','Tengo una regla escondida bajo el bombín.','Esta la ve cualquiera.','Te presento a Javier.','¡Rápido, rápido, que hay cola!','La última, y te dejo en paz.'];
+const COL=['#ff5d5d','#ffc94a','#ff5d5d'];
+const vaso=c=>'<svg viewBox="0 0 100 104" aria-hidden="true"><path d="M4 104L20 14Q50 2 80 14L96 104Z" fill="'+c+'"/><path d="M4 104L96 104 93 88 7 88Z" fill="#0003"/><ellipse cx="50" cy="14" rx="29" ry="6" fill="#fff5"/></svg>';
 
 const praise=['¡Bien visto!','¡Fino!','¡Cerebro en forma!','¡Así se piensa!','¡Muy bien!','¡Impecable!','¡Eso es!','¡Crack!'];
 function award(){const p=90+Math.floor(Math.random()*70);S.pts+=p;ptsEl.textContent=S.pts+' pts';toastEl.textContent='+'+p+' '+praise[Math.floor(Math.random()*praise.length)];toastEl.classList.add('on');setTimeout(()=>toastEl.classList.remove('on'),1300)}
-function next(k,v){clearInterval(timer);S.a[k]=v;award();S.i++;setTimeout(render,450)}
-const prog=()=>'<div class="prog">'+Array.from({length:N},(_,j)=>'<i class="'+(j<=S.i?'on':'')+'"></i>').join('')+'</div>';
+function next(k,v){if(cerrado)return;cerrado=true;clearInterval(timer);S.a[k]=v;award();S.i++;setTimeout(render,450)} // `cerrado`: un doble toque no se salta la prueba siguiente
+const prog=()=>'<div class="prog">'+Array.from({length:SEQ.length},(_,j)=>'<i class="'+(j<=S.i?'on':'')+'"></i>').join('')+'</div>';
 const opts=(k,list)=>'<div class="opts">'+list.map(([v,t])=>'<button class="opt" data-k="'+k+'" data-v="'+v+'">'+t+'</button>').join('')+'</div>';
-const card=(n,html)=>prog()+'<div class="card"><p class="k">Prueba '+(n)+' de '+N+'</p>'+html+'</div>';
+const card=(n,html)=>prog()+dice(FRASES[n-1])+'<div class="card"><p class="k">Prueba '+(n)+' de '+N+'</p>'+html+'</div>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const R=[
@@ -106,7 +163,7 @@ const R=[
  // 2 encuadre A
  ()=>card(3,'<p class="q">Un virus amenaza a un pueblo de 600 personas. Tienes que elegir un plan:</p>'+opts('fa',[['A','Plan A: se salvan 200 personas seguro'],['B','Plan B: hay 1 posibilidad entre 3 de que se salven las 600, y 2 entre 3 de que no se salve nadie']])),
  // 3 Wason
- ()=>card(4,'<p class="q">Tengo una regla secreta. El trío <b>2 · 4 · 6</b> la cumple.</p><p>Prueba tríos y te digo si la cumplen. Cuando lo tengas claro, adivina la regla.</p><div class="row"><input id="t1" inputmode="numeric" aria-label="Primer número" placeholder="8"><input id="t2" inputmode="numeric" aria-label="Segundo número" placeholder="10"><input id="t3" inputmode="numeric" aria-label="Tercer número" placeholder="12"></div><div class="row" style="margin-top:10px"><button class="go" id="test">Probar trío</button><button class="ghost" id="guess" style="color:var(--ink)">Ya lo tengo</button></div><div class="hist" id="hist"></div><div id="gz"></div>'),
+ ()=>card(4,'<p class="q">Tengo una regla secreta. El trío <b>2 · 4 · 6</b> la cumple.</p><p>Prueba tríos y te digo si la cumplen. Cuando lo tengas claro, adivina la regla.</p><div class="row trio"><input id="t1" inputmode="numeric" aria-label="Primer número" placeholder="8"><input id="t2" inputmode="numeric" aria-label="Segundo número" placeholder="10"><input id="t3" inputmode="numeric" aria-label="Tercer número" placeholder="12"></div><div class="row" style="margin-top:10px"><button class="go" id="test">Probar trío</button><button class="ghost" id="guess" style="color:var(--ink)">Ya lo tengo</button></div><div class="hist" id="hist"></div><div id="gz"></div>'),
  // 4 supervivencia
  ()=>card(5,'<p class="q">Segunda Guerra Mundial. Los aviones que vuelven de combate tienen agujeros de bala aquí (puntos rojos). Solo puedes blindar una zona. ¿Cuál?</p>'+plane()+opts('sv',[['alas','Las alas'],['fus','El centro del fuselaje'],['cola','La cola'],['mot','Los motores y la cabina']])),
  // 5 conjunción
@@ -124,21 +181,126 @@ function plane(){
 
 function intro(){
  return '<div class="hero"><svg class="cups" viewBox="0 0 520 220" aria-hidden="true"><ellipse cx="260" cy="196" rx="240" ry="20" fill="#0003"/>'+[100,260,420].map((x,j)=>'<g class="cup"><path d="M'+(x-58)+' 190 L'+(x-38)+' 60 Q'+x+' 40 '+(x+38)+' 60 L'+(x+58)+' 190 Z" fill="'+['#ff5d5d','#ffc94a','#ff5d5d'][j]+'"/><path d="M'+(x-58)+' 190 L'+(x+58)+' 190 L'+(x+52)+' 172 L'+(x-52)+' 172 Z" fill="#0002"/><ellipse cx="'+x+'" cy="62" rx="38" ry="9" fill="#fff4"/></g>').join('')+'<circle cx="335" cy="186" r="12" fill="#fff"/></svg>'+
- '<h1>El Trilero</h1><p>Ocho pruebas rápidas de lógica. Gana puntos, sube el marcador y demuestra que nadie te la cuela.</p><button class="go big" id="start">Empezar a jugar</button><p class="small" style="color:#c9cdea">Unos 3 minutos · sin registro</p></div>';
+ '<h1>El Trilero</h1><p>Una urraca, tres cubiletes y ocho pruebas rápidas de lógica. Gana puntos, sigue la bola y demuestra que nadie te la cuela.</p><button class="go big" id="start">Empezar a jugar</button><p class="small" style="color:#c9cdea">Unos 5 minutos · sin registro</p><p><button class="ghost" id="rev">Ya he jugado: quiero la revancha</button></p></div>';
 }
 
 function render(){
- clearInterval(timer);
+ clearInterval(timer);ses++;cerrado=false;
+ ptsEl.textContent=V?'Bolas: '+V.ok:S.pts+' pts';
+ if(V){app.innerHTML=V.j>=V.cola.length?finRevancha():trato();foc();window.scrollTo(0,0);return}
  if(S.i<0){app.innerHTML=intro();return}
- if(S.i>=N){app.innerHTML=autopsy();foc();return}
- app.innerHTML=R[S.i]();foc();
- window.scrollTo({top:0,behavior:'smooth'});
- if(S.i===0)spin();
- if(S.i===3)wason();
- if(S.i===6)clock();
+ if(S.i>=SEQ.length){app.innerHTML=autopsy();foc();window.scrollTo(0,0);return}
+ const p=SEQ[S.i];
+ app.innerHTML=typeof p==='string'?ronda(+p[1]):R[p]();foc();
+ window.scrollTo(0,0);
+ if(p===0)spin();
+ if(p===3)wason();
+ if(p===6)clock();
 }
 
-function foc(){const e=app.querySelector('.k, .score');if(e){e.setAttribute('tabindex','-1');e.focus({preventScroll:true})}}
+/* Rondas de cubiletes. Las dos primeras van de verdad (y son fáciles, para que quien juega se confíe). En la tercera la
+   urraca se guarda la bola: no está bajo ningún cubilete y «aparece» donde no has mirado. Se confiesa al final. */
+const RON=[{n:4,ms:560},{n:6,ms:400},{n:9,ms:270}];
+const SITIO=['el de la izquierda','el del centro','el de la derecha'],LADO=['izquierda','centro','derecha'];
+let M=null;
+function ronda(k){
+ M={k,pos:[0,1,2],b:Math.floor(Math.random()*3)};
+ return prog()+dice(['Para calentar, lo mío: los cubiletes. Mira bien la bola.','¡Otra de cubiletes! Un poquito más deprisa.','Con lo bien que vas, esta va a toda velocidad.'][k])+
+ '<div class="card"><p class="k">Ronda de cubiletes '+(k+1)+' de 3</p><p class="q">No pierdas de vista la bola.</p><div class="mesa" id="mesa">'+
+ [0,1,2].map(c=>'<button class="cub'+(c===M.b?' con alto':'')+'" data-c="'+c+'" disabled aria-label="Cubilete de '+['la izquierda','el centro','la derecha'][c]+(c===M.b?', con la bola':'')+'" style="transform:translateX('+c*100+'%)"><span class="bola"></span><span class="tapa">'+vaso(COL[c])+'</span></button>').join('')+
+ '</div><p class="aviso" id="aviso" aria-live="polite">La bola está en '+SITIO[M.b]+'.</p><div class="row" id="bot"><button class="go con-mov" id="mez">Mezclar</button><button class="ghost" id="mezl" style="color:var(--ink)">Mezclar despacio y con texto</button></div></div>';
+}
+async function mezclar(lento){
+ const mio=ses,vivo=()=>mio===ses,m=M,av=document.getElementById('aviso'),mesa=document.getElementById('mesa'),cs=[...mesa.children],quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ document.getElementById('bot').innerHTML='';av.textContent=lento?'Tapo la bola.':'¡Allá va!';
+ cs.forEach(c=>c.classList.remove('alto'));toc();await espera(lento?1400:480);if(!vivo())return;
+ cs.forEach(c=>c.classList.remove('con'));
+ const {n,ms}=RON[m.k];let antes=-1;
+ for(let i=0;i<n;i++){
+  // Los dos sitios que se cambian; nunca los mismos dos veces seguidas (se anularían).
+  let q;do q=Math.floor(Math.random()*3);while(q===antes);antes=q;
+  const [x,y]=[[0,1],[1,2],[0,2]][q],a=m.pos.indexOf(x),b=m.pos.indexOf(y),d=lento?900:ms;
+  m.pos[a]=y;m.pos[b]=x;
+  [[a,x,y,22,.92],[b,y,x,-14,1.06]].forEach(([c,de,ha,dy,z])=>{
+   const T=(p,e='')=>'translateX('+p*100+'%)'+e;cs[c].style.transform=T(ha);
+   if(!quieto&&cs[c].animate)cs[c].animate([{transform:T(de,' translateY(0) scale(1)')},{transform:T((de+ha)/2,' translateY('+-dy+'px) scale('+z+')')},{transform:T(ha,' translateY(0) scale(1)')}],{duration:d,easing:'ease-in-out'});
+  });
+  if(lento)av.textContent=(i+1)+'. Cambio '+LADO[x]+' por '+LADO[y]+'.';
+  toc();await espera(lento?2300:d+40);if(!vivo())return;
+ }
+ av.textContent='¿Dónde está la bola? Toca un cubilete.';
+ // Orden del teclado = orden en la mesa.
+ cs.map((c,i)=>[m.pos[i],c]).sort((p,q)=>p[0]-q[0]).forEach(([p,c])=>{c.disabled=false;c.classList.add('elige');c.setAttribute('aria-label','Cubilete de '+['la izquierda','el centro','la derecha'][p]);mesa.append(c)});
+}
+async function destapa(c){
+ const mio=ses,m=M,mesa=document.getElementById('mesa'),cs=[...mesa.children],i=+c.dataset.c,av=document.getElementById('aviso'),tongo=m.k===2;
+ cs.forEach(x=>{x.disabled=true;x.classList.remove('elige')});
+ const ok=!tongo&&i===m.b;S.cu[m.k]={ok,p:m.pos[i]};
+ if(ok)c.classList.add('con');c.classList.add('alto');
+ if(ok){bien();habla(['¡Vaya vista! Contigo no hay quien pueda.','¡Otra vez! Me vas a arruinar.'][m.k],'susto');av.textContent='¡Ahí está! La has encontrado.'}
+ else{mal();av.textContent='Aquí no está…';await espera(900);if(mio!==ses)return;
+  const o=tongo?baraja([0,1,2].filter(x=>x!==i))[0]:m.b,e=cs.find(x=>+x.dataset.c===o);e.classList.add('con','alto');
+  av.textContent='La bola estaba en '+SITIO[m.pos[o]]+'.';habla(tongo?'¡Uy, por poco! Casi la pillas.':'¡Casi! Seguro que a la próxima.','risa')}
+ document.getElementById('bot').innerHTML='<button class="go" id="sigue">Seguir</button>';document.getElementById('sigue').focus({preventScroll:true});
+}
+
+/* LA REVANCHA (23-12-2026): quien ya conoce los trucos se enfrenta a tratos nuevos, unos con trampa y otros limpios (para que
+   no gane desconfiar de todo). q: lo que dice la urraca · n: lo que se sabe seguro · ok: opción buena · mal: las otras dos ·
+   l: limpio · x: explicación · f: [nombre, ficha] (con no:1, la ficha es la trampa parecida). Siempre dos opciones empiezan por «Hay trampa:» y una por «Juega limpio:», para que el formato no delate la solución. */
+const T=[
+ {q:'Estas zapatillas costaban <s>120 €</s>. Hoy, 60 €. ¡Te llevas unas de 120 por la mitad!',n:'En la tienda de al lado, el mismo modelo lleva meses a 60 €.',ok:'Hay trampa: el precio tachado hace que 60 € parezca una ganga',mal:['Hay trampa: 60 € no es la mitad de 120 €','Juega limpio: es una oferta de las buenas'],x:'En la tienda de al lado cuestan lo mismo desde hace meses, así que no te ahorras nada. El 120 tachado hace que compares con él, y no con lo que cuestan allí.',f:['efecto anclaje','/sesgos/efecto-anclaje/']},
+ {q:'Llevo veinte tiradas con este dado y no ha salido ni un seis. En la próxima sale fijo: ya le toca.',n:'El dado es normal y corriente.',ok:'Hay trampa: el dado no se acuerda de las tiradas anteriores',mal:['Hay trampa: es imposible que en veinte tiradas no salga un seis','Juega limpio: cuanto más tarda, más cerca está'],x:'En cada tirada, el seis tiene una posibilidad entre seis, venga lo que venga antes. Veinte tiradas sin un seis es raro, pero pasa.',f:['falacia del jugador','/falacias/falacia-del-jugador/']},
+ {q:'Nueve de cada diez paquetes míos llegan a tiempo. A los de enfrente se les retrasa uno de cada diez. ¿Con quién te quedas?',ok:'Hay trampa: es el mismo dato en las dos empresas, contado de dos maneras',mal:['Hay trampa: que se retrase uno de cada diez es muchísimo','Juega limpio: la suya es más puntual'],x:'Si llegan a tiempo nueve de cada diez, se retrasa uno de cada diez. Es el mismo dato: una frase enseña lo bueno y la otra, lo malo.',f:['efecto de encuadre','/sesgos/efecto-de-encuadre/']},
+ {q:'Mira a estos cuatro youtubers: dejaron los estudios y ahora viven de sus vídeos. Déjalos tú también, que funciona.',ok:'Hay trampa: no enseña a los que lo intentaron y no lo consiguieron',mal:['Hay trampa: cuatro son pocos; con cien youtubers famosos ya valdría','Juega limpio: son cuatro casos reales'],x:'Aunque trajera cien famosos, seguiría faltando lo mismo: cuánta gente hizo igual y no llegó. A esa gente casi no la ves, porque sus vídeos no se hicieron famosos.',f:['sesgo del superviviente','/sesgos/sesgo-del-superviviente/']},
+ {q:'Esta aplicación la han descargado dos millones de personas. Seguro que cuida bien tus datos.',ok:'Hay trampa: que la use mucha gente no dice cómo trata los datos',mal:['Hay trampa: dos millones de personas no son tantas','Juega limpio: si fuera mala, nadie la descargaría'],x:'Mucha gente puede descargarla porque está de moda o se la recomiendan, sin mirar qué hace con los datos. Para saberlo, hay que mirar qué permisos pide y cómo explica que usa tus datos.',f:['apelación a la mayoría','/falacias/apelacion-a-la-mayoria/']},
+ {q:'Llevas una hora con esta película malísima. Si la quitas ahora, habrás perdido una hora. ¡Aguanta hasta el final!',n:'Queda otra hora y no te está gustando nada.',ok:'Hay trampa: esa hora ya está gastada, acabes la película o no',mal:['Hay trampa: lo malo es no haberla quitado a los diez minutos','Juega limpio: si ves el final, aprovechas la hora'],x:'Esa hora no vuelve hagas lo que hagas. Lo que aún puedes decidir es qué haces con la siguiente.',f:['falacia del coste hundido','/sesgos/coste-hundido/']},
+ {q:'O te apuntas hoy a mi curso de inglés, o suspendes en junio. Tú verás.',ok:'Hay trampa: hay más caminos que esos dos',mal:['Hay trampa: falta mucho para junio, es pronto para preocuparse','Juega limpio: sin ayuda no se aprueba'],x:'Puedes estudiar por tu cuenta, preguntar en clase, apuntarte más adelante o ir a otro curso. Te enseña solo dos puertas, y una da miedo, para que entres por la suya.',f:['falso dilema','/falacias/falso-dilema/']},
+ {q:'El lunes estaba acatarrada y me puse esta pulsera. El domingo ya estaba bien. ¡La pulsera cura los catarros!',ok:'Hay trampa: un catarro suele curarse solo en una semana, más o menos',mal:['Hay trampa: tenía que haberla llevado más días para saberlo seguro','Juega limpio: se la puso y se curó'],x:'Que una cosa pase después de otra no significa que la haya causado. Llevarla más días no lo aclararía: habría que comparar a mucha gente con pulsera y sin ella.',f:['causa falsa','/falacias/causa-falsa/']},
+ {q:'He preguntado a mis clientes mientras hacían cola: nueve de cada diez prefieren mi tienda. ¡Es la favorita del barrio!',ok:'Hay trampa: solo ha preguntado a quien ya compra allí',mal:['Hay trampa: tendría que haber preguntado a más gente de la cola','Juega limpio: nueve de cada diez es casi todo el mundo'],x:'En su cola no están los vecinos que compran en otro sitio. Una cola más larga daría el mismo problema: hay que preguntar también fuera de la tienda.',f:['generalización apresurada','/falacias/generalizacion-apresurada/']},
+ {q:'Nadie ha demostrado que mi amuleto no dé suerte. Por lo tanto, da suerte.',ok:'Hay trampa: que nadie lo haya desmentido no es una prueba',mal:['Hay trampa: seguro que alguien ya lo ha desmentido','Juega limpio: si fuera falso, ya se sabría'],x:'Con esa regla, también darían suerte los calcetines desparejados o las cucharas. Quien dice que el amuleto funciona es quien tiene que enseñar pruebas.',f:['apelación a la ignorancia','/falacias/apelacion-a-la-ignorancia/']},
+ {q:'Tengo que bajarte la paga un 50 %. Pero tranquilidad: el mes que viene te la subo un 50 % y te quedas como estabas.',n:'Tu paga es de 20 €.',ok:'Hay trampa: la subida se calcula sobre menos dinero, y sales perdiendo',mal:['Hay trampa: un mes cobras menos, aunque luego todo vuelve a su sitio','Juega limpio: baja 50 y sube 50, así que queda igual'],x:'20 € menos la mitad son 10 €. Y 10 € más la mitad son 15 €, no 20. El porcentaje es el mismo, pero cada vez se calcula sobre una cantidad distinta.'},
+ {l:1,q:'Esta moneda es normal y ha salido cara cinco veces seguidas. En la próxima, cara y cruz tienen las mismas posibilidades.',n:'La moneda es normal de verdad.',ok:'Juega limpio: la moneda no recuerda lo que ha salido',mal:['Hay trampa: después de cinco caras, le toca cruz','Hay trampa: está en racha y saldrá cara'],x:'Tal cual. Cinco caras seguidas llaman la atención, pero la sexta tirada empieza de cero.',f:['falacia del jugador','/falacias/falacia-del-jugador/'],no:1},
+ {l:1,q:'Te vendo estos auriculares por 30 €. En la tienda de la esquina los tienes por 28. Yo te los doy hoy; allí tardan una semana. Decide tú.',n:'Lo compruebas: es el mismo modelo, con la misma garantía, y todo lo que dice es verdad.',ok:'Juega limpio: te da los datos que necesitas para comparar',mal:['Hay trampa: nadie te habla de una tienda más barata sin esconder algo','Hay trampa: dice «30 €» primero para que te parezca poco'],x:'Lo has comprobado y es cierto: te dice hasta lo que no le conviene. Que alguien quiera vender no significa que te esté engañando.'},
+ {l:1,q:'¿Que si puedes tomar juntos estos dos medicamentos? Yo no lo sé. Pregunta antes en la farmacia.',ok:'Juega limpio: reconoce que no lo sabe y te manda a quien sí lo sabe',mal:['Hay trampa: fiarse de un experto es una falacia','Hay trampa: si no lo sabe, es que oculta algo'],x:'Preguntar a quien de verdad sabe del tema es buena idea. La trampa sería usar a un famoso, o a un experto en otra cosa, como si su palabra bastara.',f:['apelación a la autoridad','/falacias/apelacion-a-la-autoridad/'],no:1},
+ {l:1,q:'El mes pasado te dije que este truco de cartas lo había inventado mi abuelo. Lo he mirado y me equivoqué: ya salía en un libro de antes de que él naciera.',n:'Te enseña el libro, y ahí está el truco.',ok:'Juega limpio: ha encontrado una prueba y ha cambiado de idea',mal:['Hay trampa: si se equivocó una vez, no hay que creerle nada','Hay trampa: quien cambia de opinión no es de fiar'],x:'Cambiar de idea cuando aparece una prueba buena es justo lo que hay que hacer. Y no te pide que te fíes: te enseña el libro.'},
+ {l:1,q:'Llevamos media hora esperando el autobús, pero hoy hay un corte y no va a pasar. Da igual lo que hayamos esperado: vámonos andando.',n:'El aviso del corte está puesto en la parada. A pie se tarda un cuarto de hora.',ok:'Juega limpio: esperar más no devuelve la media hora',mal:['Hay trampa: si nos vamos, tiramos media hora a la basura','Hay trampa: cuanto más se espera, antes llega el autobús'],x:'La media hora ya está gastada, os vayáis o no. Lo que cuenta es lo que viene ahora, y hoy no viene ningún autobús.',f:['falacia del coste hundido','/sesgos/coste-hundido/'],no:1},
+ {l:1,q:'La linterna no iba. Le cambié solo las pilas y se encendió. Volví a poner las viejas y se apagó. Con las nuevas, otra vez luz. El problema eran las pilas.',ok:'Juega limpio: cambió una sola cosa y lo comprobó varias veces',mal:['Hay trampa: pudo ser casualidad que se encendiera al cambiarlas','Hay trampa: seguro que se habría encendido sola'],x:'No se fijó solo en qué pasó después: puso y quitó las pilas, sin tocar nada más, y la luz fue y vino con ellas. Así se busca una causa.',f:['causa falsa','/falacias/causa-falsa/'],no:1},
+];
+const vistos=new Set();let ultimo='';
+function revancha(){
+ const saca=(l,n)=>{let c=baraja(T.map((_,i)=>i).filter(i=>!!T[i].l===l&&!vistos.has(i)));if(c.length<n){T.forEach((t,i)=>{if(!!t.l===l&&!c.includes(i))vistos.delete(i)});c=c.concat(baraja(T.map((_,i)=>i).filter(i=>!!T[i].l===l&&!c.includes(i))))}c=c.slice(0,n);c.forEach(i=>vistos.add(i));return c};
+ const lim=Math.random()<.5?2:3; // así no se puede contar cuántos limpios quedan
+ V={cola:baraja([...saca(false,6-lim),...saca(true,lim)]),j:0,ok:0,res:[]};render();
+}
+function trato(){
+ const t=T[V.cola[V.j]];V.ops=baraja([[1,t.ok],[0,t.mal[0]],[0,t.mal[1]]]);
+ return '<div class="prog">'+V.cola.map((_,j)=>'<i class="'+(j<=V.j?'on':'')+'"></i>').join('')+'</div>'+
+ dice(V.j===0?'Así que ya me conoces… A ver si me pillas ahora. Pero ojo: a veces juego limpio.':['¿Trampa o juego limpio?','Mírame a los ojos y dime si miento.','Esta me la sé de memoria.','¿Seguro que me tienes calada?','Venga, la última.'][V.j-1])+
+ '<div class="card"><p class="k">La revancha · trato '+(V.j+1)+' de '+V.cola.length+'</p><p class="trato">«'+t.q+'»</p>'+(t.n?'<p><b>Lo que sabes seguro:</b> '+t.n+'</p>':'')+'<p class="small">La bola está bajo el cubilete que mejor explica lo que ha dicho la urraca. ¿Cuál levantas?</p><div class="ops3">'+
+ V.ops.map((o,i)=>'<button class="op3" data-o="'+i+'"><span class="mini"><i></i>'+vaso(COL[i])+'</span><span>'+o[1]+'</span></button>').join('')+'</div><div id="tras" aria-live="polite"></div></div>';
+}
+async function levanta(b){
+ if(cerrado)return;cerrado=true;const mio=ses,t=T[V.cola[V.j]],bs=[...app.querySelectorAll('.op3')],i=+b.dataset.o,ok=!!V.ops[i][0],g=V.ops.findIndex(o=>o[0]);
+ bs.forEach(x=>x.disabled=true);
+ // tipo: ok · acusa (era limpio) · cuela (dijo «limpio» y había trampa) · otra (vio trampa, pero no cuál)
+ const tipo=ok?'ok':t.l?'acusa':V.ops[i][1].startsWith('Juega limpio')?'cuela':'otra';V.res.push(tipo);if(ok)V.ok++;
+ if(ok)b.classList.add('con');else b.classList.add('fallo');b.classList.add('alto');
+ if(ok)bien();else{mal();await espera(650);if(mio!==ses)return;bs[g].classList.add('con','alto')}
+ ptsEl.textContent='Bolas: '+V.ok;
+ habla({ok:t.l?'Esta vez iba de buenas, y lo has notado.':'¡Pillada! Y mira que lo hago bien.',acusa:'¡Oye! Que esta vez era verdad.',cuela:'Je, je. Te la he colado.',otra:'Algo te olías, pero no era eso.'}[tipo],{ok:'susto',acusa:'susto',cuela:'risa',otra:'risa'}[tipo]);
+ document.getElementById('tras').innerHTML='<div class="tras"><p><b>'+(ok?'¡Bola!':'Aquí no estaba.')+'</b> '+t.x+'</p>'+(t.f?'<p class="small">'+(t.no?'La trampa parecida se llama ':'Se llama ')+'<a href="'+t.f[1]+'" target="_blank" rel="noopener" style="color:var(--lnk)">'+t.f[0]+'</a> (la ficha se abre aparte).</p>':'')+'<button class="go" id="sigrev">'+(V.j+1<V.cola.length?'Siguiente trato':'Ver cómo ha quedado')+'</button></div>';
+ const s=document.getElementById('sigrev');s.focus({preventScroll:true});s.scrollIntoView({block:'nearest'});
+}
+function finRevancha(){
+ const c=k=>V.res.filter(x=>x===k).length,n=V.ok,ac=c('acusa'),cu=c('cuela'),tot=V.cola.length;let rec=0;
+ try{rec=+localStorage.getItem('trilero-record')||0;if(n>rec)localStorage.setItem('trilero-record',n)}catch(e){}
+ const l=n===tot?'Has distinguido la trampa del juego limpio en todos los tratos.':ac>cu?'Viste trampa en algún trato limpio. Si desconfías de todo, también rechazas cosas ciertas.':cu>ac?'Algún trato sonaba mejor de lo que era. Antes de decir que sí, busca qué falta por contar.':'Se te escapó algún trato. Ayuda preguntarse: ¿qué me falta por saber para creérmelo?';
+ ultimo='La revancha de El Trilero · sinefallaciis.com/juegos/el-trilero/\nEncontré '+n+' de '+tot+' bolas\n'+V.res.map(x=>x==='ok'?'🟡':'⚪').join('');
+ return '<div class="score"><p>La revancha</p><div class="disp">'+n+'/'+tot+'</div><div class="monedas" aria-hidden="true">'+V.res.map(x=>'<i class="'+(x==='ok'?'on':'')+'"></i>').join('')+'</div><p>'+l+'</p></div>'+
+ '<div class="card">'+(rec&&n<=rec?'<p class="small">Tu récord: '+rec+' de '+tot+'.</p>':rec?'<p class="small">¡Récord nuevo! El anterior era '+rec+'.</p>':'')+'<p><b>La diferencia con la primera partida:</b> aquí los aciertos son de verdad. Nadie te ha regalado puntos.</p><p><b>Para seguir jugando:</b> inventa tú un trato, con trampa o limpio, y pónselo a alguien. ¿Sabrá cuál es?</p><div class="share">'+esc(ultimo)+'</div><div class="row"><button class="go" id="rev">Otra revancha</button><button class="ghost" id="copy" style="color:var(--ink)">Copiar resultado</button></div><p class="small" style="margin-top:16px">En la calle, el trile no es un juego, es un timo: el trilero puede esconder la bola sin que lo veas, y quienes ves ganar suelen estar compinchados con él.</p></div>';
+}
+
+function foc(){const e=app.querySelector('.k,.score');if(e){e.setAttribute('tabindex','-1');e.focus({preventScroll:true})}}
 function spin(){
  const wh=document.getElementById('wh');let n=0;
  timer=setInterval(()=>{wh.textContent=String(Math.floor(Math.random()*99)).padStart(2,'0');if(++n>18){clearInterval(timer);wh.textContent='87';
@@ -168,9 +330,15 @@ function clock(){
 
 app.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-z]');if(!b)return;
- if(b.id==='start'){S={i:0,a:{},pts:0,w:[]};ptsEl.textContent='0 pts';render();return}
- if(b.id==='again'){S={i:-1,a:{},pts:0,w:[]};ptsEl.textContent='0 pts';render();return}
- if(b.id==='copy'){navigator.clipboard?.writeText(shareText()).then(()=>b.textContent='¡Copiado!',()=>b.textContent='No se pudo copiar');return}
+ if(b.id==='start'){V=null;S=nueva(0);render();return}
+ if(b.id==='again'){V=null;S=nueva(-1);render();return}
+ if(b.id==='rev'){revancha();return}
+ if(b.id==='sigrev'){V.j++;render();return}
+ if(b.dataset.o){levanta(b);return}
+ if(b.id==='mez'||b.id==='mezl'){mezclar(b.id==='mezl');return}
+ if(b.dataset.c){destapa(b);return}
+ if(b.id==='sigue'){S.i++;render();return}
+ if(b.id==='copy'){navigator.clipboard?.writeText(V?ultimo:shareText()).then(()=>b.textContent='¡Copiado!',()=>b.textContent='No se pudo copiar');return}
  if(b.dataset.mm){S.a.mm=b.dataset.mm;document.getElementById('w3').innerHTML='<p class="q" style="margin-top:16px">¿Y cuántos crees exactamente?</p><div class="row"><input id="est" inputmode="numeric" aria-label="Número de países"><button class="go" id="estok">Responder</button></div>';document.getElementById('est').focus();return}
  if(b.id==='estok'){const v=parseInt(document.getElementById('est').value,10);if(isNaN(v))return;next('af',v);return}
  if(b.dataset.z){next('sv',b.dataset.z);return}
@@ -212,14 +380,16 @@ function verdicts(){
  ];
 }
 
-function shareText(){const v=verdicts(),f=v.filter(x=>x.f).length;return 'El Trilero · sinefallaciis.com/juegos/el-trilero/\nMe la colaron en '+f+' de 7 trucos\n'+v.map(x=>x.f?'🟥':'🟩').join('')}
+function shareText(){const v=verdicts(),f=v.filter(x=>x.f).length;return 'El Trilero · sinefallaciis.com/juegos/el-trilero/\nMe la colaron con '+f+' de 7 trucos\n'+v.map(x=>x.f?'🟥':'🟩').join('')}
 
 function autopsy(){
  const v=verdicts(),f=v.filter(x=>x.f).length;
- const line=f<=1?'Hoy has sido difícil de engañar. Ojo: eso también lo diría un trilero para que bajes la guardia.':f<=3?'Resististe bien, pero algún truco entró.':f<=5?'Te la colaron varias veces. Es lo normal: estos trucos funcionan con muchísima gente.':'El trilero ha hecho caja. Tranquilidad: estos trucos funcionan con muchísima gente.';
- return '<div class="score"><p>Te he mentido. Todo el juego era una trampa.</p><div class="disp">'+f+'/7</div><p>trucos te la colaron. '+line+'</p></div>'+
+ const line=f<=1?'Hoy has sido difícil de engañar. Ojo: eso también lo diría un trilero para que bajes la guardia.':f<=3?'Resististe bien, pero algún truco entró.':f<=5?'Es lo normal: estos trucos funcionan con muchísima gente.':'La urraca ha hecho caja. Tranquilidad: estos trucos funcionan con muchísima gente.';
+ return '<div class="score"><p>Te he mentido: el juego estaba lleno de trampas.</p><div class="disp">'+f+'/7</div><p>'+(f?'Te la colaron con '+f+' de los 7 trucos. ':'No te la colaron con ninguno de los 7 trucos. ')+line+'</p></div>'+
  '<div class="aut">'+v.map(x=>'<div class="card"><h2>'+x.n+' <span class="tag '+(x.f?'f':'r')+'">'+(x.f?(x.h?'Puede que te la colara':'Te la coló'):'Resististe')+'</span></h2><p class="you">'+x.you+'</p><p><b>El truco:</b> '+x.t+'</p><p>'+x.r+'</p><p class="small">'+x.x+'</p>'+(x.l?'<p><a href="'+x.l+'" target="_blank" rel="noopener" style="color:var(--lnk)">Leer la ficha</a> (se abre aparte)</p>':'')+'</div>').join('')+
- '<div class="card"><h2>El truco del marcador <span class="tag m">Siempre</span></h2><p class="you">Acabas con '+S.pts+' puntos.</p><p><b>El truco:</b> Los puntos y los «¡Bien visto!» salían al azar, acertaras o no. Te halagaba para que te vinieras arriba y no sospecharas de las preguntas.</p><p>¿Quién más te dice lo bien que lo haces justo antes de pedirte algo?</p></div>'+
+ '<div class="card"><h2>El truco del marcador <span class="tag m">Siempre</span></h2><p class="you">Acabas con '+S.pts+' puntos.</p><p><b>El truco:</b> Los puntos y los «¡Bien visto!» salían al azar, acertaras o no. Te halagaban para que te vinieras arriba y no sospecharas de las preguntas.</p><p>¿Quién más te dice lo bien que lo haces justo antes de pedirte algo?</p></div>'+
+ '<div class="card"><h2>El truco de los cubiletes <span class="tag m">Siempre</span></h2><p class="you">En la última ronda levantaste '+SITIO[S.cu[2]?S.cu[2].p:0]+'.</p><p><b>El truco:</b> Daba igual cuál levantaras. La bola no estaba en ninguno: la urraca la tenía escondida bajo el ala y la sacó donde no habías mirado. Las dos primeras rondas iban de verdad, y eran más fáciles para que te confiaras.'+(S.cu[0]&&S.cu[1]&&S.cu[0].ok&&S.cu[1].ok?' Las acertaste: justo lo que quería.':'')+'</p><p class="small">En la calle, el trile no es un juego, es un timo: el trilero puede esconder la bola sin que lo veas, y quienes ves ganar suelen estar compinchados con él.</p></div>'+
+ '<div class="card"><h2>¿Quieres la revancha?</h2><p>Ahora que conoces los trucos, seis tratos nuevos. Pero cuidado: unos llevan trampa y otros son limpios.</p><button class="go big" id="rev">Jugar la revancha</button></div>'+
  '<div class="card"><h2>Comparte tu resultado</h2><p>Sin spoilers, para que otros caigan en las mismas trampas:</p><div class="share">'+esc(shareText())+'</div><div class="row"><button class="go" id="copy">Copiar resultado</button><button class="ghost" id="again" style="color:var(--ink)">Jugar otra vez</button></div></div></div>';
 }
 

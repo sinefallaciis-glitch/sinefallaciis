@@ -28,8 +28,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
     en la ficha `<form class="candado" data-candado="1234" hidden>` y `<details class="armario">`; `Candado.astro` se carga
     solo. Siguiente: si se usa, una para adolescentes (capturas y mensajes) y abrir el DOI de Wason (1968) para confirmarlo.
   - **Mejorar los videojuegos y hacerlos más atractivos** (petición de Miguel, 23-12): PRIORIDAD. La Bruma: niveles, sonido, racha y
-    repaso hechos el 23-12; siguiente, más frases por falacia (hoy 2) y barrios distintos. **El Trilero, pendiente**: sigue siendo casi solo
-    texto; darle personaje, cubiletes que se mueven y sonido, y poder rejugarlo con pruebas nuevas.
+    repaso hechos el 23-12; siguiente, más frases por falacia (hoy 2) y barrios distintos. **El Trilero**: urraca, cubiletes que se mueven,
+    sonido y «La revancha» hechos el 23-12 (4.ª revisión). Siguiente: más tratos (constante `T` de `juego.html`, hoy 11 con trampa y 6
+    limpios; faltan verdad ilusoria, efecto halo, equívoco…). Todo trato lleva dos opciones «Hay trampa:» y una «Juega limpio:».
     Si se añade una falacia a La Bruma, revisar `PARECIDAS` (parejas que no pueden salir juntas como opciones).
   - **Historias con opciones, en formato videojuego** (Miguel, 23-12): primera hecha el 23-12 (/juegos/el-poto-mustio/). Si a Miguel le
     gusta, la siguiente para adolescentes (coste hundido o disponibilidad, con móvil y mensajes), con el mismo motor: `PISTAS`, `ZONAS` y
@@ -182,7 +183,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   (/practica/tanda-3/): buen candidato para el reto del día.
 
 ## P3
-- Historia «Franklin y el fluido invisible» (06-12, ~1.000 palabras, algo más de las 900 de 9-12): Herr (2005) confirmado con búsqueda web el 23-12; de Lopez (1993) falta confirmar volumen y páginas (mirar PubMed 8209564). Valorarla en la ruta de 9-12 de «Empieza aquí». Si se confirma en el informe de 1784 que Deslon respondió que todos los árboles tienen algo de fluido, es un buen ejemplo de excusa a posteriori para adolescentes.
+- Historia «Franklin y el fluido invisible» (06-12, ~1.000 palabras, algo más de las 900 de 9-12): Herr (2005) confirmado con búsqueda web el 23-12 y Lopez (1993; 66(4), 325-331) también, el 23-12. Valorarla en la ruta de 9-12 de «Empieza aquí». Si se confirma en el informe de 1784 que Deslon respondió que todos los árboles tienen algo de fluido, es un buen ejemplo de excusa a posteriori para adolescentes.
 - Segunda tanda de «Detectives de falacias»: ya hay falacias suficientes (autoridad, *ad populum*, causa falsa, generalización).
 - Versión en audio de los cuentos.
 - 🔒 Activar Cloudflare Web Analytics y medir audiencia.
