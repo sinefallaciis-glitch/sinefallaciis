@@ -35,7 +35,10 @@ const paraJugar = [
       Falacias, sesgos, historias reales, libros y cuentos para aprender a distinguir un buen argumento
       de uno que solo lo parece.
     </p>
-    <a class="boton" href="/empieza/">Empieza aquí: elige tu edad</a>
+    <p class="portada-botones">
+      <a class="boton" href="/empieza/">Empieza aquí: elige tu edad</a>
+      <a class="boton boton-juegos" href="/juegos/">Ir a los juegos</a>
+    </p>
     <form class="busqueda-rapida" action="/buscar/" method="get" role="search">
       <label for="q-portada">Busca un tema</label>
       <input id="q-portada" name="q" type="search" placeholder="Por ejemplo: anuncios, mayoría…" />
@@ -94,6 +97,9 @@ const paraJugar = [
 </Base>
 
 <style>
+  .portada-botones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
+  .boton-juegos { background: transparent; color: var(--acento); box-shadow: inset 0 0 0 2px var(--acento); }
+  .boton-juegos:hover { background: var(--acento); color: #fff; }
   .para-jugar { margin-top: 2rem; }
   .para-jugar ul { list-style: none; padding: 0; margin: 0.75rem 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
   .para-jugar li { margin: 0; padding: 0.6rem 0.9rem; border-left: 4px solid var(--acento); background: var(--papel-2); border-radius: 0 8px 8px 0; }

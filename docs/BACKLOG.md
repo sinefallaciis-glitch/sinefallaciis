@@ -16,8 +16,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
     (el mapa del sitio la incluye solo). Las publicaciones nuevas, AL FINAL.
     Investigación sobre juegos de «vacunación» contra bulos (*Bad News*, Roozenbeek y van der Linden, 2019):
     revisar con rigor antes de citarla.
-  - **Juegos** hechos el 20-12 (/juegos/: «La Bruma» en 3D y «El Trilero»; enlazados desde /para/ el 22-12; /para/adultos/ en 9,6 de 10 pantallas). Siguiente: medir visitas; 🔒 valorar
-    «Juegos» en el menú; ideas para mejorarlos (ver la petición de Miguel, abajo): barrios con jefes que encadenan falacias, modo peques, sonido, temporadas del Trilero.
+  - **Juegos** hechos el 20-12 (/juegos/: «La Bruma» en 3D y «El Trilero»; enlazados desde /para/ el 22-12; /para/adultos/ en 9,6 de 10 pantallas). Siguiente: medir visitas; «Juegos» en el
+    menú y en la portada propuesto el 23-12 a petición de Miguel; ideas para mejorarlos (ver la petición de Miguel, abajo): barrios con jefes que encadenan falacias, modo peques, sonido, temporadas del Trilero.
     Si cambia el nombre o la definición de una ficha, revisar las constantes FAL y CL de `public/juegos/la-bruma/juego.html`.
   - **Carnet de detective**: insignias al completar las tandas de práctica de cada idea (guardadas solo en el
     dispositivo) y un diploma imprimible para peques o para clase.
