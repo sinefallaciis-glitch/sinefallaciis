@@ -19,7 +19,7 @@ a{color:var(--acc)}
 <body>
 <style>
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
-.scr{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 30%,#4a2f7acc,#140d24f2);z-index:20;overflow:auto}
+.scr{position:fixed;inset:0;display:grid;place-items:center;padding:20px 20px 76px;background:radial-gradient(circle at 50% 30%,#4a2f7acc,#140d24f2);z-index:20;overflow:auto}
 .scr .in{max-width:560px;text-align:center}
 .scr h1{font-size:clamp(48px,14vw,84px);color:#fff;text-shadow:0 5px 0 var(--fog),0 0 40px #9b5cff88}
 .scr p{color:#e2d8ff}
@@ -27,13 +27,25 @@ a{color:var(--acc)}
 .keys{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:14px;color:#cbbfe8;margin-top:14px}
 .keys span{background:#ffffff14;padding:6px 10px;border-radius:9px}
 .small{font-size:14px;color:#cbbfe8}
+.niv{display:grid;gap:10px}
+.niv button{background:#ffffff1f;color:#fff;border:2px solid #ffffff44;text-align:start;padding:10px 16px}
+.niv button.on{background:var(--acc);color:#2a1700;border-color:var(--acc)}
+.niv b{display:block;font-size:19px}.niv span{font-weight:400;font-size:15px}
+.rep{list-style:none;padding:0;margin:8px 0 14px;display:grid;gap:8px;text-align:start}.rep li{background:#ffffff14;border-radius:12px;padding:10px 14px;font-size:16px}
+#son{pointer-events:auto;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:#0006;display:grid;place-items:center;flex:none;align-self:start;margin-top:4px}
+#son[aria-pressed=false] .on,#son[aria-pressed=true] .off{display:none}
 </style>
 <canvas id="c"></canvas>
 <div class="scr" id="intro"><div class="in">
 <h1>La Bruma</h1>
-<p>Una bruma morada de malos razonamientos se extiende por la ciudad. Quien la respira empieza a razonar mal… y contagia a sus vecinos.</p>
-<p>Tú llevas la única linterna que la disipa. Acércate a cada vecino envuelto en bruma, escucha lo que dice y <b>descubre qué falacia comete</b>. Si fallas, la bruma se contagia a otro vecino.</p>
-<button class="go" id="play">Encender la linterna</button>
+<p>Una bruma morada de malos razonamientos se extiende por la ciudad. Quien la respira empieza a razonar mal.</p>
+<p>Tú llevas la única linterna que la disipa. Acércate a cada vecino envuelto en bruma, escucha lo que dice y <b>descubre qué falacia comete</b>.</p>
+<p style="margin-bottom:8px"><b>¿Qué nivel eliges?</b></p>
+<div class="niv">
+<button class="on" data-nivel="paseo"><b>Paseo</b><span>Seis falacias y sin prisa: la bruma no se contagia. Para empezar.</span></button>
+<button data-nivel="ciudad"><b>Ciudad</b><span>Doce falacias. La bruma se contagia.</span></button>
+<button data-nivel="cerrada"><b>Bruma cerrada</b><span>La bruma se contagia más deprisa y las respuestas salen sin explicación. Para expertos.</span></button>
+</div>
 <div class="keys"><span>Móvil: arrastra el dedo para andar y pulsa «Escuchar» cerca de un vecino</span><span>Teclado: WASD o flechas · E para escuchar</span><span>La flecha de arriba señala la bruma más cercana</span></div>
 <p class="small" id="best"></p>
 <p class="small">Tu récord solo se guarda en este dispositivo. No se envía nada.</p>
@@ -58,6 +70,7 @@ a{color:var(--acc)}
 <div id="hud" hidden>
 <div class="meter"><b id="lbl">Ciudad lúcida 50 %</b><div class="track"><i id="bar"></i></div></div>
 <div><div id="comp"><svg width="30" height="30" viewBox="0 0 30 30" id="arr"><path d="M15 2 L25 26 L15 20 L5 26 Z" fill="#ffb547"/></svg></div><div id="dist"></div></div>
+<button id="son" aria-pressed="true" aria-label="Sonido"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9.500H7L12 5.500V18.500L7 14.500H4Z" fill="#fff"/><path class="on" d="M15.500 9Q17.500 12 15.500 15M18.500 6.500Q22 12 18.500 17.500"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button>
 </div>
 <div id="joy"><i></i></div>
 <button id="talk">Escuchar</button>
@@ -65,7 +78,7 @@ a{color:var(--acc)}
 
 <style>
 #dlg{position:fixed;left:0;right:0;bottom:0;z-index:15;display:none;padding:0 12px calc(68px + env(safe-area-inset-bottom))}
-.box{max-width:640px;margin:0 auto;background:var(--panel);border:2px solid #9b5cff66;border-radius:22px;padding:18px;backdrop-filter:blur(6px);box-shadow:0 -10px 40px #0008}
+.box{max-width:640px;margin:0 auto;background:var(--panel);border:2px solid #9b5cff66;border-radius:22px;padding:18px;backdrop-filter:blur(6px);box-shadow:0 -10px 40px #0008;max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
 .who{font-weight:900;font-size:15px;color:#c9a2ff}
 .say{font-size:19px;font-weight:700;margin:6px 0 12px}
 .ask{font-size:14px;color:#cbbfe8;margin:0 0 8px}
@@ -132,12 +145,30 @@ const CL=[
  ['ignorancia','Nadie ha demostrado que los fantasmas no existan. Por lo tanto, existen.'],
  ['ignorancia','Nadie ha probado que mi amuleto no funcione, así que funciona.']
 ];
-const NOTE={};
+// Parejas que se parecen tanto que las dos podrían valer: nunca salen juntas como opciones.
+const PARECIDAS=[['adhom','tuquoque'],['adhom','paja'],['causa','generaliza'],['causa','pendiente'],['causa','jugador'],['mayoria','autoridad'],['paja','pendiente'],['dilema','pendiente'],['principio','autoridad'],['principio','generaliza'],['principio','ignorancia'],['paja','generaliza'],['autoridad','generaliza'],['ignorancia','dilema'],['paja','dilema']];
+const chocan=(a,b)=>PARECIDAS.some(p=>p.includes(a)&&p.includes(b));
+// Niveles. «cada»: segundos entre contagios al empezar (0 = no se contagia sola).
+const NIVELES={
+ paseo:{n:'Paseo',fal:['adhom','dilema','mayoria','causa','generaliza','jugador'],cada:0,min:0,pista:true},
+ ciudad:{n:'Ciudad',fal:Object.keys(FAL),cada:14,min:7,pista:true},
+ cerrada:{n:'Bruma cerrada',fal:Object.keys(FAL),cada:10,min:5,pista:false}
+};
+let nivel='ciudad',racha=0,mejor=0,fallos=[];
+// Sonido: notas cortas hechas con el propio navegador (sin archivos).
+let son=true,ac=null;try{son=localStorage.getItem('bruma-sonido')!=='no'}catch(e){}
+function nota(f,t=0,d=.18,v=.06,tipo='triangle'){if(!son)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime+t;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,q);g.gain.exponentialRampToValueAtTime(.0001,q+d);o.connect(g).connect(ac.destination);o.start(q);o.stop(q+d)}catch(e){}}
+const SON={bien:()=>{const k=1+Math.min(racha,6)*.06;[523,659,784].forEach((f,i)=>nota(f*k,i*.09,.22))},mal:()=>{nota(196,0,.3,.08,'sine');nota(147,.14,.4,.08,'sine')},contagio:()=>nota(110,0,.5,.07,'sine'),habla:()=>{nota(392,0,.07);nota(440,.08,.07)},gana:()=>[523,659,784,1047,1319].forEach((f,i)=>nota(f,i*.13,.35))};
 const NAMES=['Rosa','Tino','Maite','Nico','Lola','Ezequiel','Pilar','Óscar','Inés','Ramiro','Celia','Bruno','Aitana','Fermín','Sol','Quique','Vega','Lucas','Elena','Moncho'];
 const COLS=[0xff6b6b,0x4ecdc4,0xffd166,0x6a9bff,0xff9f43,0x2ec4b6,0xf78fb3,0x7bed9f,0x70a1ff,0xeccc68];
 
-let best=0;try{best=+localStorage.getItem('bruma-best')||0}catch(e){}
-if(best)$('best').textContent='Tu mejor tiempo: '+fmt(best);
+// Récord de cada nivel (el de «Ciudad» es el del juego de siempre, 'bruma-best').
+const clave=n=>'bruma-best'+(n==='ciudad'?'':'-'+n);
+const record=n=>{try{return +localStorage.getItem(clave(n))||0}catch(e){return 0}};
+function verRecords(){const m=Object.keys(NIVELES).filter(record).map(n=>NIVELES[n].n+' '+fmt(record(n)));if(m.length)$('best').textContent='Tus mejores tiempos: '+m.join(' · ')}
+verRecords();
+const pinSon=()=>$('son').setAttribute('aria-pressed',son);pinSon();
+$('son').onclick=()=>{son=!son;try{localStorage.setItem('bruma-sonido',son?'si':'no')}catch(e){}pinSon();nota(523);$('son').blur()};
 function fmt(s){s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 
 // ---------- escena
@@ -247,7 +278,8 @@ const GREY=new THREE.Color(0x7d7390);
 let npcs=[],deck=[],keys={},joy=null,state='intro',t0=0,elapsed=0,tSpread=0,fx=[],answered=0,right=0,cur=null,lastT=performance.now();
 
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function nextClaim(){if(!deck.length)deck=shuffle(CL.slice());return deck.pop()}
+const mazo=()=>shuffle(CL.filter(c=>NIVELES[nivel].fal.includes(c[0])));
+function nextClaim(){if(!deck.length)deck=mazo();return deck.pop()}
 
 function setInfected(n,on){
  n.inf=on;
@@ -257,7 +289,7 @@ function setInfected(n,on){
 
 function start(){
  npcs.forEach(n=>scene.remove(n.g));npcs=[];fx.forEach(f=>scene.remove(f.m));fx=[];
- deck=shuffle(CL.slice());
+ deck=mazo();racha=0;mejor=0;fallos=[];halo.scale.setScalar(1);
  const names=shuffle(NAMES.slice());
  for(let k=0;k<18;k++){
   const n=person(COLS[k%COLS.length],.95);n.name=names[k];n.p=freeSpot();n.tgt=freeSpot();n.g.position.copy(n.p);n.wait=0;scene.add(n.g);npcs.push(n);
@@ -273,7 +305,7 @@ function flash(t){const m=$('msg');m.textContent=t;m.style.opacity=1;clearTimeou
 
 function spread(from){
  const cand=npcs.filter(n=>!n.inf).sort((a,b)=>a.g.position.distanceTo(from.g.position)-b.g.position.distanceTo(from.g.position));
- const to=cand[0];if(!to)return;
+ const to=cand[0];if(!to)return;SON.contagio();
  const g=new THREE.BufferGeometry().setFromPoints([from.g.position.clone().setY(2.2),to.g.position.clone().setY(2.2)]);
  const m=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xb36bff,transparent:true}));scene.add(m);fx.push({m,t:0,life:1.2,kind:'beam'});
  setInfected(to,true);
@@ -286,20 +318,23 @@ function burst(pos){
 
 // ---------- diálogo
 function openTalk(n){
- cur=n;state='talk';$('talk').style.display='none';
+ cur=n;state='talk';keys={};SON.habla();$('talk').style.display='none';
  const [k,text]=n.claim;
- const others=shuffle(Object.keys(FAL).filter(x=>x!==k)).slice(0,2);
+ const others=[];
+ for(const x of shuffle(NIVELES[nivel].fal.filter(x=>x!==k&&!chocan(x,k))))if(others.length<2&&!others.some(o=>chocan(o,x)))others.push(x);
  const ops=shuffle([k,...others]);
- $('box').innerHTML='<div class="who">'+n.name+'</div><p class="say">«'+text+'»</p><p class="ask">¿Qué falacia está cometiendo?</p><div class="opts">'+ops.map(o=>'<button class="opt" data-f="'+o+'">'+FAL[o][0]+'<small>'+FAL[o][1]+'</small></button>').join('')+'</div>';
- $('dlg').style.display='block';$('box').querySelector('button').focus();
+ $('box').innerHTML='<div class="who">'+n.name+'</div><p class="say">«'+text+'»</p><p class="ask">¿Qué falacia está cometiendo?</p><div class="opts">'+ops.map(o=>'<button class="opt" data-f="'+o+'">'+FAL[o][0]+(NIVELES[nivel].pista?'<small>'+FAL[o][1]+'</small>':'')+'</button>').join('')+'</div>';
+ $('dlg').style.display='block';$('box').querySelector('button').focus({preventScroll:true});$('box').scrollTop=0;
 }
 $('box').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.f){
   const k=cur.claim[0],ok=b.dataset.f===k;answered++;
-  if(ok){right++;setInfected(cur,false);burst(cur.g.position)}
-  $('box').innerHTML='<div class="who">'+(ok?'¡Bruma disipada!':'La bruma se espesa…')+'</div><p class="res '+(ok?'':'bad')+'">Era <b>'+FAL[k][0]+'</b>. '+FAL[k][1]+' <a href="'+FAL[k][2]+'" target="_blank" rel="noopener">Leer la ficha</a> (se abre aparte).</p>'+(ok?'':'<p class="ask">La bruma sigue envolviendo a '+cur.name+' y además se contagia a otro vecino.</p>')+'<button class="go" id="cont">Seguir</button>';
-  if(!ok){spread(cur);cur.claim=nextClaim()}
+  if(ok){right++;racha++;mejor=Math.max(mejor,racha);SON.bien();setInfected(cur,false);burst(cur.g.position);if(racha%3===0)tSpread=-12}
+  else{racha=0;SON.mal();if(!fallos.includes(k))fallos.push(k)}
+  halo.scale.setScalar(1+Math.min(racha,5)*.12);
+  $('box').innerHTML='<div class="who">'+(ok?(racha>1?'¡Bruma disipada! '+racha+' seguidas':'¡Bruma disipada!'):'La bruma se espesa…')+'</div><p class="res '+(ok?'':'bad')+'">Era <b>'+FAL[k][0]+'</b>. '+FAL[k][1]+' <a href="'+FAL[k][2]+'" target="_blank" rel="noopener">Leer la ficha</a> (se abre aparte).</p>'+(ok?(racha===3?'<p class="ask">Con tu racha, la linterna alumbra más y tú corres más.</p>':''):'<p class="ask">La bruma sigue envolviendo a '+cur.name+(NIVELES[nivel].cada?' y además se contagia a otro vecino':'. Ahora te dirá otra cosa')+'.</p>')+'<button class="go" id="cont">Seguir</button>';
+  if(!ok){if(NIVELES[nivel].cada)spread(cur);cur.claim=nextClaim()}
   $('cont').focus();
  }else if(b.id==='cont'){$('dlg').style.display='none';state='play';lastT=performance.now();check()}
 });
@@ -310,19 +345,22 @@ function check(){
 }
 function end(win){
  state='end';$('talk').style.display='none';
- let rec='';if(win&&(!best||elapsed<best)){best=elapsed;try{localStorage.setItem('bruma-best',best)}catch(e){}rec='<p>¡Nuevo récord!</p>'}
+ const best=record(nivel);let rec='';if(win&&(!best||elapsed<best)){try{localStorage.setItem(clave(nivel),elapsed)}catch(e){}rec='<p>¡Nuevo récord en «'+NIVELES[nivel].n+'»!</p>'}
+ if(win)SON.gana();
  const acc=answered?Math.round(right/answered*100):0;
- const share='La Bruma · sinefallaciis.com/juegos/la-bruma/\n'+(win?'Disipé la bruma en '+fmt(elapsed):'La bruma tomó la ciudad')+'\nAcierto: '+acc+' % ('+right+'/'+answered+')';
- $('endin').innerHTML='<h1 style="font-size:clamp(40px,11vw,68px)">'+(win?'Ciudad lúcida':'Bruma total')+'</h1><p>'+(win?'Has devuelto la claridad a todos los vecinos. ¿Has oído alguna de sus frases en la vida real?':'Demasiados vecinos razonan ya entre la bruma. ¿Qué falacia te ha costado más? Repasa su ficha y vuelve a intentarlo.')+'</p>'+rec+
- '<div class="stat"><div><b>'+fmt(elapsed)+'</b>tiempo</div><div><b>'+acc+' %</b>acierto</div><div><b>'+right+'</b>brumas disipadas</div></div>'+
- '<div class="share">'+share+'</div><div class="row"><button class="go" id="again">Jugar otra vez</button><button class="ghost" id="copy">Copiar resultado</button></div><p class="small">Todas las falacias, explicadas para todas las edades, en <a href="/falacias/" target="_top">sinefallaciis.com</a></p>';
+ const share='La Bruma · sinefallaciis.com/juegos/la-bruma/\n'+'Nivel '+NIVELES[nivel].n+': '+(win?'disipé la bruma en '+fmt(elapsed):'la bruma tomó la ciudad')+'\nAcierto: '+acc+' % ('+right+'/'+answered+')';
+ $('endin').innerHTML='<h1 style="font-size:clamp(40px,11vw,68px)">'+(win?'Ciudad lúcida':'Bruma total')+'</h1><p>'+(win?'Has devuelto la claridad a todos los vecinos. ¿Has oído alguna de sus frases en la vida real?':'Demasiados vecinos razonan ya entre la bruma. '+(fallos.length?'Repasa las falacias que se te han resistido y vuelve a intentarlo.':'No has fallado ninguna, pero la bruma ha corrido más que tú. ¡Vuelve a intentarlo!'))+'</p>'+rec+
+ '<div class="stat"><div><b>'+fmt(elapsed)+'</b>tiempo</div><div><b>'+acc+' %</b>acierto</div><div><b>'+mejor+'</b>mejor racha</div></div>'+
+ (fallos.length?'<p><b>Para repasar:</b> las falacias que se te han resistido</p><ul class="rep">'+fallos.map(k=>'<li><a href="'+FAL[k][2]+'" target="_blank" rel="noopener">'+FAL[k][0]+'</a>. '+FAL[k][1]+'</li>').join('')+'</ul>':'')+
+ '<div class="share">'+share+'</div><div class="row"><button class="go" id="again">Jugar otra vez</button><button class="ghost" id="otro">Cambiar de nivel</button><button class="ghost" id="copy">Copiar resultado</button></div><p class="small">Todas las falacias, explicadas para todas las edades, en <a href="/falacias/" target="_top">sinefallaciis.com</a></p>';
  $('end').style.display='grid';
- $('again').onclick=start;
+ $('again').onclick=start;$('end').scrollTop=0;$('again').focus({preventScroll:true});
+ $('otro').onclick=()=>{state='intro';$('end').style.display='none';$('hud').hidden=true;$('intro').style.display='grid';$('intro').scrollTop=0;verRecords();document.querySelectorAll('[data-nivel]').forEach(b=>b.classList.toggle('on',b.dataset.nivel===nivel));$('intro').querySelector('[data-nivel='+nivel+']').focus()};
  $('copy').onclick=e=>navigator.clipboard?.writeText(share).then(()=>e.target.textContent='¡Copiado!',()=>e.target.textContent='No se pudo copiar');
 }
 
 // ---------- controles
-addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1;if(state==='play'&&(e.key==='e'||e.key==='E'||e.key===' '||e.key==='Enter')&&near){e.preventDefault();openTalk(near)}});
+addEventListener('keydown',e=>{if(e.repeat&&(e.key===' '||e.key==='Enter')){e.preventDefault();return}keys[e.key.toLowerCase()]=1;if(state==='play'&&(e.key==='e'||e.key==='E'||e.key===' '||e.key==='Enter')&&near){e.preventDefault();openTalk(near)}});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 const joyEl=$('joy'),knob=joyEl.firstElementChild;
 cv.addEventListener('pointerdown',e=>{if(state!=='play')return;joy={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};joyEl.style.left=e.clientX+'px';joyEl.style.top=e.clientY+'px';joyEl.style.display='block';cv.setPointerCapture(e.pointerId)});
@@ -331,7 +369,7 @@ const up=e=>{if(joy&&e.pointerId===joy.id){joy=null;joyEl.style.display='none';k
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 let near=null;
 $('talk').onclick=()=>{if(near&&state==='play')openTalk(near)};
-$('play').onclick=start;
+document.querySelectorAll('[data-nivel]').forEach(b=>b.onclick=()=>{nivel=b.dataset.nivel;start()});
 
 // ---------- bucle
 const camPos=new THREE.Vector3(),tmp=new THREE.Vector3();
@@ -343,13 +381,13 @@ function loop(now){
   let ix=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),iz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
   if(joy){ix=joy.dx;iz=joy.dy}
   const l=Math.hypot(ix,iz);
-  if(l>.1){const sp=9*Math.min(l,1);P.g.position.x+=ix/Math.max(l,1)*sp*dt;P.g.position.z+=iz/Math.max(l,1)*sp*dt;collide(P.g.position,.7);
+  if(l>.1){const sp=9*(1+Math.min(racha,5)*.07)*Math.min(l,1);P.g.position.x+=ix/Math.max(l,1)*sp*dt;P.g.position.z+=iz/Math.max(l,1)*sp*dt;collide(P.g.position,.7);
    const ang=Math.atan2(ix,iz);let d=ang-P.g.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));P.g.rotation.y+=d*Math.min(1,dt*12)}
   animate(P,l,t);
   // contagio
   tSpread+=dt;const inf=npcs.filter(n=>n.inf);
-  const every=Math.max(7,14-elapsed/30);
-  if(tSpread>every&&inf.length){tSpread=0;spread(inf[Math.floor(Math.random()*inf.length)]);check()}
+  const nv=NIVELES[nivel],every=Math.max(nv.min,nv.cada-elapsed/30);
+  if(nv.cada&&tSpread>every&&inf.length){tSpread=0;spread(inf[Math.floor(Math.random()*inf.length)]);check()}
  }
  // vecinos
  near=null;let nd=1e9,nearest=null,nearD=1e9;
@@ -373,7 +411,7 @@ function loop(now){
   if(near)$('talk').textContent='Escuchar a '+near.name;
   if(nearest){const dx=nearest.g.position.x-P.g.position.x,dz=nearest.g.position.z-P.g.position.z;$('arr').style.transform='rotate('+Math.atan2(dx,-dz)+'rad)';$('dist').textContent=Math.round(nearD)+' m'}
   const infN=npcs.filter(n=>n.inf).length,clear=1-infN/npcs.length;
-  $('bar').style.width=clear*100+'%';$('lbl').textContent='Ciudad lúcida '+Math.round(clear*100)+' %';
+  $('bar').style.width=clear*100+'%';$('lbl').textContent='Ciudad lúcida '+Math.round(clear*100)+' % · '+infN+' con bruma';
   const k=1-clear;
   scene.background.copy(SKY_OK).lerp(SKY_BAD,k);scene.fog.color.copy(scene.background);
   scene.fog.near=30-k*18;scene.fog.far=110-k*55;sun.intensity=1-k*.55;hemi.intensity=.75-k*.3;

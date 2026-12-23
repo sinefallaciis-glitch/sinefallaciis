@@ -135,7 +135,7 @@ podrían demostrar que te equivocas.
 Ahora piensa en algo de lo que estés muy seguro. ¿Qué tendrías que ver para cambiar de opinión? ¿Lo has
 buscado alguna vez?
 
-¿Lo quieres probar jugando? En el libro-juego [Elige tu camino: el poto mustio](/recursos/elige-tu-camino-el-poto-mustio/)
+¿Lo quieres probar jugando? En el videojuego [El caso del poto mustio](/juegos/el-poto-mustio/)
 tú decides qué pistas buscar.
 
 **Relacionadas:** la historia de [Hans, el caballo que sabía contar](/historias/el-caballo-hans/) muestra

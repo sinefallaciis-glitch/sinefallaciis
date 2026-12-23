@@ -2,6 +2,32 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-23 (miércoles, 3.ª revisión) · Videojuego «El caso del poto mustio» y La Bruma por niveles
+
+**Hecho** (petición de Miguel del 23-12: historias con opciones en formato videojuego y juegos más atractivos)
+- **Pieza nueva: videojuego «El caso del poto mustio»** (/juegos/el-poto-mustio/; desde 9 años; ~5 min; dibujos SVG propios).
+  Tres sitios que se tocan (ventana, clase y biblioteca), cinco recreos y una pista por recreo; después se elige la cura y se ve
+  qué le pasa a la planta. Siete finales que se coleccionan, tres lupas por partida, reto de tres recreos y una sorpresa los
+  jueves. Al acabar, «Tu cuaderno, por dentro» enseña qué pistas habrían dicho lo mismo de todas formas (**sesgo de
+  confirmación**) y qué final no aclara nada por cambiarlo todo a la vez. El libro-juego sigue, para leer en voz alta.
+  Rigor (con búsqueda web: Universidad de Maryland, RHS, Wisconsin, Penn State): datos de plantas correctos; cambios en frases
+  que concluían de más o hablaban de algo no visto. Lector escéptico: apto con cambios (la planta tras la cortina se
+  encontraba por azar: ahora se nombra; macetero explicado; textos de «Te falta»). Pedagógico: apto con 4 retoques. QA: 628 partidas
+  automáticas sin errores, los siete finales alcanzables.
+- **Mejora: La Bruma, con tres niveles** (Paseo, sin contagio y con seis falacias; Ciudad; Bruma cerrada), sonido que se puede
+  quitar, racha de aciertos (más luz y más velocidad), récord por nivel y, al final, lista de falacias para repasar.
+- **Arreglos en La Bruma:** 15 parejas de falacias parecidas ya no salen juntas como opciones (a veces valían las dos); en móviles
+  pequeños la frase del vecino se cortaba por arriba; con Espacio mantenido se contestaba sin leer.
+- Portada, /para/ y la ficha «Sesgo de confirmación» enlazan al videojuego.
+- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**KPIs antes → después**
+- Juegos 2 → 3 · fichas 77 (sin cambios) · enlaces rotos 0 · fuera del mapa del sitio 0 · demasiado largas 0 ✅ · Lighthouse de las
+  páginas de juegos 100/100/96/100 (el 96, el antirrobots), portada 100. Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: dar vida a El Trilero (personaje, cubiletes que se mueven); historia con opciones para adolescentes en videojuego;
+cuento de la semana desde el 28-12.
+
 ## 2026-12-23 (miércoles, 2.ª revisión) · Juegos en la portada y fuentes confirmadas
 
 **Hecho**
