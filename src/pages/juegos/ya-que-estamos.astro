@@ -1,0 +1,76 @@
+---
+// «Ya que estamos…» (/juegos/ya-que-estamos/, 23-12-2026): historia con opciones en formato videojuego, para adolescentes,
+// sobre el coste hundido. El juego está en public/juegos/ya-que-estamos/juego.html (dibujos SVG propios). Cada partida es un
+// fin de semana distinto (constante MUNDOS): en unos conviene cambiar de plan y en otro conviene seguir.
+import Base from '../../layouts/Base.astro';
+import Comentario from '../../components/Comentario.astro';
+import Juego from '../../components/Juego.astro';
+---
+
+<Base
+  titulo="Ya que estamos…"
+  material={{ tipo: 'juego', publico: ['jovenes', 'adultos', 'educadores'] }}
+  descripcion="Un videojuego sobre el coste hundido: tres semanas de trabajo, un corto a medias y un fin de semana para entregarlo. ¿Seguir o cambiar de plan? Siete finales."
+>
+  <p class="antetitulo"><a href="/juegos/">Juegos</a> · Adolescentes y adultos</p>
+  <h1>Ya que estamos…</h1>
+  <div class="yaque-portada" aria-hidden="true">
+    <svg viewBox="0 0 600 200" role="presentation">
+      <rect width="600" height="200" fill="#232b45" />
+      <rect x="40" y="26" width="250" height="138" rx="8" fill="#a9d3ee" />
+      <path d="M40 126Q110 96 170 118T290 108V156q0 8-8 8H48q-8 0-8-8Z" fill="#8cc474" />
+      <g stroke="#5f8fc9" stroke-width="4" stroke-linecap="round"><path d="M76 52v12M112 42v12M250 50v12M224 40v12M264 84v12M66 88v12" /></g>
+      <g transform="translate(160 160) scale(.95)">
+        <path d="M-30-24Q-58-18-70-34Q-58-4-24-8Z" fill="#4d9e57" />
+        <path d="M-15-14h12v18h-15q-2-6 3-6ZM7-14h12v18H4q-2-6 3-6Z" fill="#3c8547" />
+        <ellipse cx="-4" cy="-28" rx="31" ry="22" fill="#5cb567" /><ellipse cx="0" cy="-20" rx="19" ry="12" fill="#a9dba0" />
+        <g fill="#f08a3c"><circle cx="-24" cy="-46" r="6" /><circle cx="-10" cy="-51" r="7" /><circle cx="5" cy="-49" r="6" /></g>
+        <path d="M12-34Q14-62 22-68L38-60Q30-48 28-28Z" fill="#5cb567" /><ellipse cx="36" cy="-70" rx="21" ry="15" fill="#5cb567" />
+        <circle cx="33" cy="-77" r="6" fill="#fff" /><circle cx="35" cy="-77" r="3" fill="#1d2433" />
+        <g transform="translate(26 -30) rotate(8)"><path d="M0 0V-70" stroke="#7a4a2a" stroke-width="4" /><path d="M-46-62Q0-112 46-62Q34-72 23-62Q12-72 0-62Q-12-72-23-62Q-34-72-46-62Z" fill="#e2473f" /></g>
+      </g>
+      <g font-family="system-ui, sans-serif" font-size="17" fill="#1d2433">
+        <rect x="318" y="30" width="244" height="38" rx="13" fill="#edf1f9" /><text x="334" y="55">Llevamos TRES SEMANAS</text>
+        <rect x="318" y="80" width="200" height="38" rx="13" fill="#edf1f9" /><text x="334" y="105">¿Cuánto nos falta?</text>
+        <rect x="318" y="130" width="70" height="34" rx="13" fill="#dcebd9" /><g fill="#4c566b"><circle cx="338" cy="147" r="4" /><circle cx="353" cy="147" r="4" /><circle cx="368" cy="147" r="4" /></g>
+      </g>
+    </svg>
+  </div>
+
+  <p class="yaque-intro">
+    Tres semanas haciendo un corto con un dinosaurio de plastilina, foto a foto. Queda un fin de semana para entregarlo y el
+    grupo no se pone de acuerdo: ¿seguir con el dinosaurio o cambiar de plan? Decides tú, con el móvil en la mano.
+  </p>
+
+  <Juego src="/juegos/ya-que-estamos/juego.html" titulo="Ya que estamos…" texto="Entrar en el garaje" barra />
+
+  <p class="meta">Unos 5 minutos por partida. Hay siete finales y los datos cambian de una partida a otra. Se juega tocando la pantalla, con ratón o con teclado. Los finales que descubras se guardan solo en tu dispositivo.</p>
+
+  <h2>Para pensar</h2>
+  <ul>
+    <li>¿Qué miraste primero en el móvil? ¿Te sirvió para decidir?</li>
+    <li>¿Te costó dejar el dinosaurio? ¿Te habría costado menos si no hubieras hecho tú ninguna foto?</li>
+    <li>¿Sigues con alguna serie, juego o colección solo porque ya la empezaste?</li>
+  </ul>
+
+  <details class="caja">
+    <summary><strong>Para docentes y familias</strong> (contiene la solución: jugad antes)</summary>
+    <p>El juego trabaja la <a href="/sesgos/coste-hundido/">falacia del coste hundido</a>: seguir con algo solo porque ya
+    hemos gastado tiempo, dinero o esfuerzo que no vamos a recuperar. Las doce fotos del principio están ahí para que quien juega también haya puesto algo de su parte.</p>
+    <p>No enseña que haya que abandonar. En la primera partida, el dinosaurio no se puede terminar a tiempo; en otras sí, y seguir es una
+    buena decisión. Lo que decide son las cuentas: cuánto falta, a qué ritmo se avanza y qué pide el otro plan. Y lo ya hecho
+    cuenta si sirve para lo que viene.</p>
+    <p><strong>En clase:</strong> jugad por parejas y parad antes de la primera decisión. Cada pareja escribe sus razones y las separa en dos
+    columnas: «mira atrás» y «mira adelante». Al acabar, comparad finales y haced las cuentas en la pizarra.</p>
+  </details>
+
+  <p class="meta">¿Quieres más? Deja que una urraca te enrede en <a href="/juegos/el-trilero/">El Trilero</a> o busca la trampa en <a href="/practica/te-la-cuelan/">¿Te la cuelan?</a>.</p>
+
+  <Comentario titulo="Ya que estamos…" pagina="/juegos/ya-que-estamos/" />
+</Base>
+
+<style>
+  .yaque-portada svg { display: block; width: 100%; height: auto; border-radius: 12px; margin: 1rem 0; }
+  .yaque-intro { max-width: var(--ancho-texto); }
+  details.caja summary { cursor: pointer; }
+</style>

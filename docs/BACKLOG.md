@@ -22,19 +22,18 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Carnet de detective**: insignias al completar las tandas de práctica de cada idea (guardadas solo en el
     dispositivo) y un diploma imprimible para peques o para clase.
   - **Libro-juego** hecho el 22-12 (/recursos/elige-tu-camino-el-poto-mustio/, 9-12, sesgo de confirmación; un paso
-    cada vez con CSS, clase `libro-juego` y secciones `paso-N`). Siguiente: si se visita, otro para adolescentes (p. ej.
-    coste hundido o disponibilidad con redes). Los pasos van con títulos `## N` (el índice «En esta ficha» los ignora).
+    cada vez con CSS, clase `libro-juego` y secciones `paso-N`). El de adolescentes se hizo como videojuego el 23-12 («Ya que estamos…»). Los pasos van con títulos `## N` (el índice «En esta ficha» los ignora).
   - **Sala de escape** hecha el 23-12 (/recursos/sala-de-escape-el-armario-de-la-musica/, 9-12 y clase). Para otra: escribir
     en la ficha `<form class="candado" data-candado="1234" hidden>` y `<details class="armario">`; `Candado.astro` se carga
     solo. Siguiente: si se usa, una para adolescentes (capturas y mensajes) y abrir el DOI de Wason (1968) para confirmarlo.
-  - **Mejorar los videojuegos y hacerlos más atractivos** (petición de Miguel, 23-12): PRIORIDAD. La Bruma: niveles, sonido, racha y
-    repaso hechos el 23-12; siguiente, más frases por falacia (hoy 2) y barrios distintos. **El Trilero**: urraca, cubiletes que se mueven,
+  - **Mejorar los videojuegos y hacerlos más atractivos** (petición de Miguel, 23-12): PRIORIDAD. La Bruma: niveles, sonido, racha,
+    repaso y cuatro frases por falacia hechos el 23-12; siguiente, barrios distintos. **El Trilero**: urraca, cubiletes que se mueven,
     sonido y «La revancha» hechos el 23-12 (4.ª revisión). Siguiente: más tratos (constante `T` de `juego.html`, hoy 11 con trampa y 6
     limpios; faltan verdad ilusoria, efecto halo, equívoco…). Todo trato lleva dos opciones «Hay trampa:» y una «Juega limpio:».
     Si se añade una falacia a La Bruma, revisar `PARECIDAS` (parejas que no pueden salir juntas como opciones).
-  - **Historias con opciones, en formato videojuego** (Miguel, 23-12): primera hecha el 23-12 (/juegos/el-poto-mustio/). Si a Miguel le
-    gusta, la siguiente para adolescentes (coste hundido o disponibilidad, con móvil y mensajes), con el mismo motor: `PISTAS`, `ZONAS` y
-    `FINALES` en `juego.html`. Si cambia un dato del libro-juego, cambiarlo también en el videojuego.
+  - **Historias con opciones, en formato videojuego** (Miguel, 23-12): hechas el 23-12 /juegos/el-poto-mustio/ (9-12) y /juegos/ya-que-estamos/
+    (adolescentes, coste hundido; fines de semana en `MUNDOS`, textos en `CHAT`, `MIRAR` y `FINALES`). Si gustan, la siguiente para peques o sobre
+    disponibilidad. Si cambia un dato del libro-juego, cambiarlo también en el videojuego.
   - «El último trozo de tarta» (juegos de sobremesa): **descartado por Miguel el 23-12**. No volver a proponerlo.
   - **Bloque «Para jugar» en la portada** (23-12; 8,6 de 10 pantallas): cambiar sus cuatro enlaces de vez en cuando
     (constante `paraJugar` en `src/pages/index.astro`) y, cuando haya visitas, ver cuáles se abren.
@@ -50,7 +49,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P2
 - **Glosario en 16,7 de 20 pantallas** (23-12, «Más en» dentro del desplegable): sitio para ~8 términos (ensayo controlado,
-  grupo de comparación, encuadre…). /para/9-12/ en 9,8 de 10 y /para/adultos/ en 9,9: no añadir nada sin quitar algo. Fichas en 16,0 justas (coste hundido, verdad ilusoria): la medida
+  grupo de comparación, encuadre…). /para/9-12/ en 9,8 de 10 y /para/adultos/ en 9,9: no añadir nada sin quitar algo. Fichas en 16,0 justas (verdad ilusoria): la medida
   varía ±0,3, vigilar que no salten.
 - Mapa del sitio: las páginas sueltas se añaden a mano en `src/pages/sitemap.xml.ts`; el KPI «Páginas fuera del
   mapa del sitio» (22-12) avisa si falta alguna. Material educativo (`material` en `Base.astro`) para cada juego o
@@ -129,7 +128,6 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuento «El koala Nico» (~509 palabras): la prueba de los rotuladores puede tardar más de una noche según la marca; si algún docente lo comenta, matizarlo también en el cuento.
 
 - Botón «Compartir esta ficha» (04-12): ver si aparecen visitas desde WhatsApp/redes en la procedencia. Si nadie lo usa en un mes, valorar quitarlo.
-- «Falacia del coste hundido» (~1.350 palabras) es la ficha de sesgos más larga: si se lee poco, recortar el ejemplo del proyecto de trabajo.
 - Rutas de «Empieza aquí»: valorar «Falacia del coste hundido» en la de adolescentes o adultos (videojuegos, suscripciones).
 - Cuento para peques sobre el coste hundido (p. ej. un castillo de arena que ya no gusta).
 
