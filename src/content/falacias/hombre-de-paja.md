@@ -128,8 +128,7 @@ vídeo, una discusión en casa sobre a qué hora volver o un debate en clase.
 
 Pista: el paso 4 es el más difícil. Si te cuesta, es buena señal.
 
-¿Quieres practicar más? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/) o,
-en compañía, el juego «Dilo mejor que yo» de [El último trozo de tarta](/recursos/el-ultimo-trozo-de-tarta/).
+¿Quieres practicar más? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).
 Para peques, dos cuentos: uno sobre entender algo más grande de lo que se dijo,
 [El pingüino Pepe y las palabras exactas](/cuentos/el-pinguino-pepe-y-las-palabras-exactas/), y otro sobre
 agrandarlo a propósito para poder decir que no,

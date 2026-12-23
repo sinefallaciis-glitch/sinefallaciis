@@ -5,7 +5,6 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Comentario from '../../components/Comentario.astro';
 import Candado from '../../components/Candado.astro';
-import Repartidor from '../../components/Repartidor.astro';
 import { secciones, getSeccion, publicos, urlPublico } from '../../data/secciones';
 import { fichasDe, formatoFecha, relacionadas, ideasDeCuento, cuentosSobre } from '../../data/contenido';
 import { palabrasDeFichas } from '../../data/glosario';
@@ -169,7 +168,6 @@ const datosEstructurados = [
 
     <Content />
     {(f.body ?? '').includes('data-candado=') && <Candado />}
-    {(f.body ?? '').includes('data-repartidor') && <Repartidor />}
 
     {cuentosPeques.length > 0 && (
       <aside class="para-peques no-imprimir" aria-labelledby="para-peques">

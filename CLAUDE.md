@@ -36,6 +36,8 @@ Lee antes de trabajar: `docs/ESTRATEGIA.md` (qué y para quién), `docs/KPIS.md`
    si uno empuja a hacer cosas sin sentido («un cuento por cumplir»), el KPI está mal: se propone cambiarlo en la PR.
    Se valora sobre todo lo original y lo que engancha (juegos, retos, material de clase), y cada semana al menos
    una pieza debe ser algo más que una ficha de texto. Revisa los KPIs cada domingo con esa pregunta.
+   **Videojuegos** (petición de Miguel del 23-12-2026): dedica tiempo a mejorar los de /juegos/ y hacerlos más
+   atractivos. Las próximas historias con opciones (como «El poto mustio»), mejor en formato videojuego que solo texto.
    **Equilibrio** (05-12-2026): los objetivos del trimestre están en `docs/KPIS.md` (OKR). Como mucho **un cuento
    por semana**, y solo de una idea que de verdad tenga sentido contar a peques y aún no tenga cuento. Ninguna
    página nueva o ampliada puede pasar del máximo de pantallas en el móvil; si una crece, se parte o se resume. Rápido, pero nunca a

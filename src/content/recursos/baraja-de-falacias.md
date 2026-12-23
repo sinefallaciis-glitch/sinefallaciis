@@ -143,7 +143,6 @@ mejor que la de la carta, ¡apuntadla y guardadla con la baraja!
 - ¿Has oído alguna de estas trampas esta semana? ¿Dónde: en casa, en clase, en un anuncio?
 - ¿Qué contraataque te gustaría tener a mano la próxima vez?
 - ¿Alguna vez has usado tú una de estas trampas sin darte cuenta?
-- ¿Os apetece otro juego? En [El último trozo de tarta](/recursos/el-ultimo-trozo-de-tarta/) tenéis tres para la sobremesa.
 
 ## Reverso para las cartas (opcional)
 

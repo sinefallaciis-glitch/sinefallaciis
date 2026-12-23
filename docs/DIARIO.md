@@ -2,35 +2,23 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
-## 2026-12-23 (miércoles, 2.ª revisión) · «El último trozo de tarta», juegos en la portada y fuentes confirmadas
+## 2026-12-23 (miércoles, 2.ª revisión) · Juegos en la portada y fuentes confirmadas
 
 **Hecho**
-- **Pieza nueva: «El último trozo de tarta: tres juegos de sobremesa»** (/recursos/el-ultimo-trozo-de-tarta/; desde 9
-  años, adultos y docentes; 14 pantallas de 16), pensada para las comidas en familia de estos días, pero útil todo el año.
-  (1) Pedir el último trozo usando una trampa secreta que los demás adivinan; (2) dar dos números entre los que «casi
-  seguro» está la respuesta, y comprobarlo en casa (exceso de confianza); (3) repetir lo que dice el otro antes de
-  contestar (antídoto del **hombre de paja**). El móvil puede repartir las trampas en secreto (`Repartidor.astro`, no
-  guarda ni envía nada) o se imprimen y recortan.
-  Rigor (con búsqueda web): VISTO BUENO con cambios (el juego 2 se ganaba con «entre 0 y un millón»; faltaba desvelar la
-  trampa; frase sobre Soll y Klayman, 2004, más exacta; las reglas de Rapoport, vistas en webs que citan a Dennett, no en el
-  libro). Lector escéptico: apto con cambios (respuestas por escrito, quien habla puntúa si acierta alguien pero no todos,
-  cuatro trampas concretas para empezar con niños, preguntas ambiguas). Pedagógico y lectura en voz alta: apto con tres
-  arreglos de texto. QA: repartidor probado en móvil (8 trampas distintas, sin errores), impresión revisada.
-- **Mejora (navegación): bloque «Para jugar» en la portada**, con cuatro formatos que antes no se veían desde allí, y
-  apartado «Para jugar en compañía» en /juegos/ (los cinco juegos de mesa o de clase que estaban en Recursos).
+- **Mejora (navegación): bloque «Para jugar» en la portada**, con cuatro formatos que antes no se veían desde allí (¿Te la
+  cuelan?, La Bruma, El poto mustio y la sala de escape), y apartado «Para jugar en compañía» en /juegos/.
 - **Arreglo pequeño:** fuentes de «Los rayos N» (Wood, Klotz) y «Franklin» (Herr) confirmadas en línea, sin contradicciones con
   las fichas. De Lopez (1993) siguen sin confirmar volumen y páginas. Textos de /para/adultos/ algo más cortos.
-- Sin *issues* de lectores. PR #54 sin comentarios nuevos: no se ha tocado. No se pudo abrir sinefallaciis.com desde
-  aquí (dirección bloqueada en esta sesión).
+- **Descartado por Miguel:** la pieza nueva propuesta, «El último trozo de tarta» (juegos de sobremesa). No se publica.
+- **Lo que pide Miguel:** le gusta «El poto mustio»; las próximas historias con opciones, mejor en formato videojuego.
+  Y dedicar tiempo a mejorar los videojuegos. Apuntado en CLAUDE.md y arriba del backlog.
+- Sin *issues* de lectores. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada en esta sesión).
 
 **KPIs antes → después**
-- Fichas 77 → 78 · recursos 10 → 11 · portada 7,7 → 8,6 pantallas de 10 · /para/adultos/ 9,7 → 9,9 · enlaces rotos 0 ·
-  huérfanas 0 · demasiado largas 0 ✅ · Lighthouse: portada 100 en todo; ficha nueva y /juegos/ 100/100/96/100 (el 96, el
-  antirrobots de siempre).
+- Fichas 77 (sin cambios) · enlaces rotos 0 · huérfanas 0 · demasiado largas 0 ✅ · portada 7,7 → 8,6 de 10 pantallas.
 - Audiencia sin cambios (0 visitas en 7 días).
 
-**Siguiente**: darse a conocer (X y docentes, para la vuelta a clase en enero); ficha «Exceso de confianza»; cuento de la
-semana desde el 28-12.
+**Siguiente**: mejorar los videojuegos (La Bruma y El Trilero); cuento de la semana desde el 28-12.
 
 ## 2026-12-23 (miércoles) · «Sala de escape: el armario de la música», glosario más corto y erratas
 

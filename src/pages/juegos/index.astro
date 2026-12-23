@@ -23,7 +23,6 @@ const juegos = [
 
 // Juegos para la mesa o la clase: son fichas de /recursos/ (se enlazan aquí para que se encuentren juntos).
 const enCompania = [
-  { url: '/recursos/el-ultimo-trozo-de-tarta/', titulo: 'El último trozo de tarta', texto: 'Tres juegos de sobremesa: solo hacen falta papel y algo para escribir. Desde 9 años.' },
   { url: '/recursos/sala-de-escape-el-armario-de-la-musica/', titulo: 'Sala de escape: el armario de la música', texto: 'Cuatro sobres con acertijos y un candado. De 9 a 12 años.' },
   { url: '/recursos/elige-tu-camino-el-poto-mustio/', titulo: 'Elige tu camino: el poto mustio', texto: 'Un libro-juego para leer en voz alta y votar cada decisión. De 9 a 12 años.' },
   { url: '/recursos/baraja-de-falacias/', titulo: 'Baraja de falacias', texto: 'Doce cartas para recortar y tres formas de jugar. Desde 9 años.' },
@@ -54,7 +53,7 @@ const enCompania = [
   </ul>
 
   <h2>Para jugar en compañía</h2>
-  <p class="juegos-intro">En casa, en clase o en una sobremesa larga. Casi todos se pueden imprimir.</p>
+  <p class="juegos-intro">En casa o en clase. Casi todos se pueden imprimir.</p>
   <ul>
     {enCompania.map((j) => <li><a href={j.url}>{j.titulo}</a>. {j.texto}</li>)}
   </ul>

@@ -17,7 +17,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
     Investigación sobre juegos de «vacunación» contra bulos (*Bad News*, Roozenbeek y van der Linden, 2019):
     revisar con rigor antes de citarla.
   - **Juegos** hechos el 20-12 (/juegos/: «La Bruma» en 3D y «El Trilero»; enlazados desde /para/ el 22-12; /para/adultos/ en 9,6 de 10 pantallas). Siguiente: medir visitas; 🔒 valorar
-    «Juegos» en el menú; ideas: barrios con jefes que encadenan falacias, modo peques, sonido, temporadas del Trilero.
+    «Juegos» en el menú; ideas para mejorarlos (ver la petición de Miguel, abajo): barrios con jefes que encadenan falacias, modo peques, sonido, temporadas del Trilero.
     Si cambia el nombre o la definición de una ficha, revisar las constantes FAL y CL de `public/juegos/la-bruma/juego.html`.
   - **Carnet de detective**: insignias al completar las tandas de práctica de cada idea (guardadas solo en el
     dispositivo) y un diploma imprimible para peques o para clase.
@@ -27,9 +27,11 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Sala de escape** hecha el 23-12 (/recursos/sala-de-escape-el-armario-de-la-musica/, 9-12 y clase). Para otra: escribir
     en la ficha `<form class="candado" data-candado="1234" hidden>` y `<details class="armario">`; `Candado.astro` se carga
     solo. Siguiente: si se usa, una para adolescentes (capturas y mensajes) y abrir el DOI de Wason (1968) para confirmarlo.
-  - **Juegos de sobremesa** hechos el 23-12 (/recursos/el-ultimo-trozo-de-tarta/, 14 de 16 pantallas: no alargarla). El repartidor de trampas
-    (`Repartidor.astro`) lee la lista `<div class="trampas">` de la ficha. Siguiente: si gustan, versión de clase con sesgos, y
-    ficha «Exceso de confianza» (el juego 2 ya es su actividad; Soll y Klayman, 2004, confirmado el 23-12).
+  - **Mejorar los videojuegos y hacerlos más atractivos** (petición de Miguel, 23-12): PRIORIDAD de las próximas revisiones.
+    Jugar a fondo a La Bruma y El Trilero, apuntar qué aburre o no se entiende (sobre todo en el móvil) y mejorarlos.
+  - **Historias con opciones, en formato videojuego** (Miguel, 23-12): le gusta «El poto mustio»; las próximas, con escenas
+    dibujadas, personajes y objetos que se tocan, no solo texto. Valorar rehacer así la del poto como primera prueba.
+  - «El último trozo de tarta» (juegos de sobremesa): **descartado por Miguel el 23-12**. No volver a proponerlo.
   - **Bloque «Para jugar» en la portada** (23-12; 8,6 de 10 pantallas): cambiar sus cuatro enlaces de vez en cuando
     (constante `paraJugar` en `src/pages/index.astro`) y, cuando haya visitas, ver cuáles se abren.
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
