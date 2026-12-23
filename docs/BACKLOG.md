@@ -27,10 +27,13 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Sala de escape** hecha el 23-12 (/recursos/sala-de-escape-el-armario-de-la-musica/, 9-12 y clase). Para otra: escribir
     en la ficha `<form class="candado" data-candado="1234" hidden>` y `<details class="armario">`; `Candado.astro` se carga
     solo. Siguiente: si se usa, una para adolescentes (capturas y mensajes) y abrir el DOI de Wason (1968) para confirmarlo.
-  - **Mejorar los videojuegos y hacerlos más atractivos** (petición de Miguel, 23-12): PRIORIDAD de las próximas revisiones.
-    Jugar a fondo a La Bruma y El Trilero, apuntar qué aburre o no se entiende (sobre todo en el móvil) y mejorarlos.
-  - **Historias con opciones, en formato videojuego** (Miguel, 23-12): le gusta «El poto mustio»; las próximas, con escenas
-    dibujadas, personajes y objetos que se tocan, no solo texto. Valorar rehacer así la del poto como primera prueba.
+  - **Mejorar los videojuegos y hacerlos más atractivos** (petición de Miguel, 23-12): PRIORIDAD. La Bruma: niveles, sonido, racha y
+    repaso hechos el 23-12; siguiente, más frases por falacia (hoy 2) y barrios distintos. **El Trilero, pendiente**: sigue siendo casi solo
+    texto; darle personaje, cubiletes que se mueven y sonido, y poder rejugarlo con pruebas nuevas.
+    Si se añade una falacia a La Bruma, revisar `PARECIDAS` (parejas que no pueden salir juntas como opciones).
+  - **Historias con opciones, en formato videojuego** (Miguel, 23-12): primera hecha el 23-12 (/juegos/el-poto-mustio/). Si a Miguel le
+    gusta, la siguiente para adolescentes (coste hundido o disponibilidad, con móvil y mensajes), con el mismo motor: `PISTAS`, `ZONAS` y
+    `FINALES` en `juego.html`. Si cambia un dato del libro-juego, cambiarlo también en el videojuego.
   - «El último trozo de tarta» (juegos de sobremesa): **descartado por Miguel el 23-12**. No volver a proponerlo.
   - **Bloque «Para jugar» en la portada** (23-12; 8,6 de 10 pantallas): cambiar sus cuatro enlaces de vez en cuando
     (constante `paraJugar` en `src/pages/index.astro`) y, cuando haya visitas, ver cuáles se abren.

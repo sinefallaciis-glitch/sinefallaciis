@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El caso del poto mustio</title>
+<style>
+:root{--ink:#2b2140;--soft:#5d5375;--card:#fffaf0;--acc:#c2410c;--gold:#ffc94a;--verde:#1f7a4d;--fondo:#2f5d62}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--fondo);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.01em}
+a{color:var(--acc)}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:9px 16px;color:var(--ink)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #2b2140;outline-offset:2px;box-shadow:0 0 0 3px #fff,0 0 0 8px #ffc94a;animation:none}
+#panel:focus-visible{outline:0;box-shadow:0 8px 0 #0003}
+.go{background:var(--acc);color:#fff;box-shadow:0 4px 0 #7c2a08}
+.sec{background:#efe4cf}
+#app{display:grid;grid-template-rows:auto auto minmax(0,1fr);max-width:760px;margin:0 auto;min-height:100%;padding:8px 10px 68px;gap:8px}
+/* barra de arriba */
+#barra{display:flex;align-items:center;gap:8px;color:#fff}
+#dias{display:flex;gap:5px;list-style:none;margin:0;padding:0;flex:1}
+#dias li{width:34px;height:38px;border-radius:9px;background:#fffaf0;color:var(--ink);display:grid;place-items:center;font-weight:800;position:relative;border-top:7px solid #d9d0be}
+#dias li.hoy{border-top-color:var(--acc);box-shadow:0 0 0 3px var(--gold)}
+#dias li.fue{opacity:.6}
+#dias li.fue::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:3px;background:var(--acc);transform:rotate(-35deg)}
+.redondo{background:#0000004d;color:#fff;padding:8px 12px;border-radius:99px;font-size:15px;flex:none}
+#bson{width:46px;padding:0;display:grid;place-items:center}#bson svg{width:24px;height:24px}#bson[aria-pressed=false] .on,#bson[aria-pressed=true] .off{display:none}
+/* escena */
+#marco{position:relative;width:min(100%,calc((100vh - 330px)*1.143));min-width:min(100%,300px);aspect-ratio:400/350;margin:0 auto;border-radius:20px;overflow:hidden;background:#f3dfc1;box-shadow:0 8px 0 #0003}
+#marco svg.esc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.punto{position:absolute;transform:translate(-50%,-50%);background:#fffaf0;border:3px solid var(--gold);border-radius:99px;font-size:14px;line-height:1.1;padding:6px 11px;min-height:44px;box-shadow:0 3px 0 #0003;animation:late 2.2s ease-in-out infinite}
+.punto.ya{border-color:#cfc6b4;animation:none}
+.punto.raro{background:var(--gold);border-color:var(--acc)}
+.punto:hover{background:var(--gold)}
+@keyframes late{0%,100%{box-shadow:0 3px 0 #0003,0 0 0 0 #ffc94acc}50%{box-shadow:0 3px 0 #0003,0 0 0 8px #ffc94a00}}
+#lupa{position:absolute;inset:0;display:grid;place-items:center;background:#2b2140a6;animation:entra .25s}
+#lupa svg{width:78%;height:auto;max-height:92%;border-radius:18px;background:#fffaf0;border:6px solid var(--gold)}
+@keyframes entra{from{opacity:0;transform:scale(.94)}}
+#copos circle{animation:nieva 7s linear infinite}
+@keyframes nieva{from{transform:translateY(-190px)}to{transform:translateY(20px)}}
+.parpado{animation:parp 4.6s infinite}
+@keyframes parp{0%,95%,100%{transform:scaleY(0)}97%{transform:scaleY(1)}}
+/* panel */
+#panel{background:var(--card);border-radius:20px;padding:14px 16px 16px;box-shadow:0 8px 0 #0003;align-self:start}
+#panel p+p,#panel p+.ops,#panel h1+p,#panel h2+p,#panel h2+.ops,#panel .ops+p{margin-top:9px}
+#panel h2{font-size:20px}
+.ops{display:grid;gap:8px}
+.ops button{text-align:start}
+.ops .coste{font-weight:400;font-size:14px;color:var(--soft);display:block}
+.go .coste{color:#fff}
+.zonas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.zonas button{padding:8px 4px;font-size:15px;background:#efe4cf}
+.zonas button[aria-pressed=true]{background:var(--fondo);color:#fff}
+.fila{display:flex;gap:8px;flex-wrap:wrap}.fila>*{flex:1 1 130px}
+.idea{font-size:15px;color:var(--soft)}
+/* cuaderno y final */
+.sello{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:2px 9px;margin-bottom:3px;color:#fff}
+.s-igual{background:#8a5a00}.s-no{background:#1d5fae}.s-abre{background:var(--verde)}
+.notas{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.notas li{background:#f6ecd8;border-radius:12px;padding:9px 12px;font-size:16px}
+.lupas{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.lupas li{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;font-size:16px}
+.lupas svg{width:28px;height:28px}
+.caja{background:#e2f0ea;border-radius:12px;padding:10px 12px;margin-top:10px}
+.caja a{color:#a83508;display:inline-block;padding:10px 0}
+.intro h1{font-size:clamp(25px,7.2vw,46px)}
+@media (min-width:820px) and (min-height:480px),(min-width:640px) and (max-height:479px){
+ #app{max-width:1120px;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding-bottom:70px}
+ #barra{grid-column:1/-1}
+ #marco{width:min(100%,calc((100vh - 140px)*1.143))}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="barra">
+  <ol id="dias" role="img" aria-label="Días de la semana"></ol>
+  <button class="redondo" id="bcua" hidden>Cuaderno</button>
+  <button class="redondo" id="bson" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9.500H7L12 5.500V18.500L7 14.500H4Z" fill="#fff"/><path class="on" d="M15.500 9Q17.500 12 15.500 15M18.500 6.500Q22 12 18.500 17.500"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button>
+ </div>
+ <div id="marco"><svg class="esc" id="esc" viewBox="0 0 400 350" aria-hidden="true"></svg><div id="puntos"></div><div id="lupa" hidden></div></div>
+ <main id="panel" tabindex="-1"></main>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const CALMA=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- guardado (solo en el dispositivo) ---------- */
+const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const guarda=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let vistos=lee('poto-finales',[]);if(!Array.isArray(vistos))vistos=[];
+
+/* ---------- sonido ---------- */
+let son=lee('poto-sonido',true)!==false,ac=null;
+function nota(f,t=0,d=.14,tipo='triangle',v=.07){
+ if(!son)return;
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch{}
+}
+const S={toque:()=>nota(520,0,.08),pista:()=>{nota(523);nota(784,.1,.2)},chof:()=>{nota(180,0,.18,'sine',.16);nota(120,.08,.22,'sine',.16)},dia:()=>nota(392,0,.3,'sine',.08),
+ bien:()=>[523,659,784,1047].forEach((f,i)=>nota(f,i*.12,.25)),regular:()=>[440,392,349].forEach((f,i)=>nota(f,i*.16,.25,'sine'))};
+const pinSon=()=>{$('bson').setAttribute('aria-pressed',son)};
+$('bson').onclick=()=>{son=!son;guarda('poto-sonido',son);pinSon();S.toque()};pinSon();
+
+/* ---------- dibujo ---------- */
+// Un poto: «m» es lo mustio que está (0 = estupendo, 1 = mustio del todo) y «am», cuántas hojas amarillas tiene.
+const TALLOS=[[-78,50],[74,52],[-52,62],[50,64],[-28,70],[26,72],[-6,78],[-95,42],[92,44],[10,58]];
+function poto(x,y,e,m,am,maceta){
+ let tallos='',hojas='';
+ TALLOS.forEach(([g,l],i)=>{
+  const a=g*Math.PI/180,s=Math.sign(g)||1;
+  const ax=Math.sin(a)*l*(1-.18*m)+s*14*m, ay=-Math.cos(a)*l*(1-1.02*m)+m*(16+i%3*9);
+  const cx=Math.sin(a)*l*.5, cy=-Math.abs(Math.cos(a))*l*.75*(1-.45*m)-10;
+  tallos+=`<path d="M0 0Q${cx} ${cy} ${ax} ${ay}" fill="none" stroke="#4c7a3a" stroke-width="3" stroke-linecap="round"/>`;
+  const rot=m>.5?-s*8:(180+g)*(1-m*2)-s*8*m*2;
+  const amar=i<am;
+  const col=amar?'#e3bf3b':m>.5?['#7f9a4f','#8da659'][i%2]:['#3f9b52','#55b265'][i%2];
+  hojas+=`<g transform="translate(${ax} ${ay}) rotate(${rot}) scale(${.92-.12*m})"><path d="M0 0C-9-12-23-3-15 13C-9 24-3 28 0 35C3 28 9 24 15 13C23-3 9-12 0 0Z" fill="${col}"/><path d="M0 1V28" stroke="#ffffff66" stroke-width="2" fill="none"/>${amar?'':`<path d="M5 6Q11 9 8 16" stroke="#e9f0b8aa" stroke-width="3" fill="none" stroke-linecap="round"/>`}</g>`;
+ });
+ const mac=maceta==='g'
+  ?'<path d="M-30 0H30L25 48Q24 54 18 54H-18Q-24 54-25 48Z" fill="#4a7fb5"/><path d="M-30 0H30L29 10H-29Z" fill="#386795"/><g fill="#fff" opacity=".8"><circle cx="-12" cy="27" r="4"/><circle cx="4" cy="35" r="4"/><circle cx="15" cy="23" r="4"/></g>'
+  :'<ellipse cx="0" cy="53" rx="34" ry="5" fill="#a9522f"/><path d="M-27 6H27L21 51H-21Z" fill="#d6723f"/><rect x="-31" y="-2" width="62" height="12" rx="3" fill="#c25f30"/>';
+ return `<g transform="translate(${x} ${y}) scale(${e})">${tallos}${mac}<g>${hojas}</g></g>`;
+}
+// Una persona de medio cuerpo.
+function gente(x,y,e,{piel,pelo,ropa,tipo,brazo}){
+ const cab={corto:`<path d="M-25-46Q-27-76 0-76Q27-76 25-46Q18-62 0-61Q-18-62-25-46Z" fill="${pelo}"/>`,
+  largo:`<path d="M-27-20Q-34-78 0-78Q34-78 27-20L19-22Q24-58 0-60Q-24-58-19-22Z" fill="${pelo}"/>`,
+  rizos:`<g fill="${pelo}"><circle cx="-20" cy="-60" r="12"/><circle cx="-7" cy="-70" r="13"/><circle cx="9" cy="-70" r="13"/><circle cx="21" cy="-59" r="12"/></g>`,
+  mayor:`<path d="M-25-44Q-28-74 0-74Q28-74 25-44Q20-60 0-60Q-20-60-25-44Z" fill="${pelo}"/><g fill="none" stroke="#333" stroke-width="2"><circle cx="-9" cy="-44" r="7"/><circle cx="9" cy="-44" r="7"/><path d="M-2-44H2"/></g><path d="M-14-30Q0-20 14-30Q12-14 0-13Q-12-14-14-30Z" fill="${pelo}"/>`}[tipo];
+ return `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-36 42Q-38-8-12-12H12Q38-8 36 42Z" fill="${ropa}"/>${brazo||''}<rect x="-8" y="-24" width="16" height="16" fill="${piel}"/><ellipse cx="0" cy="-43" rx="24" ry="26" fill="${piel}"/><g fill="#2b2140"><circle cx="-9" cy="-44" r="3"/><circle cx="9" cy="-44" r="3"/></g><path d="M-7-32Q0-26 7-32" stroke="#2b2140" stroke-width="2.5" fill="none" stroke-linecap="round"/>${cab}</g>`;
+}
+const QUIEN={
+ omar:{piel:'#c98d5f',pelo:'#2b1a12',ropa:'#e0a526',tipo:'rizos'},
+ valeria:{piel:'#f0c39b',pelo:'#7a3b1d',ropa:'#8a5bc7',tipo:'largo'},
+ nico:{piel:'#f5d0b0',pelo:'#c98a2c',ropa:'#2d9c8f',tipo:'corto'},
+ ernesto:{piel:'#e6b48c',pelo:'#8d8d95',ropa:'#47618f',tipo:'mayor'}};
+const regadera='<g transform="translate(34 14)"><path d="M0-12H28L25 14H3Z" fill="#d94f4f"/><path d="M27 6L46-12" stroke="#d94f4f" stroke-width="6" stroke-linecap="round"/><path d="M3-12Q14-30 25-12" stroke="#a83636" stroke-width="4" fill="none"/></g>';
+const copos=()=>'<g id="copos" fill="#fff">'+Array.from({length:16},(_,i)=>`<circle cx="${40+(i*61)%322}" cy="${70+(i*37)%165}" r="${2+i%3}" style="animation-delay:-${(i*1.7)%7}s"/>`).join('')+'</g>';
+
+function ventana({m=1,am=2,cortina=true,cartulina=false,bufanda=false,plato=false,sinG=false,noche=false}={}){
+ return `<defs><clipPath id="cr"><rect x="34" y="34" width="332" height="200"/></clipPath></defs>
+ <rect width="400" height="350" fill="#f3dfc1"/><rect y="250" width="400" height="100" fill="#e6c79c"/>
+ <g clip-path="url(#cr)"><rect x="34" y="34" width="332" height="200" fill="${noche?'#46608f':'#a9cfe6'}"/><path d="M34 190Q100 160 180 186T366 178V234H34Z" fill="#eef6fb"/><path d="M222 186V128M222 156L206 138M222 148L238 128" stroke="#6b5344" stroke-width="5" stroke-linecap="round" fill="none"/>${copos()}</g>
+ ${cartulina?'<g><rect x="44" y="60" width="150" height="176" fill="#ffe08a"/><g stroke="#4a7fb5" stroke-width="3" stroke-linecap="round"><path d="M70 85V109M58 97H82M62 89L78 105M78 89L62 105"/><path d="M168 78V98M158 88H178M161 81L175 95M175 81L161 95"/><path d="M172 170V194M160 182H184M164 174L180 190M180 174L164 190"/></g></g>':''}
+ <g fill="none" stroke="#fffaf0" stroke-width="10"><rect x="34" y="34" width="332" height="200" rx="4"/><path d="M200 34V234"/></g>
+ <rect x="16" y="236" width="368" height="20" rx="5" fill="#fffaf0"/><rect x="16" y="252" width="368" height="6" fill="#d9c8a8"/>
+ ${sinG?'':poto(118,184,1,m,am,plato?'p':'g')}
+ ${bufanda?'<g transform="translate(118 208)"><rect x="-33" y="-8" width="66" height="20" rx="9" fill="#d94f4f"/><path d="M12 6L18 44L34 42L26 4Z" fill="#c23d3d"/><g stroke="#fff" stroke-width="4"><path d="M-20-7V11M-6-7V11M8-7V11"/></g></g>':''}
+ ${poto(306,184,.95,0,0,'p')}
+ ${cortina?'<path d="M236 18H392V262Q380 250 368 262T344 262T320 262T296 262T272 262T248 262L236 256Z" fill="#d98d6a"/><g stroke="#c0734f" stroke-width="4" fill="none"><path d="M262 22V256M290 22V256M318 22V256M346 22V256M372 22V256"/></g>'
+  :'<path d="M366 18H396V262Q388 250 380 262L366 256Z" fill="#d98d6a"/>'}
+ <rect x="8" y="12" width="384" height="8" rx="4" fill="#8a5a3c"/>`;
+}
+function clase(){
+ return `<rect width="400" height="350" fill="#f6e6c8"/><rect y="250" width="400" height="100" fill="#dcb98a"/>
+ <rect x="24" y="30" width="196" height="112" rx="6" fill="#2f6b52" stroke="#8a5a3c" stroke-width="8"/><g stroke="#e8f3ec" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"><path d="M48 58H120M48 76H150M48 94H104"/><path d="M168 104a14 14 0 1 1 26 0M181 104V84"/></g>
+ <g transform="translate(252 34) rotate(2)"><rect width="122" height="100" rx="4" fill="#fffaf0" stroke="#c0a276" stroke-width="3"/><rect x="10" y="10" width="102" height="14" fill="#4a7fb5"/><g stroke="#c9b48c" stroke-width="3"><path d="M10 40H112M10 58H112M10 76H112"/></g></g>
+ ${gente(96,232,1,QUIEN.omar)}${gente(238,226,.95,QUIEN.valeria)}${gente(320,232,1,QUIEN.nico)}
+ <g><rect x="30" y="262" width="132" height="16" rx="5" fill="#b97a45"/><path d="M44 278V340M148 278V340" stroke="#8a5a3c" stroke-width="8"/><rect x="190" y="262" width="184" height="16" rx="5" fill="#b97a45"/><path d="M206 278V340M358 278V340" stroke="#8a5a3c" stroke-width="8"/><rect x="60" y="250" width="40" height="12" rx="2" fill="#d94f4f"/><rect x="262" y="248" width="46" height="14" rx="2" fill="#2d9c8f"/></g>`;
+}
+function biblio(){
+ const cs=['#d94f4f','#4a7fb5','#e0a526','#2d9c8f','#8a5bc7','#c97b5a'];let l='';
+ for(let f=0;f<3;f++){let x=34;for(let i=0;x<350;i++){const w=12+(i*7+f*5)%12,h=44+(i*11+f*7)%18;l+=`<rect x="${x}" y="${92+f*78-h}" width="${w}" height="${h}" rx="2" fill="${cs[(i+f*2)%6]}"/>`;x+=w+3+(i%5===4?16:0)}}
+ return `<rect width="400" height="350" fill="#e9d3ad"/><rect x="18" y="18" width="364" height="250" rx="6" fill="#8a5a3c"/><g fill="#6d452c"><rect x="28" y="28" width="344" height="64"/><rect x="28" y="106" width="344" height="64"/><rect x="28" y="184" width="344" height="64"/></g>${l}
+ <rect y="286" width="400" height="64" fill="#b97a45"/><ellipse cx="200" cy="296" rx="110" ry="10" fill="#0002"/><g transform="translate(200 262)"><path d="M0 0Q-40-22-86-8V34Q-40 18 0 38Q40 18 86 34V-8Q40-22 0 0Z" fill="#fffaf0" stroke="#c9b48c" stroke-width="3"/><path d="M0 0V38" stroke="#c9b48c" stroke-width="3"/><g transform="translate(-44 8) scale(.55)"><path d="M0 0C-9-12-23-3-15 13C-9 24-3 28 0 35C3 28 9 24 15 13C23-3 9-12 0 0Z" fill="#3f9b52"/></g><g fill="none" stroke="#cbbf9f" stroke-width="3"><path d="M18 2Q46-8 72-2M18 14Q46 4 72 10M18 25Q46 15 72 21"/></g></g>`;
+}
+// Primeros planos.
+const cuad=(s,al=240)=>`<svg viewBox="0 0 300 ${al}" aria-hidden="true">${s}</svg>`;
+const txt=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-family="system-ui,sans-serif" font-size="17" fill="#2b2140" ${o}>${t}</text>`;
+const LUPAS={
+ hojas:()=>cuad(`<rect width="300" height="240" fill="#dcebf3"/><g transform="translate(70 34) rotate(12) scale(3.2)"><path d="M0 0C-9-12-23-3-15 13C-9 24-3 28 0 35C3 28 9 24 15 13C23-3 9-12 0 0Z" fill="#e3bf3b"/><path d="M0 1V28" stroke="#fff8" stroke-width="2"/></g><g transform="translate(160 90) rotate(-6) scale(3.2)"><path d="M0 0C-9-12-23-3-15 13C-9 24-3 28 0 35C3 28 9 24 15 13C23-3 9-12 0 0Z" fill="#7f9a4f"/><path d="M0 1V28" stroke="#fff8" stroke-width="2"/></g><g transform="translate(238 30) rotate(10) scale(3)"><path d="M0 0C-9-12-23-3-15 13C-9 24-3 28 0 35C3 28 9 24 15 13C23-3 9-12 0 0Z" fill="#e3bf3b"/></g>`),
+ cristal:()=>cuad(`<rect width="300" height="240" fill="#a9cfe6"/><g stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M60 40V110M26 58L94 92M94 58L26 92M240 130V200M206 148L274 182M274 148L206 182"/></g><path d="M126 232V120q0-12 11-12t11 12v44-60q0-12 11-12t11 12v58-46q0-11 10-11t10 11v52-28q0-10 9-10t9 10v92Z" fill="#e8b48f"/>`),
+ tierraG:()=>cuad(`<rect width="300" height="240" fill="#f3dfc1"/><path d="M60 60H240L222 214Q220 226 206 226H94Q80 226 78 214Z" fill="#4a7fb5"/><path d="M76 70H224L208 206Q207 212 200 212H100Q93 212 92 206Z" fill="#dfeaf3"/><path d="M87 164H213L208 206Q207 212 200 212H100Q93 212 92 206Z" fill="#62a8dc"/><path d="M94 78H206L194 190H106Z" fill="#5b3a26" stroke="#3a3a3a" stroke-width="4"/><g stroke="#d9b98f" stroke-width="3" fill="none"><path d="M150 82Q140 120 126 170M150 82Q152 130 150 182M150 82Q164 120 176 168"/></g><g fill="#62a8dc"><path d="M40 90q-12 18 0 24q12-6 0-24ZM262 120q-12 18 0 24q12-6 0-24Z"/></g>${txt(150,40,'Por dentro','text-anchor="middle" font-weight="700"')}${txt(150,204,'charco','text-anchor="middle" font-weight="700" font-size="15"')}`),
+ tierraP:()=>cuad(`<rect width="300" height="240" fill="#f3dfc1"/><path d="M82 66H218L200 194H100Z" fill="#d6723f"/><path d="M96 78H204L190 184H110Z" fill="#8a5f3f"/><path d="M96 78H204L200 106H100Z" fill="#b58a63"/><g fill="#f3dfc1"><rect x="126" y="184" width="10" height="11"/><rect x="164" y="184" width="10" height="11"/></g><path d="M66 198H234L222 212H78Z" fill="#a9522f"/><g stroke="#e7cfae" stroke-width="3" fill="none"><path d="M150 82Q138 120 128 160M150 82Q152 130 150 176M150 82Q164 120 172 160"/></g>${txt(150,40,'Por dentro','text-anchor="middle" font-weight="700"')}${txt(150,232,'agujeros y un plato','text-anchor="middle" font-size="15"')}`),
+ paquita:()=>cuad(`<rect width="300" height="240" fill="#a9cfe6"/><rect y="200" width="300" height="40" fill="#fffaf0"/>${poto(150,148,1.35,0,0,'p')}`),
+ cuadro:()=>cuad(`<rect width="300" height="200" fill="#fffaf0"/><rect width="300" height="46" fill="#4a7fb5"/>${txt(150,30,'¿Quién riega a Gustavo?','text-anchor="middle" font-weight="700" style="fill:#fff"')}${txt(28,86,'Octubre')}${txt(170,86,'Omar','font-weight="700"')}${txt(28,126,'Noviembre')}${txt(170,126,'Valeria','font-weight="700"')}${txt(28,166,'Diciembre')}${txt(170,166,'Nico','font-weight="700"')}<g stroke="#d9cba8" stroke-width="2"><path d="M20 100H280M20 140H280M20 180H280"/></g>`,200),
+ libro:()=>cuad(`<rect width="300" height="220" fill="#b97a45"/><path d="M150 26Q90 6 18 22V200Q90 184 150 206Q210 184 282 200V22Q210 6 150 26Z" fill="#fffaf0"/><path d="M150 26V206" stroke="#c9b48c" stroke-width="3"/><g transform="translate(84 60) scale(2.1)"><path d="M0 0C-9-12-23-3-15 13C-9 24-3 28 0 35C3 28 9 24 15 13C23-3 9-12 0 0Z" fill="#3f9b52"/><path d="M0 1V28" stroke="#fff8" stroke-width="2"/></g><g stroke="#cbbf9f" stroke-width="5" stroke-linecap="round"><path d="M170 54H262M170 76H250M170 98H262M170 120H240M170 142H258"/></g>`,220),
+ cara:(...q)=>cuad(`<rect width="300" height="220" fill="#f6e6c8"/>${q.map((k,i)=>gente(q.length>1?92+i*118:150,150,1.55,QUIEN[k])).join('')}`,220)
+};
+
+/* ---------- pistas ----------
+ t: qué clase de pista era. igual = habría salido igual aunque no fuera el frío; no = podía demostrar que no era el frío;
+ abre = hace pensar en otras causas. */
+const SELLOS={igual:['s-igual','Habría dicho lo mismo de todas formas'],no:['s-no','Podía llevarte la contraria'],abre:['s-abre','Te hizo mirar otra cosa']};
+const PISTAS={
+ hojas:{n:'Mirarle bien las hojas',l:LUPAS.hojas,x:'Están caídas, y dos se han puesto amarillas. «Lo que yo decía —piensas—. Es el frío».',c:'Gustavo tiene las hojas caídas y dos amarillas.',t:'igual',p:'Unas hojas mustias pueden ser por frío, pero también por otras cosas: poca agua, demasiada agua, poca luz…'},
+ cristal:{n:'Tocar el cristal otra vez',l:LUPAS.cristal,x:'¡Brrr! Sigue helado. «Lo que yo decía —piensas—. Es el frío».',c:'El cristal está helado.',t:'igual',p:'En diciembre el cristal está helado, tenga la culpa o no.'},
+ tierraG:{n:'Tocarle la tierra',s:'chof',l:LUPAS.tierraG,x:'Metes un dedo. ¡Chof! Está empapada, como una esponja. Sacas la maceta y, en el fondo del macetero azul (la maceta de adorno), hay un charco. El macetero no tiene agujeros: el agua no puede salir.',c:'La tierra de Gustavo está empapada y hay un charco en el fondo del macetero.',t:'abre',p:'Ya no era solo «¿es el frío?». Había otra pregunta: ¿y si es el agua?'},
+ paquita:{n:'Mirar la planta que asoma detrás de la cortina',l:LUPAS.paquita,x:'¡Es Paquita, el poto de Ernesto, el profe! Es el mismo tipo de planta y está pegada al mismo cristal. Tocas el cristal: igual de helado. Y Paquita está… estupenda: hojas verdes, brillantes y bien tiesas.',c:'Paquita vive junto al mismo cristal helado y está estupenda.',t:'no',p:'Si el frío del cristal bastara para poner mustio a un poto, Paquita también estaría mustia. Y no lo estaba.'},
+ tierraP:{n:'Tocarle la tierra a Paquita',l:LUPAS.tierraP,x:'Está un poco seca por arriba. Su maceta tiene agujeros y debajo hay un plato. Ni rastro de charco.',c:'La tierra de Paquita está un poco seca. Su maceta tiene agujeros.',t:'abre',p:'Sirve para comparar: ¿está igual la tierra de Gustavo?'},
+ omar:{n:'Preguntarle a Omar qué opina',l:()=>LUPAS.cara('omar'),x:'—¡Claro que es el frío! —dice Omar—. Mi abuela dice que las plantas odian el frío. ¡Y tiene cuarenta plantas!',c:'Omar y su abuela dicen que es el frío.',t:'igual',p:'La abuela de Omar sabe mucho de plantas, pero no ha visto a Gustavo. Omar tampoco ha mirado qué más podía ser.'},
+ cuadro:{n:'Mirar el cuadro de encargados',l:LUPAS.cuadro,x:'En diciembre riega Nico. Pero… ¿no viste a Valeria con la regadera la semana pasada? Se lo preguntas.|—¡Uy! ¡Se me quedó la costumbre! —dice Valeria—. Lo riego los jueves.|—¡Y yo, los lunes! —dice Nico.',c:'A Gustavo lo riegan dos personas: Nico, los lunes, y Valeria, los jueves.',t:'abre',q:1,p:'Ya no era solo «¿es el frío?». Si lo riegan dos personas, a lo mejor le sobra agua.'},
+ quien:{n:'Preguntar quién riega a Gustavo',l:()=>LUPAS.cara('valeria','nico'),x:'—Yo, los lunes. Este mes me toca —dice Nico.|—Y yo… los jueves —dice Valeria—. El mes pasado me tocaba a mí y se me quedó la costumbre.|Os miráis y os da la risa. ¡Gustavo bebe el doble!',c:'A Gustavo lo riegan dos personas: Nico, los lunes, y Valeria, los jueves.',t:'abre',q:1,p:'Ya no era solo «¿es el frío?». Si lo riegan dos personas, a lo mejor le sobra agua.'},
+ libroF:{n:'Buscar «frío» en el libro de plantas',l:LUPAS.libro,x:'Página 34: «El frío puede hacer que las hojas se caigan y se pongan amarillas». ¡Bingo! Justo lo que buscabas.',c:'El libro dice que el frío puede poner mustias las hojas.',t:'igual',p:'El libro decía la verdad, pero habría dicho lo mismo aunque a Gustavo le pasara otra cosa.'},
+ libroM:{n:'Buscar «hojas caídas» en el libro de plantas',l:LUPAS.libro,x:'Página 12: «Hojas caídas: puede ser frío, falta de agua, demasiada agua, poca luz… Empieza por tocar la tierra». Vaya, hay más sospechosos.',c:'El libro dice que las hojas caídas pueden tener muchas causas y aconseja tocar la tierra.',t:'abre',p:'Buscaste el problema, no tu respuesta. Por eso salieron más sospechosos.'}
+};
+const ZONAS={
+ ventana:{n:'Ventana',d:()=>ventana({cortina:!e.pistas.includes('paquita')}),p:[['Gustavo',29,33,['hojas','tierraG']],['Cristal',50,53,['cristal']],['La cortina',77,42,['paquita']]]},
+ clase:{n:'Clase',d:clase,p:[['Omar',24,88,['omar']],['Valeria y Nico',70,88,['quien']],['El cuadro',78,24,['cuadro']]]},
+ biblio:{n:'Biblioteca',d:biblio,p:[['El libro de plantas',50,91,['libroF','libroM']]]}
+};
+const DIAS=['lunes','martes','miércoles','jueves','viernes'];
+
+/* ---------- curas y finales ---------- */
+const FINALES={
+ cartulina:{t:'La muralla de cartulina',g:'regular',v:{m:1,am:3,cartulina:true},x:['Pegas cartulinas en el cristal, detrás de Gustavo, y les dibujas copos de nieve. Queda precioso.','Pasa una semana. Gustavo sigue igual de mustio y ahora tiene tres hojas amarillas. Qué raro…']},
+ bufanda:{t:'Gustavo con bufanda',g:'regular',v:{m:1,am:3,bufanda:true},x:['Decides que Gustavo es más delicado que Paquita y le pones una bufanda. Parece un muñeco de nieve muy triste.','Pasa una semana. Sigue igual. Encontraste una explicación para que Paquita no estropeara tu idea, pero no la comprobaste.']},
+ regar:{t:'Gustavo, el submarinista',g:'regular',v:{m:1.12,am:4},x:['Hojas caídas… ¡será que tiene sed! Le echas otra regadera entera.','Pasa una semana. Gustavo está peor. A una planta también se le caen las hojas cuando le sobra agua: las raíces encharcadas no respiran bien.']},
+ unonico:{t:'Medio misterio resuelto',g:'regular',v:{m:.95,am:3},x:['Desde hoy solo riega Nico. ¡Buena idea!','Pasa una semana y Gustavo sigue mustio. Nadie ha mirado dentro del macetero azul… y ahí el agua no tiene por dónde salir.']},
+ charco:{t:'El charco vuelve',g:'regular',v:{m:.9,am:3},x:['Vacías el charco. ¡Fuera agua! Gustavo parece respirar mejor.','Pasa una semana y… ¡chof! El charco ha vuelto. ¿De dónde sale tanta agua? Eso no lo has averiguado.']},
+ todo:{t:'¿Y quién tenía razón?',g:'bien',v:{sinG:true},x:['Lo cambiáis todo a la vez: Gustavo se va a la mesa de Ernesto, el profe, lejos de la ventana y sin charco. Y ahora lo riega solo él.','Dos semanas después está mucho mejor. ¡Bien por Gustavo! Pero tu compañero Omar dice: «¿Veis? ¡Era el frío!». Y Valeria: «¡Era el agua!». Como lo cambiasteis todo a la vez, esta cura no os dice quién tiene razón.']},
+ bueno:{t:'Gustavo levanta las hojas',g:'bien',v:{m:.06,am:0,plato:true},x:['Fuera el macetero sin agujeros. Ahora riega una sola persona, y solo cuando la tierra está seca. Lo demás no se toca: Gustavo se queda junto al cristal helado.','Dos semanas después… ¡hojas arriba! Las amarillas no se curan, así que las cortáis. El frío seguía ahí, y aun así Gustavo se ha recuperado: el frío no era el problema principal.']}
+};
+const TOTAL=Object.keys(FINALES).length;
+
+/* ---------- partida ---------- */
+let e;
+const nueva=(max=5)=>{e={dia:0,max,pistas:[],zona:'ventana',fase:'juego'}};
+const tiene=k=>e.pistas.includes(k);
+const sabeQuien=()=>tiene('quien')||tiene('cuadro');
+const quedan=()=>e.max-e.dia;
+
+function dias(){
+ // En el reto de tres recreos se empieza el miércoles: los recreos que quedan son siempre los últimos de la semana.
+ const des=5-(e?.max??5),h=(e?.dia??0)+des,intro=!e;
+ $('dias').innerHTML=['L','M','X','J','V'].map((d,i)=>`<li class="${!intro&&i<h?'fue':!intro&&i===h?'hoy':''}"${!intro&&i===h?' aria-current="date"':''}><span aria-hidden="true">${d}</span></li>`).join('');
+ $('dias').setAttribute('aria-label',intro?'De lunes a viernes':h>4?'Se ha acabado la semana':'Hoy es '+DIAS[h]);
+}
+const hoy=()=>DIAS[e.dia+5-e.max];
+function panel(html,foco=true){$('panel').innerHTML=html;if(foco){$('panel').focus({preventScroll:true});const y=$('marco').getBoundingClientRect().top;if(y<0)scrollTo({top:0,behavior:CALMA?'auto':'smooth'})}}
+function lupa(s){const l=$('lupa');if(!s){l.hidden=true;l.innerHTML='';return}l.innerHTML=s;l.hidden=false}
+const escena=s=>{$('esc').innerHTML=s};
+const recreos=n=>n===1?'1 recreo':n+' recreos';
+
+function intro(){
+ e=null;dias();lupa();$('puntos').innerHTML='';$('bcua').hidden=true;escena(ventana());
+ panel(`<div class="intro"><h1>El caso del poto mustio</h1><p>Es lunes. Gustavo es un poto, la planta de la clase de 5.º, y está mustio. Tocas el cristal: helado. «¡Es el frío!», piensas. Lo tienes clarísimo.</p><p><b>¿Seguro?</b> Tienes cinco recreos para investigar antes de curarlo. Cada pista cuesta uno.</p><div class="ops" style="margin-top:12px"><button class="go" data-a="empezar">Empezar a investigar</button></div>${vistos.length?`<p class="idea">Finales descubiertos: ${vistos.length} de ${TOTAL}.</p>`:''}</div>`,false);
+}
+function zona(foco=true){
+ e.fase='juego';dias();lupa();$('bcua').hidden=false;$('bcua').textContent=`Cuaderno (${e.pistas.length})`;
+ if(quedan()<=0)return curar();
+ const z=ZONAS[e.zona];escena(z.d());
+ const pts=z.p.filter(([,,,k])=>!(k[0]==='quien'&&sabeQuien())&&!(k[0]==='cuadro'&&sabeQuien())).map(([n,x,y,k])=>{
+  const nom=n==='La cortina'&&tiene('paquita')?'Paquita':n, ks=n==='La cortina'&&tiene('paquita')?['tierraP']:k, ya=ks.every(tiene);
+  return `<button class="punto ${ya?'ya':''}" style="left:${x}%;top:${y}%" data-p="${ks.join(',')}" data-n="${nom}">${nom}${ya?' ✓':''}</button>`});
+ // Sorpresa: los jueves, Valeria aparece junto a la ventana con la regadera. Verlo no cuesta recreo.
+ if(e.zona==='ventana'&&hoy()==='jueves'&&!sabeQuien()){$('esc').innerHTML+=gente(208,276,1.05,{...QUIEN.valeria,brazo:regadera});pts.push('<button class="punto raro" style="left:52%;top:91%" data-a="valeria">¿Valeria?</button>')}
+ $('puntos').innerHTML=pts.join('');
+ panel(`<div class="zonas" role="group" aria-label="Dónde mirar">${Object.entries(ZONAS).map(([k,v])=>`<button data-z="${k}" aria-pressed="${k===e.zona}">${v.n}</button>`).join('')}</div>
+ <p><b>Es ${hoy()}.</b> ${quedan()===1?'Te queda <b>1 recreo</b>':`Te quedan <b>${recreos(quedan())}</b>`}. Toca algo del dibujo para investigarlo.</p>
+ <p class="idea">Tu idea del lunes: «Es el frío».</p>
+ <div class="ops"><button class="sec" data-a="curar">Ya sé cómo curar a Gustavo</button></div>`,foco);
+}
+function opciones(ks,n){
+ const libres=ks.filter(k=>!tiene(k));
+ if(!libres.length){S.toque();return panel(`<p>Eso ya lo has investigado. Está en tu cuaderno.</p><div class="ops"><button class="go" data-a="zona">Seguir</button></div>`)}
+ S.toque();
+ panel(`<h2>${n}</h2><p>¿En qué gastas el recreo?</p><div class="ops">${libres.map(k=>`<button class="sec" data-i="${k}">${PISTAS[k].n}<span class="coste">Cuesta 1 recreo</span></button>`).join('')}<button data-a="zona" style="background:none;text-decoration:underline">Mejor miro otra cosa</button></div>`);
+}
+function investigar(k){
+ const p=PISTAS[k];e.pistas.push(k);e.dia++;e.fase='pista';$('puntos').innerHTML='';lupa(p.l());(S[p.s]||S.pista)();
+ $('bcua').textContent=`Cuaderno (${e.pistas.length})`;
+ panel(`${p.x.split('|').map(t=>`<p>${t}</p>`).join('')}<div class="ops"><button class="go" data-a="dia">${quedan()>0?'Seguir investigando':'Se acabó la semana: a decidir'}</button></div><p class="idea">Apuntado en tu cuaderno.</p>`);
+}
+function valeria(){
+ e.pistas.push('quien');S.pista();$('puntos').innerHTML='';lupa(LUPAS.cara('valeria','nico'));$('bcua').textContent=`Cuaderno (${e.pistas.length})`;
+ panel(`<p>—¿Qué haces, Valeria?</p><p>—Regar a Gustavo, como todos los jueves.</p><p>—¡Pero si este mes me toca a mí! —dice Nico—. ¡Yo lo riego los lunes!</p><p>Os miráis y os da la risa. ¡Gustavo bebe el doble!</p><p class="idea">Lo has visto con tus propios ojos: no te cuesta ningún recreo.</p><div class="ops"><button class="go" data-a="zona">Seguir investigando</button></div>`);
+}
+function cuaderno(){
+ lupa();
+ panel(`<h2>Tu cuaderno</h2>${e.pistas.length?`<ul class="notas">${e.pistas.map(k=>`<li>${PISTAS[k].c}</li>`).join('')}</ul>`:'<p>Todavía está en blanco.</p>'}<div class="ops" style="margin-top:12px"><button class="go" data-a="volver">Cerrar el cuaderno</button></div>`);
+}
+function curar(){
+ e.fase='curar';dias();lupa();$('puntos').innerHTML='';escena(ventana({cortina:!tiene('paquita')}));
+ const o=[['cartulina','Tapar el cristal con cartulinas','para que no le llegue el frío']];
+ if(tiene('paquita'))o.push(['bufanda','Ponerle una bufanda','Paquita aguanta el frío, pero Gustavo será más delicado']);
+ if(!tiene('tierraG'))o.push(['regar','Regarlo más','tiene las hojas caídas: será que tiene sed']);
+ if(tiene('tierraG')){
+  if(sabeQuien())o.push(['bueno','Cambiar solo lo del agua','quitar el macetero, que riegue una sola persona… y dejar a Gustavo en la ventana']);
+  else o.push(['charco','Vaciar el charco del macetero','y dejar a Gustavo donde está']);
+  o.push(['todo','Cambiarlo todo a la vez','quitarle el agua que sobra y, por si acaso, llevarlo lejos de la ventana']);
+ }else if(sabeQuien())o.push(['unonico','Que lo riegue solo Nico','para que no beba el doble']);
+ // El orden cambia en cada partida para que la buena no esté siempre en el mismo sitio.
+ for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+ panel(`<h2>¿Cómo curas a Gustavo?</h2><div class="ops">${o.map(([k,t,s])=>`<button class="sec" data-c="${k}">${t}<span class="coste">${s[0].toUpperCase()+s.slice(1)}</span></button>`).join('')}${quedan()>0?`<button data-a="zona" style="background:none;text-decoration:underline">Aún no: seguir investigando</button>`:''}</div>`);
+}
+let anim=0;
+function final(k){
+ const f=FINALES[k];e.fase='final';e.final=k;$('bcua').hidden=true;$('puntos').innerHTML='';lupa();
+ if(!vistos.includes(k)){vistos.push(k);guarda('poto-finales',vistos)}
+ S.dia();
+ const base={cortina:!tiene('paquita'),...f.v},hasta=base.m??1,am=base.am??2;
+ const pinta=q=>escena(ventana({...base,m:1+(hasta-1)*q,am:q>.6?am:2})+(base.sinG?mesa(q):''));
+ cancelAnimationFrame(anim);pinta(0);
+ panel(`<p>${f.x[0]}</p><div class="ops"><button class="go" data-a="pasa">Dejar pasar los días</button></div>`);
+ e.pasa=()=>{
+  S[f.g]();
+  if(CALMA)pinta(1);else{const t0=performance.now();const paso=t=>{const q=Math.max(0,Math.min(1,(t-t0)/1800));pinta(q*q*(3-2*q));if(q<1)anim=requestAnimationFrame(paso)};anim=requestAnimationFrame(paso)}
+  resumen(k);
+ };
+}
+// Gustavo en la mesa de Ernesto, lejos de la ventana (final «todo a la vez»).
+const mesa=q=>`<rect x="40" y="318" width="190" height="14" rx="5" fill="#8a5a3c"/>${poto(136,264,.95,1-.92*q,q>.6?0:2,'p')}`;
+const LUPA=on=>`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="${on?'#ffc94a':'none'}" stroke="${on?'#7c4a00':'#a59c8a'}" stroke-width="3"/><path d="M17 17L25 25" stroke="${on?'#7c4a00':'#a59c8a'}" stroke-width="4" stroke-linecap="round"/></svg>`;
+function lupasDe(){
+ const no=tiene('paquita');
+ return [[e.final==='bueno'||e.final==='todo','Gustavo se ha recuperado.','que Gustavo se recupere.'],
+  [no,'Buscaste una pista que podía llevarte la contraria.','mirar una pista que pueda llevarle la contraria a tu idea.'],
+  [e.final==='bueno','Cambiaste solo lo del agua, así que ahora sabes que el frío no era el problema principal.','saber con seguridad qué le pasaba.']];
+}
+function resumen(k){
+ const f=FINALES[k],l=lupasDe(),n=l.filter(x=>x[0]).length;
+ panel(`<p class="idea">Finales descubiertos: ${vistos.length} de ${TOTAL}</p><h2>${f.t}</h2><p>${f.x[1]}</p>
+ <ul class="lupas" aria-label="${n} de 3 lupas">${l.map(([ok,si,no])=>`<li>${LUPA(ok)}<span>${ok?'':'<b>Te falta:</b> '}${ok?si:no}</span></li>`).join('')}</ul>
+ <div class="ops">${n===3?(e.max>3?'<button class="go" data-a="reto">Reto: resuélvelo en 3 recreos</button>':''):'<button class="go" data-a="otra">Probar otra vez</button>'}<button class="sec" data-a="dentro">Ver qué decía de verdad cada pista</button>${n===3?'<button class="sec" data-a="otra">Volver al lunes y buscar otros finales</button>':''}</div>
+ ${n===3&&e.max===3?'<p class="caja"><b>¡Caso resuelto en 3 recreos!</b> Eso es investigar con puntería.</p>':''}
+ ${n===3?`<p class="idea" style="margin-top:10px">${quedaPorVer()}</p>`:''}`);
+}
+const quedaPorVer=()=>vistos.length>=TOTAL?'¡Has descubierto los siete finales!':`Te ${TOTAL-vistos.length===1?'queda 1 final':'quedan '+(TOTAL-vistos.length)+' finales'} por descubrir.`;
+function dentro(){
+ const ig=e.pistas.filter(p=>PISTAS[p].t==='igual').length;
+ panel(`<h2>Tu cuaderno, por dentro</h2>${e.pistas.length?`<ul class="notas">${e.pistas.map(k=>{const p=PISTAS[k],s=SELLOS[p.t];return `<li><span class="sello ${s[0]}">${s[1]}</span><br><b>${p.c}</b> ${p.p}</li>`}).join('')}</ul>`:'<p>Decidiste sin mirar ninguna pista. ¿Qué mirarías ahora?</p>'}
+ <div class="caja"><p>${ig>1?`${ig} de tus pistas te daban la razón, pero no demostraban que fuera el frío. `:''}Cuando creemos algo, sin darnos cuenta buscamos pistas que nos den la razón y nos fijamos menos en las demás. Se llama <b>sesgo de confirmación</b> y nos pasa a todos. El truco: preguntarte <b>«¿qué tendría que ver para darme cuenta de que me equivoco?»</b> y mirar justo ahí.</p><p style="margin-top:8px"><a href="/sesgos/sesgo-de-confirmacion/" target="_blank" rel="noopener">Leer la ficha</a> (se abre aparte).</p></div>
+ <div class="ops" style="margin-top:12px"><button class="go" data-a="otra">Jugar otra vez</button></div>`);
+}
+
+/* ---------- controles ---------- */
+const HAZ={empezar(){nueva();S.dia();zona()},zona(){S.toque();zona()},dia(){S.dia();zona()},curar(){S.toque();curar()},volver(){e.fase==='curar'||quedan()<=0?curar():zona()},valeria,
+ pasa(){e.pasa()},otra(){cancelAnimationFrame(anim);nueva();S.dia();zona()},reto(){cancelAnimationFrame(anim);nueva(3);S.dia();zona()},dentro(){S.toque();dentro()}};
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.a)HAZ[d.a]();else if(d.z){e.zona=d.z;S.toque();zona(false);$('panel').querySelector(`[data-z=${d.z}]`).focus({preventScroll:true})}
+ else if(d.p)opciones(d.p.split(','),d.n);else if(d.i)investigar(d.i);else if(d.c)final(d.c);
+});
+$('bcua').onclick=()=>{S.toque();cuaderno()};
+intro();
+})();
+</script>
+<noscript><p style="background:#fffaf0;padding:16px">Este juego necesita JavaScript. Puedes leer la misma historia en <a href="/recursos/elige-tu-camino-el-poto-mustio/">Elige tu camino: el poto mustio</a>.</p></noscript>
+</body>
+</html>

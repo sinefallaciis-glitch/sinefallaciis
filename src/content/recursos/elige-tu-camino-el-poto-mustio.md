@@ -11,7 +11,8 @@ orden: 7
 ---
 
 **Cómo se juega:** la historia la vives tú. Lee el paso 1 y elige una opción: cada una te lleva a otro
-paso. Si llegas a un final de camino, vuelve atrás y prueba otra cosa.
+paso. Si llegas a un final de camino, vuelve atrás y prueba otra cosa. ¿Prefieres tocar y mirar? Juega al videojuego
+[El caso del poto mustio](/juegos/el-poto-mustio/).
 
 <div class="libro-juego">
 
