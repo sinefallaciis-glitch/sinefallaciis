@@ -1,0 +1,67 @@
+---
+// Repartidor de trampas secretas (juego «El último trozo de tarta»): da vida al <div data-repartidor> escrito en la
+// ficha. Las trampas salen de la lista <div class="trampas"> de la propia ficha, así que solo se escriben una vez.
+// Sin JavaScript no se ve: se juega con la lista impresa y recortada. No guarda ni envía nada.
+---
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-repartidor]');
+  const trampas = [...document.querySelectorAll<HTMLElement>('.trampas > section')].map((s) => ({
+    nombre: s.querySelector('h4')?.textContent?.trim() ?? '',
+    // Solo la explicación: el ejemplo (en cursiva) se queda en la lista
+    pista: s.querySelector('p')?.firstChild?.textContent?.trim() ?? '',
+  }));
+  if (caja && trampas.length) {
+    const carta = caja.querySelector<HTMLElement>('.repartidor-carta')!;
+    const boton = caja.querySelector<HTMLButtonElement>('[data-sacar]')!;
+    const estado = caja.querySelector<HTMLElement>('[role="status"]')!;
+    let monton: typeof trampas = [];
+    let abierta = false;
+    const barajar = () => {
+      monton = [...trampas];
+      for (let i = monton.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [monton[i], monton[j]] = [monton[j], monton[i]];
+      }
+    };
+    barajar();
+    estado.textContent = 'Que nadie más mire la pantalla.';
+    const nuevaRonda = document.createElement('button');
+    nuevaRonda.type = 'button';
+    nuevaRonda.className = 'boton-secundario';
+    nuevaRonda.textContent = 'Empezar otra ronda (baraja todas)';
+    nuevaRonda.hidden = true;
+    boton.after(nuevaRonda);
+    nuevaRonda.addEventListener('click', () => {
+      barajar();
+      nuevaRonda.hidden = true;
+      boton.hidden = false;
+      estado.textContent = 'Trampas barajadas. Que nadie más mire la pantalla.';
+      boton.focus();
+    });
+    boton.addEventListener('click', () => {
+      if (!abierta) {
+        const t = monton.pop()!;
+        const nombre = document.createElement('strong');
+        nombre.textContent = t.nombre;
+        const pista = document.createElement('span');
+        pista.textContent = t.pista;
+        carta.replaceChildren(nombre, pista);
+        estado.textContent = 'Memorízala antes de taparla.';
+        boton.textContent = 'Ya la he visto: tapar';
+        nuevaRonda.hidden = true;
+        carta.focus({ preventScroll: true });
+      } else {
+        carta.replaceChildren();
+        boton.textContent = 'Sacar mi trampa';
+        boton.hidden = monton.length === 0;
+        nuevaRonda.hidden = false;
+        estado.textContent = monton.length
+          ? `Tapada. Pasa el móvil a la siguiente persona. Quedan ${monton.length}.`
+          : 'Tapada. Ya no quedan trampas.';
+        if (!monton.length) nuevaRonda.focus();
+      }
+      abierta = !abierta;
+    });
+    caja.hidden = false;
+  }
+</script>

@@ -49,10 +49,10 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
     <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos cortos para ponerte a prueba</a> y <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos</a>. Para jugar: <a href="/juegos/la-bruma/">La Bruma</a>, una ciudad en 3D donde cada vecino comete una falacia{id !== 'jovenes' && <>, y <a href="/recursos/sala-de-escape-el-armario-de-la-musica/">la sala de escape del armario de la música</a>, con un candado de cuatro cifras</>}.</p>
   )}
   {(['jovenes', 'adultos', 'educadores'] as PublicoId[]).includes(id) && (
-    <p class="ver-todo"><strong>Nuevo:</strong> <a href="/practica/te-la-cuelan/">¿Te la cuelan?</a> Anuncios, comentarios y mensajes inventados: toca el trozo donde se esconde la trampa (ya en tres tandas). Y para jugar: <a href="/juegos/el-trilero/">El Trilero</a>, ocho pruebas con un truco escondido.</p>
+    <p class="ver-todo"><strong>Nuevo:</strong> <a href="/practica/te-la-cuelan/">¿Te la cuelan?</a> Anuncios, comentarios y mensajes inventados: toca el trozo donde se esconde la trampa (tres tandas). Para jugar: <a href="/juegos/el-trilero/">El Trilero</a>, ocho pruebas con un truco escondido.</p>
   )}
   {id === 'adultos' && (
-    <p class="ver-todo">Para practicar: <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos cortos</a> y <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos</a>. Y para tenerlos a mano, la <a href="/sesgos/chuleta/">chuleta de sesgos</a> en una hoja.</p>
+    <p class="ver-todo">Más: <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos cortos</a> y <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos</a>. A mano: <a href="/sesgos/chuleta/">chuleta de sesgos</a>.</p>
   )}
   {/* Un caso distinto del de la portada el mismo día (desfase 3 o 6), para que quien llega aquí practique antes de elegir ficha. */}
   {(['mayores', 'jovenes'] as PublicoId[]).includes(id) && <RetoRapido desfase={id === 'mayores' ? 3 : 6} />}
