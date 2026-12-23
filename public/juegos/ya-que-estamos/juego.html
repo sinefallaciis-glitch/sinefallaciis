@@ -235,7 +235,7 @@ const quedan=n=>n===1?'Solo queda este medio día':`Quedan ${n} medios días, co
 
 function intro(){
  para();e=null;medios();pelicula(null);escena(garaje({par:true}));
- panel(`${tira('El corto 🎬','Jueves')}<h1>Ya que estamos…</h1><p>El domingo a las ocho se cierra el plazo del concurso de cortos del instituto. Leo, Iria, Samu y tú lleváis tres semanas haciendo el vuestro: un dinosaurio de plastilina, foto a foto, en el garaje de Leo.</p><p>El viernes no podéis quedar, así que solo queda el fin de semana. Y el garaje se cierra a las ocho de la tarde. ¿Conseguiréis entregar algo?</p>
+ panel(`${tira('El corto 🎬','Jueves')}<h1>Ya que estamos…</h1><p>El domingo a las ocho se cierra el plazo del concurso de cortos del instituto. Leo, Iria, Samu y tú lleváis tres semanas haciendo el vuestro: un dinosaurio de plastilina, foto a foto.</p><p>El viernes no podéis quedar. Queda el fin de semana, y el garaje de Leo se cierra a las ocho. ¿Conseguiréis entregar algo?</p>
  <div class="ops"><button class="go" data-a="empezar">Entrar en el garaje</button></div>${vistos.length?`<p class="nota">Finales descubiertos: ${vistos.length} de ${TOTAL}.</p>`:''}`,false);
 }
 function nueva(primera){
