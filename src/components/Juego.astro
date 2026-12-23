@@ -2,14 +2,14 @@
 // Botón «Jugar» de los juegos de /juegos/ (20-12-2026).
 // El juego es una página aparte (public/juegos/<juego>/juego.html) que solo se descarga al pulsar el botón, para
 // que la ficha del juego cargue rápido. Con JavaScript se abre a pantalla completa encima de la página, con un
-// botón para salir; sin JavaScript, el enlace abre el juego como página normal.
-interface Props { src: string; titulo: string; texto?: string }
-const { src, titulo, texto = 'Jugar' } = Astro.props;
+// botón para salir (con `barra`, el botón va en una franja propia y no tapa el juego); sin JavaScript, el enlace abre el juego como página normal.
+interface Props { src: string; titulo: string; texto?: string; barra?: boolean }
+const { src, titulo, texto = 'Jugar', barra = false } = Astro.props;
 ---
 <p class="juego-arranque">
   <a class="boton juego-boton" href={src} data-juego={src} data-titulo={titulo}>{texto}</a>
 </p>
-<div class="juego-capa" data-juego-capa role="dialog" aria-modal="true" aria-label={titulo} hidden>
+<div class:list={['juego-capa', { 'con-barra': barra }]} data-juego-capa role="dialog" aria-modal="true" aria-label={titulo} hidden>
   <button type="button" class="juego-salir" data-juego-salir>Salir del juego</button>
 </div>
 
@@ -19,6 +19,8 @@ const { src, titulo, texto = 'Jugar' } = Astro.props;
   .juego-capa { position: fixed; inset: 0; z-index: 1000; background: #120c22; }
   .juego-capa[hidden] { display: none; }
   .juego-capa :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .juego-capa.con-barra :global(iframe) { height: calc(100% - 60px - env(safe-area-inset-bottom)); }
+  .juego-capa.con-barra .juego-salir { bottom: calc(8px + env(safe-area-inset-bottom)); }
   .juego-salir {
     position: absolute; z-index: 2; left: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom));
     font: 600 0.95rem/1 var(--sans); padding: 0.7rem 1rem; min-height: 44px; border-radius: 999px;

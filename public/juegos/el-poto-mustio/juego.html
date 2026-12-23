@@ -19,7 +19,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 #panel:focus-visible{outline:0;box-shadow:0 8px 0 #0003}
 .go{background:var(--acc);color:#fff;box-shadow:0 4px 0 #7c2a08}
 .sec{background:#efe4cf}
-#app{display:grid;grid-template-rows:auto auto minmax(0,1fr);max-width:760px;margin:0 auto;min-height:100%;padding:8px 10px 68px;gap:8px}
+#app{display:grid;grid-template-rows:auto auto minmax(0,1fr);max-width:760px;margin:0 auto;min-height:100%;padding:8px 10px 16px;gap:8px}
 /* barra de arriba */
 #barra{display:flex;align-items:center;gap:8px;color:#fff}
 #dias{display:flex;gap:5px;list-style:none;margin:0;padding:0;flex:1}
@@ -30,7 +30,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .redondo{background:#0000004d;color:#fff;padding:8px 12px;border-radius:99px;font-size:15px;flex:none}
 #bson{width:46px;padding:0;display:grid;place-items:center}#bson svg{width:24px;height:24px}#bson[aria-pressed=false] .on,#bson[aria-pressed=true] .off{display:none}
 /* escena */
-#marco{position:relative;width:min(100%,calc((100vh - 330px)*1.143));min-width:min(100%,300px);aspect-ratio:400/350;margin:0 auto;border-radius:20px;overflow:hidden;background:#f3dfc1;box-shadow:0 8px 0 #0003}
+#marco{position:relative;width:min(100%,calc((100vh - 335px)*1.143));min-width:min(100%,300px);aspect-ratio:400/350;margin:0 auto;border-radius:20px;overflow:hidden;background:#f3dfc1;box-shadow:0 8px 0 #0003}
 #marco svg.esc{position:absolute;inset:0;width:100%;height:100%;display:block}
 .punto{position:absolute;transform:translate(-50%,-50%);background:#fffaf0;border:3px solid var(--gold);border-radius:99px;font-size:14px;line-height:1.1;padding:6px 11px;min-height:44px;box-shadow:0 3px 0 #0003;animation:late 2.2s ease-in-out infinite}
 .punto.ya{border-color:#cfc6b4;animation:none}
@@ -67,11 +67,13 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .lupas svg{width:28px;height:28px}
 .caja{background:#e2f0ea;border-radius:12px;padding:10px 12px;margin-top:10px}
 .caja a{color:#a83508;display:inline-block;padding:10px 0}
-.intro h1{font-size:clamp(25px,7.2vw,46px)}
+.intro h1{font-size:clamp(24px,7.2vw,34px)}
+.portada #marco{width:min(100%,calc((100vh - 395px)*1.143));min-width:min(100%,220px)}
+.intro .ops{position:sticky;bottom:0;background:var(--card);padding:6px 0 10px}
 @media (min-width:820px) and (min-height:480px),(min-width:640px) and (max-height:479px){
- #app{max-width:1120px;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding-bottom:70px}
+ #app{max-width:1120px;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding-bottom:16px}
  #barra{grid-column:1/-1}
- #marco{width:min(100%,calc((100vh - 140px)*1.143))}
+ #marco,.portada #marco{width:min(100%,calc((100vh - 90px)*1.143))}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -223,7 +225,7 @@ const TOTAL=Object.keys(FINALES).length;
 
 /* ---------- partida ---------- */
 let e;
-const nueva=(max=5)=>{e={dia:0,max,pistas:[],zona:'ventana',fase:'juego'}};
+const nueva=(max=5)=>{document.body.classList.remove('portada');e={dia:0,max,pistas:[],zona:'ventana',fase:'juego'}};
 const tiene=k=>e.pistas.includes(k);
 const sabeQuien=()=>tiene('quien')||tiene('cuadro');
 const quedan=()=>e.max-e.dia;
@@ -241,7 +243,7 @@ const escena=s=>{$('esc').innerHTML=s};
 const recreos=n=>n===1?'1 recreo':n+' recreos';
 
 function intro(){
- e=null;dias();lupa();$('puntos').innerHTML='';$('bcua').hidden=true;escena(ventana());
+ e=null;document.body.classList.add('portada');dias();lupa();$('puntos').innerHTML='';$('bcua').hidden=true;escena(ventana());
  panel(`<div class="intro"><h1>El caso del poto mustio</h1><p>Es lunes. Gustavo es un poto, la planta de la clase de 5.º, y está mustio. Tocas el cristal: helado. «¡Es el frío!», piensas. Lo tienes clarísimo.</p><p><b>¿Seguro?</b> Tienes cinco recreos para investigar antes de curarlo. Cada pista cuesta uno.</p><div class="ops" style="margin-top:12px"><button class="go" data-a="empezar">Empezar a investigar</button></div>${vistos.length?`<p class="idea">Finales descubiertos: ${vistos.length} de ${TOTAL}.</p>`:''}</div>`,false);
 }
 function zona(foco=true){
