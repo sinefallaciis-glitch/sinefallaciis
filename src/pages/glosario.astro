@@ -40,8 +40,8 @@ for (const t of terminos) {
       andar por casa.
     </p>
     <p class="meta no-imprimir">
-      Cada palabra tiene un ejemplo: pulsa «Ver un ejemplo» para abrirlo.
-      <button type="button" class="boton-secundario abrir-todos" hidden>Abrir todos los ejemplos</button>
+      Debajo de cada definición puedes abrir un ejemplo y, casi siempre, las fichas donde se explica más.
+      <button type="button" class="boton-secundario abrir-todos" hidden>Abrir todo</button>
     </p>
 
     <nav aria-label="Saltar a una letra" class="saltos">
@@ -55,21 +55,21 @@ for (const t of terminos) {
           <dd>
             <p>{t.definicion}</p>
             <details class="ejemplo">
-              <summary>Ver un ejemplo</summary>
+              <summary>{t.enlaces.length > 0 ? 'Ejemplo y fichas para saber más' : 'Ver un ejemplo'}</summary>
               <p>{t.ejemplo}</p>
+              {t.enlaces.length > 0 && (
+                <p class="mas">
+                  Más en:{' '}
+                  {t.enlaces.map((e, i) => (
+                    <>
+                      {i > 0 && ', '}
+                      <a href={e.url}>{e.titulo}</a>
+                    </>
+                  ))}
+                  .
+                </p>
+              )}
             </details>
-            {t.enlaces.length > 0 && (
-              <p class="mas">
-                Más en:{' '}
-                {t.enlaces.map((e, i) => (
-                  <>
-                    {i > 0 && ', '}
-                    <a href={e.url}>{e.titulo}</a>
-                  </>
-                ))}
-                .
-              </p>
-            )}
           </dd>
         </>
       ))}
@@ -84,7 +84,7 @@ for (const t of terminos) {
     </div>
 
     <p>
-      ¿Quieres seguir? Mira las rutas de lectura de <a href="/empieza/">Empieza aquí</a> o busca un tema en el
+      ¿Quieres seguir? Mira las rutas de lectura de <a href="/empieza/">Empieza aquí</a> o busca un tema en el{' '}
       <a href="/buscar/">buscador</a>.
     </p>
   </article>
@@ -110,7 +110,7 @@ for (const t of terminos) {
     // El texto del botón sigue al estado real: si el lector abre o cierra ejemplos a mano, se actualiza.
     const rotular = () => {
       const quedanCerrados = [...ejemplos()].some((d) => !d.open);
-      boton.textContent = quedanCerrados ? 'Abrir todos los ejemplos' : 'Cerrar todos los ejemplos';
+      boton.textContent = quedanCerrados ? 'Abrir todo' : 'Cerrar todo';
     };
     boton.addEventListener('click', () => {
       const abrir = [...ejemplos()].some((d) => !d.open);

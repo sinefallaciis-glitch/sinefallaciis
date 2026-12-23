@@ -1,0 +1,51 @@
+---
+// Candado de las salas de escape: da vida al <form class="candado" data-candado="1234"> escrito en la ficha.
+// Sin JavaScript el formulario no se ve y se puede jugar igual, mirando las soluciones al final.
+---
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-candado]');
+  const armario = document.querySelector<HTMLDetailsElement>('details.armario');
+  if (form) {
+    form.hidden = false;
+    const clave = form.dataset.candado ?? '';
+    const casillas = [...form.querySelectorAll('input')];
+    const aviso = form.querySelector<HTMLElement>('.candado-aviso')!;
+    let intentos = 0;
+    let ultimo = '';
+    casillas.forEach((c, i) => {
+      c.addEventListener('focus', () => c.select());
+      c.addEventListener('input', () => {
+        c.value = c.value.replace(/\D/g, '');
+        aviso.textContent = '';
+        form.classList.remove('abierto');
+        if (c.value) casillas[i + 1]?.focus();
+      });
+      c.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !c.value) casillas[i - 1]?.focus();
+      });
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const vacia = casillas.find((c) => !c.value);
+      if (vacia) {
+        aviso.textContent = 'Falta alguna cifra. El candado espera.';
+        vacia.focus();
+        return;
+      }
+      const puesta = casillas.map((c) => c.value).join('');
+      if (puesta === clave) {
+        aviso.textContent = '¡Clic! El candado se abre. Mira lo que hay dentro del armario, aquí debajo.';
+        form.classList.add('abierto');
+        if (armario) armario.open = true;
+        return;
+      }
+      if (puesta !== ultimo) intentos++;
+      ultimo = puesta;
+      const mal = casillas.findIndex((c, i) => c.value !== clave[i]);
+      // Al tercer intento distinto se dice qué sobre conviene repasar, para que nadie se quede atascado.
+      aviso.textContent = intentos < 3
+        ? 'No se abre. Repasa los sobres: en cada uno tienes una pista.'
+        : `No se abre. Repasa el sobre ${mal + 1}: ahí hay algo que no encaja.`;
+    });
+  }
+</script>

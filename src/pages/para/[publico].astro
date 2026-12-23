@@ -30,7 +30,7 @@ const ideasCuentos = new Map(
 );
 // Cuántas fichas se enseñan de entrada en una sección larga (si tiene más de MAX_SIN_PLEGAR).
 const VISIBLES = 6;
-const MAX_SIN_PLEGAR = 8;
+const MAX_SIN_PLEGAR = 7;
 const PLEGAR_SI_HAY_MAS_DE = 20;
 const total = grupos.reduce((n, g) => n + g.fichas.length, 0);
 const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== id);
@@ -46,7 +46,7 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
     <p class="ver-todo">Para preparar las clases: la <a href="/recursos/guia-didactica-cuentos/">guía didáctica de los cuentos (4-8 años)</a> y la <a href="/recursos/guia-didactica-9-12/">guía didáctica para 9-12 años</a>.</p>
   )}
   {(['mayores', 'jovenes', 'educadores'] as PublicoId[]).includes(id) && (
-    <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos cortos para ponerte a prueba</a> y <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos</a>. Para jugar: <a href="/juegos/la-bruma/">La Bruma</a>, una ciudad en 3D donde cada vecino comete una falacia.</p>
+    <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos cortos para ponerte a prueba</a> y <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos</a>. Para jugar: <a href="/juegos/la-bruma/">La Bruma</a>, una ciudad en 3D donde cada vecino comete una falacia{id !== 'jovenes' && <>, y <a href="/recursos/sala-de-escape-el-armario-de-la-musica/">la sala de escape del armario de la música</a>, con un candado de cuatro cifras</>}.</p>
   )}
   {(['jovenes', 'adultos', 'educadores'] as PublicoId[]).includes(id) && (
     <p class="ver-todo"><strong>Nuevo:</strong> <a href="/practica/te-la-cuelan/">¿Te la cuelan?</a> Anuncios, comentarios y mensajes inventados: toca el trozo donde se esconde la trampa (ya en tres tandas). Y para jugar: <a href="/juegos/el-trilero/">El Trilero</a>, ocho pruebas con un truco escondido.</p>

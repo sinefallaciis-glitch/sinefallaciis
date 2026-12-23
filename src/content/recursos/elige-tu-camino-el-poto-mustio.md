@@ -253,7 +253,7 @@ lee la historia de [Hans, el caballo que sabía contar](/historias/el-caballo-ha
 2. Los demás proponen series. La persona solo contesta «sí, cumple» o «no cumple».
 3. Antes de probar, cada uno apunta en un papel su idea de la regla. Cada vez que propones una serie que,
    según tu idea, debería recibir un **«no»**, te apuntas un punto.
-4. Tras diez series, cada uno lee su regla en voz alta. cada uno dice su regla. ¿Acertó quien probó series que podían llevarle la contraria?
+4. Tras diez series, cada uno lee en voz alta la regla que ha apuntado. Después, la persona que pensó la regla secreta la dice. ¿Acertó quien probó series que podían llevarle la contraria?
 
 ## Para pensar
 
@@ -269,6 +269,7 @@ servían aunque fueran ciertas. La caza de los «no» adapta la tarea 2-4-6 de W
 probaba casi siempre series que encajaban con su idea, y la mayoría anunció al principio una regla
 equivocada. Si os toca pensar la regla, que sea muy sencilla (por ejemplo, «números que van subiendo»):
 la mayoría se inventará reglas más complicadas de la cuenta. Nadie queda mal en el juego: la idea del
-frío era razonable al principio, y quien se equivoca lo hace con buena intención.
+frío era razonable al principio, y quien se equivoca lo hace con buena intención. Para otro día: la
+[sala de escape del armario de la música](/recursos/sala-de-escape-el-armario-de-la-musica/).
 
 </div>

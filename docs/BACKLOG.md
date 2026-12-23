@@ -24,7 +24,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Libro-juego** hecho el 22-12 (/recursos/elige-tu-camino-el-poto-mustio/, 9-12, sesgo de confirmación; un paso
     cada vez con CSS, clase `libro-juego` y secciones `paso-N`). Siguiente: si se visita, otro para adolescentes (p. ej.
     coste hundido o disponibilidad con redes). Los pasos van con títulos `## N` (el índice «En esta ficha» los ignora).
-  - **Escape room de la lógica** (9-12 y clase): una cadena de acertijos que abre un «candado».
+  - **Sala de escape** hecha el 23-12 (/recursos/sala-de-escape-el-armario-de-la-musica/, 9-12 y clase). Para otra: escribir
+    en la ficha `<form class="candado" data-candado="1234" hidden>` y `<details class="armario">`; `Candado.astro` se carga
+    solo. Siguiente: si se usa, una para adolescentes (capturas y mensajes) y abrir el DOI de Wason (1968) para confirmarlo.
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
   `npm run kpis`): **32/32 desde el 21-12** (peques completo con «El canguro Simón y los pañuelos de colores»).
   Revisar la lista cada mes (¿faltan ideas importantes para alguna edad?).
@@ -36,8 +38,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Cuentos: como mucho uno por semana (regla del 05-12). El de la semana del 21-12 ya está (sesgo de grupo, «El canguro Simón»). Siguiente, desde el 28-12. Otras ideas sin cuento con sentido para peques: sesgo retrospectivo «¡ya lo sabía!»; efecto halo se parece mucho a «El ruiseñor Tino»). Al escribirlo, rellenar su campo `ideas`.
 
 ## P2
-- **Glosario en 19,1 de 20 pantallas** (22-12, «Regresión a la media»): antes de añadir otro término, plegar los
-  ejemplos (desplegables) o partirlo por letras. Fichas en 16,0 justas (coste hundido, verdad ilusoria): la medida
+- **Glosario en 16,7 de 20 pantallas** (23-12, «Más en» dentro del desplegable): sitio para ~8 términos (ensayo controlado,
+  grupo de comparación, encuadre…). /para/9-12/ en 9,8 de 10: no añadir nada sin quitar algo. Fichas en 16,0 justas (coste hundido, verdad ilusoria): la medida
   varía ±0,3, vigilar que no salten.
 - Mapa del sitio: las páginas sueltas se añaden a mano en `src/pages/sitemap.xml.ts`; el KPI «Páginas fuera del
   mapa del sitio» (22-12) avisa si falta alguna. Material educativo (`material` en `Base.astro`) para cada juego o
