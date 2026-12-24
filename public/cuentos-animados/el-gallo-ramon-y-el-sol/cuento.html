@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El gallo Ramón y el sol dormilón</title>
+<!-- Cuento animado para tocar (24-12-2026). Dibujos SVG, música y sonidos propios. El guion está en PASOS; cómo se escribe, al principio de
+     /cuentos-animados/motor.js. El texto largo sigue en src/content/cuentos/el-gallo-ramon-y-el-sol.md: si cambia la historia, cambiar los dos. -->
+<link rel="stylesheet" href="/cuentos-animados/cuento.css">
+<style>
+body{background:#8fc06a}
+#astro{transition:transform 2.4s cubic-bezier(.3,.1,.3,1)}
+#luna,#estrellas,#velo,#velo2,#alba{transition:opacity 1.8s,transform 2.4s}
+#estrellas circle{animation:titila 2.6s ease-in-out infinite}
+@keyframes titila{50%{opacity:.25}}
+.canta .suelta .cerrada{display:none}.canta .suelta .abierta{display:block}
+.canta .cue{animation:canta .5s ease-in-out infinite}
+@keyframes canta{50%{transform:rotate(9deg) scale(1.06,1.08)}}
+.zzz{animation:zzz 2.4s ease-in-out infinite}
+@keyframes zzz{from{opacity:0;transform:translate(0,8px)}40%{opacity:1}to{opacity:0;transform:translate(10px,-16px)}}
+.tapa{display:none}.tapado .tapa{display:block}.tapado .suelta{display:none}
+.sue{display:none}.dormida .sue{display:block}.dormida .ojos,.dormida .boca{display:none}.dormida .cue{animation-duration:3.6s}
+.notas{animation:sube 1s ease-out infinite}
+@keyframes sube{from{transform:translate(0,10px);opacity:0}30%{opacity:1}to{transform:translate(14px,-34px);opacity:0}}
+</style>
+</head>
+<body>
+<script src="/cuentos-animados/motor.js"></script>
+<script>
+(()=>{
+const {$,ojos,boca,moflete,sombra,nube,pon,quita,clase,globo,confeti,nota,son}=Cuento;
+/* ---------- Dibujos (los pies, en 0,0) ---------- */
+const pluma=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round"/>`;
+const gallo=()=>`<path d="M-6-20V0M10-20V0M-6 0h-9M-6 0l7 3M10 0h-9M10 0l8 3" stroke="#e98b2a" stroke-width="4.500" stroke-linecap="round" fill="none"/>
+${pluma('M-26-48Q-62-54-66-96','#2b8c9b')}${pluma('M-26-52Q-58-72-50-112','#3f9c63')}${pluma('M-24-56Q-46-84-32-120','#ffc22e')}${pluma('M-28-42Q-70-38-78-72','#8a4bb0')}${pluma('M-26-38Q-66-22-82-46','#e8553f')}
+<path d="M-34-46Q-34-16 2-14Q34-16 34-52Q34-70 28-92Q22-106 6-104Q-8-102-8-84Q-10-64-34-46z" fill="url(#gGal)"/><path d="M-8-84Q-6-60 8-52Q24-50 33-64Q32-80 28-92Q22-106 6-104Q-8-102-8-84z" fill="#ffb84d"/><path d="M-6-66l6 10 5-8 6 11 6-9 6 9 7-9" fill="none" stroke="#e98b2a" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-6-102Q-16-118-3-120Q-2-134 10-124Q18-136 24-122Q36-124 28-106Q12-112-6-102z" fill="#e03b2e"/><path d="M0-112q3-6 8-6" stroke="#ff8a78" stroke-width="3" stroke-linecap="round" fill="none"/>
+<g class="ojos"><circle cx="16" cy="-92" r="8.500" fill="#fff"/><circle cx="18" cy="-91" r="4.800" fill="#2c1a26"/><circle cx="19.500" cy="-93" r="1.700" fill="#fff"/></g><ellipse cx="6" cy="-78" rx="5" ry="3.400" fill="#ff7a5c" opacity=".55"/>
+<g class="suelta"><g class="boca"><g class="cerrada"><path d="M26-94L46-85L26-78z" fill="#f2a02f"/><path d="M27-85h16" stroke="#c97716" stroke-width="2"/></g><g class="abierta"><path d="M25-95L48-98L30-84z" fill="#f2a02f"/><path d="M28-86L44-74L24-77z" fill="#d97b1d"/><path d="M28-86L38-90L36-81z" fill="#7a1f33"/></g></g><path d="M26-77q9 2 7 12q-8 5-11-4z" fill="#e03b2e"/>
+<path d="M-24-48Q-10-62 10-48Q12-26-10-22Q-26-28-24-48z" fill="#d97b1d"/><path d="M-16-40q8 10 20 4M-14-32q6 7 14 3" stroke="#ffb84d" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+<g class="tapa"><path d="M-14-50Q6-58 22-82Q40-94 50-82Q52-66 30-54Q10-38-8-34z" fill="#d97b1d"/><path d="M30-80q10-6 14 0M28-72q9-4 14 0M24-64q8-3 12 0" stroke="#ffb84d" stroke-width="3" stroke-linecap="round" fill="none"/></g>`;
+const DIB={
+ramon:()=>`<g class="cue">${gallo()}</g>`,
+pita:()=>`${sombra(20)}<g class="cue"><path d="M-7-6V0M7-6V0M-7 0h-6M7 0h6" stroke="#e98b2a" stroke-width="3.500" stroke-linecap="round"/><ellipse cx="0" cy="-27" rx="24" ry="23" fill="url(#gPol)"/><path d="M-22-28Q-36-24-31-12Q-22-12-17-20zM22-28Q36-24 31-12Q22-12 17-20z" fill="#f5b92b"/><path d="M-3-49q-7-9 1-12M2-49q0-10 8-9" stroke="#f5b92b" stroke-width="3.500" fill="none" stroke-linecap="round"/><circle cx="-9" cy="-32" r="7.500" fill="#fff"/><circle cx="9" cy="-32" r="7.500" fill="#fff"/>${ojos(0,-31,8.5,4.4)}${moflete(0,-22,17)}<g class="boca"><path class="cerrada" d="M-6-24h12l-6 7z" fill="#f08a24"/><g class="abierta"><path d="M-6-25h12l-6-5z" fill="#f08a24"/><path d="M-6-24h12l-6 10z" fill="#d97b1d"/></g></g></g>`,
+rosa:()=>`${sombra(56)}<g class="cue"><path d="M46-60Q70-58 66-22" fill="none" stroke="#f7efe6" stroke-width="6" stroke-linecap="round"/><path d="M60-26q4 14 10 14q4-10-2-18z" fill="#7a4a35"/><path d="M-34-16h16V0h-16zM18-16h16V0H18z" fill="#e8dccd"/><path d="M-36-6h20V2h-20zM16-6h20V2H16z" fill="#5b3a30"/><path d="M-46-46Q-46-86 0-86T48-46Q50-10 0-10T-46-46z" fill="url(#gVac)"/><path d="M14-84Q46-80 48-48Q34-40 24-54Q10-62 14-84zM-46-40Q-30-46-26-30Q-28-14-38-17Q-46-26-46-40z" fill="#8a5a44"/><path d="M-22-116q-12-8-10-20q10 2 16 12zM22-116q12-8 10-20q-10 2-16 12z" fill="#f3dca6"/><path d="M-26-108Q-52-112-54-98Q-40-90-26-96zM26-108Q52-112 54-98Q40-90 26-96z" fill="#8a5a44"/><path d="M-30-92Q-30-124 0-124T30-92Q30-62 0-62T-30-92z" fill="#fffaf2"/><path d="M4-124Q30-122 30-94Q16-86 8-98z" fill="#8a5a44"/><ellipse cx="0" cy="-72" rx="25" ry="16" fill="#f6b3a8"/><ellipse cx="-9" cy="-77" rx="3" ry="4" fill="#b86a62"/><ellipse cx="9" cy="-77" rx="3" ry="4" fill="#b86a62"/>${ojos(0,-97,12,5.4)}${boca(0,-69,7)}<path d="M-22-58Q0-48 22-58" stroke="#d23f2b" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-8-52h16l3 13h-22z" fill="#ffc22e"/><circle cx="0" cy="-38" r="3" fill="#a8741a"/></g>`,
+lalo:()=>`${sombra(30)}<g class="cue"><path d="M-8-8V0M8-8V0M-8 0h-10M8 0h10" stroke="#e98b2a" stroke-width="4.500" stroke-linecap="round"/><path d="M-34-34Q-46-44-42-56Q-34-50-24-48Q0-54 18-46Q34-34 28-18Q16-4-8-6Q-32-10-34-34z" fill="url(#gPat)"/><path d="M-20-34Q-6-44 12-34Q8-16-8-16Q-20-20-20-34z" fill="#b08968"/><path d="M-13-30q8 8 18 3" stroke="#e6d3bd" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4-44h26v8Q16-30 4-38z" fill="#fff"/><path d="M0-62Q0-86 20-86T40-62Q38-42 18-42T0-62z" fill="#2f8f63"/><path d="M8-76q6-7 14-6" stroke="#6cc796" stroke-width="4" fill="none" stroke-linecap="round"/><g class="ojos"><circle cx="26" cy="-68" r="7.500" fill="#fff"/><circle cx="28" cy="-67" r="4.400" fill="#2c1a26"/><circle cx="29.500" cy="-69" r="1.500" fill="#fff"/></g><g class="boca"><path class="cerrada" d="M36-62Q50-66 58-58Q50-50 35-53z" fill="#ffb52e"/><g class="abierta"><path d="M36-64Q52-72 60-64Q50-58 36-58z" fill="#ffb52e"/><path d="M36-56Q48-52 54-46Q42-42 33-50z" fill="#e98b2a"/></g></g></g>`,
+fina:()=>`${sombra(50)}<g class="cue"><path d="M44-34q14-4 10-14t-9-1 8 9" fill="none" stroke="#e98a94" stroke-width="4.500" stroke-linecap="round"/><path d="M-32-12h15V0h-15zM17-12h15V0H17z" fill="#e98a94"/><path d="M-46-36Q-46-70 0-70T46-36Q46-6 0-6T-46-36z" fill="url(#gCer)"/><path d="M-28-76L-34-98Q-16-98-10-84zM28-76L34-98Q16-98 10-84z" fill="#e98a94"/><ellipse cx="0" cy="-58" rx="33" ry="29" fill="#ffc2c6"/><ellipse cx="0" cy="-50" rx="14" ry="10" fill="#f29aa4"/><ellipse cx="-5" cy="-50" rx="2.600" ry="4" fill="#b85c6a"/><ellipse cx="5" cy="-50" rx="2.600" ry="4" fill="#b85c6a"/>${ojos(0,-66,14,5.2)}${moflete(0,-52,24,'#ff8f9c')}${boca(0,-38,6)}<g class="sue"><path d="M-20-65q6 6 12 0M8-65q6 6 12 0" fill="none" stroke="#2c1a26" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="-34" rx="4" ry="3" fill="#7a1f33"/><g font-weight="700" fill="#5a6fb0" font-size="24"><text class="zzz" x="30" y="-86">z</text><text class="zzz" x="44" y="-104" font-size="32" style="animation-delay:.8s">Z</text></g></g></g>`
+};
+const COLI={playa:'<circle cx="14" cy="15" r="8" fill="#ffc22e"/><path d="M4 44q9-5 18 0t18 0 18 0 18 0v14H4z" fill="#46b2b9"/><path d="M44 46L52 14" stroke="#7a4a2a" stroke-width="3"/><path d="M34 21Q46 2 72 18Q64 17 60 22Q54 14 47 19Q41 15 34 21z" fill="#e8553f"/>',
+feria:'<path d="M40 32L26 58h28z" fill="none" stroke="#6f3fa3" stroke-width="4" stroke-linejoin="round"/><circle cx="40" cy="28" r="21" fill="none" stroke="#8a4bb0" stroke-width="4"/><path d="M40 7v42M19 28h42M25 13l30 30M55 13L25 43" stroke="#cdb3e6" stroke-width="2.500"/><g fill="#ffc22e"><circle cx="40" cy="7" r="5"/><circle cx="40" cy="49" r="5"/></g><g fill="#e8553f"><circle cx="19" cy="28" r="5"/><circle cx="61" cy="28" r="5"/></g><g fill="#2b8c9b"><circle cx="25" cy="13" r="5"/><circle cx="55" cy="43" r="5"/><circle cx="55" cy="13" r="5"/><circle cx="25" cy="43" r="5"/></g>',
+boda:'<path d="M12 40h56v18H12z" fill="#fff" stroke="#f0b8c0" stroke-width="3"/><path d="M22 24h36v16H22z" fill="#fff" stroke="#f0b8c0" stroke-width="3"/><path d="M12 46q7 7 14 0t14 0 14 0 14 0M22 30q6 6 12 0t12 0 12 0" fill="none" stroke="#f29aa4" stroke-width="3"/><path d="M40 21Q26 11 32 4Q38 1 40 8Q42 1 48 4Q54 11 40 21z" fill="#e03b2e"/>'};
+const icono=k=>`<svg viewBox="0 0 80 62" aria-hidden="true">${COLI[k]}</svg>`;
+const SOLI='<svg viewBox="0 0 80 62" aria-hidden="true"><g stroke="#ffb52e" stroke-width="5" stroke-linecap="round"><path d="M40 3v6M40 53v6M12 31h6M62 31h6M20 11l5 5M55 46l5 5M60 11l-5 5M25 46l-5 5"/></g><circle cx="40" cy="31" r="16" fill="#ffc22e"/></svg>';
+const LUNI='<svg viewBox="0 0 80 62" aria-hidden="true"><rect x="8" y="2" width="64" height="58" rx="12" fill="#2b3a75"/><path d="M46 12a20 20 0 1 0 12 32a17 17 0 0 1-12-32z" fill="#fdf3c4"/><circle cx="58" cy="16" r="2" fill="#fff"/><circle cx="20" cy="14" r="2" fill="#fff"/></svg>';
+/* ---------- Decorado ---------- */
+const defs=`<defs>
+<linearGradient id="gCie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc3e6"/><stop offset=".7" stop-color="#cdeefa"/><stop offset="1" stop-color="#fff3cf"/></linearGradient>
+<linearGradient id="gNoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2557"/><stop offset="1" stop-color="#46539b"/></linearGradient>
+<linearGradient id="gAlb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb37a" stop-opacity="0"/><stop offset="1" stop-color="#ff9d6b"/></linearGradient>
+<linearGradient id="gPra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d47c"/><stop offset="1" stop-color="#79b157"/></linearGradient>
+<radialGradient id="gGal" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#ffa64a"/><stop offset="1" stop-color="#e0702a"/></radialGradient>
+<radialGradient id="gPol" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff08a"/><stop offset="1" stop-color="#fbc93a"/></radialGradient>
+<radialGradient id="gVac" cx=".35" cy=".2" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eadfd0"/></radialGradient>
+<radialGradient id="gPat" cx=".35" cy=".2" r=".9"><stop offset="0" stop-color="#f1e6d8"/><stop offset="1" stop-color="#cdb59a"/></radialGradient>
+<radialGradient id="gCer" cx=".35" cy=".2" r=".9"><stop offset="0" stop-color="#ffc9cd"/><stop offset="1" stop-color="#f09aa6"/></radialGradient>
+</defs>`;
+const arbol=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-7 0L-4-44h8L7 0z" fill="#8a5a35"/><circle cx="0" cy="-70" r="34" fill="#4f9a55"/><circle cx="-22" cy="-52" r="22" fill="#4f9a55"/><circle cx="23" cy="-52" r="22" fill="#438a4b"/><circle cx="-8" cy="-80" r="17" fill="#79bd6c"/><g fill="#e8553f"><circle cx="-18" cy="-56" r="4"/><circle cx="12" cy="-72" r="4"/><circle cx="20" cy="-48" r="4"/></g></g>`;
+const valla=()=>{let h='';for(let x=-1190;x<1600;x+=58)h+=`<path d="M${x} 322v-62l8-10 8 10v62z" fill="#fff6e4"/><path d="M${x+11} 322v-68l5 6v62z" fill="#e2d2b4"/>`;return `<path d="M-1200 276H1600v11H-1200zM-1200 300H1600v11H-1200z" fill="#f1e2c6"/>${h}`};
+const estrellas=()=>{let h='',a=7;for(let k=0;k<70;k++){a=(a*73+41)%997;const x=-600+a/997*1600;a=(a*73+41)%997;const y=-120+a/997*300;h+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${1+k%3*.7}" style="animation-delay:-${k%9*.3}s"/>`}return h};
+const fondo=`<rect x="-1200" y="-900" width="2800" height="1000" fill="#6cc3e6"/><rect x="-1200" y="-60" width="2800" height="300" fill="url(#gCie)"/>
+${nube(30,60,.8,'nube1')}${nube(-300,50,1.2,'nube2')}${nube(560,90,1.2,'nube1')}
+<g id="velo"><rect x="-1200" y="-900" width="2800" height="1000" fill="#1b2557"/><rect x="-1200" y="-60" width="2800" height="300" fill="url(#gNoc)"/></g>
+<g id="estrellas" fill="#fff6cf">${estrellas()}</g><g id="luna"><path d="M92 46a34 34 0 1 0 22 56a29 29 0 0 1-22-56z" fill="#fdf3c4"/></g>
+<rect id="alba" x="-1200" y="60" width="2800" height="190" fill="url(#gAlb)"/>
+<g id="astro"><g class="sol" stroke="#ffd34f" stroke-width="8" stroke-linecap="round">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,c=Math.cos(a),s=Math.sin(a);return `<path d="M${(290+c*56).toFixed(1)} ${(120+s*56).toFixed(1)}L${(290+c*72).toFixed(1)} ${(120+s*72).toFixed(1)}"/>`}).join('')}</g><circle cx="290" cy="120" r="44" fill="#ffd034"/><circle cx="280" cy="108" r="26" fill="#ffe788" opacity=".75"/>${ojos(290,116,14,5)}${moflete(290,128,24,'#ff9a5c')}<path d="M280 128q10 11 20 0" fill="none" stroke="#2c1a26" stroke-width="3" stroke-linecap="round"/></g>
+<path d="M-1200 246Q-760 170-420 222T60 216Q190 176 340 220T760 206T1600 226V340H-1200z" fill="#8cc46f"/><path d="M-1200 262Q-600 226-180 254T330 246T900 250T1600 246V360H-1200z" fill="url(#gPra)"/>
+${arbol(-220,286,1.3)}${arbol(-330,276,.9)}${arbol(620,280,1.2)}
+<g transform="translate(6 -4)"><path d="M-46 282v-62l40-34 40 34v62z" fill="#cf4a35"/><path d="M-54 226l48-42 48 42-7 8-41-36-41 36z" fill="#7f2f1c"/><path d="M-22 282v-36H10v36z" fill="#fff1dc"/><path d="M-22 282L10 246M-22 246L10 282" stroke="#cf4a35" stroke-width="4"/><circle cx="-6" cy="222" r="8" fill="#5b2d22"/></g>
+${valla()}
+<path d="M-1200 318Q-500 306 0 318T700 314T1600 318V1200H-1200z" fill="#8fc46a"/><path d="M-1200 372Q-400 356 100 374T900 366T1600 372V1200H-1200z" fill="#7fb65b"/>
+<g fill="#fff"><circle cx="30" cy="350" r="3.500"/><circle cx="186" cy="334" r="3"/><circle cx="372" cy="424" r="4"/><circle cx="246" cy="430" r="3"/></g><g fill="#ffd34f"><circle cx="372" cy="340" r="3.500"/><circle cx="18" cy="418" r="4"/><circle cx="130" cy="426" r="3"/></g>
+<g stroke="#5f9a42" stroke-width="3" stroke-linecap="round" fill="none"><path d="M60 412q-2-10-7-14M60 412q1-10 6-15M330 352q-2-9-6-12M330 352q1-9 6-12M-60 390q-2-10-7-14M-60 390q1-10 6-15M470 402q-2-10-7-14M470 402q1-10 6-15"/></g>`;
+/* ---------- Escena ---------- */
+// luz: 0 noche cerrada · 1 de día. alto: cuánto ha subido el sol (0 escondido tras el monte, 1 arriba).
+const cielo=(luz,alto=luz)=>{velo2();const o=(id,v)=>$('#'+id).style.opacity=v;$('#astro').style.transform=`translateY(${(1-alto)*200}px)`;o('velo',1-luz);o('estrellas',Math.max(0,1-luz*1.6));o('luna',Math.max(0,1-luz*1.4));$('#luna').style.transform=`translateY(${luz*60}px)`;o('alba',luz>0&&luz<1?.95:0);o('velo2',(1-luz)*.22)};
+// velo2: velo azul por encima de los personajes, para que de noche también ellos se vean oscuros.
+const velo2=()=>{if(!$('#velo2'))$('#delante').insertAdjacentHTML('beforebegin','<rect id="velo2" x="-1200" y="-900" width="2800" height="2200" fill="#1b2557" pointer-events="none"/>')};
+const VAL=[112,280];
+const enValla=(s=.95)=>pon('ramon',VAL[0],VAL[1],s);
+const TODOS=()=>{pon('rosa',62,404,.88);pon('lalo',160,416,.9);pon('pita',228,420,.95);pon('fina',318,404,.95)};
+const canta=()=>{clase('ramon','canta');son('ki');$('#delante').innerHTML='<g font-weight="700" font-size="34"><g class="notas" fill="#e8553f" stroke="#fffdf6" stroke-width="5" paint-order="stroke"><text x="176" y="180">♪</text></g><g class="notas" fill="#8a4bb0" stroke="#fffdf6" stroke-width="5" paint-order="stroke" style="animation-delay:-.5s"><text x="200" y="206">♫</text></g></g>'};
+const calla=()=>{clase('ramon','canta',false);$('#delante').innerHTML=''};
+const limpia=()=>{calla();clase('ramon','tapado',false);$('#cosas').innerHTML='';globo()};
+const mini=(k,x,y,e=1.5)=>`<g transform="translate(${x} ${y}) scale(${e})">${COLI[k]}</g>`;
+const flecha=(x,y)=>`<path d="M${x} ${y}h34M${x+22} ${y-13}l15 13-15 13" fill="none" stroke="#e8553f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+const SOLG=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><g stroke="#ffb52e" stroke-width="6" stroke-linecap="round"><path d="M0-34v-9M0 34v9M-34 0h-9M34 0h9M-24-24l-6-6M24 24l6 6M24-24l6-6M-24 24l-6 6"/></g><circle r="26" fill="#ffc22e"/>${ojos(0,-3,8,3)}<path d="M-6 5q6 7 12 0" fill="none" stroke="#2c1a26" stroke-width="2.400" stroke-linecap="round"/></g>`;
+const IDEA={
+ canto:`<g transform="translate(116 186) scale(.95)">${gallo()}</g>${flecha(182,130)}${SOLG(272,130,1.05)}`,
+ viajes:mini('playa',72,84,1.15)+mini('feria',160,74,1.2)+mini('boda',244,96,1.1),
+ comida:()=>`<g transform="translate(120 178) scale(1.25)">${DIB.pita().replace(/class="boca"/,'class="habla boca"')}</g><ellipse cx="121" cy="154" rx="9" ry="12" fill="#7a1f33"/>${flecha(176,134)}<g transform="translate(270 150)"><path d="M-38-6h76Q34 30 0 30T-38-6z" fill="#e8553f"/><ellipse cy="-6" rx="38" ry="9" fill="#fff1c8"/><g fill="#f5b92b"><circle cx="-16" cy="-9" r="5"/><circle cx="0" cy="-12" r="5"/><circle cx="16" cy="-9" r="5"/><circle cx="-6" cy="-5" r="5"/><circle cx="9" cy="-5" r="5"/></g><path d="M-14-26q-6-8 0-14t0-14M10-26q-6-8 0-14t0-14" stroke="#d9cbb2" stroke-width="4" fill="none" stroke-linecap="round"/></g>`
+};
+let destino='playa',creia='';
+const POSTAL={
+ playa:'<rect x="34" y="70" width="332" height="150" fill="#9fdcf0"/><circle cx="318" cy="116" r="24" fill="#ffc22e"/><path d="M34 206q21-9 42 0t42 0 42 0 42 0 42 0 42 0 42 0 38 0v70H34z" fill="#46b2b9"/><path d="M34 262q83-20 166-4t166-2v144H34z" fill="#f6d79a"/><path d="M92 344L110 176" stroke="#7a4a2a" stroke-width="7" stroke-linecap="round"/><path d="M42 200Q88 124 178 192Q160 184 146 198Q126 176 104 192Q84 178 70 196Q54 188 42 200z" fill="#e8553f"/><ellipse cx="296" cy="372" rx="38" ry="9" fill="#e2b86a"/><path d="M276 340Q296 304 318 340" fill="none" stroke="#1f6f7d" stroke-width="5"/><path d="M270 338h54l-8 38h-38z" fill="#2b8c9b"/><path d="M272 346h50" stroke="#fff" stroke-width="5"/><path d="M340 376V336" stroke="#ffc22e" stroke-width="6" stroke-linecap="round"/><path d="M332 374h16v12q-8 10-16 0z" fill="#ffc22e"/>',
+ feria:'<rect x="34" y="70" width="332" height="230" fill="#4a4f9c"/><rect x="34" y="296" width="332" height="104" fill="#b98a5c"/><g transform="translate(236 186)"><path d="M0 0L-46 124M0 0L46 124" stroke="#ffc94a" stroke-width="8" stroke-linecap="round"/><g class="sol"><circle r="88" fill="none" stroke="#fff3cf" stroke-width="7"/><path d="M-88 0H88M0-88V88M-62-62L62 62M62-62L-62 62" stroke="#fff3cf" stroke-width="4"/><g fill="#e8553f"><circle cx="88" r="14"/><circle cx="-88" r="14"/><circle cy="88" r="14"/><circle cy="-88" r="14"/></g><g fill="#3fb3a6"><circle cx="62" cy="62" r="14"/><circle cx="-62" cy="-62" r="14"/></g><g fill="#ffc22e"><circle cx="-62" cy="62" r="14"/><circle cx="62" cy="-62" r="14"/></g></g></g><path d="M34 84q42 30 83 0t83 0 83 0 83 0" fill="none" stroke="#fff3cf" stroke-width="3"/><g fill="#ffc22e"><circle cx="76" cy="105" r="6"/><circle cx="158" cy="105" r="6"/><circle cx="241" cy="105" r="6"/><circle cx="324" cy="105" r="6"/></g>',
+ boda:'<rect x="34" y="70" width="332" height="230" fill="#ffe1e4"/><rect x="34" y="292" width="332" height="108" fill="#a9d47c"/><path d="M214 392V196Q214 112 278 112T342 196V392" fill="none" stroke="#5fa35f" stroke-width="16"/><g fill="#fff"><circle cx="214" cy="240" r="11"/><circle cx="222" cy="162" r="11"/><circle cx="256" cy="120" r="11"/><circle cx="300" cy="120" r="11"/><circle cx="334" cy="162" r="11"/><circle cx="342" cy="240" r="11"/></g><g fill="#f29aa4"><circle cx="214" cy="200" r="9"/><circle cx="236" cy="136" r="9"/><circle cx="278" cy="112" r="9"/><circle cx="320" cy="136" r="9"/><circle cx="342" cy="200" r="9"/></g><path d="M100 150Q74 130 84 116Q96 108 100 122Q104 108 116 116Q126 130 100 150z" fill="#e03b2e"/><path d="M160 118Q146 108 152 100Q158 96 160 104Q162 96 168 100Q174 108 160 118z" fill="#e03b2e"/><g transform="translate(278 390) scale(.95)"><g transform="scale(-1 1)">'+gallo().replace(/#e0702a|url\(#gGal\)/g,'#fff6ec')+'</g><path d="M-4-118Q-46-96-58-20Q-34-14-22-30Q-14-70 0-104z" fill="#fff" opacity=".85"/><g fill="#f29aa4"><circle cx="-26" cy="-122" r="6"/><circle cx="-14" cy="-128" r="6"/><circle cx="-2" cy="-124" r="6"/></g></g>'};
+const postal=()=>`<rect x="22" y="58" width="356" height="354" rx="10" fill="#fffdf6" stroke="#e6d6b4" stroke-width="3"/>${POSTAL[destino]}`;
+/* ---------- Guion ---------- */
+const KI='¡KI-KI-RI-KÍ!';
+const PASOS=[
+{t:'En la granja vivía el gallo Ramón. Cada día, un poquito antes de salir el sol, subía a la valla.',e(){limpia();creia='';cielo(.45,.04);clase('fina','dormida');enValla();TODOS();clase('fina','dormida')}},
+{t:'Hincha el pecho y… ¡ayúdale a cantar!',b:'¡Cantar!',toca:'ramon'},
+{q:'ramon',t:KI,callado:1,pausa:2200,e(){canta();cielo(1)}},
+{q:'rosa',t:'¡Oh! ¡Ha salido el sol!',e(){calla();TODOS();clase(['rosa','lalo','pita','fina'],'rie')}},
+{t:'Al día siguiente, otra vez. ¡Canta, Ramón!',b:'¡Cantar!',toca:'ramon',e(){cielo(.45,.04);TODOS();clase('fina','dormida');enValla()}},
+{q:'ramon',t:KI,callado:1,pausa:2200,e(){canta();cielo(1)}},
+{q:'ramon',t:'¿Lo veis? Yo canto y el sol sale. ¡Yo despierto al sol!',e(){calla();quita('rosa');quita('lalo');pon('ramon',130,406,1.2);pon('pita',236,416,1.05);pon('fina',324,402,.95);globo('ramon',IDEA.canto)}},
+{t:'Por eso, Ramón nunca se iba de viaje. Ni a la playa, ni a la feria, ni a la boda de su prima Tula.',e(){globo('ramon',IDEA.viajes)}},
+{q:'ramon',t:'No puedo ir. ¡Sin mí, no hay sol!',e(){globo()}},
+{q:'pita',t:'Ramón… ¿y cómo sabes que sale porque tú cantas?',e(){quita('rosa');quita('lalo');quita('fina');pon('ramon',118,404,1.3);pon('pita',296,408,1.9)}},
+{q:'ramon',t:'Pues… porque pasa siempre. Primero canto yo. Luego sale él.',e(){globo('ramon',IDEA.canto)}},
+{q:'pita',t:'Yo bostezo antes de comer. ¿Mi bostezo hace la comida?',e(){globo('pita',IDEA.comida())}},
+{q:'ramon',t:'¡Ja, ja! No. Hum… Entonces, ¿cómo lo sabemos?',e(){globo();clase(['pita','ramon'],'rie')}},
+{q:'pita',t:'¡Con una prueba! Esta noche, canta cuando todo esté oscuro.',e(){cielo(0);enValla();TODOS();pon('pita',232,418,1.05);clase('fina','dormida')}},
+{t:'¿Y tú qué crees? Si Ramón canta en mitad de la noche, <b>¿saldrá el sol?</b>',ops:[['si','Sí, saldrá',SOLI],['no','No saldrá',LUNI]],op(id,yo){creia=yo?id:''}},
+{q:'ramon',t:'¡Allá voy! ¡Ayúdame!',b:'¡Cantar!',bv:'¡Más fuerte!',toca:'ramon',veces:3,entre:900,espera:2400,vez(n){canta();if(n===3)clase('fina','dormida',false);return ['','¡Ki-ki-ri-kí!','¡Ki-ki-ri-kí, ki-ki-ri-kí!',KI][n]}},
+{q:'rosa',t:'¡Ramón! ¡Que es de noche!',e(){calla();clase(['rosa','lalo'],'rie')}},
+{t:'Fina abrió los ojos… y se volvió a dormir.',e(){pon('fina',300,406,1.2);quita('pita');setTimeout(()=>clase('fina','dormida'),1500)}},
+{t:()=>creia==='si'?'¡Vaya! El sol no salió. Ni un poquito. Ni una pizca.':'El sol no salió. Ni un poquito. Ni una pizca.',e(){TODOS();clase('fina','dormida')}},
+{q:'pita',t:'Ahora, la segunda prueba. Esta vez, no cantes hasta que salga el sol.',e(){pon('pita',232,418,1.05)}},
+{q:'ramon',t:'¿Que no cante? ¡Entonces no saldrá el sol!'},
+{t:'¡Uy! A Ramón se le escapa el canto. ¡Ayúdale a taparse el pico!',b:'Taparse el pico',toca:'ramon'},
+{q:'ramon',t:'¡Mmmf! ¡Mmmf!',voz:'',callado:1,e(){son('mm');enValla(1.1);clase('ramon','tapado')}},
+{t:'Y esperaron. Muy juntos. Muy callados.',b:'Esperar',bv:'Esperar un poco más',veces:3,entre:900,espera:2300,e(){pon('rosa',70,404,.88);pon('lalo',156,414,.9);pon('pita',212,418,.95);pon('fina',300,404,.95);clase('fina','dormida')},vez(n){cielo([0,.3,.55,.8][n],[0,0,.1,.42][n]);if(n===3)son('idea');return ['','Pasó un rato…','Pasó otro rato…','¡Mirad! ¡Una luz!'][n]}},
+{t:'¡Era el sol! Salió como todos los días: grande, redondo y a su hora.',callado:1,pausa:1500,e(){cielo(1);son('gana')}},
+{q:'ramon',t:'¡El sol sale solo! ¡No me necesita!',e(){clase('ramon','tapado',false);pon('ramon',112,280,1.2);clase(['rosa','lalo','pita','ramon'],'baila')}},
+{t:'¡Entonces, Ramón puede irse de viaje! ¿Adónde va? <b>Elige tú.</b>',ops:[['playa','A la playa',icono('playa')],['feria','A la feria',icono('feria')],['boda','A la boda',icono('boda')]],op(id){destino=id},e(){enValla();TODOS();clase('fina','dormida')}},
+{q:'ramon',t:()=>({playa:'¡La playa! ¡Nunca la había visto!',feria:'¡La feria! ¡Qué noria tan grande!',boda:'¡Prima Tula! ¡Viva la novia!'})[destino],pausa:1600,e(){['rosa','lalo','pita','fina'].forEach(quita);$('#cosas').innerHTML=postal();pon('ramon',destino==='boda'?120:destino==='playa'?196:112,392,1.25,'rie')}},
+{t:'Cuando volvió a la granja, el sol ya había salido. Pero Fina seguía dormida. ¡Nadie había cantado!',e(){$('#cosas').innerHTML='';TODOS();enValla();pon('fina',300,406,1.25);pon('pita',214,424,.85);clase('fina','dormida')}},
+{t:'¿La despertamos?',b:'¡Cantar!',toca:'ramon'},
+{q:'ramon',t:KI,callado:1,pausa:1300,e(){canta();setTimeout(()=>{clase('fina','dormida',false);clase('fina','rie')},1100)}},
+{q:'fina',t:'¡Uy! ¿Ya es de día?',e(){calla();clase('fina','dormida',false);clase('fina','rie',false)}},
+{q:'ramon',t:'El sol sale solo. ¡Pero a Fina la despierto yo!',e(){TODOS();clase(['rosa','lalo','pita','fina','ramon'],'baila');confeti()}}
+];
+Cuento.monta({titulo:'El gallo Ramón y el sol dormilón',descripcion:'Una granja con una valla, un granero y animales',defs,fondo,act:['ramon','rosa','fina','lalo','pita'],dib:DIB,
+ col:{ramon:'#b8501a',pita:'#8a6200',rosa:'#8a4a3a',lalo:'#25724f',fina:'#b0475a'},nom:{ramon:'Ramón',pita:'Pita',rosa:'Rosa',lalo:'Lalo',fina:'Fina'},tono:{ramon:1,pita:1.7,rosa:.75,lalo:1.3,fina:1.15},
+ mel:[392,440,494,0,587,0,494,440,392,0,330,0,294,0,0,0,392,440,494,0,587,0,659,587,494,0,440,0,392,0,0,0],baj:[98,147,98,147,131,196,98,147],
+ sonidos:{mm:(n,t)=>[0,.3].forEach(a=>n(180,t+a,.2,.09,'sawtooth')),ki:(n,t)=>[[620,0,.11],[620,.14,.11],[790,.28,.14],[940,.46,.6]].forEach(([f,a,d])=>{n(f,t+a,d,.05,'sawtooth');n(f*1.01,t+a,d,.05,'triangle')})},
+ pasos:PASOS,
+ portada(){limpia();creia='';cielo(.999,.8);$('#alba').style.opacity=.5;TODOS();clase('fina','dormida',false);enValla(1.12)},
+ fin(){limpia();cielo(1);TODOS();enValla();clase(['rosa','lalo','pita','fina','ramon'],'baila');return ['¿Qué pasó cuando Ramón cantó de noche?','¿Y cuando no cantó?','¿Se te ocurre otra cosa que podamos probar?']}});
+})();
+</script>
+</body>
+</html>

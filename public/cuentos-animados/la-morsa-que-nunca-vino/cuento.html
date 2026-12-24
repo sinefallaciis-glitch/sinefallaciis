@@ -6,103 +6,16 @@
 <meta name="robots" content="noindex">
 <title>La morsa que nunca vino</title>
 <!-- Cuento animado para tocar (24-12-2026). Dibujos SVG, música y sonidos propios.
-     El guion está en PASOS: cada paso tiene quién habla (q), el texto (t), qué cambia en la escena (e) y qué hay que tocar (toca) o elegir (ops).
+     El guion está en PASOS; cómo se escribe, al principio de /cuentos-animados/motor.js (común a todos los cuentos).
      El texto largo del cuento sigue en src/content/cuentos/la-morsa-que-nunca-vino.md: si cambia la historia, cambiar los dos. -->
-<style>
-@font-face{font-family:"Atkinson Hyperlegible";src:url(/juegos/vendor/fuentes/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Atkinson Hyperlegible";src:url(/juegos/vendor/fuentes/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden}
-body{display:grid;grid-template-rows:1fr auto;background:#f6dca6;color:#3a2330;font:400 20px/1.35 "Atkinson Hyperlegible",Verdana,sans-serif;-webkit-user-select:none;user-select:none}
-button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:4px solid #3a2330;outline-offset:3px}
-[hidden]{display:none!important}
-#marco{position:relative;overflow:hidden;min-height:0}
-#esc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#barra{position:absolute;top:10px;right:10px;display:flex;gap:8px;z-index:3}
-#barra button{width:48px;height:48px;border-radius:50%;background:#fff9ec;display:grid;place-items:center;box-shadow:0 3px 0 #3a233033}
-#barra button[aria-pressed=false]{opacity:.65}
-#barra button[aria-pressed=false] .on,#barra button[aria-pressed=true] .off{display:none}
-#prog{position:absolute;left:14px;top:26px;width:min(38%,220px);height:12px;border-radius:9px;background:#fff9ec99;overflow:hidden}
-#prog i{display:block;height:100%;width:0;background:#e8553f;border-radius:9px;transition:width .5s}
-#papel{position:relative;z-index:2;background:#fff9ec;border-radius:26px 26px 0 0;padding:16px 20px max(16px,env(safe-area-inset-bottom));display:grid;gap:12px;justify-items:center;text-align:center;box-shadow:0 -6px 24px #3a233026;min-height:176px;align-content:center}
-#papel>*{max-width:620px}
-#quien{font-weight:700;font-size:17px;padding:2px 14px;border-radius:99px;color:#fff;margin:0}
-#texto{margin:0;font-size:clamp(20px,5.6vw,27px);text-wrap:balance}
-#texto b{font-weight:700}
-.bots{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.go{background:#d23f2b;color:#fff;font-weight:700;font-size:20px;min-height:54px;padding:10px 26px;border-radius:99px;box-shadow:0 5px 0 #932717}
-.go:active{transform:translateY(4px);box-shadow:0 1px 0 #932717}
-.go.b{background:#2b6f8c;box-shadow:0 5px 0 #1a485c}
-.op{background:#fff;border:4px solid #f0c867;border-radius:20px;padding:6px 8px;min-height:60px;display:grid;justify-items:center;gap:2px;font-weight:700;font-size:16px}
-.op svg{width:min(78px,20vw);height:62px;display:block}
-.op:hover{border-color:#d23f2b}
-h1{margin:0;font-size:clamp(28px,8vw,42px);line-height:1.05}
-.peq{font-size:16px;margin:0;color:#6b5160}
-ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:18px}
-@media(max-height:560px){#papel{min-height:120px;padding-block:8px;gap:7px}#texto{font-size:19px}.go{min-height:46px;font-size:18px}}
-
-/* ---------- movimiento ---------- */
-.act{transition:transform 1s cubic-bezier(.45,.05,.3,1),opacity .4s}
-.cue{animation:respira 2.6s ease-in-out infinite;transform-origin:0 0}
-.anda .cue{animation:corre .24s linear infinite}
-.vuela .cue{animation:flota 1s ease-in-out infinite}
-.baila .cue{animation:baila .9s ease-in-out infinite}
-.rie .cue{animation:rie .3s ease-in-out infinite}
-.toca{cursor:pointer}
-.toca .cue{animation:salta 1s ease-in-out infinite}
-@keyframes respira{50%{transform:scale(1.02,.975)}}
-@keyframes corre{25%{transform:translateY(-4px) rotate(-4deg)}75%{transform:translateY(-1px) rotate(4deg)}}
-@keyframes flota{50%{transform:translateY(-10px)}}
-@keyframes baila{0%,100%{transform:rotate(-7deg)}25%{transform:translateY(-10px)}50%{transform:rotate(7deg)}75%{transform:translateY(-10px)}}
-@keyframes rie{50%{transform:translateY(-3px) scale(1.03,.97)}}
-@keyframes salta{0%,60%,100%{transform:none}30%{transform:translateY(-14px)}}
-.ojos{animation:parpa 4.2s infinite;transform-box:fill-box;transform-origin:center}
-@keyframes parpa{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
-.boca .cerrada{display:block}.boca .abierta{display:none}
-.habla .boca .cerrada{display:none}.habla .boca .abierta{display:block;animation:charla .28s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center top}
-@keyframes charla{from{transform:scaleY(.35)}}
-.ala{transform-box:view-box}
-.vuela .ala{animation:ala .34s ease-in-out infinite alternate}
-@keyframes ala{from{transform:rotate(18deg)}to{transform:rotate(-34deg)}}
-.nube1{animation:nube 60s linear infinite alternate}.nube2{animation:nube 80s linear infinite alternate-reverse}
-@keyframes nube{to{transform:translateX(150px)}}
-.ola{animation:ola 5s ease-in-out infinite alternate}.ola2{animation:ola 6.5s ease-in-out infinite alternate-reverse}
-@keyframes ola{to{transform:translate(22px,5px)}}
-.sol{animation:gira 70s linear infinite;transform-origin:330px 74px}
-@keyframes gira{to{transform:rotate(360deg)}}
-#glo{transition:transform .8s cubic-bezier(.3,1.6,.5,1),opacity .35s;transform-origin:200px 150px}
-#idea>g{transition:transform .8s cubic-bezier(.3,1.6,.5,1),opacity .4s}
-.bm{animation:baila 1s ease-in-out infinite}
-.halo{animation:halo 1.3s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes halo{from{transform:scale(.6);opacity:.9}to{transform:scale(1.35);opacity:0}}
-.pop{animation:pop .7s ease-out forwards}
-@keyframes pop{from{transform:scale(.2);opacity:1}to{transform:scale(1.7);opacity:0}}
-.conf{animation:conf 2.8s linear infinite}
-@keyframes conf{from{transform:translateY(-60px) rotate(0)}to{transform:translateY(480px) rotate(540deg)}}
-.hilo{stroke-dasharray:3 13;animation:hilo 1s linear infinite}
-@keyframes hilo{to{stroke-dashoffset:-16}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}.habla .boca .abierta{transform:none}}
-</style>
+<link rel="stylesheet" href="/cuentos-animados/cuento.css">
 </head>
 <body>
-<div id="marco">
-<svg id="esc" viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Una playa con rocas y animales"></svg>
-<div id="prog" aria-hidden="true"><i></i></div>
-<div id="barra">
-<button id="bVoz" aria-pressed="true" aria-label="Leer en voz alta"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 10h5l7-6v20l-7-6H3z" fill="#2b6f8c"/><path class="on" d="M19 10q3 4 0 8M22.500 7q6 7 0 14" stroke="#2b6f8c" stroke-width="2.6" stroke-linecap="round" fill="none"/><path class="off" d="M5 24L24 4" stroke="#d23f2b" stroke-width="3.4" stroke-linecap="round"/></svg></button>
-<button id="bSon" aria-pressed="true" aria-label="Música y sonidos"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 21V6l12-3v15" fill="none" stroke="#2b6f8c" stroke-width="3"/><ellipse cx="7" cy="21" rx="4.500" ry="3.500" fill="#2b6f8c"/><ellipse cx="19" cy="18" rx="4.500" ry="3.500" fill="#2b6f8c"/><path class="off" d="M4 25L25 3" stroke="#d23f2b" stroke-width="3.4" stroke-linecap="round"/></svg></button>
-</div>
-</div>
-<div id="papel"></div>
+<script src="/cuentos-animados/motor.js"></script>
 <script>
 (()=>{
-const $=s=>document.querySelector(s);
+const {$,ojos,boca,moflete,sombra,nube,ondas,pon,quita,clase,globo,hilo,confeti,nota,son,esPaso,donde}=Cuento;
 /* ---------- Dibujos. Cada personaje se dibuja con los pies en (0,0). ---------- */
-const ojos=(x,y,d=9,r=5)=>`<g class="ojos">${[-1,1].map(s=>`<circle cx="${x+s*d}" cy="${y}" r="${r}" fill="#2c1a26"/><circle cx="${x+s*d+r*.35}" cy="${y-r*.35}" r="${r*.36}" fill="#fff"/>`).join('')}</g>`;
-const boca=(x,y,w=8)=>`<g class="boca"><path class="cerrada" d="M${x-w} ${y}q${w} ${w*1.1} ${w*2} 0" fill="none" stroke="#2c1a26" stroke-width="2.800" stroke-linecap="round"/><g class="abierta"><path d="M${x-w} ${y-1}h${w*2}q-1 ${w*1.7}-${w} ${w*1.7}t-${w}-${w*1.7}z" fill="#7a1f33"/><path d="M${x-w*.5} ${y+w*.95}q${w*.5}-${w*.5} ${w} 0q-${w*.4} ${w*.55}-${w*.5} ${w*.55}t-${w*.5}-${w*.55}z" fill="#f58a8a"/></g></g>`;
-const moflete=(x,y,d,c='#ff8f7a')=>[-1,1].map(s=>`<ellipse cx="${x+s*d}" cy="${y}" rx="5" ry="3.400" fill="${c}" opacity=".6"/>`).join('');
-const sombra=w=>`<ellipse cx="0" cy="0" rx="${w}" ry="${w*.17}" fill="#a8763f" opacity=".32"/>`;
 const mora=(x,y,r=6)=>`<g transform="translate(${x} ${y}) scale(${r/6})"><g fill="#5b2a7d"><circle cx="-3" cy="-2" r="3.400"/><circle cx="3" cy="-2" r="3.400"/><circle cx="0" cy="-4" r="3.400"/><circle cx="-3" cy="2.500" r="3.400"/><circle cx="3" cy="2.500" r="3.400"/><circle cx="0" cy="5" r="3.200"/><circle cx="0" cy="0" r="3.400"/></g><g fill="#a678cf"><circle cx="-4" cy="-3" r="1.100"/><circle cx="2" cy="-3" r="1.100"/><circle cx="-1" cy="1" r="1.100"/></g><path d="M0-7l-4-3M0-7l4-3M0-7v-4" stroke="#4c9a57" stroke-width="2" stroke-linecap="round"/></g>`;
 const tarta=(poca)=>poca?`<ellipse cx="0" cy="0" rx="46" ry="8" fill="#fff"/><ellipse cx="0" cy="-1" rx="38" ry="5.500" fill="#dfe9ee"/><path d="M-16-4V-26L16-20V-2z" fill="#f3c98b"/><path d="M-16-18L16-13v5L-16-12z" fill="#8a4bb0"/><path d="M-16-26Q0-36 16-20z" fill="#b98be0"/>${mora(-2,-31,5)}<g fill="#f3c98b"><circle cx="28" cy="-4" r="2"/><circle cx="-28" cy="-3" r="1.600"/><circle cx="22" cy="-1" r="1.400"/></g>`
 :`<ellipse cx="0" cy="0" rx="58" ry="10" fill="#fff"/><ellipse cx="0" cy="-2" rx="48" ry="7" fill="#dfe9ee"/><path d="M-42-36V-8q42 13 84 0V-36z" fill="#f3c98b"/><path d="M-42-24q42 13 84 0v7q-42 13-84 0z" fill="#8a4bb0"/><ellipse cx="0" cy="-36" rx="42" ry="12" fill="#b98be0"/><path d="M-42-36q1 15 8 9 6 14 14 6 7 12 16 3 9 9 16-1 9 7 14-5 7 5 10-3 5 2 6-9z" fill="#b98be0"/><ellipse cx="-12" cy="-39" rx="16" ry="4" fill="#d3b2ef"/>${mora(-22,-44)}${mora(0,-48,7)}${mora(22,-44)}${mora(-10,-39,5)}${mora(12,-39,5)}`;
@@ -132,8 +45,6 @@ const defs=`<defs>
 <radialGradient id="gPul" cx=".35" cy=".2" r=".9"><stop offset="0" stop-color="#bf93e6"/><stop offset="1" stop-color="#8350b8"/></radialGradient>
 <radialGradient id="gMor" cx=".35" cy=".2" r=".9"><stop offset="0" stop-color="#c58e74"/><stop offset="1" stop-color="#94604c"/></radialGradient>
 </defs>`;
-const nube=(x,y,k,c)=>`<g class="${c}"><g transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity=".9"><circle cx="0" cy="0" r="20"/><circle cx="24" cy="-9" r="25"/><circle cx="52" cy="0" r="19"/><rect x="-18" y="0" width="88" height="19" rx="9.500"/></g></g>`;
-const ondas=(y,h)=>{let d=`M-1200 ${y}`;for(let x=-1200;x<1600;x+=60)d+=`q15 ${-h} 30 0t30 0`;return d+`V${y+80}H-1200z`};
 const palma=(x,y,k,g=1)=>`<g transform="translate(${x} ${y}) scale(${k*g} ${k})"><path d="M-6 0Q4-60 22-112l10 3Q16-52 10 0z" fill="#a8713e"/><path d="M-2-20l13 3M3-42l12 3M9-64l12 3M16-86l11 3" stroke="#87552c" stroke-width="3"/><g fill="#3f9c63"><path d="M28-112Q-6-142-40-112Q-8-122 28-108z"/><path d="M28-112Q0-160-26-150Q4-140 26-108z"/><path d="M28-112Q58-152 88-120Q58-126 28-108z"/><path d="M28-112Q50-166 74-156Q48-140 30-108z"/></g><g fill="#2f7f4f"><path d="M28-112Q0-108-14-78Q8-100 30-106z"/><path d="M28-112Q58-106 68-76Q48-100 28-106z"/></g><circle cx="24" cy="-106" r="6" fill="#7a4a2a"/><circle cx="35" cy="-105" r="6" fill="#8c5a35"/></g>`;
 const fondo=()=>`<rect x="-1200" y="-900" width="2800" height="1130" fill="#58b8d6"/><rect x="-1200" y="-60" width="2800" height="270" fill="url(#gCie)"/>
 <g class="sol"><g stroke="#ffe08a" stroke-width="7" stroke-linecap="round">${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<path d="M${(330+Math.cos(a)*42).toFixed(1)} ${(74+Math.sin(a)*42).toFixed(1)}L${(330+Math.cos(a)*54).toFixed(1)} ${(74+Math.sin(a)*54).toFixed(1)}"/>`}).join('')}</g></g><circle cx="330" cy="74" r="32" fill="#ffd34f"/><circle cx="322" cy="66" r="17" fill="#ffe48c" opacity=".8"/>
@@ -147,20 +58,8 @@ ${palma(-150,330,1.5)}${palma(560,322,1.6,-1)}${palma(-420,310,1.2,-1)}
 <g fill="#e0b068" opacity=".7"><circle cx="60" cy="330" r="2.500"/><circle cx="150" cy="306" r="2"/><circle cx="262" cy="318" r="2.500"/><circle cx="30" cy="404" r="3"/><circle cx="352" cy="352" r="2.500"/><circle cx="210" cy="424" r="3"/><circle cx="-90" cy="380" r="3"/><circle cx="480" cy="400" r="3"/></g>
 <g transform="translate(372 416) rotate(-14)"><path d="M-14 0Q-14-20 0-20T14 0Q0 7-14 0z" fill="#ffb7a8"/><path d="M-8 1L-4-18M0 3V-20M8 1L4-18" stroke="#e98a7a" stroke-width="2"/></g><g transform="translate(24 428) rotate(12) scale(.8)"><path d="M-14 0Q-14-20 0-20T14 0Q0 7-14 0z" fill="#fff1d8"/><path d="M-8 1L-4-18M0 3V-20M8 1L4-18" stroke="#d9b98a" stroke-width="2"/></g>`;
 const ACT=['greta','fina','estela','paco','quique'];
-const COL={quique:'#c23a24',greta:'#1f6f7d',fina:'#4a6a8a',paco:'#6f3fa3',estela:'#a85a00'};
-const NOM={quique:'Quique',greta:'Greta',fina:'Fina',paco:'Paco',estela:'Estela'};
-$('#esc').innerHTML=defs+fondo()+`<g id="hilos"></g><g id="cosas"></g>`+ACT.map(a=>`<g class="act" id="a-${a}" data-a="${a}" style="opacity:0;pointer-events:none">${DIB[a]()}</g>`).join('')+`<g id="delante"></g><g id="glo" style="opacity:0"><g id="colas" fill="#fffdf6"></g><path id="nub" d="M86 196Q42 190 56 150Q30 112 78 94Q92 48 144 62Q176 28 218 54Q266 32 292 72Q346 76 338 120Q368 158 322 180Q300 210 262 196Q226 218 192 200Q138 220 86 196z" fill="#fffdf6" stroke="#f0d9a8" stroke-width="4"/><g id="idea"></g></g><g id="fx"></g>`;
-
-/* ---------- Escena ---------- */
-let pos={},gorros=0;
-const pon=(a,x,y,s=1,c='')=>{const g=$('#a-'+a);const antes=pos[a];pos[a]={x,y,s:Math.abs(s)};g.style.transform=`translate(${x}px,${y}px) scale(${s},${Math.abs(s)})`;g.style.opacity=1;g.style.pointerEvents='';g.setAttribute('class','act '+c);
- if(antes&&Math.hypot(antes.x-x,antes.y-y)>25&&a!=='greta'){g.classList.add('anda');setTimeout(()=>g.classList.remove('anda'),1000)}};
-const quita=a=>{delete pos[a];const g=$('#a-'+a);g.style.opacity=0;g.style.pointerEvents='none'};
-const clase=(a,c,si=true)=>[].concat(a).forEach(k=>$('#a-'+k).classList.toggle(c,si));
+let gorros=0;
 const arena=si=>{$('#a-quique .arena').style.display=si?'':'none'};
-function globo(quien,html,k=1,suave){const g=$('#glo');if(!quien){g.style.opacity=0;g.style.transform='scale(.2)';return}
- const p=pos[quien],tx=p.x,ty=p.y-100*p.s,n=[];for(let i=1;i<=3;i++){const f=i/3.6,x=200+(tx-200)*(.25+f*.75),y=196+(ty-196)*f;n.push(`<ellipse cx="${x}" cy="${y}" rx="${15-i*3}" ry="${11-i*2}" stroke="#f0d9a8" stroke-width="3"/>`)}
- $('#colas').innerHTML=n.join('');$('#idea').innerHTML=html;g.style.opacity=1;g.style.transform=`scale(${k})`;if(!suave){g.style.transition='none';g.style.transform='scale(.3)';void g.getBoundingClientRect();g.style.transition='';g.style.transform=`scale(${k})`}}
 const IDEA={
  moras:`<g transform="translate(200 172) scale(1.45)">${tarta()}</g>`,
  colmillos:`<g transform="translate(200 172) scale(1.45)">${tarta()}<path d="M-13-22v24q4 7 8 0V-20zM13-22v24q-4 7-8 0V-20z" fill="#fff8e6" stroke="#d9c49c"/><ellipse cx="-9" cy="-24" rx="12" ry="8" fill="#dcb199"/><ellipse cx="9" cy="-24" rx="12" ry="8" fill="#dcb199"/><ellipse cx="0" cy="-30" rx="5" ry="3.400" fill="#4a2a26"/></g>`,
@@ -171,12 +70,10 @@ const IDEA={
 };
 const PUNTAS=[[0,-108,1.15],[-54,-58,.62],[54,-58,.62],[-58,-25,.62],[58,-25,.62],[-42,-9,.5],[42,-9,.5],[-17,-6,.45]];
 const pintaGorros=()=>{const o=['fiesta','copa','paja'];$('#gorros').innerHTML=PUNTAS.slice(0,gorros).map((p,i)=>`<g transform="translate(${p[0]} ${p[1]}) scale(${p[2]})">${SOM[o[i%3]]}</g>`).join('')};
-const hilo=(a,b)=>{const p=pos[a],q=pos[b],x1=p.x,y1=p.y-38*p.s,x2=q.x,y2=q.y-38*q.s;$('#hilos').innerHTML+=`<path class="hilo" d="M${x1} ${y1}Q${(x1+x2)/2} ${Math.min(y1,y2)-46} ${x2} ${y2}" fill="none" stroke="#e8553f" stroke-width="6" stroke-linecap="round"/>`};
-const halo=a=>{$('#fx').innerHTML='';if(!a)return;let x,y,r;if(a==='tapa'){[x,y,r]=[200,330,58]}else{const p=pos[a];[x,y,r]=[p.x,p.y-46*p.s,60*p.s]}$('#fx').innerHTML=`<circle class="halo" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="7" pointer-events="none"/>`};
 const TODOS=()=>{pon('estela',62,346,.9);pon('paco',150,388,.95);pon('fina',250,372,1);pon('quique',330,412,.85)};
 const solo=(a,h,k=1)=>{['estela','paco','fina','quique'].forEach(x=>x===a?pon(a,200,402,1.45):quita(x));globo(a,IDEA[h]||h,k)};
-const confeti=()=>{const c=['#e8553f','#ffd34f','#2b8c9b','#8a4bb0','#fff'];let h='';for(let i=0;i<34;i++)h+=`<rect class="conf" x="${-120+i*19}" y="-20" width="8" height="12" rx="2" fill="${c[i%5]}" style="animation-delay:-${(i*.37)%2.8}s;transform-origin:${-116+i*19}px -14px"/>`;$('#delante').innerHTML=h};
-
+const gorro=k=>`<svg viewBox="-34 -44 68 54" aria-hidden="true">${SOM[k]}</svg>`;
+const DIBOP={cree:'<svg viewBox="0 0 80 62" aria-hidden="true"><path d="M10 34h42M38 18l18 16-18 16" fill="none" stroke="#2b6f8c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>',mira:'<svg viewBox="0 0 80 62" aria-hidden="true"><path d="M6 32Q40-4 74 32Q40 66 6 32z" fill="#fff" stroke="#2c1a26" stroke-width="5"/><circle cx="40" cy="31" r="14" fill="#2b8c9b"/><circle cx="40" cy="31" r="7" fill="#2c1a26"/><circle cx="44" cy="26" r="3" fill="#fff"/></svg>'};
 /* ---------- Guion ---------- */
 const PASOS=[
 {t:'En la cala de las rocas vive el cangrejo Quique. ¡Y mañana hay fiesta!',e(){arena(true);globo();$('#hilos').innerHTML='';$('#delante').innerHTML='';$('#cosas').innerHTML='<ellipse cx="150" cy="394" rx="62" ry="13" fill="#c9954d"/><path d="M196 398q10-34 34-34t34 34z" fill="#f3cf8c"/>';gorros=0;pintaGorros();quita('greta');quita('fina');quita('paco');quita('estela');pon('quique',150,392,1.15)}},
@@ -190,16 +87,16 @@ const PASOS=[
 {q:'paco',t:'¿Una morsa? ¡Las morsas son enormes! ¡Será grande como una barca!',e(){pon('fina',130,378,1.05);globo('paco',IDEA.gigante(),1.18)}},
 {t:'Y Paco se lo contó a la estrella Estela.',b:'Contárselo a Estela',toca:'estela',e(){globo();quita('fina');pon('paco',110,392,1.1);pon('estela',290,384,1.3)}},
 {q:'estela',t:'¡Una fiesta con morsa! ¡Seguro que baila!',e(){pon('paco',120,392,1.05);globo('estela',IDEA.baila(),1.18)}},
-{t:'¿Y qué sombrero lleva la morsa? <b>Elige tú.</b>',ops:[['copa','Chistera'],['fiesta','De fiesta'],['paja','De paja']],op(id,yo){sombrero=id;elegido=yo},e(){globo('estela',IDEA.baila(),1.1,true)}},
+{t:'¿Y qué sombrero lleva la morsa? <b>Elige tú.</b>',ops:[['copa','Chistera',gorro('copa')],['fiesta','De fiesta',gorro('fiesta')],['paja','De paja',gorro('paja')]],op(id,yo){sombrero=id;elegido=yo},e(){globo('estela',IDEA.baila(),1.1,true)}},
 {t:'Al rato, toda la cala lo sabía: ¡mañana viene una morsa gigante que baila con sombrero!',e(){TODOS();globo('fina',IDEA.sombrero(),1.12);clase(['estela','paco','fina'],'baila')}},
-{q:'paco',t:'¡Ocho brazos, ocho sombreros! ¿Me ayudas a ponérmelos?',b:'Poner un sombrero',toca:'paco',veces:8,e(){globo();quita('fina');quita('estela');quita('quique');pon('paco',200,396,2.05)}},
+{q:'paco',t:'¡Ocho brazos, ocho sombreros! ¿Me ayudas a ponérmelos?',b:'Poner un sombrero',toca:'paco',veces:8,bv:'Otro sombrero',vez(n){gorros=n;pintaGorros();nota(392*Math.pow(1.122,n),0,.2,.1);if(n===8){clase('paco','baila');son('gana')}return ['','¡Uno!','¡Dos!','¡Tres!','¡Cuatro!','¡Cinco!','¡Seis!','¡Siete!','¡Y ocho!'][n]},e(){globo();quita('fina');quita('estela');quita('quique');pon('paco',200,396,2.05)}},
 {q:'quique',t:'Un momento… Yo no he visto ninguna morsa. <b>¿Cómo sabemos que va a venir?</b>',e(){TODOS();pon('quique',300,414,1.15);globo('quique',IDEA.sombrero(),1)}},
 {q:'quique',t:'¡Ya sé! Vamos a buscar quién lo dijo primero. Estela, ¿a ti quién te lo dijo?',b:'Preguntar a Estela',toca:'estela',e(){globo();pon('greta',346,256,.85);pon('estela',50,340,.9);pon('paco',130,392,.95);pon('fina',222,350,.95);pon('quique',312,408,.95)}},
 {q:'estela',t:'A mí me lo dijo Paco.',b:'Preguntar a Paco',toca:'paco',e(){hilo('estela','paco')}},
 {q:'paco',t:'Y a mí, Fina.',b:'Preguntar a Fina',toca:'fina',e(){hilo('paco','fina')}},
 {q:'fina',t:'¿A mí? ¡Me lo dijiste tú, Quique!',b:'¿Y a Quique?',toca:'quique',e(){hilo('fina','quique')}},
 {q:'quique',t:'Es verdad. Y a mí me lo dijo… ¡Greta!',b:'Preguntar a Greta',toca:'greta',e(){hilo('quique','greta')}},
-{q:'greta',t:'¿Una QUÉ? ¡Yo dije tarta de <b>MO‑RAS</b>! ¡Las frutitas moradas!',e(){$('#hilos').innerHTML='';quita('estela');quita('paco');quita('fina');pon('greta',290,372,1.45);pon('quique',110,408,1.1);globo('greta',IDEA.sombrero(),1);son('puf',.9);setTimeout(()=>{if(PASOS[i]?.puf){$('#idea').innerHTML=IDEA.moras;$('#delante').innerHTML='<g class="pop" style="transform-origin:200px 130px"><circle cx="200" cy="130" r="70" fill="none" stroke="#e8553f" stroke-width="14" stroke-dasharray="26 18"/><circle cx="200" cy="130" r="46" fill="#fff"/></g>'}},1100)},puf:1},
+{q:'greta',t:'¿Una QUÉ? ¡Yo dije tarta de <b>MO‑RAS</b>! ¡Las frutitas moradas!',e(){$('#hilos').innerHTML='';quita('estela');quita('paco');quita('fina');pon('greta',290,372,1.45);pon('quique',110,408,1.1);globo('greta',IDEA.sombrero(),1);const yo=this;son('puf',.9);setTimeout(()=>{if(esPaso(yo)){$('#idea').innerHTML=IDEA.moras;$('#delante').innerHTML='<g class="pop" style="transform-origin:200px 130px"><circle cx="200" cy="130" r="70" fill="none" stroke="#e8553f" stroke-width="14" stroke-dasharray="26 18"/><circle cx="200" cy="130" r="46" fill="#fff"/></g>'}},1100)},pausa:1600,callado:1},
 {t:'¡PUF! La morsa desapareció. Nunca había existido.',e(){globo();$('#delante').innerHTML='';TODOS();pon('greta',354,262,.85)}},
 {q:'quique',t:'Yo oí mal: tenía arena en los oídos.',e(){solo('quique','colmillos')}},
 {q:'fina',t:'Yo entendí que venía una morsa con una tarta.',e(){solo('fina',IDEA.conTarta())}},
@@ -208,71 +105,20 @@ const PASOS=[
 {q:'quique',t:()=>elegido?'¿Y el sombrero? ¡El sombrero se lo pusiste <b>TÚ</b>!':'¿Y el sombrero? ¡Nadie sabe quién se lo puso!',e(){TODOS();pon('quique',200,420,1.6);globo('quique',`<g transform="translate(200 158) scale(2.4)">${SOM[sombrero]}</g>`,.8);clase(['estela','paco','fina','greta','quique'],'rie')}},
 {t:'Al día siguiente, Greta trajo la tarta. Era de moras. Y bailaron todos, aunque no vino ninguna morsa.',e(){globo();arena(false);pon('greta',200,236,.9);pon('estela',52,344,.95);pon('fina',86,412,.9);pon('paco',336,358,.9);pon('quique',318,424,.85);$('#cosas').innerHTML=MESA+`<g transform="translate(200 334) scale(1.3)">${tarta()}</g>`;confeti();clase(ACT,'baila')}},
 {q:'estela',t:'¡Quique, Quique! ¡Dice Fina que la tarta se ha acabado! ¡Que no queda nada!',e(){$('#delante').innerHTML='';quita('fina');quita('greta');quita('paco');pon('estela',90,362,1.15);pon('quique',326,412,1.05);tapada()}},
-{t:'¿Qué hace Quique?',ops:[['cree','Se lo cree y se va'],['mira','Va a mirar']],e(){tapada()}},
+{t:'¿Qué hace Quique?',ops:[['cree','Se lo cree y se va',DIBOP.cree],['mira','Va a mirar',DIBOP.mira]],op(id){if(id==='cree'){pon('quique',700,410,1.15);return {t:'Quique se fue… con la barriga vacía. Hum. ¿Y si va a mirar?',ops:[['mira','Va a mirar',DIBOP.mira]]}}},e(){tapada()}},
 {t:'¡Quedaba un trozo! Pequeñito. Justo de cangrejo.',e(){quita('estela');pon('quique',326,412,1.2);son('gana');$('#delante').innerHTML='';$('#cosas').innerHTML=MESA+`<g transform="translate(200 334) scale(1.25)">${tarta(1)}</g>`;clase('quique','baila')}},
 {t:'Y Quique se lo comió de un bocado. ¡ÑAM!',e(){pon('quique',200,404,1.7,'rie');$('#cosas').innerHTML='';son('gana');$('#delante').innerHTML='<g fill="#f3c98b"><circle cx="150" cy="352" r="5"/><circle cx="252" cy="344" r="4"/><circle cx="264" cy="372" r="5"/><circle cx="138" cy="378" r="4"/></g>'}}
 ];
-const DIBOP={cree:'<svg viewBox="0 0 80 62" aria-hidden="true"><path d="M10 34h42M38 18l18 16-18 16" fill="none" stroke="#2b6f8c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>',mira:'<svg viewBox="0 0 80 62" aria-hidden="true"><path d="M6 32Q40-4 74 32Q40 66 6 32z" fill="#fff" stroke="#2c1a26" stroke-width="5"/><circle cx="40" cy="31" r="14" fill="#2b8c9b"/><circle cx="40" cy="31" r="7" fill="#2c1a26"/><circle cx="44" cy="26" r="3" fill="#fff"/></svg>'};
 const MESA='<path d="M128 336h144l-10 62H138z" fill="url(#gRoc)"/><path d="M138 344h30" stroke="#c3b5c6" stroke-width="5" stroke-linecap="round"/>';
 const tapada=()=>{$('#cosas').innerHTML=MESA+'<ellipse cx="200" cy="335" rx="66" ry="10" fill="#fff"/><path d="M146 332Q146 276 200 274T254 332Q200 344 146 332z" fill="#bcd3de"/><path d="M160 320Q162 290 188 284" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="200" cy="270" r="7" fill="#7f9aa8"/>'};
 
-/* ---------- Voz, música y sonidos ---------- */
-let voz=false,sonido=true,peli=false,i=-1,cuenta=0,reloj=0,ac,mus=0,turno=0;
-const hayVoz='speechSynthesis' in window;
-const nota=(f,t=0,d=.2,v=.08,tipo='triangle')=>{if(!sonido)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime+t;o.type=tipo;o.frequency.setValueAtTime(f,q);g.gain.setValueAtTime(.0001,q);g.gain.exponentialRampToValueAtTime(v,q+.015);g.gain.exponentialRampToValueAtTime(.0001,q+d);o.connect(g).connect(ac.destination);o.start(q);o.stop(q+d+.02);return o}catch(e){}};
-const son=(k,t=0)=>{if(k==='toca')[523,784].forEach((f,j)=>nota(f,j*.07,.16));if(k==='idea')[392,494,587,784].forEach((f,j)=>nota(f,j*.06,.2,.06));if(k==='puf'){const o=nota(620,t,.5,.12,'sine');o&&o.frequency.exponentialRampToValueAtTime(70,ac.currentTime+t+.45)}if(k==='gana')[523,659,784,1047,784,1047].forEach((f,j)=>nota(f,j*.12,.3))};
-// Una melodía corta y propia, muy bajita, que se repite mientras dura el cuento.
-const MEL=[523,0,659,784,0,659,587,0,494,0,587,784,0,587,523,0,440,0,523,659,0,523,494,0,392,494,587,0,494,0,392,0],BAJ=[131,196,98,147,110,165,98,123];
-function musica(){clearInterval(mus);let n=0;mus=setInterval(()=>{if(!sonido||document.hidden)return;const f=MEL[n%32];if(f)nota(f,0,.34,voz?.008:.018);if(n%4===0)nota(BAJ[(n/4)%8],0,.6,voz?.012:.025,'sine');n++},300)}
-const limpio=h=>h.replace(/<[^>]+>/g,'').replace('MO‑RAS','moras').replace(/[A-ZÁÉÍÓÚÑ]{2,}/g,m=>m.toLowerCase());
-const TONO={quique:1.25,greta:1.45,fina:1.1,paco:.8,estela:1.6};
-function lee(t,q,fin){if(hayVoz)speechSynthesis.cancel();const yo=++turno;const acaba=()=>{if(yo===turno){habla();fin&&fin()}};
- habla(q);clearTimeout(reloj);const largo=900+t.length*62;
- if(!voz||!hayVoz){reloj=setTimeout(acaba,largo);return}
- const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';const vs=speechSynthesis.getVoices(),v=vs.find(x=>/^es[-_]ES/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));if(v)u.voice=v;u.rate=.92;u.pitch=TONO[q]||1.05;
- u.onend=acaba;u.onerror=()=>{reloj=setTimeout(acaba,largo)};speechSynthesis.speak(u);reloj=setTimeout(acaba,largo*2.2+4000)}
-const habla=q=>{document.querySelectorAll('.habla').forEach(e=>e.classList.remove('habla'));if(q)$('#a-'+q).classList.add('habla')};
 
-/* ---------- Motor ---------- */
-const papel=h=>{$('#papel').innerHTML=h};
-const sigue=(ms,f)=>{const yo=turno;setTimeout(()=>{if(peli&&yo===turno)f()},ms)};
-function paso(n){i=n;cuenta=0;const p=PASOS[n];if(!p)return fin();
- const txt=typeof p.t==='function'?p.t():p.t;document.querySelectorAll('.toca').forEach(e=>e.classList.remove('toca'));p.e();if(p.q&&!p.puf)son('idea');
- $('#prog i').style.width=(n+1)/PASOS.length*100+'%';
- const DIBOP={cree:'<svg viewBox="0 0 80 62" aria-hidden="true"><path d="M10 34h42M38 18l18 16-18 16" fill="none" stroke="#2b6f8c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>',mira:'<svg viewBox="0 0 80 62" aria-hidden="true"><path d="M6 32Q40-4 74 32Q40 66 6 32z" fill="#fff" stroke="#2c1a26" stroke-width="5"/><circle cx="40" cy="31" r="14" fill="#2b8c9b"/><circle cx="40" cy="31" r="7" fill="#2c1a26"/><circle cx="44" cy="26" r="3" fill="#fff"/></svg>'};
- const bot=p.ops?p.ops.map(o=>`<button class="op" data-op="${o[0]}">${SOM[o[0]]?`<svg viewBox="-34 -44 68 54" aria-hidden="true">${SOM[o[0]]}</svg>`:DIBOP[o[0]]}${o[1]}</button>`).join(''):`<button class="go" data-si>${p.b||'Seguir'}</button>`;
- papel(`${p.q?`<p id="quien" style="background:${COL[p.q]}">${NOM[p.q]}</p>`:''}<p id="texto" aria-live="polite">${txt}</p><div class="bots"${peli&&!p.ops?' style="visibility:hidden"':''}>${bot}</div>`);
- if(p.toca){clase(p.toca,'toca');halo(p.toca)}else halo();
- $('#papel button').focus({preventScroll:true});
- lee(limpio(txt),p.q,seguira=()=>{if(!peli)return;if(p.ops)sigue(1500,()=>elige(p.ops[p.ops.length-1][0],false));else sigue(p.puf?1600:900,avanza)})}
-let seguira;
-function avanza(){const p=PASOS[i];if(!p)return;
- if(p.veces){cuenta++;gorros=cuenta;pintaGorros();nota(392*Math.pow(1.122,cuenta),0,.2,.1);
-  if(cuenta<p.veces){$('#texto').textContent=['','¡Uno!','¡Dos!','¡Tres!','¡Cuatro!','¡Cinco!','¡Seis!','¡Siete!'][cuenta];$('#papel .go').textContent='Otro sombrero';halo();lee($('#texto').textContent,'paco',()=>peli&&sigue(250,avanza));return}
-  $('#texto').textContent='¡Y ocho!';p.veces&&$('#papel .go')&&($('#papel .go').disabled=true);clase('paco','toca',false);clase('paco','baila');lee('¡Y ocho!','paco');son('gana');return setTimeout(()=>PASOS[i]===p&&paso(i+1),1500)}
- son('toca');paso(i+1)}
-function elige(id,yo=true){const p=PASOS[i];son('toca');if(p.op){p.op(id,yo);return paso(i+1)}
- if(id==='mira')return paso(i+1);
- pon('quique',700,410,1.15);halo();papel(`<p id="texto" aria-live="polite">Quique se fue… con la barriga vacía. Hum. ¿Y si va a mirar?</p><div class="bots"><button class="op" data-op="mira">${DIBOP.mira}Va a mirar</button></div>`);$('#papel button').focus({preventScroll:true});lee('Quique se fue con la barriga vacía. ¿Y si va a mirar?')}
-function fin(){i=PASOS.length;peli=false;halo();TODOS();pon('greta',352,268,.9);clase(ACT,'baila');$('#cosas').innerHTML='';confeti();
- papel(`<h1>Fin</h1><ul><li>¿Quién cambió la noticia?</li><li>¿Cómo supo Quique la verdad?</li>${elegido?'<li>¿Y tú, qué le pusiste a la morsa?</li>':''}</ul><div class="bots"><button class="go" data-otra>Otra vez</button></div>`);$('#papel button').focus({preventScroll:true});lee('Fin. ¿Quién cambió la noticia? ¿Cómo supo Quique la verdad?'+(elegido?' ¿Y tú, qué le pusiste a la morsa?':''))}
-function portada(){i=-1;peli=false;turno++;clearTimeout(reloj);if(hayVoz)speechSynthesis.cancel();habla();halo();arena(true);gorros=0;pintaGorros();$('#cosas').innerHTML='';$('#hilos').innerHTML='';$('#delante').innerHTML='';$('#prog i').style.width=0;sombrero='fiesta';elegido=false;
- pon('estela',58,372,.95);pon('greta',352,262,.85);pon('paco',322,398,.95);pon('fina',244,366,.85);pon('quique',152,416,1.15);globo('quique',IDEA.sombrero(),1.05);
- papel(`<h1>La morsa que nunca vino</h1><p class="peq">Un cuento para tocar. De 4 a 8 años.</p><div class="bots"><button class="go" data-ini="toca">Jugar el cuento</button><button class="go b" data-ini="peli">Verlo solo, como un corto</button></div>`)}
-const pulsa=(id,v)=>$(id).setAttribute('aria-pressed',v);
-document.addEventListener('click',e=>{const b=e.target.closest('button,[data-a]');if(!b)return;
- if(b.dataset.ini){peli=b.dataset.ini==='peli';if(hayVoz&&!tocadaVoz)voz=true;pulsa('#bVoz',voz);musica();return paso(0)}
- if('otra' in b.dataset)return portada();
- if('si' in b.dataset&&!b.disabled)return avanza();
- if(b.dataset.op)return elige(b.dataset.op);
- if(b.dataset.a&&PASOS[i]?.toca===b.dataset.a&&!$('#papel .go')?.disabled)return avanza();
- if(b.dataset.a&&i>=0){nota(300+Math.random()*300,0,.15);clase(b.dataset.a,'rie');setTimeout(()=>clase(b.dataset.a,'rie',false),700)}});
-let tocadaVoz=false;
-$('#bVoz').onclick=()=>{voz=!voz;tocadaVoz=true;pulsa('#bVoz',voz);const t=$('#texto');if(i>=0&&PASOS[i]&&t&&!(PASOS[i].veces&&cuenta))lee(limpio(t.innerHTML),PASOS[i].q,seguira)};
-if(!hayVoz)$('#bVoz').hidden=true;else speechSynthesis.getVoices();
-$('#bSon').onclick=()=>{sonido=!sonido;pulsa('#bSon',sonido);nota(523)};
-addEventListener('pagehide',()=>{if(hayVoz)speechSynthesis.cancel();clearInterval(mus)});
-portada();
+Cuento.monta({titulo:'La morsa que nunca vino',descripcion:'Una playa con rocas y animales',defs,fondo:fondo(),act:ACT,dib:DIB,vuelan:['greta'],
+ col:{quique:'#c23a24',greta:'#1f6f7d',fina:'#4a6a8a',paco:'#6f3fa3',estela:'#a85a00'},nom:{quique:'Quique',greta:'Greta',fina:'Fina',paco:'Paco',estela:'Estela'},tono:{quique:1.25,greta:1.45,fina:1.1,paco:.8,estela:1.6},
+ mel:[523,0,659,784,0,659,587,0,494,0,587,784,0,587,523,0,440,0,523,659,0,523,494,0,392,494,587,0,494,0,392,0],baj:[131,196,98,147,110,165,98,123],
+ pasos:PASOS,
+ portada(){arena(true);gorros=0;pintaGorros();sombrero='fiesta';elegido=false;pon('estela',58,372,.95);pon('greta',352,262,.85);pon('paco',322,398,.95);pon('fina',244,366,.85);pon('quique',152,416,1.15);globo('quique',IDEA.sombrero(),1.05)},
+ fin(){TODOS();pon('greta',352,268,.9);clase(ACT,'baila');$('#cosas').innerHTML='';return ['¿Quién cambió la noticia?','¿Cómo supo Quique la verdad?',...(elegido?['¿Y tú, qué le pusiste a la morsa?']:[])]}});
 })();
 </script>
 </body>

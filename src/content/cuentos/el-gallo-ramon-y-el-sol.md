@@ -7,6 +7,7 @@ fecha: 2026-11-28
 etiquetas: [causa, pruebas, experimentos]
 orden: 2
 ideas: [falacias/causa-falsa]
+animado: el-gallo-ramon-y-el-sol
 ---
 
 En la granja vivía un gallo. Se llamaba Ramón.

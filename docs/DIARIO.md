@@ -2,6 +2,20 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-24 (jueves, 6.ª revisión) · «El gallo Ramón», segundo cuento animado
+
+**Hecho** (Miguel aprueba el formato y la PR #82, publicada)
+- **Cuento animado: «El gallo Ramón y el sol dormilón»** (/cuentos/el-gallo-ramon-y-el-sol/). El niño hace cantar a Ramón y ve salir el sol, dos mañanas seguidas. Luego hace las
+  dos pruebas: cantar en mitad de la noche (antes dice qué cree que pasará) y taparse el pico hasta que amanece. Elige el viaje de Ramón: playa, feria o
+  boda. También se ve solo, como un corto de unos 3 minutos. El cuento escrito sigue debajo.
+- Lector escéptico y pedagógico: cinco cambios obligatorios, hechos. El principal: la prueba de noche se veía igual que las mañanas normales, y así
+  contestar «sí, saldrá» era lo lógico. Ahora las mañanas ya clarean.
+- **Motor común** para los cuentos animados, con el de la morsa pasado a él. Un doble toque ya no se salta escenas (en los dos cuentos).
+
+**Sin comprobar**: la voz y la música, en un móvil de verdad.
+
+**Siguiente**: «Los dos tarros de la rana Rita» en este formato; jugar enteros los demás juegos.
+
 ## 2026-12-24 (jueves, 5.ª revisión) · «El faro de las trampas» y el primer cuento animado
 
 (En la misma propuesta que la 4.ª, la PR #82.)
