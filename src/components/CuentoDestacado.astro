@@ -1,0 +1,26 @@
+---
+// Cuentos con versión animada (campo `animado`), con su dibujo de portada: arriba en /cuentos/ y en /para/peques/ (24-12-2026).
+import { fichasDe } from '../data/contenido';
+const cuentos = (await fichasDe('cuentos')).filter((c) => (c.data as any).animado);
+---
+<ul class="cuentos-animados">
+  {cuentos.map((c) => (
+    <li>
+      <a href={`/cuentos/${c.id}/`}>
+        <span class="dibujo"><img src={`/cuentos-animados/${(c.data as any).animado}/portada.svg`} alt="" width="600" height="432" /><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#a8432a" /><path d="M25 18v28l22-14z" fill="#fff" /></svg></span>
+        <span><strong>{c.data.titulo}</strong> Cuento animado: se toca o se ve solo, como un corto.</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .cuentos-animados { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); }
+  .cuentos-animados a { display: block; background: var(--papel-2); border-radius: 14px; overflow: hidden; color: var(--tinta-suave); text-decoration: none; font-size: 1rem; line-height: 1.45; }
+  .cuentos-animados img { display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; object-position: 50% 22%; }
+  .cuentos-animados a .dibujo { padding: 0; position: relative; }
+  .cuentos-animados .dibujo svg { position: absolute; right: 1rem; bottom: 1rem; width: 3.75rem; }
+  .cuentos-animados span { display: block; padding: 0.7rem 1rem 0.9rem; }
+  .cuentos-animados strong { display: block; font-size: 1.25rem; color: var(--acento-oscuro); }
+  .cuentos-animados a:hover strong { text-decoration: underline; }
+</style>

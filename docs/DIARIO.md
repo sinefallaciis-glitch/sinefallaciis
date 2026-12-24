@@ -2,6 +2,27 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-24 (jueves, 5.ª revisión) · «El faro de las trampas» y el primer cuento animado
+
+(En la misma propuesta que la 4.ª, la PR #82.)
+
+**Hecho** (petición de Miguel del 24-12)
+- **Juego nuevo de Miguel: «El faro de las trampas»** (/juegos/el-faro-de-las-trampas/; desde 9 años; unos 30 min). Cada trampa cazada enlaza a su ficha,
+  y las doce fichas enlazan al juego. Letras servidas desde la propia web (antes, desde Google). Cambios tras la revisión de rigor y lector escéptico: la coartada
+  del alcalde ya se puede comprobar (Carmela oye el portazo a las 21:10); se aclara que no había nadie más en la isla; la primera frase del
+  segundo argumento del alcalde también era una trampa; en el móvil no se veía la explicación al fallar; al volver, el botón grande es «Seguir donde lo dejé».
+  La historia trata de una muerte, sin violencia: decisión de Miguel; la página lo avisa.
+- **Primer cuento animado: «La morsa que nunca vino»** (/cuentos/la-morsa-que-nunca-vino/). Miguel avisa de que los cuentos solo de texto no interesan. El
+  niño lleva la noticia de un animal a otro y ve cómo cambia, le pone el sombrero a la morsa y luego sigue el rastro hasta quien lo dijo primero. También
+  se ve solo, como un corto de unos 3 minutos. Dibujos, animación, música y sonidos propios; voz del dispositivo. El cuento escrito sigue debajo. Lector escéptico y
+  pedagógico: apto con seis cambios obligatorios, hechos. Va arriba en /cuentos/ y /para/peques/, y en la portada.
+- **Regla nueva en CLAUDE.md:** los cuentos nuevos, nunca solo texto.
+- En «Para jugar» de la portada entran los dos nuevos y salen ¿Te la cuelan? y El Trilero (siguen en /juegos/, /practica/ y las páginas por edad).
+
+**Sin comprobar**: la voz y la música, en un móvil de verdad.
+
+**Siguiente**: si gusta el formato, pasar a cuento animado «El gallo Ramón y el sol dormilón».
+
 ## 2026-12-24 (jueves, 4.ª revisión) · Una portada con dibujos y una ciudad de verdad en La Bruma
 
 **Hecho** (petición de Miguel del 24-12: mejorar lo que ya hay y que la web sea más bonita; ninguna pieza nueva)

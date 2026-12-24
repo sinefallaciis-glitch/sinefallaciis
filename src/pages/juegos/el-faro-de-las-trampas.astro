@@ -1,0 +1,65 @@
+---
+// «El faro de las trampas» (/juegos/el-faro-de-las-trampas/, 24-12-2026): caso de detectives creado por Miguel en otra conversación.
+// El juego está en public/juegos/el-faro-de-las-trampas/juego.html (dibujos propios; letras con licencia OFL en /juegos/vendor/fuentes/).
+// Cada trampa enlaza a su ficha (constante FI del juego); si una ficha cambia de nombre, cambiarlo allí y en src/data/faro.ts.
+import Base from '../../layouts/Base.astro';
+import Comentario from '../../components/Comentario.astro';
+import Juego from '../../components/Juego.astro';
+import { trampasFaro as trampas } from '../../data/faro';
+
+---
+
+<Base
+  titulo="El faro de las trampas"
+  material={{ tipo: 'juego', publico: ['mayores', 'jovenes', 'adultos', 'educadores'] }}
+  descripcion="Juego de detectives gratis: un faro aislado, cinco sospechosos y doce falacias que cazar. Interroga, une pistas y descubre al culpable. Desde 9 años."
+>
+  <p class="antetitulo"><a href="/juegos/">Juegos</a> · Desde 9 años, adolescentes y adultos</p>
+  <h1>El faro de las trampas</h1>
+
+  <Juego src="/juegos/el-faro-de-las-trampas/juego.html" titulo="El faro de las trampas" texto="Empezar el caso" imagen="/juegos/el-faro-de-las-trampas/portada.svg" barra />
+
+  <p class="faro-intro">
+    El farero ha muerto al pie de la escalera y la marea ha dejado a cinco sospechosos en la isla. Explora el faro, interroga a todos
+    y une las pistas en el corcho. Te acompaña Porqué, un cormorán que siempre pregunta lo mismo: «¿Y eso cómo lo sabes?».
+  </p>
+  <p class="meta">
+    Unos 30 minutos. Se guarda solo, así que puedes parar y seguir otro día en el mismo dispositivo. Trata de una muerte, sin
+    escenas de violencia: con niños sensibles, mejor jugarlo en compañía.
+  </p>
+
+  <h2>Para hablar después</h2>
+  <ul>
+    <li>¿De quién sospechaste primero? ¿Qué pruebas tenías entonces?</li>
+    <li>¿Quién te cayó mal y decía la verdad?</li>
+    <li>¿Qué trampa del juego has oído esta semana en un anuncio, en clase o en casa?</li>
+  </ul>
+
+  <details class="caja">
+    <summary><strong>Las doce trampas del juego, con su ficha</strong></summary>
+    <ul class="faro-trampas">
+      {trampas.map(([id, nombre]) => <li><a href={`/falacias/${id}/`}>{nombre}</a></li>)}
+    </ul>
+  </details>
+
+  <details class="caja">
+    <summary><strong>Para docentes y familias</strong> (contiene la solución: jugad antes)</summary>
+    <p>El caso separa dos cosas que solemos mezclar: cómo nos cae alguien y si lo que dice se sostiene. La capitana es gruñona y dice la verdad;
+    Nino es encantador y miente. El alcalde razona fatal, pero es inocente: creer que por eso es culpable sería la
+    <a href="/falacias/falacia-de-la-falacia/">falacia de la falacia</a>.</p>
+    <p>También hay frases sin ninguna trampa, para no acabar desconfiando de todo, y una última pregunta poco habitual: ¿qué comprobación
+    podría demostrar que nos equivocamos? Es la mejor defensa contra el <a href="/sesgos/sesgo-de-confirmacion/">sesgo de confirmación</a>.</p>
+    <p><strong>En clase:</strong> proyectad el juego y votad cada respuesta. Quien vote algo tiene que decir por qué. Da para dos sesiones:
+    los interrogatorios en la primera; el corcho y el final, en la segunda.</p>
+  </details>
+
+  <p class="meta">¿Quieres más? Resuelve <a href="/juegos/el-poto-mustio/">El caso del poto mustio</a> o practica con <a href="/practica/">¿Qué falacia es?</a>.</p>
+
+  <Comentario titulo="El faro de las trampas" pagina="/juegos/el-faro-de-las-trampas/" />
+</Base>
+
+<style>
+  .faro-intro { max-width: var(--ancho-texto); }
+  .faro-trampas { columns: 2 12rem; }
+  details.caja summary { cursor: pointer; }
+</style>

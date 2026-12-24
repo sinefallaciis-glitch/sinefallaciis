@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { secciones, paginasPublico, urlPublico, type PublicoId } from '../../data/secciones';
 import { fichasDe, ideasDeCuento } from '../../data/contenido';
 import RetoRapido from '../../components/RetoRapido.astro';
+import CuentoDestacado from '../../components/CuentoDestacado.astro';
 import { casosPractica } from '../../data/practica';
 import { casosSesgos, todosCasosSesgos } from '../../data/practica-sesgos';
 
@@ -41,6 +42,7 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
   <h1>{pagina.titulo}</h1>
   <p class="lema" style="color: var(--tinta-suave); font-size: 1.2rem; max-width: 40rem;">{pagina.intro}</p>
   <p class="meta">{total} fichas. ¿No sabes por cuál empezar? Mira la ruta en <a href="/empieza/">Empieza aquí</a>.</p>
+  {id === 'ninos' && <CuentoDestacado />}
   {id === 'ninos' && (
     <p class="ver-todo">Para jugar: <a href="/juegos/el-misterio-de-las-galletas/">El misterio de las galletas</a>. Busca pistas y descubre quién ha cogido la galleta. También con voz, para quien aún no lee.</p>
   )}
@@ -67,7 +69,7 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
     </section>
   )}
   {(['mayores', 'jovenes'] as PublicoId[]).includes(id) && (
-    <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos cortos para ponerte a prueba</a> y <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos</a>. Para jugar: <a href="/juegos/la-bruma/">La Bruma</a>, una ciudad en 3D{id !== 'jovenes' && <>; <a href="/juegos/el-poto-mustio/">El caso del poto mustio</a>, de detectives, y <a href="/recursos/sala-de-escape-el-armario-de-la-musica/">la sala de escape</a></>}.</p>
+    <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos cortos para ponerte a prueba</a> y <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos</a>. Para jugar: <a href="/juegos/la-bruma/">La Bruma</a>, una ciudad en 3D{id !== 'jovenes' && <>; <a href="/juegos/el-poto-mustio/">El caso del poto mustio</a>, de detectives; <a href="/juegos/el-faro-de-las-trampas/">El faro de las trampas</a>, un misterio, y <a href="/recursos/sala-de-escape-el-armario-de-la-musica/">la sala de escape</a></>}.</p>
   )}
   {(['jovenes', 'adultos'] as PublicoId[]).includes(id) && (
     <p class="ver-todo"><strong>Nuevo:</strong> <a href="/practica/te-la-cuelan/">¿Te la cuelan?</a> Anuncios, comentarios y mensajes inventados: toca el trozo donde se esconde la trampa (tres tandas). Para jugar: <a href="/juegos/el-trilero/">El Trilero</a>, ocho pruebas con truco y una revancha{id !== 'adultos' && <>; y <a href="/juegos/ya-que-estamos/">Ya que estamos…</a>, un corto a medias y un fin de semana para decidir</>}.</p>

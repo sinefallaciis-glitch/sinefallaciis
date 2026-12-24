@@ -3,7 +3,10 @@
 // Un juego nuevo: añadir aquí su dibujo (SVG propio, sin id para que no se repitan) con el nombre de su carpeta.
 interface Props { juego: string; mini?: boolean }
 const { juego, mini = false } = Astro.props;
+// Los de línea aparte (img) están en public/, junto a su juego o cuento.
 const dibujos: Record<string, string> = {
+  'el-faro-de-las-trampas': `<img src="/juegos/el-faro-de-las-trampas/portada.svg" alt="" width="870" height="290" />`,
+  'la-morsa-que-nunca-vino': `<img src="/cuentos-animados/la-morsa-que-nunca-vino/portada.svg" alt="" width="600" height="432" />`,
   'ya-que-estamos': `<svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
   <rect width="600" height="200" fill="#232b45" />
   <rect x="40" y="26" width="250" height="138" rx="8" fill="#a9d3ee" />
@@ -91,7 +94,7 @@ if (!dibujos[juego]) throw new Error(`Falta la portada del juego «${juego}» en
 
 <style>
   .portada-juego { margin: 1rem 0; }
-  .portada-juego :global(svg) { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .portada-juego :global(svg), .portada-juego :global(img) { object-fit: cover; object-position: 50% 22%; display: block; width: 100%; height: auto; border-radius: 12px; }
   .portada-juego.mini { margin: 0 0 0.75rem; }
-  .portada-juego.mini :global(svg) { aspect-ratio: 3 / 1; border-radius: 8px; }
+  .portada-juego.mini :global(svg), .portada-juego.mini :global(img) { aspect-ratio: 3 / 1; border-radius: 8px; }
 </style>

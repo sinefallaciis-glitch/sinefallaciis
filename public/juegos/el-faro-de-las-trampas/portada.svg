@@ -1,0 +1,16 @@
+<svg viewBox="-250 128 870 300" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg" width="870" height="300">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17474c"/><stop offset=".6" stop-color="#4b8f86"/></linearGradient><linearGradient id="bm" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffe9a3" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></linearGradient><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3338" stop-opacity="0"/><stop offset=".45" stop-color="#0f3338" stop-opacity=".94"/><stop offset="1" stop-color="#0f3338"/></linearGradient></defs>
+<rect x="-2000" width="4000" height="760" fill="url(#sk)"/>
+<path d="M88 78a27 27 0 1019 37 30 30 0 01-19-37z" fill="#f4f1d2"/>
+<path d="M-600 150q90-34 170 0 80-40 190 0 60-26 130 0 80-44 180 4 90-34 170 0 70-30 140 0 100-40 200 0 120-40 420 0v40H-600z" fill="#2c6865"/>
+<g><path d="M285 170L-420 40v250L285 187z" fill="url(#bm)"/></g>
+<path d="M-600 392q80-16 160 0t160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0 160 0V760H-600z" fill="#25716e"/>
+<path d="M-2000 392h1400v40h-1400zM1000 392h1000v40H1000z" fill="#25716e"/><path d="M165 430c20-46 60-62 118-64 62 0 96 24 116 70z" fill="#46264f"/><path d="M290 366c56 2 88 26 109 70h-70c-4-30-18-54-39-70z" fill="#321a3a"/>
+<path d="M258 206h54l14 164h-82z" fill="#f1f7ef"/><path d="M255 240h60l3 34h-66zM249 308h72l4 34h-79z" fill="#e4483c"/><path d="M294 206h18l14 164h-22z" fill="#12282b" opacity=".22"/>
+<path d="M250 200h70v9h-70z" fill="#12282b"/><rect x="262" y="164" width="46" height="37" fill="#ffd766"/><path d="M273 164v37M285 164v37M297 164v37" stroke="#12282b" stroke-width="2.5"/><path d="M256 165q29-34 58 0z" fill="#e4483c"/><circle cx="285" cy="144" r="4" fill="#12282b"/>
+<path d="M279 370v-22a7 7 0 0114 0v22z" fill="#46264f"/><rect x="281" y="284" width="9" height="13" rx="4" fill="#46264f"/>
+<path d="M196 372h52v38h-52z" fill="#dce9dd"/><path d="M190 374l32-22 32 22z" fill="#9c261d"/><rect x="204" y="384" width="12" height="13" fill="#ffd766"/><rect x="226" y="384" width="12" height="13" fill="#ffd766"/>
+<path d="M-600 424q60-18 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V760H-600z" fill="#1a5659"/>
+<g><path d="M60 432l44 0-7 15H70z" fill="#321a3a"/><path d="M83 431v-22l15 18z" fill="#f1f7ef"/></g>
+
+</svg>

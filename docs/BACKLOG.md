@@ -54,7 +54,10 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   lotería de Navidad ya había pasado). No volver a proponer nada de lotería. Las piezas ligadas a una fecha, proponerlas con semanas de antelación.
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales (hay 26; «Conclusión irrelevante» hecha el 15-12): afirmar el consecuente si se quiere aparte, pista falsa (*red herring*) aparte de la conclusión irrelevante. /falacias/ cabe en 10 pantallas con ~4 más. **La chuleta de falacias impresa ya tiene 26, su máximo en 1 hoja**: antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.
-- Cuentos: como mucho uno por semana (regla del 05-12). El de la semana del 21-12 ya está (sesgo de grupo, «El canguro Simón»). Siguiente, desde el 28-12. Otras ideas sin cuento con sentido para peques: sesgo retrospectivo «¡ya lo sabía!»; efecto halo se parece mucho a «El ruiseñor Tino»). Al escribirlo, rellenar su campo `ideas`.
+- **Cuentos animados** (Miguel, 24-12: los cuentos solo de texto no interesan ni a peques ni a padres). Hecho el primero, «La morsa que nunca vino» (se toca o se ve
+  solo). Si le gusta, pasar a este formato, de uno en uno: «El gallo Ramón» (hacer que el sol salga sin que cante), «Los dos tarros» (contar nueces tocándolas) y «La
+  encuesta del brócoli» (piedras en las cestas). Escuchar la voz en un móvil de verdad; valorar grabar voces propias. No escribir cuentos nuevos solo de texto.
+- **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
 
 ## P2
 - **Glosario en 16,7 de 20 pantallas** (23-12, «Más en» dentro del desplegable): sitio para ~8 términos (ensayo controlado,
