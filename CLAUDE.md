@@ -28,14 +28,14 @@ Lee antes de trabajar: `docs/ESTRATEGIA.md` (qué y para quién), `docs/KPIS.md`
    revisiones; si no tiene razón, no se toca nada. Y en el informe a Miguel siempre va un apartado **«Lo que
    escriben los lectores»** con cada comentario recibido (resumido o citado), qué se ha decidido (aceptado,
    aceptado en parte o descartado) y por qué (decisión de Miguel del 13-12-2026).
-3. **Elegir** (meta mínima por revisión, decisión de Miguel del 29-11-2026): **una pieza nueva completa** (una ficha,
-   o un juego, reto o actividad) **+ una mejora de la web** (navegación, accesibilidad, SEO, herramientas…) **+ un
-   arreglo pequeño** (pulir una ficha, un enlace, un dato).
+3. **Elegir con criterio, sin cupo** (decisión de Miguel del 24-12-2026; sustituye a la meta mínima del 29-11): en cada
+   revisión, lo que más ayude a tener una web atractiva, bonita y que despierte interés por el pensamiento crítico.
+   **No hace falta una pieza nueva ni un juego nuevo cada vez.** Los juegos son una estrategia más, como cualquier otra.
+   Mejorar y depurar lo que ya existe suele valer más que añadir algo mediocre.
    **La pregunta que decide es la misión, no el KPI** (decisión de Miguel del 13-12-2026): ¿qué haría que más gente,
    de cualquier edad, se interese por pensar críticamente y lo practique? Los KPIs son avisos para no dejar huecos;
    si uno empuja a hacer cosas sin sentido («un cuento por cumplir»), el KPI está mal: se propone cambiarlo en la PR.
-   Se valora sobre todo lo original y lo que engancha (juegos, retos, material de clase), y cada semana al menos
-   una pieza debe ser algo más que una ficha de texto. Revisa los KPIs cada domingo con esa pregunta.
+   Se valora sobre todo lo original y lo que engancha. Revisa los KPIs cada domingo con esa pregunta.
    **Videojuegos** (petición de Miguel del 23-12-2026): dedica tiempo a mejorar los de /juegos/ y hacerlos más
    atractivos. Las próximas historias con opciones (como «El poto mustio»), mejor en formato videojuego que solo texto.
    **Equilibrio** (05-12-2026): los objetivos del trimestre están en `docs/KPIS.md` (OKR). Como mucho **un cuento
