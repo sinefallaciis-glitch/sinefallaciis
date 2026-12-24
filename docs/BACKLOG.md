@@ -27,7 +27,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
     en la ficha `<form class="candado" data-candado="1234" hidden>` y `<details class="armario">`; `Candado.astro` se carga
     solo. Siguiente: si se usa, una para adolescentes (capturas y mensajes) y abrir el DOI de Wason (1968) para confirmarlo.
   - **Mejorar los videojuegos y hacerlos más atractivos** (petición de Miguel, 23-12): PRIORIDAD. La Bruma: niveles, sonido, racha,
-    repaso y cuatro frases por falacia hechos el 23-12; siguiente, barrios distintos. **El Trilero**: urraca, cubiletes que se mueven,
+    repaso y cuatro frases por falacia hechos el 23-12; cuatro barrios hechos el 24-12 (función `obra` y `BARRIOS` de `juego.html`); probar en un móvil de verdad. **El Trilero**: urraca, cubiletes que se mueven,
     sonido y «La revancha» hechos el 23-12 (4.ª revisión). Siguiente: más tratos (constante `T` de `juego.html`, hoy 11 con trampa y 6
     limpios; faltan verdad ilusoria, efecto halo, equívoco…). Todo trato lleva dos opciones «Hay trampa:» y una «Juega limpio:».
     Si se añade una falacia a La Bruma, revisar `PARECIDAS` (parejas que no pueden salir juntas como opciones).
@@ -35,7 +35,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
     (adolescentes, coste hundido; fines de semana en `MUNDOS`, textos en `CHAT`, `MIRAR` y `FINALES`). Si gustan, la siguiente para peques o sobre
     disponibilidad. Si cambia un dato del libro-juego, cambiarlo también en el videojuego.
   - «El último trozo de tarta» (juegos de sobremesa): **descartado por Miguel el 23-12**. No volver a proponerlo.
-  - **Bloque «Para jugar» en la portada** (23-12; 8,6 de 10 pantallas): cambiar sus cuatro enlaces de vez en cuando
+  - **Bloque «Para jugar» en la portada** (23-12, con dibujos desde el 24-12; portada en 8,7 de 10 pantallas): cambiar sus seis enlaces de vez en cuando
     (constante `paraJugar` en `src/pages/index.astro`) y, cuando haya visitas, ver cuáles se abren.
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
   `npm run kpis`): **32/32 desde el 21-12** (peques completo con «El canguro Simón y los pañuelos de colores»).
@@ -44,7 +44,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   y grupos de docentes, en enero). Depende de Miguel. 🔒 Search Console.
 - «¿Cambias de idea?» (casos para votar en clase): **descartado por Miguel el 24-12**. No volver a proponerlo.
 - **Pulir los juegos que ya hay antes de hacer otro** (Miguel, 24-12): jugar cada uno entero, en móvil y ordenador, y anotar qué aburre, qué no
-  se entiende y qué queda feo. Mejorar uno a fondo cada vez. También cuenta que la web sea bonita: portada, listados y fichas.
+  se entiende y qué queda feo. Mejorar uno a fondo cada vez. También cuenta que la web sea bonita:
+  portada hecha el 24-12 (`EscenaPortada.astro`, `DibujoPublico.astro`); siguiente, un dibujo por ficha en los listados o en la cabecera de los cuentos. De los
+  juegos, falta jugar enteros los otros cuatro. La urraca se confunde con un pingüino: si se retoca, hacerlo también en El Trilero.
 - **Ficha sobre la tasa base** (falsas alarmas: un detector que acierta 9 de cada 10 y aun así casi todo lo que marca es falsa alarma). Ninguna
   ficha lo explica.
 - **Ficha o apartado sobre la regresión a la media** (la bronca que «funciona» tras un mal partido): «Causa falsa» no la nombra.
