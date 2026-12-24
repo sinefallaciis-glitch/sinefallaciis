@@ -229,7 +229,7 @@ export const casosPractica: CasoPractica[] = [
     id: 'el-equipo-de-estrellas',
     caso:
       'Para el torneo de fútbol del barrio, Rubén quiere juntar en su equipo al máximo goleador de cada clase. ' +
-      '«Si cada uno es el que más mete en su clase, seremos el mejor equipo del torneo, seguro», dice. Ninguno de ellos ha jugado nunca de portero ni de defensa.',
+      '«Si cada uno es el que más goles mete en su clase, seremos el mejor equipo del torneo, seguro», dice. Ninguno de ellos ha jugado nunca de portero ni de defensa.',
     opciones: ['falacia-de-composicion', 'generalizacion-apresurada', 'apelacion-a-la-autoridad'],
     correcta: 'falacia-de-composicion',
     explicacion:

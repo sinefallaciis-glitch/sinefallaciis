@@ -3,15 +3,19 @@ import Base from '../layouts/Base.astro';
 import { secciones, getSeccion, paginasPublico, urlPublico, type PublicoId } from '../data/secciones';
 import { fichasDe, ultimasFichas } from '../data/contenido';
 import RetoRapido from '../components/RetoRapido.astro';
+import EscenaPortada from '../components/EscenaPortada.astro';
+import DibujoPublico from '../components/DibujoPublico.astro';
+import PortadaJuego from '../components/PortadaJuego.astro';
 
 const recuentos = Object.fromEntries(
   await Promise.all(secciones.map(async (s) => [s.id, (await fichasDe(s.id)).length]))
 );
-const ultimas = await ultimasFichas(6);
+const ultimas = await ultimasFichas(3);
 
 // Bloque «Por edad»: una puerta a cada página /para/
 const todasFichas = (await Promise.all(secciones.map((s) => fichasDe(s.id)))).flat();
 const porEdad = (Object.keys(paginasPublico) as PublicoId[]).map((p) => ({
+  id: p,
   url: urlPublico(p),
   titulo: paginasPublico[p].titulo,
   intro: paginasPublico[p].intro,
@@ -20,9 +24,10 @@ const porEdad = (Object.keys(paginasPublico) as PublicoId[]).map((p) => ({
 
 // Bloque «Para jugar» (23-12-2026): los formatos más allá de la ficha de texto, que antes no se veían desde la portada.
 const paraJugar = [
+  { url: '/cuentos/la-morsa-que-nunca-vino/', titulo: 'La morsa que nunca vino', texto: 'Un cuento animado para tocar: lleva la noticia de un animal a otro y mira cómo crece. De 4 a 8 años.' },
+  { url: '/juegos/el-faro-de-las-trampas/', titulo: 'El faro de las trampas', texto: 'Un caso con cinco sospechosos y doce trampas que cazar. Desde 9 años y para toda la familia.' },
   { url: '/juegos/el-misterio-de-las-galletas/', titulo: 'El misterio de las galletas', texto: 'Un detective, unas pistas y una pregunta: ¿y cómo lo sabes? De 4 a 8 años.' },
-  { url: '/practica/te-la-cuelan/', titulo: '¿Te la cuelan?', texto: 'Mensajes y anuncios inventados: toca el trozo donde está la trampa.' },
-  { url: '/juegos/la-bruma/', titulo: 'La Bruma', texto: 'Una ciudad en 3D en la que cada vecino comete una falacia.' },
+  { url: '/juegos/la-bruma/', titulo: 'La Bruma', texto: 'Una ciudad en 3D y una bruma que hace razonar mal. ¿Qué falacia comete cada vecino? Desde 9 años.' },
   { url: '/juegos/el-poto-mustio/', titulo: 'El caso del poto mustio', texto: 'Un videojuego de detectives: cinco recreos para descubrir qué le pasa a la planta de clase. Desde 9 años.' },
   { url: '/juegos/ya-que-estamos/', titulo: 'Ya que estamos…', texto: 'Un corto a medias, un fin de semana y un grupo que no se pone de acuerdo. Para adolescentes y adultos.' },
 ];
@@ -30,48 +35,62 @@ const paraJugar = [
 
 <Base>
   <section class="portada">
-    <p class="antetitulo">Sine fallaciis · «sin falacias»</p>
-    <h1>Herramientas para pensar mejor</h1>
-    <p class="lema">
-      Falacias, sesgos, historias reales, libros y cuentos para aprender a distinguir un buen argumento
-      de uno que solo lo parece.
-    </p>
-    <p class="portada-botones">
-      <a class="boton" href="/empieza/">Empieza aquí: elige tu edad</a>
-      <a class="boton boton-juegos" href="/juegos/">Ir a los juegos</a>
-    </p>
-    <form class="busqueda-rapida" action="/buscar/" method="get" role="search">
-      <label for="q-portada">Busca un tema</label>
-      <input id="q-portada" name="q" type="search" placeholder="Por ejemplo: anuncios, mayoría…" />
-      <button type="submit">Buscar</button>
-    </form>
+    <div class="portada-titulo">
+      <p class="antetitulo">Sine fallaciis · «sin falacias»</p>
+      <h1>Herramientas para pensar mejor</h1>
+    </div>
+    <div class="portada-dibujo"><EscenaPortada /></div>
+    <div class="portada-resto">
+      <p class="lema">
+        Juegos, cuentos, historias reales y fichas para aprender a distinguir un buen argumento de uno que solo lo parece.
+      </p>
+      <p class="portada-botones">
+        <a class="boton" href="/empieza/">Empieza aquí: elige tu edad</a>
+        <a class="boton boton-juegos" href="/juegos/">Ir a los juegos</a>
+      </p>
+    </div>
   </section>
+
+  <RetoRapido />
 
   <h2>Por edad</h2>
   <ul class="rejilla">
     {porEdad.map((e) => (
       <li>
-        <a class="tarjeta" href={e.url}>
-          <h3>{e.titulo}</h3>
-          <p>{e.intro}</p>
-          <p class="meta">{e.total} {e.total === 1 ? 'ficha' : 'fichas'}</p>
+        <a class="tarjeta tarjeta-edad" href={e.url}>
+          <DibujoPublico publico={e.id} />
+          <div>
+            <h3>{e.titulo}</h3>
+            <p>{e.intro}</p>
+          </div>
         </a>
       </li>
     ))}
   </ul>
 
-  <RetoRapido />
-
   <section class="para-jugar" aria-labelledby="para-jugar">
     <h2 id="para-jugar">Para jugar</h2>
     <ul>
-      {paraJugar.map((j) => <li><a href={j.url}>{j.titulo}</a> {j.texto}</li>)}
+      {paraJugar.map((j) => (
+        <li>
+          <a href={j.url}>
+            <PortadaJuego juego={j.url.split('/').filter(Boolean).pop()!} mini />
+            <h3>{j.titulo}</h3>
+            <p>{j.texto}</p>
+          </a>
+        </li>
+      ))}
     </ul>
     <p class="meta"><a href="/juegos/">Todos los juegos</a></p>
   </section>
 
   <h2>Secciones</h2>
-  <ul class="rejilla">
+  <form class="busqueda-rapida" action="/buscar/" method="get" role="search">
+    <label for="q-portada">Busca un tema</label>
+    <input id="q-portada" name="q" type="search" placeholder="Por ejemplo: anuncios, mayoría…" />
+    <button type="submit">Buscar</button>
+  </form>
+  <ul class="rejilla secciones">
     {secciones.map((s) => (
       <li>
         <a class="tarjeta" href={`/${s.id}/`}>
@@ -84,7 +103,7 @@ const paraJugar = [
   </ul>
 
   <h2>Lo último</h2>
-  <ul class="rejilla">
+  <ul class="rejilla ultimas">
     {ultimas.map((f) => (
       <li>
         <a class="tarjeta" href={`/${f.collection}/${f.id}/`}>
@@ -101,10 +120,32 @@ const paraJugar = [
   .portada-botones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
   .boton-juegos { background: transparent; color: var(--acento); box-shadow: inset 0 0 0 2px var(--acento); }
   .boton-juegos:hover { background: var(--acento); color: #fff; }
+  .portada { max-width: none; padding: 1rem 0 0.5rem; display: grid; gap: 0.75rem 2.5rem; }
+  .portada .lema { margin-bottom: 1.25rem; }
+  .portada-dibujo { max-width: 30rem; }
+  @media (min-width: 56rem) {
+    .portada { grid-template: 'titulo dibujo' 1fr 'resto dibujo' 1fr / 1fr 1fr; }
+    .portada-titulo { grid-area: titulo; align-self: end; }
+    .portada-dibujo { grid-area: dibujo; }
+    .portada-resto { grid-area: resto; }
+  }
+  .ultimas .meta { margin: 0 0 0.3rem; }
+  .tarjeta-edad { display: flex; gap: 1rem; align-items: flex-start; }
   .para-jugar { margin-top: 2rem; }
-  .para-jugar ul { list-style: none; padding: 0; margin: 0.75rem 0; display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
-  .para-jugar li { margin: 0; padding: 0.6rem 0.9rem; border-left: 4px solid var(--acento); background: var(--papel-2); border-radius: 0 8px 8px 0; }
-  .para-jugar li a { display: block; font-family: var(--sans); font-weight: 700; padding: 0.2rem 0; }
+  .para-jugar ul { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  .para-jugar li { margin: 0; }
+  .para-jugar li > a { display: block; height: 100%; padding: 0.7rem 0.7rem 1rem; background: var(--papel-2); border-radius: 12px; color: var(--tinta); text-decoration: none; transition: transform 0.15s; }
+  .para-jugar li > a:hover { transform: translateY(-2px); }
+  .para-jugar li > a:hover h3, .para-jugar li > a:focus-visible h3 { text-decoration: underline; }
+  .para-jugar h3 { margin: 0 0.3rem 0.2rem; font-size: 1.2rem; color: var(--acento-oscuro); }
+  .para-jugar li p { margin: 0 0.3rem; font-size: 1rem; line-height: 1.5; color: var(--tinta-suave); }
+  @media (max-width: 40rem) {
+    .rejilla { gap: 0.75rem; }
+    .tarjeta-edad { padding: 0.9rem; }
+    .secciones { grid-template-columns: 1fr 1fr; }
+    .secciones .tarjeta { padding: 0.8rem 0.9rem; }
+    .secciones .tarjeta p { font-size: 0.95rem; line-height: 1.4; }
+  }
   .busqueda-rapida { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; font-family: var(--sans); }
   .busqueda-rapida label { width: 100%; font-size: 0.95rem; color: var(--tinta-suave); }
   .busqueda-rapida input {

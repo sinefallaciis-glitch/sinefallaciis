@@ -2,19 +2,26 @@
 // Botón «Jugar» de los juegos de /juegos/ (20-12-2026).
 // El juego es una página aparte (public/juegos/<juego>/juego.html) que solo se descarga al pulsar el botón, para
 // que la ficha del juego cargue rápido. Con JavaScript se abre a pantalla completa encima de la página, con un
-// botón para salir (con `barra`, el botón va en una franja propia y no tapa el juego); sin JavaScript, el enlace abre el juego como página normal.
-interface Props { src: string; titulo: string; texto?: string; barra?: boolean }
-const { src, titulo, texto = 'Jugar', barra = false } = Astro.props;
+// botón para salir (con `imagen`, el dibujo de portada también se puede tocar; con `barra`, el botón va en una franja propia y no tapa el juego); sin JavaScript, el enlace abre el juego como página normal.
+interface Props { src: string; titulo: string; texto?: string; barra?: boolean; imagen?: string; salir?: string }
+const { src, titulo, texto = 'Jugar', barra = false, imagen, salir = 'Salir del juego' } = Astro.props;
 ---
 <p class="juego-arranque">
-  <a class="boton juego-boton" href={src} data-juego={src} data-titulo={titulo}>{texto}</a>
+  <a class:list={['juego-enlace', { 'con-imagen': imagen }]} href={src} data-juego={src} data-titulo={titulo}>
+    {imagen && <img src={imagen} alt="" />}
+    <span class="boton juego-boton">{texto}</span>
+  </a>
 </p>
 <div class:list={['juego-capa', { 'con-barra': barra }]} data-juego-capa role="dialog" aria-modal="true" aria-label={titulo} hidden>
-  <button type="button" class="juego-salir" data-juego-salir>Salir del juego</button>
+  <button type="button" class="juego-salir" data-juego-salir>{salir}</button>
 </div>
 
 <style>
   .juego-arranque { margin: 1.5rem 0; }
+  .juego-enlace { display: inline-block; text-decoration: none; border-radius: 14px; }
+  .juego-enlace:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  .con-imagen { display: block; max-width: 40rem; text-align: center; }
+  .con-imagen img { display: block; width: 100%; height: auto; border-radius: 14px; margin-bottom: 1rem; }
   .juego-boton { font-size: 1.2rem; padding: 0.8rem 2rem; }
   .juego-capa { position: fixed; inset: 0; z-index: 1000; background: #120c22; }
   .juego-capa[hidden] { display: none; }

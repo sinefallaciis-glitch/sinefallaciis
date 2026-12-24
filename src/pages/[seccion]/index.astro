@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import { secciones, getSeccion, publicos, paginasPublico } from '../../data/secciones';
 import type { PublicoId } from '../../data/secciones';
 import { fichasDe, ideasDeCuento } from '../../data/contenido';
+import CuentoDestacado from '../../components/CuentoDestacado.astro';
 import { casosPractica } from '../../data/practica';
 import { casosSesgos, todosCasosSesgos } from '../../data/practica-sesgos';
 
@@ -72,6 +73,8 @@ const paraTodas = fichas.length > 1 && !filtraAlgo
   {seccion.id === 'recursos' && fichas.length > 0 && (
     <p class="ver-todo">Para imprimir: la <a href="/falacias/chuleta/">chuleta de falacias</a>, la <a href="/sesgos/chuleta/">de sesgos</a> (una hoja cada una), las barajas para recortar <a href="/recursos/baraja-de-falacias/">de falacias</a> y <a href="/recursos/baraja-de-sesgos/">de sesgos</a> y <a href="/recursos/hoja-de-los-palitos/">la hoja de los palitos</a>, para hacer con peques el experimento con el dado del cuento de la marmota Bárbara.</p>
   )}
+
+  {seccion.id === 'cuentos' && <CuentoDestacado />}
 
   {indiceIdeas.length > 0 && (
     <details class="indice-ideas">

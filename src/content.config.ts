@@ -45,6 +45,8 @@ export const collections = {
     // Falacias o sesgos que trabaja el cuento, como "seccion/ficha" (p. ej. "falacias/tu-quoque").
     // Se muestran en los listados de cuentos y, al revés, en la ficha de esa falacia o sesgo
     // («Para contárselo a los peques»). Si alguna no existe, la compilación falla.
+    // Versión animada para tocar o ver como un corto: carpeta de public/cuentos-animados/ (con cuento.html y portada.svg).
+    animado: z.string().optional(),
     ideas: z.array(z.string().regex(/^(falacias|sesgos)\/[a-z0-9-]+$/)).default([]),
   }),
   recursos: coleccion('recursos', {

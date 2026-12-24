@@ -2,6 +2,51 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-24 (jueves, 5.ª revisión) · «El faro de las trampas» y el primer cuento animado
+
+(En la misma propuesta que la 4.ª, la PR #82.)
+
+**Hecho** (petición de Miguel del 24-12)
+- **Juego nuevo de Miguel: «El faro de las trampas»** (/juegos/el-faro-de-las-trampas/; desde 9 años; unos 30 min). Cada trampa cazada enlaza a su ficha,
+  y las doce fichas enlazan al juego. Letras servidas desde la propia web (antes, desde Google). Cambios tras la revisión de rigor y lector escéptico: la coartada
+  del alcalde ya se puede comprobar (Carmela oye el portazo a las 21:10); se aclara que no había nadie más en la isla; la primera frase del
+  segundo argumento del alcalde también era una trampa; en el móvil no se veía la explicación al fallar; al volver, el botón grande es «Seguir donde lo dejé».
+  La historia trata de una muerte, sin violencia: decisión de Miguel; la página lo avisa.
+- **Primer cuento animado: «La morsa que nunca vino»** (/cuentos/la-morsa-que-nunca-vino/). Miguel avisa de que los cuentos solo de texto no interesan. El
+  niño lleva la noticia de un animal a otro y ve cómo cambia, le pone el sombrero a la morsa y luego sigue el rastro hasta quien lo dijo primero. También
+  se ve solo, como un corto de unos 3 minutos. Dibujos, animación, música y sonidos propios; voz del dispositivo. El cuento escrito sigue debajo. Lector escéptico y
+  pedagógico: apto con seis cambios obligatorios, hechos. Va arriba en /cuentos/ y /para/peques/, y en la portada.
+- **Regla nueva en CLAUDE.md:** los cuentos nuevos, nunca solo texto.
+- En «Para jugar» de la portada entran los dos nuevos y salen ¿Te la cuelan? y El Trilero (siguen en /juegos/, /practica/ y las páginas por edad).
+
+**Sin comprobar**: la voz y la música, en un móvil de verdad.
+
+**Siguiente**: si gusta el formato, pasar a cuento animado «El gallo Ramón y el sol dormilón».
+
+## 2026-12-24 (jueves, 4.ª revisión) · Una portada con dibujos y una ciudad de verdad en La Bruma
+
+**Hecho** (petición de Miguel del 24-12: mejorar lo que ya hay y que la web sea más bonita; ninguna pieza nueva)
+- **Portada rediseñada.** Era todo texto. Ahora abre con una viñeta propia: la urraca vende una planta mustia («lo dice todo el mundo») y el
+  erizo pregunta «¿Y cómo lo sabes?». Justo debajo, el reto rápido. Dibujos en las tarjetas por edad y en los juegos (entra El Trilero);
+  secciones en dos columnas en el móvil; «Lo último» pasa de seis fichas a tres; el buscador baja a «Secciones».
+- **«Un reto rápido» se juega tocando** (portada, 9-12, adolescentes y adultos): antes era una lista que no se podía pulsar. Sin JavaScript sigue
+  funcionando con «Ver la solución».
+- **La Bruma, con ciudad nueva.** Era un suelo casi vacío. Ahora hay cuatro barrios (Las Huertas, Las Torres, El Puerto y El Mercado), aceras, pasos
+  de peatones, tiendas, puestos, coches, barcos y vecinos distintos. Los edificios que tapan al jugador se transparentan, la linterna ilumina
+  el suelo y, si el dispositivo va lento, el juego quita sombras solo. Las frases y las reglas no cambian.
+- **Arreglos pequeños:** «el que más goles mete»; en el caso de Álvaro (sesgos) se explica también por qué no es disponibilidad.
+- Lector escéptico y pedagógico (sin haber visto el trabajo): apto con un cambio obligatorio (el suelo cambiaba de color en las esquinas),
+  corregido, y nueve sugerencias, ocho aplicadas. QA: una partida automática ganada en cada nivel, cinco anchos de pantalla, sin JavaScript y teclado.
+  No se ha probado en un móvil real.
+- Vistos los cinco juegos (pantalla inicial; entera solo La Bruma): los otros cuatro tienen mejor aspecto. Sin *issues* de lectores. PR #54 sin tocar.
+  No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**KPIs antes → después**
+- Portada 8,9 → 8,7 de 10 pantallas · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100 en portada, 9-12 y adultos; La Bruma 100/100/96/100
+  (el 96, el antirrobots). Fichas 77 y juegos 5 (sin cambios). Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: jugar enteros los otros cuatro juegos y pulir el que más lo necesite; dibujos en los listados; cuento de la semana desde el 28-12.
+
 ## 2026-12-24 (jueves, 3.ª revisión) · La página de docentes, ordenada por tiempo
 
 **Hecho**

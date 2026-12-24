@@ -4,6 +4,8 @@ import { publicacionesTeLaCuelan, urlPublicacion } from '../../data/te-la-cuelan
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Comentario from '../../components/Comentario.astro';
+import { trampasFaro } from '../../data/faro';
+import Juego from '../../components/Juego.astro';
 import Candado from '../../components/Candado.astro';
 import { secciones, getSeccion, publicos, urlPublico } from '../../data/secciones';
 import { fichasDe, formatoFecha, relacionadas, ideasDeCuento, cuentosSobre } from '../../data/contenido';
@@ -133,6 +135,12 @@ const datosEstructurados = [
     )}
     {d.epoca && <p class="meta">{d.epoca}</p>}
     <p class="resumen">{d.resumen}</p>
+    {d.animado && (
+      <>
+        <Juego src={`/cuentos-animados/${d.animado}/cuento.html`} titulo={d.titulo} texto="Tocar el cuento" imagen={`/cuentos-animados/${d.animado}/portada.svg`} barra salir="Salir del cuento" />
+        <p class="meta">Con dibujos, música y voz (la del propio móvil u ordenador). Se puede tocar o ver solo, como un corto de unos 3 minutos. Más abajo, el cuento escrito para leerlo en voz alta.</p>
+      </>
+    )}
     <p class="meta lectura">{lectura}</p>
     {d.publico?.length > 0 && !d.edad && (
       <p class="meta">Para: {d.publico.map((p: keyof typeof publicos, i: number) => <>{i > 0 && ' · '}<a href={urlPublico(p)}>{publicos[p]}</a></>)}</p>
@@ -198,6 +206,9 @@ const datosEstructurados = [
             ¿Te ha parecido fácil? <a href={`/practica/sesgos/tanda-2/#caso-${casoSutil.id}`}>Prueba uno más difícil</a>,
             en el que nadie dice la frase que delata el truco.
           </p>
+        )}
+        {f.collection === 'falacias' && trampasFaro.some(([id]) => id === f.id) && (
+          <p>Para jugar: cázala en <a href="/juegos/el-faro-de-las-trampas/">El faro de las trampas</a>, un caso de detectives.</p>
         )}
         {publicacionRedes && (
           <p>

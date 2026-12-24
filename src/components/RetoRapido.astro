@@ -1,6 +1,7 @@
 ---
 // Bloque «Un reto rápido»: uno de los casos del ejercicio /practica/, distinto cada día que se publica la web
-// (se elige por el día del año al compilar). Funciona sin JavaScript: la solución va en un desplegable.
+// (se elige por el día del año al compilar). Las opciones son botones (24-12-2026): se corrige al tocar.
+// Sin JavaScript son una lista, y la solución va en un desplegable. No se guarda nada de quien juega.
 // `desfase` hace que cada página muestre un caso distinto el mismo día (portada 0, /para/9-12/ 3…).
 // `tipo="sesgos"` saca el caso del ejercicio «¿Qué sesgo es?» (/practica/sesgos/) en vez del de falacias.
 import { fichasDe } from '../data/contenido';
@@ -27,27 +28,83 @@ const pregunta = esSesgo ? '¿Qué sesgo es?' : '¿Qué falacia es?';
 const urlPractica = esSesgo ? '/practica/sesgos/' : '/practica/';
 ---
 
-<section class="reto caja" aria-labelledby={idTitulo}>
+<section class="reto caja" aria-labelledby={idTitulo} data-reto data-correcta={reto.correcta}>
   <h2 id={idTitulo}>Un reto rápido</h2>
   <p>{reto.caso}</p>
-  <p><strong>{pregunta}</strong></p>
+  <p class="reto-pregunta"><strong>{pregunta}</strong></p>
   <ul class="reto-opciones">
-    {reto.opciones.map((s) => <li>{nombre.get(s)}</li>)}
+    {reto.opciones.map((s) => <li><span class="reto-opcion" data-opcion={s}>{nombre.get(s)}</span></li>)}
   </ul>
-  <details>
+  <div class="reto-respuesta" aria-live="polite" data-respuesta></div>
+  <details data-solucion>
     <summary>Ver la solución</summary>
-    <p><strong>Respuesta: {nombre.get(reto.correcta)}.</strong> {reto.explicacion}</p>
-    <p><a href={`/${tipo}/${reto.correcta}/`}>Lee la ficha: {nombre.get(reto.correcta)}</a></p>
+    <div data-explicacion>
+      <p><strong>Respuesta: {nombre.get(reto.correcta)}.</strong> {reto.explicacion}</p>
+      <p><a href={`/${tipo}/${reto.correcta}/`}>Lee la ficha: {nombre.get(reto.correcta)}</a></p>
+    </div>
   </details>
   <p class="reto-mas">¿Quieres uno cada día? El <a href="/reto/">Reto del día</a> cambia a medianoche y lleva la cuenta de tus días seguidos. Y si quieres más: <a href={urlPractica}>«{pregunta}», {casos.length} casos{esSesgo ? '' : ` en ${tandasPractica.length} tandas`}</a>.</p>
 </section>
 
-<style>
+<script>
+  for (const reto of document.querySelectorAll<HTMLElement>('[data-reto]')) {
+    const { correcta } = reto.dataset;
+    const caja = reto.querySelector<HTMLElement>('[data-respuesta]')!;
+    const solucion = reto.querySelector<HTMLDetailsElement>('[data-solucion]')!;
+    const botones: HTMLButtonElement[] = [];
+    const responder = (elegido: HTMLButtonElement) => {
+      if (caja.childElementCount) return;
+      const acierto = elegido.dataset.opcion === correcta;
+      for (const b of botones) {
+        b.setAttribute('aria-disabled', 'true');
+        const bien = b.dataset.opcion === correcta;
+        if (!bien && b !== elegido) continue;
+        b.classList.add(bien ? 'es-correcta' : 'es-fallo');
+        const etiqueta = document.createElement('small');
+        etiqueta.textContent = bien ? '✓ Correcta' : '✗ Tu respuesta';
+        b.append(' ', etiqueta);
+      }
+      const titular = document.createElement('p');
+      titular.className = 'reto-titular';
+      titular.textContent = acierto ? '¡Bien visto!' : 'Esta vez no. Fíjate en la explicación:';
+      caja.append(titular, ...reto.querySelector('[data-explicacion]')!.cloneNode(true).childNodes);
+      solucion.hidden = true;
+    };
+    for (const el of reto.querySelectorAll<HTMLElement>('[data-opcion]')) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'reto-opcion';
+      b.dataset.opcion = el.dataset.opcion;
+      b.textContent = el.textContent;
+      b.addEventListener('click', () => responder(b));
+      el.replaceWith(b);
+      botones.push(b);
+    }
+  }
+</script>
+
+<style is:global>
   .reto { margin: 2rem 0; }
   .reto h2 { margin-top: 0; }
-  .reto-opciones { margin: 0.25rem 0 0.75rem; padding-left: 1.25rem; }
+  .reto .reto-pregunta { margin-bottom: 0.4rem; }
+  .reto .reto-opciones { list-style: none; margin: 0.25rem 0 0.75rem; padding: 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .reto .reto-opciones li { margin: 0; }
+  /* La lista sin JavaScript mide lo mismo que los botones: así la página no salta al cargar. */
+  .reto .reto-opcion {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 0.8rem; width: 100%; min-height: 48px;
+    padding: 0.5rem 0.9rem; font: 600 1rem/1.35 var(--sans); text-align: left; color: var(--tinta);
+    background: #fffdf9; border: 2px solid transparent; border-radius: 10px;
+  }
+  .reto button.reto-opcion { cursor: pointer; border-color: #8f8576; }
+  .reto button.reto-opcion:hover:not([aria-disabled='true']) { border-color: var(--acento); }
+  .reto button.reto-opcion:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .reto button.reto-opcion[aria-disabled='true'] { cursor: default; }
+  .reto button.reto-opcion[aria-disabled='true']:not(.es-correcta):not(.es-fallo) { color: var(--tinta-suave); border-color: var(--linea); }
+  .reto .reto-opcion.es-correcta { background: #e3f1e6; border-color: #23683a; color: #17452a; }
+  .reto .reto-opcion.es-fallo { background: #f9e4df; border-color: #a8432a; color: #6e2414; }
+  .reto .reto-titular { font-family: var(--sans); font-weight: 700; }
   .reto details { margin: 0.5rem 0; }
   .reto summary { cursor: pointer; font-weight: 600; font-family: var(--sans); color: var(--acento-oscuro); }
   .reto summary:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
-  .reto-mas { font-family: var(--sans); }
+  .reto .reto-mas { font-family: var(--sans); font-size: 1rem; }
 </style>

@@ -3,7 +3,10 @@
 // Un juego nuevo: añadir aquí su dibujo (SVG propio, sin id para que no se repitan) con el nombre de su carpeta.
 interface Props { juego: string; mini?: boolean }
 const { juego, mini = false } = Astro.props;
+// Los de línea aparte (img) están en public/, junto a su juego o cuento.
 const dibujos: Record<string, string> = {
+  'el-faro-de-las-trampas': `<img src="/juegos/el-faro-de-las-trampas/portada.svg" alt="" width="870" height="290" />`,
+  'la-morsa-que-nunca-vino': `<img src="/cuentos-animados/la-morsa-que-nunca-vino/portada.svg" alt="" width="600" height="432" />`,
   'ya-que-estamos': `<svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
   <rect width="600" height="200" fill="#232b45" />
   <rect x="40" y="26" width="250" height="138" rx="8" fill="#a9d3ee" />
@@ -74,6 +77,16 @@ const dibujos: Record<string, string> = {
   <text x="230" y="109" text-anchor="middle" font-size="48" font-weight="800" fill="#b23a1c" font-family="system-ui, sans-serif">?</text>
   <g transform="translate(480 76)"><circle r="42" fill="#ffffff88" stroke="#7a3b2e" stroke-width="10" /><path d="M31 31L66 66" stroke="#7a3b2e" stroke-width="16" stroke-linecap="round" /></g>
 </svg>`,
+  // No es un juego de /juegos/, sino un ejercicio de /practica/: se usa en «Para jugar» de la portada.
+  'te-la-cuelan': `<svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="200" fill="#2f6f6a" />
+  <rect x="130" y="22" width="340" height="156" rx="16" fill="#fffdf9" />
+  <circle cx="168" cy="58" r="18" fill="#e3bf3b" /><rect x="198" y="44" width="120" height="11" rx="5" fill="#3f4860" /><rect x="198" y="62" width="76" height="8" rx="4" fill="#b9b1a4" />
+  <rect x="152" y="94" width="296" height="11" rx="5" fill="#b9b1a4" /><rect x="152" y="118" width="110" height="11" rx="5" fill="#b9b1a4" />
+  <rect x="270" y="110" width="150" height="27" rx="7" fill="#ffc94a" stroke="#c2410c" stroke-width="4" /><rect x="282" y="119" width="126" height="10" rx="5" fill="#7c4a00" />
+  <rect x="152" y="148" width="180" height="11" rx="5" fill="#b9b1a4" />
+  <path d="M400 128l0 48 11-10 8 19 11-5-8-18 15-1Z" fill="#1f1b16" stroke="#fff" stroke-width="3" />
+</svg>`,
 };
 if (!dibujos[juego]) throw new Error(`Falta la portada del juego «${juego}» en PortadaJuego.astro`);
 ---
@@ -81,7 +94,7 @@ if (!dibujos[juego]) throw new Error(`Falta la portada del juego «${juego}» en
 
 <style>
   .portada-juego { margin: 1rem 0; }
-  .portada-juego :global(svg) { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .portada-juego :global(svg), .portada-juego :global(img) { object-fit: cover; object-position: 50% 22%; display: block; width: 100%; height: auto; border-radius: 12px; }
   .portada-juego.mini { margin: 0 0 0.75rem; }
-  .portada-juego.mini :global(svg) { aspect-ratio: 3 / 1; border-radius: 8px; }
+  .portada-juego.mini :global(svg), .portada-juego.mini :global(img) { aspect-ratio: 3 / 1; border-radius: 8px; }
 </style>

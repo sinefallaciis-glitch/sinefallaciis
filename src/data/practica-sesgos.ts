@@ -228,7 +228,7 @@ export const casosSesgosTanda2: CasoPractica[] = [
     opciones: ['efecto-halo', 'efecto-dunning-kruger', 'sesgo-de-disponibilidad'],
     correcta: 'efecto-dunning-kruger',
     explicacion:
-      'Con un mes de práctica, Álvaro aún no ve lo que no sabe: la luz de un salón, los momentos que no se repiten, las copias de seguridad. Por eso el trabajo le parece fácil. Un solo caso no demuestra el efecto, pero encaja con lo que describe. Le ayudaría ver un reportaje completo de boda o acompañar a un fotógrafo un día. No es efecto halo: no es que una cualidad distinta tiña otra; se equivoca al juzgar su nivel en lo mismo.',
+      'Con un mes de práctica, Álvaro aún no ve lo que no sabe: la luz de un salón, los momentos que no se repiten, las copias de seguridad. Por eso el trabajo le parece fácil. Un solo caso no demuestra el efecto, pero encaja con lo que describe. Le ayudaría ver un reportaje completo de boda o acompañar a un fotógrafo un día. No es efecto halo: no es que una cualidad distinta tiña otra; se equivoca al juzgar su nivel en lo mismo. Tampoco es sesgo de disponibilidad: no calcula si algo es frecuente por los ejemplos que recuerda.',
   },
   {
     id: 'la-carrera-del-recargo',

@@ -7,6 +7,13 @@ import PortadaJuego from '../../components/PortadaJuego.astro';
 
 const juegos = [
   {
+    url: '/juegos/el-faro-de-las-trampas/',
+    titulo: 'El faro de las trampas',
+    publico: 'Desde 9 años, adolescentes y adultos',
+    texto: 'Un farero ha muerto y la marea ha dejado a cinco sospechosos en la isla. Explora el faro, interroga, caza trampas y une las pistas en el corcho.',
+    duracion: 'Unos 30 minutos (se guarda solo)',
+  },
+  {
     url: '/juegos/ya-que-estamos/',
     titulo: 'Ya que estamos…',
     publico: 'Adolescentes y adultos',
@@ -54,7 +61,7 @@ const enCompania = [
 
 <Base
   titulo="Juegos"
-  descripcion="Cinco juegos gratis para practicar el pensamiento crítico: misterios para peques, detectives, una ciudad en 3D, un trilero y una historia con siete finales."
+  descripcion="Seis juegos gratis para practicar el pensamiento crítico: un caso en un faro, misterios para peques, detectives, una ciudad en 3D, un trilero y una historia con siete finales."
 >
   <p class="antetitulo">Juegos · Para practicar jugando</p>
   <h1>Juegos</h1>
@@ -82,6 +89,7 @@ const enCompania = [
   </ul>
 
   <p class="meta">
+    Con peques: <a href="/cuentos/la-morsa-que-nunca-vino/">La morsa que nunca vino</a>, un cuento animado para tocar.
     ¿Prefieres algo más tranquilo? Prueba los casos de <a href="/practica/">¿Qué falacia es?</a> o el{' '}
     <a href="/reto/">Reto del día</a>.
   </p>

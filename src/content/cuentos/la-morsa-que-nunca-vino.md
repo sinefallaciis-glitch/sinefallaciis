@@ -9,6 +9,7 @@ resumen: "En la playa corre la noticia: ¡mañana viene una morsa gigante que ba
 fecha: 2026-11-29
 etiquetas: [rumores, comprobar, ir a la fuente]
 orden: 5
+animado: la-morsa-que-nunca-vino
 ---
 
 En la cala de las rocas, una playa pequeñita, vivían muchos animales. Y mañana había fiesta.
