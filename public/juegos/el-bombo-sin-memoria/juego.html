@@ -228,7 +228,7 @@ function final(){
  pon(`<h1>Lo que el bombo no recuerda</h1><p>${t}</p><ul class="lista">${R.map(r=>`<li>${r.lema}</li>`).join('')}</ul><h2>Tres preguntas para llevarte</h2><p>1. ¿La bola que sale vuelve al bombo?<br>2. Si un sitio da muchos premios, ¿cuántos boletos reparte?<br>3. Cuando alguien cuenta un acierto increíble, ¿cuántos fallos no te ha contado nadie?</p><button class="go" id="rep">Jugar con otros números</button><p class="meta">Para saber más: <a href="/falacias/falacia-del-jugador/" target="_top">falacia del jugador</a> y <a href="/sesgos/sesgo-del-superviviente/" target="_top">sesgo del superviviente</a>. ¿Y la lotería de verdad? Te lo contamos en <a id="lot" href="/juegos/el-bombo-sin-memoria/#loteria" target="_top">la página del juego</a>.</p>`);
  $('#rep').onclick=inicio;
  // Dentro de la página del juego, el enlace solo cambiaría el ancla: hay que cerrar antes la capa.
- $('#lot').onclick=()=>{try{if(parent!==window)parent.document.querySelector('[data-juego-salir]')?.click()}catch{}};
+ $('#lot').onclick=e=>{const p=parent;if(p===window)return;try{const b=p.document.querySelector('[data-juego-salir]');if(!b)return;e.preventDefault();b.click();p.location.hash='loteria'}catch{}};
 }
 pone();inicio();
 </script>
