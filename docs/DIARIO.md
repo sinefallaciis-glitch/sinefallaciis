@@ -35,6 +35,35 @@ Registro de cada revisión. Lo más reciente, arriba.
 
 **Siguiente**: historia con opciones para adolescentes en videojuego (móvil y mensajes); cuento de la semana desde el 28-12.
 
+## 2026-12-23 (miércoles, 6.ª revisión) · Videojuego «Ya que estamos…» y el doble de vecinos con bruma
+
+(Va debajo de la 4.ª para no chocar con la PR #77, la 5.ª, que seguía abierta.)
+
+**Hecho**
+- **Pieza nueva: videojuego «Ya que estamos…»** (/juegos/ya-que-estamos/; adolescentes y adultos; ~5 min; dibujos SVG propios). Segunda
+  historia con opciones en formato videojuego (petición de Miguel del 23-12), sobre el **coste hundido**. Tres semanas con un corto de
+  plastilina, un fin de semana para entregarlo y un grupo que discute en el chat. El jugador hace doce fotos (un segundo de corto), mira
+  datos en el móvil y decide cada medio día. Tres fines de semana distintos: en dos conviene cambiar de plan y en otro se puede terminar,
+  para no enseñar que abandonar siempre es lo listo. Siete finales, con las cuentas hechas, y «El chat, por dentro»: seis frases que
+  miran atrás (lo gastado) o adelante (lo que queda).
+  Rigor (con búsqueda web) y lector escéptico: apto con cambios. Los dos vieron lo mismo: un final castigaba a quien elegía con buenos
+  datos el corto que más le gustaba (cambiado). También: «coste hundido» es lo gastado, no el empujón; «a mucha gente», no «a casi
+  todos»; las bases cierran la salida fácil de alargar el vídeo; se explica por qué no quedan el viernes. Pedagógico y lectura en voz
+  alta: apto con 21 retoques, aplicados. QA: 600 partidas automáticas en cada versión, sin errores y con los siete finales alcanzables.
+- **Mejora: La Bruma, con el doble de frases** (24 → 48; cuatro por falacia), para que no se repitan entre partidas. Revisadas por rigor,
+  lector escéptico y lectura en voz alta (cambiadas cinco: la del bingo podía ser verdad).
+- **Arreglo pequeño: «Falacia del coste hundido» más corta** (16 → 15,7 pantallas de 16): sale el ejemplo del proyecto de empresa y entra el
+  enlace al juego. «Nos pasa a casi todos» → «nos puede pasar a todos», como dice su propia caja de matices.
+- «Ya que estamos…» entra en «Para jugar» de la portada en lugar de la sala de escape (que sigue en /juegos/ y /recursos/) y en
+  /para/adolescentes/ y /para/docentes/.
+- Sin *issues* de lectores. PR #54 y #77 sin tocar ni comentarios. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**KPIs antes → después**
+- Juegos 3 → 4 · fichas 77 (sin cambios) · enlaces rotos 0 · fuera del mapa del sitio 0 · demasiado largas 0 ✅ · Lighthouse de las páginas
+  tocadas 100/100/96-100/100 (el 96, el antirrobots). Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: darse a conocer (docentes, para la vuelta a clase en enero); cuento de la semana desde el 28-12.
+
 ## 2026-12-23 (miércoles, 3.ª revisión) · Videojuego «El caso del poto mustio» y La Bruma por niveles
 
 **Hecho** (petición de Miguel del 23-12: historias con opciones en formato videojuego y juegos más atractivos)

@@ -25,7 +25,7 @@ que ya no te conviene, no porque merezca la pena, sino porque «ya has puesto mu
 
 La idea clave: **una buena decisión mira hacia delante**. La pregunta útil no es «¿cuánto llevo
 gastado?», sino «¿lo que queda merece la pena?». Es un
-[sesgo cognitivo](/glosario/#sesgo-cognitivo): nos pasa a casi todos.
+[sesgo cognitivo](/glosario/#sesgo-cognitivo): nos puede pasar a todos.
 
 ## Ejemplo
 
@@ -54,11 +54,8 @@ Lo que pagaste antes no hace que esta reparación valga más la pena. Compara so
 ahora frente a cambiarlo. Eso sí, tantas averías seguidas pueden avisar de que vendrán más: eso es
 información sobre el futuro y sí cuenta. Lo que no cuenta es el dinero que ya se fue.
 
-> En una empresa, un proyecto va muy retrasado y nadie cree ya que funcione.
-> «Hemos metido un año de trabajo. Si paramos ahora, todo habrá sido para nada.»
-
-Ese año ya está gastado se pare o no. Seguir solo tiene sentido si lo que **falta** por hacer va a dar más
-de lo que cuesta.
+¿Quieres probarlo en primera persona? En el videojuego [Ya que estamos…](/juegos/ya-que-estamos/) decides
+si seguir con un corto a medias o cambiar de plan.
 
 ### Lo que dicen los experimentos
 
