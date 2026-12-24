@@ -169,7 +169,8 @@ Fijaos en que Bea no le quita la razón a Gil ni le dice que miente. Tampoco nec
 son de algodón de azúcar. Le devuelve su propia frase, con un guiño, para que él mismo note que así no vale. Y luego hace
 lo que toca: si lo dice ella, lo enseña ella. Gil no queda en ridículo: cambia de idea solo y, al día siguiente,
 trae la prueba sin que se la pidan. Es el mismo «¿y cómo lo sabemos?» de
-[El misterio del bocadillo de la osa Olga](/cuentos/el-bocadillo-de-la-osa-olga/). Más actividades, en la
+[El misterio del bocadillo de la osa Olga](/cuentos/el-bocadillo-de-la-osa-olga/) y del juego
+[El misterio de las galletas](/juegos/el-misterio-de-las-galletas/). Más actividades, en la
 [guía didáctica](/recursos/guia-didactica-cuentos/).
 
 **Para casa o clase:** jugad a «¿Sabes qué?». Por turnos, cada uno dice algo sorprendente que **pueda enseñar**
