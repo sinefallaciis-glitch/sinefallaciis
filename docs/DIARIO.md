@@ -10,7 +10,7 @@ Registro de cada revisión. Lo más reciente, arriba.
   de presentaciones, minutero y versión en papel. No guarda ni envía nada.
   Rigor (con búsqueda web; de Smith et al. 2009 solo se leyó el resumen) y lector escéptico: no apto en la primera versión. Los dos vieron
   otra respuesta defendible en «Dos academias», «El titular» y «La bronca»; el escéptico, además, en «El casco». Reescritos los cuatro. Pedagógico y
-  lectura en voz alta: apto con cambios, aplicados. Las versiones finales de esos textos no han pasado una segunda ronda de rigor.
+  lectura en voz alta: apto con cambios, aplicados. Segunda ronda de rigor, con otro revisor: visto bueno sin cambios.
   QA: los 40 pasos sin errores, móvil, teclado, sin JavaScript e impresión (4 hojas).
 - **Mejora: «Para familias y docentes» empieza por «¿Cuánto tiempo tienes?»** (5 minutos, 15-30, una sesión o varias semanas), en lugar de cuatro
   párrafos llenos de enlaces.
