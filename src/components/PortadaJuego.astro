@@ -4,18 +4,6 @@
 interface Props { juego: string; mini?: boolean }
 const { juego, mini = false } = Astro.props;
 const dibujos: Record<string, string> = {
-  'el-bombo-sin-memoria': `<svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice">
-  <rect width="600" height="190" fill="#f7b267" /><path d="M0 0H600V16Q580 34 560 16Q540 34 520 16Q500 34 480 16Q460 34 440 16Q420 34 400 16Q380 34 360 16Q340 34 320 16Q300 34 280 16Q260 34 240 16Q220 34 200 16Q180 34 160 16Q140 34 120 16Q100 34 80 16Q60 34 40 16Q20 34 0 16Z" fill="#c8386f" /><rect y="160" width="600" height="30" fill="#8f3f63" />
-  <g transform="translate(40 0)"><path d="M62 168L92 92M198 168L168 92" stroke="#5a2b12" stroke-width="11" stroke-linecap="round"/>
-   <path d="M194 92H222V116" stroke="#5a2b12" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="222" cy="122" r="9" fill="#a3245f"/>
-   <circle cx="130" cy="92" r="66" fill="#fff4dc"/>
-   <g stroke="#5a2b12" stroke-width="2"><circle cx="92" cy="128" r="10" fill="#ffc83d"/><circle cx="111" cy="139" r="10" fill="#e85d75"/><circle cx="131" cy="143" r="10" fill="#6aa9e9"/><circle cx="151" cy="138" r="10" fill="#7cc47f"/><circle cx="169" cy="127" r="10" fill="#ffc83d"/><circle cx="121" cy="124" r="10" fill="#7cc47f"/><circle cx="142" cy="123" r="10" fill="#e85d75"/></g>
-   <g fill="none" stroke="#c98a1b" stroke-width="4"><path d="M130 26V52M130 132V158M64 92H84M176 92H196M83 45L99 61M177 45L161 61M83 139L99 123M177 139L161 123"/></g>
-   <circle cx="130" cy="92" r="66" fill="none" stroke="#c98a1b" stroke-width="9"/>
-   <g><circle cx="108" cy="80" r="15" fill="#fff" stroke="#24182f" stroke-width="3"/><circle cx="152" cy="80" r="15" fill="#fff" stroke="#24182f" stroke-width="3"/><g transform="translate(3 -6)" fill="#24182f"><circle cx="111" cy="81" r="6"/><circle cx="155" cy="81" r="6"/></g><path d="M114 107Q124 100 132 106T148 103" fill="none" stroke="#24182f" stroke-width="5" stroke-linecap="round"/></g></g>
-  <g font-family="system-ui, sans-serif" fill="#24182f"><rect x="320" y="46" width="236" height="46" rx="16" fill="#fff" /><text x="338" y="76" font-size="20" font-weight="700">¿Nos conocemos?</text>
-  <g font-size="22" font-weight="800" text-anchor="middle"><rect x="340" y="110" width="76" height="38" rx="19" fill="#fff" stroke="#24182f" stroke-width="4" /><text x="378" y="137">000</text><rect x="440" y="110" width="76" height="38" rx="19" fill="#fff" stroke="#24182f" stroke-width="4" /><text x="478" y="137">583</text></g></g>
-</svg>`,
   'ya-que-estamos': `<svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
   <rect width="600" height="200" fill="#232b45" />
   <rect x="40" y="26" width="250" height="138" rx="8" fill="#a9d3ee" />

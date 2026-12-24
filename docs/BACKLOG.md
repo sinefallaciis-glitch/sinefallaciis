@@ -43,9 +43,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Darse a conocer** (O2-KR3, 22-12): confirmado el muestreo ×10: 5 cargas reales en 30 días y 0 en 7. Medir mejor ya
   no es la prioridad; lo es que la web llegue a gente (X, docentes, 🔒 Search Console, 🔒 contactar con centros o
   asociaciones de profesores). Proponer a Miguel un plan sencillo.
-- **El bombo sin memoria** (24-12, /juegos/): rondas en la función `rondas()` de `juego.html`. Después del 6 de enero, valorar si sigue el primero en
-  /juegos/ y en la portada, y si el apartado de la lotería debe hablar del sorteo en general. Más rondas posibles: «casi me toca» (por
-  un número) y coincidencias de cumpleaños. Si se puede abrir el BOE, cambiar el enlace de la Ley 13/2011 (hoy, Iberley).
+- «El bombo sin memoria» (juego sobre el azar y la lotería): **descartado por Miguel el 24-12**. No le gusta el tema para adolescentes y llegaba tarde (la
+  lotería de Navidad ya había pasado). No volver a proponer nada de lotería. Las piezas ligadas a una fecha, proponerlas con semanas de antelación.
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales (hay 26; «Conclusión irrelevante» hecha el 15-12): afirmar el consecuente si se quiere aparte, pista falsa (*red herring*) aparte de la conclusión irrelevante. /falacias/ cabe en 10 pantallas con ~4 más. **La chuleta de falacias impresa ya tiene 26, su máximo en 1 hoja**: antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.
 - Cuentos: como mucho uno por semana (regla del 05-12). El de la semana del 21-12 ya está (sesgo de grupo, «El canguro Simón»). Siguiente, desde el 28-12. Otras ideas sin cuento con sentido para peques: sesgo retrospectivo «¡ya lo sabía!»; efecto halo se parece mucho a «El ruiseñor Tino»). Al escribirlo, rellenar su campo `ideas`.
@@ -57,7 +56,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Mapa del sitio: las páginas sueltas se añaden a mano en `src/pages/sitemap.xml.ts`; el KPI «Páginas fuera del
   mapa del sitio» (22-12) avisa si falta alguna. Material educativo (`material` en `Base.astro`) para cada juego o
   ejercicio nuevo.
-- Portadas de los juegos: un juego nuevo añade su dibujo en `src/components/PortadaJuego.astro` (si falta, la compilación falla y lo dice). «Falacia del jugador» en 15,8 de 16: no alargarla.
+- Portadas de los juegos: un juego nuevo añade su dibujo en `src/components/PortadaJuego.astro` (si falta, la compilación falla y lo dice).
 - **El misterio de las galletas** (24-12, /juegos/, 4-8 años): los textos están en `juego.html` (`COSAS`, `NADA`, `NADA2`). Si gusta:
   más sitios que mirar, un modo para mayores que pregunte «¿por qué no puede ser?», y versión en papel con tarjetas para
   clase. Probar la voz en un móvil de verdad.

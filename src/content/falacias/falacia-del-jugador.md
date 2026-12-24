@@ -155,5 +155,5 @@ las dos puede ir por delante por pura suerte; con muchas, las dos rondan la mita
 [causa falsa](/falacias/causa-falsa/) ·
 [*non sequitur*](/falacias/non-sequitur/) ·
 [generalización apresurada](/falacias/generalizacion-apresurada/).
-¿Quieres comprobar con cien mil sorteos si alguna vez «ya toca»? Juega a
-[El bombo sin memoria](/juegos/el-bombo-sin-memoria/).
+¿Quieres practicar más? Prueba los acertijos de
+[Detectives de falacias](/recursos/detectives-de-falacias/).

@@ -12,7 +12,7 @@ export const GET: APIRoute = async ({ site }) => {
   const urls: { loc: string; lastmod?: string }[] = [{ loc: '/' }, { loc: '/empieza/' }, { loc: '/sobre/' }, { loc: '/glosario/' }, { loc: '/buscar/' }, { loc: '/falacias/chuleta/' }, { loc: '/sesgos/chuleta/' }, { loc: '/recursos/hoja-de-los-palitos/' }, { loc: '/practica/' }, { loc: '/practica/sesgos/' }, { loc: '/reto/' }, { loc: '/juegos/' }, { loc: '/juegos/el-poto-mustio/' }, { loc: '/juegos/la-bruma/' }, { loc: '/juegos/el-trilero/' }, { loc: '/juegos/ya-que-estamos/' }, ...tandasPractica.slice(1).map((_, i) => ({ loc: urlTanda(i + 2) })), { loc: '/practica/sesgos/tanda-2/' },
     // «¿Te la cuelan?»: una página por tanda (22-12-2026). `npm run kpis` avisa si alguna página se queda fuera del mapa.
     ...Array.from({ length: TANDAS_TE_LA_CUELAN }, (_, i) => ({ loc: rutaTanda(i + 1) })),
-    { loc: '/juegos/el-misterio-de-las-galletas/' }, { loc: '/juegos/el-bombo-sin-memoria/' }];
+    { loc: '/juegos/el-misterio-de-las-galletas/' }];
   for (const p of Object.values(paginasPublico)) urls.push({ loc: `/para/${p.slug}/` });
   for (const s of secciones) {
     const fichas = await fichasDe(s.id);
