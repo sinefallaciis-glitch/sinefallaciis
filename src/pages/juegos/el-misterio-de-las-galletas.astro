@@ -1,0 +1,65 @@
+---
+// «El misterio de las galletas» (/juegos/el-misterio-de-las-galletas/, 24-12-2026): primer juego para peques (4-8).
+// El juego está en public/juegos/el-misterio-de-las-galletas/juego.html (dibujos SVG propios; misterios al azar).
+import Base from '../../layouts/Base.astro';
+import Comentario from '../../components/Comentario.astro';
+import Juego from '../../components/Juego.astro';
+---
+
+<Base
+  titulo="El misterio de las galletas"
+  material={{ tipo: 'juego', publico: ['ninos', 'educadores'] }}
+  descripcion="Un juego de detectives para peques: busca pistas en la cocina, pregunta «¿y cómo lo sabes?» y descubre quién ha cogido la galleta."
+>
+  <p class="antetitulo"><a href="/juegos/">Juegos</a> · De 4 a 8 años, con una persona adulta cerca</p>
+  <h1>El misterio de las galletas</h1>
+  <div class="galletas-portada" aria-hidden="true">
+    <svg viewBox="0 0 600 180" role="presentation">
+      <rect width="600" height="180" fill="#ffe3b3" />
+      <rect y="128" width="600" height="52" fill="#c98f5e" />
+      <ellipse cx="230" cy="132" rx="170" ry="16" fill="#d8dde3" />
+      <g fill="#c98a45"><circle cx="130" cy="96" r="34" /><circle cx="330" cy="96" r="34" /></g>
+      <g fill="#5b2d22"><circle cx="118" cy="86" r="6" /><circle cx="142" cy="90" r="6" /><circle cx="126" cy="110" r="6" /><circle cx="318" cy="86" r="6" /><circle cx="342" cy="92" r="6" /><circle cx="328" cy="112" r="6" /></g>
+      <circle cx="230" cy="92" r="36" fill="none" stroke="#7a3b2e" stroke-width="5" stroke-dasharray="11 9" />
+      <text x="230" y="109" text-anchor="middle" font-size="48" font-weight="800" fill="#b23a1c" font-family="system-ui, sans-serif">?</text>
+      <g transform="translate(480 76)"><circle r="42" fill="#ffffff88" stroke="#7a3b2e" stroke-width="10" /><path d="M31 31L66 66" stroke="#7a3b2e" stroke-width="16" stroke-linecap="round" /></g>
+    </svg>
+  </div>
+
+  <p class="galletas-intro">
+    En la cocina de Olivia ha desaparecido una galleta. ¿Quién la habrá cogido? Hay huellas en la harina, un trocito de
+    bufanda… y vecinos que dicen que lo saben <em>seguro</em>. ¿Y cómo lo saben?
+  </p>
+
+  <Juego src="/juegos/el-misterio-de-las-galletas/juego.html" titulo="El misterio de las galletas" texto="Buscar pistas" barra />
+
+  <p class="meta">Unos 3 minutos cada misterio, y siempre hay otro. Si vuestro peque todavía no sabe leer, pulsad «Empezar con voz» (la voz es la de vuestro móvil u ordenador). Solo se guarda en vuestro dispositivo cuántos misterios lleváis y si queréis sonido.</p>
+
+  <h2>Para hablar después</h2>
+  <ul>
+    <li>¿Qué pista te ayudó más?</li>
+    <li>¿Algún vecino decía que sabía quién había sido, pero no lo sabía? ¿Cómo te diste cuenta?</li>
+    <li>¿Alguna vez has dicho «todavía no lo sé»? ¿Qué hiciste después?</li>
+  </ul>
+
+  <details class="caja">
+    <summary><strong>Para familias y docentes</strong></summary>
+    <p>El juego trabaja una pregunta: <strong>«¿y cómo lo sabes?»</strong>. Una huella o algo que alguien ha visto son pistas.
+    «Me lo parece» o «lo dice todo el mundo» no lo son, aunque se digan con mucha seguridad. Y a quien
+    afirma algo le toca decir cómo lo sabe: eso es la <a href="/falacias/carga-de-la-prueba/">carga de la prueba</a>.</p>
+    <p>En el tercer misterio, las primeras pistas dejan a dos personajes posibles. Ahí la mejor respuesta es <strong>«todavía
+    no lo sabemos»</strong>, y toca buscar más. Si vuestro peque elige al azar, preguntad: «¿Podría haber sido el otro?».</p>
+    <p><strong>Sin pantalla:</strong> elegid en secreto un peluche entre cinco o seis y dad una pista cada vez («no tiene
+    rabo»). Quien adivina va apartando los que no pueden ser y dice en voz alta por qué.</p>
+  </details>
+
+  <p class="meta">¿Os ha gustado? Leed el cuento <a href="/cuentos/el-lagarto-gil-y-las-nubes/">El lagarto Gil y las nubes de algodón de azúcar</a>, donde alguien también pregunta cómo lo sabes, o <a href="/cuentos/el-bocadillo-de-la-osa-olga/">El misterio del bocadillo de la osa Olga</a>.</p>
+
+  <Comentario titulo="El misterio de las galletas" pagina="/juegos/el-misterio-de-las-galletas/" />
+</Base>
+
+<style>
+  .galletas-portada svg { display: block; width: 100%; height: auto; border-radius: 12px; margin: 1rem 0; }
+  .galletas-intro { max-width: var(--ancho-texto); }
+  details.caja summary { cursor: pointer; }
+</style>

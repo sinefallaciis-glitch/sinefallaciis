@@ -90,6 +90,34 @@ Registro de cada revisión. Lo más reciente, arriba.
 **Siguiente**: dar vida a El Trilero (personaje, cubiletes que se mueven); historia con opciones para adolescentes en videojuego;
 cuento de la semana desde el 28-12.
 
+## 2026-12-24 (jueves) · «El misterio de las galletas», primer juego para peques, y ocho tratos nuevos en El Trilero
+
+(Va debajo de las del 23-12 para no chocar con las PR #77 y #78, que seguían abiertas.)
+
+**Hecho**
+- **Pieza nueva: «El misterio de las galletas»** (/juegos/el-misterio-de-las-galletas/; 4-8 años con una persona adulta; dibujos SVG
+  propios). No había ningún juego para esa edad. Se miran huellas, un trocito de bufanda y un armario, y se apartan las tarjetas de
+  quienes no pueden ser. Los vecinos dicen quién ha sido «¡seguro!», y hay que preguntarles **«¿y cómo lo sabes?»**: unos lo han visto y
+  otros no (**carga de la prueba**). En algunos misterios la mejor respuesta es «todavía no lo sabemos» y toca buscar más. Cada misterio
+  se crea al azar, con una sola solución. Puede leerlo en voz alta el propio móvil. Quien cogió la galleta tenía un buen motivo.
+  Rigor: visto bueno con cambios («nadie lo ha visto» era falso si otro vecino sí lo había visto). Lector escéptico: apto con cambios
+  (pistas con dibujo, para quien no lee; Olivia pide que otra vez le pregunten antes). Pedagógico y lectura en voz alta: apto con 11
+  cambios. Todos los obligatorios, aplicados. QA: 20.000 misterios generados con solución única, 60 partidas automáticas acabadas, móvil,
+  ordenador y teclado. La voz no se ha podido oír desde aquí.
+- **Mejora: «La revancha» de El Trilero, de 17 a 25 tratos** (dieciséis con trampa y nueve limpios). Nuevos: verdad ilusoria, efecto
+  halo, equívoco, pregunta compleja y efecto Barnum, y tres limpios. Rigor (con búsqueda web para el del chicle): visto bueno con cambios;
+  cuatro tratos reescritos tras las revisiones.
+- **Arreglo pequeño:** «Para peques», la portada y los cuentos «El lagarto Gil» y «La osa Olga» enlazan al juego.
+- Sin *issues* de lectores. PR #54, #77 y #78 sin comentarios: no se han tocado. No se pudo abrir sinefallaciis.com desde aquí.
+
+**KPIs antes → después**
+- Juegos 3 → 4 (5 con la PR #78) · edades con juego propio: peques, por primera vez · fichas 77 (sin cambios) · enlaces rotos 0 · fuera del
+  mapa del sitio 0 · demasiado largas 0 ✅ (portada 8,6 → 8,8 de 10) · Lighthouse 100/100/96/100 en el juego (el 96, el
+  antirrobots), 100 en portada y peques. Audiencia sin cambios (0 visitas en 7 días).
+- Hoy no se guardan `data/kpis-historico.jsonl` ni `data/pantallas.json`: chocarían con las PR #77 y #78. La próxima medición los pone al día.
+
+**Siguiente**: algo sobre la lotería antes del sorteo del Niño (6 de enero); cuento de la semana desde el 28-12.
+
 ## 2026-12-23 (miércoles, 2.ª revisión) · Juegos en la portada y fuentes confirmadas
 
 **Hecho**
