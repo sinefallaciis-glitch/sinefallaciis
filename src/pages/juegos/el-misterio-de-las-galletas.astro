@@ -4,6 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import Comentario from '../../components/Comentario.astro';
 import Juego from '../../components/Juego.astro';
+import PortadaJuego from '../../components/PortadaJuego.astro';
 ---
 
 <Base
@@ -13,18 +14,7 @@ import Juego from '../../components/Juego.astro';
 >
   <p class="antetitulo"><a href="/juegos/">Juegos</a> · De 4 a 8 años, con una persona adulta cerca</p>
   <h1>El misterio de las galletas</h1>
-  <div class="galletas-portada" aria-hidden="true">
-    <svg viewBox="0 0 600 180" role="presentation">
-      <rect width="600" height="180" fill="#ffe3b3" />
-      <rect y="128" width="600" height="52" fill="#c98f5e" />
-      <ellipse cx="230" cy="132" rx="170" ry="16" fill="#d8dde3" />
-      <g fill="#c98a45"><circle cx="130" cy="96" r="34" /><circle cx="330" cy="96" r="34" /></g>
-      <g fill="#5b2d22"><circle cx="118" cy="86" r="6" /><circle cx="142" cy="90" r="6" /><circle cx="126" cy="110" r="6" /><circle cx="318" cy="86" r="6" /><circle cx="342" cy="92" r="6" /><circle cx="328" cy="112" r="6" /></g>
-      <circle cx="230" cy="92" r="36" fill="none" stroke="#7a3b2e" stroke-width="5" stroke-dasharray="11 9" />
-      <text x="230" y="109" text-anchor="middle" font-size="48" font-weight="800" fill="#b23a1c" font-family="system-ui, sans-serif">?</text>
-      <g transform="translate(480 76)"><circle r="42" fill="#ffffff88" stroke="#7a3b2e" stroke-width="10" /><path d="M31 31L66 66" stroke="#7a3b2e" stroke-width="16" stroke-linecap="round" /></g>
-    </svg>
-  </div>
+  <PortadaJuego juego="el-misterio-de-las-galletas" />
 
   <p class="galletas-intro">
     En la cocina de Olivia ha desaparecido una galleta. ¿Quién la habrá cogido? Hay huellas en la harina, un trocito de
@@ -59,7 +49,6 @@ import Juego from '../../components/Juego.astro';
 </Base>
 
 <style>
-  .galletas-portada svg { display: block; width: 100%; height: auto; border-radius: 12px; margin: 1rem 0; }
   .galletas-intro { max-width: var(--ancho-texto); }
   details.caja summary { cursor: pointer; }
 </style>

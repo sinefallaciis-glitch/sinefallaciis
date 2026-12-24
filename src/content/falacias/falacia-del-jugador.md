@@ -16,7 +16,7 @@ orden: 23
 ## Qué es
 
 Lanzas una moneda al aire. Cara. Otra vez: cara. Y otra, y otra, y otra. Cinco caras seguidas.
-Casi todo el mundo siente lo mismo: «Ahora **tiene que** salir cruz. Ya toca».
+Es fácil pensar: «Ahora **tiene que** salir cruz. Ya toca».
 
 Pero la moneda no lleva la cuenta. En la sexta tirada, cara y cruz siguen teniendo **las mismas
 posibilidades**: una de dos.

@@ -5,6 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import Comentario from '../../components/Comentario.astro';
 import Juego from '../../components/Juego.astro';
+import PortadaJuego from '../../components/PortadaJuego.astro';
 ---
 
 <Base
@@ -14,21 +15,7 @@ import Juego from '../../components/Juego.astro';
 >
   <p class="antetitulo"><a href="/juegos/">Juegos</a> · Desde 9 años</p>
   <h1>El caso del poto mustio</h1>
-  <div class="poto-portada" aria-hidden="true">
-    <svg viewBox="0 0 600 200" role="presentation">
-      <rect width="600" height="200" fill="#f3dfc1" />
-      <rect x="60" y="14" width="480" height="140" fill="#a9cfe6" />
-      <path d="M60 124Q180 96 300 118T540 112V154H60Z" fill="#eef6fb" />
-      <g fill="#fff"><circle cx="110" cy="44" r="4" /><circle cx="250" cy="34" r="3" /><circle cx="330" cy="70" r="4" /><circle cx="410" cy="36" r="3" /><circle cx="505" cy="60" r="4" /><circle cx="215" cy="82" r="3" /></g>
-      <g fill="none" stroke="#fffaf0" stroke-width="9"><rect x="60" y="14" width="480" height="140" /><path d="M300 14V154" /></g>
-      <rect x="40" y="154" width="520" height="16" rx="5" fill="#fffaf0" />
-      <g stroke="#4c7a3a" stroke-width="4" fill="none"><path d="M170 112Q150 84 124 122M170 112Q190 84 218 122M170 112Q160 78 138 104M170 112Q182 78 204 104" /></g>
-      <g fill="#8da659"><path d="M124 118q-14 14 0 34q14-20 0-34ZM204 100q-14 14 0 34q14-20 0-34Z" /></g>
-      <g fill="#e3bf3b"><path d="M218 118q-14 14 0 34q14-20 0-34ZM138 100q-14 14 0 34q14-20 0-34Z" /></g>
-      <path d="M144 112H196L189 154H151Z" fill="#4a7fb5" />
-      <g transform="translate(410 84)"><circle r="46" fill="#ffffff55" stroke="#7c4a00" stroke-width="10" /><path d="M34 34L74 74" stroke="#7c4a00" stroke-width="16" stroke-linecap="round" /><text y="19" text-anchor="middle" font-size="54" font-weight="800" fill="#c2410c" font-family="system-ui, sans-serif">?</text></g>
-    </svg>
-  </div>
+  <PortadaJuego juego="el-poto-mustio" />
 
   <p class="poto-intro">
     Gustavo, el poto de 5.º, está mustio. El cristal de la ventana está helado y tú lo tienes clarísimo: es el frío.
@@ -64,7 +51,6 @@ import Juego from '../../components/Juego.astro';
 </Base>
 
 <style>
-  .poto-portada svg { display: block; width: 100%; height: auto; border-radius: 12px; margin: 1rem 0; }
   .poto-intro { max-width: var(--ancho-texto); }
   details.caja summary { cursor: pointer; }
 </style>

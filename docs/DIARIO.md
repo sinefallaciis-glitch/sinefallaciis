@@ -2,6 +2,23 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-24 (jueves, 2.ª revisión) · La página de juegos, con dibujos
+
+**Hecho**
+- **Mejora: /juegos/ con dibujos.** Cada tarjeta lleva la portada de su juego. Los dibujos están ahora en un solo sitio
+  (`src/components/PortadaJuego.astro`), que usan también las páginas de cada juego.
+- **Arreglo pequeño:** «Falacia del jugador» ya no dice que «casi todo el mundo» siente lo mismo (no había dato).
+- **Descartado por Miguel:** la pieza nueva propuesta, «El bombo sin memoria» (juego sobre el azar y la lotería). No le gusta el tema para
+  adolescentes y llegaba tarde. No se publica. Lo demás, aprobado.
+- PR #77, #78 y #79 aprobadas por Miguel y publicadas. Sin *issues* de lectores. No se pudo abrir sinefallaciis.com desde aquí (dirección
+  bloqueada).
+
+**KPIs antes → después**
+- Fichas 77 y juegos 5 (sin cambios) · enlaces rotos 0 · fuera del mapa del sitio 0 · demasiado largas 0 ✅ · Lighthouse de las páginas
+  tocadas 100/100/96/100 (el 96, el antirrobots). Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: plan sencillo para darse a conocer entre docentes, para la vuelta a clase en enero; cuento de la semana desde el 28-12.
+
 ## 2026-12-23 (miércoles, 5.ª revisión) · «Juegos», en el menú
 
 **Hecho** (Miguel avisa de que los juegos son difíciles de encontrar)

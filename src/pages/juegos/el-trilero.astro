@@ -6,6 +6,7 @@
 import Base from '../../layouts/Base.astro';
 import Comentario from '../../components/Comentario.astro';
 import Juego from '../../components/Juego.astro';
+import PortadaJuego from '../../components/PortadaJuego.astro';
 ---
 
 <Base
@@ -15,16 +16,7 @@ import Juego from '../../components/Juego.astro';
 >
   <p class="antetitulo"><a href="/juegos/">Juegos</a> · Para adolescentes y adultos</p>
   <h1>El Trilero</h1>
-  <div class="trilero-portada" aria-hidden="true">
-    <svg viewBox="0 0 600 200" role="presentation">
-      <rect width="600" height="200" fill="#20306b" />
-      <ellipse cx="300" cy="178" rx="260" ry="16" fill="#0003" />
-      <g><path d="M92 175 L112 60 Q150 44 188 60 L208 175 Z" fill="#ff5d5d" /></g>
-      <g><path d="M242 175 L262 60 Q300 44 338 60 L358 175 Z" fill="#ffc94a" /></g>
-      <g><path d="M392 175 L412 60 Q450 44 488 60 L508 175 Z" fill="#ff5d5d" /></g>
-      <circle cx="370" cy="170" r="11" fill="#fff" />
-    </svg>
-  </div>
+  <PortadaJuego juego="el-trilero" />
 
   <p class="trilero-intro">
     Una urraca con bombín mueve los cubiletes y te pone ocho pruebas rápidas de lógica y cultura general. Ganas puntos
@@ -72,7 +64,6 @@ import Juego from '../../components/Juego.astro';
 </Base>
 
 <style>
-  .trilero-portada svg { display: block; width: 100%; height: auto; border-radius: 12px; margin: 1rem 0; }
   .trilero-intro { max-width: var(--ancho-texto); }
   details.caja summary { cursor: pointer; }
 </style>
