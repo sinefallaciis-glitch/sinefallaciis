@@ -2,6 +2,24 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-24 (jueves, 3.ª revisión) · La página de docentes, ordenada por tiempo
+
+**Hecho**
+- **Mejora: «Para familias y docentes» empieza por «¿Cuánto tiempo tienes?»** (5 minutos, 15-30, una sesión o varias semanas), en lugar de cuatro
+  párrafos llenos de enlaces.
+- **Arreglo pequeño:** la descripción de /juegos/ para buscadores solo hablaba de dos juegos; ahora, de los cinco.
+- **Plan para darse a conocer** entre docentes en enero: `docs/DIFUSION.md`, aprobado por Miguel.
+- **Descartado por Miguel:** la pieza nueva propuesta, «¿Cambias de idea?» (casos para votar en clase). No se publica. Lo demás, aprobado.
+- **Lo que pide Miguel:** no hace falta un juego nuevo en cada revisión. Elegir con criterio lo que haga la web más atractiva, bonita e interesante;
+  mejorar y depurar un juego que ya existe puede valer más que hacer otro mediocre. Cambiado en CLAUDE.md (paso 3) y en el backlog.
+- PR #80 aprobada y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**KPIs antes → después**
+- Fichas 77 y juegos 5 (sin cambios) · enlaces rotos 0 · fuera del mapa del sitio 0 · demasiado largas 0 ✅ · Lighthouse de las páginas tocadas
+  100/100/96-100/100 (el 96, el antirrobots). Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: jugar los cinco juegos enteros y mejorar a fondo el que más lo necesite; cuento de la semana desde el 28-12.
+
 ## 2026-12-24 (jueves, 2.ª revisión) · La página de juegos, con dibujos
 
 **Hecho**

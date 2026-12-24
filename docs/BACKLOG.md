@@ -40,9 +40,14 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
   `npm run kpis`): **32/32 desde el 21-12** (peques completo con «El canguro Simón y los pañuelos de colores»).
   Revisar la lista cada mes (¿faltan ideas importantes para alguna edad?).
-- **Darse a conocer** (O2-KR3, 22-12): confirmado el muestreo ×10: 5 cargas reales en 30 días y 0 en 7. Medir mejor ya
-  no es la prioridad; lo es que la web llegue a gente (X, docentes, 🔒 Search Console, 🔒 contactar con centros o
-  asociaciones de profesores). Proponer a Miguel un plan sencillo.
+- **Darse a conocer** (O2-KR3): 5 cargas reales en 30 días y 0 en 7. Plan sencillo propuesto el 24-12 en `docs/DIFUSION.md` (docentes conocidos, X
+  y grupos de docentes, en enero). Depende de Miguel. 🔒 Search Console.
+- «¿Cambias de idea?» (casos para votar en clase): **descartado por Miguel el 24-12**. No volver a proponerlo.
+- **Pulir los juegos que ya hay antes de hacer otro** (Miguel, 24-12): jugar cada uno entero, en móvil y ordenador, y anotar qué aburre, qué no
+  se entiende y qué queda feo. Mejorar uno a fondo cada vez. También cuenta que la web sea bonita: portada, listados y fichas.
+- **Ficha sobre la tasa base** (falsas alarmas: un detector que acierta 9 de cada 10 y aun así casi todo lo que marca es falsa alarma). Ninguna
+  ficha lo explica.
+- **Ficha o apartado sobre la regresión a la media** (la bronca que «funciona» tras un mal partido): «Causa falsa» no la nombra.
 - «El bombo sin memoria» (juego sobre el azar y la lotería): **descartado por Miguel el 24-12**. No le gusta el tema para adolescentes y llegaba tarde (la
   lotería de Navidad ya había pasado). No volver a proponer nada de lotería. Las piezas ligadas a una fecha, proponerlas con semanas de antelación.
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
