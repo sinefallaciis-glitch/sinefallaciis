@@ -2,6 +2,28 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-24 (jueves, 3.ª revisión) · «¿Cambias de idea?», para empezar la clase
+
+**Hecho**
+- **Pieza nueva: «¿Cambias de idea?»** (/recursos/cambias-de-idea/): diez casos para proyectar (cinco de 9-12 años y cinco de 12-16), de unos cinco
+  minutos. Se vota, se habla en parejas, se vuelve a votar y se ve la respuesta y cuánto ha cambiado la clase. Pantalla completa, teclado o mando
+  de presentaciones, minutero y versión en papel. No guarda ni envía nada.
+  Rigor (con búsqueda web; de Smith et al. 2009 solo se leyó el resumen) y lector escéptico: no apto en la primera versión. Los dos vieron
+  otra respuesta defendible en «Dos academias», «El titular» y «La bronca»; el escéptico, además, en «El casco». Reescritos los cuatro. Pedagógico y
+  lectura en voz alta: apto con cambios, aplicados. Las versiones finales de esos textos no han pasado una segunda ronda de rigor.
+  QA: los 40 pasos sin errores, móvil, teclado, sin JavaScript e impresión (4 hojas).
+- **Mejora: «Para familias y docentes» empieza por «¿Cuánto tiempo tienes?»** (5 minutos, 15-30, una sesión o varias semanas), en lugar de cuatro
+  párrafos llenos de enlaces.
+- **Arreglo pequeño:** la descripción de /juegos/ para buscadores solo hablaba de dos juegos; ahora, de los cinco.
+- **Plan para darse a conocer** entre docentes en enero: `docs/DIFUSION.md` (pendiente de Miguel).
+- PR #80 aprobada y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**KPIs antes → después**
+- Fichas 77 y juegos 5 (sin cambios) · páginas 117 → 118 · enlaces rotos 0 · fuera del mapa del sitio 0 · demasiado largas 0 ✅
+  (/para/docentes/ 7 → 7,5 de 10) · Lighthouse de las páginas tocadas 100/100/96-100/100 (el 96, el antirrobots). Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: ficha sobre las falsas alarmas (tasa base), que ninguna explica; cuento de la semana desde el 28-12.
+
 ## 2026-12-24 (jueves, 2.ª revisión) · La página de juegos, con dibujos
 
 **Hecho**

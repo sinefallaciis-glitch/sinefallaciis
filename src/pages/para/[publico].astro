@@ -44,14 +44,33 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
   {id === 'ninos' && (
     <p class="ver-todo">Para jugar: <a href="/juegos/el-misterio-de-las-galletas/">El misterio de las galletas</a>. Busca pistas y descubre quién ha cogido la galleta. También con voz, para quien aún no lee.</p>
   )}
+  {/* Docentes y familias (24-12-2026): el material suelto, ordenado por el tiempo que se tiene. */}
   {id === 'educadores' && (
-    <p class="ver-todo">Para la pared de clase: la <a href="/falacias/chuleta/">chuleta con todas las falacias en una hoja</a> y la <a href="/sesgos/chuleta/">de sesgos</a>. Para jugar: las barajas para recortar <a href="/recursos/baraja-de-falacias/">de falacias</a> y <a href="/recursos/baraja-de-sesgos/">de sesgos</a> y, con peques, <a href="/recursos/hoja-de-los-palitos/">la hoja de los palitos</a> (el experimento con el dado del cuento de la marmota Bárbara).</p>
-    <p class="ver-todo">Para preparar las clases: la <a href="/recursos/guia-didactica-cuentos/">guía didáctica de los cuentos (4-8 años)</a> y la <a href="/recursos/guia-didactica-9-12/">guía didáctica para 9-12 años</a>.</p>
+    <section class="por-tiempo" aria-labelledby="por-tiempo">
+      <h2 id="por-tiempo">¿Cuánto tiempo tienes?</h2>
+      <dl>
+        <dt>5 minutos</dt>
+        <dd><strong>Nuevo:</strong> <a href="/recursos/cambias-de-idea/">¿Cambias de idea?</a> Diez casos para proyectar: votar, hablar y volver a votar (9-16 años).</dd>
+        <dd><a href="/reto/">Reto del día</a>: un caso corto distinto cada día (desde 9 años).</dd>
+        <dd><a href="/juegos/el-misterio-de-las-galletas/">El misterio de las galletas</a>: pistas y preguntas, también con voz (4-8 años).</dd>
+        <dt>De 15 a 30 minutos</dt>
+        <dd><a href="/cuentos/">Un cuento</a> y sus preguntas para después (4-8 años).</dd>
+        <dd>Barajas para recortar: <a href="/recursos/baraja-de-falacias/">de falacias</a> y <a href="/recursos/baraja-de-sesgos/">de sesgos</a> (desde 9 años).</dd>
+        <dd><a href="/practica/te-la-cuelan/">¿Te la cuelan?</a> Anuncios y mensajes inventados: toca el trozo donde está la trampa (adolescentes).</dd>
+        <dt>Una sesión entera</dt>
+        <dd><a href="/recursos/sala-de-escape-el-armario-de-la-musica/">Sala de escape: el armario de la música</a> (9-12 años).</dd>
+        <dd><a href="/recursos/elige-tu-camino-el-poto-mustio/">Elige tu camino: el poto mustio</a>, para leer en voz alta y votar (9-12 años).</dd>
+        <dd>Jugar a <a href="/juegos/ya-que-estamos/">Ya que estamos…</a> y comparar los finales (adolescentes).</dd>
+        <dt>Varias semanas</dt>
+        <dd>Guías didácticas: <a href="/recursos/guia-didactica-cuentos/">cuentos (4-8 años)</a> y <a href="/recursos/guia-didactica-9-12/">9-12 años</a>.</dd>
+      </dl>
+      <p class="ver-todo">Para la pared: las chuletas <a href="/falacias/chuleta/">de falacias</a> y <a href="/sesgos/chuleta/">de sesgos</a>. Con peques, <a href="/recursos/hoja-de-los-palitos/">la hoja de los palitos</a>. Para practicar por su cuenta: <a href="/practica/">¿Qué falacia es?</a>, <a href="/practica/sesgos/">¿Qué sesgo es?</a> y todos los <a href="/juegos/">juegos</a>.</p>
+    </section>
   )}
-  {(['mayores', 'jovenes', 'educadores'] as PublicoId[]).includes(id) && (
+  {(['mayores', 'jovenes'] as PublicoId[]).includes(id) && (
     <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos cortos para ponerte a prueba</a> y <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos</a>. Para jugar: <a href="/juegos/la-bruma/">La Bruma</a>, una ciudad en 3D{id !== 'jovenes' && <>; <a href="/juegos/el-poto-mustio/">El caso del poto mustio</a>, de detectives, y <a href="/recursos/sala-de-escape-el-armario-de-la-musica/">la sala de escape</a></>}.</p>
   )}
-  {(['jovenes', 'adultos', 'educadores'] as PublicoId[]).includes(id) && (
+  {(['jovenes', 'adultos'] as PublicoId[]).includes(id) && (
     <p class="ver-todo"><strong>Nuevo:</strong> <a href="/practica/te-la-cuelan/">¿Te la cuelan?</a> Anuncios, comentarios y mensajes inventados: toca el trozo donde se esconde la trampa (tres tandas). Para jugar: <a href="/juegos/el-trilero/">El Trilero</a>, ocho pruebas con truco y una revancha{id !== 'adultos' && <>; y <a href="/juegos/ya-que-estamos/">Ya que estamos…</a>, un corto a medias y un fin de semana para decidir</>}.</p>
   )}
   {id === 'adultos' && (
@@ -114,6 +133,10 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
 </Base>
 
 <style>
+  .por-tiempo { margin-top: 1.5rem; max-width: var(--ancho-texto); }
+  .por-tiempo h2 { margin: 0 0 0.5rem; }
+  .por-tiempo dt { font-family: var(--sans); font-weight: 700; color: var(--acento); margin-top: 0.9rem; }
+  .por-tiempo dd { margin: 0.3rem 0 0; padding-left: 0.9rem; border-left: 2px solid var(--linea); }
   .grupo-publico { margin-top: 2rem; }
   .grupo-publico h2 { margin-bottom: 0.5rem; }
   .otros-publicos { margin-top: 2.5rem; }

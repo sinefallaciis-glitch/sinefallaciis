@@ -37,6 +37,9 @@ for (const s of secciones) {
   }
 }
 
+// Páginas sueltas con imagen propia (las que se comparten mucho y no son fichas de src/content)
+tarjetas.push({ id: 'recursos/cambias-de-idea', antetitulo: 'Para clase', titulo: '¿Cambias de idea?', texto: 'Diez arranques de clase de unos cinco minutos: votar, hablar y volver a votar. De 9 a 16 años.', ficha: true });
+
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const html = (t) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
   * { box-sizing: border-box; margin: 0; }
