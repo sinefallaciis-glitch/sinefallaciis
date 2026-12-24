@@ -99,6 +99,7 @@ const jsonLd = esError ? [] : [...datosSitio, ...datosMaterial, ...datosEstructu
       <div class="contenedor">
         <a class="marca" href="/">Sine <span>Fallaciis</span></a>
         <nav class="menu" aria-label="Secciones">
+          <a href="/juegos/" aria-current={ruta.startsWith('/juegos/') ? 'page' : undefined}>Juegos</a>
           {secciones.map((s) => (
             <a href={`/${s.id}/`} aria-current={ruta.startsWith(`/${s.id}/`) ? 'page' : undefined}>{s.nombre}</a>
           ))}

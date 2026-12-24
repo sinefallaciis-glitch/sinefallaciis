@@ -2,6 +2,17 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-23 (miércoles, 5.ª revisión) · «Juegos», en el menú
+
+**Hecho** (Miguel avisa de que los juegos son difíciles de encontrar)
+- «Juegos» es ahora la primera opción del menú, en todas las páginas, y la portada tiene un segundo botón, «Ir a los juegos», junto a
+  «Empieza aquí». Antes solo se llegaba desde la mitad de la portada, el pie y algunas páginas por edad.
+- PR #76 (El Trilero y «La revancha») aprobada por Miguel y publicada.
+
+**KPIs**: portada 8,6 → 8,7 de 10 pantallas · enlaces rotos 0 · demasiado largas 0 ✅.
+
+**Siguiente**: historia con opciones para adolescentes en videojuego; cuento de la semana desde el 28-12.
+
 ## 2026-12-23 (miércoles, 4.ª revisión) · El Trilero cobra vida y ofrece la revancha
 
 **Hecho** (petición de Miguel del 23-12: dedicar tiempo a los videojuegos y hacerlos más atractivos)
