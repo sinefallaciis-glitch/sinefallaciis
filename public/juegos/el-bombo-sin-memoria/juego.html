@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El bombo sin memoria</title>
+<!-- Sine Fallaciis, 24-12-2026. Cinco vecinos, cinco ideas sobre el azar. Quien juega predice y el bombo hace miles de sorteos
+     de verdad (Math.random) para comprobarlo. Textos y cuentas de cada ronda en la función rondas(). Sin dinero a propósito. -->
+<style>
+:root{--ink:#24182f;--soft:#5d5068;--card:#fff;--acc:#a3245f;--acc2:#6d1440;--gold:#ffc83d;--verde:#1b7048;--azul:#2a4fa3;--fondo:#4a1d4e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--fondo);color:var(--ink);font:17px/1.42 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,p{margin:0}h1,h2{line-height:1.14;letter-spacing:-.01em}
+h1{font-size:clamp(27px,8vw,36px)}h2{font-size:20px}
+a{color:var(--azul)}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:9px 15px;color:var(--ink);text-align:start}
+button:focus-visible,a:focus-visible{outline:3px solid #24182f;outline-offset:2px;box-shadow:0 0 0 3px #fff,0 0 0 7px var(--gold)}
+#panel:focus,#panel h1:focus,#panel h2:focus{outline:0}
+.go{background:var(--acc);color:#fff;text-align:center;box-shadow:0 4px 0 var(--acc2)}
+.sec{background:#f0e6f2;text-align:center}
+#app{max-width:560px;margin:0 auto;padding:8px 10px 18px;display:grid;gap:8px;align-content:start}
+#barra{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:15px}
+#puntos{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex:1}
+#puntos li{flex:1;height:10px;border-radius:9px;background:#ffffff2e}
+#puntos li.fue{background:var(--gold)}#puntos li.hoy{background:#fff}
+#bson{width:46px;min-height:44px;padding:0;display:grid;place-items:center;background:#ffffff26;border-radius:99px;flex:none}
+#bson svg{width:24px;height:24px}#bson[aria-pressed=false] .on,#bson[aria-pressed=true] .off{display:none}
+#escena{position:relative;border-radius:18px;overflow:hidden;background:#f7b267;box-shadow:0 6px 0 #0004}
+#escena>svg{display:block;width:100%;height:auto}
+#bola{position:absolute;right:4%;bottom:8%;background:#fff;border:4px solid var(--ink);border-radius:99px;min-width:64px;padding:3px 10px;text-align:center;font-weight:800;font-size:21px;font-variant-numeric:tabular-nums}
+#dice{position:absolute;right:3%;top:7%;width:47%;background:#fff;border-radius:16px 16px 16px 4px;padding:7px 11px;font-size:15.5px;line-height:1.25;font-weight:600}
+#rejas{transform-box:view-box;transform-origin:130px 92px}
+.gira #rejas{animation:rueda 1s linear infinite}
+.gira #bolas{animation:bota .28s ease-in-out infinite alternate}
+@keyframes rueda{to{transform:rotate(360deg)}}
+@keyframes bota{from{transform:translateY(2px)}to{transform:translateY(-9px)}}
+#panel{background:var(--card);border-radius:22px;border:5px solid #24182f;padding:13px 13px 15px;box-shadow:0 6px 0 #0004;display:grid;gap:11px}
+.vecino{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center}
+.vecino svg{width:58px;height:58px}
+.vecino p{background:#fff1d6;border-radius:4px 15px 15px 15px;padding:8px 12px}
+.vecino b{display:block;font-size:14px;color:#7a3c00}
+.ops{display:grid;gap:8px}
+.ops button{background:#f0e6f2;border:2px solid #d9c5de}
+.eleg{font-size:15px;color:var(--soft)}
+.barras{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:0}
+.barras h3{margin:4px 0 0;font-size:15.5px}
+.fila{display:grid;gap:3px}
+.fila .et{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.fila .et b{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.via{height:18px;border-radius:9px;background:#eee4f0;overflow:hidden}
+.via i{display:block;height:100%;background:var(--azul);border-radius:9px}
+.via i.b{background:var(--acc)}
+.cien{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.cien i{aspect-ratio:1;border-radius:99px;background:#e6dbe9}
+.cien i.si{background:var(--acc)}.cien i.no{background:#bfb0c6}
+.porque{background:#fff6d9;border-left:5px solid var(--gold);border-radius:0 12px 12px 0;padding:9px 12px;display:grid;gap:7px;font-size:16.5px}
+.sello{justify-self:start;font-weight:800;border-radius:99px;padding:2px 12px;font-size:15px;color:#fff;background:var(--acc)}.sello.d{background:var(--verde)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dos button{text-align:center}
+.lista{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.lista li{border-left:5px solid var(--gold);padding-left:10px}
+.meta{font-size:15px;color:var(--soft)}
+@media (min-width:900px) and (min-height:480px),(min-width:640px) and (max-height:479px){
+ #app{max-width:1080px;grid-template-columns:minmax(0,1fr) minmax(320px,1fr);gap:12px}#barra{grid-column:1/-1}#escena{align-self:start}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="barra">
+  <ol id="puntos" role="img" aria-label="Todavía no has empezado"></ol>
+  <button id="bson" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9.500H7L12 5.500V18.500L7 14.500H4Z" fill="#fff"/><path class="on" d="M15.500 9Q17.500 12 15.500 15M18.500 6.500Q22 12 18.500 17.500"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button>
+ </div>
+ <div id="escena">
+  <svg viewBox="0 0 400 190" aria-hidden="true">
+   <rect width="400" height="190" fill="#f7b267"/>
+   <path d="M0 0H400V16Q380 34 360 16Q340 34 320 16Q300 34 280 16Q260 34 240 16Q220 34 200 16Q180 34 160 16Q140 34 120 16Q100 34 80 16Q60 34 40 16Q20 34 0 16Z" fill="#c8386f"/>
+   <rect y="160" width="400" height="30" fill="#8f3f63"/>
+   <path d="M62 168L92 92M198 168L168 92" stroke="#5a2b12" stroke-width="11" stroke-linecap="round"/>
+   <path d="M194 92H222V116" stroke="#5a2b12" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="222" cy="122" r="9" fill="#a3245f"/>
+   <circle cx="130" cy="92" r="66" fill="#fff4dc"/>
+   <g id="bolas" stroke="#5a2b12" stroke-width="2"><circle cx="92" cy="128" r="10" fill="#ffc83d"/><circle cx="111" cy="139" r="10" fill="#e85d75"/><circle cx="131" cy="143" r="10" fill="#6aa9e9"/><circle cx="151" cy="138" r="10" fill="#7cc47f"/><circle cx="169" cy="127" r="10" fill="#ffc83d"/><circle cx="121" cy="124" r="10" fill="#7cc47f"/><circle cx="142" cy="123" r="10" fill="#e85d75"/></g>
+   <g id="rejas" fill="none" stroke="#c98a1b" stroke-width="4"><path d="M130 26V52M130 132V158M64 92H84M176 92H196M83 45L99 61M177 45L161 61M83 139L99 123M177 139L161 123"/></g>
+   <circle cx="130" cy="92" r="66" fill="none" stroke="#c98a1b" stroke-width="9"/>
+   <g id="cara"><circle cx="108" cy="80" r="15" fill="#fff" stroke="#24182f" stroke-width="3"/><circle cx="152" cy="80" r="15" fill="#fff" stroke="#24182f" stroke-width="3"/><g id="pupilas" fill="#24182f"><circle cx="111" cy="81" r="6"/><circle cx="155" cy="81" r="6"/></g><path id="boca" d="M112 101Q130 113 148 101" fill="none" stroke="#24182f" stroke-width="5" stroke-linecap="round"/></g>
+  </svg>
+  <p id="dice"></p>
+  <div id="bola" aria-hidden="true" hidden></div>
+ </div>
+ <div id="panel"></div>
+</div>
+<p id="voz" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const guarda=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const az=n=>Math.floor(Math.random()*n);
+const uno=a=>a[az(a.length)];
+const tres=n=>String(n).padStart(3,'0');
+const mil=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+const dec=n=>n.toFixed(1).replace('.',',');
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Sonido: clics del bombo y campanita. */
+let ac,son=lee('bombo-sonido',true);
+const pone=()=>$('#bson').setAttribute('aria-pressed',son);
+$('#bson').onclick=()=>{son=!son;guarda('bombo-sonido',son);pone();nota(660,.1)};
+function nota(f,d,t=0){if(!son)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+ const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.09,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d)}catch{}}
+
+/* Vecinos: cabezas sencillas. */
+const cabeza=(piel,pelo,forma,extra='')=>`<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#ffd98a"/><path d="M8 60Q10 46 30 46T52 60Z" fill="${extra||'#2a4fa3'}"/><circle cx="30" cy="30" r="16" fill="${piel}"/><path d="${forma}" fill="${pelo}"/><circle cx="24" cy="31" r="2.300" fill="#24182f"/><circle cx="36" cy="31" r="2.300" fill="#24182f"/><path d="M25 38Q30 42 35 38" stroke="#24182f" stroke-width="2.200" fill="none" stroke-linecap="round"/></svg>`;
+const PELO={corto:'M14 28Q13 12 30 12T46 28Q38 20 30 21T14 28Z',largo:'M12 42Q8 10 30 11T48 42L44 42Q46 24 34 21Q22 22 16 28L16 42Z',mono:'M14 27Q14 14 30 14T46 27Q38 20 30 21T14 27ZM23 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0Z',gorra:'M13 25Q14 12 30 12T46 25L55 27Q54 30 46 28H13Z'};
+const CARAS={Casilda:cabeza('#f0c39c','#b9b3c0',PELO.mono,'#1b7048'),Fermín:cabeza('#d9a272','#4a2c18',PELO.gorra,'#a3245f'),Nerea:cabeza('#a86f45','#24182f',PELO.largo,'#c2571a'),Tomás:cabeza('#f3cdaa','#c2571a',PELO.corto,'#2a4fa3'),Amparo:cabeza('#e3b189','#6b3a1e',PELO.largo,'#7b4fa8')};
+
+/* ---------- Las cinco rondas ----------
+   sim() devuelve un simulador: paso(n) hace n sorteos más; pinta() dibuja el resultado; total = sorteos que hace en total. */
+const fila=(et,v,max,txt,b)=>`<div class="fila"><div class="et"><span>${et}</span><b>${txt}</b></div><div class="via"><i class="${b?'b':''}" style="width:${max?Math.min(100,100*v/max):0}%"></i></div></div>`;
+const barras=h=>`<div class="barras">${h}</div>`;
+function rondas(){
+ const feo=uno(['000','111','444','999','123']);
+ let normal;do normal=tres(100+az(900));while(new Set(normal).size<3||'0123456789'.includes(normal)||'9876543210'.includes(normal));
+ const fin=az(10),equipo=1+az(10);
+ let sueno;do sueno=tres(100+az(900));while(new Set(sueno).size<3);
+ return [
+ {quien:'Casilda',dice:`¿Te han dado el boleto ${feo}? ¡Uy, qué feo! Cámbialo por el ${normal}, que ese sí puede salir.`,
+  bombo:'Tengo mil bolas: de la 000 a la 999. ¿Hacemos cien mil sorteos y contamos?',
+  preg:'En cien mil sorteos, ¿cuál de los dos números saldrá más veces?',
+  ops:[`El ${normal}, con mucha diferencia`,`El ${feo}, con mucha diferencia`,'Ninguno: saldrán casi las mismas veces'],ok:2,total:100000,
+  sim(){let a=0,b=0;return{paso(n){let x;while(n--){x=az(1000);if(x===+feo)a++;else if(x===+normal)b++}return tres(x)},
+   pinta:()=>barras(fila(`Salió el ${feo}`,a,160,`${a} ${a===1?'vez':'veces'}`,1)+fila(`Salió el ${normal}`,b,160,`${b} ${b===1?'vez':'veces'}`)),
+   voz:()=>`El ${feo} salió ${a} veces y el ${normal}, ${b}.`}},
+  fin:'¿Números feos? Yo solo veo bolas. Y todas pesan lo mismo.',
+  porque:[`Cada número tiene <strong>una sola bola</strong>. Por eso los dos salen unas 100 veces. Si uno gana, es casualidad: pulsa «Otros cien mil» y verás cómo cambia.`,
+   `El ${feo} llama la atención porque hay pocos números así y muchísimos del montón. Pero tú no llevas «todos los del montón»: llevas uno.`],
+  lema:'Los números feos no existen. Cada boleto tiene una bola.'},
+ {quien:'Fermín',dice:`Lo apunto todo. Llevamos veinte sorteos sin que salga un número acabado en ${fin}. ¡En el próximo sale, que ya toca!`,
+  bombo:'Cada bola que sale vuelve dentro. ¿Veinte sorteos, dice? ¿Qué veinte sorteos?',
+  preg:`Cuando pasan veinte sorteos o más sin un número acabado en ${fin}, ¿qué ocurre en el siguiente?`,
+  ops:[`Es más fácil que acabe en ${fin}`,'Lo mismo que en cualquier otro sorteo',`Es más difícil que acabe en ${fin}`],ok:1,total:100000,
+  sim(){let t=0,s=0,racha=0,c=0,e=0;return{paso(n){let x;while(n--){x=az(1000);const y=x%10===fin;t++;if(y)s++;if(racha>=20){c++;if(y)e++}racha=y?0:racha+1}return tres(x)},
+   pinta:()=>`<p>Veces que el bombo llevaba veinte sorteos o más sin un número acabado en ${fin}: <strong>${mil(c)}</strong>. ¿Y el siguiente?</p>`+barras(fila(`Acaba en ${fin} después de esa mala racha`,c?100*e/c:0,30,`${dec(c?100*e/c:0)} de cada 100`,1)+fila(`Acaba en ${fin} en un sorteo cualquiera`,100*s/t,30,`${dec(100*s/t)} de cada 100`)),
+   voz:()=>`Después de la mala racha, ${dec(100*e/c)} de cada 100. En un sorteo cualquiera, ${dec(100*s/t)} de cada 100.`}},
+  fin:'Me devuelven la bola y empiezo de cero. Encantado de conocerte.',
+  porque:[`Hay diez finales posibles, del 0 al 9. Así que un número acaba en ${fin} unas 10 veces de cada 100. Con mala racha o sin ella.`,
+   'El cuaderno de Fermín está bien apuntado. Pero el bombo no lo lee. Creer que «ya toca» se llama <strong>falacia del jugador</strong>.'],
+  lema:'Si la bola vuelve al bombo, nunca «ya toca».'},
+ {quien:'Nerea',dice:`En la rifa del torneo hay diez equipos, diez bolas y diez premios distintos. La bola que sale ya no vuelve al bombo. Han salido seis y el equipo ${equipo} sigue esperando. ¡Ahora es más fácil que salga!`,
+  bombo:'¿Pero no habíamos quedado en que no tengo memoria?',
+  preg:`¿Tiene ahora el equipo ${equipo} más posibilidades de salir en la próxima bola que las que tenía en la primera?`,
+  ops:['Sí, ahora tiene más','No, tiene las mismas','No, ahora tiene menos'],ok:0,total:100000,
+  sim(){let t=0,p=0,c=0,e=0;return{paso(n){let ult=1;while(n--){t++;const b=[1,2,3,4,5,6,7,8,9,10];let pos=0;for(let k=1;k<=7;k++){const j=az(b.length),x=b[j];b[j]=b[b.length-1];b.pop();ult=x;if(x===equipo){pos=k;break}}if(pos===1)p++;if(pos===0||pos===7)c++;if(pos===7)e++}return String(ult)},
+   pinta:()=>barras(fila('Sale en la primera bola',100*p/t,40,`${dec(100*p/t)} de cada 100`)+fila('Sale en la séptima, si aún no había salido',c?100*e/c:0,40,`${dec(c?100*e/c:0)} de cada 100`,1)),
+   voz:()=>`En la primera bola, ${dec(100*p/t)} de cada 100. En la séptima, si aún no había salido, ${dec(100*e/c)} de cada 100.`}},
+  fin:'¡De esto sí me entero! Tenía diez bolas y ahora me quedan cuatro.',
+  porque:['Nerea tiene razón. Al principio era una bola entre diez: 10 de cada 100. Ahora es una entre cuatro: 25 de cada 100.',
+   'La diferencia no está en la memoria del bombo, sino en <strong>lo que tiene dentro</strong>. Antes de decir «ya toca» o «da igual», pregunta: ¿la bola que sale vuelve al bombo?'],
+  lema:'Si la bola no vuelve, lo de antes sí cuenta.',boton:'Otras cien mil rifas'},
+ {quien:'Tomás',dice:'En la rifa de las fiestas hay mil boletos gratis, repartidos en varios puestos. La Herradura da 600 y El Rincón, 20. El premio cae más veces en La Herradura que en ningún otro puesto. ¡Ese puesto da suerte! Yo hago cola allí.',
+  bombo:'A mí nadie me dice dónde os dan los boletos.',
+  preg:'Vas a coger un solo boleto. ¿Dónde es más fácil que te toque el premio: en La Herradura o en El Rincón?',
+  ops:['En los dos igual','En La Herradura','En El Rincón'],ok:0,total:100000,
+  sim(){let h=0,r=0;return{paso(n){let x;while(n--){x=az(1000);if(x<600)h++;else if(x<620)r++}return tres(x)},
+   pinta:()=>{const m=Math.max(h/600,r/20)*1.500||1;return barras('<h3>Premios que han caído en cada puesto</h3>'+fila('La Herradura (600 boletos)',h,65000,mil(h),1)+fila('El Rincón (20 boletos)',r,65000,mil(r))+'<h3>Premios por cada boleto que reparten</h3>'+fila('La Herradura',h/600,m,Math.round(h/600),1)+fila('El Rincón',r/20,m,Math.round(r/20)))},
+   voz:()=>`Premios: ${mil(h)} en La Herradura y ${mil(r)} en El Rincón. Por cada boleto: ${Math.round(h/600)} y ${Math.round(r/20)}.`}},
+  fin:'Yo saco un número. Del puesto no sé nada.',
+  porque:['La Herradura da más premios porque <strong>reparte más boletos</strong>. También tiene muchísima más gente que se queda sin premio, pero de esa no se habla.',
+   'Para tu boleto, lo que cuenta son los premios por cada boleto que reparten. Y ahí los dos puestos van casi igual. Así que ponte en la cola más corta.'],
+  lema:'Donde se reparten más boletos, caen más premios. Pero tu boleto vale lo mismo.'},
+ {quien:'Amparo',dice:`Anoche mi cuñado soñó con el ${sueno}. ¡Y hoy ha salido! Eso no puede ser casualidad.`,
+  bombo:'Su cuñado no es el único que sueña. Imagina a mil personas soñando números.',
+  preg:'Si mil personas sueñan cada noche con un número, ¿en cuántos sorteos de cada 100 habrá acertado alguna?',
+  ops:['En ninguno o casi ninguno','En unos 10','En más de la mitad'],ok:2,total:100,
+  sim(){const g=[];return{paso(n){let x;while(n--){x=az(1000);let ok=false;for(let i=0;i<1000;i++)if(az(1000)===x){ok=true;break}g.push(ok)}return tres(x)},
+   pinta(){const s=g.filter(Boolean).length;let h='';for(let i=0;i<100;i++)h+=`<i class="${i<g.length?(g[i]?'si':'no'):''}"></i>`;return `<div class="cien" aria-hidden="true">${h}</div><p>Cada círculo es un sorteo. En granate, los que alguien había soñado: <strong>${s} de ${g.length}</strong>.</p>`},
+   voz:()=>`Alguien había soñado el número en ${g.filter(Boolean).length} de 100 sorteos.`}},
+  fin:'¿Sueños? Yo ni duermo. Bueno, no me acuerdo.',
+  porque:['A una persona concreta le pasará muy pocas veces: en 1 de cada 1000 sorteos. Pero con mil personas soñando, lo normal es que <strong>alguien</strong> acierte. A la larga, en unos 63 sorteos de cada 100. Lo de las mil personas es un suponer: cuanta más gente sueñe, más fácil es que alguien acierte.',
+   'El cuñado de Amparo puede decir la verdad. Lo que falta son todas las personas que soñaron otro número y no se lo contaron a nadie. Es el <strong>sesgo del superviviente</strong>.'],
+  lema:'Detrás de un acierto increíble puede haber cientos de fallos que nadie cuenta.',boton:'Otros cien sorteos'}];
+}
+
+/* ---------- Partida ---------- */
+let R,i,bien,ocupado=false,turno=0;
+const panel=$('#panel');
+function pon(html,foco=true){panel.innerHTML=html;if(foco){const h=panel.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}scrollTo(0,0)}}
+function puntos(){$('#puntos').innerHTML=R.map((_,k)=>`<li class="${k<i?'fue':k===i?'hoy':''}"></li>`).join('');$('#puntos').setAttribute('aria-label',i<5?`Ronda ${i+1} de 5`:'Partida terminada')}
+function cara(m){$('#boca').setAttribute('d',{bien:'M112 101Q130 113 148 101',oh:'M122 104a8 7 0 1 0 16 0a8 7 0 1 0-16 0Z',duda:'M114 107Q124 100 132 106T148 103'}[m]);$('#pupilas').setAttribute('transform',m==='duda'?'translate(3 -6)':'')}
+function habla(t,m='bien'){$('#dice').textContent=t;cara(m)}
+
+function inicio(){
+ turno++;R=rondas();i=-1;bien=0;$('#bola').hidden=true;puntos();$('#puntos').setAttribute('aria-label','Todavía no has empezado');
+ habla('Hola, soy el bombo. ¿Nos conocemos? Es que no me acuerdo de nada.','duda');
+ pon(`<h1>El bombo sin memoria</h1><p>En Valdebombo, todo el mundo tiene una teoría sobre el azar. Cinco personas te contarán la suya.</p><p>Primero, <strong>di qué crees que va a pasar</strong>. Después, el bombo hará un montón de sorteos en unos segundos y verás si acertabas.</p><button class="go" id="ya">Dale a la manivela</button>`,turno>1);
+ $('#ya').onclick=()=>{nota(520,.12);i=0;pregunta()};
+}
+function pregunta(){
+ const r=R[i];puntos();$('#bola').hidden=true;habla(r.bombo,'duda');
+ pon(`<div class="vecino">${CARAS[r.quien]}<p><b>${r.quien}</b>«${r.dice}»</p></div><h2>${r.preg}</h2><div class="ops">${r.ops.map((o,k)=>`<button data-k="${k}">${o}</button>`).join('')}</div>`);
+ panel.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{r.eleg=+b.dataset.k;if(r.eleg===r.ok)bien++;gira(true)});
+}
+function gira(primera){
+ if(ocupado)return;ocupado=true;
+ const r=R[i],s=r.sim(),pasos=r.total<=100?25:40,lote=r.total/pasos;let k=0;
+ $('#escena').classList.add('gira');$('#bola').hidden=false;habla('¡Allá voy!','oh');
+ if(primera)pon(`<p class="eleg">Tú has dicho: <strong>${r.ops[r.eleg]}</strong>.</p><h2 id="cuenta">El bombo gira…</h2><div id="graf"></div><div id="tras"></div>`);
+ else{panel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-disabled','true'));scrollTo({top:0,behavior:quieto?'auto':'smooth'})}
+ const acaba=()=>{ocupado=false;$('#escena').classList.remove('gira');$('#graf').innerHTML=s.pinta();$('#cuenta').textContent=`${mil(r.total)} ${i===2?'rifas':'sorteos'} después…`;habla(r.fin);
+  $('#voz').textContent=s.voz();nota(784,.15);nota(1047,.3,.13);if(primera)explica(r);else{panel.querySelectorAll('button').forEach(b=>b.removeAttribute('aria-disabled'))}};
+ const da=()=>{const x=s.paso(lote);k++;if(!quieto||k===pasos){$('#bola').textContent=x;$('#graf').innerHTML=s.pinta();$('#cuenta').textContent=`${mil(k*lote)} ${i===2?'rifas':'sorteos'}…`}
+  if(!quieto&&k%3===0)nota(200+az(160),.05);
+  if(k>=pasos)acaba();else if(quieto)da();else setTimeout(da,65)};
+ da();
+}
+function explica(r){
+ const ok=r.eleg===r.ok;
+ $('#tras').innerHTML=`<div style="display:grid;gap:11px"><span class="sello ${ok?'d':''}">${ok?'¡Lo has visto venir!':'El azar te ha sorprendido'}</span><div class="porque">${r.porque.map(p=>`<p>${p}</p>`).join('')}</div><div class="dos"><button class="sec" id="otra">${r.boton||'Otros cien mil'}</button><button class="go" id="sig">${i<4?'Siguiente':'Terminar'}</button></div></div>`;
+ $('#otra').onclick=()=>gira(false);
+ $('#sig').onclick=()=>{if(ocupado)return;i++;i<5?pregunta():final()};
+}
+function final(){
+ puntos();$('#bola').hidden=true;habla('Ha sido un placer. ¿Tú quién eras?','duda');
+ const t=bien===5?'Has visto venir los cinco resultados.':bien===0?'El azar te ha sorprendido las cinco veces. A mucha gente le pasa.':`Has visto venir ${bien} de los 5 resultados. ${bien<5?'El azar engaña a mucha gente.':''}`;
+ pon(`<h1>Lo que el bombo no recuerda</h1><p>${t}</p><ul class="lista">${R.map(r=>`<li>${r.lema}</li>`).join('')}</ul><h2>Tres preguntas para llevarte</h2><p>1. ¿La bola que sale vuelve al bombo?<br>2. Si un sitio da muchos premios, ¿cuántos boletos reparte?<br>3. Cuando alguien cuenta un acierto increíble, ¿cuántos fallos no te ha contado nadie?</p><button class="go" id="rep">Jugar con otros números</button><p class="meta">Para saber más: <a href="/falacias/falacia-del-jugador/" target="_top">falacia del jugador</a> y <a href="/sesgos/sesgo-del-superviviente/" target="_top">sesgo del superviviente</a>. ¿Y la lotería de verdad? Te lo contamos en <a id="lot" href="/juegos/el-bombo-sin-memoria/#loteria" target="_top">la página del juego</a>.</p>`);
+ $('#rep').onclick=inicio;
+ // Dentro de la página del juego, el enlace solo cambiaría el ancla: hay que cerrar antes la capa.
+ $('#lot').onclick=()=>{try{if(parent!==window)parent.document.querySelector('[data-juego-salir]')?.click()}catch{}};
+}
+pone();inicio();
+</script>
+</body>
+</html>

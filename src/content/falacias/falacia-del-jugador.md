@@ -16,7 +16,7 @@ orden: 23
 ## Qué es
 
 Lanzas una moneda al aire. Cara. Otra vez: cara. Y otra, y otra, y otra. Cinco caras seguidas.
-Casi todo el mundo siente lo mismo: «Ahora **tiene que** salir cruz. Ya toca».
+Es fácil pensar: «Ahora **tiene que** salir cruz. Ya toca».
 
 Pero la moneda no lleva la cuenta. En la sexta tirada, cara y cruz siguen teniendo **las mismas
 posibilidades**: una de dos.
@@ -155,5 +155,5 @@ las dos puede ir por delante por pura suerte; con muchas, las dos rondan la mita
 [causa falsa](/falacias/causa-falsa/) ·
 [*non sequitur*](/falacias/non-sequitur/) ·
 [generalización apresurada](/falacias/generalizacion-apresurada/).
-¿Quieres practicar más? Prueba los acertijos de
-[Detectives de falacias](/recursos/detectives-de-falacias/).
+¿Quieres comprobar con cien mil sorteos si alguna vez «ya toca»? Juega a
+[El bombo sin memoria](/juegos/el-bombo-sin-memoria/).

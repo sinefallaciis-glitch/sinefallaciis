@@ -3,8 +3,16 @@
 // Cada juego tiene su página (src/pages/juegos/<juego>.astro) y el juego en sí en public/juegos/<juego>/juego.html.
 import Base from '../../layouts/Base.astro';
 import Comentario from '../../components/Comentario.astro';
+import PortadaJuego from '../../components/PortadaJuego.astro';
 
 const juegos = [
+  {
+    url: '/juegos/el-bombo-sin-memoria/',
+    titulo: 'El bombo sin memoria',
+    publico: 'Adolescentes y adultos',
+    texto: '¿Hay números feos? ¿A alguno «ya le toca»? Cinco personas tienen su teoría sobre el azar. Tú predices y el bombo hace cien mil sorteos para comprobarlo.',
+    duracion: 'Unos 5 minutos',
+  },
   {
     url: '/juegos/ya-que-estamos/',
     titulo: 'Ya que estamos…',
@@ -66,6 +74,7 @@ const enCompania = [
   <ul class="juegos-lista">
     {juegos.map((j) => (
       <li class="caja">
+        <PortadaJuego juego={j.url.split('/')[2]} mini />
         <h2><a href={j.url}>{j.titulo}</a></h2>
         <p class="meta">{j.publico} · {j.duracion}</p>
         <p>{j.texto}</p>

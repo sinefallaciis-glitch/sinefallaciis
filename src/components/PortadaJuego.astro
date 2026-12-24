@@ -1,0 +1,99 @@
+---
+// Dibujos de portada de los juegos (24-12-2026): los usan la página de cada juego y las tarjetas de /juegos/.
+// Un juego nuevo: añadir aquí su dibujo (SVG propio, sin id para que no se repitan) con el nombre de su carpeta.
+interface Props { juego: string; mini?: boolean }
+const { juego, mini = false } = Astro.props;
+const dibujos: Record<string, string> = {
+  'el-bombo-sin-memoria': `<svg viewBox="0 0 600 190" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="190" fill="#f7b267" /><path d="M0 0H600V16Q580 34 560 16Q540 34 520 16Q500 34 480 16Q460 34 440 16Q420 34 400 16Q380 34 360 16Q340 34 320 16Q300 34 280 16Q260 34 240 16Q220 34 200 16Q180 34 160 16Q140 34 120 16Q100 34 80 16Q60 34 40 16Q20 34 0 16Z" fill="#c8386f" /><rect y="160" width="600" height="30" fill="#8f3f63" />
+  <g transform="translate(40 0)"><path d="M62 168L92 92M198 168L168 92" stroke="#5a2b12" stroke-width="11" stroke-linecap="round"/>
+   <path d="M194 92H222V116" stroke="#5a2b12" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="222" cy="122" r="9" fill="#a3245f"/>
+   <circle cx="130" cy="92" r="66" fill="#fff4dc"/>
+   <g stroke="#5a2b12" stroke-width="2"><circle cx="92" cy="128" r="10" fill="#ffc83d"/><circle cx="111" cy="139" r="10" fill="#e85d75"/><circle cx="131" cy="143" r="10" fill="#6aa9e9"/><circle cx="151" cy="138" r="10" fill="#7cc47f"/><circle cx="169" cy="127" r="10" fill="#ffc83d"/><circle cx="121" cy="124" r="10" fill="#7cc47f"/><circle cx="142" cy="123" r="10" fill="#e85d75"/></g>
+   <g fill="none" stroke="#c98a1b" stroke-width="4"><path d="M130 26V52M130 132V158M64 92H84M176 92H196M83 45L99 61M177 45L161 61M83 139L99 123M177 139L161 123"/></g>
+   <circle cx="130" cy="92" r="66" fill="none" stroke="#c98a1b" stroke-width="9"/>
+   <g><circle cx="108" cy="80" r="15" fill="#fff" stroke="#24182f" stroke-width="3"/><circle cx="152" cy="80" r="15" fill="#fff" stroke="#24182f" stroke-width="3"/><g transform="translate(3 -6)" fill="#24182f"><circle cx="111" cy="81" r="6"/><circle cx="155" cy="81" r="6"/></g><path d="M114 107Q124 100 132 106T148 103" fill="none" stroke="#24182f" stroke-width="5" stroke-linecap="round"/></g></g>
+  <g font-family="system-ui, sans-serif" fill="#24182f"><rect x="320" y="46" width="236" height="46" rx="16" fill="#fff" /><text x="338" y="76" font-size="20" font-weight="700">¿Nos conocemos?</text>
+  <g font-size="22" font-weight="800" text-anchor="middle"><rect x="340" y="110" width="76" height="38" rx="19" fill="#fff" stroke="#24182f" stroke-width="4" /><text x="378" y="137">000</text><rect x="440" y="110" width="76" height="38" rx="19" fill="#fff" stroke="#24182f" stroke-width="4" /><text x="478" y="137">583</text></g></g>
+</svg>`,
+  'ya-que-estamos': `<svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="200" fill="#232b45" />
+  <rect x="40" y="26" width="250" height="138" rx="8" fill="#a9d3ee" />
+  <path d="M40 126Q110 96 170 118T290 108V156q0 8-8 8H48q-8 0-8-8Z" fill="#8cc474" />
+  <g stroke="#5f8fc9" stroke-width="4" stroke-linecap="round"><path d="M76 52v12M112 42v12M250 50v12M224 40v12M264 84v12M66 88v12" /></g>
+  <g transform="translate(160 160) scale(.95)">
+    <path d="M-30-24Q-58-18-70-34Q-58-4-24-8Z" fill="#4d9e57" />
+    <path d="M-15-14h12v18h-15q-2-6 3-6ZM7-14h12v18H4q-2-6 3-6Z" fill="#3c8547" />
+    <ellipse cx="-4" cy="-28" rx="31" ry="22" fill="#5cb567" /><ellipse cx="0" cy="-20" rx="19" ry="12" fill="#a9dba0" />
+    <g fill="#f08a3c"><circle cx="-24" cy="-46" r="6" /><circle cx="-10" cy="-51" r="7" /><circle cx="5" cy="-49" r="6" /></g>
+    <path d="M12-34Q14-62 22-68L38-60Q30-48 28-28Z" fill="#5cb567" /><ellipse cx="36" cy="-70" rx="21" ry="15" fill="#5cb567" />
+    <circle cx="33" cy="-77" r="6" fill="#fff" /><circle cx="35" cy="-77" r="3" fill="#1d2433" />
+    <g transform="translate(26 -30) rotate(8)"><path d="M0 0V-70" stroke="#7a4a2a" stroke-width="4" /><path d="M-46-62Q0-112 46-62Q34-72 23-62Q12-72 0-62Q-12-72-23-62Q-34-72-46-62Z" fill="#e2473f" /></g>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="17" fill="#1d2433">
+    <rect x="318" y="30" width="244" height="38" rx="13" fill="#edf1f9" /><text x="334" y="55">Llevamos TRES SEMANAS</text>
+    <rect x="318" y="80" width="200" height="38" rx="13" fill="#edf1f9" /><text x="334" y="105">¿Cuánto nos falta?</text>
+    <rect x="318" y="130" width="70" height="34" rx="13" fill="#dcebd9" /><g fill="#4c566b"><circle cx="338" cy="147" r="4" /><circle cx="353" cy="147" r="4" /><circle cx="368" cy="147" r="4" /></g>
+  </g>
+</svg>`,
+  'el-poto-mustio': `<svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="200" fill="#f3dfc1" />
+  <rect x="60" y="14" width="480" height="140" fill="#a9cfe6" />
+  <path d="M60 124Q180 96 300 118T540 112V154H60Z" fill="#eef6fb" />
+  <g fill="#fff"><circle cx="110" cy="44" r="4" /><circle cx="250" cy="34" r="3" /><circle cx="330" cy="70" r="4" /><circle cx="410" cy="36" r="3" /><circle cx="505" cy="60" r="4" /><circle cx="215" cy="82" r="3" /></g>
+  <g fill="none" stroke="#fffaf0" stroke-width="9"><rect x="60" y="14" width="480" height="140" /><path d="M300 14V154" /></g>
+  <rect x="40" y="154" width="520" height="16" rx="5" fill="#fffaf0" />
+  <g stroke="#4c7a3a" stroke-width="4" fill="none"><path d="M170 112Q150 84 124 122M170 112Q190 84 218 122M170 112Q160 78 138 104M170 112Q182 78 204 104" /></g>
+  <g fill="#8da659"><path d="M124 118q-14 14 0 34q14-20 0-34ZM204 100q-14 14 0 34q14-20 0-34Z" /></g>
+  <g fill="#e3bf3b"><path d="M218 118q-14 14 0 34q14-20 0-34ZM138 100q-14 14 0 34q14-20 0-34Z" /></g>
+  <path d="M144 112H196L189 154H151Z" fill="#4a7fb5" />
+  <g transform="translate(410 84)"><circle r="46" fill="#ffffff55" stroke="#7c4a00" stroke-width="10" /><path d="M34 34L74 74" stroke="#7c4a00" stroke-width="16" stroke-linecap="round" /><text y="19" text-anchor="middle" font-size="54" font-weight="800" fill="#c2410c" font-family="system-ui, sans-serif">?</text></g>
+</svg>`,
+  'la-bruma': `<svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="220" fill="#3a2a55" />
+  <circle cx="470" cy="60" r="34" fill="#ffb38a" opacity=".55" />
+  <g fill="#5b4a7a">
+    <rect x="20" y="70" width="70" height="150" /><rect x="105" y="40" width="60" height="180" />
+    <rect x="390" y="85" width="80" height="135" /><rect x="490" y="50" width="70" height="170" />
+  </g>
+  <g fill="#ffe9a8" opacity=".8">
+    <rect x="35" y="90" width="12" height="14" /><rect x="62" y="120" width="12" height="14" />
+    <rect x="120" y="70" width="12" height="14" /><rect x="140" y="110" width="12" height="14" />
+    <rect x="410" y="110" width="12" height="14" /><rect x="510" y="80" width="12" height="14" />
+  </g>
+  <g fill="#a15cff" opacity=".45">
+    <circle cx="250" cy="170" r="40" /><circle cx="285" cy="150" r="32" /><circle cx="330" cy="175" r="44" />
+  </g>
+  <circle cx="210" cy="190" r="70" fill="#ffc56b" opacity=".18" />
+  <rect x="200" y="160" width="20" height="40" rx="8" fill="#ff5e7e" /><circle cx="210" cy="150" r="10" fill="#f1c7a5" />
+  <circle cx="226" cy="180" r="6" fill="#fff1b8" />
+</svg>`,
+  'el-trilero': `<svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="200" fill="#20306b" />
+  <ellipse cx="300" cy="178" rx="260" ry="16" fill="#0003" />
+  <g><path d="M92 175 L112 60 Q150 44 188 60 L208 175 Z" fill="#ff5d5d" /></g>
+  <g><path d="M242 175 L262 60 Q300 44 338 60 L358 175 Z" fill="#ffc94a" /></g>
+  <g><path d="M392 175 L412 60 Q450 44 488 60 L508 175 Z" fill="#ff5d5d" /></g>
+  <circle cx="370" cy="170" r="11" fill="#fff" />
+</svg>`,
+  'el-misterio-de-las-galletas': `<svg viewBox="0 0 600 180" preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="180" fill="#ffe3b3" />
+  <rect y="128" width="600" height="52" fill="#c98f5e" />
+  <ellipse cx="230" cy="132" rx="170" ry="16" fill="#d8dde3" />
+  <g fill="#c98a45"><circle cx="130" cy="96" r="34" /><circle cx="330" cy="96" r="34" /></g>
+  <g fill="#5b2d22"><circle cx="118" cy="86" r="6" /><circle cx="142" cy="90" r="6" /><circle cx="126" cy="110" r="6" /><circle cx="318" cy="86" r="6" /><circle cx="342" cy="92" r="6" /><circle cx="328" cy="112" r="6" /></g>
+  <circle cx="230" cy="92" r="36" fill="none" stroke="#7a3b2e" stroke-width="5" stroke-dasharray="11 9" />
+  <text x="230" y="109" text-anchor="middle" font-size="48" font-weight="800" fill="#b23a1c" font-family="system-ui, sans-serif">?</text>
+  <g transform="translate(480 76)"><circle r="42" fill="#ffffff88" stroke="#7a3b2e" stroke-width="10" /><path d="M31 31L66 66" stroke="#7a3b2e" stroke-width="16" stroke-linecap="round" /></g>
+</svg>`,
+};
+if (!dibujos[juego]) throw new Error(`Falta la portada del juego «${juego}» en PortadaJuego.astro`);
+---
+<div class:list={['portada-juego', { mini }]} aria-hidden="true" set:html={dibujos[juego]} />
+
+<style>
+  .portada-juego { margin: 1rem 0; }
+  .portada-juego :global(svg) { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .portada-juego.mini { margin: 0 0 0.75rem; }
+  .portada-juego.mini :global(svg) { aspect-ratio: 3 / 1; border-radius: 8px; }
+</style>

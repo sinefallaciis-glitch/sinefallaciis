@@ -1,0 +1,83 @@
+---
+// «El bombo sin memoria» (/juegos/el-bombo-sin-memoria/, 24-12-2026): cinco ideas sobre el azar puestas a prueba con miles de
+// sorteos simulados. El juego está en public/juegos/el-bombo-sin-memoria/juego.html (dibujos SVG propios). En el juego no hay
+// dinero ni apuestas, a propósito; los datos de la lotería real (apartado #loteria) llevan fuente.
+import Base from '../../layouts/Base.astro';
+import Comentario from '../../components/Comentario.astro';
+import Juego from '../../components/Juego.astro';
+import PortadaJuego from '../../components/PortadaJuego.astro';
+---
+
+<Base
+  titulo="El bombo sin memoria"
+  material={{ tipo: 'juego', publico: ['jovenes', 'adultos', 'educadores'] }}
+  descripcion="¿Hay números feos? ¿A alguno «ya le toca»? Un juego sobre el azar: tú predices y el bombo hace cien mil sorteos en unos segundos para comprobarlo."
+>
+  <p class="antetitulo"><a href="/juegos/">Juegos</a> · Adolescentes y adultos</p>
+  <h1>El bombo sin memoria</h1>
+  <PortadaJuego juego="el-bombo-sin-memoria" />
+
+  <p class="bombo-intro">
+    En Valdebombo, todo el mundo tiene una teoría sobre el azar: que si ese número es feo, que si a este ya le toca, que si
+    aquel puesto da suerte. Tú dices qué crees que va a pasar y el bombo hace un montón de sorteos en unos segundos. A ver quién tenía razón.
+  </p>
+
+  <Juego src="/juegos/el-bombo-sin-memoria/juego.html" titulo="El bombo sin memoria" texto="Hacer girar el bombo" barra />
+
+  <p class="meta">Unos 5 minutos. No hay dinero ni apuestas, solo bolas. Los sorteos se hacen de verdad en tu dispositivo, así que cada partida da resultados distintos. Solo se guarda si quieres sonido.</p>
+
+  <h2>Para pensar</h2>
+  <ul>
+    <li>¿Qué resultado te ha sorprendido más? ¿Qué esperabas y por qué?</li>
+    <li>¿Conoces algún sitio, objeto o día del que se diga que da suerte? ¿Qué tendrías que contar para comprobarlo?</li>
+    <li>La última historia increíble que te contaron, ¿a cuánta gente pudo pasarle y no le pasó?</li>
+  </ul>
+
+  <h2 id="loteria">¿Y en la lotería de verdad?</h2>
+  <p>El bombo del juego tiene mil números. En el sorteo del Niño, que se celebra el 6 de enero, hay cien mil: del 00000 al 99999.</p>
+  <ul>
+    <li><strong>No hay números feos.</strong> El 00000 y el 48317 tienen la misma posibilidad de llevarse el primer premio: una entre cien mil.</li>
+    <li><strong>A ninguno «ya le toca».</strong> Cada año se empieza de cero.</li>
+    <li><strong>Las administraciones famosas dan más premios porque venden muchos más décimos.</strong> Un décimo comprado allí no tiene más posibilidades que otro.</li>
+    <li><strong>De media, se pierde.</strong> De cada 100 euros en décimos que se ponen a la venta, 70 se destinan a premios. El resto no vuelve a quienes juegan.</li>
+  </ul>
+  <p>Hay quien compra un décimo por ilusión o por compartirlo, y sabe lo que paga. Lo que no existe es un truco para que un
+  décimo tenga más posibilidades que otro. En España, la ley prohíbe a los menores jugar a la lotería. Y si a alguien cercano le cuesta dejar de jugar, se puede pedir ayuda: un buen
+  primer paso es hablar con su centro de salud.</p>
+
+  <details class="caja">
+    <summary><strong>Para docentes y familias</strong> (contiene la solución: jugad antes)</summary>
+    <p>Cada ronda pone a prueba una idea:</p>
+    <ul>
+      <li>El número feo: confundir «ese tipo de número sale poco» con «ese número sale poco».</li>
+      <li>El que «ya toca»: <a href="/falacias/falacia-del-jugador/">falacia del jugador</a>.</li>
+      <li>La bola que no vuelve: aquí lo de antes sí cuenta. Está para que nadie se quede con «da siempre igual».</li>
+      <li>El puesto de la suerte: contar premios sin contar boletos.</li>
+      <li>El sueño que acierta: <a href="/sesgos/sesgo-del-superviviente/">sesgo del superviviente</a>. Vemos el acierto, no los cientos de fallos.</li>
+    </ul>
+    <p><strong>En clase:</strong> antes de girar el bombo, que cada cual vote y diga por qué. Después, repetid la primera ronda tres o
+    cuatro veces y apuntad qué número gana cada vez. ¿Gana siempre el mismo?</p>
+    <p><strong>Sin pantalla:</strong> diez papeles numerados en una bolsa. Sacad treinta veces devolviendo el papel, y luego diez
+    veces sin devolverlo. ¿En cuál de los dos casos se puede saber cuál será el último?</p>
+  </details>
+
+  <details class="caja">
+    <summary><strong>Fuentes</strong></summary>
+    <ul>
+      <li><a href="https://www.eldiario.es/loteria-del-nino/loteria-nino-2027-fecha-premios-principales-diferencias-sorteo-navidad-pm_1_13754560.html">«Lotería del Niño 2027: fecha, premios y principales diferencias con el Sorteo de Navidad»</a>, elDiario.es, diciembre de 2026 (fecha, cien mil números y 70 % para premios).</li>
+      <li><a href="https://maldita.es/malditodato/20220105/loteria-navidad-ni%C3%B1o-administraciones-siempre-toca-estadistica/">Análisis de las administraciones donde «siempre toca»</a>, Maldita.es, 5 de enero de 2022.</li>
+      <li><a href="https://www.elespanol.com/ciencia/20261220/laura-profesora-matematicas-no-importa-compres-loteria-mismas-posibilidades/1003744500883_0.html">Una profesora de matemáticas explica las posibilidades de cada décimo</a>, El Español, 20 de diciembre de 2026.</li>
+      <li><a href="https://www.iberley.es/legislacion/articulo-6-regulacion-juego">Ley 13/2011, de regulación del juego, artículo 6.2</a> (prohibición a menores).</li>
+    </ul>
+  </details>
+
+  <p class="meta">¿Quieres más? Deja que una urraca te enrede en <a href="/juegos/el-trilero/">El Trilero</a> o prueba el <a href="/reto/">Reto del día</a>.</p>
+
+  <Comentario titulo="El bombo sin memoria" pagina="/juegos/el-bombo-sin-memoria/" />
+</Base>
+
+<style>
+  .bombo-intro { max-width: var(--ancho-texto); }
+  details.caja { margin: 1rem 0; }
+  details.caja summary { cursor: pointer; }
+</style>
