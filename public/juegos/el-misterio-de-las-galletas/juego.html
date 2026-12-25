@@ -28,7 +28,9 @@ button:focus-visible{outline:3px solid #33231a;outline-offset:2px;box-shadow:0 0
 .sitio.visto{background:#ffffffd9;color:var(--verde);animation:none;font-size:20px;width:46px;height:46px;margin:-23px 0 0 -23px}
 @keyframes late{50%{transform:scale(1.12)}}
 #panel{background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:0 5px 0 #0003;display:grid;grid-template-columns:58px 1fr;gap:4px 10px;align-items:start}
+#cara{background:none;padding:0;border-radius:12px;position:relative;align-self:start}
 #cara svg{width:58px;height:auto;display:block}
+#cara.oye::after{content:"🔊";position:absolute;right:-7px;bottom:-9px;font-size:15px;line-height:1;background:var(--gold);border-radius:50%;padding:4px}
 #voz{min-height:50px}
 #botones{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding-bottom:4px}
 #botones:empty{display:none}
@@ -46,7 +48,11 @@ button:focus-visible{outline:3px solid #33231a;outline-offset:2px;box-shadow:0 0
 .tarj.no{background:#cbb7a6;transform:scale(.93)}
 .tarj.no svg{opacity:.3}
 .tarj.no::after{content:"No puede ser";position:absolute;left:4px;right:4px;top:38%;background:var(--ink);color:#fff;border-radius:8px;font-size:14px;padding:4px 2px}
-.elegir .tarj:not(.no){box-shadow:0 0 0 4px var(--gold),0 4px 0 #0003}
+.elegir .tarj:not(.no),.tarj.nombrada{outline:3px dashed #fff;outline-offset:1px}
+.tarj.brilla{box-shadow:0 0 0 4px var(--gold),0 0 14px 6px #ffe9a8}
+#pistas:has(li:nth-child(3)){display:grid;grid-template-columns:auto auto auto;gap:4px}
+#pistas:has(li:nth-child(3)) li{padding:3px 6px;font-size:13.5px;line-height:1.1;display:flex;align-items:center}
+@media(max-width:559px) and (max-height:760px){#grupo:not(.cuatro) .tarj svg{height:62px}#grupo:not(.cuatro) .tarj{padding-bottom:3px}#voz{line-height:1.3}}
 .hoja{background:var(--card);border-radius:18px;padding:18px 16px;text-align:center;display:grid;gap:12px;justify-items:center;box-shadow:0 5px 0 #0003}
 .hoja>svg{width:150px;height:auto}
 .hoja h1,.hoja h2{font-size:26px}
@@ -66,16 +72,17 @@ button:focus-visible{outline:3px solid #33231a;outline-offset:2px;box-shadow:0 0
   <div id="inicio" class="hoja" tabindex="-1"></div>
   <div id="juego" hidden style="display:grid;gap:8px">
     <div id="escena"></div>
-    <div id="panel"><div id="cara" aria-hidden="true"></div><p id="voz" tabindex="-1" aria-live="polite"></p><div id="botones"></div></div>
+    <div id="panel"><button id="cara" aria-label="Volver a oír"></button><p id="voz" tabindex="-1" aria-live="polite"></p><div id="botones"></div></div>
     <ul id="pistas" aria-label="Pistas encontradas"></ul>
     <div id="grupo" role="group" aria-label="¿Quién ha podido ser?"></div>
   </div>
   <div id="final" class="hoja" tabindex="-1" hidden></div>
 </div>
+<script src="voz/voces.js"></script>
 <script>
 /* «El misterio de las galletas» (24-12-2026): primer juego para peques (4-8). Idea de fondo: una pista ayuda a saberlo;
    «me lo parece» no (carga de la prueba), y a veces lo correcto es decir «todavía no lo sabemos».
-   Todo es nuestro: dibujos SVG, textos y sonidos. Cada misterio se crea al azar y se comprueba que tiene una sola solución.
+   Dibujos SVG y textos propios. Voces grabadas de antemano (scripts/voces-cuentos/LEEME.md) y sonidos de public/cuentos-animados/sonidos/. Cada misterio se crea al azar y se comprueba que tiene una sola solución.
    Rasgos de cada sospechoso: b bufanda (0 roja, 1 azul con lunares, 2 amarilla con rayas), p botas, m manoplas. */
 const $=i=>document.getElementById(i),az=n=>Math.floor(Math.random()*n),baraja=a=>{a=a.slice();for(let i=a.length;i>1;){const j=az(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
 const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem('galletas-'+k))??d}catch{return d}},pon=(k,v)=>{try{localStorage.setItem('galletas-'+k,JSON.stringify(v))}catch{}};
@@ -98,10 +105,10 @@ const COSAS=[
 /* Razones que no son pistas: [lo que contesta el vecino, por qué no sirve] */
 const NADA=[
  (q,o)=>['Pues… porque me lo parece.','«Me lo parece» no es una pista. No nos dice qué ha pasado.'],
- (q,o)=>['Porque a '+q+' '+o.g+'.',o.gr+' Eso no nos dice quién ha cogido '+o.la+'.'],
+ (q,o)=>['Porque '+o.g+'.',o.gr+' Eso no nos dice quién ha cogido '+o.la+'.'],
  (q,o)=>['Porque lo dice todo el mundo.','Aunque lo repita mucha gente, eso no es una pista. ¿Quién lo ha visto?'],
- (q,o)=>['Porque ayer '+q+' rompió un vaso sin querer.','Eso pasó ayer, y con un vaso. De hoy no nos dice nada.'],
- (q,o)=>['Porque hoy '+q+' habla poco.','Se puede hablar poco por muchas cosas. Por ejemplo, por tener sueño.']];
+ (q,o)=>['Porque ayer rompió un vaso sin querer.','Eso pasó ayer, y con un vaso. De hoy no nos dice nada.'],
+ (q,o)=>['Porque hoy habla poco.','Se puede hablar poco por muchas cosas. Por ejemplo, por tener sueño.']];
 
 const NADA2=[['Pues… porque me lo parece.','«Me lo parece» no es una pista. No nos dice qué ha pasado.'],
  ['Porque lo dice todo el mundo.','Aunque lo repita mucha gente, eso no es una pista. ¿Quién lo ha visto?'],
@@ -129,7 +136,7 @@ function cabeza(a){const c=a.c,d=a.c2,ojos=(x=8,y=0)=>`<circle cx="${-x}" cy="${
 const busto=a=>`<svg viewBox="-34 -42 68 76">${cabeza(a)}</svg>`;
 const huella=(b,x,y,r)=>b?`<g transform="translate(${x} ${y}) rotate(${r}) scale(1.25)" fill="#8b6b52"><path d="M-5 1Q-7-13 0-14T5 1Z"/><rect x="-4.5" y="4" width="9" height="7" rx="2.5"/><path d="M-4-9H4M-5-5H5M-5-1H5" stroke="#fff8ea" stroke-width="1.3"/></g>`:`<g transform="translate(${x} ${y}) rotate(${r}) scale(1.25)" fill="#8b6b52" opacity=".8"><ellipse cy="3" rx="5.5" ry="6.5"/><circle cx="-5" cy="-6" r="2.5"/><circle cy="-8" r="2.5"/><circle cx="5" cy="-6" r="2.5"/></g>`;
 const lana=b=>{const c=COL[b];return`<path d="M-9-7H9V5L6 9L3 5L0 9L-3 5L-6 9L-9 5Z" fill="${c}" stroke="#33231a" stroke-width="1"/>`+(b===1?'<g fill="#fff"><circle cx="-4" cy="-3" r="1.7"/><circle cx="4" cy="-3" r="1.7"/><circle cy="2" r="1.7"/></g>':b===2?'<path d="M-5-7V5M0-7V7M5-7V5" stroke="#8a4b00" stroke-width="2"/>':'')};
-const palma=m=>m?'<g fill="#fff8ea" stroke="#6f4a30"><path d="M-7 10V-3Q-7-11 0-11T7-3V10Z"/><path d="M-7 5Q-14 2-11-4Q-8-4-7-1Z"/></g>':'<g fill="#fff8ea" stroke="#8b6b52"><ellipse cy="4" rx="7" ry="7"/><ellipse cx="-7" cy="-5" rx="2.5" ry="4"/><ellipse cy="-8" rx="2.5" ry="4.5"/><ellipse cx="7" cy="-5" rx="2.5" ry="4"/></g>';
+const palma=m=>m?'<g fill="#fff8ea" stroke="#6f4a30"><path d="M-7 10V-3Q-7-11 0-11T7-3V10Z"/><path d="M-7 5Q-14 2-11-4Q-8-4-7-1Z"/></g>':'<g fill="#fff8ea" stroke="#8b6b52"><rect x="-7" y="-13" width="4" height="15" rx="2"/><rect x="-2" y="-15" width="4" height="16" rx="2"/><rect x="3" y="-13" width="4" height="15" rx="2"/><rect x="-13" y="-1" width="11" height="4" rx="2" transform="rotate(32 -7 1)"/><path d="M-7-2H7V6Q6 11 0 11T-7 6Z"/></g>';
 function cuerpo(a,f){const c=COL[f.b],b=f.p,m=f.m;let s='<svg viewBox="-40 -48 80 126" aria-hidden="true">';
  s+=`<path d="M-17 24Q-21 62-14 64H14Q21 62 17 24Z" fill="${a.t==='tejon'?a.c:a.t==='erizo'?'#d9b48c':a.c}"/><ellipse cy="48" rx="10" ry="13" fill="${a.c2}"/>`;
  for(const l of[-1,1]){
@@ -163,14 +170,25 @@ function dibujaEscena(){const c=C,v=s=>c.vistos.includes(s),f=c.culpable.f;
 
 /* ---------- sonido y voz ---------- */
 let son=lee('sonido',true),voz=false,ac;
-function nota(fs,t=.12){if(!son)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+i*t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.12,a+.02);g.gain.exponentialRampToValueAtTime(.0001,a+t*1.6);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+t*1.7)})}catch{}}
-const hayVoz='speechSynthesis'in window;
-function lee1(t){if(!hayVoz)return;speechSynthesis.cancel();if(!voz)return;const u=new SpeechSynthesisUtterance(t.replace(/[«»]/g,''));u.lang='es-ES';const v=speechSynthesis.getVoices();const e=v.find(x=>/^es[-_]ES/i.test(x.lang))||v.find(x=>/^es/i.test(x.lang));if(e)u.voice=e;u.rate=.95;speechSynthesis.speak(u)}
-let ultimo='';
-function botonesBarra(){$('bVoz').hidden=!hayVoz;$('bVoz').textContent=voz?'🔊 Voz: sí':'🔈 Voz: no';$('bVoz').setAttribute('aria-pressed',voz);$('bSon').textContent=son?'🎵 Sí':'🎵 No';$('bSon').setAttribute('aria-pressed',son);$('bSon').setAttribute('aria-label','Sonido')}
+// Sonidos grabados, no pitidos (Miguel, 25-12-2026). «nota» recibe frecuencias y las toca con el piano; el acierto final es «gana».
+const bufs={},SON='../../cuentos-animados/sonidos/';
+const abre=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();return ac};
+const carga=k=>bufs[k]=bufs[k]||fetch(SON+k+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((s,n)=>ac.decodeAudioData(b,s,n))).catch(()=>null);
+function suena(k,cuando=0,tono=1,v=.5){if(!son)return;try{abre();const pide=ac.currentTime;carga(k).then(b=>{if(!b||!son||ac.currentTime-pide>.6)return;const o=ac.createBufferSource(),g=ac.createGain();o.buffer=b;o.playbackRate.value=tono;g.gain.value=v*(voz?.6:1);o.connect(g).connect(ac.destination);o.start(ac.currentTime+cuando)})}catch{}}
+const nota=(fs,t=.12)=>fs.forEach((f,i)=>suena('nota',i*t,f/523.25));
+/* Voz: cada frase está grabada (carpeta voz/) y se dicen una detrás de otra. Si se cambia un texto, hay que volver a grabarlo;
+   mientras tanto, esa frase sale solo escrita. Partes: [[quién, texto], …] */
+const VOZ=window.VOCES,hayVoz=!!VOZ,boca=new Audio();let turno=0;boca.preload='auto';
+const trozos=(q,t)=>t.replace(/([.!?…]»?\.?)\s+(?=[¡¿«A-ZÁÉÍÓÚÑ])/g,'$1\n').split('\n').filter(Boolean).map(x=>q+'|'+x);
+const calla=()=>{turno++;boca.onended=boca.onerror=null;boca.pause()};
+function lee1(partes){calla();const l=partes.flatMap(([q,t])=>trozos(q,t));document.dispatchEvent(new CustomEvent('frase',{detail:l}));if(!voz||!hayVoz)return;
+ const yo=turno,fs=l.map(k=>VOZ[k]).filter(Boolean);let i=0;const sig=()=>{if(yo!==turno||i>=fs.length)return;boca.src='voz/'+fs[i++];boca.onended=()=>setTimeout(sig,140);boca.onerror=sig;boca.play().catch(()=>{})};sig()}
+let ultimo=[];
+function botonesBarra(){$('bVoz').hidden=!hayVoz;$('bVoz').textContent=voz?'🔊 Voz: sí':'🔈 Voz: no';$('bVoz').setAttribute('aria-pressed',voz);$('bSon').textContent=son?'🎵 Sí':'🎵 No';$('bSon').setAttribute('aria-pressed',son);$('bSon').setAttribute('aria-label','Sonido');$('cara').classList.toggle('oye',voz);$('cara').disabled=!voz}
 $('bVoz').onclick=()=>{voz=!voz;botonesBarra();lee1(ultimo)};
+$('cara').onclick=()=>{if(voz)lee1(ultimo)}; // volver a oír lo último
 $('bSon').onclick=()=>{son=!son;pon('sonido',son);botonesBarra();nota([523])};
-addEventListener('pagehide',()=>hayVoz&&speechSynthesis.cancel());
+addEventListener('pagehide',calla);document.addEventListener('visibilitychange',()=>document.hidden&&calla());
 
 /* ---------- crear un misterio ---------- */
 let C,num=0,ultObj=-1,ultNada=-1;
@@ -203,11 +221,12 @@ const quedan=()=>Object.keys(C.sitios).filter(k=>!C.sitios[k].oculto&&!C.vistos.
 // Un doble toque no contesta sin querer a lo que acaba de aparecer.
 let pausa=0;const quieto=()=>pausa=performance.now()+500;
 document.addEventListener('click',ev=>{if(performance.now()<pausa&&ev.target.closest('button:not(.redondo)'))ev.stopPropagation()},true);
-function di(quien,t,bs=[],foco=true){quieto();$('cara').innerHTML=busto(quien);$('voz').textContent=t;$('botones').innerHTML='';
+// dice: lo que se oye, si no es lo mismo que se lee.
+function di(quien,t,bs=[],foco=true,dice=t){quieto();document.querySelectorAll('.brilla,.nombrada').forEach(x=>x.classList.remove('brilla','nombrada'));$('cara').innerHTML=busto(quien);$('voz').textContent=t;$('botones').innerHTML='';
  bs.forEach(([x,f,cl='go',dib=''])=>{const b=document.createElement('button');b.className=cl;b.innerHTML=dib;b.append(x);b.onclick=f;$('botones').append(b)});
- ultimo=t+' '+bs.map(b=>b[0].replace(/[^\p{L}\p{P}\s]/gu,'')).join('. ');lee1(ultimo);
+ ultimo=[[quien.t,dice],...bs.filter(b=>b[1]!==preguntar||!quedan().length).map(b=>['',b[0].replace(/[^\p{L}\p{P}\s]/gu,'').trim()])];lee1(ultimo);
  if(foco){$('voz').focus({preventScroll:true});const y=$('panel').getBoundingClientRect();if(y.bottom>innerHeight||y.top<0)$('panel').scrollIntoView({block:'nearest'})}}
-const ICO={p:f=>huella(f.p,0,0,0),m:f=>palma(f.m),b:f=>lana(f.b)};
+const ICO={p:f=>huella(f.p,0,0,0),m:f=>'<rect x="-15" y="-18" width="30" height="34" rx="5" fill="#a7603a"/>'+palma(f.m),b:f=>lana(f.b)};
 const PISTA={p:f=>f.p?'Botas':'Sin botas',m:f=>f.m?'Manoplas':'Sin manoplas',b:f=>'Bufanda '+BUFC[f.b]};
 function pinta(){dibujaEscena();const f=C.culpable.f;
  $('pistas').innerHTML=C.pistas.length?C.pistas.map(k=>'<li><svg viewBox="-15 -20 30 38" aria-hidden="true">'+ICO[k](f)+'</svg>'+PISTA[k](f)+'</li>').join(''):'<li class="nada">Pistas: ninguna todavía</li>';
@@ -218,7 +237,7 @@ const sabemos=()=>['¿Lo sabemos ya?',preguntar,'sec'];
 function seguir(){const q=quedan().length;di(MINA,q?(C.pistas.length?'Toca las tarjetas de quienes no pueden ser. Y sigue buscando.':'Toca la cocina para buscar pistas.'):'Ya tenemos estas pistas. Toca las tarjetas de quienes no pueden ser. Después, toca «¿Lo sabemos ya?».',C.pistas.length?[sabemos()]:[])}
 function apunta(k){if(!C.pistas.includes(k))C.pistas.push(k)}
 function texto(k){const f=C.culpable.f;
- if(k==='p')return f.p?'Alguien ha pisado la harina del suelo. ¡Son huellas de botas!':'Alguien ha pisado la harina del suelo. Las huellas están borrosas, pero no son de botas.';
+ if(k==='p')return f.p?'Alguien ha pisado la harina del suelo. ¡Son huellas de botas!':'Alguien ha pisado la harina del suelo. Mira las huellas: no son de botas.';
  if(k==='m')return f.m?'Alguien ha dejado una marca de harina en el armario. ¡Es de una manopla!':'Alguien ha dejado una marca de harina en el armario. Se ven los dedos: no llevaba manoplas.';
  return'En el cajón se ha enganchado un trocito de bufanda. La bufanda es '+BUF[f.b]+'.'}
 const alguien=(k,f=C.culpable.f)=>k==='p'?(f.p?'alguien con botas':'alguien sin botas'):k==='m'?(f.m?'alguien con manoplas':'alguien sin manoplas'):'alguien con una bufanda '+BUFC[f.b];
@@ -226,7 +245,7 @@ const visto=(k,f=C.culpable.f)=>{return k==='p'?(f.p?'llevaba botas':'no llevaba
 function mirar(k){const s=C.sitios[k];if(C.eligiendo)C.eligiendo=false;
  if(!s.v){if(!C.vistos.includes(k)){nota([660,880]);C.vistos.push(k)}apunta(s.k);pinta();return di(MINA,texto(s.k)+' ¿Quién no puede ser? Toca su tarjeta.',[sabemos()])}
  const primera=s.q&&!s.dice?'¡Ha sido '+s.q.a.n+'! ¡Seguro!':'¡Ha sido '+(s.dice||alguien(s.k))+'! ¡Seguro!';
- nota([440,392]);di(s.v,primera,[['¿Y cómo lo sabes?',()=>{
+ nota([440,392]);setTimeout(()=>{if(s.q&&!s.dice)$('grupo').children[C.sosp.indexOf(s.q)]?.classList.add('nombrada')});di(s.v,primera,[['¿Y cómo lo sabes?',()=>{
   const r=s.q?s.r[0]:'Porque he visto salir a alguien con '+C.obj.la+'. No le he visto la cara, pero sí he visto que '+visto(s.k)+'.';
   di(s.v,r,[['👍 Es una pista',()=>juzgar(k,true),'sec'],['👎 No es una pista',()=>juzgar(k,false),'sec']])}]])}
 function juzgar(k,si){const s=C.sitios[k],ok=si===!s.q;if(!C.vistos.includes(k))C.vistos.push(k);nota(ok?[523,659,784]:[392,440]);
@@ -235,45 +254,48 @@ function juzgar(k,si){const s=C.sitios[k],ok=si===!s.q;if(!C.vistos.includes(k))
 // Pistas encontradas que descartan de verdad a un sospechoso: si hay varias, vale cualquiera.
 const contra=s=>C.pistas.filter(k=>s.f[k]!==C.culpable.f[k]);
 function razon(s,k){const f=s.f,g=C.culpable.f;
- return k==='b'?'lleva una bufanda '+BUFC[f.b]+', y la que buscamos es '+BUFC[g.b]:k==='p'?(f.p?'lleva botas, y buscamos a alguien sin botas':'no lleva botas, y buscamos a alguien con botas'):(f.m?'lleva manoplas, y buscamos a alguien sin manoplas':'no lleva manoplas, y buscamos a alguien con manoplas')}
-const lleva=(s,k)=>k==='b'?'lleva una bufanda '+BUFC[s.f.b]:(s.f[k]?'lleva ':'no lleva ')+(k==='p'?'botas':'manoplas');
+ return k==='b'?'Lleva una bufanda '+BUFC[f.b]+', y la que buscamos es '+BUFC[g.b]:k==='p'?(f.p?'Lleva botas, y buscamos a alguien sin botas':'No lleva botas, y buscamos a alguien con botas'):(f.m?'Lleva manoplas, y buscamos a alguien sin manoplas':'No lleva manoplas, y buscamos a alguien con manoplas')}
+const lleva=(s,k)=>k==='b'?'Lleva una bufanda '+BUFC[s.f.b]:(s.f[k]?'Lleva ':'No lleva ')+(k==='p'?'botas':'manoplas');
 const libres=()=>C.sosp.filter((_,i)=>!C.fuera.has(i));
 const casi=()=>[['Sí, ¡misterio resuelto!',fin],['Quiero mirar otra vez',()=>{C.eligiendo=false;pinta();seguir()},'sec']];
 function tocar(i){const s=C.sosp[i],n=s.a.n,malas=contra(s);
- if(C.fuera.has(i))return di(MINA,n+' no puede ser: '+razon(s,malas[0])+'.',C.eligiendo?[]:[sabemos()],false);
+ if(C.fuera.has(i))return di(MINA,n+' no puede ser. '+razon(s,malas[0])+'.',C.eligiendo?[]:[sabemos()],false);
  if(!C.pistas.length){nota([494]);return di(MINA,'Aún no tenemos pistas. '+n+' puede ser, y los demás también.',[],false)}
  if(C.eligiendo&&!malas.length)return fin();
  if(libres().length===1){nota([660,880]);return di(MINA,'¡Solo '+n+' encaja con todas las pistas! ¿Habrá sido '+n+'?',casi())}
- nota([494]);duda(i,C.eligiendo?'¡Espera! Hay una pista que no encaja con '+n+'. ¿Cuál es?':'¿Puede ser '+n+'? '+(C.pistas.length>1?'¿Hay una pista que no encaja? Tócala. ¿Encajan todas? Toca «Puede ser».':'¿La pista no encaja? Tócala. ¿Encaja? Toca «Puede ser».'))}
+ nota([494]);duda(i,C.eligiendo?'¡Espera! Hay una pista que no encaja con '+n+'. ¿Cuál es?':'¿Puede ser '+n+'? '+(C.pistas.length>1?'Si todo encaja, toca su cara. Si algo no encaja, toca esa pista.':'Si encaja, toca su cara. Si no encaja, toca la pista con la cruz roja.'))}
 // No basta con tocar la tarjeta: hay que decir qué pista no encaja. Las opciones son las pistas ya encontradas y «Puede ser».
 function duda(i,t){const s=C.sosp[i],f=C.culpable.f,bs=C.pistas.map(k=>[PISTA[k](f),()=>descarta(i,k),'dib','<svg viewBox="-17 -20 34 40" aria-hidden="true">'+ICO[k](f)+'<circle cx="10" cy="12.500" r="6.500" fill="#c0291f" stroke="#fff" stroke-width="1.300"/><path d="M7.500 10l5 5M12.500 10l-5 5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>']);
  if(!C.eligiendo)bs.push(['Puede ser',()=>descarta(i,null),'dib','<svg viewBox="-34 -42 68 76" aria-hidden="true">'+cabeza(s.a)+'<circle cx="22" cy="22" r="11" fill="#1f6e46" stroke="#fff" stroke-width="2"/><path d="M16 22l4 5 8-9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>']);
  di(MINA,t,bs);$('cara').innerHTML=cuerpo(s.a,s.f)}
 function descarta(i,k){const s=C.sosp[i],n=s.a.n,malas=contra(s);
  if(!k&&!malas.length){nota([523,659]);return di(MINA,'¡Eso es! Todo encaja: '+n+' todavía puede ser. ¿Y los demás?',[sabemos()])}
- if(!malas.includes(k)){nota([392,440]);return duda(i,k?'Buscamos a '+alguien(k)+', y '+n+' '+lleva(s,k)+'. Esa pista sí encaja.':'Vamos a mirar otra vez a '+n+'. Hay algo que no encaja. ¿Qué pista es?')}
- C.fuera.add(i);nota([523,659]);pinta();const l=libres(),t='¡Eso es! '+n+' no puede ser: '+razon(s,k)+'.';
+ if(!malas.includes(k)){nota([392,440]);return duda(i,k?'Fíjate en '+n+'. '+lleva(s,k)+', y buscamos a '+alguien(k)+'. Esa pista sí encaja.':'Vamos a mirar otra vez a '+n+'. Hay algo que no encaja. ¿Qué pista es?')}
+ C.fuera.add(i);nota([523,659]);pinta();const l=libres(),t='¡Eso es! '+n+' no puede ser. '+razon(s,k)+'.';
  if(l.length===1)return di(MINA,t+' ¡Ya solo queda '+l[0].a.n+'! ¿Habrá sido '+l[0].a.n+'?',casi());
  di(MINA,t+(C.eligiendo?' ¿Quién ha sido? Toca su tarjeta.':''),C.eligiendo?[]:[sabemos()])}
+// Quienes todavía pueden ser, con un borde amarillo: así también lo ve quien no sabe leer.
+const brillan=p=>C.sosp.forEach((x,i)=>$('grupo').children[i].classList.toggle('brilla',p.includes(x)));
 const lista=a=>a.map(s=>s.a.n).reduce((t,n,i)=>i?t+(i===a.length-1?' y ':', ')+n:n,'');
 function preguntar(){di(MINA,'¿Sabemos ya quién ha sido?',[['Sí, ya lo sé',()=>{
    const p=posibles();if(p.length===1){C.eligiendo=true;pinta();return di(MINA,'¿Quién ha sido? Toca su tarjeta.')}
-   nota([392,440]);di(MINA,'¡Espera! Todavía pueden ser '+lista(p)+'. Si elegimos ahora, estaremos adivinando.',[otra()])}],
+   nota([392,440]);di(MINA,'¡Espera! Todavía pueden ser '+lista(p)+'. Mira las tarjetas que brillan. Si elegimos ahora, estaremos adivinando.',[otra()],true,'¡Espera! Todavía puede ser más de uno. Mira las tarjetas que brillan. Si elegimos ahora, estaremos adivinando.');brillan(p)}],
   ['Todavía no',()=>{const p=posibles();
    if(p.length===1)return di(MINA,'Mira bien las tarjetas. ¡Solo una encaja con todas las pistas!',[['Seguir mirando',seguir]]);
-   nota([523,659,784]);di(MINA,'¡Muy bien pensado! Pueden ser '+lista(p)+'. Decir «todavía no lo sé» es de buen detective.',[otra()])},'sec']])}
+   nota([523,659,784]);di(MINA,'¡Muy bien pensado! Pueden ser '+lista(p)+'. Mira las tarjetas que brillan. Decir «todavía no lo sé» es de buen detective.',[otra()],true,'¡Muy bien pensado! Todavía puede ser más de uno. Mira las tarjetas que brillan. Decir «todavía no lo sé» es de buen detective.');brillan(p)},'sec']])}
 function otra(){return quedan().length||!C.sitios.armario?.oculto?['Seguir buscando',seguir]:['Buscar otra pista',()=>{C.sitios.armario.oculto=false;nota([660,880]);pinta();di(MINA,'¡Mira arriba! En el armario todavía no hemos buscado.')}]}
 function nueva(){num++;C=crear(num<4?num:2+az(2));$('inicio').hidden=$('final').hidden=true;$('juego').hidden=false;$('juego').style.display='grid';$('caso').textContent='Misterio '+num;pinta();scrollTo(0,0);
- di(OLIVIA,(num===1?'¡Hola, detective! Soy Olivia. ':'¡Detective, otro misterio! ')+'Ha desaparecido '+C.obj.n+'. No pasa nada, pero ¿quién '+C.obj.lo+' habrá cogido?',[['¡A investigar!',()=>di(MINA,num===1?'Soy Mina y te ayudo. Las pistas son de quien ha cogido la galleta. Nadie se ha cambiado de ropa. ¡Toca las lupas!':C.tipo===1?'¡Toca las lupas!':'Si un vecino te dice quién ha sido, pregúntale: «¿Y cómo lo sabes?». Y nadie se ha cambiado de ropa.')]])}
-function fin(){quieto();const c=C.culpable,f=c.f;nota([523,659,784,1047],.14);const res=lee('casos',0)+1;pon('casos',res);
+ di(OLIVIA,(num===1?'¡Hola, detective! Soy Olivia. ':'¡Detective, otro misterio! ')+'Ha desaparecido '+C.obj.n+'. No pasa nada, pero ¿quién '+C.obj.lo+' habrá cogido?',[['¡A investigar!',()=>di(MINA,num===1?'Soy Mina y te ayudo. Quien ha cogido la galleta ha dejado pistas. Y lleva la misma ropa que antes. ¡Toca las lupas!':C.tipo===1?'¡Toca las lupas!':'Si un vecino te dice quién ha sido, pregúntale: «¿Y cómo lo sabes?». ¡Toca las lupas y a los vecinos!')]])}
+function fin(){quieto();const c=C.culpable,f=c.f;suena('gana',0,1,.55);const res=lee('casos',0)+1;pon('casos',res);
  const li=C.pistas.map(k=>'<li>'+({p:f.p?'Buscábamos a alguien con botas.':'Buscábamos a alguien sin botas.',m:f.m?'Buscábamos a alguien con manoplas.':'Buscábamos a alguien sin manoplas.',b:'Buscábamos una bufanda '+BUFC[f.b]+'.'})[k]+'</li>').join('');
  let nd='';if(C.nada){const s=C.nada;nd=s.dice?`<p>${s.v.n} decía que había sido ${s.dice}. ¡Menos mal que preguntamos cómo lo sabía!</p>`:s.q.cul?`<p>${s.v.n} acertó, pero por casualidad: no tenía ninguna pista.</p>`:`<p>${s.v.n} dijo que había sido ${s.q.a.n}. ¡Menos mal que preguntamos cómo lo sabía!</p>`}
  $('juego').hidden=true;$('juego').style.display='none';const h=$('final');h.hidden=false;
  h.innerHTML=`<p class="estrellas" role="img" aria-label="Misterios resueltos: ${res}">${'★'.repeat(Math.min(res,10))}</p><h2>¡Ha sido ${c.a.n}!</h2>${cuerpo(c.a,f)}<p>—\u2060Sí, he sido yo —\u2060dice ${c.a.n}\u2060—. ${C.obj.f}${C.obj.s?'':' Se me olvidó preguntar.'}</p><p>—${C.obj.s||'¡Qué detalle! La próxima vez, pregúntame antes'} —dice Olivia.</p><h2 style="font-size:20px">¿Cómo lo hemos sabido?</h2><ul>${li}<li>Solo ${c.a.n} encaja con todo.</li></ul>${nd}<div class="fila"><button class="go" id="mas">Otro misterio</button></div>`;
- $('mas').onclick=nueva;ultimo=[...h.querySelectorAll('h2,p:not(.estrellas),li')].map(x=>x.textContent).join(' ')+' ¿Otro misterio?';lee1(ultimo);h.focus({preventScroll:true});scrollTo(0,0)}
+ $('mas').onclick=nueva;ultimo=[['','¡Ha sido '+c.a.n+'!'],[c.a.t,'Sí, he sido yo. '+C.obj.f+(C.obj.s?'':' Se me olvidó preguntar.')],[OLIVIA.t,(C.obj.s||'¡Qué detalle! La próxima vez, pregúntame antes')+(/[.!?]$/.test(C.obj.s||'')?'':'.')],
+  ...['¿Cómo lo hemos sabido?',...[...h.querySelectorAll('li:not(:last-child)')].map(x=>x.textContent),nd.replace(/<[^>]+>/g,''),'¿Otro misterio?'].filter(Boolean).map(t=>['',t])];lee1(ultimo);h.focus({preventScroll:true});scrollTo(0,0)}
 function inicio(){const e=[[ANIM[0],{b:0,p:true,m:false}],[ANIM[2],{b:1,p:false,m:true}],[ANIM[6],{b:2,p:true,m:true}]].map(([a,f])=>cuerpo(a,f)).join('');
- $('inicio').innerHTML=`<h2>El misterio de las galletas</h2><div class="tres" aria-hidden="true">${e}</div><p>En la cocina de Olivia ha desaparecido una galleta. ¿Quién la habrá cogido? Busca pistas y descúbrelo.</p><div class="fila"><button class="go" id="i1">Empezar</button>${hayVoz?'<button class="go" id="i2">🔊 Empezar con voz</button>':''}</div>`;
- $('i1').onclick=nueva;if(hayVoz)$('i2').onclick=()=>{voz=true;botonesBarra();nueva()}}
+ $('inicio').innerHTML=`<h2>El misterio de las galletas</h2><div class="tres" aria-hidden="true">${e}</div><p>En la cocina de Olivia ha desaparecido una galleta. ¿Quién la habrá cogido? Busca pistas y descúbrelo.</p><div class="fila">${hayVoz?'<button class="go" id="i2">🔊 Empezar con voz</button>':''}<button class="${hayVoz?'sec':'go'}" id="i1">Empezar sin voz</button></div>`;
+ $('i1').onclick=()=>{voz=false;botonesBarra();nueva()};if(hayVoz)$('i2').onclick=()=>{voz=true;botonesBarra();nueva()}}
 botonesBarra();inicio();
 </script>
 </body>

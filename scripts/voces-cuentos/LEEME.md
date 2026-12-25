@@ -16,6 +16,11 @@ que se entiende cada frase, en `@tabatajahoda/clapia-whisper-small-p0` a `p3` (1
 
 **Si algún día se graban voces de verdad**, basta con poner los MP3 en `voz/` y cambiar los nombres en `voces.js`.
 
+## El misterio de las galletas
+
+Los textos cambian en cada partida, así que se graba frase a frase y el juego las dice seguidas. `node scripts/voces-cuentos/frases-galletas.mjs > frases.json` juega miles de
+misterios y apunta las frases; después, `voces.py` como arriba. Con `comprueba` al final dice si falta alguna por grabar.
+
 ## Música y sonidos
 
 Nada de pitidos ni de ruidos leídos por una voz (Miguel, 25-12-2026). Los sonidos comunes están en `public/cuentos-animados/sonidos/` (origen en `CREDITOS.md`) y se usan con

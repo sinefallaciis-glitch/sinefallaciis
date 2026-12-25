@@ -43,11 +43,12 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Darse a conocer** (O2-KR3): 5 cargas reales en 30 días y 0 en 7. Plan sencillo propuesto el 24-12 en `docs/DIFUSION.md` (docentes conocidos, X
   y grupos de docentes, en enero). Depende de Miguel. 🔒 Search Console.
 - «¿Cambias de idea?» (casos para votar en clase): **descartado por Miguel el 24-12**. No volver a proponerlo.
-- **«Ya que estamos…»: que el jugador haga su propio corto** (25-12, del probador): mover el dinosaurio, elegir gesto y paraguas, hacer la foto y ver crecer *su* película. Así le
-  dolerá de verdad dejarla, y sentirá el coste hundido en vez de leerlo. Hoy es sobre todo leer y pulsar. Es la mejora a fondo que más ganaría.
-- **El misterio de las galletas todavía usa la voz robótica del móvil** (25-12): si a Miguel le gustan las voces nuevas, ponerlas también ahí.
-- **Pequeños pendientes de los juegos** (25-12): El Trilero, pedir al menos tres tríos antes de «Ya lo tengo»; Galletas, en móvil con tres pistas las tarjetas quedan fuera de pantalla, y las
-  huellas «sin botas» y «sin manoplas» se parecen mucho.
+- **«Ya que estamos…»**: el corto propio, hecho el 25-12 (escenas en `GUION`, decorados en `DECO`). Si gusta: guardar el corto como vídeo o imagen para enseñarlo, y retos opcionales en cada escena
+  («¿y si salta en el charco?»).
+- **El misterio de las galletas**: voces grabadas hechas el 25-12 (439 frases, 6 MB). Si se cambia un texto, seguir `scripts/voces-cuentos/LEEME.md`. El Trilero, El poto, La Bruma y «Ya que estamos…» todavía
+  suenan con pitidos: pasarlos a sonidos grabados.
+- No usar «lookbehind» (`(?<=`, `(?<!`) en el código que llega al navegador: los iPhone y iPad con iOS anterior a 16.4 no arrancan la página.
+- **Pequeños pendientes de los juegos** (25-12): El Trilero, pedir al menos tres tríos antes de «Ya lo tengo».
 - **Pulir los juegos que ya hay antes de hacer otro** (Miguel, 24-12): jugar cada uno entero, en móvil y ordenador, y anotar qué aburre, qué no
   se entiende y qué queda feo. Mejorar uno a fondo cada vez. También cuenta que la web sea bonita:
   portada hecha el 24-12 (`EscenaPortada.astro`, `DibujoPublico.astro`); siguiente, un dibujo por ficha en los listados o en la cabecera de los cuentos. Los

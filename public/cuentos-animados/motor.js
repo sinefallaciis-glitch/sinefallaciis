@@ -64,8 +64,8 @@ const baja=()=>{if(volTema)volTema.gain.setTargetAtTime(sonido&&!document.hidden
 function musica(){try{abre();Object.keys(VOL).forEach(k=>carga(k,'../sonidos/'+k+'.mp3'));if(tema)return baja();tema=1;
  carga('musica','musica.mp3').then(b=>{if(!b)return;tema=ac.createBufferSource();volTema=ac.createGain();volTema.gain.value=0;tema.buffer=b;tema.loop=true;tema.loopStart=.3;tema.loopEnd=19.5;tema.connect(volTema).connect(ac.destination);tema.start(0,.3);baja()})}catch(e){}}
 // Lo que se escribe pero no se dice en voz alta: las risas y los ruidos leídos suenan falsos.
-const RUIDOS=/: cri, cri|¡(?:ja, ja|f{3,}|puf|ñam)!\s*|(?<![a-záéíóúñ])(?:hum|eh|mmm)…\s*/gi;
-const limpio=h=>h.replace(/<[^>]+>/g,'').replace('MO‑RAS','moras').replace(/[A-ZÁÉÍÓÚÑ]{2,}/g,m=>m.toLowerCase()).replace(RUIDOS,'').trim();
+const RUIDOS=/: cri, cri|¡(?:ja, ja|f{3,}|puf|ñam)!\s*|(^|[^a-záéíóúñ])(?:hum|eh|mmm)…\s*/gi;
+const limpio=h=>h.replace(/<[^>]+>/g,'').replace('MO‑RAS','moras').replace(/[A-ZÁÉÍÓÚÑ]{2,}/g,m=>m.toLowerCase()).replace(RUIDOS,'$1').trim();
 function lee(t,q,fin){calla();const yo=++turno;const acaba=()=>{if(yo===turno){habla();clearTimeout(reloj);fin&&fin()}};
  document.dispatchEvent(new CustomEvent('frase',{detail:[q||'',t]}));
  habla(q);clearTimeout(reloj);const largo=900+t.length*62,a=voz&&archivo(q,t);
