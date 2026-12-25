@@ -89,6 +89,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
  <main id="panel" tabindex="-1"></main>
 </div>
 
+<script src="/juegos/sonidos/sonido.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -100,14 +101,10 @@ const guarda=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let vistos=lee('poto-finales',[]);if(!Array.isArray(vistos))vistos=[];
 
 /* ---------- sonido ---------- */
-let son=lee('poto-sonido',true)!==false,ac=null;
-function nota(f,t=0,d=.14,tipo='triangle',v=.07){
- if(!son)return;
- try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
- const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch{}
-}
-const S={toque:()=>nota(520,0,.08),pista:()=>{nota(523);nota(784,.1,.2)},chof:()=>{nota(180,0,.18,'sine',.16);nota(120,.08,.22,'sine',.16)},dia:()=>nota(392,0,.3,'sine',.08),
- bien:()=>[523,659,784,1047].forEach((f,i)=>nota(f,i*.12,.25)),regular:()=>[440,392,349].forEach((f,i)=>nota(f,i*.16,.25,'sine'))};
+let son=lee('poto-sonido',true)!==false;
+const A=(window.Sonido||(()=>new Proxy({},{get:()=>()=>{}})))(()=>son,['nota','gana','toca','chof','papel']);
+const S={toque:()=>A.suena('toca'),pista:()=>A.nota([523,784]),chof:()=>A.suena('chof',{v:.7}),papel:()=>A.suena('papel',{v:.7}),dia:()=>A.nota([392,523],.14),
+ bien:A.gana,regular:()=>A.nota([440,392,349],.18)};
 const pinSon=()=>{$('bson').setAttribute('aria-pressed',son)};
 $('bson').onclick=()=>{son=!son;guarda('poto-sonido',son);pinSon();S.toque()};pinSon();
 
@@ -201,8 +198,8 @@ const PISTAS={
  omar:{n:'Preguntarle a Omar qué opina',l:()=>LUPAS.cara('omar'),x:'—¡Claro que es el frío! —dice Omar—. Mi abuela dice que las plantas odian el frío. ¡Y tiene cuarenta plantas!',c:'Omar y su abuela dicen que es el frío.',t:'igual',p:'La abuela de Omar sabe mucho de plantas, pero no ha visto a Gustavo. Omar tampoco ha mirado qué más podía ser.'},
  cuadro:{n:'Mirar el cuadro de encargados',l:LUPAS.cuadro,x:'En diciembre riega Nico. Pero… ¿no viste a Valeria con la regadera la semana pasada? Se lo preguntas.|—¡Uy! ¡Se me quedó la costumbre! —dice Valeria—. Lo riego los jueves.|—¡Y yo, los lunes! —dice Nico.',c:'A Gustavo lo riegan dos personas: Nico, los lunes, y Valeria, los jueves.',t:'abre',q:1,p:'Ya no era solo «¿es el frío?». Si lo riegan dos personas, a lo mejor le sobra agua.'},
  quien:{n:'Preguntar quién riega a Gustavo',l:()=>LUPAS.cara('valeria','nico'),x:'—Yo, los lunes. Este mes me toca —dice Nico.|—Y yo… los jueves —dice Valeria—. El mes pasado me tocaba a mí y se me quedó la costumbre.|Os miráis y os da la risa. ¡Gustavo bebe el doble!',c:'A Gustavo lo riegan dos personas: Nico, los lunes, y Valeria, los jueves.',t:'abre',q:1,p:'Ya no era solo «¿es el frío?». Si lo riegan dos personas, a lo mejor le sobra agua.'},
- libroF:{n:'Buscar «frío» en el libro de plantas',l:LUPAS.libro,x:'Página 34: «El frío puede hacer que las hojas se caigan y se pongan amarillas». ¡Bingo! Justo lo que buscabas.',c:'El libro dice que el frío puede poner mustias las hojas.',t:'igual',p:'El libro decía la verdad, pero habría dicho lo mismo aunque a Gustavo le pasara otra cosa.'},
- libroM:{n:'Buscar «hojas caídas» en el libro de plantas',l:LUPAS.libro,x:'Página 12: «Hojas caídas: puede ser frío, falta de agua, demasiada agua, poca luz… Empieza por tocar la tierra». Vaya, hay más sospechosos.',c:'El libro dice que las hojas caídas pueden tener muchas causas y aconseja tocar la tierra.',t:'abre',p:'Buscaste el problema, no tu respuesta. Por eso salieron más sospechosos.'}
+ libroF:{n:'Buscar «frío» en el libro de plantas',s:'papel',l:LUPAS.libro,x:'Página 34: «El frío puede hacer que las hojas se caigan y se pongan amarillas». ¡Bingo! Justo lo que buscabas.',c:'El libro dice que el frío puede poner mustias las hojas.',t:'igual',p:'El libro decía la verdad, pero habría dicho lo mismo aunque a Gustavo le pasara otra cosa.'},
+ libroM:{n:'Buscar «hojas caídas» en el libro de plantas',s:'papel',l:LUPAS.libro,x:'Página 12: «Hojas caídas: puede ser frío, falta de agua, demasiada agua, poca luz… Empieza por tocar la tierra». Vaya, hay más sospechosos.',c:'El libro dice que las hojas caídas pueden tener muchas causas y aconseja tocar la tierra.',t:'abre',p:'Buscaste el problema, no tu respuesta. Por eso salieron más sospechosos.'}
 };
 const ZONAS={
  ventana:{n:'Ventana',d:()=>ventana({cortina:!e.pistas.includes('paquita')}),p:[['Gustavo',29,33,['hojas','tierraG']],['Cristal',50,53,['cristal']],['La cortina',77,42,['paquita']]]},
@@ -350,7 +347,7 @@ document.addEventListener('click',ev=>{
  if(d.a)HAZ[d.a]();else if(d.z){e.zona=d.z;S.toque();zona(false);$('panel').querySelector(`[data-z=${d.z}]`).focus({preventScroll:true})}
  else if(d.p)opciones(d.p.split(','),d.n);else if(d.i)investigar(d.i);else if(d.c)final(d.c);
 });
-$('bcua').onclick=()=>{S.toque();cuaderno()};
+$('bcua').onclick=()=>{S.papel();cuaderno()};
 intro();
 })();
 </script>

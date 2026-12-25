@@ -157,11 +157,12 @@ dialog h2{margin:0}
 </main>
 <dialog id="dlg"><div id="dl"></div></dialog>
 
+<script src="/juegos/sonidos/sonido.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const K='faro-trampas-1', NEW=()=>({name:'',seen:[],t:{},alb:[],ded:[],sus:[],pl:0,tot:0,mode:'intro',ip:0,wrong:0});
-let S=NEW(), view='map', room=null, who=null, M={}, sound=true, ac;
+let S=NEW(), view='map', room=null, who=null, M={}, sound=true;
 
 /* ---------- Personajes ---------- */
 const skinSh='<path d="M112 47c44 8 40 82-6 91 20-24 22-64 6-91z" fill="#12282b" opacity=".16"/>';
@@ -320,8 +321,11 @@ const AL={capitana:['radio','El puerto apuntó que la capitana hablaba por radio
 
 /* ---------- Motor ---------- */
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const beep=(f,d=.12,ty='triangle',v=.12)=>{if(!sound)return;try{ac??=new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=ty;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}};
-const good=()=>{beep(520);setTimeout(()=>beep(780,.22),110)}, bad=()=>beep(170,.25,'sine',.2), horn=()=>{beep(98,1.8,'sawtooth',.14);beep(147,1.8,'triangle',.12)};
+const SO=(window.Sonido||(()=>new Proxy({},{get:()=>()=>{}})))(()=>sound,['nota','toca','fallo','sirena','papel','lapiz','pasos','olas','hoguera']);
+const toque=()=>SO.suena('toca'), papel=()=>SO.suena('papel',{v:.6});
+const good=()=>SO.nota([523,784]), bad=SO.mal, horn=()=>SO.suena('sirena',{v:.7});
+// Al entrar en una sala se oyen los pasos; en el salón, además, la chimenea, y en el muelle, el mar.
+const entra=id=>{SO.calla('amb');if(id==='muelle')return SO.suena('olas',{v:.7,canal:'amb'});SO.suena('pasos',{v:.6});if(id==='salon')SO.suena('hoguera',{t:.5,v:.5,canal:'amb'})};
 const has=c=>S.seen.includes(c), doneT=id=>(S.t[id]||0)>=T[id].length, nT=()=>SUS.filter(doneT).length;
 const score=clean=>{S.tot++;if(clean)S.pl++;save()};
 const feather='<svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M4 20C4 9 10 3 21 3c0 9-5 15-13 14z" fill="#ffd766"/><path d="M4 21L16 8" stroke="#12282b" stroke-width="1.6"/></svg>';
@@ -422,8 +426,8 @@ if(nu)S.seen.push(id);save();
 pop(`<div role="img" aria-label="${esc(C[id][2]||C[id][0])}">${D[id]()}</div><h2>${C[id][0]}</h2>${C[id][1]}${nu?'<p style="color:var(--ok);font-weight:700">Pista guardada</p>':''}<div><button class="go" data-a="close">${nu?'Guardar':'Cerrar'}</button></div>`,()=>{if(adv)step();else if(view!=='talk')draw()})}
 function rub(){pop(`<h2>El cuaderno del faro</h2><p>Falta la última hoja: alguien la ha arrancado. Pero la letra ha quedado marcada en la de debajo. <b>Frota con el dedo</b> como si fuera un lápiz.</p><div class="rub"><span id="rt">«21:15. Mucho viento. He contado el dinero para el bote salvavidas: faltan 3.000 euros. Quien guarda la caja va a subir ahora a explicármelo.»</span><canvas id="rc"></canvas></div><div class="row"><button class="go" data-a="rubok" id="rk" hidden>Guardar la pista</button><button class="quiet" data-a="rubok" id="ra">Pasar el lápiz sin frotar</button></div>`);
 const c=$('#rc'),w=c.clientWidth,h=c.clientHeight,x=c.getContext('2d'),cells=new Set();c.width=w;c.height=h;x.fillStyle='#dfe6d8';x.fillRect(0,0,w,h);x.strokeStyle='#cdd6c6';for(let i=26;i<h;i+=28){x.beginPath();x.moveTo(12,i);x.lineTo(w-12,i);x.stroke()}
-x.globalCompositeOperation='destination-out';x.lineWidth=44;x.lineCap='round';let l=null;
-const mv=e=>{if(!l)return;const r=c.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];x.beginPath();x.moveTo(...l);x.lineTo(...p);x.stroke();const n=Math.max(1,Math.hypot(p[0]-l[0],p[1]-l[1])/15|0);for(let i=0;i<=n;i++)cells.add(((l[0]+(p[0]-l[0])*i/n)/30|0)+','+((l[1]+(p[1]-l[1])*i/n)/30|0));l=p;if(cells.size>w*h/900*.55&&$('#rk').hidden){x.clearRect(0,0,w,h);x.globalCompositeOperation='source-over';c.remove();$('#rk').hidden=false;$('#ra').hidden=true;good()}};
+x.globalCompositeOperation='destination-out';x.lineWidth=44;x.lineCap='round';let l=null,ras=0;
+const mv=e=>{if(!l)return;if(performance.now()-ras>1000){ras=performance.now();SO.suena('lapiz',{v:.6})}const r=c.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];x.beginPath();x.moveTo(...l);x.lineTo(...p);x.stroke();const n=Math.max(1,Math.hypot(p[0]-l[0],p[1]-l[1])/15|0);for(let i=0;i<=n;i++)cells.add(((l[0]+(p[0]-l[0])*i/n)/30|0)+','+((l[1]+(p[1]-l[1])*i/n)/30|0));l=p;if(cells.size>w*h/900*.55&&$('#rk').hidden){x.clearRect(0,0,w,h);x.globalCompositeOperation='source-over';c.remove();$('#rk').hidden=false;$('#ra').hidden=true;good()}};
 c.onpointerdown=e=>{const r=c.getBoundingClientRect();l=[e.clientX-r.left,e.clientY-r.top];try{c.setPointerCapture(e.pointerId)}catch(_){}mv(e)};c.onpointermove=mv;c.onpointerup=c.onpointercancel=()=>l=null}
 
 /* ---------- Acciones ---------- */
@@ -438,19 +442,19 @@ const enter=()=>{$('#title').hidden=true;$('#game').hidden=false};
 const A={
 start(){const had=S.mode!=='intro'||S.ip;S=NEW();S.name=$('#nombre').value.trim();view='intro';M={};horn();enter();draw()},
 cont(){view=S.mode==='play'?'map':S.mode;who=S.mode==='talk'?'duelo':null;enter();draw()},
-intro(){if(++S.ip>2){S.mode='play';view='map'}beep(330);draw()},
-nav(id){view=id;M={};beep(300,.06);draw()},
-room(id){room=id;view='room';beep(240,.1);draw()},
+intro(){if(++S.ip>2){S.mode='play';view='map'}papel();draw()},
+nav(id){SO.calla('amb');view=id;M={};papel();draw()},
+room(id){room=id;view='room';entra(id);draw()},
 talk(id){who=id;view='talk';M={};draw()},
 back(){view='room';M={};draw()},
 look(id,el){look(id,el.dataset.n)},
 close(){dlg.close()},
 rubok(){dlg.close();look2()},
-hint,next(){beep(300,.06);step()},
-spot(id){const b=T[who][S.t[who]||0];id=+id;if(id===b.t){M.out=[];M.fb='';if(b.t<0){M.ph='why';score(M.clean);good()}else{M.ph='name';beep(440)}}else{M.out.push(id);M.clean=false;bad();M.fb=id<0?'Hay una frase que no se sostiene. Busca un «así que» o un «porque» que no esté justificado.':b.t<0?'Esa frase es un dato que se puede comprobar. ¿Seguro que hay trampa en alguna?':'Esa frase cuenta un hecho. Puede ser verdad o mentira, pero no es un razonamiento con trampa.'}draw()},
+hint,next(){toque();step()},
+spot(id){const b=T[who][S.t[who]||0];id=+id;if(id===b.t){M.out=[];M.fb='';if(b.t<0){M.ph='why';score(M.clean);good()}else{M.ph='name';toque()}}else{M.out.push(id);M.clean=false;bad();M.fb=id<0?'Hay una frase que no se sostiene. Busca un «así que» o un «porque» que no esté justificado.':b.t<0?'Esa frase es un dato que se puede comprobar. ¿Seguro que hay trampa en alguna?':'Esa frase cuenta un hecho. Puede ser verdad o mentira, pero no es un razonamiento con trampa.'}draw()},
 name(id){const b=T[who][S.t[who]||0];if(id===b.f){M.ph='why';M.fb='';M.nu=!S.alb.includes(id);if(M.nu)S.alb.push(id);score(M.clean);good()}else{M.out.push(id);M.clean=false;bad();M.fb=`«${F[id][0]}» es otra cosa. ${F[id][2]} ¿Es eso lo que pasa aquí?`}draw()},
 ask(id){const b=T[who][S.t[who]||0],o=b.o[+id];if(o[2]){M.ph='ok';M.fb='';score(M.clean);good()}else{M.out.push(+id);M.clean=false;bad();M.fb=o[1]}draw()},
-pick(id){const d=DE[+M.k.slice(1)],i=M.sel.indexOf(id);i>=0?M.sel.splice(i,1):(M.sel.length>=d.k&&M.sel.shift(),M.sel.push(id));M.fb='';beep(360,.06);keep()},
+pick(id){const d=DE[+M.k.slice(1)],i=M.sel.indexOf(id);i>=0?M.sel.splice(i,1):(M.sel.length>=d.k&&M.sel.shift(),M.sel.push(id));M.fb='';toque();keep()},
 prove(){const i=+M.k.slice(1),d=DE[i];if(d.a.includes([...M.sel].sort().join('+'))){S.ded.push(i);score(M.clean);M={};good();draw();document.querySelectorAll('.ded .done')[i]?.scrollIntoView({block:'center'})}else{M.clean=false;M.fb=d.bad;M.n=(M.n||0)+1;if(M.n>2)M.fb+=` Una de las que buscas es «${C[d.a[0].split('+')[0]][0]}».`;bad();keep()}},
 alib(id){const w=Object.keys(AL)[M.al];if(id===AL[w][0]){score(M.clean);good();M.okk=AL[w][1];M.al++;M.fb='';M.out=[];M.clean=true;if(M.al>3){S.ded.push(3);M={};draw();return document.querySelectorAll('.ded .done')[3]?.scrollIntoView({block:'start'})}draw();$('#cur')?.scrollIntoView({block:'start'})}else{M.okk='';M.out.push(id);M.clean=false;M.fb=`Esa pista no dice dónde estaba ${NA[w]} entre las 21:15 y las 21:30. ¿Qué te contaron en los interrogatorios?`;bad();keep()}},
 s(id){M.s=id;keep()},c(id){M.c=+id;keep()},
@@ -461,7 +465,7 @@ tst(id){const r=M.o[+id][1];if(r===1){score(M.clean);good();S.mode=view='end';M=
 albend(){vAlbum();$('#view').insertAdjacentHTML('beforeend','<div style="margin-top:14px"><button class="go" data-a="toend">Volver al final</button></div>')},
 toend(){view='end';draw()},
 again(){const n=S.name;S=NEW();S.name=n;save();$('#nombre').value=n;{const c=$('#cont'),b=$('[data-a=start]');c.hidden=true;b.className='go';b.textContent='Empezar el caso'}$('#game').hidden=true;$('#title').hidden=false;scrollTo(0,0)},
-snd(id,el){sound=!sound;el.setAttribute('aria-pressed',sound);el.textContent=sound?'Sonido':'Sin sonido';beep(440)}
+snd(id,el){sound=!sound;el.setAttribute('aria-pressed',sound);el.textContent=sound?'Sonido':'Sin sonido';toque()}
 };
 const keep=()=>{const y=scrollY;draw();scrollTo(0,y);aviso()};
 // Tras un fallo, la explicación siempre a la vista (en el móvil quedaba por debajo de la pantalla).

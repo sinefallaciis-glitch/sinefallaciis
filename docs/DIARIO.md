@@ -2,6 +2,30 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-25 (viernes, 5.ª revisión) · Sonidos de verdad en cinco juegos y una urraca que parece urraca
+
+**Hecho** (nada nuevo: mejorar los juegos que ya hay)
+- **Fuera los pitidos de los cinco juegos que aún los tenían.** Todo son grabaciones (CC0) e instrumentos grabados; origen en `public/juegos/sonidos/CREDITOS.md`.
+  - *El Trilero*: cubiletes que se posan y se arrastran, monedas al encontrar la bola, tictac en la ruleta y en la cuenta atrás.
+  - *La Bruma*: el soplo del viento cuando la bruma alcanza a otro vecino.
+  - *Ya que estamos…*: la cámara de fotos, y cada escena del corto suena a lo que es (lluvia, viento, salto en el charco, pájaros cuando sale el sol).
+  - *El poto mustio*: el «chof» de la tierra empapada y las páginas del libro y del cuaderno.
+  - *El faro de las trampas*: sirena de niebla (tuba y trombón), pasos, chimenea, mar y el lápiz al frotar la hoja.
+- **La urraca, redibujada** en la portada y en El Trilero: se confundía con un pingüino.
+- **El Trilero**: hay que probar tres tríos distintos antes de decir la regla, y las respuestas ya quedan a la vista en el móvil (antes salían por debajo de la pantalla).
+- Motor común en `public/juegos/sonidos/sonido.js`; si no carga, el juego sigue sin sonido.
+- QA y revisión de textos, sin haber visto el trabajo: 3 avisos obligatorios y 4 sugerencias, todo resuelto. Entre ellos: el tictac seguía al cambiar de pestaña, y el libro del
+  poto sonaba más alegre con la búsqueda buena que con la otra. La 3.ª ronda de cubiletes no se delata por el sonido.
+- PR #87 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: cómo suena (aquí no se puede escuchar: se han medido volumen, duración y tono, y cuándo salta cada sonido) y los juegos en un móvil de verdad. En La Bruma y El faro no
+se ha jugado una partida entera; sí las acciones que hacen sonar algo.
+
+**KPIs antes → después**
+- Juegos con pitidos 5 → 0 · fichas 77 y juegos 6 (sin cambios) · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100 en portada, listados y 9-12. Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: «El canguro Simón» como cuento animado.
+
 ## 2026-12-25 (viernes, 4.ª revisión) · «La encuesta del brócoli», cuarto cuento animado
 
 **Hecho** (nada nuevo: un cuento que solo era texto pasa a cuento animado)

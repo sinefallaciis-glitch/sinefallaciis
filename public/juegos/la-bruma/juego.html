@@ -102,6 +102,7 @@ a{color:var(--acc)}
 <div class="scr" id="end" style="display:none"><div class="in" id="endin"></div></div>
 
 <script src="/juegos/vendor/three-r128.min.js"></script>
+<script src="/juegos/sonidos/sonido.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -180,10 +181,11 @@ const NIVELES={
  cerrada:{n:'Bruma cerrada',fal:Object.keys(FAL),cada:10,min:5,pista:false}
 };
 let nivel='ciudad',racha=0,mejor=0,fallos=[];
-// Sonido: notas cortas hechas con el propio navegador (sin archivos).
-let son=true,ac=null;try{son=localStorage.getItem('bruma-sonido')!=='no'}catch(e){}
-function nota(f,t=0,d=.18,v=.06,tipo='triangle'){if(!son)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime+t;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,q);g.gain.exponentialRampToValueAtTime(.0001,q+d);o.connect(g).connect(ac.destination);o.start(q);o.stop(q+d)}catch(e){}}
-const SON={bien:()=>{const k=1+Math.min(racha,6)*.06;[523,659,784].forEach((f,i)=>nota(f*k,i*.09,.22))},mal:()=>{nota(196,0,.3,.08,'sine');nota(147,.14,.4,.08,'sine')},contagio:()=>nota(110,0,.5,.07,'sine'),habla:()=>{nota(392,0,.07);nota(440,.08,.07)},gana:()=>[523,659,784,1047,1319].forEach((f,i)=>nota(f,i*.13,.35))};
+// Sonido: grabaciones de verdad (ver /juegos/sonidos/).
+let son=true;try{son=localStorage.getItem('bruma-sonido')!=='no'}catch(e){}
+const A=(window.Sonido||(()=>new Proxy({},{get:()=>()=>{}})))(()=>son,['nota','gana','toca','fallo','bruma']);
+// Con la racha, las notas del acierto suben. El soplo de la bruma llega justo después del fallo.
+const SON={bien:()=>{const k=1+Math.min(racha,6)*.06;A.nota([523*k,659*k,784*k],.09)},mal:A.mal,contagio:()=>A.suena('bruma',{t:.3,v:.7}),habla:()=>A.suena('toca'),gana:A.gana};
 const NAMES=['Rosa','Tino','Maite','Nico','Lola','Ezequiel','Pilar','Óscar','Inés','Ramiro','Celia','Bruno','Aitana','Fermín','Sol','Quique','Vega','Lucas','Elena','Moncho'];
 const COLS=[0xff6b6b,0x4ecdc4,0xffd166,0x6a9bff,0xff9f43,0x2ec4b6,0xf78fb3,0x7bed9f,0x70a1ff,0xeccc68];
 
@@ -193,7 +195,7 @@ const record=n=>{try{return +localStorage.getItem(clave(n))||0}catch(e){return 0
 function verRecords(){const m=Object.keys(NIVELES).filter(record).map(n=>NIVELES[n].n+' '+fmt(record(n)));if(m.length)$('best').textContent='Tus mejores tiempos: '+m.join(' · ')}
 verRecords();
 const pinSon=()=>$('son').setAttribute('aria-pressed',son);pinSon();
-$('son').onclick=()=>{son=!son;try{localStorage.setItem('bruma-sonido',son?'si':'no')}catch(e){}pinSon();nota(523);$('son').blur()};
+$('son').onclick=()=>{son=!son;try{localStorage.setItem('bruma-sonido',son?'si':'no')}catch(e){}pinSon();A.suena('toca');$('son').blur()};
 function fmt(s){s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 
 // ---------- escena
