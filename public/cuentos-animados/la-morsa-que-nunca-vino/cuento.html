@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/cuentos-animados/cuento.css">
 </head>
 <body>
+<script src="voz/voces.js"></script>
 <script src="/cuentos-animados/motor.js"></script>
 <script>
 (()=>{
@@ -114,7 +115,7 @@ const tapada=()=>{$('#cosas').innerHTML=MESA+'<ellipse cx="200" cy="335" rx="66"
 
 
 Cuento.monta({titulo:'La morsa que nunca vino',descripcion:'Una playa con rocas y animales',defs,fondo:fondo(),act:ACT,dib:DIB,vuelan:['greta'],
- col:{quique:'#c23a24',greta:'#1f6f7d',fina:'#4a6a8a',paco:'#6f3fa3',estela:'#a85a00'},nom:{quique:'Quique',greta:'Greta',fina:'Fina',paco:'Paco',estela:'Estela'},tono:{quique:1.25,greta:1.45,fina:1.1,paco:.8,estela:1.6},
+ col:{quique:'#c23a24',greta:'#1f6f7d',fina:'#4a6a8a',paco:'#6f3fa3',estela:'#a85a00'},nom:{quique:'Quique',greta:'Greta',fina:'Fina',paco:'Paco',estela:'Estela'},voces:window.VOCES,
  mel:[523,0,659,784,0,659,587,0,494,0,587,784,0,587,523,0,440,0,523,659,0,523,494,0,392,494,587,0,494,0,392,0],baj:[131,196,98,147,110,165,98,123],
  pasos:PASOS,
  portada(){arena(true);gorros=0;pintaGorros();sombrero='fiesta';elegido=false;pon('estela',58,372,.95);pon('greta',352,262,.85);pon('paco',322,398,.95);pon('fina',244,366,.85);pon('quique',152,416,1.15);globo('quique',IDEA.sombrero(),1.05)},

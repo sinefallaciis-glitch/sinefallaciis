@@ -10,6 +10,7 @@ fecha: 2026-11-29
 etiquetas: [mayoría, comprobar, contar]
 orden: 4
 ideas: [falacias/apelacion-a-la-mayoria]
+animado: los-dos-tarros-de-la-rana-rita
 ---
 
 En el prado había un cole. El profe era un tejón y se llamaba Gus.
@@ -20,7 +21,7 @@ Un tarro era alto y flaco, como una jirafa.
 
 El otro era bajo y gordo, como un sapo.
 
-Los dos tenían nueces.
+Los dos eran de barro. Y los dos estaban llenos de nueces.
 
 —Hoy hay reto —dijo Gus—. ¿Qué tarro tiene más nueces?
 
@@ -56,7 +57,7 @@ Todos se callaron. Coco se rascó la cola.
 
 —¿Y qué hacemos?
 
-—Fácil —dijo Rita—. ¡Las contamos!
+—Fácil —dijo Rita—. ¡Contamos las nueces!
 
 Gus sonrió. Puso dos hojas en el suelo. En una echó las nueces del tarro alto, y en la otra, las del gordo.
 
@@ -78,9 +79,9 @@ Hubo un silencio tan largo que se oyó a un grillo.
 
 —Cri, cri.
 
-—¡El gordo tiene más! —gritó Dani—. ¡Y yo que lo veía tan alto!
+—¡El gordo tiene más! —gritó Dani—. ¡Y yo que veía el otro tan alto!
 
-—Es alto —dijo Rita—, pero es flaco. En el alto, las nueces van en fila, una encima de otra. En el gordo, caben muchas una al lado de otra.
+—El otro es alto —dijo Rita—, pero es flaco. En cada piso solo cabe una nuez. En el gordo, ¡caben cinco!
 
 —Este truco nos pilla a muchos —dijo Gus—. A los mayores, también. ¡A mí me pilló el año pasado!
 
@@ -114,19 +115,21 @@ Lía sopló la pluma, y la pluma se fue volando por el aire.
 
 Por la tarde, Dani le contó a su abuela lo de los tarros. La abuela sonrió y fue a la cocina.
 
-Volvió con galletas en dos platos. En un plato, las galletas iban juntas. En el otro, iban separadas.
+Volvió con galletas en dos platos. En un plato, las galletas iban juntas. En el otro, separadas.
 
-—¿Cuál quieres? —dijo la abuela.
+—¿Qué plato tiene más? —dijo la abuela.
 
-—¡Ese! ¡El de las separadas! —gritaron sus primos.
+—¡Ese! ¡El de las separadas! —gritaron sus dos primos.
 
 Dani miró. Dani pensó. Dani dijo «hum». Y luego:
 
 —Espera, abuela, ¡que las cuento!
 
-Una, dos, tres. Y una, dos, tres.
+Una, dos, tres, cuatro. Y una, dos, tres, cuatro.
 
-—¡Hay las mismas! —dijo Dani—. Pues un plato para mí… y otro para ti.
+—¡Hay las mismas! —dijo Dani.
+
+—Pues tocamos a dos cada uno —dijo la abuela.
 
 ---
 

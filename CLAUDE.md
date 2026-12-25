@@ -100,7 +100,7 @@ Usa subagentes independientes para que el trabajo no se corrija a sí mismo:
   religión o colectivos concretos como blanco de ejemplos.
 - **Cuentos para peques: nunca más solo texto** (decisión de Miguel del 24-12-2026: a los peques y a sus padres no les interesa un cuento que es
   solo texto). Un cuento nuevo se hace con ilustraciones propias, y se toca como un juego o se ve como un corto. Modelos: `public/cuentos-animados/`
-  (motor común en `motor.js`; guion de cada cuento en `PASOS`; campo `animado` en la ficha). Antes de escribir otro, mejor pasar a este formato uno de los que ya hay.
+  (motor común en `motor.js`; guion de cada cuento en `PASOS`; campo `animado` en la ficha; voces grabadas con `scripts/voces-cuentos/`, nunca la voz robótica del móvil). Antes de escribir otro, mejor pasar a este formato uno de los que ya hay.
 - Cuentos (peques), el texto: 300-600 palabras, personajes con nombre, frases cortas, repetición y ritmo, algo de humor,
   final que resuelve el misterio **mostrando** la idea (sin moraleja explícita). Siempre «Para hablar después» y
   una caja para adultos. Nada de miedo, violencia o humillación.

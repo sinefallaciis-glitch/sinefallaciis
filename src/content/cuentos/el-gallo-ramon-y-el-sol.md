@@ -14,7 +14,7 @@ En la granja vivía un gallo. Se llamaba Ramón.
 
 Ramón tenía una cresta roja. Tenía una cola de mil colores. Y tenía un trabajo muy serio.
 
-Cada día, cuando aún era de noche, Ramón subía a la valla. Hinchaba el pecho. Y cantaba:
+Cada día, un poquito antes de salir el sol, Ramón subía a la valla. Hinchaba el pecho. Y cantaba:
 
 —¡Ki-ki-ri-kí!
 
@@ -30,9 +30,11 @@ Y entonces… ¡el sol salía!
 
 Ramón se sentía muy listo. Y también muy cansado. Si un día no cantaba… ¡el sol no se iba a despertar! Eso creía él.
 
-Así que Ramón no se iba nunca de viaje. No iba a la feria. No iba a la playa. Ni a la boda de su prima Tula.
+Así que Ramón no dormía nunca hasta tarde. Ni cuando hacía frío. Ni cuando tenía tos. Ni el día después de una fiesta.
 
-—No puedo —decía—. Sin mí, no hay sol.
+—Quédate un ratito más en la cama —le decía Rosa.
+
+—No puedo —decía Ramón, y bostezaba—. Sin mí, no hay sol.
 
 Una tarde, la pollita Pita se puso a pensar. Pita era muy pequeña. Pero sus dudas eran muy grandes.
 
@@ -70,17 +72,17 @@ Lalo abrió un ojo. Rosa abrió un ojo. Fina abrió los dos… y se volvió a do
 
 —Qué raro —dijo Ramón.
 
-—Ahora, la segunda prueba —dijo Pita—. Mañana no cantas.
+—Ahora, la segunda prueba —dijo Pita—. Esta vez, no cantes hasta que salga el sol.
 
 —¡¿Que no canto?! ¡Pero entonces no habrá sol! ¡Será de noche todo el día!
 
 —Pues lo vemos —dijo Pita.
 
-—Vale —dijo Ramón—. Pero ayudadme, que se me escapa.
+—Vale —dijo Ramón—. Pero ayudadme, que se me escapa el canto.
 
 Y Ramón se tapó el pico con las dos alas. Lalo se sentó a su lado, por si acaso. Así no se le iba a escapar ni un «ki».
 
-Y todos esperaron. Muy juntos. Muy quietos. Muy callados.
+Y esperaron. Muy juntos. Muy quietos. Muy callados. Solo se oía roncar a Fina.
 
 Pasó un rato. Pasó otro rato.
 
@@ -92,21 +94,23 @@ Y de pronto, tras el monte, salió una luz. ¡Era el sol! Salió igual que todos
 
 Se quedó un poco serio. Luego, muy serio. Y luego… ¡se echó a reír!
 
-—¡Entonces puedo ir a la boda de Tula!
+—¡Entonces mañana puedo dormir hasta tarde!
 
-—¡Y a la playa! —dijo Lalo.
+—¡Y roncar! —dijo Lalo.
 
-—¡Y a la feria! —dijo Rosa.
+—¡Y soñar! —dijo Rosa.
 
-Fina se despertó por fin.
+A la mañana siguiente, el sol salió a su hora. Ramón seguía en la cama. Soñaba que estaba en la playa.
 
-—¿Ya es de día? —preguntó—. Nadie ha cantado.
+Cuando por fin se levantó, Fina aún dormía. Pita le hizo cosquillas en la nariz.
 
-Todos se miraron. Sin canto, Fina no se había despertado. El sol no lo necesitaba. Pero Fina, sí.
+—¿Ya es de día? —preguntó Fina—. Nadie ha cantado.
 
-—Vale —dijo Ramón, y sacó pecho—. El sol sale solo. Pero yo despierto a la granja.
+Todos se miraron. El sol sale sin que nadie lo llame. Fina, no.
 
-Y desde ese día, Ramón canta cada mañana. Pero si un día se va de viaje, no pasa nada. El sol sale igual. Y a Fina la despierta Lalo, con un «¡cua!».
+—Vale —dijo Ramón, y sacó pecho—. El sol sale solo. Pero a Fina la despierto yo.
+
+Y desde ese día, Ramón canta cada mañana. Pero si un día tiene mucho sueño, se queda en la cama. El sol sale igual. Y a Fina la despierta Lalo, con un «¡cua!».
 
 ---
 

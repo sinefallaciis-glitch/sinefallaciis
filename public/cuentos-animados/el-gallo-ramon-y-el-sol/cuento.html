@@ -21,11 +21,13 @@ body{background:#8fc06a}
 @keyframes zzz{from{opacity:0;transform:translate(0,8px)}40%{opacity:1}to{opacity:0;transform:translate(10px,-16px)}}
 .tapa{display:none}.tapado .tapa{display:block}.tapado .suelta{display:none}
 .sue{display:none}.dormida .sue{display:block}.dormida .ojos,.dormida .boca{display:none}.dormida .cue{animation-duration:3.6s}
+.soñando .cue{animation-duration:3.6s}.soñando .ojos{display:none}.soñando .sue{display:block}
 .notas{animation:sube 1s ease-out infinite}
 @keyframes sube{from{transform:translate(0,10px);opacity:0}30%{opacity:1}to{transform:translate(14px,-34px);opacity:0}}
 </style>
 </head>
 <body>
+<script src="voz/voces.js"></script>
 <script src="/cuentos-animados/motor.js"></script>
 <script>
 (()=>{
@@ -36,7 +38,7 @@ const gallo=()=>`<path d="M-6-20V0M10-20V0M-6 0h-9M-6 0l7 3M10 0h-9M10 0l8 3" st
 ${pluma('M-26-48Q-62-54-66-96','#2b8c9b')}${pluma('M-26-52Q-58-72-50-112','#3f9c63')}${pluma('M-24-56Q-46-84-32-120','#ffc22e')}${pluma('M-28-42Q-70-38-78-72','#8a4bb0')}${pluma('M-26-38Q-66-22-82-46','#e8553f')}
 <path d="M-34-46Q-34-16 2-14Q34-16 34-52Q34-70 28-92Q22-106 6-104Q-8-102-8-84Q-10-64-34-46z" fill="url(#gGal)"/><path d="M-8-84Q-6-60 8-52Q24-50 33-64Q32-80 28-92Q22-106 6-104Q-8-102-8-84z" fill="#ffb84d"/><path d="M-6-66l6 10 5-8 6 11 6-9 6 9 7-9" fill="none" stroke="#e98b2a" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M-6-102Q-16-118-3-120Q-2-134 10-124Q18-136 24-122Q36-124 28-106Q12-112-6-102z" fill="#e03b2e"/><path d="M0-112q3-6 8-6" stroke="#ff8a78" stroke-width="3" stroke-linecap="round" fill="none"/>
-<g class="ojos"><circle cx="16" cy="-92" r="8.500" fill="#fff"/><circle cx="18" cy="-91" r="4.800" fill="#2c1a26"/><circle cx="19.500" cy="-93" r="1.700" fill="#fff"/></g><ellipse cx="6" cy="-78" rx="5" ry="3.400" fill="#ff7a5c" opacity=".55"/>
+<g class="ojos"><circle cx="16" cy="-92" r="8.500" fill="#fff"/><circle cx="18" cy="-91" r="4.800" fill="#2c1a26"/><circle cx="19.500" cy="-93" r="1.700" fill="#fff"/></g><path class="sue" d="M9-91q8 7 15 0" fill="none" stroke="#2c1a26" stroke-width="3.500" stroke-linecap="round"/><ellipse cx="6" cy="-78" rx="5" ry="3.400" fill="#ff7a5c" opacity=".55"/>
 <g class="suelta"><g class="boca"><g class="cerrada"><path d="M26-94L46-85L26-78z" fill="#f2a02f"/><path d="M27-85h16" stroke="#c97716" stroke-width="2"/></g><g class="abierta"><path d="M25-95L48-98L30-84z" fill="#f2a02f"/><path d="M28-86L44-74L24-77z" fill="#d97b1d"/><path d="M28-86L38-90L36-81z" fill="#7a1f33"/></g></g><path d="M26-77q9 2 7 12q-8 5-11-4z" fill="#e03b2e"/>
 <path d="M-24-48Q-10-62 10-48Q12-26-10-22Q-26-28-24-48z" fill="#d97b1d"/><path d="M-16-40q8 10 20 4M-14-32q6 7 14 3" stroke="#ffb84d" stroke-width="3" stroke-linecap="round" fill="none"/></g>
 <g class="tapa"><path d="M-14-50Q6-58 22-82Q40-94 50-82Q52-66 30-54Q10-38-8-34z" fill="#d97b1d"/><path d="M30-80q10-6 14 0M28-72q9-4 14 0M24-64q8-3 12 0" stroke="#ffb84d" stroke-width="3" stroke-linecap="round" fill="none"/></g>`;
@@ -91,13 +93,13 @@ const enValla=(s=.95)=>pon('ramon',VAL[0],VAL[1],s);
 const TODOS=()=>{pon('rosa',62,404,.88);pon('lalo',160,416,.9);pon('pita',228,420,.95);pon('fina',318,404,.95)};
 const canta=()=>{clase('ramon','canta');son('ki');$('#delante').innerHTML='<g font-weight="700" font-size="34"><g class="notas" fill="#e8553f" stroke="#fffdf6" stroke-width="5" paint-order="stroke"><text x="176" y="180">♪</text></g><g class="notas" fill="#8a4bb0" stroke="#fffdf6" stroke-width="5" paint-order="stroke" style="animation-delay:-.5s"><text x="200" y="206">♫</text></g></g>'};
 const calla=()=>{clase('ramon','canta',false);$('#delante').innerHTML=''};
-const limpia=()=>{calla();clase('ramon','tapado',false);$('#cosas').innerHTML='';globo()};
+const limpia=()=>{calla();clase('ramon','tapado',false);clase('ramon','soñando',false);$('#cosas').innerHTML='';globo()};
 const mini=(k,x,y,e=1.5)=>`<g transform="translate(${x} ${y}) scale(${e})">${COLI[k]}</g>`;
 const flecha=(x,y)=>`<path d="M${x} ${y}h34M${x+22} ${y-13}l15 13-15 13" fill="none" stroke="#e8553f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
 const SOLG=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><g stroke="#ffb52e" stroke-width="6" stroke-linecap="round"><path d="M0-34v-9M0 34v9M-34 0h-9M34 0h9M-24-24l-6-6M24 24l6 6M24-24l6-6M-24 24l-6 6"/></g><circle r="26" fill="#ffc22e"/>${ojos(0,-3,8,3)}<path d="M-6 5q6 7 12 0" fill="none" stroke="#2c1a26" stroke-width="2.400" stroke-linecap="round"/></g>`;
 const IDEA={
  canto:`<g transform="translate(116 186) scale(.95)">${gallo()}</g>${flecha(182,130)}${SOLG(272,130,1.05)}`,
- viajes:mini('playa',72,84,1.15)+mini('feria',160,74,1.2)+mini('boda',244,96,1.1),
+ cama:()=>`<g transform="translate(186 196) scale(1.05)">${dormido(0,0)}</g>`,
  comida:()=>`<g transform="translate(120 178) scale(1.25)">${DIB.pita().replace(/class="boca"/,'class="habla boca"')}</g><ellipse cx="121" cy="154" rx="9" ry="12" fill="#7a1f33"/>${flecha(176,134)}<g transform="translate(270 150)"><path d="M-38-6h76Q34 30 0 30T-38-6z" fill="#e8553f"/><ellipse cy="-6" rx="38" ry="9" fill="#fff1c8"/><g fill="#f5b92b"><circle cx="-16" cy="-9" r="5"/><circle cx="0" cy="-12" r="5"/><circle cx="16" cy="-9" r="5"/><circle cx="-6" cy="-5" r="5"/><circle cx="9" cy="-5" r="5"/></g><path d="M-14-26q-6-8 0-14t0-14M10-26q-6-8 0-14t0-14" stroke="#d9cbb2" stroke-width="4" fill="none" stroke-linecap="round"/></g>`
 };
 let destino='playa',creia='';
@@ -105,19 +107,26 @@ const POSTAL={
  playa:'<rect x="34" y="70" width="332" height="150" fill="#9fdcf0"/><circle cx="318" cy="116" r="24" fill="#ffc22e"/><path d="M34 206q21-9 42 0t42 0 42 0 42 0 42 0 42 0 42 0 38 0v70H34z" fill="#46b2b9"/><path d="M34 262q83-20 166-4t166-2v144H34z" fill="#f6d79a"/><path d="M92 344L110 176" stroke="#7a4a2a" stroke-width="7" stroke-linecap="round"/><path d="M42 200Q88 124 178 192Q160 184 146 198Q126 176 104 192Q84 178 70 196Q54 188 42 200z" fill="#e8553f"/><ellipse cx="296" cy="372" rx="38" ry="9" fill="#e2b86a"/><path d="M276 340Q296 304 318 340" fill="none" stroke="#1f6f7d" stroke-width="5"/><path d="M270 338h54l-8 38h-38z" fill="#2b8c9b"/><path d="M272 346h50" stroke="#fff" stroke-width="5"/><path d="M340 376V336" stroke="#ffc22e" stroke-width="6" stroke-linecap="round"/><path d="M332 374h16v12q-8 10-16 0z" fill="#ffc22e"/>',
  feria:'<rect x="34" y="70" width="332" height="230" fill="#4a4f9c"/><rect x="34" y="296" width="332" height="104" fill="#b98a5c"/><g transform="translate(236 186)"><path d="M0 0L-46 124M0 0L46 124" stroke="#ffc94a" stroke-width="8" stroke-linecap="round"/><g class="sol"><circle r="88" fill="none" stroke="#fff3cf" stroke-width="7"/><path d="M-88 0H88M0-88V88M-62-62L62 62M62-62L-62 62" stroke="#fff3cf" stroke-width="4"/><g fill="#e8553f"><circle cx="88" r="14"/><circle cx="-88" r="14"/><circle cy="88" r="14"/><circle cy="-88" r="14"/></g><g fill="#3fb3a6"><circle cx="62" cy="62" r="14"/><circle cx="-62" cy="-62" r="14"/></g><g fill="#ffc22e"><circle cx="-62" cy="62" r="14"/><circle cx="62" cy="-62" r="14"/></g></g></g><path d="M34 84q42 30 83 0t83 0 83 0 83 0" fill="none" stroke="#fff3cf" stroke-width="3"/><g fill="#ffc22e"><circle cx="76" cy="105" r="6"/><circle cx="158" cy="105" r="6"/><circle cx="241" cy="105" r="6"/><circle cx="324" cy="105" r="6"/></g>',
  boda:'<rect x="34" y="70" width="332" height="230" fill="#ffe1e4"/><rect x="34" y="292" width="332" height="108" fill="#a9d47c"/><path d="M214 392V196Q214 112 278 112T342 196V392" fill="none" stroke="#5fa35f" stroke-width="16"/><g fill="#fff"><circle cx="214" cy="240" r="11"/><circle cx="222" cy="162" r="11"/><circle cx="256" cy="120" r="11"/><circle cx="300" cy="120" r="11"/><circle cx="334" cy="162" r="11"/><circle cx="342" cy="240" r="11"/></g><g fill="#f29aa4"><circle cx="214" cy="200" r="9"/><circle cx="236" cy="136" r="9"/><circle cx="278" cy="112" r="9"/><circle cx="320" cy="136" r="9"/><circle cx="342" cy="200" r="9"/></g><path d="M100 150Q74 130 84 116Q96 108 100 122Q104 108 116 116Q126 130 100 150z" fill="#e03b2e"/><path d="M160 118Q146 108 152 100Q158 96 160 104Q162 96 168 100Q174 108 160 118z" fill="#e03b2e"/><g transform="translate(278 390) scale(.95)"><g transform="scale(-1 1)">'+gallo().replace(/#e0702a|url\(#gGal\)/g,'#fff6ec')+'</g><path d="M-4-118Q-46-96-58-20Q-34-14-22-30Q-14-70 0-104z" fill="#fff" opacity=".85"/><g fill="#f29aa4"><circle cx="-26" cy="-122" r="6"/><circle cx="-14" cy="-128" r="6"/><circle cx="-2" cy="-124" r="6"/></g></g>'};
-const postal=()=>`<rect x="22" y="58" width="356" height="354" rx="10" fill="#fffdf6" stroke="#e6d6b4" stroke-width="3"/>${POSTAL[destino]}`;
+const postal=()=>`<g transform="translate(74 -38) scale(.78)"><rect x="12" y="48" width="376" height="374" rx="60" fill="#fffdf6" stroke="#e6d6b4" stroke-width="4"/><clipPath id="cSue"><rect x="34" y="70" width="332" height="330" rx="42"/></clipPath><g clip-path="url(#cSue)">${POSTAL[destino]}${destino==='boda'?'<g transform="translate(138 392) scale(1.15)">'+gallo()+'</g>':'<g transform="translate('+(destino==='playa'?206:112)+' 392) scale(1.2)">'+gallo()+'</g>'}</g></g><g fill="#fffdf6" stroke="#e6d6b4" stroke-width="3"><ellipse cx="190" cy="314" rx="15" ry="11"/><ellipse cx="172" cy="334" rx="10" ry="7.500"/></g>`;
+// Ramón en su cama: el colchón va detrás y la manta, delante.
+const colchon=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-84 0V-58M88 0V-34" stroke="#8a5a35" stroke-width="11" stroke-linecap="round"/><rect x="-84" y="-26" width="172" height="20" rx="8" fill="#fff6e4"/><rect x="26" y="-50" width="56" height="28" rx="13" fill="#fff" stroke="#e2d2b4" stroke-width="2"/></g>`;
+const manta=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-80-14Q-70-52-20-50Q26-50 40-22L42 0H-80z" fill="#2b8c9b"/><path d="M-20-50Q26-50 40-22L41-10Q24-36-22-37z" fill="#fff6e4"/><g fill="#ffd34f"><circle cx="-54" cy="-22" r="5"/><circle cx="-26" cy="-18" r="5"/><circle cx="4" cy="-14" r="5"/></g></g>`;
+const zetas=(x,y)=>`<g font-weight="700" fill="#5a6fb0" font-size="24"><text class="zzz" x="${x}" y="${y}">z</text><text class="zzz" x="${x+14}" y="${y-18}" font-size="32" style="animation-delay:.8s">Z</text></g>`;
+const dormido=(x,y)=>`${colchon(x,y)}<g class="soñando" transform="translate(${x+22} ${y-6}) scale(.8)">${gallo()}</g>${manta(x,y)}${zetas(x+66,y-88)}`;
+const enCama=(x=112,y=412)=>{$('#cosas').innerHTML+=colchon(x,y);pon('ramon',x+22,y-6,.8);clase('ramon','soñando');$('#delante').innerHTML=manta(x,y)+zetas(x+66,y-88)};
 /* ---------- Guion ---------- */
 const KI='¡KI-KI-RI-KÍ!';
 const PASOS=[
 {t:'En la granja vivía el gallo Ramón. Cada día, un poquito antes de salir el sol, subía a la valla.',e(){limpia();creia='';cielo(.45,.04);clase('fina','dormida');enValla();TODOS();clase('fina','dormida')}},
 {t:'Hincha el pecho y… ¡ayúdale a cantar!',b:'¡Cantar!',toca:'ramon'},
-{q:'ramon',t:KI,callado:1,pausa:2200,e(){canta();cielo(1)}},
+{q:'ramon',t:KI,voz:'',callado:1,pausa:2200,e(){canta();cielo(1)}},
 {q:'rosa',t:'¡Oh! ¡Ha salido el sol!',e(){calla();TODOS();clase(['rosa','lalo','pita','fina'],'rie')}},
 {t:'Al día siguiente, otra vez. ¡Canta, Ramón!',b:'¡Cantar!',toca:'ramon',e(){cielo(.45,.04);TODOS();clase('fina','dormida');enValla()}},
-{q:'ramon',t:KI,callado:1,pausa:2200,e(){canta();cielo(1)}},
+{q:'ramon',t:KI,voz:'',callado:1,pausa:2200,e(){canta();cielo(1)}},
 {q:'ramon',t:'¿Lo veis? Yo canto y el sol sale. ¡Yo despierto al sol!',e(){calla();quita('rosa');quita('lalo');pon('ramon',130,406,1.2);pon('pita',236,416,1.05);pon('fina',324,402,.95);globo('ramon',IDEA.canto)}},
-{t:'Por eso, Ramón nunca se iba de viaje. Ni a la playa, ni a la feria, ni a la boda de su prima Tula.',e(){globo('ramon',IDEA.viajes)}},
-{q:'ramon',t:'No puedo ir. ¡Sin mí, no hay sol!',e(){globo()}},
+{t:'Por eso, Ramón nunca dormía hasta tarde. ¡Y tenía muchísimo sueño!',e(){globo('ramon',IDEA.cama())}},
+{q:'rosa',t:'Quédate un ratito más en la cama, Ramón.',e(){globo();quita('pita');quita('fina');pon('ramon',112,404,1.25);pon('rosa',292,406,1.25)}},
+{q:'ramon',t:'No puedo. ¡Sin mí, no hay sol!'},
 {q:'pita',t:'Ramón… ¿y cómo sabes que sale porque tú cantas?',e(){quita('rosa');quita('lalo');quita('fina');pon('ramon',118,404,1.3);pon('pita',296,408,1.9)}},
 {q:'ramon',t:'Pues… porque pasa siempre. Primero canto yo. Luego sale él.',e(){globo('ramon',IDEA.canto)}},
 {q:'pita',t:'Yo bostezo antes de comer. ¿Mi bostezo hace la comida?',e(){globo('pita',IDEA.comida())}},
@@ -135,16 +144,17 @@ const PASOS=[
 {t:'Y esperaron. Muy juntos. Muy callados.',b:'Esperar',bv:'Esperar un poco más',veces:3,entre:900,espera:2300,e(){pon('rosa',70,404,.88);pon('lalo',156,414,.9);pon('pita',212,418,.95);pon('fina',300,404,.95);clase('fina','dormida')},vez(n){cielo([0,.3,.55,.8][n],[0,0,.1,.42][n]);if(n===3)son('idea');return ['','Pasó un rato…','Pasó otro rato…','¡Mirad! ¡Una luz!'][n]}},
 {t:'¡Era el sol! Salió como todos los días: grande, redondo y a su hora.',callado:1,pausa:1500,e(){cielo(1);son('gana')}},
 {q:'ramon',t:'¡El sol sale solo! ¡No me necesita!',e(){clase('ramon','tapado',false);pon('ramon',112,280,1.2);clase(['rosa','lalo','pita','ramon'],'baila')}},
-{t:'¡Entonces, Ramón puede irse de viaje! ¿Adónde va? <b>Elige tú.</b>',ops:[['playa','A la playa',icono('playa')],['feria','A la feria',icono('feria')],['boda','A la boda',icono('boda')]],op(id){destino=id},e(){enValla();TODOS();clase('fina','dormida')}},
-{q:'ramon',t:()=>({playa:'¡La playa! ¡Nunca la había visto!',feria:'¡La feria! ¡Qué noria tan grande!',boda:'¡Prima Tula! ¡Viva la novia!'})[destino],pausa:1600,e(){['rosa','lalo','pita','fina'].forEach(quita);$('#cosas').innerHTML=postal();pon('ramon',destino==='boda'?120:destino==='playa'?196:112,392,1.25,'rie')}},
-{t:'Cuando volvió a la granja, el sol ya había salido. Pero Fina seguía dormida. ¡Nadie había cantado!',e(){$('#cosas').innerHTML='';TODOS();enValla();pon('fina',300,406,1.25);pon('pita',214,424,.85);clase('fina','dormida')}},
-{t:'¿La despertamos?',b:'¡Cantar!',toca:'ramon'},
-{q:'ramon',t:KI,callado:1,pausa:1300,e(){canta();setTimeout(()=>{clase('fina','dormida',false);clase('fina','rie')},1100)}},
+{t:'¡Entonces, Ramón puede dormir hasta tarde! ¿Con qué va a soñar? <b>Elige tú.</b>',ops:[['playa','Con la playa',icono('playa')],['feria','Con la feria',icono('feria')],['boda','Con una boda',icono('boda')]],op(id){destino=id},e(){enValla();TODOS();clase('fina','dormida')}},
+{q:'ramon',t:()=>({playa:'Mmm… ¡Qué playa tan grande!',feria:'Mmm… ¡Qué noria tan alta!',boda:'Mmm… ¡Viva la novia!'})[destino],pausa:1600,e(){['rosa','lalo','pita','fina'].forEach(quita);cielo(0);$('#velo2').style.opacity=0;$('#cosas').innerHTML=postal();enCama()}},
+{t:'A la mañana siguiente, el sol salió a su hora. Y Ramón seguía roncando. <b>¿Lo despertamos?</b>',b:'¡Arriba, Ramón!',toca:'ramon',e(){limpia();cielo(1);quita('rosa');quita('lalo');pon('pita',250,420,1.1);enCama()}},
+{q:'ramon',t:'¡Qué bien he dormido! ¡Y el sol ha salido sin mí!',e(){limpia();pon('ramon',130,406,1.3);pon('pita',270,414,1.1);clase('pita','baila')}},
+{t:'Pero Fina seguía dormida. ¡Nadie había cantado! <b>¿La despertamos?</b>',b:'¡Cantar!',toca:'ramon',e(){clase('pita','baila',false);TODOS();enValla();pon('fina',300,406,1.25);pon('pita',214,424,.85);clase('fina','dormida')}},
+{q:'ramon',t:KI,voz:'',callado:1,pausa:1300,e(){canta();setTimeout(()=>{clase('fina','dormida',false);clase('fina','rie')},1100)}},
 {q:'fina',t:'¡Uy! ¿Ya es de día?',e(){calla();clase('fina','dormida',false);clase('fina','rie',false)}},
 {q:'ramon',t:'El sol sale solo. ¡Pero a Fina la despierto yo!',e(){TODOS();clase(['rosa','lalo','pita','fina','ramon'],'baila');confeti()}}
 ];
 Cuento.monta({titulo:'El gallo Ramón y el sol dormilón',descripcion:'Una granja con una valla, un granero y animales',defs,fondo,act:['ramon','rosa','fina','lalo','pita'],dib:DIB,
- col:{ramon:'#b8501a',pita:'#8a6200',rosa:'#8a4a3a',lalo:'#25724f',fina:'#b0475a'},nom:{ramon:'Ramón',pita:'Pita',rosa:'Rosa',lalo:'Lalo',fina:'Fina'},tono:{ramon:1,pita:1.7,rosa:.75,lalo:1.3,fina:1.15},
+ col:{ramon:'#b8501a',pita:'#8a6200',rosa:'#8a4a3a',lalo:'#25724f',fina:'#b0475a'},nom:{ramon:'Ramón',pita:'Pita',rosa:'Rosa',lalo:'Lalo',fina:'Fina'},voces:window.VOCES,
  mel:[392,440,494,0,587,0,494,440,392,0,330,0,294,0,0,0,392,440,494,0,587,0,659,587,494,0,440,0,392,0,0,0],baj:[98,147,98,147,131,196,98,147],
  sonidos:{mm:(n,t)=>[0,.3].forEach(a=>n(180,t+a,.2,.09,'sawtooth')),ki:(n,t)=>[[620,0,.11],[620,.14,.11],[790,.28,.14],[940,.46,.6]].forEach(([f,a,d])=>{n(f,t+a,d,.05,'sawtooth');n(f*1.01,t+a,d,.05,'triangle')})},
  pasos:PASOS,

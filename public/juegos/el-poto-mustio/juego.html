@@ -147,14 +147,14 @@ const QUIEN={
 const regadera='<g transform="translate(34 14)"><path d="M0-12H28L25 14H3Z" fill="#d94f4f"/><path d="M27 6L46-12" stroke="#d94f4f" stroke-width="6" stroke-linecap="round"/><path d="M3-12Q14-30 25-12" stroke="#a83636" stroke-width="4" fill="none"/></g>';
 const copos=()=>'<g id="copos" fill="#fff">'+Array.from({length:16},(_,i)=>`<circle cx="${40+(i*61)%322}" cy="${70+(i*37)%165}" r="${2+i%3}" style="animation-delay:-${(i*1.7)%7}s"/>`).join('')+'</g>';
 
-function ventana({m=1,am=2,cortina=true,cartulina=false,bufanda=false,plato=false,sinG=false,noche=false}={}){
+function ventana({m=1,am=2,cortina=true,cartulina=false,bufanda=false,plato=false,noche=false}={}){
  return `<defs><clipPath id="cr"><rect x="34" y="34" width="332" height="200"/></clipPath></defs>
  <rect width="400" height="350" fill="#f3dfc1"/><rect y="250" width="400" height="100" fill="#e6c79c"/>
  <g clip-path="url(#cr)"><rect x="34" y="34" width="332" height="200" fill="${noche?'#46608f':'#a9cfe6'}"/><path d="M34 190Q100 160 180 186T366 178V234H34Z" fill="#eef6fb"/><path d="M222 186V128M222 156L206 138M222 148L238 128" stroke="#6b5344" stroke-width="5" stroke-linecap="round" fill="none"/>${copos()}</g>
  ${cartulina?'<g><rect x="44" y="60" width="150" height="176" fill="#ffe08a"/><g stroke="#4a7fb5" stroke-width="3" stroke-linecap="round"><path d="M70 85V109M58 97H82M62 89L78 105M78 89L62 105"/><path d="M168 78V98M158 88H178M161 81L175 95M175 81L161 95"/><path d="M172 170V194M160 182H184M164 174L180 190M180 174L164 190"/></g></g>':''}
  <g fill="none" stroke="#fffaf0" stroke-width="10"><rect x="34" y="34" width="332" height="200" rx="4"/><path d="M200 34V234"/></g>
  <rect x="16" y="236" width="368" height="20" rx="5" fill="#fffaf0"/><rect x="16" y="252" width="368" height="6" fill="#d9c8a8"/>
- ${sinG?'':poto(118,184,1,m,am,plato?'p':'g')}
+ ${poto(118,184,1,m,am,plato?'p':'g')}
  ${bufanda?'<g transform="translate(118 208)"><rect x="-33" y="-8" width="66" height="20" rx="9" fill="#d94f4f"/><path d="M12 6L18 44L34 42L26 4Z" fill="#c23d3d"/><g stroke="#fff" stroke-width="4"><path d="M-20-7V11M-6-7V11M8-7V11"/></g></g>':''}
  ${poto(306,184,.95,0,0,'p')}
  ${cortina?'<path d="M236 18H392V262Q380 250 368 262T344 262T320 262T296 262T272 262T248 262L236 256Z" fill="#d98d6a"/><g stroke="#c0734f" stroke-width="4" fill="none"><path d="M262 22V256M290 22V256M318 22V256M346 22V256M372 22V256"/></g>'
@@ -218,7 +218,7 @@ const FINALES={
  regar:{t:'Gustavo, el submarinista',g:'regular',v:{m:1.12,am:4},x:['Hojas caídas… ¡será que tiene sed! Le echas otra regadera entera.','Pasa una semana. Gustavo está peor. A una planta también se le caen las hojas cuando le sobra agua: las raíces encharcadas no respiran bien.']},
  unonico:{t:'Medio misterio resuelto',g:'regular',v:{m:.95,am:3},x:['Desde hoy solo riega Nico. ¡Buena idea!','Pasa una semana y Gustavo sigue mustio. Nadie ha mirado dentro del macetero azul… y ahí el agua no tiene por dónde salir.']},
  charco:{t:'El charco vuelve',g:'regular',v:{m:.9,am:3},x:['Vacías el charco. ¡Fuera agua! Gustavo parece respirar mejor.','Pasa una semana y… ¡chof! El charco ha vuelto. ¿De dónde sale tanta agua? Eso no lo has averiguado.']},
- todo:{t:'¿Y quién tenía razón?',g:'bien',v:{sinG:true},x:['Lo cambiáis todo a la vez: Gustavo se va a la mesa de Ernesto, el profe, lejos de la ventana y sin charco. Y ahora lo riega solo él.','Dos semanas después está mucho mejor. ¡Bien por Gustavo! Pero tu compañero Omar dice: «¿Veis? ¡Era el frío!». Y Valeria: «¡Era el agua!». Como lo cambiasteis todo a la vez, esta cura no os dice quién tiene razón.']},
+ todo:{t:'¿Y quién tenía razón?',g:'bien',v:{mesa:true},x:['Lo cambiáis todo a la vez: Gustavo se va a la mesa de Ernesto, el profe, lejos de la ventana y sin charco. Y ahora lo riega solo él.','Dos semanas después está mucho mejor. ¡Bien por Gustavo! Pero tu compañero Omar dice: «¿Veis? ¡Era el frío!». Y Valeria: «¡Era el agua!». Como lo cambiasteis todo a la vez, esta cura no os dice quién tiene razón.']},
  bueno:{t:'Gustavo levanta las hojas',g:'bien',v:{m:.06,am:0,plato:true},x:['Fuera el macetero sin agujeros. Ahora riega una sola persona, y solo cuando la tierra está seca. Lo demás no se toca: Gustavo se queda junto al cristal helado.','Dos semanas después… ¡hojas arriba! Las amarillas no se curan, así que las cortáis. El frío seguía ahí, y aun así Gustavo se ha recuperado: el frío no era el problema principal.']}
 };
 const TOTAL=Object.keys(FINALES).length;
@@ -237,7 +237,10 @@ function dias(){
  $('dias').setAttribute('aria-label',intro?'De lunes a viernes':h>4?'Se ha acabado la semana':'Hoy es '+DIAS[h]);
 }
 const hoy=()=>DIAS[e.dia+5-e.max];
-function panel(html,foco=true){$('panel').innerHTML=html;if(foco){$('panel').focus({preventScroll:true});const y=$('marco').getBoundingClientRect().top;if(y<0)scrollTo({top:0,behavior:CALMA?'auto':'smooth'})}}
+// La raya no se queda sola al final de una línea ni se separa de su palabra.
+const raya=h=>h.replace(/—(?=[\p{L}¡¿])/gu,'—\u2060').replace(/(\S)—(?=[.,:])/g,'$1\u2060—');
+let pausa=0; // un doble toque no se salta lo que acaba de aparecer
+function panel(html,foco=true){pausa=performance.now()+500;$('panel').innerHTML=raya(html);if(foco){$('panel').focus({preventScroll:true});const y=$('marco').getBoundingClientRect().top;if(y<0)scrollTo({top:0,behavior:CALMA?'auto':'smooth'})}}
 function lupa(s){const l=$('lupa');if(!s){l.hidden=true;l.innerHTML='';return}l.innerHTML=s;l.hidden=false}
 const escena=s=>{$('esc').innerHTML=s};
 const recreos=n=>n===1?'1 recreo':n+' recreos';
@@ -300,7 +303,7 @@ function final(k){
  if(!vistos.includes(k)){vistos.push(k);guarda('poto-finales',vistos)}
  S.dia();
  const base={cortina:!tiene('paquita'),...f.v},hasta=base.m??1,am=base.am??2;
- const pinta=q=>escena(ventana({...base,m:1+(hasta-1)*q,am:q>.6?am:2})+(base.sinG?mesa(q):''));
+ const pinta=q=>escena(base.mesa?mesa(q):ventana({...base,m:1+(hasta-1)*q,am:q>.6?am:2}));
  cancelAnimationFrame(anim);pinta(0);
  panel(`<p>${f.x[0]}</p><div class="ops"><button class="go" data-a="pasa">Dejar pasar los días</button></div>`);
  e.pasa=()=>{
@@ -310,7 +313,12 @@ function final(k){
  };
 }
 // Gustavo en la mesa de Ernesto, lejos de la ventana (final «todo a la vez»).
-const mesa=q=>`<rect x="40" y="318" width="190" height="14" rx="5" fill="#8a5a3c"/>${poto(136,264,.95,1-.92*q,q>.6?0:2,'p')}`;
+const mesa=q=>`<rect width="400" height="350" fill="#f6e6c8"/><rect y="250" width="400" height="100" fill="#dcb98a"/>
+ <rect x="14" y="52" width="84" height="70" fill="#a9cfe6"/><path d="M14 104Q56 90 98 106V122H14Z" fill="#eef6fb"/>${poto(74,103,.3,0,0,'p')}<g fill="none" stroke="#fffaf0" stroke-width="6"><rect x="14" y="52" width="84" height="70" rx="3"/><path d="M56 52V122"/></g><rect x="6" y="120" width="100" height="8" rx="3" fill="#fffaf0"/>
+ <rect x="222" y="26" width="160" height="92" rx="6" fill="#2f6b52" stroke="#8a5a3c" stroke-width="8"/><path d="M244 54H316M244 74H350M244 94H300" stroke="#e8f3ec" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+ ${gente(296,212,1.1,QUIEN.ernesto)}
+ <path d="M112 262V338M368 262V338" stroke="#6d452c" stroke-width="12" stroke-linecap="round"/><rect x="92" y="244" width="296" height="20" rx="6" fill="#8a5a3c"/><rect x="300" y="230" width="58" height="14" rx="2" fill="#d94f4f"/>
+ ${poto(166,192,.95,1-.92*q,q>.6?0:2,'p')}`;
 const LUPA=on=>`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="${on?'#ffc94a':'none'}" stroke="${on?'#7c4a00':'#a59c8a'}" stroke-width="3"/><path d="M17 17L25 25" stroke="${on?'#7c4a00':'#a59c8a'}" stroke-width="4" stroke-linecap="round"/></svg>`;
 function lupasDe(){
  const no=tiene('paquita');
@@ -338,7 +346,7 @@ function dentro(){
 const HAZ={empezar(){nueva();S.dia();zona()},zona(){S.toque();zona()},dia(){S.dia();zona()},curar(){S.toque();curar()},volver(){e.fase==='curar'||quedan()<=0?curar():zona()},valeria,
  pasa(){e.pasa()},otra(){cancelAnimationFrame(anim);nueva();S.dia();zona()},reto(){cancelAnimationFrame(anim);nueva(3);S.dia();zona()},dentro(){S.toque();dentro()}};
 document.addEventListener('click',ev=>{
- const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ const b=ev.target.closest('button');if(!b||performance.now()<pausa)return;const d=b.dataset;
  if(d.a)HAZ[d.a]();else if(d.z){e.zona=d.z;S.toque();zona(false);$('panel').querySelector(`[data-z=${d.z}]`).focus({preventScroll:true})}
  else if(d.p)opciones(d.p.split(','),d.n);else if(d.i)investigar(d.i);else if(d.c)final(d.c);
 });
