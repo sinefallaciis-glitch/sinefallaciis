@@ -2,6 +2,26 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-25 (viernes, 3.ª revisión) · Haz tu propio corto en «Ya que estamos…» y voces grabadas en «Galletas»
+
+**Hecho** (nada nuevo: dos juegos que ya había, mejorados)
+- **«Ya que estamos…»: quien juega hace su propio corto.** Elige color y nombre del dinosaurio, lo arrastra, le cambia el gesto, hace las fotos y ve moverse su escena. Cada medio día de
+  rodaje es una escena distinta (lluvia, viento, charco, sol). Así, dejarlo cuesta de verdad: el coste hundido se nota, no solo se lee. Quien tenga prisa puede pedir que lo haga Leo. Los
+  siete finales y las cuentas no cambian.
+- **«El misterio de las galletas»: fuera la voz robótica y los pitidos.** 439 frases grabadas, con una voz para cada personaje. Tocando la cara de quien habla se repite lo que ha dicho.
+  Las tarjetas de quienes todavía pueden ser brillan, para quien no sabe leer. Instrucciones más cortas. Las tres pistas y los seis sospechosos caben en la pantalla del móvil.
+- **Arreglo en los cuentos animados y en Galletas:** en iPhone y iPad con sistema anterior a marzo de 2023 podían no arrancar (deducido del código; sin probar en uno).
+- Lector escéptico, pedagógico y QA (ninguno había visto el trabajo): 12 cambios obligatorios y 6 fallos técnicos, corregidos. Entre ellos: el final bueno se veía con lluvia
+  aunque el texto decía que salía el sol, y una frase ponía en boca de quien juega algo que quizá no pensaba.
+- PR #84 y #85 aprobadas por Miguel y publicadas. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: cómo suenan las voces (un programa ha comprobado que se entienden) y los juegos en un móvil de verdad.
+
+**KPIs antes → después**
+- Fichas 77 y juegos 6 (sin cambios) · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse de las páginas tocadas 100/100/96-100/100 (el 96, el antirrobots). Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: «La encuesta del brócoli» como cuento animado.
+
 ## 2026-12-25 (viernes, 2.ª revisión) · Sonidos y música de verdad en los cuentos animados
 
 **Hecho** (Miguel: las voces están mejor, pero los ruidos y las risas suenan muy artificiales)

@@ -60,11 +60,27 @@ button:focus-visible,a:focus-visible{outline:3px solid #1d2433;outline-offset:2p
 .marca{font-weight:800;border-radius:99px;padding:1px 9px;font-size:14px;color:#fff;background:var(--acc)}.marca.d{background:var(--verde)}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dos button{text-align:center;color:#fff}.b-a{background:var(--acc)}.b-d{background:var(--verde)}
 h1{font-size:clamp(27px,8vw,36px)}h2{font-size:21px}
-.foto{width:100%;min-height:62px;text-align:center;font-size:19px;background:var(--acc);color:#fff;box-shadow:0 4px 0 #6d120d;touch-action:manipulation}
+.foto{width:100%;min-height:56px;text-align:center;font-size:19px;background:var(--acc);color:#fff;box-shadow:0 4px 0 #6d120d;touch-action:manipulation}
+.mandos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}
+.mandos button{min-height:44px;text-align:center;padding:3px 2px;font-size:14px;line-height:1.1;background:#e6ebf6;border:3px solid transparent;touch-action:manipulation}
+.mandos button[aria-pressed=true]{background:#fff6d9;border-color:#7c5200}
+.mandos svg{display:block;width:36px;height:30px;margin:0 auto}
+.mandos .fl{font-size:22px}
+#esc.arrastra{touch-action:none;cursor:grab}
+#pelicula.arriba{top:8px;bottom:auto}
+.pie{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-top:4px}
+.tirafotos{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#1d2433;padding:7px 5px;border-radius:8px;margin-top:10px}
+#panel>.tirafotos+p,#panel>.ficha+p{margin-top:10px}
+.tirafotos svg{width:100%;display:block;border-radius:3px}
+.colores,.nombres{display:grid;gap:7px;margin-top:8px}.colores{grid-template-columns:repeat(4,1fr)}.nombres{grid-template-columns:1fr 1fr}
+.colores button,.nombres button{text-align:center;padding:6px 4px;background:#e6ebf6;border:3px solid transparent;font-size:15px}
+.colores button[aria-pressed=true],.nombres button[aria-pressed=true]{background:#fff6d9;border-color:#7c5200}
+.colores i{display:block;width:30px;height:30px;border-radius:50%;margin:0 auto 3px;border:2px solid #0003}
 .foto:active{transform:translateY(3px);box-shadow:none}
 @media (min-width:900px) and (min-height:480px),(min-width:640px) and (max-height:479px){
  #app{max-width:1120px;grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr);gap:12px}#barra{grid-column:1/-1}#marco{align-self:start}
 }
+@media (max-width:359px),(max-height:479px){.mandos button{font-size:12px;padding:3px 0}.mandos svg{height:24px}.colores button{padding:6px 0;font-size:13.5px}.apps button{font-size:14px}.foto{min-height:50px}.mandos{margin-top:5px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -101,18 +117,47 @@ const pinSon=()=>$('bson').setAttribute('aria-pressed',son);pinSon();
 $('bson').onclick=()=>{son=!son;guarda('yaque-sonido',son);pinSon();S.toque()};
 
 /* ---------- dibujos ---------- */
-// El dinosaurio de plastilina. «f» es el fotograma: mueve patas, cola y cabeza a saltitos, como en la animación de verdad.
-function dino(x,y,e,f=0,paraguas=false){
- const p=[0,5,0,-5][f%4],c=[0,-3,-5,-3][f%4],k=[0,2,4,2][f%4];
- return `<g transform="translate(${x} ${y}) scale(${e})">
- <path d="M-30-24Q-58-${18+k} -70-${34+k}Q-58-4-24-8Z" fill="#4d9e57"/>
- <path d="M${-15+p}-14h12v18h-15q-2-6 3-6ZM${7-p}-14h12v18h-15q-2-6 3-6Z" fill="#3c8547"/>
- <ellipse cx="-4" cy="-28" rx="31" ry="22" fill="#5cb567"/><ellipse cx="0" cy="-20" rx="19" ry="12" fill="#a9dba0"/>
- <g fill="#f08a3c"><circle cx="-24" cy="-46" r="6"/><circle cx="-10" cy="-51" r="7"/><circle cx="5" cy="-49" r="6"/></g>
- <g transform="translate(0 ${c})"><path d="M12-34Q14-62 22-68L38-60Q30-48 28-28Z" fill="#5cb567"/><ellipse cx="36" cy="-70" rx="21" ry="15" fill="#5cb567"/><circle cx="33" cy="-77" r="6" fill="#fff"/><circle cx="35" cy="-77" r="3" fill="#1d2433"/><path d="M38-64Q48-61 54-67" stroke="#2c6a36" stroke-width="2.500" fill="none" stroke-linecap="round"/></g>
- ${paraguas?`<g transform="translate(26 -30) rotate(${8+k})"><path d="M0 0V-84" stroke="#7a4a2a" stroke-width="4" stroke-linecap="round"/><path d="M-46-78Q0-134 46-78Q34-88 23-78Q12-88 0-78Q-12-88-23-78Q-34-88-46-78Z" fill="#e2473f"/></g>`:`<g transform="translate(24 -30) rotate(64)"><path d="M0 4V-46" stroke="#7a4a2a" stroke-width="4" stroke-linecap="round"/><path d="M-5-14L0-48L5-14Z" fill="#e2473f"/></g>`}
+// El dinosaurio de plastilina, con el color y el nombre que elige quien juega. «f» es el fotograma: mueve patas, cola y cabeza
+// a saltitos, como en la animación de verdad. «g» es el gesto y «dir» hacia dónde mira (1 derecha, -1 izquierda).
+const PAL={verde:['#4d9e57','#3c8547','#5cb567','#a9dba0','#f08a3c','#2c6a36'],morado:['#7d58b0','#664596','#9a75cc','#d6c4ee','#ffcf4a','#4a2f73'],
+ naranja:['#d9742b','#b85c1c','#f0923f','#ffd9a8','#2d8c9f','#7a3a0c'],rosa:['#cf5c8d','#ad4474','#e87fab','#ffd3e4','#5cb567','#7c2450']};
+const NOMBRES=['Croqueta','Nubarrón','Tormenta','Chispas'];
+const mio={c:'verde',n:'Croqueta'};
+const GESTOS={calma:'Tranquilo',risa:'Contento',susto:'Susto',rugido:'Rugido'};
+const morro=(g,c)=>({
+ calma:`<circle cx="33" cy="-77" r="6" fill="#fff"/><circle cx="35" cy="-77" r="3" fill="#1d2433"/><path d="M38-64Q48-61 54-67" stroke="${c[5]}" stroke-width="2.500" fill="none" stroke-linecap="round"/>`,
+ risa:`<path d="M27-76Q33-84 39-76" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M35-68L55-70Q52-55 42-57Q36-60 35-68Z" fill="#7a1f33"/><path d="M41-59Q46-64 50-61Q47-56 41-59Z" fill="#f58a8a"/>`,
+ susto:`<circle cx="32" cy="-78" r="9" fill="#fff" stroke="#1d2433" stroke-width="1.500"/><circle cx="34" cy="-78" r="2.500" fill="#1d2433"/><ellipse cx="48" cy="-63" rx="5" ry="6" fill="#7a1f33"/>`,
+ rugido:`<circle cx="33" cy="-78" r="6" fill="#fff"/><circle cx="35" cy="-77" r="3" fill="#1d2433"/><path d="M25-86L40-81" stroke="${c[5]}" stroke-width="4" stroke-linecap="round"/><path d="M34-69L60-76L57-52L37-56Z" fill="#7a1f33"/><path d="M39-70L43-63L47-71ZM50-73L53-66L57-75ZM42-55L45-61L49-54Z" fill="#fff"/>`}[g]);
+function dino(x,y,e,f=0,paraguas=false,g='calma',dir=1){
+ const p=[0,5,0,-5][f%4],c=[0,-3,-5,-3][f%4],k=[0,2,4,2][f%4],o=PAL[mio.c];
+ return `<g transform="translate(${x} ${y}) scale(${e*dir} ${e})">
+ <path d="M-30-24Q-58-${18+k} -70-${34+k}Q-58-4-24-8Z" fill="${o[0]}"/>
+ <path d="M${-15+p}-14h12v18h-15q-2-6 3-6ZM${7-p}-14h12v18h-15q-2-6 3-6Z" fill="${o[1]}"/>
+ <ellipse cx="-4" cy="-28" rx="31" ry="22" fill="${o[2]}"/><ellipse cx="0" cy="-20" rx="19" ry="12" fill="${o[3]}"/>
+ <g fill="${o[4]}"><circle cx="-24" cy="-46" r="6"/><circle cx="-10" cy="-51" r="7"/><circle cx="5" cy="-49" r="6"/></g>
+ <g transform="translate(0 ${c})"><path d="M12-34Q14-62 22-68L38-60Q30-48 28-28Z" fill="${o[2]}"/><ellipse cx="36" cy="-70" rx="21" ry="15" fill="${o[2]}"/>${morro(g,o)}</g>
+ ${paraguas?`<g transform="translate(26 -30) rotate(${8+k})"><path d="M0 0V-84" stroke="#7a4a2a" stroke-width="4" stroke-linecap="round"/><path d="M-46-78Q0-134 46-78Q34-88 23-78Q12-88 0-78Q-12-88-23-78Q-34-88-46-78Z" fill="#e2473f"/></g>`:`<g transform="translate(24 -30) rotate(64)"><path d="M0-46V6q0 8-7 7t-5-7" stroke="#7a4a2a" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M-6-14Q-7-34 0-44Q7-34 6-14L3-17L0-13L-3-17Z" fill="#e2473f"/></g>`}
  </g>`;
 }
+// Lo que se ve por la cámara del móvil: el decorado de cartulina, colgado con hilos. «q» es una foto: {x,y,dir,g,par,f,d}.
+const nubeC=(x,y,k,c)=>`<path d="M${x} -10V${y-14*k}" stroke="#ffffffb0" stroke-width="1.500"/><path transform="translate(${x} ${y}) scale(${k})" d="M-34 10Q-46-8-26-12Q-20-30 0-24Q20-32 26-12Q46-8 34 10Z" fill="${c}" stroke="#0002" stroke-width="1.500"/>`;
+const DECO={
+ nubes:()=>nubeC(70,42,1,'#fff')+nubeC(318,36,.9,'#e8edf5'),
+ lluvia:f=>nubeC(90,34,1.1,'#9aa7bd')+nubeC(214,28,1,'#8693ab')+nubeC(334,36,1.100,'#9aa7bd')+`<g stroke="#4f7fbd" stroke-width="3" stroke-linecap="round">${Array.from({length:22},(_,i)=>`<path d="M${12+i*18} ${50+(i*37+f*17)%96}v10"/>`).join('')}</g>`,
+ viento:f=>nubeC(80+f%4*3,36,1,'#c3ccdb')+nubeC(300+f%4*3,30,1.1,'#c3ccdb')+`<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M${20+f%4*7} 74h90q14-2 10-14t-16-4"/><path d="M${230+f%4*7} 92h80q14-2 10-14t-16-4"/></g><g fill="#d9742b">${[0,1,2,3].map(i=>`<ellipse cx="${(40+i*97+f*19)%400}" cy="${66+i*21}" rx="7" ry="4" transform="rotate(${(f*40+i*50)%360} ${(40+i*97+f*19)%400} ${66+i*21})"/>`).join('')}</g>`,
+ charco:f=>nubeC(66,34,.9,'#c3ccdb')+nubeC(330,40,.8,'#fff')+`<ellipse cx="206" cy="171" rx="92" ry="13" fill="#4f9fd6"/><ellipse cx="${190+f%4*4}" cy="169" rx="40" ry="4" fill="#9fd0ee"/>`,
+ cielo:()=>nubeC(60,44,1.100,'#c3ccdb')+nubeC(340,40,1.100,'#c3ccdb')+nubeC(200,24,.8,'#e8edf5'),
+ sol:f=>`<path d="M200-10V20" stroke="#ffffffb0" stroke-width="1.500"/><g transform="translate(200 44) rotate(${f*6})" fill="#ffcf4a">${Array.from({length:10},(_,i)=>`<path transform="rotate(${i*36})" d="M-6-24L0-38L6-24Z"/>`).join('')}<circle r="25" fill="#ffb72e"/></g>`};
+const cielo=d=>d==='lluvia'?'#b6c6dc':d==='sol'?'#8fd0f5':'#a9d3ee';
+function plano(q,antes,marco=true){
+ return `<rect width="400" height="196" fill="${cielo(q.d)}"/>${q.d==='sol'?'<g fill="none" stroke-width="9" opacity=".75"><path d="M40 168A160 150 0 0 1 360 168" stroke="#e2473f"/><path d="M50 168A150 141 0 0 1 350 168" stroke="#ffcf4a"/><path d="M60 168A140 132 0 0 1 340 168" stroke="#5cb567"/></g>':''}<path d="M0 134Q70 104 150 126T300 118T400 128V196H0Z" fill="#8cc474"/><path d="M0 158Q200 148 400 158V196H0Z" fill="#74ae5e"/>${DECO[q.d](q.f)}
+ ${antes?`<g opacity=".28">${dino(antes.x,170+antes.y,.92,antes.f,antes.par,antes.g,antes.dir)}</g>`:''}<ellipse cx="${q.x}" cy="173" rx="${34+q.y*.3}" ry="5" fill="#0002"/>${dino(q.x,170+q.y,.92,q.f,q.par,q.g,q.dir)}${q.d==='charco'&&q.y>-4&&Math.abs(q.x-206)<80?`<g fill="#9fd0ee"><circle cx="${q.x-44}" cy="${156-q.f%4*4}" r="5"/><circle cx="${q.x+46}" cy="${152-q.f%3*5}" r="6"/><circle cx="${q.x+28}" cy="${160-q.f%4*3}" r="4"/></g>`:''}
+ ${marco?'<path d="M14 34V14H34M366 14H386V34M386 162V182H366M34 182H14V162" stroke="#fff" stroke-width="4" fill="none"/>':''}`;
+}
+// La sala donde se ve el corto terminado (o lo que haya).
+const pantalla=(q,pie='')=>`<rect width="400" height="196" fill="#151a2c"/><g transform="translate(56 10) scale(.72)"><rect x="-6" y="-6" width="412" height="208" fill="#fff"/><svg width="400" height="196" viewBox="0 0 400 196">${plano(q,null,false)}</svg></g><g fill="#2a3252">${[40,104,168,232,296,360].map(x=>`<circle cx="${x}" cy="176" r="15"/><rect x="${x-22}" y="184" width="44" height="20" rx="8"/>`).join('')}</g>${pie?`<text x="200" y="146" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="15" fill="#fff" stroke="#151a2c" stroke-width="4" paint-order="stroke">${pie}</text>`:''}`;
+const zapatos=()=>`<rect width="400" height="196" fill="#c98f63"/><rect y="150" width="400" height="46" fill="#94623c"/><path d="M96 96H304V108H96Z" fill="#7a4a2a"/><g transform="translate(196 150)">${dino(0,0,.95,0,false,'calma')}</g><path d="M84 112H316L304 184H96Z" fill="#d9b27f" stroke="#8a5a33" stroke-width="3"/><rect x="142" y="130" width="116" height="34" rx="4" fill="#fffaf0"/><text x="200" y="153" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="18" fill="#1d2433">${mio.n}</text>`;
 // cara: 'feliz', 'cansada' (párpados a medio cerrar) o 'seria'.
 const CARA={feliz:'<g fill="#1d2433"><circle cx="-9" cy="-44" r="3"/><circle cx="9" cy="-44" r="3"/></g><path d="M-7-32Q0-26 7-32"',
  cansada:'<path d="M-13-45H-5A4 4 0 0 1-13-45ZM5-45H13A4 4 0 0 1 5-45Z" fill="#1d2433"/><path d="M-14-45.500H-4M4-45.500H14" stroke="#1d2433" stroke-width="2"/><path d="M-6-30H6"',
@@ -141,8 +186,8 @@ const entrevista=()=>`<rect width="400" height="196" fill="#33405f"/><path d="M2
 const calle=cara=>`<rect width="400" height="196" fill="#ffd9a0"/><circle cx="322" cy="56" r="26" fill="#fff1c9"/><path d="M0 130Q90 96 190 124T400 112V196H0Z" fill="#7fb069"/>${gente(108,158,.95,LEO,cara)}${gente(196,160,.95,SAMU,cara)}${gente(286,158,.95,IRIA,cara)}<rect y="184" width="400" height="12" fill="#5f8f4d"/>`;
 const escena=s=>{$('esc').innerHTML=s};
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-function pelicula(s){
- const p=$('pelicula');if(s==null){p.hidden=true;return}
+function pelicula(s,arriba=false){
+ const p=$('pelicula');p.classList.toggle('arriba',arriba);if(s==null){p.hidden=true;return}
  p.hidden=false;const min=e&&tiene('bases');
  p.innerHTML=`<span>Lleváis <b>${mmss(s)}</b></span><span class="via"><span class="va" style="width:${Math.min(100,s/70*100)}%"></span>${min?`<span class="min" style="left:${60/70*100}%"></span>`:''}</span>`;
  p.setAttribute('role','img');p.setAttribute('aria-label',`Lleváis ${s} segundos de corto${min?' y el mínimo es un minuto':''}`);
@@ -163,9 +208,9 @@ const INI=31,MIN=60,NUEVO=3,MEZCLA=2;
 const MEDIOS=[['Sáb.','mañana','Sábado por la mañana','10:02'],['Sáb.','tarde','Sábado por la tarde','16:04'],['Dom.','mañana','Domingo por la mañana','10:07'],['Dom.','tarde','Domingo por la tarde','16:01']];
 const N={leo:'Leo',iria:'Iria',samu:'Samu',otro:'Otro grupo del concurso'};
 const CHAT=[
- ()=>[['leo','¡Buenos días! Hoy, plastilina a tope 🦖'],['iria','Oye, ¿y si hacemos mi idea, la de la máquina de bebidas? Creo que se tarda menos'],['leo','Pero si llevamos TRES SEMANAS con el dinosaurio 😩'],['samu','Yo voy donde haya bocadillos']],
+ ()=>[['leo',e.mias?`¡Buenos días! He visto tu escena de ${mio.n} mil veces. ¡Qué chula! 🦖`:'¡Buenos días! Hoy, plastilina a tope 🦖'],['iria','Oye, ¿y si hacemos mi idea, la de la máquina de bebidas? Creo que se tarda menos'],['leo',`Pero si llevamos TRES SEMANAS con ${mio.n} 😩`],['samu','Yo voy donde haya bocadillos']],
  ()=>[['samu',`${e.m.r*12} fotos en una mañana. No siento las rodillas`],['leo',`¡Y ${e.m.r} segundos más de corto! Ya que hemos llegado hasta aquí, no vamos a parar ahora`],['iria','Ya, pero ¿nos dará tiempo a terminar?']],
- ()=>[['samu','He soñado con plastilina'],['leo','Hemos gastado 14 € y un montón de tardes. ¡Hay que seguir!'],['iria','Vale, pero ¿cuánto nos falta exactamente?']],
+ ()=>[['samu','He soñado con plastilina'],['leo',`Hemos gastado 14 € y un montón de tardes.${e.mias>1?' ¡Y tú has hecho '+e.mias+' escenas!':''} ¡Hay que seguir!`],['iria','Vale, pero ¿cuánto nos falta exactamente?']],
  ()=>[['leo','Última tarde. Dejarlo ahora sería tirar todo lo que hemos hecho'],['iria','Lo que hemos hecho ya está hecho, sigamos o no. ¿Qué podemos terminar HOY?'],['samu','Yo he traído bocadillos']]
 ];
 const MIRAR={
@@ -175,7 +220,7 @@ const MIRAR={
    :`<p><b>Jueves por la tarde</b></p><p>${e.m.r*12} fotos. Hacen falta 12 fotos para cada segundo: <b>${e.m.r} segundos de corto en medio día</b>.</p>${e.m.r>5?'<p>Las semanas anteriores hacíais la mitad. El jueves estrenasteis un soporte fijo para el móvil.</p>':''}`,
   y:()=>'Ya sabes a qué ritmo vais. Las cuentas te tocan a ti.'},
  iria:{n:'Preguntar a Iria por su idea',x:()=>`<p><b>Iria</b></p><p>«Una máquina de bebidas que da consejos a la gente. El guion ya está. Grabar son dos medios días y montar, otro. <b>Tres medios días en total</b>».</p>`,y:()=>'Se ríe sola mientras te lo cuenta. Tiene buena pinta.'},
- corto:{n:'Ver lo que lleváis',x:()=>`<p><b>corto_dinosaurio_v${e.t+9}.mp4</b></p><p>${e.seg} segundos. El dinosaurio encuentra un paraguas, lo abre, mira al cielo… y ahí se corta.</p>`,y:()=>'Es de lo mejor que habéis hecho. Pero el vídeo no dice si os dará tiempo a terminarlo.'},
+ corto:{n:'Ver lo que lleváis',x:()=>`<p><b>corto_dinosaurio_v${e.t+9}.mp4</b></p><p>${e.seg} segundos. ${mio.n} encuentra un paraguas y lo abre. ${e.t?'Después '+GUION[e.m.r>5?'rapido':'lento'].slice(0,e.t).map(g=>g[1]).join(', ')+'… Y':'Y'} ahí se corta.</p><p>Arriba se ven algunos trozos.</p>`,y:()=>'Es de lo mejor que habéis hecho. Pero el vídeo no dice si os dará tiempo a terminarlo.'},
  noa:{n:'Llamar a tu prima Noa',x:()=>`<p><b>Noa</b>, que no ha tocado la plastilina en su vida</p><p>«Lo que ya habéis hecho no va a cambiar. Yo solo miraría dos cosas: de aquí al domingo, ¿qué corto os da tiempo a terminar? Y si llegáis con cualquiera de los dos, ¿cuál os hace más ilusión?».</p>`,y:()=>'Desde fuera se ve más fácil.'}
 };
 // d: dibujo del final. Recibe «fin» = true cuando ya se sabe cómo ha acabado, para que las caras acompañen.
@@ -184,22 +229,22 @@ const FINALES={
   x:['Son las ocho menos veinte del domingo. Hacéis la última foto y montáis el corto corriendo. Solo falta subirlo a la web del concurso.',
    ()=>'«Vídeo no admitido: dura menos de un minuto». Tenéis 51 segundos preciosos y ningún corto en el concurso.'],
   c:()=>'31 segundos + 4 medios días × 5 segundos = <b>51 segundos</b>. El sábado por la mañana ya se podía saber que no llegabais.'},
- merecia:{t:'Un minuto y un segundo',g:'bien',d:()=>garaje({f:2,par:true}),
-  x:['El domingo a mediodía, el dinosaurio cierra el paraguas y sale el sol de cartulina. Fin. Leo se tumba en el suelo del garaje.',
+ merecia:{t:'Un minuto y un segundo',g:'bien',d:()=>pantalla(e.tomas.at(-1).at(-1),'FIN'),
+  x:[()=>`El domingo a mediodía sale el sol de cartulina. ${mio.n} ya no necesita el paraguas. Fin. Leo se tumba en el suelo del garaje.`,
    ()=>'1:01. ¡Entregado! Y con la tarde libre. Leo quería seguir porque «llevamos tres semanas». Seguir era buena idea, pero por otra razón: lo que quedaba se podía terminar.'],
   c:()=>'31 segundos + 3 medios días × 10 segundos = <b>61 segundos</b>. Llegabais, y os sobraba medio día.'},
- nuevo:{t:'De cero y a tiempo',g:'bien',d:()=>pasillo(),
-  x:['Leo guarda el dinosaurio en una caja de zapatos, con mucho cuidado. —Para el concurso del año que viene —dice. Y os vais a grabar.',
-   ()=>`«La máquina que daba consejos» dura un minuto y medio, y se entrega el domingo. El dinosaurio espera en su caja y sus ${e.seg} segundos, en el móvil: no se han perdido.${tiene('iria')?'':' Eso sí: cambiasteis de plan sin saber cuánto se tardaba. Esta vez salió bien.'}`],
-  c:()=>`Con el dinosaurio llegabais, como mucho, a 51 segundos. El corto de Iria pedía 3 medios días y teníais ${4-e.t}.`},
- cerca:{t:'Llegabais con cualquiera de los dos',g:'regular',d:fin=>pasillo(fin&&sabiaTodo()?'feliz':'seria'),
-  x:['Leo guarda el dinosaurio en una caja de zapatos y os vais a grabar. Nadie habla mucho por el camino.',
+ nuevo:{t:'De cero y a tiempo',g:'bien',d:fin=>fin?pasillo():zapatos(),
+  x:[()=>`Leo guarda a ${mio.n} en una caja de zapatos, con mucho cuidado. —Para el concurso del año que viene —dice. Y os vais a grabar.`,
+   ()=>`«La máquina que daba consejos» dura un minuto y medio, y se entrega el domingo. ${mio.n} espera en su caja y sus ${e.seg} segundos, en el móvil: no se han perdido.${tiene('iria')?'':' Eso sí: cambiasteis de plan sin saber cuánto se tardaba. Esta vez salió bien.'}`],
+  c:()=>`Con el dinosaurio llegabais, como mucho, a 51 segundos. El corto de Iria pedía 3 medios días y os quedaban ${4-e.t}.`},
+ cerca:{t:'Llegabais con cualquiera de los dos',g:'regular',d:fin=>fin?pasillo(sabiaTodo()?'feliz':'seria'):zapatos(),
+  x:[()=>`Leo guarda a ${mio.n} en una caja de zapatos y os vais a grabar. Nadie habla mucho por el camino.`,
    ()=>`«La máquina que daba consejos» se entrega el domingo y queda bien. El dinosaurio también se podía terminar${e.t?', y antes':''}. ${sabiaTodo()?'Lo sabías y elegiste el que más ilusión os hacía. ¡Bien elegido!':'Si a alguien le hacía más ilusión el dinosaurio, ahora le dará un poco de rabia: nadie había hecho todas las cuentas.'}`],
   c:()=>`Con el dinosaurio hacíais 10 segundos cada medio día. Os faltaban ${MIN-e.seg}: <b>${e.t?'dos':'tres'} medios días</b>. El corto de Iria pedía tres.`},
  mezcla:{t:'El dinosaurio que no llegó a tiempo',g:'bien',d:entrevista,
   x:['Iria hace de reportera. Leo, de director agotado. Y en medio, el dinosaurio con su paraguas: «La estrella que nunca terminó su película».',
    ()=>`Minuto y medio, entregado. Los ${e.seg} segundos están dentro, pero no por el trabajo que costaron, sino porque servían para el corto nuevo.`],
-  c:()=>`Solo con el dinosaurio llegabais, como mucho, a 51 segundos. Mezclar pedía 2 medios días y teníais ${4-e.t}.`},
+  c:()=>`Solo con el dinosaurio llegabais, como mucho, a 51 segundos. Mezclar pedía 2 medios días y os quedaban ${4-e.t}.`},
  medias:{t:'Dos cortos a medias',g:'regular',d:fin=>garaje({vacio:true,tarde:true,cara:fin?'seria':'cansada'}),
   x:[()=>e.plan==='mezcla'?'Cambio de planes: a grabar entrevistas a toda prisa. A las ocho del domingo todavía estáis cortando escenas.':'Cambio de planes: dinosaurio a la caja y a correr. A las ocho del domingo todavía estáis cortando escenas.',
    ()=>`Cierran el plazo. Tenéis ${e.seg} segundos de dinosaurio y un corto nuevo a medio hacer. ${e.m.r>5?'Y con el dinosaurio sí llegabais a tiempo.':e.plan==='mezcla'?'Mezclar era buena idea, pero había que empezar, como tarde, el domingo por la mañana.':'Cambiar era buena idea… el sábado.'}`],
@@ -222,6 +267,10 @@ const FRASES=[
  ['otro','Con el soporte fijo vamos el doble de rápido: esta tarde lo terminamos.','d','Habla de lo que queda y de cómo hacerlo. Si las cuentas salen, es una buena razón para seguir.']
 ];
 
+// Si quien juega ha hecho escenas, una de las frases habla de ellas.
+const MIA=['leo',()=>`Con lo que te costó hacer tu parte de ${mio.n}, no podemos dejar el dinosaurio ahora.`,'a','Lo que hiciste ya está hecho, sigáis o no. Da pena dejarlo, pero eso no dice si os da tiempo a terminar.'];
+const frases=()=>FRASES.map((f,i)=>i===2&&e.mias?MIA:f);
+
 /* ---------- partida ---------- */
 let e=null,tarea=0,anim=0;
 const tiene=k=>e.datos.includes(k);
@@ -238,6 +287,59 @@ function panel(html,foco=true){
  const p=$('panel');pausa=performance.now()+500;p.innerHTML=raya(html);
  if(foco){p.focus({preventScroll:true});scrollTo({top:0,behavior:CALMA?'auto':'smooth'})}
 }
+/* ---------- el estudio: quien juega coloca el dinosaurio y hace las fotos ---------- */
+const GUION={jueves:['nubes','encuentra un paraguas y lo abre'],lento:[['lluvia','camina bajo la lluvia'],['viento','lucha contra el viento'],['charco','descubre un charco'],['cielo','mira si ya no llueve']],
+ rapido:[['lluvia','camina bajo la lluvia'],['charco','descubre un charco'],['sol','ve salir el sol']]};
+const guion=()=>e.fase==='jueves'?GUION.jueves:GUION[e.m.r>5?'rapido':'lento'][e.t];
+let est=null; // la escena que se está haciendo: {q: postura actual, l: fotos hechas, n: cuántas hay que hacer, al: qué pasa al acabar}
+const pinta=()=>escena(plano(est.q,est.l.at(-1)));
+const X0=70,X1=330,Y1=-34;
+function estudio(n,al,arriba,quien){
+ para();est={q:{x:104,y:0,dir:1,g:'calma',par:guion()[0]==='lluvia',f:0,d:guion()[0]},l:[],n,al};$('esc').classList.add('arrastra');
+ const cab=g=>`<svg viewBox="8 -94 58 52" aria-hidden="true"><ellipse cx="36" cy="-70" rx="21" ry="15" fill="${PAL[mio.c][2]}"/>${morro(g,PAL[mio.c])}</svg>`;
+ panel(`${arriba}<p>${quien}</p><div class="mandos" role="group" aria-label="Moverlo"><button class="fl" data-p="izq" aria-label="Mover a la izquierda">◀</button><button class="fl" data-p="der" aria-label="Mover a la derecha">▶</button><button data-p="salto" aria-pressed="false">Saltar</button><button data-p="par">Paraguas</button></div>
+ <div class="mandos" role="group" aria-label="Gesto">${Object.entries(GESTOS).map(([k,t])=>`<button data-g="${k}">${cab(k)}${t}</button>`).join('')}</div>
+ <div class="ops"><button class="foto" data-a="foto">Hacer la foto</button></div><div class="pie"><p id="cuenta" role="status" style="text-align:center">0 de ${n} fotos</p><button class="txt" data-a="saltar">Que lo haga Leo</button></div>`);
+ pelicula(null);mandos();pinta();
+}
+function mandos(){const q=est.q;document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===q.g));
+ document.querySelector('[data-p=par]').setAttribute('aria-pressed',q.par);document.querySelector('[data-p=salto]').setAttribute('aria-pressed',q.y<-3)}
+const entre=(v,a,b)=>Math.max(a,Math.min(b,v));
+function mueve(k){const q=est?.q;if(!q)return;
+ if(k==='izq'||k==='der'){q.dir=k==='izq'?-1:1;q.x=entre(q.x+q.dir*14,X0,X1);q.f++}
+ else if(k==='salto')q.y=q.y<-3?0:-26;else q.par=!q.par;
+ S.toque();mandos();pinta()}
+function gesto(g){if(!est)return;est.q.g=g;S.toque();mandos();pinta()}
+function foto(){
+ if(!est)return;const q=est.q;est.l.push({...q});S.foto();
+ if(!CALMA){const f=$('flash');f.classList.remove('ya');void f.offsetWidth;f.classList.add('ya')}
+ const n=est.l.length;$('cuenta').textContent=`${n} de ${est.n} fotos`;
+ if(n>=est.n){const {l,al}=est;cierraEst();e.mias++;return al(l)}
+ // Tras cada foto da un paso; al llegar al borde, se da la vuelta. Si estaba saltando, cae.
+ if(q.x+q.dir*9>X1||q.x+q.dir*9<X0)q.dir=-q.dir;
+ q.x+=q.dir*9;q.f++;q.y=0;mandos();pinta();
+}
+const cierraEst=()=>{est=null;$('esc').classList.remove('arrastra')};
+// Si lo hace Leo, sale una escena sencilla.
+function leoLoHace(){if(!est)return;const {n,al}=est,d=est.q.d;cierraEst();S.toque();
+ al(Array.from({length:n},(_,i)=>({x:104+i*(150/n),y:d==='charco'&&i%3===1?-24:0,dir:1,g:i<n/2?'calma':'risa',par:d==='nubes'?i>n/2:d!=='sol',f:i,d})))}
+// Arrastrar con el dedo o el ratón.
+let agarra=null;
+const aSvg=ev=>{const b=$('esc').getBoundingClientRect(),k=Math.min(b.width/400,b.height/196);return{x:(ev.clientX-b.left-(b.width-400*k)/2)/k,y:(ev.clientY-b.top-(b.height-196*k)/2)/k}};
+$('esc').addEventListener('pointerdown',ev=>{if(!est||agarra)return;const p=aSvg(ev);if(Math.abs(p.x-est.q.x)>75)return;agarra={id:ev.pointerId,dx:est.q.x-p.x,dy:est.q.y-p.y};try{$('esc').setPointerCapture(ev.pointerId)}catch{}});
+$('esc').addEventListener('pointermove',ev=>{if(!agarra||agarra.id!==ev.pointerId)return;if(!est){agarra=null;return}const p=aSvg(ev),q=est.q,x=entre(p.x+agarra.dx,X0,X1);
+ if(Math.abs(x-q.x)>1.500)q.dir=x>q.x?1:-1;q.x=x;q.y=entre(p.y+agarra.dy,Y1,0);q.f=Math.floor(x/9);pinta();mandos()});
+['pointerup','pointercancel'].forEach(t=>$('esc').addEventListener(t,()=>agarra=null));
+// De seis posturas salen doce fotos: Leo hace las de en medio.
+const rellena=l=>l.flatMap((q,i)=>{const s=l[i+1]||q;return[q,{...q,x:(q.x+s.x)/2,y:(q.y+s.y)/2,f:q.f+1}]});
+const tiraFotos=l=>`<div class="tirafotos" role="img" aria-label="Las fotos de la escena, en fila">${[0,1,2,3,4,5].map(i=>`<svg viewBox="0 0 400 196">${plano(l[Math.round(i*(l.length-1)/5)],null,false)}</svg>`).join('')}</div>`;
+// Pone escenas en la pantalla, a doce fotos por segundo. Con «reducir movimiento» se queda en la última foto.
+async function proyecta(tomas,{vueltas=3,ver=q=>plano(q,null),al}={}){
+ const yo=tarea,l=tomas.flat();if(!l.length)return;escena(ver(CALMA?l.at(-1):l[0]));
+ if(CALMA){al&&al();return}
+ for(let v=0;v<vueltas;v++){for(const q of l){if(yo!==tarea)return;escena(ver(q));await espera(83)}for(let k=0;k<4;k++){if(yo!==tarea)return;await espera(100)}}
+ if(yo===tarea&&al)al();
+}
 const tira=(a,b)=>`<div class="tira"><span>${a}</span><span>${b}</span></div>`;
 const quedan=n=>n===1?'Solo queda este medio día':`Quedan ${n} medios días, contando este`;
 
@@ -249,28 +351,29 @@ function intro(){
 function nueva(primera){
  para();
  // La primera partida es siempre el fin de semana A; después, uno distinto del último.
- const ult=lee('yaque-ultimo',null),ks=Object.keys(MUNDOS).filter(k=>k!==ult),k=ult&&MUNDOS[ult]?ks[Math.floor(Math.random()*ks.length)]:'A';
+ const ult=lee('yaque-ultimo',null)??e?.k,ks=Object.keys(MUNDOS).filter(k=>k!==ult),k=ult&&MUNDOS[ult]?ks[Math.floor(Math.random()*ks.length)]:'A';
  guarda('yaque-ultimo',k);
- e={k,m:MUNDOS[k],t:0,seg:INI,datos:[],miradas:0,fase:'jueves',plan:'dino'};
- primera?jueves():sabado();
+ const antes=e;e={k,m:MUNDOS[k],t:0,seg:INI,datos:[],miradas:0,fase:'jueves',plan:'dino',mias:0,tomas:[]};
+ // En otra partida se conserva la escena del jueves: es el mismo corto.
+ if(primera)return taller();
+ if(antes){e.tomas=antes.tomas.slice(0,1);e.mias=antes.mia1?1:0;e.mia1=antes.mia1}
+ sabado();
 }
-// Prólogo: hacer un segundo de corto, con sus doce fotos.
+// Prólogo: elegir cómo es el dinosaurio y hacer un segundo de corto, con sus doce fotos.
+function taller(){
+ medios();pelicula(null);escena(plano({x:200,y:0,dir:1,g:'risa',par:true,f:0,d:'nubes'},null,false));
+ panel(`${tira('El protagonista','Hace tres semanas')}<p><b>El dinosaurio lo hiciste tú.</b> ¿De qué color era la plastilina?</p><div class="colores">${Object.keys(PAL).map(k=>`<button data-c="${k}" aria-pressed="${k===mio.c}"><i style="background:${PAL[k][2]}"></i>${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
+ <p style="margin-top:12px">¿Y cómo se llama?</p><div class="nombres">${NOMBRES.map(n=>`<button data-n="${n}" aria-pressed="${n===mio.n}">${n}</button>`).join('')}</div><div class="ops"><button class="go" data-a="jueves">Listo</button></div>`);
+}
+function elige(k,v){mio[k]=v;S.toque();document.querySelectorAll(`[data-${k}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]===v));escena(plano({x:200,y:0,dir:1,g:'risa',par:true,f:0,d:'nubes'},null,false))}
 function jueves(){
- e.fotos=0;medios();pelicula(INI-1);escena(garaje({x:150,equipo:false}));
- panel(`${tira('Cámara','Jueves por la tarde')}<p>Mueves un poco el dinosaurio, foto. Otro poco, foto. <b>Doce fotos son un segundo de corto.</b></p><div class="ops"><button class="foto" data-a="foto">Hacer una foto</button></div><p id="cuenta" role="status">0 de 12</p><div class="ops"><button class="txt" data-a="saltar">Que las haga Leo</button></div>`);
+ medios();
+ estudio(12,segundo,tira('Cámara','Jueves por la tarde'),`<b>${mio.n} ${guion()[1]}.</b> Muévelo un poco, haz la foto y repite. Toca «Paraguas» para abrirlo. Doce fotos son un segundo.`);
 }
-function foto(){
- if(e.fotos>=12)return;
- e.fotos++;S.foto();const n=e.fotos;escena(garaje({x:150+n*6,f:n,par:n>6,equipo:false}));
- if(!CALMA){const f=$('flash');f.classList.remove('ya');void f.offsetWidth;f.classList.add('ya')}
- $('cuenta').textContent=n===6?'6 de 12. ¡Ha abierto el paraguas!':n+' de 12';
- if(n===12)segundo();
-}
-function segundo(){
- e.fotos=12;para();const yo=tarea;pelicula(INI);
- panel(`${tira('Cámara','Jueves por la tarde')}<h2>¡Un segundo más!</h2><p>Doce fotos, un buen rato y un segundo de corto. Ya son ${INI}.</p><div class="ops"><button class="go" data-a="sabado">Ir al sábado</button></div>`);
- if(CALMA)return escena(garaje({x:222,f:12,par:true,equipo:false}));
- (async()=>{for(let v=0;v<3;v++)for(let n=0;n<=12;n++){if(yo!==tarea)return;escena(garaje({x:150+n*6,f:n,par:n>6,equipo:false}));await espera(83)}})();
+function segundo(l){
+ para();e.tomas=[l];e.mia1=e.mias>0;pelicula(INI,true);
+ panel(`${tira('Cámara','Jueves por la tarde')}<h2>¡Un segundo de corto!</h2>${tiraFotos(l)}<p>Son doce fotos. Con las demás que habéis hecho hoy entre todos, ya lleváis ${INI} segundos.</p><div class="ops"><button class="go" data-a="sabado">Ir al sábado</button></div>`);
+ proyecta([l],{vueltas:6});
 }
 function sabado(){e.fase='fin';S.toque();turno()}
 
@@ -294,15 +397,15 @@ function menuMirar(){
 }
 function mirar(k){
  e.datos.push(k);e.miradas++;S.toque();const p=MIRAR[k];pelicula(e.seg);
- if(k==='corto'&&!CALMA){para();const yo=tarea;(async()=>{for(let n=0;n<=24;n++){if(yo!==tarea)return;escena(garaje({x:150+n*3,f:n,par:n>10,equipo:false}));await espera(100)}})()}
+ if(k==='corto'){para();pelicula(e.seg,true);proyecta(e.tomas,{vueltas:2})}
  const mas=e.miradas<2&&Object.keys(MIRAR).some(q=>!tiene(q));
  panel(`${tira(p.n,MEDIOS[e.t][3])}<div class="ficha">${p.x()}</div><p>${p.y()}</p><div class="ops">${mas?'<button class="sec" data-a="otra">Mirar otra cosa</button>':''}<button class="go" data-a="decidir">Decidir qué hacéis</button></div>`);
 }
-function otra(){S.toque();panel(tira('El móvil',MEDIOS[e.t][3])+menuMirar())}
+function otra(){para();pelicula(e.seg);escena(garaje({tarde:e.t%2===1,par:true,f:e.t}));S.toque();panel(tira('El móvil',MEDIOS[e.t][3])+menuMirar())}
 function decidir(){
  para();S.toque();e.fase='fin';escena(garaje({tarde:e.t%2===1,par:true,f:e.t}));
- const o=[['dino','Seguir con el dinosaurio',`Vais por ${mmss(e.seg)}`],['nuevo','Pasar al corto de Iria',tiene('iria')?'Son tres medios días de trabajo':'No sabes cuánto se tarda']];
- if(tiene('bases')&&e.m.mez)o.push(['mezcla','Mezclar las dos ideas','Entrevistas falsas con el dinosaurio en medio: dos medios días']);
+ const o=[['dino',`Seguir con ${mio.n}`,`Vais por ${mmss(e.seg)}${e.mias?e.mias>1?` y ${e.mias} escenas son tuyas`:' y una escena es tuya':''}`],['nuevo','Pasar al corto de Iria',tiene('iria')?'Son tres medios días de trabajo':'No sabes cuánto se tarda']];
+ if(tiene('bases')&&e.m.mez)o.push(['mezcla','Meterlo en otro corto','Entrevistas falsas con el dinosaurio en medio: dos medios días']);
  if(e.t>=2)o.push(['libre','Dejarlo aquí','Sin corto, pero con el resto del domingo libre']);
  panel(`${tira('El corto 🎬',MEDIOS[e.t][3])}<h2>${e.t===3?'¿Qué hacéis esta tarde?':'¿Qué hacéis ahora?'}</h2><p>${quedan(4-e.t)}.</p><div class="ops">${o.map(([k,t,s])=>`<button class="sec" data-d="${k}">${t}<span class="nota">${s}</span></button>`).join('')}</div>`);
 }
@@ -315,10 +418,15 @@ function elegir(k){
  final(queda<NUEVO?'medias':e.m.r>5?'cerca':'nuevo');
 }
 function trabajar(){
- para();const yo=tarea,de=e.seg,r=e.m.r,tarde=e.t%2===1,fin=()=>{pelicula(e.seg);e.fase='hecho';
-  const acaba=e.seg>=MIN||e.t===3;
-  panel(`${tira('Cámara',e.t===3?'19:40':tarde?'20:00':'14:00')}<h2>+${r} segundos</h2><p>${r*12} fotos más. Vais por ${mmss(e.seg)}.</p><div class="ops"><button class="go" data-a="${acaba?'acabar':'pasar'}">${acaba?'Terminar':e.t===1?'Ir al domingo':'Seguir'}</button></div>`)};
- e.fase='trabajo';e.seg=de+r;
+ e.fase='trabajo';
+ estudio(6,rodar,tira('Cámara',MEDIOS[e.t][3]),`<b>${mio.n} ${guion()[1]}.</b> Haz tú seis fotos; las demás las hacéis entre todos.`);
+}
+function rodar(l){
+ para();const yo=tarea,de=e.seg,r=e.m.r,tarde=e.t%2===1,doce=rellena(l);e.tomas.push(doce);
+ const fin=()=>{pelicula(e.seg,true);e.fase='hecho';const acaba=e.seg>=MIN||e.t===3;
+  panel(`${tira('Cámara',e.t===3?'19:40':tarde?'20:00':'14:00')}<h2>+${r} segundos</h2>${tiraFotos(doce)}<p>${r*12} fotos más. Vais por ${mmss(e.seg)}.</p><div class="ops"><button class="go" data-a="${acaba?'acabar':'pasar'}">${acaba?'Terminar':e.t===1?'Ir al domingo':'Seguir'}</button></div>`);
+  proyecta([doce],{vueltas:4})};
+ e.seg=de+r;
  panel(`${tira('Cámara',MEDIOS[e.t][3])}<p>Mover un poco, foto. Mover un poco, foto…</p><p id="cuenta" style="font-size:26px;font-weight:800">0 fotos</p>`);
  if(CALMA)return fin();
  const t0=performance.now(),dur=2600;let ult=-1;
@@ -333,8 +441,9 @@ function acabar(){final(e.seg>=MIN?'merecia':'minuto')}
 function final(k){
  para();e.fase='final';e.final=k;medios();const f=FINALES[k];
  if(!vistos.includes(k)){vistos.push(k);guarda('yaque-finales',vistos)}
- if(k==='minuto'||k==='merecia')pelicula(e.seg);else pelicula(null);
+ if(k==='minuto')pelicula(e.seg);else pelicula(null);
  escena(f.d());
+ if(k==='merecia')proyecta(e.tomas,{vueltas:1,ver:q=>pantalla(q),al:()=>escena(f.d())});
  panel(`${tira('El corto 🎬',k==='merecia'?'Domingo, 14:00':'Domingo')}<p>${typeof f.x[0]==='function'?f.x[0]():f.x[0]}</p><div class="ops"><button class="go" data-a="resumen">${k==='libre'?'¿Y el concurso?':'Subir el corto'}</button></div>`);
  const bot={medias:'Mirar el reloj',nuevo:'Ir al final del domingo',cerca:'Ir al final del domingo'}[k];if(bot)$('panel').querySelector('.go').textContent=bot;
 }
@@ -349,31 +458,40 @@ function luces(){
 }
 const LUZ=on=>`<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2a9 9 0 0 1 5 16.500V22H9V18.500A9 9 0 0 1 14 2Z" fill="${on?'#ffcf4a':'none'}" stroke="${on?'#7c5200':'#8b93a5'}" stroke-width="2.500"/><path d="M10 26H18" stroke="${on?'#7c5200':'#8b93a5'}" stroke-width="2.500" stroke-linecap="round"/></svg>`;
 function resumen(){
- const f=FINALES[e.final],l=luces(),n=l.filter(x=>x[0]).length;S[f.g]();escena(f.d(true));
+ const f=FINALES[e.final],l=luces(),n=l.filter(x=>x[0]).length;para();S[f.g]();escena(f.d(true));
  panel(`${tira(`Finales: ${vistos.length} de ${TOTAL}`,'Domingo')}<h2>${f.t}</h2><p>${f.x[1]()}</p><p class="cuentas"><b>Las cuentas:</b> ${f.c()}</p>
  <ul class="luces" aria-label="${n} de 3 bombillas">${l.map(([ok,si,no])=>`<li>${LUZ(ok)}<span>${ok?si:'<b>Para otra partida:</b> '+no}</span></li>`).join('')}</ul>
- <div class="ops" style="margin-top:13px"><button class="go" data-a="dentro">El chat, por dentro</button><button class="sec" data-a="denuevo">Jugar otro fin de semana<span class="nota">Ojo: cambian los datos. Lo que hoy era un error, mañana puede ser lo mejor.</span></button></div>`);
+ <div class="ops" style="margin-top:13px"><button class="go" data-a="dentro">El chat, por dentro</button><button class="sec" data-a="vercorto">Ver las escenas de ${mio.n}</button><button class="sec" data-a="denuevo">Jugar otro fin de semana<span class="nota">Ojo: cambian los datos. Lo que hoy era un error, mañana puede ser lo mejor.</span></button></div>`);
 }
+function vercorto(){
+ para();pelicula(null);const f=FINALES[e.final];scrollTo({top:0,behavior:CALMA?'auto':'smooth'});
+ if(CALMA){panel(tira('Las escenas','Domingo')+e.tomas.map(tiraFotos).join('')+'<div class="ops"><button class="go" data-a="resumen">Volver</button></div>');return}
+ proyecta(e.tomas,{vueltas:1,ver:q=>pantalla(q),al:()=>escena(f.d(true))});
+}
+// Lo que ha pasado con las escenas propias, en una pregunta: ahí es donde se nota el coste hundido.
+const pena=()=>!e.mias?'':e.final==='minuto'?`<p>Las escenas de ${mio.n} las hiciste tú. ¿Pesó eso cuando decidiste seguir?</p>`:e.final==='merecia'?''
+ :e.plan==='mezcla'?`<p>Las escenas de ${mio.n} las hiciste tú. ¿Quisiste mezclar para no dejarlas o porque servían para el corto nuevo?</p>`
+ :`<p>¿Te dio pena dejar a ${mio.n}? Es normal: lo habías hecho tú. Pero esa pena no te decía si os daba tiempo a terminar.</p>`;
 function dentro(i=0){
- if(i===0||typeof i!=='number'){i=0;e.ok=0}
- e.i=i;S.toque();const f=FRASES[i];
- panel(`${tira('El chat, por dentro',`${i+1} de ${FRASES.length}`)}${i?'':'<p style="margin-bottom:10px">Unas razones miran atrás: a lo que ya se ha gastado. Otras miran adelante: a lo que queda. ¿Hacia dónde miran estas? Son de vuestro grupo y de otro del concurso.</p>'}<div class="chat"><div class="men ${f[0]}"><b>${N[f[0]]}</b>${f[1]}</div></div><div id="resp"><div class="dos"><button class="b-a" data-r="a">Mira atrás</button><button class="b-d" data-r="d">Mira adelante</button></div></div>`);
+ if(i===0||typeof i!=='number'){para();escena(FINALES[e.final].d(true));i=0;e.ok=0}
+ e.i=i;S.toque();const f=frases()[i],dice=typeof f[1]==='function'?f[1]():f[1];
+ panel(`${tira('El chat, por dentro',`${i+1} de ${FRASES.length}`)}${i?'':'<p style="margin-bottom:10px">Unas razones miran atrás: a lo que ya se ha gastado. Otras miran adelante: a lo que queda. ¿Hacia dónde miran estas? Son de vuestro grupo y de otro del concurso.</p>'}<div class="chat"><div class="men ${f[0]}"><b>${N[f[0]]}</b>${dice}</div></div><div id="resp"><div class="dos"><button class="b-a" data-r="a">Mira atrás</button><button class="b-d" data-r="d">Mira adelante</button></div></div>`);
 }
 function responde(r){
- const f=FRASES[e.i],ok=r===f[2];if(ok)e.ok++;ok?S.men():S.mal();
+ const f=frases()[e.i],ok=r===f[2];if(ok)e.ok++;ok?S.men():S.mal();
  $('resp').innerHTML=`<p tabindex="-1" id="rr"><b>${ok?'Eso es.':'No exactamente.'}</b> <span class="marca ${f[2]}">${f[2]==='a'?'Mira atrás':'Mira adelante'}</span></p><p style="margin:7px 0 11px">${f[3]}</p><div class="ops"><button class="go" data-a="${e.i+1<FRASES.length?'sigue':'cierre'}">${e.i+1<FRASES.length?'Siguiente':'Terminar'}</button></div>`;
  $('rr').focus({preventScroll:true});
 }
 function cierre(){
  S.bien();
- panel(`${tira('El chat, por dentro',`${e.ok} de ${FRASES.length}`)}<h2>«Ya que…» no es una razón</h2><p>Lo que ya habéis gastado no vuelve, sigáis o no: es un <b>coste hundido</b>. Aun así, a menudo tira de nosotros. Le pasa a mucha gente con series, con cursos o con juegos que ya aburren.</p><p>Eso no significa que haya que dejarlo todo. A veces seguir es lo mejor. La pregunta que ayuda es: <b>«Con lo que queda por hacer, ¿merece la pena?»</b>.</p>
+ panel(`${tira('El chat, por dentro',`Aciertos: ${e.ok} de ${FRASES.length}`)}<h2>«Ya que…» no es una razón</h2>${pena()}<p>Lo que ya habéis gastado no vuelve, sigáis o no: es un <b>coste hundido</b>. Aun así, a menudo tira de nosotros. Pasa con series, con cursos o con juegos que ya aburren. ¿Sigues tú con algo solo porque ya lo empezaste?</p><p>Eso no significa que haya que dejarlo todo. A veces seguir es lo mejor. La pregunta que ayuda es: <b>«Con lo que queda por hacer, ¿merece la pena?»</b>.</p>
  <div class="ops"><button class="go" data-a="denuevo">Jugar otro fin de semana</button></div><p><a href="/sesgos/coste-hundido/" target="_blank" rel="noopener" style="display:inline-block;padding:10px 0">Leer la ficha del coste hundido</a> (se abre aparte).</p><p class="nota">Finales descubiertos: ${vistos.length} de ${TOTAL}.</p>`);
 }
 
-const HAZ={empezar(){S.toque();nueva(true)},foto,saltar(){S.toque();segundo()},sabado,prisa(){e.prisa=true},decidir,otra,pasar,acabar,resumen,dentro:()=>dentro(0),sigue:()=>dentro(e.i+1),cierre,denuevo(){S.toque();nueva(false)}};
+const HAZ={empezar(){S.toque();nueva(true)},foto,saltar:leoLoHace,jueves(){S.toque();jueves()},vercorto,sabado,prisa(){e.prisa=true},decidir,otra,pasar,acabar,resumen,dentro:()=>dentro(0),sigue:()=>dentro(e.i+1),cierre,denuevo(){S.toque();nueva(false)}};
 document.addEventListener('click',ev=>{
- const b=ev.target.closest('button');if(!b)return;const d=b.dataset;if(performance.now()<pausa&&d.a!=='foto')return;
- if(d.a)HAZ[d.a]();else if(d.m)mirar(d.m);else if(d.d)elegir(d.d);else if(d.r)responde(d.r);
+ const b=ev.target.closest('button');if(!b)return;const d=b.dataset;if(performance.now()<pausa&&!(est?.l.length&&(d.a==='foto'||d.p||d.g))){pausa=Math.max(pausa,performance.now()+400);return}
+ if(d.a)HAZ[d.a]();else if(d.p)mueve(d.p);else if(d.g)gesto(d.g);else if(d.c)elige('c',d.c);else if(d.n)elige('n',d.n);else if(d.m)mirar(d.m);else if(d.d)elegir(d.d);else if(d.r)responde(d.r);
 });
 intro();
 })();

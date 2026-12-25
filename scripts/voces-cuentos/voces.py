@@ -9,6 +9,8 @@ NARRA = (1, 1.0, .98)
 VOCES = {
  'el-gallo-ramon-y-el-sol': {'ramon': (5, 1.1, 1.05), 'pita': (3, 1.32, .98), 'rosa': (2, .92, .95), 'fina': (0, 1.12, .95)},
  'la-morsa-que-nunca-vino': {'quique': (5, 1.2, 1.05), 'greta': (4, 1.24, 1.05), 'fina': (0, 1.06, 1), 'paco': (9, 1.08, 1), 'estela': (3, 1.34, 1)},
+ 'el-misterio-de-las-galletas': {'hormiga': (3, 1.34, 1), 'cabra': (4, 1.0, .98), 'gallina': (0, 1.1, 1), 'tortuga': (2, .95, .93), 'pato': (6, 1.16, 1),
+  'zorro': (5, 1.14, 1.03), 'oso': (2, .92, .95), 'conejo': (8, 1.24, 1.03), 'tejon': (4, 1.12, 1), 'gato': (9, 1.06, .97), 'raton': (7, 1.34, 1.05), 'erizo': (6, 1.05, 1), 'perro': (0, 1.24, 1.03)},
  'los-dos-tarros-de-la-rana-rita': {'gus': (8, .95, .98), 'rita': (2, 1.2, 1), 'dani': (0, 1.3, 1.02), 'lia': (3, 1.32, 1.02), 'coco': (5, 1.1, 1), 'abuela': (4, .96, .95), 'leo': (4, 1.36, 1.05)},
 }
 # Lo que hay que escribir de otra manera para que suene bien.
@@ -37,7 +39,7 @@ def parecido(a, r, t):
 
 flojas = []
 for cuento, lista in frases.items():
-    d = os.path.join(BASE, cuento, 'voz'); os.makedirs(d, exist_ok=True); indice = {}
+    d = os.path.join(BASE, cuento) if os.path.isdir(os.path.join(BASE, cuento)) else os.path.join(BASE, '../juegos', cuento); d = os.path.join(d, 'voz'); os.makedirs(d, exist_ok=True); indice = {}
     for k in lista:
         q, t = k.split('|', 1)
         if 'ki-ri' in t.lower(): continue   # el canto del gallo es un sonido propio, no una voz
