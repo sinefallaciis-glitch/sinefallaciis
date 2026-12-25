@@ -45,6 +45,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «¿Cambias de idea?» (casos para votar en clase): **descartado por Miguel el 24-12**. No volver a proponerlo.
 - **«Ya que estamos…»: que el jugador haga su propio corto** (25-12, del probador): mover el dinosaurio, elegir gesto y paraguas, hacer la foto y ver crecer *su* película. Así le
   dolerá de verdad dejarla, y sentirá el coste hundido en vez de leerlo. Hoy es sobre todo leer y pulsar. Es la mejora a fondo que más ganaría.
+- **Canto del gallo**: cambiar `public/cuentos-animados/sonidos/gallo.mp3` por la grabación real (BigSoundBank n.º 0283, CC0) cuando Miguel la pase (25-12).
 - **El misterio de las galletas todavía usa la voz robótica del móvil** (25-12): si a Miguel le gustan las voces nuevas, ponerlas también ahí.
 - **Pequeños pendientes de los juegos** (25-12): El Trilero, pedir al menos tres tríos antes de «Ya lo tengo»; Galletas, en móvil con tres pistas las tarjetas quedan fuera de pantalla, y las
   huellas «sin botas» y «sin manoplas» se parecen mucho.

@@ -15,3 +15,9 @@ Supertonic 3 en `@3sln/donki-lle-voice-multi`, `-2` y `-3` (0.1.1; trozos en bas
 que se entiende cada frase, en `@tabatajahoda/clapia-whisper-small-p0` a `p3` (1.0.0; unir `model.bin.part0` a `part3`).
 
 **Si algún día se graban voces de verdad**, basta con poner los MP3 en `voz/` y cambiar los nombres en `voces.js`.
+
+## Música y sonidos
+
+Nada de pitidos ni de ruidos leídos por una voz (Miguel, 25-12-2026). Los sonidos comunes están en `public/cuentos-animados/sonidos/` (origen en `CREDITOS.md`) y se usan con
+`son('grillo')`, o con `tras:'grillo'` en un paso para que suene al acabar la frase. Lo que la voz no debe leer se filtra en `RUIDOS`, en `motor.js`.
+`python3 scripts/voces-cuentos/musica.py <muestras>` toca la melodía (`mel`, `baj`) de cada cuento con instrumentos grabados y crea su `musica.mp3`.
