@@ -27,6 +27,7 @@ body{background:#8fc06a}
 </style>
 </head>
 <body>
+<script src="voz/voces.js"></script>
 <script src="/cuentos-animados/motor.js"></script>
 <script>
 (()=>{
@@ -143,7 +144,7 @@ const PASOS=[
 {q:'abuela',t:'¡Pues tocamos a dos galletas cada uno!',e(){quita('juntas');quita('separadas');clase(['dani','leo','nora','abuela'],'rie',false);numeros(0);pon('leo',50,342,-.92);pon('dani',122,340,.95);pon('abuela',220,332,1.25);pon('nora',338,342,.95);$('#delante').innerHTML=[52,150,248,346].map(x=>`<g transform="translate(${x} 384)"><ellipse rx="42" ry="16" fill="#b9d3dd"/><ellipse cy="-3" rx="40" ry="15" fill="#fff"/>${galleta(-13,-8)}${galleta(14,-7)}</g>`).join('');clase(['dani','leo','nora','abuela'],'baila')}}
 ];
 Cuento.monta({titulo:'Los dos tarros de la rana Rita',descripcion:'Un prado con un cole en un árbol, animales y dos tarros de nueces',defs,fondo,act:TODOS_ACT,dib:DIB,halos:{alto:[125,62],gordo:[54,66],juntas:[2,46]},
- col:{gus:'#4d4754',rita:'#2f7a34',dani:'#2b6f8c',lia:'#9a5a14',coco:'#7c4f38',abuela:'#6f3fa3',leo:'#a85a00',nora:'#25724f'},nom:{gus:'Gus',rita:'Rita',dani:'Dani',lia:'Lía',coco:'Coco',abuela:'La abuela',leo:'Los primos',nora:'Los primos'},tono:{gus:.7,rita:1.35,dani:1.55,lia:1.7,coco:.95,abuela:.9,leo:1.75},
+ col:{gus:'#4d4754',rita:'#2f7a34',dani:'#2b6f8c',lia:'#9a5a14',coco:'#7c4f38',abuela:'#6f3fa3',leo:'#a85a00',nora:'#25724f'},nom:{gus:'Gus',rita:'Rita',dani:'Dani',lia:'Lía',coco:'Coco',abuela:'La abuela',leo:'Los primos',nora:'Los primos'},voces:window.VOCES,
  mel:[330,392,440,392,0,330,294,0,330,392,523,494,0,440,392,0,349,440,523,440,0,349,330,0,294,330,392,330,0,294,262,0],baj:[131,165,196,165,175,131,98,131],
  sonidos:{cri:(n,t)=>[.2,.3,.4,1,1.1,1.2].forEach(a=>n(2300,t+a,.07,.025,'square')),pum:(n,t)=>n(120,t+.5,.3,.14,'sine'),sopla:(n,t)=>[0,.08,.16,.24,.32,.4,.48].forEach((a,j)=>n(700+j*90,t+a,.16,.03,'sine')),coro:(n,t)=>[0,.45,1,1.45].forEach((a,j)=>[196,247,294].forEach(f=>n(f*(j%2?1.12:1),t+a,.3,.03,'sawtooth')))},
  pasos:PASOS,

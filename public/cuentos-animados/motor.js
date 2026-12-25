@@ -3,7 +3,9 @@
 //   titulo, descripcion   lo que se lee en la portada y lo que oye un lector de pantalla
 //   defs, fondo           SVG del decorado (lienzo de 400 × 440; en pantallas anchas se ve también lo que haya a los lados)
 //   act, dib              personajes, del fondo al frente, y su dibujo con los pies en (0,0)
-//   col, nom, tono        color del nombre, nombre y tono de voz de cada personaje; vuelan: los que no corren
+//   col, nom              color del nombre y nombre de cada personaje; vuelan: los que no corren
+//   voces                 frases grabadas: {'personaje|frase': archivo de la carpeta voz/}. Las crea scripts/voces-cuentos (ver su LEEME.md): si
+//                         cambia una frase, hay que volver a crearlas; mientras tanto, esa frase sale solo escrita
 //   halos                 {personaje:[altura del centro, radio]} del aro que invita a tocar, si no vale el de siempre
 //   mel, baj              melodía y bajo (frecuencias; 0 = silencio); sonidos: {nombre:(nota,t)=>…}
 //   portada()             coloca la escena del principio (y deja a cero lo que el cuento recuerde)
@@ -46,17 +48,21 @@ const confeti=()=>{const c=['#e8553f','#ffd34f','#2b8c9b','#8a4bb0','#fff'];let 
 
 /* ---------- Voz, música y sonidos ---------- */
 let voz=false,sonido=true,peli=false,i=-1,cuenta=0,reloj=0,ac,mus=0,turno=0;
-const hayVoz='speechSynthesis' in window;
+// Voz: archivos ya grabados, no la voz robótica del dispositivo (Miguel, 25-12-2026). Un solo reproductor, para que el iPhone deje sonar todas las frases.
+let hayVoz=false;const boca1=new Audio();boca1.preload='auto';
+const archivo=(q,t)=>cfg.voces?.[(q||'')+'|'+t];
+const calla=()=>{boca1.onended=boca1.onerror=null;boca1.pause()};
 const nota=(f,t=0,d=.2,v=.08,tipo='triangle')=>{if(!sonido)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime+t;o.type=tipo;o.frequency.setValueAtTime(f,q);g.gain.setValueAtTime(.0001,q);g.gain.exponentialRampToValueAtTime(v,q+.015);g.gain.exponentialRampToValueAtTime(.0001,q+d);o.connect(g).connect(ac.destination);o.start(q);o.stop(q+d+.02);return o}catch(e){}};
 const son=(k,t=0)=>{if(k==='toca')[523,784].forEach((f,j)=>nota(f,j*.07,.16));if(k==='idea')[392,494,587,784].forEach((f,j)=>nota(f,j*.06,.2,.06));if(k==='puf'){const o=nota(620,t,.5,.12,'sine');o&&o.frequency.exponentialRampToValueAtTime(70,ac.currentTime+t+.45)}if(cfg.sonidos?.[k])cfg.sonidos[k](nota,t);if(k==='gana')[523,659,784,1047,784,1047].forEach((f,j)=>nota(f,j*.12,.3))};
 // Una melodía corta y propia, muy bajita, que se repite mientras dura el cuento.
 function musica(){clearInterval(mus);let n=0;mus=setInterval(()=>{if(!sonido||document.hidden)return;const f=cfg.mel[n%cfg.mel.length];if(f)nota(f,0,.34,voz?.008:.018);if(n%4===0)nota(cfg.baj[(n/4)%cfg.baj.length],0,.6,voz?.012:.025,'sine');n++},300)}
 const limpio=h=>h.replace(/<[^>]+>/g,'').replace('MO‑RAS','moras').replace(/[A-ZÁÉÍÓÚÑ]{2,}/g,m=>m.toLowerCase());
-function lee(t,q,fin){if(hayVoz)speechSynthesis.cancel();const yo=++turno;const acaba=()=>{if(yo===turno){habla();fin&&fin()}};
- habla(q);clearTimeout(reloj);const largo=900+t.length*62;
- if(!voz||!hayVoz||!t){reloj=setTimeout(acaba,largo);return}
- const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';const vs=speechSynthesis.getVoices(),v=vs.find(x=>/^es[-_]ES/i.test(x.lang))||vs.find(x=>/^es/i.test(x.lang));if(v)u.voice=v;u.rate=.92;u.pitch=cfg.tono[q]||1.05;
- u.onend=acaba;u.onerror=()=>{reloj=setTimeout(acaba,largo)};speechSynthesis.speak(u);reloj=setTimeout(acaba,largo*2.2+4000)}
+function lee(t,q,fin){calla();const yo=++turno;const acaba=()=>{if(yo===turno){habla();clearTimeout(reloj);fin&&fin()}};
+ document.dispatchEvent(new CustomEvent('frase',{detail:[q||'',t]}));
+ habla(q);clearTimeout(reloj);const largo=900+t.length*62,a=voz&&archivo(q,t);
+ if(!a){reloj=setTimeout(acaba,largo);return}
+ const falla=()=>{if(yo===turno){clearTimeout(reloj);reloj=setTimeout(acaba,largo)}};
+ boca1.onended=acaba;boca1.onerror=falla;boca1.src='voz/'+a;boca1.play().catch(falla);reloj=setTimeout(acaba,largo*2+6000)}
 const habla=q=>{document.querySelectorAll('.habla').forEach(e=>e.classList.remove('habla'));if(q)$('#a-'+q).classList.add('habla')};
 
 
@@ -78,14 +84,15 @@ function avanza(){const p=cfg.pasos[i];if(!p||ocupado)return;
  if(p.veces){cuenta++;const t=p.vez(cuenta)||'';halo();
   if(t)$('#texto').textContent=t;
   if(cuenta<p.veces){$('#papel .go').textContent=p.bv||p.b;lee(t,p.q,()=>peli&&sigue(p.entre||250,avanza));return}
-  ocupado=true;$('#papel .go').disabled=true;$('#papel .go').style.visibility='hidden';clase(p.toca||[],'toca',false);lee(t,p.q);return setTimeout(()=>cfg.pasos[i]===p&&paso(i+1),p.espera||1500)}
+  ocupado=true;$('#papel .go').disabled=true;$('#papel .go').style.visibility='hidden';clase(p.toca||[],'toca',false);
+  let ya=0;const sigo=()=>{if(++ya===2&&cfg.pasos[i]===p)paso(i+1)};lee(t,p.q,sigo);setTimeout(sigo,p.espera||1500);return}
  son('toca');paso(i+1)}
 function elige(id,yo=true){const p=cfg.pasos[i];son('toca');const r=p.op?.(id,yo);if(!r)return paso(i+1);cambio=performance.now();
  halo();ops=r.ops;papel(`<p id="texto" aria-live="polite">${r.t}</p><div class="bots">${r.ops?botones(r.ops):'<button class="go" data-sig>Seguir</button>'}</div>`);foco();
  lee(limpio(r.t),r.q,seguira=()=>peli&&sigue(900,()=>r.ops?elige(r.ops[0][0],false):paso(i+1)))}
 function fin(){cambio=performance.now();i=cfg.pasos.length;peli=false;halo();const pr=cfg.fin();confeti();
  papel(`<h1>Fin</h1><ul>${pr.map(x=>`<li>${x}</li>`).join('')}</ul><div class="bots"><button class="go" data-otra>Otra vez</button></div>`);foco();lee('Fin. '+pr.join(' '))}
-function portada(){i=-1;peli=false;turno++;clearTimeout(reloj);if(hayVoz)speechSynthesis.cancel();habla();halo();['cosas','hilos','delante'].forEach(x=>$('#'+x).innerHTML='');$('#prog i').style.width=0;cfg.portada();
+function portada(){i=-1;peli=false;turno++;clearTimeout(reloj);calla();habla();halo();['cosas','hilos','delante'].forEach(x=>$('#'+x).innerHTML='');$('#prog i').style.width=0;cfg.portada();
  papel(`<h1>${cfg.titulo}</h1><p class="peq">Un cuento para tocar. De 4 a 8 años.</p><div class="bots"><button class="go" data-ini="toca">Jugar el cuento</button><button class="go b" data-ini="peli">Verlo solo, como un corto</button></div>`)}
 const pulsa=(id,v)=>$(id).setAttribute('aria-pressed',v);
 let tocadaVoz=false;
@@ -99,10 +106,10 @@ function monta(c){cfg=c;$('#esc').setAttribute('aria-label',c.descripcion);
   if(b.dataset.op)return elige(b.dataset.op);
   if(b.dataset.a&&cfg.pasos[i]?.toca===b.dataset.a&&$('#papel [data-si]:not([disabled])'))return avanza();
   if(b.dataset.a&&i>=0){nota(300+Math.random()*300,0,.15);clase(b.dataset.a,'rie');setTimeout(()=>clase(b.dataset.a,'rie',false),700)}});
- $('#bVoz').onclick=()=>{voz=!voz;tocadaVoz=true;pulsa('#bVoz',voz);const t=$('#texto');if(i>=0&&cfg.pasos[i]&&t&&!(cfg.pasos[i].veces&&cuenta))lee(limpio(t.innerHTML),cfg.pasos[i].q,seguira)};
- if(!hayVoz)$('#bVoz').hidden=true;else speechSynthesis.getVoices();
+ $('#bVoz').onclick=()=>{voz=!voz;tocadaVoz=true;pulsa('#bVoz',voz);if(!voz)calla();const t=$('#texto');if(i>=0&&cfg.pasos[i]&&t&&!(cfg.pasos[i].veces&&cuenta))lee(limpio(t.innerHTML),cfg.pasos[i].q,seguira)};
+ hayVoz=!!cfg.voces;$('#bVoz').hidden=!hayVoz;
  $('#bSon').onclick=()=>{sonido=!sonido;pulsa('#bSon',sonido);nota(523)};
- addEventListener('pagehide',()=>{if(hayVoz)speechSynthesis.cancel();clearInterval(mus)});
+ addEventListener('pagehide',()=>{calla();clearInterval(mus)});
  portada()}
 return {$,ojos,boca,moflete,sombra,nube,ondas,pon,quita,clase,globo,hilo,halo,confeti,nota,son,monta,donde:a=>pos[a],esPaso:p=>cfg.pasos[i]===p};
 })();

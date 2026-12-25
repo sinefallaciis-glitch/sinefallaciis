@@ -45,6 +45,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «¿Cambias de idea?» (casos para votar en clase): **descartado por Miguel el 24-12**. No volver a proponerlo.
 - **«Ya que estamos…»: que el jugador haga su propio corto** (25-12, del probador): mover el dinosaurio, elegir gesto y paraguas, hacer la foto y ver crecer *su* película. Así le
   dolerá de verdad dejarla, y sentirá el coste hundido en vez de leerlo. Hoy es sobre todo leer y pulsar. Es la mejora a fondo que más ganaría.
+- **El misterio de las galletas todavía usa la voz robótica del móvil** (25-12): si a Miguel le gustan las voces nuevas, ponerlas también ahí.
 - **Pequeños pendientes de los juegos** (25-12): El Trilero, pedir al menos tres tríos antes de «Ya lo tengo»; Galletas, en móvil con tres pistas las tarjetas quedan fuera de pantalla, y las
   huellas «sin botas» y «sin manoplas» se parecen mucho.
 - **Pulir los juegos que ya hay antes de hacer otro** (Miguel, 24-12): jugar cada uno entero, en móvil y ordenador, y anotar qué aburre, qué no
@@ -61,7 +62,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Cuentos animados** (Miguel, 24-12: los cuentos solo de texto no interesan ni a peques ni a padres; formato aprobado ese mismo día). Hechos: «La morsa que nunca
   vino», «El gallo Ramón» y «Los dos tarros de la rana Rita» (25-12). Siguientes, de uno en uno: «La encuesta del brócoli» (piedras en las cestas) y «El
   canguro Simón». Motor común en `public/cuentos-animados/motor.js` (al principio explica cómo se escribe un guion). Con 4 o más, /cuentos/ y /para/peques/ necesitarán
-  tarjetas más pequeñas. Escuchar la voz en un móvil de verdad; valorar grabar voces propias. No escribir cuentos nuevos solo de texto.
+  tarjetas más pequeñas. Voces grabadas desde el 25-12 (`scripts/voces-cuentos/LEEME.md`), pendientes de que Miguel las escuche; si no convencen, grabarlas con personas. No escribir cuentos nuevos solo de texto.
 - **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
 
 ## P2

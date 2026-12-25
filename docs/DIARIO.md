@@ -7,7 +7,7 @@ Registro de cada revisión. Lo más reciente, arriba.
 **Hecho**
 - **Cuento animado: «Los dos tarros de la rana Rita»** (/cuentos/los-dos-tarros-de-la-rana-rita/). El niño dice qué tarro cree que tiene más nueces, decide si grita con los demás
   o mira los tarros, y luego saca las nueces una a una: 12 en el alto y 20 en el gordo. Después comprueba la piña y la pluma y cuenta galletas. También se
-  ve solo (3 o 4 minutos).
+  ve solo (unos 3 minutos).
 - Cambios en el cuento escrito para que cuadre: los tarros son de barro, las galletas son cuatro y cuatro, y al final tocan a dos cada uno (antes, los primos se quedaban sin nada).
 - Lector escéptico y pedagógico: diez cambios obligatorios, hechos. El principal: con los primeros dibujos se veía que el tarro gordo tenía más, y la clase parecía tonta. Ahora el
   alto es altísimo y no se ve lo que hay dentro. Gus responde a lo que dijo el niño, sea lo que sea.
@@ -21,7 +21,12 @@ Registro de cada revisión. Lo más reciente, arriba.
   entero solo con teclado y en cinco tamaños de pantalla.
 - Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
 
-**Sin comprobar**: la voz y el sonido, en un móvil de verdad.
+- **Correcciones de Miguel sobre los cuentos animados (mismo día):**
+  - *El gallo Ramón*: no tenía lógica que no pudiera ir a la playa, a la feria o a la boda, porque podía cantar y marcharse después. Ahora lo que no puede hacer es **dormir hasta
+    tarde**. Al final duerme, el sol sale sin él y el niño elige con qué sueña. Cambiado en el cuento animado y en el escrito.
+  - *La voz era muy robótica y aburría*: fuera la voz del móvil. Cada frase está grabada con una voz neuronal, distinta para cada personaje y para quien narra, en los tres cuentos.
+
+**Sin comprobar**: cómo suenan las voces (aquí no se puede escuchar; un programa ha comprobado que las palabras se entienden).
 
 **KPIs antes → después**
 - Cuentos animados 2 → 3 · fichas 77 y juegos 6 (sin cambios) · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse de las páginas tocadas 100/100/96-100/100 (el 96, el antirrobots). Audiencia sin cambios (0 visitas en 7 días).
