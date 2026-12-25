@@ -53,10 +53,10 @@ let hayVoz=false;const boca1=new Audio();boca1.preload='auto';
 const archivo=(q,t)=>cfg.voces?.[(q||'')+'|'+t];
 const calla=()=>{boca1.onended=boca1.onerror=null;boca1.pause()};
 // Sonidos grabados de verdad (Miguel, 25-12-2026: los hechos con pitidos sonaban artificiales). De dónde sale cada uno: sonidos/CREDITOS.md.
-const VOL={nota:.5,toca:.5,gana:.55,grillo:.6,gallo:.8,soplo:.8,coro:.8,puf:.8,bocado:.8},bufs={};let tema,volTema;
+const VOL={nota:.5,toca:.5,gana:.55,grillo:.6,gallo:.8,soplo:.8,coro:.8,puf:.8,bocado:.8},bufs={};let tema,volTema,gallo; // `gallo`: si se le hace cantar otra vez, calla el canto anterior
 const abre=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();return ac};
 const carga=(k,u)=>bufs[k]=bufs[k]||fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((s,n)=>ac.decodeAudioData(b,s,n))).catch(()=>null);
-const suena=(k,t=0,v=1,tono=1)=>{if(!sonido)return;try{abre();const pide=ac.currentTime;carga(k,'../sonidos/'+k+'.mp3').then(b=>{if(!b||!sonido||ac.currentTime-pide>.6)return;const o=ac.createBufferSource(),g=ac.createGain();o.buffer=b;o.playbackRate.value=tono;g.gain.value=VOL[k]*v;o.connect(g).connect(ac.destination);o.start(ac.currentTime+t)})}catch(e){}};
+const suena=(k,t=0,v=1,tono=1)=>{if(!sonido)return;try{abre();const pide=ac.currentTime;carga(k,'../sonidos/'+k+'.mp3').then(b=>{if(!b||!sonido||ac.currentTime-pide>.6)return;const o=ac.createBufferSource(),g=ac.createGain();o.buffer=b;o.playbackRate.value=tono;g.gain.value=VOL[k]*v;o.connect(g).connect(ac.destination);if(k==='gallo'){try{gallo?.stop()}catch(e){}gallo=o}o.start(ac.currentTime+t)})}catch(e){}};
 const nota=f=>suena('nota',0,1,f/523.25);
 const son=(k,t=0)=>suena(k,t);
 // La música, bajita y más todavía cuando alguien habla. El trozo que se repite (19,2 s) cae siempre dentro del archivo.
