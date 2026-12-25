@@ -12,6 +12,7 @@
 //   pasos                 el guion. Cada paso: q (quién habla), t (texto o función), e() (qué cambia en la escena) y, si hace falta,
 //                         b (texto del botón), toca (personaje que hay que tocar), veces + vez(n) + bv (tocar varias veces),
 //                         ops [[id, nombre, dibujo]] + op(id, eligióQuienJuega) (elegir), pausa (ms antes de seguir en el corto), tras (sonido que suena al acabar la frase), voz (lo que se lee en alto, si no es lo mismo que t).
+//                         Si el id de una opción es un personaje u objeto de la escena, también se elige tocándolo en el dibujo. auto: la que se elige al verlo solo.
 //                         op puede devolver {t, ops} para enseñar otra elección, o {t} para comentar lo elegido y seguir.
 //   fin()                 coloca la escena final y devuelve las preguntas para hablar
 window.Cuento=(()=>{
@@ -113,6 +114,7 @@ function monta(c){cfg=c;$('#esc').setAttribute('aria-label',c.descripcion);
   if('sig' in b.dataset){son('toca');return paso(i+1)}
   if('si' in b.dataset&&!b.disabled)return avanza();
   if(b.dataset.op)return elige(b.dataset.op);
+  if(b.dataset.a&&i>=0&&ops?.some(o=>o[0]===b.dataset.a))return elige(b.dataset.a);
   if(b.dataset.a&&cfg.pasos[i]?.toca===b.dataset.a&&$('#papel [data-si]:not([disabled])'))return avanza();
   if(b.dataset.a&&i>=0){nota([392,440,494,587,659][Math.random()*5|0]);clase(b.dataset.a,'rie');setTimeout(()=>clase(b.dataset.a,'rie',false),700)}});
  $('#bVoz').onclick=()=>{voz=!voz;tocadaVoz=true;pulsa('#bVoz',voz);baja();if(!voz)calla();const t=$('#texto');if(i>=0&&cfg.pasos[i]&&t&&!(cfg.pasos[i].veces&&cuenta))lee(limpio(t.innerHTML),cfg.pasos[i].q,seguira)};

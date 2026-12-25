@@ -11,6 +11,7 @@ VOCES = {
  'la-morsa-que-nunca-vino': {'quique': (5, 1.2, 1.05), 'greta': (4, 1.24, 1.05), 'fina': (0, 1.06, 1), 'paco': (9, 1.08, 1), 'estela': (3, 1.34, 1)},
  'el-misterio-de-las-galletas': {'hormiga': (3, 1.34, 1), 'cabra': (4, 1.0, .98), 'gallina': (0, 1.1, 1), 'tortuga': (2, .95, .93), 'pato': (6, 1.16, 1),
   'zorro': (5, 1.14, 1.03), 'oso': (2, .92, .95), 'conejo': (8, 1.24, 1.03), 'tejon': (4, 1.12, 1), 'gato': (9, 1.06, .97), 'raton': (7, 1.34, 1.05), 'erizo': (6, 1.05, 1), 'perro': (0, 1.24, 1.03)},
+ 'la-encuesta-del-brocoli': {'bruno': (5, 1.2, 1.03), 'mama': (4, .98, .97), 'nita': (2, 1.02, .93), 'tico': (8, 1.28, 1.04), 'tana': (3, 1.32, 1), 'pepin': (6, 1.26, 1.04), 'lula': (0, 1.04, 1), 'quico': (7, 1.34, 1.03), 'paca': (0, 1.34, 1.02), 'lolo': (9, 1.26, 1)},
  'los-dos-tarros-de-la-rana-rita': {'gus': (8, .95, .98), 'rita': (2, 1.2, 1), 'dani': (0, 1.3, 1.02), 'lia': (3, 1.32, 1.02), 'coco': (5, 1.1, 1), 'abuela': (4, .96, .95), 'leo': (4, 1.36, 1.05)},
 }
 # Lo que hay que escribir de otra manera para que suene bien.

@@ -2,6 +2,30 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-25 (viernes, 4.ª revisión) · «La encuesta del brócoli», cuarto cuento animado
+
+**Hecho** (nada nuevo: un cuento que solo era texto pasa a cuento animado)
+- **Cuento animado: «La encuesta del brócoli»** (/cuentos/la-encuesta-del-brocoli/), sobre la generalización apresurada. El niño dice qué cree, cuenta a cuántos ha preguntado
+  Bruno, decide a quién preguntar después, pone cada piedra en su cesta (también tocando la cesta del dibujo), ayuda con la cabra que se come el cartel, cuenta las piedras y pone la suya
+  (o ninguna, si no lo ha probado). También se ve solo, en unos 4 minutos. 80 frases grabadas con diez voces.
+- **Final nuevo**, también en el cuento escrito: mamá pregunta si le gusta y Bruno contesta que todavía no, que tiene la boca llena. Nadie obliga a comer.
+- **Caja para adultos reescrita**, más clara, y guía de docentes ajustada.
+- **Los cuentos animados, en cuadritos** en /cuentos/ y /para/peques/ (dos por fila en el móvil): con cuatro, la lista grande empujaba todo hacia abajo.
+- En los móviles pequeños, las opciones de los cuentos animados ocupan menos y se ve mejor el dibujo (los cuatro cuentos).
+- En «Para jugar» de la portada entra este cuento y sale «La morsa» (sigue en /cuentos/ y /para/peques/).
+- Lector escéptico y pedagógico (sin haber visto el trabajo): 20 avisos obligatorios, contando repetidos, todos resueltos. El principal: las ardillas no salían con la boca llena justo cuando
+  contestaban, y esa es la pista del cuento. También: nadie explicaba por qué volver por la tarde.
+- QA: partidas completas en ocho tamaños de pantalla, con teclado, tocando el dibujo, con toques repetidos y viéndolo solo; sin errores ni frases mudas. Los otros tres cuentos, repasados.
+- PR #86 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: cómo suenan las voces (un programa ha comprobado que se entienden; la menos clara, «¡Puaj!») y el cuento en un móvil de verdad.
+
+**KPIs antes → después**
+- Cuentos animados 3 → 4 · fichas 77 y juegos 6 (sin cambios) · /cuentos/ en 8,2 y /para/peques/ en 7,9 de 10 pantallas · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100
+  (el 96, el antirrobots). Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: cambiar los pitidos de El Trilero y La Bruma por sonidos grabados; después, «El canguro Simón» animado.
+
 ## 2026-12-25 (viernes, 3.ª revisión) · Haz tu propio corto en «Ya que estamos…» y voces grabadas en «Galletas»
 
 **Hecho** (nada nuevo: dos juegos que ya había, mejorados)

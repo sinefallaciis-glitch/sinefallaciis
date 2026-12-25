@@ -111,17 +111,18 @@ el interruptor, y que el cómplice lo toque sin aplausos. ¿Qué ha pasado?
 <summary><h2>3. La encuesta del brócoli</h2></summary>
 
 **La idea, para el adulto:** el erizo Bruno pregunta a dos ardillas que están comiendo pastel y concluye que
-el brócoli no le gusta a nadie. La tortuga Nita propone preguntar a más, a otros y a otra hora.
+el brócoli no le gusta a nadie. La tortuga Nita propone preguntar a más y volver cuando ya no haya pastel.
 
 **Antes de leer:** «¿Hay alguna comida que no le guste a nadie de la clase? ¿Cómo lo sabes?».
 
 **Durante:**
 - Cuando Bruno grita que no le gusta a NADIE: «¿A cuántos ha preguntado? ¿Qué estaban haciendo?».
 - Cuando Nita y Bruno salen a preguntar a más animales: «¿Qué crees que dirán?».
+- Cuando Lolo dice «con queso, sí»: «¿Dónde pondrías su piedra?».
 
 **Después:**
 1. ¿A cuántos preguntó Bruno al principio?
-2. ¿Por qué Nita quería preguntar también por la tarde?
+2. ¿Por qué Nita quería volver a ver a Tico y Tana por la tarde?
 3. ¿Qué pasó con la respuesta de Lolo, «con queso, sí»? ¿Por qué Nita hizo otra cesta?
 
 **Actividad: nuestra encuesta.** Elegid una comida. Antes, cada uno dice qué cree que saldrá. Luego, primero

@@ -46,7 +46,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **«Ya que estamos…»**: el corto propio, hecho el 25-12 (escenas en `GUION`, decorados en `DECO`). Si gusta: guardar el corto como vídeo o imagen para enseñarlo, y retos opcionales en cada escena
   («¿y si salta en el charco?»).
 - **El misterio de las galletas**: voces grabadas hechas el 25-12 (439 frases, 6 MB). Si se cambia un texto, seguir `scripts/voces-cuentos/LEEME.md`. El Trilero, El poto, La Bruma y «Ya que estamos…» todavía
-  suenan con pitidos: pasarlos a sonidos grabados.
+  suenan con pitidos: pasarlos a sonidos grabados (lo siguiente; empezar por El Trilero y La Bruma).
 - No usar «lookbehind» (`(?<=`, `(?<!`) en el código que llega al navegador: los iPhone y iPad con iOS anterior a 16.4 no arrancan la página.
 - **Pequeños pendientes de los juegos** (25-12): El Trilero, pedir al menos tres tríos antes de «Ya lo tengo».
 - **Pulir los juegos que ya hay antes de hacer otro** (Miguel, 24-12): jugar cada uno entero, en móvil y ordenador, y anotar qué aburre, qué no
@@ -61,9 +61,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales (hay 26; «Conclusión irrelevante» hecha el 15-12): afirmar el consecuente si se quiere aparte, pista falsa (*red herring*) aparte de la conclusión irrelevante. /falacias/ cabe en 10 pantallas con ~4 más. **La chuleta de falacias impresa ya tiene 26, su máximo en 1 hoja**: antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.
 - **Cuentos animados** (Miguel, 24-12: los cuentos solo de texto no interesan ni a peques ni a padres; formato aprobado ese mismo día). Hechos: «La morsa que nunca
-  vino», «El gallo Ramón» y «Los dos tarros de la rana Rita» (25-12). Siguientes, de uno en uno: «La encuesta del brócoli» (piedras en las cestas) y «El
-  canguro Simón». Motor común en `public/cuentos-animados/motor.js` (al principio explica cómo se escribe un guion). Con 4 o más, /cuentos/ y /para/peques/ necesitarán
-  tarjetas más pequeñas. Voces grabadas desde el 25-12 (`scripts/voces-cuentos/LEEME.md`), pendientes de que Miguel las escuche; si no convencen, grabarlas con personas. No escribir cuentos nuevos solo de texto.
+  vino», «El gallo Ramón», «Los dos tarros de la rana Rita» y «La encuesta del brócoli» (25-12). Siguiente: «El
+  canguro Simón». Motor común en `public/cuentos-animados/motor.js` (al principio explica cómo se escribe un guion). Tarjetas
+  de dos en dos en el móvil desde el 25-12 (`CuentoDestacado.astro`). Voces grabadas desde el 25-12 (`scripts/voces-cuentos/LEEME.md`), pendientes de que Miguel las escuche; si no convencen, grabarlas con personas. No escribir cuentos nuevos solo de texto.
 - **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
 
 ## P2

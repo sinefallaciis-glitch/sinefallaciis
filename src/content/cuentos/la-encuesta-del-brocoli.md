@@ -7,6 +7,7 @@ fecha: 2026-11-29
 etiquetas: [generalizar, preguntar, pruebas]
 orden: 3
 ideas: [falacias/generalizacion-apresurada]
+animado: la-encuesta-del-brocoli
 ---
 
 En el bosque vivía un erizo. Se llamaba Bruno.
@@ -17,7 +18,7 @@ Pero el brócoli… ¡puaj! El brócoli, no.
 
 —Mamá —dijo un día—. Hoy no quiero brócoli.
 
-—Hoy toca brócoli —dijo mamá Erizo—. Está rico.
+—Esta noche toca brócoli —dijo mamá Erizo.
 
 —¡No le gusta a nadie! —dijo Bruno.
 
@@ -55,17 +56,17 @@ Y se fue a casa a toda prisa. Pero vio a la tortuga Nita. Nita iba muy lenta. Pe
 
 Nita se rio un poquito.
 
-—Con la boca llena de pastel, ¡cualquiera dice «puaj» al brócoli! Vamos a preguntar a más. Y a otros. Y a otra hora.
+—Con la boca llena de pastel, ¿a quién le apetece brócoli? Vamos a preguntar a más. Y luego volvemos a ver a Tico y Tana. ¡Cuando ya no tengan pastel!
 
 —Vale —dijo Bruno—. Pero ya verás que tengo razón.
 
-Nita cogió dos cestas. En una puso un cartel: «SÍ». En la otra: «NO». Por cada «sí» o «no», una piedra.
+Nita cogió dos cestas. Hizo dos carteles con dos hojas de árbol. En una cesta puso «SÍ». En la otra, «NO». Por cada «sí» o «no», una piedra.
 
 Fueron al río. Allí vieron al conejo Pepín.
 
 —¿Te gusta el brócoli? —dijo Bruno.
 
-—¡Me encanta! —dijo Pepín—. ¡Es como un árbol chiquito! ¡Ñam, ñam!
+—¡Me encanta! —dijo Pepín—. ¡Es como un árbol chiquitito! ¡Ñam, ñam!
 
 Una piedra al «SÍ».
 
@@ -73,7 +74,7 @@ Fueron al prado. Allí vieron a la cabra Lula.
 
 —¿Te gusta el brócoli? —dijo Bruno.
 
-—¡Me gusta todo! —dijo Lula. Y se zampó el cartel del «NO». ¡Ñam, ñam, ñam!
+—¡Me gusta todo! —dijo Lula. Y se zampó la hoja del «NO». ¡Ñam, ñam, ñam!
 
 —¡Lula, el cartel no! —dijo Nita.
 
@@ -101,7 +102,7 @@ Por la tarde, volvieron al árbol de Tico y Tana. Ya no vieron pastel. Ni una mi
 
 —¿Os gusta el brócoli? —dijo Bruno.
 
-—Pues… a mí no mucho —dijo Tana.
+—Pues… a mí no me gusta —dijo Tana.
 
 —Y a mí, con queso, sí —dijo Tico.
 
@@ -113,9 +114,17 @@ Bruno abrió la boca. La cerró. Y se echó a reír.
 
 —¡Mi encuesta era una encuesta de pastel!
 
-—¡Ja, ja! —se rio Nita—. ¡De dos y un pastel!
+—¡Ja, ja! —se rio Nita—. ¡De dos ardillas y un pastel!
 
-Esa noche, mamá puso el brócoli en la mesa.
+—¡Falta mi piedra! —dijo Bruno—. A mí no me gusta.
+
+Una piedra al «NO».
+
+—Y la mía —dijo Nita—. A mí sí me gusta.
+
+Una piedra al «SÍ».
+
+Esa noche, mamá Erizo puso el brócoli en la mesa.
 
 Bruno lo miró. Lo miró otra vez. Y otra vez más.
 
@@ -125,17 +134,27 @@ Pensó un poco.
 
 —Mamá… ¿hay queso?
 
+Había queso.
+
+Bruno cogió un trozo de brócoli con queso. Lo miró. Lo olió. Y… ¡ñam!
+
+—¿Y bien? —dijo mamá—. ¿Te gusta?
+
+—¡Todavía no me preguntes! —dijo Bruno—. ¡Tengo la boca llena!
+
 ---
 
 ## Para hablar después
 
 - ¿A cuántos pregunta Bruno al salir de casa? ¿Qué comen?
-- ¿Por qué Nita quiere preguntar a más? ¿Y a otra hora?
-- ¿Qué hay en las cestas al final? ¿Le gusta a todos lo mismo?
+- ¿Por qué Nita quiere preguntar a más? ¿Y volver cuando no haya pastel?
+- ¿Qué hay en las cestas al final? ¿Les gusta a todos lo mismo?
 - ¿Qué comida te gusta a ti? ¿Le gusta a todo el mundo? ¿Cómo lo puedes saber?
 
 <div class="caja">
 
-**Para madres, padres y docentes.** Bruno saca una regla para todos con solo dos casos. Y no son dos casos cualquiera. Son dos amigos con pastel. Eso es una [generalización apresurada](/falacias/generalizacion-apresurada/). Con pocos casos no se puede decir «todos». Y menos si se parecen tanto. Nita lo hace mejor. Pregunta a más. Pregunta a otros. Y pregunta a otra hora. Si sale «con queso», no lo tapa. Pone otra cesta. Como en [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/), hay que probar antes de dar algo por hecho. Y en [Los dos tarros de la rana Rita](/cuentos/los-dos-tarros-de-la-rana-rita/), aunque lo digan todos, se cuenta. Y como en [El misterio del bocadillo de la osa Olga](/cuentos/el-bocadillo-de-la-osa-olga/), basta una pregunta: «¿y cómo lo sabemos?». Para casa: haced una encuesta en familia. Elegid una comida. Preguntad en casa. Y a los vecinos. Y a los amigos. Usad piedras o botones. Antes, decid qué creéis que va a salir. Luego, mirad qué sale. ¿Es lo mismo? ¿Y si solo preguntáis a dos?
+**Para madres, padres y docentes.** Bruno saca una regla para todos con solo dos casos, y además los dos se parecen mucho: son dos amigos con la boca llena de pastel. Eso es una [generalización apresurada](/falacias/generalizacion-apresurada/). Nita pregunta a más animales y vuelve cuando ya no hay pastel. Y si una respuesta no cabe en «sí» ni en «no», pone otra cesta en vez de forzarla. Ojo: unos pocos animales tampoco son todo el bosque, así que no sabemos a cuántos les gusta. Pero para ver que «a nadie» no es verdad basta con uno. En [Los dos tarros de la rana Rita](/cuentos/los-dos-tarros-de-la-rana-rita/) también se cuenta antes de dar algo por hecho, aunque todos digan lo mismo.
+
+Para casa: elegid una comida y decid qué creéis que va a salir. Luego preguntad a la familia, a los vecinos y a los amigos, y poned una pegatina o un bloque grande por cada respuesta. ¿Sale lo que pensabais? ¿Y si solo hubierais preguntado a dos? Nadie tiene que probar nada: aquí solo se pregunta.
 
 </div>

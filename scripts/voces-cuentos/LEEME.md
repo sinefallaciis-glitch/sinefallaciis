@@ -7,7 +7,7 @@ generada por ordenador** (lo dice la página de cada cuento: no quitarlo).
 Si cambia una frase de un cuento, o hay uno nuevo:
 
 1. En un cuento nuevo, cargar `voz/voces.js` antes que `motor.js`, pasar `voces:window.VOCES` a `Cuento.monta` y añadir sus personajes en `VOCES` (`voces.py`).
-2. `node scripts/voces-cuentos/frases.mjs > frases.json` juega todos los cuentos y apunta cada frase (unos 10 minutos).
+2. `node scripts/voces-cuentos/frases.mjs > frases.json` juega todos los cuentos y apunta cada frase (unos 10 minutos). Con el nombre de un cuento detrás de `frases.mjs`, solo ese.
 3. `python3 scripts/voces-cuentos/voces.py frases.json <modelo> <whisper>` graba solo las frases nuevas y borra las que sobran.
 
 Hace falta `pip install sherpa-onnx soundfile faster-whisper` y `ffmpeg`. Los modelos no están en el repositorio (pesan mucho). Con npm (`npm pack --ignore-scripts`):
