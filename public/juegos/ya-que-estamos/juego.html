@@ -94,6 +94,7 @@ h1{font-size:clamp(27px,8vw,36px)}h2{font-size:21px}
  <main id="panel" tabindex="-1"></main>
 </div>
 
+<script src="/juegos/sonidos/sonido.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -105,14 +106,13 @@ const guarda=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let vistos=lee('yaque-finales',[]);if(!Array.isArray(vistos))vistos=[];
 
 /* ---------- sonido ---------- */
-let son=lee('yaque-sonido',true)!==false,ac=null;
-function nota(f,t=0,d=.14,tipo='triangle',v=.06){
- if(!son)return;
- try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
- const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch{}
-}
-const S={toque:()=>nota(520,0,.08),men:()=>{nota(880,0,.07,'sine');nota(1175,.07,.1,'sine')},foto:()=>{nota(2200,0,.03,'square',.03);nota(1500,.05,.03,'square',.03)},
- bien:()=>[523,659,784,1047].forEach((f,i)=>nota(f,i*.12,.25)),regular:()=>[440,392,349].forEach((f,i)=>nota(f,i*.16,.25,'sine')),mal:()=>nota(196,0,.2,'sine',.09)};
+let son=lee('yaque-sonido',true)!==false;
+const A=(window.Sonido||(()=>new Proxy({},{get:()=>()=>{}})))(()=>son,['nota','gana','toca','puf','fallo','foto','splash','lluvia','viento','pajaros']);
+const S={toque:()=>A.suena('toca'),men:()=>A.suena('puf',{v:.35}),si:()=>A.nota([523,784]),foto:(v=.7)=>A.suena('foto',{v}),splash:()=>A.suena('splash',{v:.6}),
+ bien:A.gana,regular:()=>A.nota([440,392,349],.18),mal:A.mal,
+ // Cada decorado del corto suena un momento a lo que es.
+ decorado:d=>{const k={lluvia:'lluvia',viento:'viento',sol:'pajaros'}[d];k?A.suena(k,{v:.6,canal:'amb'}):A.calla('amb')}};
+const enCharco=q=>q.d==='charco'&&Math.abs(q.x-206)<80;
 const pinSon=()=>$('bson').setAttribute('aria-pressed',son);pinSon();
 $('bson').onclick=()=>{son=!son;guarda('yaque-sonido',son);pinSon();S.toque()};
 
@@ -274,7 +274,7 @@ const frases=()=>FRASES.map((f,i)=>i===2&&e.mias?MIA:f);
 /* ---------- partida ---------- */
 let e=null,tarea=0,anim=0;
 const tiene=k=>e.datos.includes(k);
-const para=()=>{tarea++;cancelAnimationFrame(anim)};
+const para=()=>{tarea++;cancelAnimationFrame(anim);A.calla('amb')};
 const espera=ms=>new Promise(r=>setTimeout(r,ms));
 function medios(){
  const h=!e||e.fase==='jueves'?-1:e.fase==='final'?4:e.t;
@@ -300,14 +300,14 @@ function estudio(n,al,arriba,quien){
  panel(`${arriba}<p>${quien}</p><div class="mandos" role="group" aria-label="Moverlo"><button class="fl" data-p="izq" aria-label="Mover a la izquierda">◀</button><button class="fl" data-p="der" aria-label="Mover a la derecha">▶</button><button data-p="salto" aria-pressed="false">Saltar</button><button data-p="par">Paraguas</button></div>
  <div class="mandos" role="group" aria-label="Gesto">${Object.entries(GESTOS).map(([k,t])=>`<button data-g="${k}">${cab(k)}${t}</button>`).join('')}</div>
  <div class="ops"><button class="foto" data-a="foto">Hacer la foto</button></div><div class="pie"><p id="cuenta" role="status" style="text-align:center">0 de ${n} fotos</p><button class="txt" data-a="saltar">Que lo haga Leo</button></div>`);
- pelicula(null);mandos();pinta();
+ pelicula(null);mandos();pinta();S.decorado(est.q.d);
 }
 function mandos(){const q=est.q;document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===q.g));
  document.querySelector('[data-p=par]').setAttribute('aria-pressed',q.par);document.querySelector('[data-p=salto]').setAttribute('aria-pressed',q.y<-3)}
 const entre=(v,a,b)=>Math.max(a,Math.min(b,v));
 function mueve(k){const q=est?.q;if(!q)return;
  if(k==='izq'||k==='der'){q.dir=k==='izq'?-1:1;q.x=entre(q.x+q.dir*14,X0,X1);q.f++}
- else if(k==='salto')q.y=q.y<-3?0:-26;else q.par=!q.par;
+ else if(k==='salto'){q.y=q.y<-3?0:-26;if(!q.y&&enCharco(q))S.splash()}else q.par=!q.par;
  S.toque();mandos();pinta()}
 function gesto(g){if(!est)return;est.q.g=g;S.toque();mandos();pinta()}
 function foto(){
@@ -317,7 +317,7 @@ function foto(){
  if(n>=est.n){const {l,al}=est;cierraEst();e.mias++;return al(l)}
  // Tras cada foto da un paso; al llegar al borde, se da la vuelta. Si estaba saltando, cae.
  if(q.x+q.dir*9>X1||q.x+q.dir*9<X0)q.dir=-q.dir;
- q.x+=q.dir*9;q.f++;q.y=0;mandos();pinta();
+ q.x+=q.dir*9;q.f++;if(q.y<-3&&enCharco(q))S.splash();q.y=0;mandos();pinta();
 }
 const cierraEst=()=>{est=null;$('esc').classList.remove('arrastra')};
 // Si lo hace Leo, sale una escena sencilla.
@@ -335,9 +335,9 @@ const rellena=l=>l.flatMap((q,i)=>{const s=l[i+1]||q;return[q,{...q,x:(q.x+s.x)/
 const tiraFotos=l=>`<div class="tirafotos" role="img" aria-label="Las fotos de la escena, en fila">${[0,1,2,3,4,5].map(i=>`<svg viewBox="0 0 400 196">${plano(l[Math.round(i*(l.length-1)/5)],null,false)}</svg>`).join('')}</div>`;
 // Pone escenas en la pantalla, a doce fotos por segundo. Con «reducir movimiento» se queda en la última foto.
 async function proyecta(tomas,{vueltas=3,ver=q=>plano(q,null),al}={}){
- const yo=tarea,l=tomas.flat();if(!l.length)return;escena(ver(CALMA?l.at(-1):l[0]));
+ const yo=tarea,l=tomas.flat();let ant={};if(!l.length)return;escena(ver(CALMA?l.at(-1):l[0]));
  if(CALMA){al&&al();return}
- for(let v=0;v<vueltas;v++){for(const q of l){if(yo!==tarea)return;escena(ver(q));await espera(83)}for(let k=0;k<4;k++){if(yo!==tarea)return;await espera(100)}}
+ for(let v=0;v<vueltas;v++){for(const q of l){if(yo!==tarea)return;escena(ver(q));if(!v){if(q.d!==ant.d)S.decorado(q.d);if(ant.y<-3&&q.y>-4&&enCharco(q))S.splash();ant=q}await espera(83)}for(let k=0;k<4;k++){if(yo!==tarea)return;await espera(100)}}
  if(yo===tarea&&al)al();
 }
 const tira=(a,b)=>`<div class="tira"><span>${a}</span><span>${b}</span></div>`;
@@ -431,7 +431,7 @@ function rodar(l){
  if(CALMA)return fin();
  const t0=performance.now(),dur=2600;let ult=-1;
  const paso=t=>{if(yo!==tarea)return;const q=Math.max(0,Math.min(1,(t-t0)/dur)),n=Math.floor(q*24);
-  if(n!==ult){ult=n;escena(garaje({x:166+n*2.5,f:n,par:true,tarde}));$('cuenta').textContent=Math.round(q*r*12)+' fotos';pelicula(de+Math.floor(q*r));if(n%3===0)S.foto()}
+  if(n!==ult){ult=n;escena(garaje({x:166+n*2.5,f:n,par:true,tarde}));$('cuenta').textContent=Math.round(q*r*12)+' fotos';pelicula(de+Math.floor(q*r));if(n%3===0)S.foto(.35)}
   q<1?anim=requestAnimationFrame(paso):fin()};
  anim=requestAnimationFrame(paso);
 }
@@ -478,7 +478,7 @@ function dentro(i=0){
  panel(`${tira('El chat, por dentro',`${i+1} de ${FRASES.length}`)}${i?'':'<p style="margin-bottom:10px">Unas razones miran atrás: a lo que ya se ha gastado. Otras miran adelante: a lo que queda. ¿Hacia dónde miran estas? Son de vuestro grupo y de otro del concurso.</p>'}<div class="chat"><div class="men ${f[0]}"><b>${N[f[0]]}</b>${dice}</div></div><div id="resp"><div class="dos"><button class="b-a" data-r="a">Mira atrás</button><button class="b-d" data-r="d">Mira adelante</button></div></div>`);
 }
 function responde(r){
- const f=frases()[e.i],ok=r===f[2];if(ok)e.ok++;ok?S.men():S.mal();
+ const f=frases()[e.i],ok=r===f[2];if(ok)e.ok++;ok?S.si():S.mal();
  $('resp').innerHTML=`<p tabindex="-1" id="rr"><b>${ok?'Eso es.':'No exactamente.'}</b> <span class="marca ${f[2]}">${f[2]==='a'?'Mira atrás':'Mira adelante'}</span></p><p style="margin:7px 0 11px">${f[3]}</p><div class="ops"><button class="go" data-a="${e.i+1<FRASES.length?'sigue':'cierre'}">${e.i+1<FRASES.length?'Siguiente':'Terminar'}</button></div>`;
  $('rr').focus({preventScroll:true});
 }
