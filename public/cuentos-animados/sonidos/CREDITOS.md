@@ -1,0 +1,10 @@
+# De dónde sale cada sonido
+
+Todo es de dominio público (CC0) o hecho por nosotros con material CC0. No hace falta citar a nadie, pero lo dejamos apuntado.
+
+| Archivo | Qué es | Origen |
+|---|---|---|
+| `grillo`, `puf`, `toca`, `bocado`, `soplo` | Grabaciones de OpenGameArt (CC0) | paquete npm `game-sound-effects` 0.2.5: `opengameart/crickets-2`, `pop-3`, `pop-1`, `eat-2`, `wind-3` |
+| `gallo` | Grabación de un gallo de verdad, «Song of rooster» (CC0) | BigSoundBank n.º 0283, https://bigsoundbank.com/song-of-rooster-s0283.html (descargada por Miguel) |
+| `nota`, `gana` y `musica.mp3` de cada cuento | Piano y violonchelos grabados, tocados por `scripts/voces-cuentos/musica.py` | VSCO-2-CE de Versilian Studios (CC0), paquetes npm `@minicut/music-samples-1` y `-2` |
+| `coro` | La clase gritando «¡El alto!» | Nuestras voces (Supertonic 3) mezcladas |

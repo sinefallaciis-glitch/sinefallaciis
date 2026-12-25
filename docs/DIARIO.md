@@ -2,6 +2,19 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-25 (viernes, 2.ª revisión) · Sonidos y música de verdad en los cuentos animados
+
+**Hecho** (Miguel: las voces están mejor, pero los ruidos y las risas suenan muy artificiales)
+- Fuera todos los ruidos hechos con pitidos. Grillos, bocado, soplo y «plop» son grabaciones reales; la clase que grita «¡El alto!» está hecha con las voces de los personajes.
+- La narración ya no lee risas ni ruidos («ja, ja», «cri, cri», «fffff», «ñam»): siguen escritos, pero no se dicen.
+- La música de fondo y las notas se tocan con piano y violonchelos grabados. Ya no suena un arpegio cada vez que habla un personaje.
+- Todo es CC0; el origen de cada sonido está en `public/cuentos-animados/sonidos/CREDITOS.md`.
+- El canto del gallo es una grabación real de BigSoundBank (CC0) que ha descargado Miguel.
+- QA: los tres cuentos vistos enteros con voz, sin frases mudas ni errores. **Sin comprobar**: cómo suena (aquí no se puede escuchar).
+- PR #84 aprobada por Miguel y publicada.
+
+**Siguiente**: voces nuevas en «El misterio de las galletas».
+
 ## 2026-12-25 (viernes) · «Los dos tarros de la rana Rita», tercer cuento animado, y arreglos en cuatro juegos
 
 **Hecho**
