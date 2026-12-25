@@ -1,5 +1,5 @@
 // Recorre los cuentos animados con todas las elecciones y apunta cada frase que se lee en voz alta, con quién la dice.
-// Uso: node scripts/voces-cuentos/frases.mjs > frases.json   (sirve la carpeta public/ él solo)
+// Uso: node scripts/voces-cuentos/frases.mjs [cuento] > frases.json   (sirve la carpeta public/ él solo; sin nombre, recorre todos)
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import { createServer } from 'node:http';
@@ -13,10 +13,10 @@ const srv = createServer(async (q, r) => {
 }).listen(0);
 const puerto = srv.address().port;
 const b = await chromium.launch(), todo = {};
-for (const c of readdirSync(new URL('cuentos-animados/', RAIZ)).filter((c) => existsSync(new URL(`cuentos-animados/${c}/cuento.html`, RAIZ)))) {
+for (const c of readdirSync(new URL('cuentos-animados/', RAIZ)).filter((c) => (!process.argv[2] || c === process.argv[2]) && existsSync(new URL(`cuentos-animados/${c}/cuento.html`, RAIZ)))) {
   const vistas = new Map();
-  // Tres partidas tocando (siempre la 1.ª, la 2.ª o la 3.ª opción) y una viéndolo solo.
-  await Promise.all([0, 1, 2, 'solo'].map(async (k) => {
+  // Cuatro partidas tocando (siempre la 1.ª, la 2.ª, la 3.ª o la 4.ª opción) y una viéndolo solo.
+  await Promise.all([0, 1, 2, 3, 'solo'].map(async (k) => {
     const p = await b.newPage({ viewport: { width: 375, height: 667 } });
     await p.exposeFunction('apunta', (q, t) => t && vistas.set(q + '|' + t, 1));
     await p.addInitScript(() => document.addEventListener('frase', (e) => window.apunta(...e.detail)));
