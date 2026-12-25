@@ -33,12 +33,13 @@ main{max-width:760px;margin:0 auto;padding:0 16px 96px}
 .opt:hover{transform:translateY(-2px)}
 .go{background:var(--acc);color:#fff;font-weight:700}
 .ghost{background:transparent;color:inherit;border:2px solid currentColor}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--gold);color:#1a1d2e;font-weight:900;padding:10px 18px;border-radius:99px;transition:.3s;pointer-events:none;z-index:9}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+/* Al lado del marcador, encima del título: así no tapa nada que se pueda tocar. */
+.toast{position:absolute;right:calc(100% + 8px);top:50%;transform:translate(12px,-50%);opacity:0;background:var(--gold);color:#1a1d2e;font-weight:900;font-size:13px;line-height:1.2;text-align:center;white-space:pre;padding:5px 9px;border-radius:14px;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(0,-50%)}
+@media (max-width:359px){.toast{white-space:pre-wrap;width:104px}}
 .small{font-size:14px;color:var(--soft)}
 </style>
-<header><span class="disp">El Trilero</span><span class="cab"><button id="son" type="button"></button><span id="pts">0 pts</span></span></header>
-<div class="toast" id="toast" aria-live="polite"></div>
+<header><span class="disp">El Trilero</span><span class="cab"><span class="toast" id="toast" aria-live="polite"></span><button id="son" type="button"></button><span id="pts">0 pts</span></span></header>
 <main id="app">
 <div class="card"><p class="q">Cargando el tapete…</p></div>
 </main>
@@ -72,15 +73,23 @@ main{max-width:760px;margin:0 auto;padding:0 16px 96px}
 .score .disp{font-size:clamp(56px,16vw,96px);color:var(--gold)}
 .score p{margin:6px 0 0;font-size:19px}
 .aut{display:grid;gap:14px;margin-top:16px}
-.aut .card{padding:18px}
+.aut .card{padding:18px;box-shadow:0 5px 0 #0003}
+.aut details.card{padding:0}
+.aut summary{display:flex;align-items:center;gap:10px;min-height:56px;padding:9px 16px;cursor:pointer;list-style:none;border-radius:22px}
+.aut summary::-webkit-details-marker{display:none}
+.aut summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.aut summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 3px 0 0;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}
+.aut details[open] summary::after{transform:rotate(225deg);margin-top:5px}
+.aut summary h2{flex:1;margin:0;flex-wrap:wrap;gap:4px 10px}
+.aut .den{padding:0 16px 14px}.aut .den p:first-child{margin-top:0}
 .aut h2{font-size:18px;margin-bottom:6px;display:flex;gap:10px;align-items:center}
 .tag{font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px;color:#fff}
-.tag.f{background:var(--acc)}.tag.r{background:var(--ok)}.tag.m{background:#7a62d8}
-.aut p{margin:6px 0}
+.tag.f{background:var(--acc)}.tag.r{background:var(--ok)}.tag.m{background:#7a62d8}.tag.s{background:#5b5f78}
+.aut p{margin:6px 0}.aut .guia{margin:4px 2px 0}
 .you{font-weight:700}
 .share{white-space:pre-wrap;font-size:16px;background:light-dark(#efe5d6,#141c40);padding:14px;border-radius:12px;margin:10px 0}
 /* La urraca, los cubiletes y la revancha (23-12-2026) */
-.cab{display:flex;gap:8px;align-items:center}
+.cab{position:relative;display:flex;gap:8px;align-items:center}
 #son{min-height:44px;padding:6px 12px;border-radius:99px;background:#0004;color:#f4efe6;font-size:14px;font-weight:700}
 .dice{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:end;margin:0 0 10px}
 .urraca{display:block;width:100%;height:auto}
@@ -109,6 +118,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 96px}
 .op3.alto.con .mini i{visibility:visible}
 .op3.con.alto{border-color:light-dark(#176b44,#6fdca8)}.op3.fallo{border-color:var(--lnk)}
 .op3:disabled{cursor:default;opacity:1}
+.enl{display:inline-block;padding:12px 0;margin:-7px 0;color:var(--lnk)}
 .tras{margin-top:16px;border-top:2px solid var(--line);padding-top:14px}.tras p{margin:0 0 10px}
 .trio>*{flex:1 1 60px}
 .monedas{display:flex;justify-content:center;gap:6px;margin:8px 0}
@@ -126,7 +136,7 @@ const N=8;
 const SEQ=['c0',0,1,2,'c1',3,4,5,'c2',6,7];
 const nueva=i=>({i,a:{},pts:0,w:[],cu:[]});
 let S=nueva(-1);
-let timer=null,ses=0,cerrado=false,V=null;
+let timer=null,ses=0,cerrado=false,V=null,pausa=0; // `pausa`: un doble toque no contesta lo que acaba de aparecer
 
 let son=true,ac=null;try{son=localStorage.getItem('trilero-sonido')!=='no'}catch(e){}
 function nota(f,t=0,d=.14,v=.05,tipo='triangle'){if(!son)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime+t;o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,q);g.gain.exponentialRampToValueAtTime(.0001,q+d);o.connect(g).connect(ac.destination);o.start(q);o.stop(q+d+.02)}catch(e){}}
@@ -139,7 +149,7 @@ const baraja=l=>{l=l.slice();for(let i=l.length-1;i>0;i--){const j=Math.floor(Ma
 // Una urraca con bombín lleva la mesa. cara: '' normal, 'risa' o 'susto'.
 function urraca(cara){
  const ojo=cara==='risa'?'<path d="M50 41q5-7 10 0" fill="none" stroke="#1a1d2e" stroke-width="3" stroke-linecap="round"/>':'<circle cx="55" cy="40" r="'+(cara==='susto'?8:6.5)+'" fill="#fff"/><circle cx="53" cy="40" r="'+(cara==='susto'?2.5:3.5)+'" fill="#1a1d2e"/>';
- return '<svg class="urraca" viewBox="0 0 120 128" aria-hidden="true"><path d="M92 92l26 30-14 2-24-20z" fill="#2c6e8f"/><ellipse cx="66" cy="86" rx="34" ry="36" fill="#1a1d2e"/><ellipse cx="55" cy="94" rx="21" ry="25" fill="#fff"/><circle cx="60" cy="42" r="25" fill="#1a1d2e"/>'+(cara==='susto'?'<path d="M38 38L14 38l22 7zM36 48l-18 6 22 2z" fill="#ff9d2e"/>':'<path d="M38 38L10 47l28 7z" fill="#ff9d2e"/>')+ojo+'<path class="ala" d="M72 66q30 4 26 42-24-4-30-24z" fill="#2c6e8f"/><path d="M36 25q24-10 50 2l3-5Q62 8 33 20z" fill="#8f1d1d"/><path d="M42 18Q42-2 62 0q20 2 18 20-18-8-38-2z" fill="#c62828"/><path d="M52 120v7m14-6v6" stroke="#ff9d2e" stroke-width="4" stroke-linecap="round"/></svg>';
+ return '<svg class="urraca" viewBox="0 0 120 128" aria-hidden="true"><g transform="translate(120 0) scale(-1 1)"><path d="M92 92l26 30-14 2-24-20z" fill="#2c6e8f"/><ellipse cx="66" cy="86" rx="34" ry="36" fill="#1a1d2e"/><ellipse cx="55" cy="94" rx="21" ry="25" fill="#fff"/><circle cx="60" cy="42" r="25" fill="#1a1d2e"/>'+(cara==='susto'?'<path d="M38 38L14 38l22 7zM36 48l-18 6 22 2z" fill="#ff9d2e"/>':'<path d="M38 38L10 47l28 7z" fill="#ff9d2e"/>')+ojo+'<path class="ala" d="M72 66q30 4 26 42-24-4-30-24z" fill="#2c6e8f"/><path d="M36 25q24-10 50 2l3-5Q62 8 33 20z" fill="#8f1d1d"/><path d="M42 18Q42-2 62 0q20 2 18 20-18-8-38-2z" fill="#c62828"/><path d="M52 120v7m14-6v6" stroke="#ff9d2e" stroke-width="4" stroke-linecap="round"/></g></svg>';
 }
 const dice=(t,cara='')=>'<div class="dice">'+urraca(cara)+'<p class="bocadillo" id="boca">'+t+'</p></div>';
 function habla(t,cara=''){const d=app.querySelector('.dice');if(d)d.outerHTML=dice(t,cara)}
@@ -148,7 +158,8 @@ const COL=['#ff5d5d','#ffc94a','#ff5d5d'];
 const vaso=c=>'<svg viewBox="0 0 100 104" aria-hidden="true"><path d="M4 104L20 14Q50 2 80 14L96 104Z" fill="'+c+'"/><path d="M4 104L96 104 93 88 7 88Z" fill="#0003"/><ellipse cx="50" cy="14" rx="29" ry="6" fill="#fff5"/></svg>';
 
 const praise=['¡Bien visto!','¡Fino!','¡Cerebro en forma!','¡Así se piensa!','¡Muy bien!','¡Impecable!','¡Eso es!','¡Crack!'];
-function award(){const p=90+Math.floor(Math.random()*70);S.pts+=p;ptsEl.textContent=S.pts+' pts';toastEl.textContent='+'+p+' '+praise[Math.floor(Math.random()*praise.length)];toastEl.classList.add('on');setTimeout(()=>toastEl.classList.remove('on'),1300)}
+let quita;
+function award(){const p=90+Math.floor(Math.random()*70);S.pts+=p;ptsEl.textContent=S.pts+' pts';toastEl.textContent='+'+p+'\n'+praise[Math.floor(Math.random()*praise.length)];toastEl.classList.add('on');clearTimeout(quita);quita=setTimeout(()=>toastEl.classList.remove('on'),1800)}
 function next(k,v){if(cerrado)return;cerrado=true;clearInterval(timer);S.a[k]=v;award();S.i++;setTimeout(render,450)} // `cerrado`: un doble toque no se salta la prueba siguiente
 const prog=()=>'<div class="prog">'+Array.from({length:SEQ.length},(_,j)=>'<i class="'+(j<=S.i?'on':'')+'"></i>').join('')+'</div>';
 const opts=(k,list)=>'<div class="opts">'+list.map(([v,t])=>'<button class="opt" data-k="'+k+'" data-v="'+v+'">'+t+'</button>').join('')+'</div>';
@@ -175,8 +186,8 @@ const R=[
 ];
 
 function plane(){
- const holes=[[70,118],[92,128],[155,128],[330,118],[308,128],[245,128],[60,130],[340,130],[200,150],[192,175],[210,190],[196,205],[180,290],[220,290],[200,305],[168,296],[232,296]];
- return '<svg class="plane" viewBox="0 0 400 340" role="img" aria-label="Avión visto desde arriba con agujeros de bala en alas, centro del fuselaje y cola"><g fill="#8f9ab0" stroke="#3f4860" stroke-width="3"><path data-z="alas" d="M182 110 L30 140 L30 155 L182 150 Z M218 110 L370 140 L370 155 L218 150 Z"/><path data-z="fus" d="M182 70 Q200 30 218 70 L218 260 L182 260 Z"/><path data-z="cola" d="M186 255 L140 300 L140 312 L200 300 L260 312 L260 300 L214 255 Z"/><g data-z="mot"><ellipse cx="120" cy="125" rx="14" ry="26"/><ellipse cx="280" cy="125" rx="14" ry="26"/><ellipse cx="200" cy="70" rx="12" ry="18" fill="#cfe3ff"/></g></g><g fill="#e23b3b">'+holes.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4.5"/>').join('')+'</g></svg>';
+ const holes=[[72,142],[92,140],[155,128],[328,142],[308,138],[245,128],[50,146],[350,146],[200,150],[192,175],[210,190],[196,205],[180,288],[220,288],[200,286],[168,296],[232,296]];
+ return '<svg class="plane" viewBox="0 44 400 274" role="img" aria-label="Avión visto desde arriba con agujeros de bala en alas, centro del fuselaje y cola"><g fill="#8f9ab0" stroke="#3f4860" stroke-width="3"><path data-z="alas" d="M182 110 L30 140 L30 155 L182 150 Z M218 110 L370 140 L370 155 L218 150 Z"/><path data-z="fus" d="M182 70 Q200 30 218 70 L218 260 L182 260 Z"/><path data-z="cola" d="M186 255 L140 300 L140 312 L200 300 L260 312 L260 300 L214 255 Z"/><g data-z="mot"><ellipse cx="120" cy="125" rx="14" ry="26"/><ellipse cx="280" cy="125" rx="14" ry="26"/><ellipse cx="200" cy="70" rx="12" ry="18" fill="#cfe3ff"/></g></g><g fill="#e23b3b">'+holes.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4.5"/>').join('')+'</g></svg>';
 }
 
 function intro(){
@@ -185,7 +196,7 @@ function intro(){
 }
 
 function render(){
- clearInterval(timer);ses++;cerrado=false;
+ clearInterval(timer);ses++;cerrado=false;pausa=performance.now()+500;
  ptsEl.textContent=V?'Bolas: '+V.ok:S.pts+' pts';
  if(V){app.innerHTML=V.j>=V.cola.length?finRevancha():trato();foc();window.scrollTo(0,0);return}
  if(S.i<0){app.innerHTML=intro();return}
@@ -201,14 +212,14 @@ function render(){
 /* Rondas de cubiletes. Las dos primeras van de verdad (y son fáciles, para que quien juega se confíe). En la tercera la
    urraca se guarda la bola: no está bajo ningún cubilete y «aparece» donde no has mirado. Se confiesa al final. */
 const RON=[{n:4,ms:560},{n:6,ms:400},{n:9,ms:270}];
-const SITIO=['el de la izquierda','el del centro','el de la derecha'],LADO=['izquierda','centro','derecha'];
+const SITIO=['el cubilete de la izquierda','el cubilete del centro','el cubilete de la derecha'],ROT=['Cubilete de la izquierda','Cubilete del centro','Cubilete de la derecha'],LADO=['izquierda','centro','derecha'];
 let M=null;
 function ronda(k){
  M={k,pos:[0,1,2],b:Math.floor(Math.random()*3)};
  return prog()+dice(['Para calentar, lo mío: los cubiletes. Mira bien la bola.','¡Otra de cubiletes! Un poquito más deprisa.','Con lo bien que vas, esta va a toda velocidad.'][k])+
  '<div class="card"><p class="k">Ronda de cubiletes '+(k+1)+' de 3</p><p class="q">No pierdas de vista la bola.</p><div class="mesa" id="mesa">'+
- [0,1,2].map(c=>'<button class="cub'+(c===M.b?' con alto':'')+'" data-c="'+c+'" disabled aria-label="Cubilete de '+['la izquierda','el centro','la derecha'][c]+(c===M.b?', con la bola':'')+'" style="transform:translateX('+c*100+'%)"><span class="bola"></span><span class="tapa">'+vaso(COL[c])+'</span></button>').join('')+
- '</div><p class="aviso" id="aviso" aria-live="polite">La bola está en '+SITIO[M.b]+'.</p><div class="row" id="bot"><button class="go con-mov" id="mez">Mezclar</button><button class="ghost" id="mezl" style="color:var(--ink)">Mezclar despacio y con texto</button></div></div>';
+ [0,1,2].map(c=>'<button class="cub'+(c===M.b?' con alto':'')+'" data-c="'+c+'" disabled aria-label="'+ROT[c]+(c===M.b?', con la bola':'')+'" style="transform:translateX('+c*100+'%)"><span class="bola"></span><span class="tapa">'+vaso(COL[c])+'</span></button>').join('')+
+ '</div><p class="aviso" id="aviso" aria-live="polite">La bola está bajo '+SITIO[M.b]+'.</p><div class="row" id="bot"><button class="go con-mov" id="mez">Mezclar</button><button class="ghost" id="mezl" style="color:var(--ink)">Mezclar despacio y con texto</button></div></div>';
 }
 async function mezclar(lento){
  const mio=ses,vivo=()=>mio===ses,m=M,av=document.getElementById('aviso'),mesa=document.getElementById('mesa'),cs=[...mesa.children],quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -230,7 +241,7 @@ async function mezclar(lento){
  }
  av.textContent='¿Dónde está la bola? Toca un cubilete.';
  // Orden del teclado = orden en la mesa.
- cs.map((c,i)=>[m.pos[i],c]).sort((p,q)=>p[0]-q[0]).forEach(([p,c])=>{c.disabled=false;c.classList.add('elige');c.setAttribute('aria-label','Cubilete de '+['la izquierda','el centro','la derecha'][p]);mesa.append(c)});
+ cs.map((c,i)=>[m.pos[i],c]).sort((p,q)=>p[0]-q[0]).forEach(([p,c])=>{c.disabled=false;c.classList.add('elige');c.setAttribute('aria-label',ROT[p]);mesa.append(c)});
 }
 async function destapa(c){
  const mio=ses,m=M,mesa=document.getElementById('mesa'),cs=[...mesa.children],i=+c.dataset.c,av=document.getElementById('aviso'),tongo=m.k===2;
@@ -240,7 +251,7 @@ async function destapa(c){
  if(ok){bien();habla(['¡Vaya vista! Contigo no hay quien pueda.','¡Otra vez! Me vas a arruinar.'][m.k],'susto');av.textContent='¡Ahí está! La has encontrado.'}
  else{mal();av.textContent='Aquí no está…';await espera(900);if(mio!==ses)return;
   const o=tongo?baraja([0,1,2].filter(x=>x!==i))[0]:m.b,e=cs.find(x=>+x.dataset.c===o);e.classList.add('con','alto');
-  av.textContent='La bola estaba en '+SITIO[m.pos[o]]+'.';habla(tongo?'¡Uy, por poco! Casi la pillas.':'¡Casi! Seguro que a la próxima.','risa')}
+  av.textContent='La bola estaba bajo '+SITIO[m.pos[o]]+'.';habla(tongo?'¡Uy, por poco! Casi la pillas.':'¡Casi! Seguro que a la próxima.','risa')}
  document.getElementById('bot').innerHTML='<button class="go" id="sigue">Seguir</button>';document.getElementById('sigue').focus({preventScroll:true});
 }
 
@@ -296,7 +307,7 @@ async function levanta(b){
  if(ok)bien();else{mal();await espera(650);if(mio!==ses)return;bs[g].classList.add('con','alto')}
  ptsEl.textContent='Bolas: '+V.ok;
  habla({ok:t.l?'Esta vez iba de buenas, y lo has notado.':'¡Pillada! Y mira que lo hago bien.',acusa:'¡Oye! Que esta vez era verdad.',cuela:'Je, je. Te la he colado.',otra:'Algo te olías, pero no era eso.'}[tipo],{ok:'susto',acusa:'susto',cuela:'risa',otra:'risa'}[tipo]);
- document.getElementById('tras').innerHTML='<div class="tras"><p><b>'+(ok?'¡Bola!':'Aquí no estaba.')+'</b> '+t.x+'</p>'+(t.f?'<p class="small">'+(t.no?'La trampa parecida se llama ':'Se llama ')+'<a href="'+t.f[1]+'" target="_blank" rel="noopener" style="color:var(--lnk)">'+t.f[0]+'</a> (la ficha se abre aparte).</p>':'')+'<button class="go" id="sigrev">'+(V.j+1<V.cola.length?'Siguiente trato':'Ver cómo ha quedado')+'</button></div>';
+ document.getElementById('tras').innerHTML='<div class="tras"><p><b>'+(ok?'¡Bola!':'Aquí no estaba.')+'</b> '+t.x+'</p>'+(t.f?'<p class="small">'+(t.no?'La trampa parecida se llama ':'Se llama ')+'<a href="'+t.f[1]+'" class="enl" target="_blank" rel="noopener">'+t.f[0]+'</a> (la ficha se abre aparte).</p>':'')+'<button class="go" id="sigrev">'+(V.j+1<V.cola.length?'Siguiente trato':'Ver cómo ha quedado')+'</button></div>';
  const s=document.getElementById('sigrev');s.focus({preventScroll:true});s.scrollIntoView({block:'nearest'});
 }
 function finRevancha(){
@@ -337,7 +348,7 @@ function clock(){
 }
 
 app.addEventListener('click',e=>{
- const b=e.target.closest('button,[data-z]');if(!b)return;
+ const b=e.target.closest('button,[data-z]');if(!b||performance.now()<pausa)return;
  if(b.id==='start'){V=null;S=nueva(0);render();return}
  if(b.id==='again'){V=null;S=nueva(-1);render();return}
  if(b.id==='rev'){revancha();return}
@@ -381,23 +392,24 @@ function verdicts(){
   t:'Que Javier sea contable y además toque jazz nunca puede ser más probable que el simple hecho de que sea contable, toque o no. Añadir una condición nunca suma probabilidad: como mucho, la deja igual, aunque la historia encaje mejor.',
   r:a.cj==='b'?'Probablemente la descripción te contó una historia y la historia ganó a las matemáticas.':'Te quedaste con lo más probable, no con lo que mejor encajaba.',
   x:'Es el famoso «problema de Linda» (Tversky y Kahneman, 1983).'},
- {n:'Apelación a la mayoría y prisa',l:'/falacias/apelacion-a-la-mayoria/',f:a.bb==='10'||a.bb==='15',you:a.bb==='tiempo'?'Se te acabó el tiempo.':'Respondiste '+(a.bb==='5'?'0,05 €':a.bb==='10'?'0,10 €':'0,15 €')+'. Era 0,05 €.',
+ {n:'Apelación a la mayoría y prisa',l:'/falacias/apelacion-a-la-mayoria/',f:a.bb==='10'||a.bb==='15',s:a.bb==='tiempo',you:a.bb==='tiempo'?'Se te acabó el tiempo.':'Respondiste '+(a.bb==='5'?'0,05 €':a.bb==='10'?'0,10 €':'0,15 €')+'. Era 0,05 €.',
   t:'Si la pelota costara 0,10 €, el bate costaría 1,10 € y el total, 1,20 €. Con 0,05 €, el bate cuesta 1,05 € y el total, 1,10 €. Los porcentajes de «otros jugadores» eran inventados, y la cuenta atrás estaba ahí para que no hicieras la cuenta.',
-  r:a.bb==='5'?'Te paraste a pensar a pesar de la presión y de la multitud.':a.bb==='10'?'Elegiste la respuesta rápida, la misma que la «mayoría». Es posible que la prisa y la multitud pesaran.':a.bb==='tiempo'?'Mejor quedarse sin tiempo que contestar lo primero que pasa por la cabeza.':'No seguiste a la «mayoría», pero la prisa pudo jugarte una mala pasada.',
+  r:a.bb==='5'?'Te paraste a pensar a pesar de la presión y de la multitud.':a.bb==='10'?'Elegiste la respuesta rápida, la misma que la «mayoría». Es posible que la prisa y la multitud pesaran.':a.bb==='tiempo'?'No llegaste a contestar, así que no sabemos si este truco te la habría colado.':'No seguiste a la «mayoría», pero la prisa pudo jugarte una mala pasada.',
   x:'Es una de las preguntas del Test de Reflexión Cognitiva (Frederick, 2005).'}
  ];
 }
 
-function shareText(){const v=verdicts(),f=v.filter(x=>x.f).length;return 'El Trilero · sinefallaciis.com/juegos/el-trilero/\nMe la colaron con '+f+' de 7 trucos\n'+v.map(x=>x.f?'🟥':'🟩').join('')}
+function shareText(){const v=verdicts(),f=v.filter(x=>x.f).length;return 'El Trilero · sinefallaciis.com/juegos/el-trilero/\nMe la colaron con '+f+' de 7 trucos\n'+v.map(x=>x.f?'🟥':x.s?'⬜':'🟩').join('')}
 
+const plega=(t,cl,tag,html)=>'<details class="card"><summary><h2>'+t+' <span class="tag '+cl+'">'+tag+'</span></h2></summary><div class="den">'+html+'</div></details>';
 function autopsy(){
  const v=verdicts(),f=v.filter(x=>x.f).length;
  const line=f<=1?'Hoy has sido difícil de engañar. Ojo: eso también lo diría un trilero para que bajes la guardia.':f<=3?'Resististe bien, pero algún truco entró.':f<=5?'Es lo normal: estos trucos funcionan con muchísima gente.':'La urraca ha hecho caja. Tranquilidad: estos trucos funcionan con muchísima gente.';
- return '<div class="score"><p>Te he mentido: el juego estaba lleno de trampas.</p><div class="disp">'+f+'/7</div><p>'+(f?'Te la colaron con '+f+' de los 7 trucos. ':'No te la colaron con ninguno de los 7 trucos. ')+line+'</p></div>'+
- '<div class="aut">'+v.map(x=>'<div class="card"><h2>'+x.n+' <span class="tag '+(x.f?'f':'r')+'">'+(x.f?(x.h?'Puede que te la colara':'Te la coló'):'Resististe')+'</span></h2><p class="you">'+x.you+'</p><p><b>El truco:</b> '+x.t+'</p><p>'+x.r+'</p><p class="small">'+x.x+'</p>'+(x.l?'<p><a href="'+x.l+'" target="_blank" rel="noopener" style="color:var(--lnk)">Leer la ficha</a> (se abre aparte)</p>':'')+'</div>').join('')+
- '<div class="card"><h2>El truco del marcador <span class="tag m">Siempre</span></h2><p class="you">Acabas con '+S.pts+' puntos.</p><p><b>El truco:</b> Los puntos y los «¡Bien visto!» salían al azar, acertaras o no. Te halagaban para que te vinieras arriba y no sospecharas de las preguntas.</p><p>¿Quién más te dice lo bien que lo haces justo antes de pedirte algo?</p></div>'+
- '<div class="card"><h2>El truco de los cubiletes <span class="tag m">Siempre</span></h2><p class="you">En la última ronda levantaste '+SITIO[S.cu[2]?S.cu[2].p:0]+'.</p><p><b>El truco:</b> Daba igual cuál levantaras. La bola no estaba en ninguno: la urraca la tenía escondida bajo el ala y la sacó donde no habías mirado. Las dos primeras rondas iban de verdad, y eran más fáciles para que te confiaras.'+(S.cu[0]&&S.cu[1]&&S.cu[0].ok&&S.cu[1].ok?' Las acertaste: justo lo que quería.':'')+'</p><p class="small">En la calle, el trile no es un juego, es un timo: el trilero puede esconder la bola sin que lo veas, y quienes ves ganar suelen estar compinchados con él.</p></div>'+
- '<div class="card"><h2>¿Quieres la revancha?</h2><p>Ahora que conoces los trucos, seis tratos nuevos. Pero cuidado: unos llevan trampa y otros son limpios.</p><button class="go big" id="rev">Jugar la revancha</button></div>'+
+ return '<div class="score"><p>Te he mentido: el juego estaba lleno de trampas.</p><div class="disp">'+f+'/7</div><p>'+(f?'Te la colaron con '+f+' de los 7 trucos. ':v.some(x=>x.s)?'No te la colaron con ninguno de los 6 trucos que contestaste. ':'No te la colaron con ninguno de los 7 trucos. ')+(v.some(x=>x.s)?'Uno se quedó sin respuesta: se te acabó el tiempo. ':'')+line+'</p></div>'+
+ '<div class="aut"><div class="card"><h2>¿Quieres la revancha?</h2><p>Ahora que conoces los trucos, seis tratos nuevos. Pero cuidado: unos llevan trampa y otros son limpios.</p><button class="go big" id="rev">Jugar la revancha</button></div>'+
+ '<p class="guia">Estos eran los trucos. Toca cada uno para ver cómo funcionaba.</p>'+v.map(x=>plega(x.n,x.f?'f':x.s?'s':'r',x.f?(x.h?'Puede que te la colara':'Te la coló'):x.s?'Sin respuesta':'Resististe','<p class="you">'+x.you+'</p><p><b>El truco:</b> '+x.t+'</p><p>'+x.r+'</p><p class="small">'+x.x+'</p>'+(x.l?'<p><a href="'+x.l+'" class="enl" target="_blank" rel="noopener">Leer la ficha</a> (se abre aparte)</p>':''))).join('')+
+ plega('El truco del marcador','m','Siempre','<p class="you">Acabas con '+S.pts+' puntos.</p><p><b>El truco:</b> Los puntos y los «¡Bien visto!» salían al azar, acertaras o no. Te halagaban para que te vinieras arriba y no sospecharas de las preguntas.</p><p>¿Quién más te dice lo bien que lo haces justo antes de pedirte algo?</p>')+
+ plega('El truco de los cubiletes','m','Siempre','<p class="you">En la última ronda levantaste '+SITIO[S.cu[2]?S.cu[2].p:0]+'.</p><p><b>El truco:</b> Daba igual cuál levantaras. La bola no estaba en ninguno: la urraca la tenía escondida bajo el ala y la sacó donde no habías mirado. Las dos primeras rondas iban de verdad, y eran más fáciles para que te confiaras.'+(S.cu[0]&&S.cu[1]&&S.cu[0].ok&&S.cu[1].ok?' Las acertaste: justo lo que quería.':'')+'</p><p class="small">En la calle, el trile no es un juego, es un timo: el trilero puede esconder la bola sin que lo veas, y quienes ves ganar suelen estar compinchados con él.</p>')+
  '<div class="card"><h2>Comparte tu resultado</h2><p>Sin spoilers, para que otros caigan en las mismas trampas:</p><div class="share">'+esc(shareText())+'</div><div class="row"><button class="go" id="copy">Copiar resultado</button><button class="ghost" id="again" style="color:var(--ink)">Jugar otra vez</button></div></div></div>';
 }
 

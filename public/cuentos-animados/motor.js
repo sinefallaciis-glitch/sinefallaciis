@@ -4,6 +4,7 @@
 //   defs, fondo           SVG del decorado (lienzo de 400 × 440; en pantallas anchas se ve también lo que haya a los lados)
 //   act, dib              personajes, del fondo al frente, y su dibujo con los pies en (0,0)
 //   col, nom, tono        color del nombre, nombre y tono de voz de cada personaje; vuelan: los que no corren
+//   halos                 {personaje:[altura del centro, radio]} del aro que invita a tocar, si no vale el de siempre
 //   mel, baj              melodía y bajo (frecuencias; 0 = silencio); sonidos: {nombre:(nota,t)=>…}
 //   portada()             coloca la escena del principio (y deja a cero lo que el cuento recuerde)
 //   pasos                 el guion. Cada paso: q (quién habla), t (texto o función), e() (qué cambia en la escena) y, si hace falta,
@@ -39,7 +40,7 @@ function globo(quien,html,k=1,suave){const g=$('#glo');if(!quien){g.style.opacit
  const p=pos[quien],tx=p.x,ty=p.y-100*p.s,n=[];for(let i=1;i<=3;i++){const f=i/4.1,x=200+(tx-200)*(.25+f*.75),y=196+(ty-196)*f;n.push(`<ellipse cx="${x}" cy="${y}" rx="${15-i*3}" ry="${11-i*2}" stroke="#f0d9a8" stroke-width="3"/>`)}
  $('#colas').innerHTML=n.join('');$('#idea').innerHTML=html;g.style.opacity=1;g.style.transform=`scale(${k})`;if(!suave){g.style.transition='none';g.style.transform='scale(.3)';void g.getBoundingClientRect();g.style.transition='';g.style.transform=`scale(${k})`}}
 const hilo=(a,b)=>{const p=pos[a],q=pos[b],x1=p.x,y1=p.y-38*p.s,x2=q.x,y2=q.y-38*q.s;$('#hilos').innerHTML+=`<path class="hilo" d="M${x1} ${y1}Q${(x1+x2)/2} ${Math.min(y1,y2)-46} ${x2} ${y2}" fill="none" stroke="#e8553f" stroke-width="6" stroke-linecap="round"/>`};
-const halo=a=>{$('#fx').innerHTML='';if(!a)return;let x,y,r;{const p=pos[a];[x,y,r]=[p.x,p.y-46*p.s,60*p.s]}$('#fx').innerHTML=`<circle class="halo" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="7" pointer-events="none"/>`};
+const halo=a=>{$('#fx').innerHTML='';if(!a)return;let x,y,r;{const p=pos[a],[h,k]=cfg.halos?.[a]||[46,60];[x,y,r]=[p.x,p.y-h*p.s,k*p.s]}$('#fx').innerHTML=`<circle class="halo" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="7" pointer-events="none"/>`};
 const confeti=()=>{const c=['#e8553f','#ffd34f','#2b8c9b','#8a4bb0','#fff'];let h='';for(let i=0;i<34;i++)h+=`<rect class="conf" x="${-120+i*19}" y="-20" width="8" height="12" rx="2" fill="${c[i%5]}" style="animation-delay:-${(i*.37)%2.8}s;transform-origin:${-116+i*19}px -14px"/>`;$('#delante').innerHTML=h};
 
 

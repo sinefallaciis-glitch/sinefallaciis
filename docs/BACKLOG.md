@@ -43,10 +43,14 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Darse a conocer** (O2-KR3): 5 cargas reales en 30 días y 0 en 7. Plan sencillo propuesto el 24-12 en `docs/DIFUSION.md` (docentes conocidos, X
   y grupos de docentes, en enero). Depende de Miguel. 🔒 Search Console.
 - «¿Cambias de idea?» (casos para votar en clase): **descartado por Miguel el 24-12**. No volver a proponerlo.
+- **«Ya que estamos…»: que el jugador haga su propio corto** (25-12, del probador): mover el dinosaurio, elegir gesto y paraguas, hacer la foto y ver crecer *su* película. Así le
+  dolerá de verdad dejarla, y sentirá el coste hundido en vez de leerlo. Hoy es sobre todo leer y pulsar. Es la mejora a fondo que más ganaría.
+- **Pequeños pendientes de los juegos** (25-12): El Trilero, pedir al menos tres tríos antes de «Ya lo tengo»; Galletas, en móvil con tres pistas las tarjetas quedan fuera de pantalla, y las
+  huellas «sin botas» y «sin manoplas» se parecen mucho.
 - **Pulir los juegos que ya hay antes de hacer otro** (Miguel, 24-12): jugar cada uno entero, en móvil y ordenador, y anotar qué aburre, qué no
   se entiende y qué queda feo. Mejorar uno a fondo cada vez. También cuenta que la web sea bonita:
-  portada hecha el 24-12 (`EscenaPortada.astro`, `DibujoPublico.astro`); siguiente, un dibujo por ficha en los listados o en la cabecera de los cuentos. De los
-  juegos, falta jugar enteros los otros cuatro. La urraca se confunde con un pingüino: si se retoca, hacerlo también en El Trilero.
+  portada hecha el 24-12 (`EscenaPortada.astro`, `DibujoPublico.astro`); siguiente, un dibujo por ficha en los listados o en la cabecera de los cuentos. Los
+  juegos, jugados enteros el 25-12 (salvo «El faro»). La urraca se confunde con un pingüino: si se retoca, hacerlo también en El Trilero.
 - **Ficha sobre la tasa base** (falsas alarmas: un detector que acierta 9 de cada 10 y aun así casi todo lo que marca es falsa alarma). Ninguna
   ficha lo explica.
 - **Ficha o apartado sobre la regresión a la media** (la bronca que «funciona» tras un mal partido): «Causa falsa» no la nombra.
@@ -55,7 +59,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
 - Más falacias habituales (hay 26; «Conclusión irrelevante» hecha el 15-12): afirmar el consecuente si se quiere aparte, pista falsa (*red herring*) aparte de la conclusión irrelevante. /falacias/ cabe en 10 pantallas con ~4 más. **La chuleta de falacias impresa ya tiene 26, su máximo en 1 hoja**: antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.
 - **Cuentos animados** (Miguel, 24-12: los cuentos solo de texto no interesan ni a peques ni a padres; formato aprobado ese mismo día). Hechos: «La morsa que nunca
-  vino» y «El gallo Ramón». Siguientes, de uno en uno: «Los dos tarros de la rana Rita» (contar nueces tocándolas), «La encuesta del brócoli» (piedras en las cestas) y «El
+  vino», «El gallo Ramón» y «Los dos tarros de la rana Rita» (25-12). Siguientes, de uno en uno: «La encuesta del brócoli» (piedras en las cestas) y «El
   canguro Simón». Motor común en `public/cuentos-animados/motor.js` (al principio explica cómo se escribe un guion). Con 4 o más, /cuentos/ y /para/peques/ necesitarán
   tarjetas más pequeñas. Escuchar la voz en un móvil de verdad; valorar grabar voces propias. No escribir cuentos nuevos solo de texto.
 - **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
