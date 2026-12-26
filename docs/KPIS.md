@@ -118,7 +118,7 @@ de cuentos, 8.
 | Imágenes sin texto alternativo | 0 |
 | Páginas sin meta descripción | 0 |
 | Fichas sin imagen para compartir (`public/og/<sección>/<ficha>.png`; se arregla con `npm run og`) | 0 |
-| Falacias y sesgos sin dibujo (`src/data/dibujos.ts`) | 0 |
+| Falacias, sesgos, historias y libros sin dibujo (`src/data/dibujos.ts`) | 0 |
 | Lighthouse: rendimiento, accesibilidad, buenas prácticas, SEO | ≥95 en todas |
 
 ## 4. Audiencia

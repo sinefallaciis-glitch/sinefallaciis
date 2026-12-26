@@ -1,0 +1,131 @@
+---
+// Experimento de la ficha «Sesgo del superviviente»: 100 canales, 10 invitados al pódcast y la pregunta que falta.
+// Da vida al <div data-podcast> escrito en la ficha. Sin JavaScript queda vacío y la ficha se entiende igual
+// («Lo que el pódcast no cuenta»). Los 10 invitados son siempre los mismos (8 madrugan y 2 no); lo que cambia es cuántos
+// de los otros 90 madrugaban: con 72, madrugar no se nota (8 de 80 y 2 de 20); con 18, sí (8 de 26 y 2 de 74).
+---
+<style is:global>
+  .podcast:empty { display: none; }
+  .podcast { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
+  .podcast p { margin: 0.6rem 0; }
+  .podcast ul { margin: 0.6rem 0; padding-left: 1.2rem; }
+  .podcast [hidden] { display: none !important; }
+  .podcast [data-mensaje] { outline: none; }
+  .podcast .gente { display: grid; gap: 4px; margin: 0.4rem 0; }
+  .podcast .invitados { border: 2px solid var(--acento); border-radius: 10px; padding: 0.5rem 0.7rem; background: var(--papel); }
+  .podcast .invitados .gente { grid-template-columns: repeat(10, 1fr); max-width: 22rem; }
+  .podcast .otros { padding: 0 0.7rem; }
+  .podcast .otros .gente { grid-template-columns: repeat(18, 1fr); }
+  /* Madruga: círculo amarillo. No madruga: cuadrado oscuro (se distinguen también sin ver los colores). */
+  .podcast .p { aspect-ratio: 1; border-radius: 50%; background: #f5bd3d; border: 1px solid #8a6410; }
+  .podcast .p.no { border-radius: 15%; background: #2b3558; border-color: #2b3558; }
+  .podcast .leyenda { font-size: 0.9rem; }
+  .podcast .leyenda .p { display: inline-block; width: 0.8rem; vertical-align: -0.1rem; margin-right: 0.2rem; }
+  .podcast .opciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
+  .podcast .opciones button { font: inherit; font-weight: 600; min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid #8f8576; border-radius: 8px; background: #fffdf9; color: var(--tinta); cursor: pointer; }
+  .podcast .opciones button[aria-pressed='true'] { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .podcast .opciones button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .podcast .otros .p { animation: podcast-sale 0.3s backwards; animation-delay: calc(var(--n) * 8ms); }
+    @keyframes podcast-sale { from { opacity: 0; transform: scale(0.3); } }
+  }
+  @media print { .podcast { display: none; } }
+</style>
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-podcast]');
+  if (caja) {
+    const gente = (si: number, no: number) =>
+      Array.from({ length: si + no }, (_, i) => `<span class="p${i < si ? '' : ' no'}" style="--n:${i}"></span>`).join('');
+    caja.innerHTML = `
+      <div class="invitados">
+        <p><strong>En el pódcast (10):</strong> 8 madrugan y 2 no.</p>
+        <div class="gente" aria-hidden="true">${gente(8, 2)}</div>
+      </div>
+      <div class="otros" data-otros hidden>
+        <p data-otros-texto></p>
+        <div class="gente" aria-hidden="true"></div>
+      </div>
+      <p class="leyenda"><span class="p"></span>madruga · <span class="p no"></span>no madruga</p>
+      <div data-pregunta>
+        <p id="podcast-pregunta"><strong>¿Madrugar ayuda a triunfar con los vídeos?</strong></p>
+        <div class="opciones" role="group" aria-labelledby="podcast-pregunta">
+          <button type="button" data-r="si">Parece que sí</button>
+          <button type="button" data-r="no">Seguro que no</button>
+          <button type="button" data-r="falta">Me falta un dato</button>
+        </div>
+      </div>
+      <div data-mundos hidden>
+        <p id="podcast-mundos"><strong>Imagina dos finales. De los otros 90, madrugaban…</strong></p>
+        <div class="opciones" role="group" aria-labelledby="podcast-mundos">
+          <button type="button" data-n="72">72</button>
+          <button type="button" data-n="18">Solo 18</button>
+        </div>
+      </div>
+      <div data-mensaje role="status" tabindex="-1"></div>
+      <div class="opciones" data-paso hidden><button type="button"></button></div>`;
+    const q = <T extends HTMLElement = HTMLElement>(s: string) => caja.querySelector<T>(s)!;
+    const mensaje = q('[data-mensaje]');
+    const boton = q<HTMLButtonElement>('[data-paso] button');
+    const cuentas: Record<number, string> = {
+      72: `<ul><li>De los 80 que madrugaban (8 + 72), triunfaron 8: <strong>1 de cada 10</strong>.</li>
+        <li>De los 20 que no madrugaban (2 + 18), triunfaron 2: <strong>1 de cada 10</strong>.</li></ul>`,
+      18: `<ul><li>De los 26 que madrugaban (8 + 18), triunfaron 8: <strong>casi 1 de cada 3</strong>.</li>
+        <li>De los 74 que no madrugaban (2 + 72), triunfaron 2: <strong>1 de cada 37</strong>.</li></ul>`,
+    };
+    const pintarOtros = (n: number) => {
+      q('[data-otros-texto]').innerHTML = `<strong>Los que lo dejaron (90):</strong> ${n} madrugaban y ${90 - n} no.`;
+      q('.otros .gente').innerHTML = gente(n, 90 - n);
+      q('[data-otros]').hidden = false;
+      caja.querySelectorAll<HTMLElement>('[data-n]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.n) === n)));
+    };
+    // La respuesta (y el botón siguiente, si lo hay) no se queda por debajo de la pantalla.
+    const aLaVista = () => (q('[data-paso]').hidden ? mensaje : q('[data-paso]')).scrollIntoView({ block: 'nearest' });
+    const alMensaje = () => {
+      mensaje.focus({ preventScroll: true });
+      if (caja.getBoundingClientRect().top < 0) caja.scrollIntoView();
+      aLaVista();
+    };
+    const falta = 'Hasta ahora solo has oído a los que triunfaron. ¿Y los otros 90? ¿También madrugaban?';
+    const respuestas: Record<string, string> = {
+      si: `Lo parece: 8 de 10 son muchos. Pero cuidado. ${falta}`,
+      no: `Puede que tengas razón, pero ¿cómo lo sabes? ${falta}`,
+      falta: `¡Eso es! ${falta}`,
+    };
+    const probados = new Set<number>();
+    const mundos = () => {
+      q('[data-paso]').hidden = true;
+      q('[data-mundos]').hidden = false;
+      mensaje.innerHTML = '<p>Prueba los dos números y mira qué cambia. Fíjate también en qué <strong>no</strong> cambia.</p>';
+      alMensaje();
+    };
+    const preguntar = () => {
+      pintarOtros(72);
+      mensaje.innerHTML = `<p>De los que lo dejaron, 8 de cada 10 también madrugaban: igual que entre los invitados.</p>${cuentas[72]}<p>Aquí, madrugar no se nota en el resultado.</p>`;
+      boton.textContent = '¿Y si hubieran contestado otra cosa?';
+      boton.onclick = mundos;
+      alMensaje();
+    };
+    caja.querySelectorAll<HTMLElement>('[data-r]').forEach((b) =>
+      b.addEventListener('click', () => {
+        q('[data-pregunta]').hidden = true;
+        mensaje.innerHTML = `<p>${respuestas[b.dataset.r!]}</p>`;
+        boton.textContent = 'Preguntar a los otros 90';
+        boton.onclick = preguntar;
+        q('[data-paso]').hidden = false;
+        alMensaje();
+      }));
+    caja.querySelectorAll<HTMLElement>('[data-n]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const n = Number(b.dataset.n);
+        pintarOtros(n);
+        probados.add(n);
+        mensaje.innerHTML = cuentas[n] + (n === 18
+          ? '<p>Ahora sí hay diferencia. Quizá madrugar ayude, o quizá haya otra causa: habría que investigarlo.</p>'
+          : '<p>Aquí no hay diferencia: madrugar no se nota en el resultado.</p>')
+          + (probados.size === 2
+            ? '<p><strong>El pódcast es idéntico en los dos finales.</strong> Oyendo solo a los 10 invitados, no puedes saber en cuál de los dos estás.</p>'
+            : '<p>Ahora prueba el otro número. ¿Qué cambia en el pódcast?</p>');
+        aLaVista();
+      }));
+  }
+</script>

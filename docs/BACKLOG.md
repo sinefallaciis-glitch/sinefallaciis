@@ -51,10 +51,10 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - No usar «lookbehind» (`(?<=`, `(?<!`) en el código que llega al navegador: los iPhone y iPad con iOS anterior a 16.4 no arrancan la página.
 - **Pulir los juegos que ya hay antes de hacer otro** (Miguel, 24-12): jugar cada uno entero, en móvil y ordenador, y anotar qué aburre, qué no
   se entiende y qué queda feo. Mejorar uno a fondo cada vez. También cuenta que la web sea bonita:
-  portada hecha el 24-12 (`EscenaPortada.astro`, `DibujoPublico.astro`); un dibujo por falacia y sesgo, hecho el 26-12 (`src/data/dibujos.ts`; si gustan: usarlos en las barajas, en /practica/ y en las imágenes para compartir). Siguiente, dibujos para los cuentos sin animar, historias y libros. Los
+  portada hecha el 24-12 (`EscenaPortada.astro`, `DibujoPublico.astro`); un dibujo por falacia y sesgo, hecho el 26-12 (`src/data/dibujos.ts`; si gustan: usarlos en las barajas, en /practica/ y en las imágenes para compartir). Historias y libros, hechos el 26-12 (4.ª revisión). Siguiente, dibujos para los cuentos sin animar. Los
   juegos, jugados enteros el 25-12 (salvo «El faro»). La urraca, redibujada el 25-12 (portada y El Trilero: si se retoca, en los dos sitios).
 - **«Olvido de la tasa base»** hecha el 26-12 (15 de 16 pantallas; experimento en `src/components/Detector.astro`). Si gusta: el mismo tipo de experimento para tocar en otras fichas que se entienden mejor viéndolo
-  (falacia del jugador, sesgo del superviviente, regresión a la media), una versión para 9-12 con el arco de la biblioteca, y valorarla en la ruta de adolescentes de «Empieza aquí» y en `data/ideas-clave.json`.
+  («Sesgo del superviviente», hecho el 26-12 en `src/components/Podcast.astro`, 15,1 de 16 pantallas: no alargarla; siguiente, la falacia del jugador, recortando antes porque está en 15,7, y la regresión a la media), una versión para 9-12 con el arco de la biblioteca, y valorarla en la ruta de adolescentes de «Empieza aquí» y en `data/ideas-clave.json`.
 - **Ficha o apartado sobre la regresión a la media** (la bronca que «funciona» tras un mal partido): «Causa falsa» no la nombra.
 - «El bombo sin memoria» (juego sobre el azar y la lotería): **descartado por Miguel el 24-12**. No le gusta el tema para adolescentes y llegaba tarde (la
   lotería de Navidad ya había pasado). No volver a proponer nada de lotería. Las piezas ligadas a una fecha, proponerlas con semanas de antelación.
