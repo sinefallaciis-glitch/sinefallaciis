@@ -84,6 +84,16 @@ main:focus { outline: none; }
 .tarjeta h2, .tarjeta h3 { margin: 0 0 0.4rem; font-size: 1.2rem; }
 .tarjeta p { margin: 0; color: var(--tinta-suave); font-size: 1rem; line-height: 1.5; }
 .tarjeta .meta { margin-top: 0.75rem; }
+/* Viñeta de cada falacia y sesgo (DibujoFicha.astro): junto al título en los listados; en la ficha, en la esquina de
+   arriba a la derecha, a la altura de «← Falacias», para que no alargue la página en el móvil. */
+.dibujo-ficha { display: block; flex: none; width: 4rem; height: 4rem; border-radius: 0.8rem; font-family: var(--sans); }
+.tarjeta-cabeza { display: flex; align-items: center; gap: 0.9rem; }
+.tarjeta-cabeza:has(.dibujo-ficha) { margin-bottom: 0.6rem; }
+.tarjeta-cabeza:has(.dibujo-ficha) h2 { margin: 0; }
+.ficha { position: relative; }
+.ficha > .dibujo-ficha { position: absolute; top: 0; right: 0; }
+@media (min-width: 40.01rem) { .ficha > .dibujo-ficha { width: 7rem; height: 7rem; } .ficha > .dibujo-ficha ~ h1 { padding-right: 8rem; } }
+@media print { .ficha > .dibujo-ficha { width: 4rem; height: 4rem; } }
 /* En el móvil, las etiquetas de las tarjetas de los listados no se enseñan (no son enlaces y alargaban
    mucho las listas: /falacias/ rozaba el máximo de 10 pantallas). Siguen en cada ficha. Solo en los listados de sección. */
 @media (max-width: 40rem) {

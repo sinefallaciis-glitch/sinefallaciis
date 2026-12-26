@@ -1,0 +1,8 @@
+---
+// Viñeta de una falacia o un sesgo (dibujos en src/data/dibujos.ts). Decorativa: no la leen los lectores de pantalla.
+// El tamaño y el sitio, en global.css (.dibujo-ficha).
+import { dibujoDe } from '../data/dibujos';
+interface Props { seccion: string; ficha: string }
+const d = dibujoDe(Astro.props.seccion, Astro.props.ficha);
+---
+{d && <svg class="dibujo-ficha" viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill={d[0]} /><Fragment set:html={d[1]} /></svg>}
