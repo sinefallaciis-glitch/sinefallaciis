@@ -107,7 +107,7 @@ function portada(){i=-1;peli=false;turno++;clearTimeout(reloj);calla();habla();h
 const pulsa=(id,v)=>$(id).setAttribute('aria-pressed',v);
 let tocadaVoz=false;
 function monta(c){cfg=c;$('#esc').setAttribute('aria-label',c.descripcion);
- $('#esc').innerHTML=c.defs+c.fondo+`<g id="hilos"></g><g id="cosas"></g>`+c.act.map(a=>`<g class="act" id="a-${a}" data-a="${a}" style="opacity:0;pointer-events:none">${c.dib[a]()}</g>`).join('')+`<g id="delante"></g><g id="glo" style="opacity:0"><g id="colas" fill="#fffdf6"></g><path id="nub" d="M86 196Q42 190 56 150Q30 112 78 94Q92 48 144 62Q176 28 218 54Q266 32 292 72Q346 76 338 120Q368 158 322 180Q300 210 262 196Q226 218 192 200Q138 220 86 196z" fill="#fffdf6" stroke="#f0d9a8" stroke-width="4"/><g id="idea"></g></g><g id="fx"></g>`;
+ $('#esc').innerHTML=c.defs+c.fondo+`<g id="hilos"></g><g id="cosas"></g>`+c.act.map(a=>`<g class="act" id="a-${a}" data-a="${a}" style="opacity:0;pointer-events:none">${c.dib[a]()}</g>`).join('')+`<g id="delante"></g><g id="glo" style="opacity:0;pointer-events:none"><g id="colas" fill="#fffdf6"></g><path id="nub" d="M86 196Q42 190 56 150Q30 112 78 94Q92 48 144 62Q176 28 218 54Q266 32 292 72Q346 76 338 120Q368 158 322 180Q300 210 262 196Q226 218 192 200Q138 220 86 196z" fill="#fffdf6" stroke="#f0d9a8" stroke-width="4"/><g id="idea"></g></g><g id="fx"></g>`;
  document.addEventListener('click',e=>{const b=e.target.closest('button,[data-a]');if(!b||(pronto()&&!b.closest('#barra')))return;
   if(b.dataset.ini){peli=b.dataset.ini==='peli';if(hayVoz&&!tocadaVoz)voz=true;pulsa('#bVoz',voz);musica();return paso(0)}
   if('otra' in b.dataset)return portada();

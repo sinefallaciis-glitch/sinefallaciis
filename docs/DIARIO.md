@@ -2,6 +2,30 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-26 (sábado) · «El canguro Simón», quinto cuento animado, y un fallo de lógica corregido
+
+**Hecho** (nada nuevo: un cuento que solo era texto pasa a cuento animado)
+- **Cuento animado: «El canguro Simón y los pañuelos de colores»** (/cuentos/el-canguro-simon-y-los-panuelos/), sobre el sesgo de grupo. El niño saca los pañuelos de la caja, pinta el pez
+  de Rocío con sus veinte burbujas (el mismo que luego Simón llama «normalito»), adivina qué dirá Simón, descubre qué ha cambiado comparando un «antes» y un «ahora», y al final pinta
+  su propio dibujo para el mural. También se ve solo, en algo menos de 4 minutos. 70 frases grabadas.
+- **Cambio en la historia, también en el cuento escrito y en la guía.** Antes, en el segundo sorteo Simón pasaba a los verdes y seguía prefiriendo a los amarillos: eso no es favorecer a
+  tu equipo. Ahora Rocío lleva verde las dos veces y quien cambia de equipo es Simón: su pez pasa de «normalito» a «superchulísimo», y el dibujo de Mateo, al revés.
+- Los pañuelos se distinguen también sin ver los colores: lunares el amarillo, rayas el verde.
+- Actividad para casa o clase, redactada más clara (caja y guía).
+- **En los cinco cuentos animados:** una nube invisible se tragaba algunos toques en el dibujo. Arreglado en el motor común.
+- Tarjetas de cuentos animados, preparadas para cinco: en una fila en pantallas anchas; en el móvil, la última ocupa la fila.
+- Lector escéptico, pedagógico y QA (sin haber visto el trabajo): ocho cambios obligatorios, hechos. Entre ellos, los pañuelos que quedaban en la caja no cuadraban con los que
+  se habían sacado, y la pregunta clave dependía solo de la memoria. No hay datos nuevos que verificar.
+- PR #88 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: cómo suenan las voces y la música (un programa ha comprobado que las frases se entienden) y el cuento en un móvil de verdad.
+
+**KPIs antes → después**
+- Cuentos animados 4 → 5 · fichas 77 y juegos 6 (sin cambios) · /cuentos/ 8,2 → 8,6 y /para/peques/ 7,9 → 8,4 de 10 pantallas · enlaces rotos 0 · demasiado largas 0 ✅ ·
+  Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia sin cambios (0 visitas en 7 días).
+
+**Siguiente**: resumen de la semana y revisión de los KPIs (domingo); un dibujo por ficha en los listados.
+
 ## 2026-12-25 (viernes, 5.ª revisión) · Sonidos de verdad en cinco juegos y una urraca que parece urraca
 
 **Hecho** (nada nuevo: mejorar los juegos que ya hay)
