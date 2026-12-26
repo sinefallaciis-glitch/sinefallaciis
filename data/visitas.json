@@ -1,13 +1,13 @@
 {
-  "actualizado": "2026-12-25T05:10:14.122Z",
+  "actualizado": "2026-12-26T04:58:38.980Z",
   "periodo": {
-    "desde": "2026-11-25",
-    "hasta": "2026-12-24"
+    "desde": "2026-11-26",
+    "hasta": "2026-12-25"
   },
-  "visitas7d": 0,
-  "visitas30d": 50,
-  "paginasVistas7d": 0,
-  "paginasVistas30d": 50,
+  "visitas7d": 10,
+  "visitas30d": 60,
+  "paginasVistas7d": 10,
+  "paginasVistas30d": 60,
   "porDia": [
     {
       "date": "2026-11-27",
@@ -33,13 +33,18 @@
       "date": "2026-12-14",
       "paginasVistas": 10,
       "visitas": 10
+    },
+    {
+      "date": "2026-12-25",
+      "paginasVistas": 10,
+      "visitas": 10
     }
   ],
   "paginasMasVistas": [
     {
       "requestPath": "/",
-      "paginasVistas": 20,
-      "visitas": 20
+      "paginasVistas": 30,
+      "visitas": 30
     },
     {
       "requestPath": "/cuentos/la-encuesta-del-brocoli/",
@@ -60,22 +65,22 @@
   "procedencia": [
     {
       "refererHost": "",
-      "paginasVistas": 50,
-      "visitas": 50
+      "paginasVistas": 60,
+      "visitas": 60
     }
   ],
   "paises": [
     {
       "countryName": "US",
-      "paginasVistas": 50,
-      "visitas": 50
+      "paginasVistas": 60,
+      "visitas": 60
     }
   ],
   "dispositivos": [
     {
       "deviceType": "desktop",
-      "paginasVistas": 40,
-      "visitas": 40
+      "paginasVistas": 50,
+      "visitas": 50
     },
     {
       "deviceType": "mobile",
@@ -85,7 +90,7 @@
   ],
   "muestreo": {
     "intervaloMedio": 10,
-    "cargasRegistradas30d": 5
+    "cargasRegistradas30d": 6
   },
   "paginasPorVisita30d": 1
 }
