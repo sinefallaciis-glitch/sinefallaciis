@@ -51,7 +51,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - No usar «lookbehind» (`(?<=`, `(?<!`) en el código que llega al navegador: los iPhone y iPad con iOS anterior a 16.4 no arrancan la página.
 - **Pulir los juegos que ya hay antes de hacer otro** (Miguel, 24-12): jugar cada uno entero, en móvil y ordenador, y anotar qué aburre, qué no
   se entiende y qué queda feo. Mejorar uno a fondo cada vez. También cuenta que la web sea bonita:
-  portada hecha el 24-12 (`EscenaPortada.astro`, `DibujoPublico.astro`); siguiente, un dibujo por ficha en los listados o en la cabecera de los cuentos. Los
+  portada hecha el 24-12 (`EscenaPortada.astro`, `DibujoPublico.astro`); un dibujo por falacia y sesgo, hecho el 26-12 (`src/data/dibujos.ts`; si gustan: usarlos en las barajas, en /practica/ y en las imágenes para compartir). Siguiente, dibujos para los cuentos sin animar, historias y libros. Los
   juegos, jugados enteros el 25-12 (salvo «El faro»). La urraca, redibujada el 25-12 (portada y El Trilero: si se retoca, en los dos sitios).
 - **Ficha sobre la tasa base** (falsas alarmas: un detector que acierta 9 de cada 10 y aun así casi todo lo que marca es falsa alarma). Ninguna
   ficha lo explica.
@@ -59,7 +59,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «El bombo sin memoria» (juego sobre el azar y la lotería): **descartado por Miguel el 24-12**. No le gusta el tema para adolescentes y llegaba tarde (la
   lotería de Navidad ya había pasado). No volver a proponer nada de lotería. Las piezas ligadas a una fecha, proponerlas con semanas de antelación.
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
-- Más falacias habituales (hay 26; «Conclusión irrelevante» hecha el 15-12): afirmar el consecuente si se quiere aparte, pista falsa (*red herring*) aparte de la conclusión irrelevante. /falacias/ cabe en 10 pantallas con ~4 más. **La chuleta de falacias impresa ya tiene 26, su máximo en 1 hoja**: antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.
+- Más falacias habituales (hay 26; «Conclusión irrelevante» hecha el 15-12): afirmar el consecuente si se quiere aparte, pista falsa (*red herring*) aparte de la conclusión irrelevante. /falacias/ está en 9,0 de 10 pantallas con los dibujos (26-12): caben ~3 más; si hace falta sitio, dibujos más pequeños en el móvil. **La chuleta de falacias impresa ya tiene 26, su máximo en 1 hoja**: antes de la 27.ª, al imprimir quitar «También» o aceptar 2 hojas.
 - **Cuentos animados** (Miguel, 24-12: los cuentos solo de texto no interesan ni a peques ni a padres; formato aprobado ese mismo día). Hechos: «La morsa que nunca
   vino», «El gallo Ramón», «Los dos tarros de la rana Rita», «La encuesta del brócoli» (25-12) y «El canguro Simón» (26-12).
   Siguiente, por valorar: «El misterio del bocadillo de la osa Olga». Con seis o más, vigilar el largo de /cuentos/ y /para/peques/. Motor común en `public/cuentos-animados/motor.js` (al principio explica cómo se escribe un guion). Tarjetas

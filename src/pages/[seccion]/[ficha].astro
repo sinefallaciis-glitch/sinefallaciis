@@ -3,6 +3,7 @@
 import { publicacionesTeLaCuelan, urlPublicacion } from '../../data/te-la-cuelan';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import DibujoFicha from '../../components/DibujoFicha.astro';
 import Comentario from '../../components/Comentario.astro';
 import { trampasFaro } from '../../data/faro';
 import Juego from '../../components/Juego.astro';
@@ -125,6 +126,7 @@ const datosEstructurados = [
   <article class="ficha">
     <nav class="migas"><a href={`/${seccion.id}/`}>← {seccion.nombre}</a></nav>
 
+    <DibujoFicha seccion={f.collection} ficha={f.id} />
     <p class="antetitulo">{seccion.singular}</p>
     <h1>{d.titulo}</h1>
     {d.nombreLatin && <p class="meta"><em>{d.nombreLatin}</em></p>}

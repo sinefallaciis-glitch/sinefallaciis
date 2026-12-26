@@ -2,6 +2,24 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-26 (sábado, 2.ª revisión) · Un dibujo para cada falacia y cada sesgo
+
+**Hecho** (ninguna ficha nueva: que las que hay entren por los ojos)
+- **39 viñetas propias**, una por falacia (26) y por sesgo (13), en /falacias/, /sesgos/ y arriba de cada ficha. Cada una cuenta la idea: el anzuelo dentro de la pregunta, la serpiente que se
+  muerde la cola, la tercera puerta que nadie menciona. Están en `src/data/dibujos.ts` (componente `DibujoFicha.astro`).
+- El sesgo del superviviente no lleva el avión con puntos rojos: la propia ficha explica que es una ilustración moderna de un relato simplificado. Lleva la nevera de la abuela.
+- **Lector escéptico, a ciegas** (sin títulos): 34 de 39 reconocidas sin duda. Dos cambios obligatorios, hechos (falsa equivalencia: no se leía el «=»; falacia genética: parecía un *ad hominem*), y nueve
+  sugerencias, también hechas (p. ej. en «Pendiente resbaladiza» solo es real la primera bola; las demás van punteadas). Los dibujos corregidos los he mirado yo, no un segundo revisor.
+- **QA**: sin fallos obligatorios. Ningún solape en las 39 fichas en siete anchos de pantalla, ni al imprimir; el resto de la web, igual que antes.
+- KPI nuevo: «Falacias y sesgos sin dibujo» (0). Añadido a la guía de estilo de CLAUDE.md que una falacia o un sesgo nuevo lleve su dibujo.
+- No hay datos nuevos que verificar. PR #89 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**KPIs antes → después**
+- Fichas de falacias y sesgos con dibujo 0 → 39 de 39 · /falacias/ 7,3 → 9,0 y /sesgos/ 5,2 → 6,1 de 10 pantallas · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots).
+  Audiencia: 10 visitas estimadas en 7 días (una sola carga registrada).
+
+**Siguiente**: resumen de la semana y revisión de los KPIs (domingo); dibujos para cuentos, historias y libros.
+
 ## 2026-12-26 (sábado) · «El canguro Simón», quinto cuento animado, y un fallo de lógica corregido
 
 **Hecho** (nada nuevo: un cuento que solo era texto pasa a cuento animado)

@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import { secciones, getSeccion, publicos, paginasPublico } from '../../data/secciones';
 import type { PublicoId } from '../../data/secciones';
 import { fichasDe, ideasDeCuento } from '../../data/contenido';
+import DibujoFicha from '../../components/DibujoFicha.astro';
 import CuentoDestacado from '../../components/CuentoDestacado.astro';
 import { casosPractica } from '../../data/practica';
 import { casosSesgos, todosCasosSesgos } from '../../data/practica-sesgos';
@@ -108,7 +109,7 @@ const paraTodas = fichas.length > 1 && !filtraAlgo
         {fichas.map((f) => (
           <li data-publicos={(f.data.publico as PublicoId[]).map((p) => paginasPublico[p].slug).join(' ')}>
             <a class="tarjeta" href={`/${seccion.id}/${f.id}/`}>
-              <h2>{f.data.titulo}</h2>
+              <div class="tarjeta-cabeza"><DibujoFicha seccion={seccion.id} ficha={f.id} /><h2>{f.data.titulo}</h2></div>
               <p>{f.data.resumen}</p>
               {(ideas.get(f.id)?.length ?? 0) > 0 && <p class="tarjeta-para">Idea de fondo: {ideas.get(f.id)!.join(' · ')}</p>}
               {!paraTodas && <p class="tarjeta-para">Para: {orden.filter((p) => (f.data.publico as string[]).includes(p)).map((p) => corto[p]).join(' · ')}</p>}
