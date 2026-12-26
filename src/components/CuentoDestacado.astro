@@ -17,7 +17,6 @@ const cuentos = (await fichasDe('cuentos')).filter((c) => (c.data as any).animad
 
 <style>
   .cuentos-animados { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
-  @media (min-width: 44rem) { .cuentos-animados { grid-template-columns: repeat(4, 1fr); } }
   .cuentos-animados a { display: block; background: var(--papel-2); border-radius: 14px; overflow: hidden; color: var(--tinta-suave); text-decoration: none; font-size: 1rem; line-height: 1.45; }
   .cuentos-animados img { display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; object-position: 50% 22%; }
   .cuentos-animados a .dibujo { padding: 0; position: relative; }
@@ -25,4 +24,8 @@ const cuentos = (await fichasDe('cuentos')).filter((c) => (c.data as any).animad
   .cuentos-animados span { display: block; padding: 0.6rem 0.8rem 0.8rem; }
   .cuentos-animados strong { display: block; font-size: 1.1rem; line-height: 1.25; color: var(--acento-oscuro); }
   .cuentos-animados a:hover strong { text-decoration: underline; }
+  /* Con un número impar, el último ocupa la fila entera en el móvil; en pantallas anchas, todos en una fila. */
+  @media (max-width: 43.99rem) { .cuentos-animados li:last-child:nth-child(odd) { grid-column: 1 / -1; } .cuentos-animados li:last-child:nth-child(odd) img { aspect-ratio: 8 / 5; object-position: 50% 40%; } }
+  @media (min-width: 44rem) { .cuentos-animados { grid-template-columns: repeat(auto-fit, minmax(7.25rem, 1fr)); gap: 0.75rem; } }
+  @media (min-width: 44rem) and (max-width: 64rem) { .cuentos-animados strong { font-size: 1rem; } }
 </style>

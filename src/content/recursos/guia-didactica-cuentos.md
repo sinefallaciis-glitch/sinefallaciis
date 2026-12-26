@@ -614,10 +614,10 @@ Es un juego para mirar: nadie gana ni pierde nada, y celebramos lo que sale, no 
 **La idea, para el adulto:** la seño Alba hace equipos sacando pañuelos de una caja sin mirar. Al canguro Simón
 le toca amarillo y a su amiga, la gacela Rocío, verde. Simón decide que «los amarillos somos los mejores» y, al
 mirar los peces del mural, dice «¡chulísimo!» al de Mateo, que es de los amarillos, y «normalito» a los de los
-verdes, también al de Rocío, que tiene veinte burbujas. Para el patio se vuelve a sortear: ahora a Rocío le toca
-amarillo, y Simón dice que el pez de Rocío, el mismo de antes, es «superchulísimo». Al darse cuenta, mira su
-propio pez (ahora él lleva pañuelo verde) y ve que sigue igual. Al final pide mirar los peces sin pañuelos, se
-fija en lo que tiene cada uno y descubre que el «pez» de Mateo, el que le pareció chulísimo, es un pulpo. El cuento no dice que hacer equipos esté mal: muestra que el color del pañuelo no dice nada del dibujo.
+verdes, también al de Rocío, que tiene veinte burbujas. Para el patio se vuelve a sortear: Simón pasa a los verdes, y Rocío
+y Mateo se quedan como estaban. Ahora el dibujo de Mateo le parece «normalito» y el de Rocío, «superchulísimo». Son los mismos
+dibujos: el que ha cambiado de equipo es él. Al final pide mirar los peces sin pañuelos, se fija en lo que tiene cada uno y
+descubre que el «pez» de Mateo es un pulpo. El cuento no dice que hacer equipos esté mal: muestra que el color del pañuelo no dice nada del dibujo.
 
 **Antes de leer:** «Si jugáis por equipos, ¿los de tu equipo dibujan mejor que los del otro? ¿Cómo lo sabrías?».
 
@@ -627,14 +627,13 @@ fija en lo que tiene cada uno y descubre que el «pez» de Mateo, el que le pare
 - Cuando la seño vuelve a sortear: «¿Qué creéis que dirá ahora Simón del pez de Rocío?».
 
 **Después:**
-1. ¿Qué cambió entre el primer paseo y el segundo: el pez de Rocío o su pañuelo?
+1. ¿Qué cambió entre el primer paseo y el segundo: el pez de Rocío, el pañuelo de Rocío o el pañuelo de Simón?
 2. ¿Por qué se quitó Simón el pañuelo para el último paseo?
 3. Sin pañuelos, ¿en qué se fijaba Simón para decir si un pez le gustaba?
 
 **Actividad: los dibujos sin pañuelo.** Haced dos equipos al azar con papelitos de dos colores dentro de una
 bolsa. Cada peque dibuja algo sencillo (un pez, una casa, un monstruo simpático). Colgad los dibujos sin
-nombre ni color, y que cada uno diga una cosa concreta que le guste de los dos dibujos que le diga el adulto (repartidlos para
-que todos reciban algún comentario): «las rayas», «la puerta redonda». Luego preguntad: «¿Sabías de qué equipo era? ¿Te ha hecho
+nombre ni color. El adulto le da a cada peque dos dibujos, de modo que todos los dibujos reciban algún comentario, y cada peque dice una cosa concreta que le guste de cada uno: «las rayas», «la puerta redonda». Luego preguntad: «¿Sabías de qué equipo era? ¿Te ha hecho
 falta saberlo?». Otro día, volved a sortear los colores, poned junto a cada dibujo un papelito del color nuevo de su autor
 y preguntad: «¿Ha cambiado algún dibujo?».
 
