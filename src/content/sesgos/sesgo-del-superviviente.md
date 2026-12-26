@@ -24,6 +24,23 @@ solo pasan los supervivientes. Y con una muestra así, hasta una [conclusión](/
 
 ## Ejemplo
 
+Cien personas abren a la vez su propio canal de vídeos. Cinco años después, **10 viven de él** y las otras 90
+lo han dejado. Un pódcast invita a las 10 y les pregunta su secreto. **Ocho dicen lo mismo: «Me levanto a las
+cinco de la mañana».** Las otras dos no madrugan. (Es un caso inventado, pero seguro que te suena.)
+
+<div class="podcast" data-podcast></div>
+
+<details>
+<summary>Lo que el pódcast no cuenta</summary>
+
+- De las 90 personas que lo dejaron, **72 también madrugaban**. Son 8 de cada 10, igual que entre quienes fueron al pódcast.
+- De las **80** que madrugaban (8 + 72), triunfaron 8. De las **20** que no (2 + 18), triunfaron 2. En los dos grupos, 1 de cada 10.
+
+Madrugar no se notó en el resultado. Pero para verlo había que preguntar a quienes **no** salen en el pódcast.
+</details>
+
+En la vida real, este error aparece a menudo:
+
 > «Lo dejó todo, se fue a vivir a una furgoneta y ahora vive de sus vídeos. Si de verdad quieres algo,
 > tienes que lanzarte.»
 
@@ -41,16 +58,13 @@ justamente, las que salieron buenas. Comparamos los mejores de antes con todos l
 > «En esta calle los bares de toda la vida aguantan. Abrir un bar es un negocio seguro.»
 
 Los que vemos son los que han resistido. Los locales que cerraron al poco de abrir ya tienen otro cartel, y
-nadie se acuerda de ellos al pasear.
+casi nadie se acuerda de ellos al pasear.
 
 > «En esta app de inversión salen cada día usuarios que han multiplicado su dinero. Seguro que funciona.»
 
 Una aplicación de inversión o de apuestas que solo muestra a los ganadores te está enseñando un escaparate,
 no los resultados. Lo que necesitarías saber es **qué les pasó a todos los usuarios**, incluidos los que
 perdieron. Si eso no aparece por ningún sitio, desconfía: probablemente es la parte que no conviene enseñar.
-
-Lo mismo ocurre con los consejos de famosos («yo me levantaba a las cinco y mira dónde estoy»): quizá les
-ayudó, pero también hay mucha gente que madruga y no se hace famosa. Esos no salen en el podcast.
 
 ## Por qué ocurre
 

@@ -2,6 +2,26 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-26 (sábado, 4.ª revisión) · El pódcast de los que triunfan: un experimento para tocar, y dibujos en historias y libros
+
+**Hecho** (ninguna ficha nueva: mejorar las que hay)
+- **«Sesgo del superviviente» empieza con un experimento** (/sesgos/sesgo-del-superviviente/; `src/components/Podcast.astro`). Un pódcast inventado entrevista a las 10 personas que viven de su canal: 8 madrugan.
+  ¿Madrugar ayuda? Se pregunta a las otras 90 y luego se prueban dos finales: en uno madrugar no se nota y en el otro sí, y el pódcast es idéntico en los dos. Sin JavaScript queda la cuenta escrita.
+  Sustituye al párrafo de los consejos de famosos, que decía lo mismo.
+- **Diez viñetas propias**: las 6 historias y los 4 libros (nunca la portada del libro). El KPI «sin dibujo» cuenta ahora también historias y libros, y la guía de estilo lo pide para las nuevas.
+- **Arreglo**: la ficha de Piltdown se salía por la derecha en el móvil por una dirección web larga en las fuentes (ya pasaba antes). Corregido para todas las fichas.
+- **Rigor y pedagógica** (sin haber visto la redacción): las cuentas, rehechas y correctas; tres cambios obligatorios de texto, hechos. No hay datos reales nuevos que verificar.
+- **Lector escéptico**: 9 de 10 dibujos reconocidos a ciegas. Uno obligatorio: en el de Franklin, el chico tocaba el árbol «magnetizado», al revés que en la historia. Redibujado.
+- **QA**: dos obligatorios, hechos (Piltdown y que la respuesta del experimento podía quedar por debajo de la pantalla).
+- Los retoques finales y los tres dibujos rehechos (Franklin, Piltdown y «El arte de pensar») los he mirado yo, no un segundo revisor.
+- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**KPIs antes → después**
+- Historias y libros con dibujo 0 → 10 de 10 · fichas 78 (sin cambios) · la ficha, 14,2 → 15,1 de 16 pantallas; /historias/ 2,8 → 3,1 y /libros/ 2,5 → 2,7 de 10 · enlaces rotos 0 · demasiado largas 0 ✅ ·
+  Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 10 visitas estimadas en 7 días (una sola carga registrada).
+
+**Siguiente**: resumen de la semana y revisión de los KPIs (domingo).
+
 ## 2026-12-26 (sábado, 3.ª revisión) · «Olvido de la tasa base»: por qué una buena alarma puede acusar a inocentes
 
 **Hecho**

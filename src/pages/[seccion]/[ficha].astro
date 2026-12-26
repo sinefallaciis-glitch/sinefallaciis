@@ -9,6 +9,7 @@ import { trampasFaro } from '../../data/faro';
 import Juego from '../../components/Juego.astro';
 import Candado from '../../components/Candado.astro';
 import Detector from '../../components/Detector.astro';
+import Podcast from '../../components/Podcast.astro';
 import { secciones, getSeccion, publicos, urlPublico } from '../../data/secciones';
 import { fichasDe, formatoFecha, relacionadas, ideasDeCuento, cuentosSobre } from '../../data/contenido';
 import { palabrasDeFichas } from '../../data/glosario';
@@ -180,6 +181,7 @@ const datosEstructurados = [
     <Content />
     {(f.body ?? '').includes('data-candado=') && <Candado />}
     {(f.body ?? '').includes('data-detector') && <Detector />}
+    {(f.body ?? '').includes('data-podcast') && <Podcast />}
 
     {cuentosPeques.length > 0 && (
       <aside class="para-peques no-imprimir" aria-labelledby="para-peques">
