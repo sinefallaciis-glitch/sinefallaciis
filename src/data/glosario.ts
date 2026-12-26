@@ -169,6 +169,13 @@ export const terminos: Termino[] = [
     mas: ['falacias/apelacion-a-la-mayoria', 'recursos/detectives-de-falacias'],
   },
   {
+    id: 'falsa-alarma',
+    termino: 'Falsa alarma',
+    definicion: 'Un aviso que salta cuando no pasa nada. En medicina y en estadística también se llama «falso positivo». Lo contrario, que pase algo y no salte el aviso, es un «falso negativo».',
+    ejemplo: 'El correo de tu abuela acaba en la carpeta de correo basura. El filtro lo ha marcado por error: es una falsa alarma.',
+    mas: ['sesgos/olvido-de-la-tasa-base'],
+  },
+  {
     id: 'fuente',
     termino: 'Fuente',
     definicion: 'El lugar o la persona de donde sale una información. Conviene preguntarse quién lo dice, cómo lo sabe y si tiene algún interés.',
@@ -304,6 +311,7 @@ export const terminos: Termino[] = [
 
 // Formas concretas para los términos ambiguos o compuestos (ver la explicación de arriba).
 const formasEspeciales: Record<string, string[]> = {
+  'falsa-alarma': ['falsa alarma', 'falsas alarmas', 'falso positivo', 'falsos positivos'],
   causa: ['causas', 'la causa', 'una causa', 'causa falsa'],
   fuente: ['fuentes de información', 'fuente de información', 'fuente fiable', 'fuentes fiables'],
   'hecho-y-opinion': ['hecho y opinión', 'hechos y opiniones'],

@@ -35,4 +35,5 @@ Si te ha salido 10 céntimos, has pensado «rápido», como mucha gente: según 
 **Relacionadas:** el [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/) aparece en el libro ligado al pensamiento rápido: tendemos a buscar de forma automática lo que confirma lo que ya creemos.
 El libro también dedica un capítulo al [efecto anclaje](/sesgos/efecto-anclaje/): la primera cifra que oímos arrastra nuestras estimaciones, aunque sea arbitraria.
 Y explica el [sesgo de disponibilidad](/sesgos/sesgo-de-disponibilidad/): creemos más frecuente lo que nos viene antes a la cabeza.
+También cuenta cómo nos dejamos llevar por una descripción y olvidamos lo frecuente que es cada cosa: el [olvido de la tasa base](/sesgos/olvido-de-la-tasa-base/).
 Si buscas algo más ligero para empezar, [El arte de pensar](/libros/el-arte-de-pensar/), de Rolf Dobelli, resume muchos de estos sesgos en capítulos muy cortos.

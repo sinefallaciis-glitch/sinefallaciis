@@ -88,7 +88,7 @@ razón, se suma el [sesgo de confirmación](/sesgos/sesgo-de-confirmacion/).
   [efecto de verdad ilusoria](/sesgos/efecto-de-verdad-ilusoria/).
 - **Cuidado con las ventas que usan el miedo.** Un anuncio que te recuerda un robo o una enfermedad justo
   antes de ofrecerte un producto quiere que el riesgo te parezca más cercano. Primero mira la probabilidad;
-  después decide.
+  después decide. (Si te dan una cifra de aciertos, ojo con el [olvido de la tasa base](/sesgos/olvido-de-la-tasa-base/).)
 - **Al repartir méritos o culpas, pregunta a los demás.** Tu memoria guarda mejor tu parte.
 
 <div class="caja">

@@ -1,0 +1,96 @@
+---
+// Experimento de la ficha «Olvido de la tasa base»: 100 trabajos y un detector que acierta 9 de cada 10.
+// Da vida al <div data-detector> escrito en la ficha. Sin JavaScript queda vacío y la ficha se entiende igual
+// («La cuenta, paso a paso»). Todas las opciones dan números enteros: con n trabajos de IA se marcan 0,9·n y 0,1·(100−n).
+---
+<style is:global>
+  .detector:empty { display: none; }
+  .detector { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
+  .detector p { margin: 0.6rem 0; }
+  .detector [data-respuesta] { min-height: 4.4em; outline: none; } /* para que los botones no se muevan al cambiar el texto */
+  .detector [hidden] { display: none !important; }
+  .detector .hojas { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; margin: 0.4rem 0 0.8rem; }
+  .detector .hoja { aspect-ratio: 3 / 4; border-radius: 2px; background: #fffdf9; border: 1px solid #8f8576; }
+  .detector .marcados .hojas { grid-template-columns: repeat(10, 1fr); max-width: 24rem; }
+  .detector .marcados { border: 2px solid var(--acento); border-radius: 10px; padding: 0.5rem 0.7rem; margin: 0.8rem 0; background: var(--papel); }
+  .detector .marcados .hoja { display: grid; place-items: center; font-size: clamp(0.6rem, 2.6vw, 0.8rem); font-weight: 700; }
+  .detector .hoja.ia { background: #2b3558; border-color: #2b3558; color: #fff; }
+  .detector .opciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .detector .opciones button { font: inherit; font-weight: 600; min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid #8f8576; border-radius: 8px; background: #fffdf9; color: var(--tinta); cursor: pointer; }
+  .detector .opciones button[aria-pressed='true'] { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .detector .opciones button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .detector .leyenda { font-size: 0.9rem; }
+  .detector .leyenda .hoja { display: inline-block; width: 0.8rem; vertical-align: -0.15rem; margin-right: 0.2rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .detector .marcados .hoja { animation: detector-cae 0.35s backwards; animation-delay: calc(var(--n) * 25ms); }
+    @keyframes detector-cae { from { opacity: 0; transform: translateY(-0.8rem); } }
+  }
+  @media print { .detector { display: none; } }
+</style>
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-detector]');
+  if (caja) {
+    const hojas = (ia: number, mano: number, texto = false) =>
+      Array.from({ length: ia + mano }, (_, i) =>
+        `<span class="hoja${i < ia ? ' ia' : ''}" style="--n:${i}">${texto && i < ia ? 'IA' : ''}</span>`).join('');
+    caja.innerHTML = `
+      <div data-antes>
+        <div class="hojas" aria-hidden="true">${hojas(0, 100)}</div>
+        <p id="detector-pregunta"><strong>¿Cuál es la probabilidad de que Alba haya usado IA?</strong> Elige lo que te salga, sin hacer cuentas.</p>
+        <div class="opciones" role="group" aria-labelledby="detector-pregunta">
+          <button type="button" data-r="alta">9 de cada 10</button>
+          <button type="button" data-r="media">5 de cada 10</button>
+          <button type="button" data-r="baja">1 de cada 10</button>
+        </div>
+      </div>
+      <div data-despues hidden>
+        <p data-respuesta role="status" tabindex="-1"></p>
+        <p id="detector-cuantos"><strong>¿Cuántos alumnos usan IA?</strong> Cámbialo y mira qué pasa. El detector es el mismo.</p>
+        <div class="opciones" role="group" aria-labelledby="detector-cuantos">
+          ${[0, 10, 20, 50].map((n) => `<button type="button" data-n="${n}">${n === 0 ? 'Ninguno' : `${n} de 100`}</button>`).join('')}
+        </div>
+        <div class="marcados">
+          <p data-marcados aria-live="polite"></p>
+          <div class="hojas" aria-hidden="true"></div>
+          <p class="leyenda"><span class="hoja ia"></span>hecho con IA · <span class="hoja"></span>hecho sin IA, falsa alarma</p>
+        </div>
+        <p data-resto></p>
+      </div>`;
+    const q = <T extends HTMLElement = HTMLElement>(s: string) => caja.querySelector<T>(s)!;
+    const ideas: Record<number, string> = {
+      0: 'Nadie ha usado IA, y aun así marca 10 trabajos. Todos son falsas alarmas.',
+      10: 'La mitad de los trabajos marcados se hicieron sin IA.',
+      20: 'Ahora acierta con unos 7 de cada 10 trabajos marcados.',
+      50: 'Ahora sí: 9 de cada 10 trabajos marcados son de IA. Pero solo porque la usa la mitad del alumnado.',
+    };
+    const pintar = (n: number) => {
+      const bien = (n * 9) / 10;
+      const mal = (100 - n) / 10;
+      q('[data-marcados]').innerHTML = `<strong>El detector marca ${bien + mal} trabajos:</strong> ${bien} de IA y ${mal} hechos sin IA.`;
+      q('.marcados .hojas').innerHTML = hojas(bien, mal, true);
+      const escapan = n - bien;
+      q('[data-resto]').textContent = `Los otros ${100 - bien - mal} no los marca${escapan ? ` (${escapan === 1 ? 'uno era' : `${escapan} eran`} de IA y se le ${escapan === 1 ? 'escapa' : 'escapan'})` : ''}.`;
+      caja.querySelectorAll<HTMLElement>('[data-n]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.n) === n)));
+    };
+    const respuestas: Record<string, string> = {
+      alta: 'Es una respuesta muy habitual en problemas como este, pero no: son <strong>5 de cada 10</strong>. Mira a quién ha marcado.',
+      media: '¡Eso es! <strong>5 de cada 10</strong>, como lanzar una moneda. Mira a quién ha marcado.',
+      baja: 'Esa era la probabilidad antes de pasar el detector. Ahora es más alta: <strong>5 de cada 10</strong>. Mira a quién ha marcado.',
+    };
+    caja.querySelectorAll<HTMLElement>('[data-r]').forEach((b) =>
+      b.addEventListener('click', () => {
+        q('[data-respuesta]').innerHTML = respuestas[b.dataset.r!];
+        pintar(10);
+        q('[data-antes]').hidden = true;
+        q('[data-despues]').hidden = false;
+        q('[data-respuesta]').focus({ preventScroll: true });
+        if (caja.getBoundingClientRect().top < 0) caja.scrollIntoView();
+      }));
+    caja.querySelectorAll<HTMLElement>('[data-n]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const n = Number(b.dataset.n);
+        pintar(n);
+        q('[data-respuesta]').textContent = ideas[n]; // sustituye a la primera respuesta, que habla solo del caso de 10
+      }));
+  }
+</script>
