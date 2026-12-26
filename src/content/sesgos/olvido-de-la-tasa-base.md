@@ -43,8 +43,8 @@ marcados sí y la otra mitad no.
 El detector falla poco. Entonces, ¿por qué la mitad de los marcados son inocentes? Porque **hay muchos más inocentes que
 tramposos**. Fallar con 1 de cada 10 parece poco. Pero hay 90 inocentes, así que son 9 personas: tantas como los tramposos que pilla.
 
-Lo frecuente que es algo en un grupo, antes de hacer ninguna prueba, se llama **tasa base**. Aquí es de 10
-tramposos por cada 100 alumnos.
+La **tasa base** es lo frecuente que es algo en un grupo, antes de hacer ninguna prueba. Aquí, 10 tramposos de cada
+100 alumnos.
 
 El sesgo consiste en olvidarse de ese número. Pensamos: «El detector acierta 9 de cada 10 veces y ha marcado a Alba; casi seguro
 que ha hecho trampa». Pero son dos cosas distintas:
@@ -52,7 +52,7 @@ que ha hecho trampa». Pero son dos cosas distintas:
 - De los que hacen trampa, el detector marca a 9 de cada 10.
 - De los que marca el detector, han hecho trampa 5 de cada 10.
 
-**Cuanto más raro es lo que buscas, más inocentes habrá entre los señalados.**
+**Cuanto más raro es lo que buscas, mayor es la parte de inocentes entre los señalados.**
 
 ## Más ejemplos
 

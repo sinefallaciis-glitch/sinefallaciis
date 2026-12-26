@@ -53,7 +53,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   se entiende y qué queda feo. Mejorar uno a fondo cada vez. También cuenta que la web sea bonita:
   portada hecha el 24-12 (`EscenaPortada.astro`, `DibujoPublico.astro`); un dibujo por falacia y sesgo, hecho el 26-12 (`src/data/dibujos.ts`; si gustan: usarlos en las barajas, en /practica/ y en las imágenes para compartir). Siguiente, dibujos para los cuentos sin animar, historias y libros. Los
   juegos, jugados enteros el 25-12 (salvo «El faro»). La urraca, redibujada el 25-12 (portada y El Trilero: si se retoca, en los dos sitios).
-- **«Olvido de la tasa base»** hecha el 26-12 (14,4 de 16 pantallas; experimento en `src/components/Detector.astro`). Si gusta: el mismo tipo de experimento para tocar en otras fichas que se entienden mejor viéndolo
+- **«Olvido de la tasa base»** hecha el 26-12 (15 de 16 pantallas; experimento en `src/components/Detector.astro`). Si gusta: el mismo tipo de experimento para tocar en otras fichas que se entienden mejor viéndolo
   (falacia del jugador, sesgo del superviviente, regresión a la media), una versión para 9-12 con el arco de la biblioteca, y valorarla en la ruta de adolescentes de «Empieza aquí» y en `data/ideas-clave.json`.
 - **Ficha o apartado sobre la regresión a la media** (la bronca que «funciona» tras un mal partido): «Causa falsa» no la nombra.
 - «El bombo sin memoria» (juego sobre el azar y la lotería): **descartado por Miguel el 24-12**. No le gusta el tema para adolescentes y llegaba tarde (la

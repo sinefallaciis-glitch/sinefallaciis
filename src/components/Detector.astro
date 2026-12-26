@@ -42,11 +42,11 @@
         <p><strong>Los 100 trabajos:</strong> 10 con IA y 90 sin IA.</p>
         <div class="hojas" aria-hidden="true">${hojas(10, 90)}</div>
         ${leyenda}
-        <p id="detector-pregunta"><strong>El detector va a marcar los sospechosos. ¿Quiénes crees que serán?</strong></p>
+        <p id="detector-pregunta">El detector marca los trabajos que le parecen hechos con IA. <strong>De los trabajos marcados, ¿cuántos crees que serán de tramposos?</strong></p>
         <div class="opciones" role="group" aria-labelledby="detector-pregunta">
-          <button type="button" data-r="alta">Casi todos, tramposos</button>
-          <button type="button" data-r="media">Mitad y mitad</button>
-          <button type="button" data-r="baja">Casi todos, inocentes</button>
+          <button type="button" data-r="alta">Casi todos</button>
+          <button type="button" data-r="media">Más o menos la mitad</button>
+          <button type="button" data-r="baja">Casi ninguno</button>
         </div>
       </div>
       <div data-despues hidden>
@@ -65,7 +65,7 @@
         </div>
         <div data-alba>
           <p>Uno de esos 18 trabajos es el de <strong>Alba</strong>. ¿Ha hecho trampa? No se puede saber: 9 de los 18 sí y los otros 9 no.</p>
-          <div class="opciones"><button type="button" data-seguir>¿Y si hicieran trampa más alumnos?</button></div>
+          <div class="opciones"><button type="button" data-seguir>¿Y si cambia el número de tramposos?</button></div>
         </div>
       </div>`;
     const q = <T extends HTMLElement = HTMLElement>(s: string) => caja.querySelector<T>(s)!;
@@ -90,9 +90,9 @@
       if (caja.getBoundingClientRect().top < 0) caja.scrollIntoView();
     };
     const respuestas: Record<string, string> = {
-      alta: 'Es lo que parece, porque falla poco. Pero son <strong>mitad y mitad</strong>. Mira por qué:',
-      media: '¡Eso es! <strong>Mitad y mitad</strong>. Mira por qué:',
-      baja: 'No tantos, pero hay más de los que parece: son <strong>mitad y mitad</strong>. Mira por qué:',
+      alta: 'Eso parece, porque falla poco. Pero no: solo <strong>la mitad</strong> son de tramposos. La otra mitad son de inocentes. Mira por qué:',
+      media: '¡Eso es! <strong>La mitad</strong> son de tramposos y la otra mitad, de inocentes. Mira por qué:',
+      baja: 'Son más: <strong>la mitad</strong>. La otra mitad son de inocentes. Mira por qué:',
     };
     caja.querySelectorAll<HTMLElement>('[data-r]').forEach((b) =>
       b.addEventListener('click', () => {
