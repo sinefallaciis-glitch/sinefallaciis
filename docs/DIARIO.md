@@ -2,6 +2,32 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-26 (sábado, 5.ª revisión) · El remedio que nunca falla: «Olvido de la regresión a la media», y «El faro», jugado entero
+
+**Hecho**
+- **Ficha nueva: «Olvido de la regresión a la media»** (/sesgos/olvido-de-la-regresion-a-la-media/; adolescentes y adultos). Explica por qué tras un día malísimo casi cualquier remedio parece funcionar. Solo estaba en el
+  glosario. Empieza con un **experimento para tocar** (`src/components/Remedio.astro`): se elige un remedio (bronca, plátano, calcetines rojos o nada) para los 5 peores de un equipo, y casi siempre mejoran, porque el juego no
+  hace caso al remedio. El azar es de verdad: si alguna vez no mejoran (1 de cada 55), el texto lo dice. Sin JavaScript queda la explicación escrita.
+- Con su dibujo, dos casos de práctica (el botón de Rosa y el espejo del aparcamiento) y enlaces desde «Causa falsa», «Falacia del jugador», el libro de Kahneman y el glosario.
+- **«El faro de las trampas», jugado entero por primera vez** (móvil, ordenador y solo teclado). Se termina bien. Arreglado:
+  - Al pasar el lápiz sin frotar se guardaba la pista clave sin enseñar lo que decía.
+  - Dos explicaciones tras un fallo no correspondían a la frase elegida.
+  - Se podían ganar plumas repitiendo la misma pregunta, y borrar un fallo saliendo y volviendo.
+  - «Empezar de nuevo» borraba la partida sin avisar.
+  - También: el botón final quedaba tapado, el corcho en el móvil pequeño iba en una sola columna, el teclado perdía el sitio, el puerto apunta que la sirena tampoco sonó a las 22:00, y Carmela ya no sonríe al hablar del difunto.
+- **Rigor** (sin haber visto la redacción): las tres fuentes, confirmadas; el artículo de 1973 se leyó en su versión previa de 1972. Dos cambios obligatorios, hechos.
+- **Lector escéptico y pedagógica** (un solo revisor para las dos, sin haber visto la redacción): cinco obligatorios, hechos. Entre ellos, la actividad de los dados podía enseñar lo contrario y el megáfono del dibujo estaba al revés.
+- **QA de «El faro»**, en dos rondas: tres obligatorios, hechos. El experimento y los retoques finales los he comprobado yo, no un segundo revisor.
+- PR #92 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: «El faro» en un móvil de verdad y cómo suena.
+
+**KPIs antes → después**
+- Fichas 78 → 79 · sesgos 14 → 15, todos con práctica y dibujo · /sesgos/ 6,5 → 6,8 de 10 pantallas; la ficha, 13,3 de 16 · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots).
+  Audiencia: 10 visitas estimadas en 7 días (una sola carga registrada).
+
+**Siguiente**: resumen de la semana y revisión de los KPIs (domingo).
+
 ## 2026-12-26 (sábado, 4.ª revisión) · El pódcast de los que triunfan: un experimento para tocar, y dibujos en historias y libros
 
 **Hecho** (ninguna ficha nueva: mejorar las que hay)

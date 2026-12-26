@@ -1,0 +1,118 @@
+---
+// Experimento de la ficha «Olvido de la regresión a la media»: 20 jugadores idénticos lanzan 10 tiros a cara o cruz; a los 5 que
+// menos meten se les aplica un remedio (que el juego ignora) y vuelven a lanzar. Casi siempre mejoran.
+// Da vida al <div data-remedio> escrito en la ficha. El azar es de verdad: si alguna vez no mejoran, el texto lo dice.
+// Sin JavaScript queda vacío y la ficha se entiende igual («El truco del juego»).
+---
+<style is:global>
+  .remedio:empty { display: none; }
+  .remedio { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
+  .remedio p { margin: 0.6rem 0; }
+  .remedio [hidden] { display: none !important; }
+  .remedio [data-mensaje] { outline: none; }
+  .remedio .equipo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0.6rem 0; padding: 0; list-style: none; }
+  .remedio .equipo li { margin: 0; padding: 0.3rem 0.1rem; text-align: center; border: 2px solid var(--linea); border-radius: 8px; background: var(--papel); font-variant-numeric: tabular-nums; min-height: 3.4rem; }
+  .remedio .equipo small { display: block; font-size: 0.75rem; color: var(--tinta); }
+  .remedio .equipo b { font-size: 1.05rem; white-space: nowrap; }
+  /* Los 5 con menos: borde grueso y rojo. Los 5 con más: borde azul de puntos (se distinguen también sin ver los colores). */
+  .remedio .equipo .peor { border: 3px solid #a8432a; background: #fbe3da; color: #1f1b16; }
+  .remedio .equipo .mejor { border: 3px dotted #2b5a8c; background: #e2edf8; color: #1f1b16; }
+  .remedio .equipo .peor small, .remedio .equipo .mejor small { color: #1f1b16; }
+  .remedio .opciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
+  .remedio .opciones button { font: inherit; font-weight: 600; min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid #8f8576; border-radius: 8px; background: #fffdf9; color: #1f1b16; cursor: pointer; }
+  .remedio .opciones button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .remedio .nuevo b { display: inline-block; animation: remedio-sale 0.35s backwards; }
+    @keyframes remedio-sale { from { opacity: 0; transform: translateY(8px); } }
+  }
+  @media print { .remedio { display: none; } }
+</style>
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-remedio]');
+  if (caja) {
+    const remedios: [id: string, boton: string, hecho: string][] = [
+      ['bronca', 'Echarles la bronca', 'Les has echado la bronca'],
+      ['platano', 'Darles un plátano', 'Les has dado un plátano'],
+      ['calcetines', 'Ponerles calcetines rojos', 'Les has puesto calcetines rojos'],
+      ['nada', 'No hacer nada', 'No has hecho nada'],
+    ];
+    caja.innerHTML = `
+      <p data-titulo></p>
+      <ul class="equipo" role="list"></ul>
+      <div data-mensaje role="status" tabindex="-1"></div>
+      <div class="opciones" data-botones role="group" aria-label="Qué hacer ahora"></div>`;
+    const q = <T extends HTMLElement = HTMLElement>(s: string) => caja.querySelector<T>(s)!;
+    const mensaje = q('[data-mensaje]');
+    const ronda = () => Array.from({ length: 20 }, () => Array.from({ length: 10 }, () => (Math.random() < 0.5 ? 1 : 0)).reduce<number>((a, b) => a + b, 0));
+    const suma = (r: number[], quienes: number[]) => quienes.reduce((a, i) => a + r[i], 0);
+    const probados = new Set<string>();
+    let r1: number[] = [], r2: number[] = [], peores: number[] = [], mejores: number[] = [];
+
+    const pintar = (fase: 1 | 2 | 3) => {
+      q('.equipo').innerHTML = r1.map((n, i) => {
+        const peor = peores.includes(i), mejor = fase === 3 && mejores.includes(i);
+        const cambia = (peor && fase > 1) || mejor;
+        const clase = [peor && 'peor', mejor && 'mejor', cambia && 'nuevo'].filter(Boolean).join(' ');
+        return `<li class="${clase}"><small>N.º ${i + 1}</small><b>${cambia ? `${n}<span aria-hidden="true"> → </span><span class="oculto"> y luego </span>${r2[i]}` : n}</b></li>`;
+      }).join('');
+    };
+    const botones = (lista: [string, () => void][]) => {
+      q('[data-botones]').replaceChildren(...lista.map(([texto, f]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = texto;
+        b.addEventListener('click', f);
+        return b;
+      }));
+    };
+    // La respuesta y los botones siguientes no se quedan por debajo de la pantalla.
+    const alMensaje = () => {
+      mensaje.focus({ preventScroll: true });
+      q('[data-botones]').scrollIntoView({ block: 'nearest' });
+      if (mensaje.getBoundingClientRect().top < 0) mensaje.scrollIntoView();
+    };
+    const empezar = (foco: boolean) => {
+      r1 = ronda();
+      r2 = ronda();
+      const orden = r1.map((_, i) => i).sort((a, b) => r1[a] - r1[b]);
+      peores = orden.slice(0, 5);
+      mejores = orden.slice(-5);
+      q('[data-titulo]').innerHTML = '<strong>Canastas de cada jugador, de 10 tiros:</strong>';
+      pintar(1);
+      mensaje.innerHTML = `<p>Los 5 marcados en rojo son los que menos han metido: <strong>${suma(r1, peores)} canastas</strong> entre los cinco. ${r1[orden[4]] === r1[orden[5]] ? 'Había empate y el juego ha elegido por orden. ' : ''}¿Qué haces con ellos?</p>`;
+      botones(remedios.filter(([id]) => !probados.has(id)).map((r) => [r[1], () => aplicar(r)]));
+      if (foco) alMensaje();
+    };
+    const aplicar = ([id, , hecho]: (typeof remedios)[number]) => {
+      probados.add(id);
+      const antes = suma(r1, peores), ahora = suma(r2, peores);
+      pintar(2);
+      const resultado = ahora > antes
+        ? `<strong>¡Han mejorado!</strong> Entre los cinco, de ${antes} canastas a <strong>${ahora}</strong>.`
+        : `Esta vez no han mejorado: de ${antes} canastas a ${ahora}. Es raro, pero puede pasar.`;
+      const pista = probados.size > 1
+        ? (probados.has('nada') ? '¿Sospechas algo?' : '¿Sospechas algo? ¿Y si pruebas a no hacer nada?')
+        : ahora <= antes ? 'Prueba otra cosa con otro equipo.'
+        : id === 'nada' ? '¡Y sin hacer nada! Prueba ahora un remedio con otro equipo.'
+        : '¿Habrá sido por eso? Prueba otra cosa con otro equipo.';
+      const quedan = probados.size < remedios.length;
+      mensaje.innerHTML = `<p>${hecho} y han vuelto a lanzar. ${resultado}</p>`
+        + `<p>${pista}</p>`;
+      const lista: [string, () => void][] = [];
+      if (probados.size > 1) lista.push(['Descubrir el truco', truco]);
+      if (quedan) lista.push(['Probar otra cosa', () => empezar(true)]);
+      botones(lista);
+      alMensaje();
+    };
+    const truco = () => {
+      pintar(3);
+      const a = suma(r1, mejores), b = suma(r2, mejores);
+      mensaje.innerHTML = `<p><strong>El juego no hace caso a tus remedios.</strong> Los 20 jugadores son igual de buenos: cada tiro entra la mitad de las veces, al azar.</p>
+        <p>Los 5 de rojo no eran peores: habían tenido mala suerte. Al volver a lanzar, lo normal era que les fuera mejor.</p>
+        <p>Mira ahora a los 5 que <strong>más</strong> habían metido, en azul. A ellos no les has hecho nada. También han vuelto a lanzar y han pasado de ${a} canastas a <strong>${b}</strong>. ${b < a ? 'Se les ha acabado la buena suerte.' : 'Esta vez no han bajado, pero casi siempre bajan.'}</p>`;
+      botones([['Empezar otra vez', () => { probados.clear(); empezar(true); }]]);
+      alMensaje();
+    };
+    empezar(false);
+  }
+</script>

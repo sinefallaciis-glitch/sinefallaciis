@@ -52,10 +52,10 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Pulir los juegos que ya hay antes de hacer otro** (Miguel, 24-12): jugar cada uno entero, en móvil y ordenador, y anotar qué aburre, qué no
   se entiende y qué queda feo. Mejorar uno a fondo cada vez. También cuenta que la web sea bonita:
   portada hecha el 24-12 (`EscenaPortada.astro`, `DibujoPublico.astro`); un dibujo por falacia y sesgo, hecho el 26-12 (`src/data/dibujos.ts`; si gustan: usarlos en las barajas, en /practica/ y en las imágenes para compartir). Historias y libros, hechos el 26-12 (4.ª revisión). Siguiente, dibujos para los cuentos sin animar. Los
-  juegos, jugados enteros el 25-12 (salvo «El faro»). La urraca, redibujada el 25-12 (portada y El Trilero: si se retoca, en los dos sitios).
+  juegos, jugados enteros el 25-12 («El faro», el 26-12, con sus fallos corregidos; falta en un móvil de verdad). La urraca, redibujada el 25-12 (portada y El Trilero: si se retoca, en los dos sitios).
 - **«Olvido de la tasa base»** hecha el 26-12 (15 de 16 pantallas; experimento en `src/components/Detector.astro`). Si gusta: el mismo tipo de experimento para tocar en otras fichas que se entienden mejor viéndolo
-  («Sesgo del superviviente», hecho el 26-12 en `src/components/Podcast.astro`, 15,1 de 16 pantallas: no alargarla; siguiente, la falacia del jugador, recortando antes porque está en 15,7, y la regresión a la media), una versión para 9-12 con el arco de la biblioteca, y valorarla en la ruta de adolescentes de «Empieza aquí» y en `data/ideas-clave.json`.
-- **Ficha o apartado sobre la regresión a la media** (la bronca que «funciona» tras un mal partido): «Causa falsa» no la nombra.
+  («Sesgo del superviviente», hecho el 26-12 en `src/components/Podcast.astro`, 15,1 de 16 pantallas: no alargarla; siguiente, la falacia del jugador, recortando antes porque está en 15,8), una versión para 9-12 con el arco de la biblioteca, y valorarla en la ruta de adolescentes de «Empieza aquí» y en `data/ideas-clave.json`.
+- **«Olvido de la regresión a la media»** hecha el 26-12 (13,3 de 16 pantallas; experimento en `src/components/Remedio.astro`). Si gusta: versión para 9-12 con la actividad de los dados, y valorarla en la ruta de adolescentes de «Empieza aquí» y en `data/ideas-clave.json`.
 - «El bombo sin memoria» (juego sobre el azar y la lotería): **descartado por Miguel el 24-12**. No le gusta el tema para adolescentes y llegaba tarde (la
   lotería de Navidad ya había pasado). No volver a proponer nada de lotería. Las piezas ligadas a una fecha, proponerlas con semanas de antelación.
 - **Páginas por visita = 1**: hechos «Sigue pensando» y «Empieza aquí». Siguiente paso: medir si suben cuando haya visitas reales; si no, probar un enlace «Empieza aquí» en el menú (🔒 cambio de menú).
@@ -78,7 +78,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   más sitios que mirar, un modo para mayores que pregunte «¿por qué no puede ser?», y versión en papel con tarjetas para
   clase. Probar la voz en un móvil de verdad.
 - **El Trilero**: 25 tratos desde el 24-12 (16 con trampa y 9 limpios). Al añadir más, cambiar la cifra en `el-trilero.astro`.
-- **Baraja de sesgos** hecha el 22-12 (12 cartas; faltan la tasa base y el punto ciego, que podría ser un «comodín»). Si gusta, valorar
+- **Baraja de sesgos** hecha el 22-12 (12 cartas; faltan la tasa base, la regresión a la media y el punto ciego, que podría ser un «comodín»). Si gusta, valorar
   las dos barajas en la ruta de docentes de «Empieza aquí» y una hoja de reglas en una sola cara.
 - Ficha «Efecto de encuadre» en 15,6 de 16 pantallas (22-12, tarjeta de tiros libres): no alargarla.
 - Datos estructurados `LearningResource` en recursos (22-12): comprobarlos con Search Console cuando la haya (🔒).
@@ -107,7 +107,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, grupo de comparación) cuando tenga sitio (ver P1). «A ciegas» y «placebo», hechos el 06-12: vigilar que «a ciegas» en sentido figurado no active el recuadro.
-- Más sesgos (hay 14; «Efecto de verdad ilusoria» hecho el 18-12): exceso de confianza, efecto de mera exposición (ojo: se parece a la verdad ilusoria; distinguir bien gustar de creer).
+- Más sesgos (hay 15; «Efecto de verdad ilusoria» hecho el 18-12): exceso de confianza, efecto de mera exposición (ojo: se parece a la verdad ilusoria; distinguir bien gustar de creer).
 - «Efecto de verdad ilusoria» (18-12, 15,6 pantallas de 16): no alargarla. Valorarla en la ruta de adolescentes de «Empieza aquí» (cadenas, audios, bulos) y en la guía didáctica de 9-12 (el juego del «me suena»). Glosario posible: «fluidez». Cuento para peques posible (un rumor del patio que crece al repetirse, sin burla).
 - «Punto ciego del sesgo» (17-12, 14,9 pantallas de 16): no alargarla. Valorarla en la ruta de adolescentes o de docentes de «Empieza aquí». Su ejemplo del penalti se parece al caso «La entrada de Edu» (sesgo de grupo): si confunde, cambiarlo. Cuento para peques posible (p. ej. «tú haces trampa, yo no» en un juego).
 - «Prueba uno más difícil» (17-12, fichas de sesgos): medir si suben las visitas a /practica/sesgos/tanda-2/. Si funciona, lo mismo en falacias cuando haya una segunda tanda por falacia.
