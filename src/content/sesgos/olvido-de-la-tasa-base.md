@@ -16,37 +16,43 @@ orden: 7
 
 ## Pruébalo: el detector de trabajos
 
-En un instituto, 100 alumnos entregan un trabajo que había que hacer sin inteligencia artificial (IA). El profesor
-pasa los trabajos por un detector de textos hechos con IA. El detector es inventado y acierta **9 de cada 10 veces**:
-marca 9 de cada 10 trabajos hechos con IA y deja en paz 9 de cada 10 trabajos hechos sin ella.
+En un instituto, 100 alumnos entregan un trabajo. Había que hacerlo sin inteligencia artificial (IA), pero **10 han
+hecho trampa** y la han usado. Los otros **90** no.
 
-Tú sabes algo que el profesor no sabe: esta vez **10 de los 100** han usado IA.
+El profesor no sabe quiénes son. Para averiguarlo, pasa los 100 trabajos por un detector (inventado). Es bueno, pero
+falla 1 de cada 10 veces:
 
-El detector marca el trabajo de Alba. ¿La ha pillado?
+- De cada 10 trabajos hechos con IA, pilla 9 y se le escapa 1.
+- De cada 10 trabajos hechos sin IA, marca 1 por error.
 
 <div class="detector" data-detector></div>
 
 <details>
 <summary>La cuenta, paso a paso</summary>
 
-- De los **10** hechos con IA, el detector marca **9**.
-- De los **90** hechos sin IA, se equivoca con 1 de cada 10: marca otros **9**. Son **falsos positivos**.
-- En total marca **18** trabajos, y solo **9** son de IA. La mitad.
+- De los **10** que hicieron trampa, el detector pilla a **9**.
+- De los **90** que no, marca por error a 1 de cada 10: otros **9**. Son **falsos positivos**.
+- En total marca **18** trabajos: 9 con trampa y 9 sin ella.
 
-Con lo que sabemos hasta aquí, que Alba haya usado IA es tan probable como que salga cara al lanzar una moneda.
+El trabajo de Alba es uno de esos 18. ¿Ha hecho trampa? Con lo que sabemos, no se puede decir: la mitad de los
+marcados sí y la otra mitad no.
 </details>
 
 ## Qué es
 
-La **tasa base** es lo frecuente que es algo en un grupo, **antes** de mirar lo que dice la prueba sobre una persona
-concreta. Aquí, ese algo es haber usado IA, y la tasa base es de 10 de cada 100 alumnos.
+El detector falla poco. Entonces, ¿por qué la mitad de los marcados son inocentes? Porque **hay muchos más inocentes que
+tramposos**. Fallar con 1 de cada 10 parece poco. Pero hay 90 inocentes, así que son 9 personas: tantas como los tramposos que pilla.
 
-El sesgo consiste en olvidarse de ese número. Nos dicen que el detector «acierta 9 de cada 10», marca a alguien y concluimos: «es
-culpable en 9 de cada 10 casos». Parece lo mismo y no lo es. Lo primero habla del detector. Para saber lo segundo
-hace falta otro dato: cuántos culpables había en el grupo, de cada 100.
+Lo frecuente que es algo en un grupo, antes de hacer ninguna prueba, se llama **tasa base**. Aquí es de 10
+tramposos por cada 100 alumnos.
 
-**Si lo que buscas es raro, muchos de los que señala un buen detector pueden ser inocentes.** Hay tantos
-inocentes que, aunque el detector se equivoque con pocos de cada 100, al final salen muchos errores.
+El sesgo consiste en olvidarse de ese número. Pensamos: «El detector acierta 9 de cada 10 veces y ha marcado a Alba; casi seguro
+que ha hecho trampa». Pero son dos cosas distintas:
+
+- De los que hacen trampa, el detector marca a 9 de cada 10.
+- De los que marca el detector, han hecho trampa 5 de cada 10.
+
+**Cuanto más raro es lo que buscas, más inocentes habrá entre los señalados.**
 
 ## Más ejemplos
 
