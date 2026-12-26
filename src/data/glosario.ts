@@ -284,7 +284,7 @@ export const terminos: Termino[] = [
     termino: 'Regresión a la media',
     definicion: 'Cuando algo depende en parte del azar, a un resultado muy extremo suele seguirle otro más cercano a lo normal. Ese regreso a lo normal no necesita una causa especial: la buena (o mala) suerte de la primera vez no suele repetirse.',
     ejemplo: 'Un jugador que hace el mejor partido de su vida suele jugar peor el siguiente, aunque siga igual de en forma. Si justo en ese partido estrena botas nuevas, es fácil echarles la culpa a las botas. Y al revés: tras un partido malísimo, lo normal es mejorar aunque no se haga nada.',
-    mas: ['sesgos/efecto-dunning-kruger', 'falacias/causa-falsa'],
+    mas: ['sesgos/olvido-de-la-regresion-a-la-media', 'sesgos/efecto-dunning-kruger', 'falacias/causa-falsa'],
   },
   {
     id: 'retrospectivo',

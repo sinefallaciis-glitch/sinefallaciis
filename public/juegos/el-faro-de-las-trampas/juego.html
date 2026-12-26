@@ -14,7 +14,7 @@
 @font-face{font-family:"Londrina Solid";src:url(/juegos/vendor/fuentes/londrina-solid-latin-900-normal.woff2) format("woff2");font-weight:900;font-display:swap}
 :root{color-scheme:light;--night:#17474c;--deep:#0f3338;--sea:#1f6a69;--foam:#f1f7ef;--ink:#12282b;--coral:#e4483c;--sun:#ffd766;--plum:#46264f;--mist:#cfe3da;--ok:#1d7a55}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}html{background:#17474c}body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#17474c,#2f7672 55%,#1f6a69 78%,#124247)}
+html,body{height:100%}html{background:#17474c;scroll-padding-bottom:90px}body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#17474c,#2f7672 55%,#1f6a69 78%,#124247)}
 body{margin:0;color:var(--foam);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
 h1,h2,h3,.t{font-family:"Londrina Solid","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:1.05;margin:0;text-wrap:balance}
 p{margin:0}button,input{font:inherit;color:inherit}
@@ -112,7 +112,7 @@ h2{font-size:34px;margin:8px 0 6px}
 .fb{padding:12px 15px;border-radius:12px;background:#ffe0a0;color:var(--ink)}
 .fb.ok{background:#c6ecd2}
 .quote{font-size:19px;font-weight:700}
-.clues{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.clues{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,calc(50% - 5px)),1fr));gap:10px}
 .clues button{background:var(--foam);color:var(--ink);display:grid;gap:6px;padding:8px;text-align:left;align-content:start;font-weight:700;border:4px solid transparent;line-height:1.25}
 .clues button[aria-pressed=true]{border-color:var(--coral);background:#ffe9d9}
 .clues svg{width:100%;border-radius:7px;display:block}
@@ -161,7 +161,7 @@ dialog h2{margin:0}
 <script>
 {
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const K='faro-trampas-1', NEW=()=>({name:'',seen:[],t:{},alb:[],ded:[],sus:[],pl:0,tot:0,mode:'intro',ip:0,wrong:0});
+const K='faro-trampas-1', NEW=()=>({name:'',seen:[],t:{},alb:[],ded:[],sus:[],pl:0,tot:0,pun:[],mal:[],mode:'intro',ip:0,wrong:0});
 let S=NEW(), view='map', room=null, who=null, M={}, sound=true;
 
 /* ---------- Personajes ---------- */
@@ -229,7 +229,7 @@ escalon:['El escalón «flojo»','<p>Quizá Anselmo resbaló en un escalón suel
 sirena:['La sirena de niebla','<p>Se toca a mano, tirando de la palanca. Un cartel de Anselmo dice: <b>«Cada media hora en punto. Sin excusas.»</b> La pruebas y funciona de maravilla.</p>'],
 cuaderno:['La hoja arrancada','<p>Alguien arrancó una hoja del cuaderno del faro, pero la letra quedó marcada debajo:</p><p class="quote">«21:15. Mucho viento. He contado el dinero para el bote salvavidas: faltan 3.000 euros. Quien guarda la caja va a subir ahora a explicármelo.»</p>'],
 marea:['La tabla de mareas','<p>Lo que pone en el muelle:</p>'+tb([['19:00 a 01:00','El camino a tierra queda bajo el agua.'],['Hasta las 22:45','Temporal. Ningún barco puede llegar a la isla ni salir.']])],
-radio:['El registro del puerto','<p>El operador del puerto lo apunta todo, y no es amigo de nadie del faro:</p>'+tb([['21:10','Llama la capitana Bravo desde el faro.'],['21:30','No suena la sirena del faro. Qué raro. La capitana, que sigue al habla, también se extraña.'],['21:35','La capitana se despide.']])],
+radio:['El registro del puerto','<p>El operador del puerto lo apunta todo, y no es amigo de nadie del faro:</p>'+tb([['21:10','Llama la capitana Bravo desde el faro.'],['21:30','No suena la sirena del faro. Qué raro. La capitana, que sigue al habla, también se extraña.'],['21:35','La capitana se despide.'],['22:00','La sirena sigue sin sonar.']])],
 pestillo:['La puerta de la despensa','<p>Si la puerta se cierra, el pestillo cae solo. Y solo se puede abrir <b>desde fuera</b>. Quien se quede dentro no sale sin ayuda.</p>'],
 caldera:['El papel de la caldera','<p>La caldera dibuja sola lo que le hacen. Entre las <b>21:00 y las 21:40</b> alguien estuvo dándole a la bomba sin parar. Hacen falta <b>dos personas a la vez</b>: una en la manivela y otra en la válvula.</p>'],
 tarta:['La tarta mordida','<p>Le falta un mordisco enorme… <b>con forma de bigote</b>. Una nota de Carmela dice: «Tarta guardada en la despensa. Se sacó al salón a las <b>21:45</b>».</p>'],
@@ -261,7 +261,7 @@ muelle:{n:'El muelle',d:'El viento amaina, pero el camino a tierra sigue bajo el
 s: habla · b: habla Porqué · c: argumento con frases (t = índice de la trampa, -1 si no hay) · q: pregunta · g: da pista · n: necesita pista */
 const T={
 carmela:[
-{s:'¡Ay, qué noche! Anselmo hacía las mejores bromas de la costa. Le voy a echar muchísimo de menos. Pregunta lo que quieras.'},
+{s:'¡Ay, qué noche! Anselmo hacía las mejores bromas de la costa. Le voy a echar muchísimo de menos. Pregunta lo que quieras.',cara:'serio'},
 {c:['Anselmo subió a la linterna a las nueve, después de cenar.','Se posó un cormorán negro en la ventana y un rato después Anselmo murió, así que el pájaro trajo la desgracia.','A las 22:30 lo encontré yo al pie de la escalera.'],t:1,f:'causa',o:['causa','popular','persona'],w:'Que una cosa pase después de otra no significa que la primera la provoque.'},
 {b:'¡Oiga! Ese cormorán era yo.'},
 {q:'¿Qué pregunta le ayuda a pensarlo mejor?',o:[['¿Cuántas noches se ha posado aquí un cormorán y no ha pasado nada?','«Pues… todas. Vive aquí. Vaya, qué tontería he dicho.»',1],['¿De qué color era el pájaro exactamente?','«Negro, ya te lo he dicho.» Eso no nos dice si el pájaro causó algo.'],['¿Y si espantamos a todos los pájaros de la isla?','«¡Buena idea!» No tan buena: estarías dando por cierto lo que hay que comprobar.']]},
@@ -272,7 +272,7 @@ lina:[
 {s:'Cuidado con los cables. Anselmo me enseñó a arreglar esta lámpara cuando yo tenía tu altura. Quiero saber qué le ha pasado.'},
 {c:['La semana pasada oí a Anselmo discutir con la capitana Bravo.','He conocido a dos capitanes y los dos eran unos mentirosos: todos los capitanes mienten.','Después de cenar estuve con Carmela en la caldera.'],t:1,f:'general',o:['causa','general','dilema'],w:'Dos casos son poquísimos para hablar de todos los capitanes del mundo.'},
 {q:'¿Qué le respondes?',o:[['¿Bastan dos capitanes para saber cómo son todos?','«Hmm. No. Además, mi abuela era capitana y nunca me mintió. Retiro lo dicho.»',1],['¿Cómo se llamaban esos dos?','«Pérez y Gómez.» Vale, pero siguen siendo solo dos.'],['Entonces ya sé quién miente aquí.','Cuidado: acabas de subirte tú también a su conclusión con prisas.']]},
-{c:['La sirena se toca a mano, tirando de esta palanca.','La he probado hace un momento y funciona.','Si a las 21:30 no sonó, lo más probable es que Anselmo no pudiera tocarla.'],t:-1,w:'Este razonamiento es bueno. Da datos que puedes comprobar y dice «lo más probable», no «seguro».'},
+{c:['La sirena se toca a mano, tirando de esta palanca.','La he probado hace un momento y funciona.','Anselmo no se la saltaba nunca: si a las 21:30 no sonó, lo más probable es que no pudiera tocarla.'],t:-1,w:'Este razonamiento es bueno. Da datos que puedes comprobar y dice «lo más probable», no «seguro».'},
 {s:'Otra cosa: si aparece su reloj, mira la ruedecita. Si está sacada hacia fuera, alguien ha movido las agujas a mano.'}],
 capitana:[
 {s:'¿Qué miras? No me gustan las visitas ni las preguntas tontas. Las buenas, sí.'},
@@ -311,7 +311,7 @@ duelo:[
 /* ---------- Corcho: deducciones ---------- */
 const DE=[
 {h:'¿Pudo ser alguien de fuera?',k:1,p:'¿Qué pista lo responde?',need:['marea'],a:['marea'],bad:'Esa no dice quién podía entrar o salir de la isla.',ok:'Entre las 19:00 y las 22:45 nadie pudo llegar ni marcharse. Si alguien lo hizo, es una de las cinco personas de la cena.'},
-{h:'¿Accidente o no?',k:2,p:'El reloj dice que Anselmo cayó a las 22:05. ¿Qué dos pistas chocan entre sí?',need:['reloj','radio','sirena'],a:['radio+reloj','radio+sirena'],bad:'Esas dos pueden ser verdad a la vez. Busca una que diga que Anselmo estaba bien hasta las 22:05 y otra que lo ponga en duda.',ok:'A las 21:30 no sonó la sirena, y Anselmo nunca fallaba: lo más probable es que ya hubiera caído. Entonces, el reloj miente. Y tiene la ruedecita sacada. Un accidente no mueve las agujas: todo apunta a que alguien lo empujara y quisiera engañarnos con la hora.'},
+{h:'¿Accidente o no?',k:2,p:'El reloj dice que Anselmo cayó a las 22:05. ¿Qué dos pistas chocan entre sí?',need:['reloj','radio','sirena'],a:['radio+reloj','radio+sirena'],bad:'Esas dos pueden ser verdad a la vez. Busca una que diga que Anselmo estaba bien hasta las 22:05 y otra que lo ponga en duda.',ok:'A las 21:30 no sonó la sirena, ni tampoco a las 22:00, y Anselmo nunca fallaba: lo más probable es que ya hubiera caído. Entonces, el reloj miente. Y tiene la ruedecita sacada. Un accidente no mueve las agujas: todo apunta a que alguien lo empujara y quisiera engañarnos con la hora.'},
 {h:'¿A qué hora pasó?',k:2,p:'¿Qué dos pistas marcan el antes y el después?',need:['cuaderno','radio'],a:['cuaderno+radio'],bad:'Busca la última cosa que hizo Anselmo y la primera que ya no pudo hacer.',ok:'A las 21:15 escribió en el cuaderno. A las 21:30 ya no tocó la sirena. Pasó en esos quince minutos, justo cuando esperaba una visita.'},
 {h:'¿Quién tiene coartada?',al:1,p:'Una coartada es buena si se puede comprobar. Busca la pista que respalda a cada persona entre las 21:15 y las 21:30.',need:['radio','pestillo','caldera','foto'],talks:SUS,ok:'Cuatro coartadas se apoyan en algo que no depende de su palabra. La de Nino depende solo de una foto que hizo él.'},
 {h:'¿Se sostiene la foto?',k:2,p:'¿Qué dos pistas no pueden ser verdad a la vez?',need:['foto','tarta'],a:['foto+tarta'],bad:'No chocan. Vuelve a mirar la foto: ¿qué hay encima de la mesa?',ok:'La tarta mordida estuvo en la despensa hasta las 21:45. No pudo salir en una foto de las 21:20. Alguien cambió la hora del reloj de pared antes de hacerla.'},
@@ -327,6 +327,8 @@ const good=()=>SO.nota([523,784]), bad=SO.mal, horn=()=>SO.suena('sirena',{v:.7}
 // Al entrar en una sala se oyen los pasos; en el salón, además, la chimenea, y en el muelle, el mar.
 const entra=id=>{SO.calla('amb');if(id==='muelle')return SO.suena('olas',{v:.7,canal:'amb'});SO.suena('pasos',{v:.6});if(id==='salon')SO.suena('hoguera',{t:.5,v:.5,canal:'amb'})};
 const has=c=>S.seen.includes(c), doneT=id=>(S.t[id]||0)>=T[id].length, nT=()=>SUS.filter(doneT).length;
+// En las conversaciones, cada pregunta puntúa una sola vez y un fallo no se borra saliendo y volviendo a entrar.
+const kt=()=>who+(S.t[who]||0), falla=(k=kt())=>{M.clean=false;S.mal.push(k);save()}, punt=(k=kt())=>{if(!S.pun.includes(k)){S.pun.push(k);score(M.clean&&!S.mal.includes(k))}};
 const score=clean=>{S.tot++;if(clean)S.pl++;save()};
 const feather='<svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M4 20C4 9 10 3 21 3c0 9-5 15-13 14z" fill="#ffd766"/><path d="M4 21L16 8" stroke="#12282b" stroke-width="1.6"/></svg>';
 const birdSay=t=>`<div class="paper say bird">${face('porque')}<p>${t}</p></div>`;
@@ -338,7 +340,7 @@ const rdy=DE.filter((d,i)=>!S.ded.includes(i)&&can(i)).length;
 $('#nav').innerHTML=[['map','Faro','<path d="M9 22L10 9h4l1 13zM8 9h8M10 9V5h4v4M12 2v3M2 5l5 1M22 5l-5 1"/>'],['clues','Pistas','<circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/>',S.seen.length],['board','Corcho','<rect x="2" y="4" width="20" height="16"/><path d="M7 9l10 6M7 9h.1M17 15h.1"/>',rdy&&'!'],['album','Trampas','<path d="M4 3h16v18H4zM8 3v18M12 9h4M12 13h4"/>',S.alb.length]].map(n=>`<button data-a="nav" data-id="${n[0]}" aria-current="${view===n[0]||(n[0]==='map'&&(view==='room'||view==='talk'))}"><svg viewBox="0 0 24 24" aria-hidden="true">${n[2]}</svg>${n[1]}${n[3]?`<i>${n[3]}</i>`:''}</button>`).join('')}
 function can(i){const d=DE[i];return (i===0||S.ded.includes(i-1))&&d.need.every(has)&&(!d.talks||d.talks.every(doneT))}
 
-function draw(){pinta();if(M.fb)aviso()}
+function draw(){pinta();if(M.fb){aviso();if(document.activeElement===document.body)$('#view :is(.ops,.clues,.susp) button:not([disabled])')?.focus({preventScroll:true})}}
 function pinta(){save();({map:vMap,room:vRoom,talk:vTalk,clues:vClues,board:vBoard,album:vAlbum,check:vCheck,intro:vIntro,accuse:vAccuse,test:vTest,end:vEnd}[view]||vMap)()}
 
 const INTRO=[
@@ -350,7 +352,7 @@ function vIntro(){const i=S.ip,p=INTRO[i];show(`<div class="stack" style="paddin
 const rest=k=>{const r=R[k];return r.o.filter(o=>!has(o[0])).length+(r.p&&!doneT(r.p)?1:0)};
 function vMap(){const tag=(k,x,y,w)=>{const n=rest(k);if(!n)w+=20;return `<rect x="${x-w/2}" y="${y-17}" width="${w}" height="25" rx="4" fill="${n?'#ffd766':'#c6ecd2'}"/><text x="${x}" y="${y+2}" text-anchor="middle" fill="#12282b">${R[k].n.replace(/^(La|El) (cuarto de )?/,'').replace(/^./,c=>c.toUpperCase())}${n?'':' ✓'}</text>`};
 const g=(k,h,inner)=>`<g class="rm" role="button" tabindex="0" data-a="room" data-id="${k}" aria-label="${R[k].n}${rest(k)?`, quedan ${rest(k)} cosas por ver`:', todo visto'}">${inner}${h}</g>`;
-show(`<svg class="map" viewBox="0 0 400 590"><path d="M-900 300q60-14 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0v900H-900z" fill="#25716e"/><circle cx="58" cy="54" r="27" fill="#f4f1d2"/><circle cx="69" cy="47" r="24" fill="#1e5054"/>
+show(`${S.ded.length===DE.length?'<div style="margin-bottom:10px"><button class="go" data-a="gather">Reunir a todos en el salón</button></div>':''}<svg class="map" viewBox="0 0 400 590"><path d="M-900 300q60-14 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0v900H-900z" fill="#25716e"/><circle cx="58" cy="54" r="27" fill="#f4f1d2"/><circle cx="69" cy="47" r="24" fill="#1e5054"/>
 <path d="M200 62L-500-60v230zM200 62L900-40v200z" fill="#ffe9a3" opacity=".2"/>
 <path d="M8 590c-6-120 14-210 60-250h250c34 30 44 80 50 130l32 10v110z" fill="#46264f"/><path d="M318 340c34 30 44 80 50 130l32 10v110H300c30-80 34-170 18-250z" fill="#321a3a"/>
 ${g('linterna',tag('linterna',200,128,74),`<path d="M146 44q54-56 108 0z" fill="#e4483c"/><circle cx="200" cy="12" r="6" fill="#12282b"/><rect class="hl" x="140" y="44" width="120" height="92" fill="#17474c" stroke="#12282b" stroke-width="5"/><ellipse cx="216" cy="82" rx="21" ry="30" fill="#ffd766"/><ellipse cx="216" cy="82" rx="10" ry="18" fill="#fff"/>${mini('lina',142,58,52)}`)}
@@ -360,7 +362,7 @@ ${g('salon',tag('salon',120,450,60),`<rect class="hl" x="44" y="346" width="154"
 ${g('cocina',tag('cocina',280,450,66),`<rect class="hl" x="202" y="346" width="154" height="114" fill="#8fb9a4" stroke="#12282b" stroke-width="5"/><rect x="298" y="372" width="44" height="86" rx="10" fill="#9c261d"/><path d="M312 372v-24h14v24z" fill="#12282b"/><circle cx="320" cy="424" r="10" fill="#ffd766"/>${mini('carmela',212,366,76)}`)}
 ${g('radio',tag('radio',120,566,58),`<rect class="hl" x="44" y="464" width="154" height="112" fill="#6b3d78" stroke="#12282b" stroke-width="5"/><rect x="58" y="506" width="54" height="34" rx="4" fill="#2f8f83"/><circle cx="74" cy="523" r="9" fill="#12282b"/><path d="M104 506l12-26" stroke="#cfe3da" stroke-width="3"/>${mini('capitana',118,482,76)}`)}
 ${g('muelle',tag('muelle',290,566,64),`<rect class="hl" x="202" y="464" width="194" height="112" fill="#2b6a68" stroke="#12282b" stroke-width="5"/><path d="M205 516q24-10 47 0t47 0 47 0 47 0v58H205z" fill="#124247"/><path d="M205 542h188v10H205z" fill="#a8713e"/><path d="M322 516h50l-9 16h-33z" fill="#e4483c"/><path d="M348 516v-34l18 28z" fill="#f1f7ef"/>${mini('alcalde',214,474,76)}`)}
-</svg>${S.ded.length===DE.length?'<div style="margin-top:10px"><button class="go" data-a="gather">Reunir a todos en el salón</button></div>':''}`)}
+</svg>`)}
 
 function vRoom(){const r=R[room];show(`<svg class="scene" viewBox="0 0 400 240">${r.s()}</svg><h2>${r.n}</h2><p>${r.d}</p><div class="list">${r.p?`<button data-a="talk" data-id="${r.p}"><span><b>Hablar con ${NA[r.p]}</b><br>${J[r.p]}</span>${doneT(r.p)?'<small>Hecho ✓</small>':''}</button>`:''}${r.o.map(o=>`<button data-a="look" data-id="${o[0]}">${o[1]}${has(o[0])?'<small>Vista ✓</small>':''}</button>`).join('')}</div><button class="quiet" data-a="nav" data-id="map">Volver al faro</button>`)}
 
@@ -369,7 +371,7 @@ function vTalk(){const L=T[who],i=S.t[who]||0,p=who==='duelo'?'nino':who;
 if(i>=L.length){if(who==='duelo'){view='test';S.mode='test';return draw()}
  if(M.k!==who+'fin'){return show(top(p,'')+`<div class="paper say">Ya te lo he contado todo, ${hour()}. Suerte con el caso.</div><div class="row"><button class="go" data-a="back">Volver</button></div></div>`)}}
 const b=L[i];if(M.k!==who+i)M={k:who+i,ph:b.c?(b.c.length===1?'name':'spot'):'',out:[],clean:true,fb:'',ord:b.q?shuf(b.o.map((_,j)=>j)):b.o?shuf(b.o):null};
-let h='',mood='',next='<div><button class="go" data-a="next">Seguir</button></div>';
+let h='',mood=b.cara||'',next='<div><button class="go" data-a="next">Seguir</button></div>';
 if(b.s)h=`<div class="paper say">${b.s}</div>${next}`;
 if(b.b)h=birdSay(b.b)+next;
 if(b.g)h=`<div class="paper say">«Toma, quédatela. Verás que no miento.»</div><div><button class="go" data-a="look" data-id="${b.g}" data-n="1">Mirar la foto</button></div>`;
@@ -424,7 +426,7 @@ if(id==='cuaderno'&&nu)return rub();
 if(id==='sirena')horn();else if(nu)good();
 if(nu)S.seen.push(id);save();
 pop(`<div role="img" aria-label="${esc(C[id][2]||C[id][0])}">${D[id]()}</div><h2>${C[id][0]}</h2>${C[id][1]}${nu?'<p style="color:var(--ok);font-weight:700">Pista guardada</p>':''}<div><button class="go" data-a="close">${nu?'Guardar':'Cerrar'}</button></div>`,()=>{if(adv)step();else if(view!=='talk')draw()})}
-function rub(){pop(`<h2>El cuaderno del faro</h2><p>Falta la última hoja: alguien la ha arrancado. Pero la letra ha quedado marcada en la de debajo. <b>Frota con el dedo</b> como si fuera un lápiz.</p><div class="rub"><span id="rt">«21:15. Mucho viento. He contado el dinero para el bote salvavidas: faltan 3.000 euros. Quien guarda la caja va a subir ahora a explicármelo.»</span><canvas id="rc"></canvas></div><div class="row"><button class="go" data-a="rubok" id="rk" hidden>Guardar la pista</button><button class="quiet" data-a="rubok" id="ra">Pasar el lápiz sin frotar</button></div>`);
+function rub(){pop(`<h2>El cuaderno del faro</h2><p>Falta la última hoja: alguien la ha arrancado. Pero la letra ha quedado marcada en la de debajo. <b>Frota con el dedo</b> como si fuera un lápiz.</p><div class="rub"><span id="rt">«21:15. Mucho viento. He contado el dinero para el bote salvavidas: faltan 3.000 euros. Quien guarda la caja va a subir ahora a explicármelo.»</span><canvas id="rc"></canvas></div><div class="row"><button class="go" data-a="rubok" id="rk" hidden>Guardar la pista</button><button class="quiet" data-a="rubver" id="ra">Pasar el lápiz sin frotar</button></div>`);
 const c=$('#rc'),w=c.clientWidth,h=c.clientHeight,x=c.getContext('2d'),cells=new Set();c.width=w;c.height=h;x.fillStyle='#dfe6d8';x.fillRect(0,0,w,h);x.strokeStyle='#cdd6c6';for(let i=26;i<h;i+=28){x.beginPath();x.moveTo(12,i);x.lineTo(w-12,i);x.stroke()}
 x.globalCompositeOperation='destination-out';x.lineWidth=44;x.lineCap='round';let l=null,ras=0;
 const mv=e=>{if(!l)return;if(performance.now()-ras>1000){ras=performance.now();SO.suena('lapiz',{v:.6})}const r=c.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];x.beginPath();x.moveTo(...l);x.lineTo(...p);x.stroke();const n=Math.max(1,Math.hypot(p[0]-l[0],p[1]-l[1])/15|0);for(let i=0;i<=n;i++)cells.add(((l[0]+(p[0]-l[0])*i/n)/30|0)+','+((l[1]+(p[1]-l[1])*i/n)/30|0));l=p;if(cells.size>w*h/900*.55&&$('#rk').hidden){x.clearRect(0,0,w,h);x.globalCompositeOperation='source-over';c.remove();$('#rk').hidden=false;$('#ra').hidden=true;good()}};
@@ -440,7 +442,7 @@ else{const k=Object.keys(R).find(k=>rest(k));t=S.seen.length||nT()?`Para la preg
 pop(`<div class="who">${face('porque')}<div><div class="t">Porqué</div></div></div><p>${t}</p><p>Si dudas de lo que te dicen, pregúntate siempre: <b>¿y eso cómo lo sabe?</b></p><div class="row"><button class="go" data-a="close">Entendido</button></div>`)}
 const enter=()=>{$('#title').hidden=true;$('#game').hidden=false};
 const A={
-start(){const had=S.mode!=='intro'||S.ip;S=NEW();S.name=$('#nombre').value.trim();view='intro';M={};horn();enter();draw()},
+start(){if(!$('#cont').hidden&&!confirm('Tienes una partida a medias. ¿Empezar de nuevo y borrarla?'))return;const had=S.mode!=='intro'||S.ip;S=NEW();S.name=$('#nombre').value.trim();view='intro';M={};horn();enter();draw()},
 cont(){view=S.mode==='play'?'map':S.mode;who=S.mode==='talk'?'duelo':null;enter();draw()},
 intro(){if(++S.ip>2){S.mode='play';view='map'}papel();draw()},
 nav(id){SO.calla('amb');view=id;M={};papel();draw()},
@@ -450,24 +452,26 @@ back(){view='room';M={};draw()},
 look(id,el){look(id,el.dataset.n)},
 close(){dlg.close()},
 rubok(){dlg.close();look2()},
+rubver(){$('#rc').remove();$('#ra').hidden=true;$('#rk').hidden=false;$('#rk').focus();good()},
 hint,next(){toque();step()},
-spot(id){const b=T[who][S.t[who]||0];id=+id;if(id===b.t){M.out=[];M.fb='';if(b.t<0){M.ph='why';score(M.clean);good()}else{M.ph='name';toque()}}else{M.out.push(id);M.clean=false;bad();M.fb=id<0?'Hay una frase que no se sostiene. Busca un «así que» o un «porque» que no esté justificado.':b.t<0?'Esa frase es un dato que se puede comprobar. ¿Seguro que hay trampa en alguna?':'Esa frase cuenta un hecho. Puede ser verdad o mentira, pero no es un razonamiento con trampa.'}draw()},
-name(id){const b=T[who][S.t[who]||0];if(id===b.f){M.ph='why';M.fb='';M.nu=!S.alb.includes(id);if(M.nu)S.alb.push(id);score(M.clean);good()}else{M.out.push(id);M.clean=false;bad();M.fb=`«${F[id][0]}» es otra cosa. ${F[id][2]} ¿Es eso lo que pasa aquí?`}draw()},
-ask(id){const b=T[who][S.t[who]||0],o=b.o[+id];if(o[2]){M.ph='ok';M.fb='';score(M.clean);good()}else{M.out.push(+id);M.clean=false;bad();M.fb=o[1]}draw()},
+spot(id){const b=T[who][S.t[who]||0];id=+id;if(id===b.t){M.out=[];M.fb='';if(b.t<0){M.ph='why';punt();good()}else{M.ph='name';toque()}}else{M.out.push(id);falla();bad();M.fb=id<0?'Hay una frase que no se sostiene. Busca la que saca una conclusión o te pide que creas algo sin una buena razón.':b.t<0?'Mírala otra vez: ¿se puede comprobar, o da una buena razón? Entonces no tiene trampa.':'Esa frase cuenta un hecho. Puede ser verdad o mentira, pero no es un razonamiento con trampa.'}draw()},
+name(id){const b=T[who][S.t[who]||0];if(id===b.f){M.ph='why';M.fb='';M.nu=!S.alb.includes(id);if(M.nu)S.alb.push(id);punt();good()}else{M.out.push(id);falla();bad();M.fb=`«${F[id][0]}» es otra cosa. ${F[id][2]} ¿Es eso lo que pasa aquí?`}draw()},
+ask(id){const b=T[who][S.t[who]||0],o=b.o[+id];if(o[2]){M.ph='ok';M.fb='';punt();good()}else{M.out.push(+id);falla();bad();M.fb=o[1]}draw()},
 pick(id){const d=DE[+M.k.slice(1)],i=M.sel.indexOf(id);i>=0?M.sel.splice(i,1):(M.sel.length>=d.k&&M.sel.shift(),M.sel.push(id));M.fb='';toque();keep()},
-prove(){const i=+M.k.slice(1),d=DE[i];if(d.a.includes([...M.sel].sort().join('+'))){S.ded.push(i);score(M.clean);M={};good();draw();document.querySelectorAll('.ded .done')[i]?.scrollIntoView({block:'center'})}else{M.clean=false;M.fb=d.bad;M.n=(M.n||0)+1;if(M.n>2)M.fb+=` Una de las que buscas es «${C[d.a[0].split('+')[0]][0]}».`;bad();keep()}},
-alib(id){const w=Object.keys(AL)[M.al];if(id===AL[w][0]){score(M.clean);good();M.okk=AL[w][1];M.al++;M.fb='';M.out=[];M.clean=true;if(M.al>3){S.ded.push(3);M={};draw();return document.querySelectorAll('.ded .done')[3]?.scrollIntoView({block:'start'})}draw();$('#cur')?.scrollIntoView({block:'start'})}else{M.okk='';M.out.push(id);M.clean=false;M.fb=`Esa pista no dice dónde estaba ${NA[w]} entre las 21:15 y las 21:30. ¿Qué te contaron en los interrogatorios?`;bad();keep()}},
+prove(){const i=+M.k.slice(1),d=DE[i];if(d.a.includes([...M.sel].sort().join('+'))){S.ded.push(i);punt('d'+i);M={};good();draw();document.querySelectorAll('.ded .done')[i]?.scrollIntoView({block:'center'})}else{falla('d'+i);M.fb=d.bad;M.n=(M.n||0)+1;if(M.n>2)M.fb+=` Una de las que buscas es «${C[d.a[0].split('+')[0]][0]}».`;bad();keep()}},
+alib(id){const w=Object.keys(AL)[M.al];if(id===AL[w][0]){punt('al'+w);good();M.okk=AL[w][1];M.al++;M.fb='';M.out=[];M.clean=true;if(M.al>3){S.ded.push(3);M={};draw();return document.querySelectorAll('.ded .done')[3]?.scrollIntoView({block:'start'})}draw();$('#cur')?.scrollIntoView({block:'start'})}else{M.okk='';M.out.push(id);falla('al'+w);M.fb=`Esa pista no dice dónde estaba ${NA[w]} entre las 21:15 y las 21:30. ¿Qué te contaron en los interrogatorios?`;bad();keep()}},
 s(id){M.s=id;keep()},c(id){M.c=+id;keep()},
 chk(){S.sus.push([M.s,M.c,nT()]);M={};view='map';good();draw()},
 gather(){S.mode='accuse';view='accuse';M={};horn();draw()},
-acc(id){if(id==='nino'){score(M.clean);good();S.mode='talk';who='duelo';view='talk';M={}}else{M.out.push(id);M.clean=false;bad();M.fb=`${NA[id][0].toUpperCase()+NA[id].slice(1)} levanta la mano. «¿Y mi coartada?» ${AL[id][1]}`}draw()},
-tst(id){const r=M.o[+id][1];if(r===1){score(M.clean);good();S.mode=view='end';M={}}else{M.out.push(+id);M.clean=false;bad();M.fb=r}draw()},
+acc(id){if(id==='nino'){punt('acc');good();S.mode='talk';who='duelo';view='talk';M={}}else{M.out.push(id);falla('acc');bad();M.fb=`${NA[id][0].toUpperCase()+NA[id].slice(1)} levanta la mano. «¿Y mi coartada?» ${AL[id][1]}`}draw()},
+tst(id){const r=M.o[+id][1];if(r===1){punt('tst');good();S.mode=view='end';M={}}else{M.out.push(+id);falla('tst');bad();M.fb=r}draw()},
 albend(){vAlbum();$('#view').insertAdjacentHTML('beforeend','<div style="margin-top:14px"><button class="go" data-a="toend">Volver al final</button></div>')},
 toend(){view='end';draw()},
 again(){const n=S.name;S=NEW();S.name=n;save();$('#nombre').value=n;{const c=$('#cont'),b=$('[data-a=start]');c.hidden=true;b.className='go';b.textContent='Empezar el caso'}$('#game').hidden=true;$('#title').hidden=false;scrollTo(0,0)},
 snd(id,el){sound=!sound;el.setAttribute('aria-pressed',sound);el.textContent=sound?'Sonido':'Sin sonido';toque()}
 };
-const keep=()=>{const y=scrollY;draw();scrollTo(0,y);aviso()};
+// Al redibujar, el foco del teclado vuelve al mismo botón.
+const keep=()=>{const y=scrollY,a=document.activeElement?.dataset||{},s=a.a&&`#view [data-a="${a.a}"]`+(a.id!==undefined?`[data-id="${a.id}"]`:'');draw();s&&document.querySelector(s)?.focus({preventScroll:true});scrollTo(0,y);aviso()};
 // Tras un fallo, la explicación siempre a la vista (en el móvil quedaba por debajo de la pantalla).
 const aviso=()=>$('#view .fb:not(.ok)')?.scrollIntoView({block:'center'});
 function look2(){S.seen.includes('cuaderno')||S.seen.push('cuaderno');good();draw()}
@@ -479,7 +483,7 @@ function sigue(){const c=$('#cont'),n=$('[data-a=start]');c.hidden=false;c.class
 // Con una pista abierta, Escape cierra la pista, no el juego entero.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dlg.open)e.stopPropagation()},true);
 function boot(d){let s=d&&d.S;if(!s)try{s=JSON.parse(localStorage.getItem(K))}catch(e){}
-if(s&&s.seen){S=Object.assign(NEW(),s);$('#nombre').value=S.name;sigue();if(d&&d.on){view=d.view;room=d.room;who=d.who;enter();draw()}}}
+if(s&&s.seen){S=Object.assign(NEW(),s);$('#nombre').value=S.name;if(S.mode!=='intro'||S.ip)sigue();if(d&&d.on){view=d.view;room=d.room;who=d.who;enter();draw()}}}
 boot();
 }
 </script>

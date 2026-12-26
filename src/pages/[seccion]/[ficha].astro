@@ -10,6 +10,7 @@ import Juego from '../../components/Juego.astro';
 import Candado from '../../components/Candado.astro';
 import Detector from '../../components/Detector.astro';
 import Podcast from '../../components/Podcast.astro';
+import Remedio from '../../components/Remedio.astro';
 import { secciones, getSeccion, publicos, urlPublico } from '../../data/secciones';
 import { fichasDe, formatoFecha, relacionadas, ideasDeCuento, cuentosSobre } from '../../data/contenido';
 import { palabrasDeFichas } from '../../data/glosario';
@@ -182,6 +183,7 @@ const datosEstructurados = [
     {(f.body ?? '').includes('data-candado=') && <Candado />}
     {(f.body ?? '').includes('data-detector') && <Detector />}
     {(f.body ?? '').includes('data-podcast') && <Podcast />}
+    {(f.body ?? '').includes('data-remedio') && <Remedio />}
 
     {cuentosPeques.length > 0 && (
       <aside class="para-peques no-imprimir" aria-labelledby="para-peques">

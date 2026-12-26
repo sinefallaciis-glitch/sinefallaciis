@@ -64,7 +64,7 @@ Hazte estas preguntas:
   el grupo «sospechoso» se eligió después de mirar los datos, ojo con la
   [falacia del francotirador](/falacias/falacia-del-francotirador/).
 - **¿Se habría pasado solo?** Muchas cosas mejoran sin hacer nada: un resfriado, un mal día, una racha de
-  derrotas.
+  derrotas. Es el [olvido de la regresión a la media](/sesgos/olvido-de-la-regresion-a-la-media/).
 
 ## Cómo responder
 

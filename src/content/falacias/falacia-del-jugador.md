@@ -151,7 +151,8 @@ salió («ya toca») y el otro dice siempre cara. Buscad también la racha más 
 Al final, juntad los aciertos de toda la clase (o de varias rondas). Con pocas tiradas, cualquiera de
 las dos puede ir por delante por pura suerte; con muchas, las dos rondan la mitad de aciertos.
 
-**Relacionadas:** [falacia del francotirador](/falacias/falacia-del-francotirador/) ·
+**Relacionadas:** [olvido de la regresión a la media](/sesgos/olvido-de-la-regresion-a-la-media/) ·
+[falacia del francotirador](/falacias/falacia-del-francotirador/) ·
 [causa falsa](/falacias/causa-falsa/) ·
 [*non sequitur*](/falacias/non-sequitur/) ·
 [generalización apresurada](/falacias/generalizacion-apresurada/).

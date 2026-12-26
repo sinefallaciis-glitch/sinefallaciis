@@ -153,6 +153,16 @@ export const casosSesgos: CasoPractica[] = [
     explicacion:
       'El conserje piensa en lo poco que falla el arco y se olvida de lo raro que es que alguien se lleve un libro. Con 400 personas al día, 1 de cada 20 son unos 20 pitidos sin motivo cada día; libros que faltaban antes del arco, unos dos al mes. Casi todos los pitidos son errores del arco. Mirar la mochila de Darío tiene sentido; darlo por culpable, no. No es sesgo de disponibilidad: no calcula con los casos que más recuerda, sino con un dato verdadero al que le falta otro.',
   },
+  {
+    id: 'el-boton-de-rosa',
+    caso:
+      'Rosa tiene una tienda en internet. Las ventas suben y bajan: unas semanas recibe 40 pedidos y otras, 60. Esta semana solo han llegado 22, su peor semana del año. ' +
+      'Cambia el color del botón de «Comprar» y, a la semana siguiente, recibe 48. «¡El problema era el botón!», dice.',
+    opciones: ['efecto-halo', 'olvido-de-la-regresion-a-la-media', 'sesgo-de-grupo'],
+    correcta: 'olvido-de-la-regresion-a-la-media',
+    explicacion:
+      'Con 48 pedidos, Rosa ha vuelto a una semana de las de siempre. Después de la peor semana del año, eso era lo más probable también con el botón antiguo. Quizá el color ayude, pero así no se sabe: podría enseñar cada botón a la mitad de los clientes, al azar, y comparar. No es efecto halo: Rosa no se deja llevar por una buena impresión general, sino por un cambio que llegó justo después de una semana muy mala.',
+  },
 ];
 
 // Tanda 2 (/practica/sesgos/tanda-2/, 17-12-2026): otro caso por sesgo, más sutil (sin la frase que delata el truco).
@@ -301,6 +311,16 @@ export const casosSesgosTanda2: CasoPractica[] = [
     correcta: 'olvido-de-la-tasa-base',
     explicacion:
       'Martín se queda con el parecido del canto y no tiene en cuenta qué pájaro es más habitual en ese parque. Si los dos cantan casi igual, una pequeña diferencia de parecido pesa poco al lado de «uno cada varios años» frente a «docenas». Podría ser el raro, pero para apuntarlo haría falta una pista mejor, como verlo. No es efecto de encuadre: nadie le ha contado el mismo dato de dos formas; tenía dos datos distintos y solo ha usado uno.',
+  },
+  {
+    id: 'el-espejo-del-aparcamiento',
+    caso:
+      'En el aparcamiento de un supermercado hay entre 3 y 6 golpes entre coches al año. El año pasado hubo 11, y la encargada mandó poner un espejo en la salida. ' +
+      'Este año ha habido 5. En la reunión enseña los dos números: «El espejo nos ha ahorrado seis golpes. Pongamos otro en cada tienda».',
+    opciones: ['sesgo-retrospectivo', 'sesgo-de-disponibilidad', 'olvido-de-la-regresion-a-la-media'],
+    correcta: 'olvido-de-la-regresion-a-la-media',
+    explicacion:
+      'Lo raro fue el año de los 11 golpes. Con 5, el aparcamiento ha vuelto a sus cifras de siempre, las que ya tenía sin espejo. Puede que el espejo ayude, pero esos dos números no lo demuestran, y mucho menos que haya evitado seis golpes. Mejor mirar varios años y comparar con aparcamientos parecidos que no lo tengan. No es sesgo de disponibilidad: la encargada no calcula con lo que más recuerda, sino con datos verdaderos a los que les falta lo habitual.',
   },
 ];
 
