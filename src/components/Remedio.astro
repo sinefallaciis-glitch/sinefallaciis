@@ -10,10 +10,11 @@
   .remedio p { margin: 0.6rem 0; }
   .remedio [hidden] { display: none !important; }
   .remedio [data-mensaje] { outline: none; }
-  .remedio .equipo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0.6rem 0; padding: 0; list-style: none; }
+  .remedio .equipo { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 0.6rem 0; padding: 0; list-style: none; }
   .remedio .equipo li { margin: 0; padding: 0.3rem 0.1rem; text-align: center; border: 2px solid var(--linea); border-radius: 8px; background: var(--papel); font-variant-numeric: tabular-nums; min-height: 3.4rem; }
   .remedio .equipo small { display: block; font-size: 0.75rem; color: var(--tinta); }
   .remedio .equipo b { font-size: 1.05rem; white-space: nowrap; }
+  @media (max-width: 379px) { .remedio .equipo { gap: 3px; } .remedio { padding: 0.7rem; } .remedio .equipo small { font-size: 0.7rem; } .remedio .equipo b { font-size: 0.9rem; letter-spacing: -0.03em; } }
   /* Los 5 con menos: borde grueso y rojo. Los 5 con más: borde azul de puntos (se distinguen también sin ver los colores). */
   .remedio .equipo .peor { border: 3px solid #a8432a; background: #fbe3da; color: #1f1b16; }
   .remedio .equipo .mejor { border: 3px dotted #2b5a8c; background: #e2edf8; color: #1f1b16; }
