@@ -3,7 +3,7 @@
 // Mismo formato que src/data/practica.ts, pero opciones y correcta son slugs de src/content/sesgos/.
 // Cada caso ilustra UN sesgo, de forma que ninguna de las otras dos opciones sea defendible.
 // Pares que se confunden y no deben ir juntos como opciones si el caso admite las dos:
-//   confirmación / disponibilidad, superviviente / disponibilidad, anclaje / encuadre, retrospectivo / confirmación.
+//   confirmación / disponibilidad, superviviente / disponibilidad, anclaje / encuadre, retrospectivo / confirmación, tasa base / confirmación.
 
 import type { CasoPractica } from './practica';
 
@@ -143,6 +143,16 @@ export const casosSesgos: CasoPractica[] = [
     explicacion:
       'Maya confunde «me suena» con «es cierto»: ha oído la frase muchas veces, pero nunca ha visto una prueba, y ni siquiera recuerda bien quién se la dijo. Antes de escribir un dato, ayuda preguntarse: ¿de dónde lo sé? ¿Lo he comprobado o solo lo he oído muchas veces? No es sesgo de confirmación: Maya no tenía una idea que quisiera defender ni buscó solo lo que le daba la razón; ha sido la repetición la que ha hecho que la frase le pareciera cierta.',
   },
+  {
+    id: 'el-arco-de-la-biblioteca',
+    caso:
+      'La biblioteca del instituto estrena un arco que pita si alguien sale con un libro sin registrar. «Es buenísimo: solo pita sin motivo con 1 de cada 20 personas», explica el conserje. ' +
+      'Cada día pasan 400 personas y, antes de poner el arco, solo faltaban unos dos libros al mes. Sale Darío y el arco pita. «Si casi nunca falla, algo te llevas», le dice el conserje.',
+    opciones: ['sesgo-de-disponibilidad', 'olvido-de-la-tasa-base', 'sesgo-retrospectivo'],
+    correcta: 'olvido-de-la-tasa-base',
+    explicacion:
+      'El conserje piensa en lo poco que falla el arco y se olvida de lo raro que es que alguien se lleve un libro. Con 400 personas al día, 1 de cada 20 son unos 20 pitidos sin motivo cada día; libros que faltaban antes del arco, unos dos al mes. Casi todos los pitidos son errores del arco. Mirar la mochila de Darío tiene sentido; darlo por culpable, no. No es sesgo de disponibilidad: no calcula con los casos que más recuerda, sino con un dato verdadero al que le falta otro.',
+  },
 ];
 
 // Tanda 2 (/practica/sesgos/tanda-2/, 17-12-2026): otro caso por sesgo, más sutil (sin la frase que delata el truco).
@@ -280,6 +290,17 @@ export const casosSesgosTanda2: CasoPractica[] = [
     correcta: 'efecto-de-verdad-ilusoria',
     explicacion:
       'Óscar no tiene ningún dato: solo ha oído la frase varias veces, sin que nadie dijera de dónde salía, y eso le basta para que le suene a hecho. Los clics estaban a la vista en el programa de envíos. La pregunta útil: «¿Esto lo sabemos o solo lo decimos mucho?». No es sesgo de confirmación: Óscar no tenía una idea propia que quisiera defender ni ha buscado pruebas que le den la razón; ni siquiera se lo ha planteado, porque la frase ya le sonaba a verdad.',
+  },
+  {
+    id: 'el-pajaro-de-martin',
+    caso:
+      'Martín graba un canto en el parque del barrio y lo pasa por una aplicación que solo compara sonidos: no sabe dónde ni cuándo se ha grabado. ' +
+      'Le propone dos pájaros que cantan casi igual. El primero encaja un poco mejor. ' +
+      'Su abuela, que lleva años saliendo a ver pájaros, le avisa: «Del primero vemos aquí uno cada varios años. Del segundo hay docenas en este parque». Martín apunta el primero en su cuaderno: «Es el que más se parece».',
+    opciones: ['efecto-de-verdad-ilusoria', 'efecto-de-encuadre', 'olvido-de-la-tasa-base'],
+    correcta: 'olvido-de-la-tasa-base',
+    explicacion:
+      'Martín se queda con el parecido del canto y no tiene en cuenta qué pájaro es más habitual en ese parque. Si los dos cantan casi igual, una pequeña diferencia de parecido pesa poco al lado de «uno cada varios años» frente a «docenas». Podría ser el raro, pero para apuntarlo haría falta una pista mejor, como verlo. No es efecto de encuadre: nadie le ha contado el mismo dato de dos formas; tenía dos datos distintos y solo ha usado uno.',
   },
 ];
 

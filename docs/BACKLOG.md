@@ -53,8 +53,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   se entiende y qué queda feo. Mejorar uno a fondo cada vez. También cuenta que la web sea bonita:
   portada hecha el 24-12 (`EscenaPortada.astro`, `DibujoPublico.astro`); un dibujo por falacia y sesgo, hecho el 26-12 (`src/data/dibujos.ts`; si gustan: usarlos en las barajas, en /practica/ y en las imágenes para compartir). Siguiente, dibujos para los cuentos sin animar, historias y libros. Los
   juegos, jugados enteros el 25-12 (salvo «El faro»). La urraca, redibujada el 25-12 (portada y El Trilero: si se retoca, en los dos sitios).
-- **Ficha sobre la tasa base** (falsas alarmas: un detector que acierta 9 de cada 10 y aun así casi todo lo que marca es falsa alarma). Ninguna
-  ficha lo explica.
+- **«Olvido de la tasa base»** hecha el 26-12 (15 de 16 pantallas; experimento en `src/components/Detector.astro`). Si gusta: el mismo tipo de experimento para tocar en otras fichas que se entienden mejor viéndolo
+  (falacia del jugador, sesgo del superviviente, regresión a la media), una versión para 9-12 con el arco de la biblioteca, y valorarla en la ruta de adolescentes de «Empieza aquí» y en `data/ideas-clave.json`.
 - **Ficha o apartado sobre la regresión a la media** (la bronca que «funciona» tras un mal partido): «Causa falsa» no la nombra.
 - «El bombo sin memoria» (juego sobre el azar y la lotería): **descartado por Miguel el 24-12**. No le gusta el tema para adolescentes y llegaba tarde (la
   lotería de Navidad ya había pasado). No volver a proponer nada de lotería. Las piezas ligadas a una fecha, proponerlas con semanas de antelación.
@@ -67,7 +67,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
 
 ## P2
-- **Glosario en 16,7 de 20 pantallas** (23-12, «Más en» dentro del desplegable): sitio para ~8 términos (ensayo controlado,
+- **Glosario en 17,1 de 20 pantallas** (26-12, «Más en» dentro del desplegable): sitio para ~7 términos (ensayo controlado,
   grupo de comparación, encuadre…). /para/9-12/ en 9,8 de 10 y /para/adultos/ en 9,9: no añadir nada sin quitar algo. Fichas en 16,0 justas (verdad ilusoria): la medida
   varía ±0,3, vigilar que no salten.
 - Mapa del sitio: las páginas sueltas se añaden a mano en `src/pages/sitemap.xml.ts`; el KPI «Páginas fuera del
@@ -78,7 +78,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   más sitios que mirar, un modo para mayores que pregunte «¿por qué no puede ser?», y versión en papel con tarjetas para
   clase. Probar la voz en un móvil de verdad.
 - **El Trilero**: 25 tratos desde el 24-12 (16 con trampa y 9 limpios). Al añadir más, cambiar la cifra en `el-trilero.astro`.
-- **Baraja de sesgos** hecha el 22-12 (12 cartas; falta el punto ciego, que podría ser un «comodín»). Si gusta, valorar
+- **Baraja de sesgos** hecha el 22-12 (12 cartas; faltan la tasa base y el punto ciego, que podría ser un «comodín»). Si gusta, valorar
   las dos barajas en la ruta de docentes de «Empieza aquí» y una hoja de reglas en una sola cara.
 - Ficha «Efecto de encuadre» en 15,6 de 16 pantallas (22-12, tarjeta de tiros libres): no alargarla.
 - Datos estructurados `LearningResource` en recursos (22-12): comprobarlos con Search Console cuando la haya (🔒).
@@ -107,7 +107,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
 - Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
 - Glosario: añadir términos nuevos (ensayo controlado, grupo de comparación) cuando tenga sitio (ver P1). «A ciegas» y «placebo», hechos el 06-12: vigilar que «a ciegas» en sentido figurado no active el recuadro.
-- Más sesgos (hay 13; «Efecto de verdad ilusoria» hecho el 18-12): exceso de confianza, efecto de mera exposición (ojo: se parece a la verdad ilusoria; distinguir bien gustar de creer).
+- Más sesgos (hay 14; «Efecto de verdad ilusoria» hecho el 18-12): exceso de confianza, efecto de mera exposición (ojo: se parece a la verdad ilusoria; distinguir bien gustar de creer).
 - «Efecto de verdad ilusoria» (18-12, 15,6 pantallas de 16): no alargarla. Valorarla en la ruta de adolescentes de «Empieza aquí» (cadenas, audios, bulos) y en la guía didáctica de 9-12 (el juego del «me suena»). Glosario posible: «fluidez». Cuento para peques posible (un rumor del patio que crece al repetirse, sin burla).
 - «Punto ciego del sesgo» (17-12, 14,9 pantallas de 16): no alargarla. Valorarla en la ruta de adolescentes o de docentes de «Empieza aquí». Su ejemplo del penalti se parece al caso «La entrada de Edu» (sesgo de grupo): si confunde, cambiarlo. Cuento para peques posible (p. ej. «tú haces trampa, yo no» en un juego).
 - «Prueba uno más difícil» (17-12, fichas de sesgos): medir si suben las visitas a /practica/sesgos/tanda-2/. Si funciona, lo mismo en falacias cuando haya una segunda tanda por falacia.

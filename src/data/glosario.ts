@@ -169,6 +169,13 @@ export const terminos: Termino[] = [
     mas: ['falacias/apelacion-a-la-mayoria', 'recursos/detectives-de-falacias'],
   },
   {
+    id: 'falso-positivo',
+    termino: 'Falso positivo',
+    definicion: 'El resultado de una prueba o un detector que dice «sí» cuando la respuesta correcta es «no». El error contrario, decir «no» cuando es que sí, se llama «falso negativo».',
+    ejemplo: 'El filtro marca como correo basura un mensaje de tu abuela: es un falso positivo. Si deja pasar un anuncio basura, es un falso negativo.',
+    mas: ['sesgos/olvido-de-la-tasa-base'],
+  },
+  {
     id: 'fuente',
     termino: 'Fuente',
     definicion: 'El lugar o la persona de donde sale una información. Conviene preguntarse quién lo dice, cómo lo sabe y si tiene algún interés.',
@@ -304,6 +311,7 @@ export const terminos: Termino[] = [
 
 // Formas concretas para los términos ambiguos o compuestos (ver la explicación de arriba).
 const formasEspeciales: Record<string, string[]> = {
+  'falso-positivo': ['falso positivo', 'falsos positivos'],
   causa: ['causas', 'la causa', 'una causa', 'causa falsa'],
   fuente: ['fuentes de información', 'fuente de información', 'fuente fiable', 'fuentes fiables'],
   'hecho-y-opinion': ['hecho y opinión', 'hechos y opiniones'],

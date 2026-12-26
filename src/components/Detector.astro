@@ -1,0 +1,118 @@
+---
+// Experimento de la ficha «Olvido de la tasa base»: 100 trabajos y un detector que acierta 9 de cada 10.
+// Da vida al <div data-detector> escrito en la ficha. Sin JavaScript queda vacío y la ficha se entiende igual
+// («La cuenta, paso a paso»). Todas las opciones dan números enteros: con n trabajos de IA se marcan 0,9·n y 0,1·(100−n).
+---
+<style is:global>
+  .detector:empty { display: none; }
+  .detector { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
+  .detector p { margin: 0.6rem 0; }
+  .detector ul { margin: 0.6rem 0; padding-left: 1.2rem; }
+  .detector [data-cambiar] { margin-bottom: 0.8rem; }
+  .detector:has([data-cambiar]:not([hidden])) [data-respuesta] { min-height: 6em; }
+  .detector [data-respuesta] { outline: none; } /* para que los botones no se muevan al cambiar el texto */
+  .detector [hidden] { display: none !important; }
+  .detector .hojas { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; margin: 0.4rem 0 0.8rem; }
+  .detector .hoja { aspect-ratio: 3 / 4; border-radius: 2px; background: #fffdf9; border: 1px solid #8f8576; }
+  .detector .marcados .hojas { grid-template-columns: repeat(10, 1fr); max-width: 24rem; }
+  .detector .marcados { border: 2px solid var(--acento); border-radius: 10px; padding: 0.5rem 0.7rem; margin: 0.8rem 0; background: var(--papel); }
+  .detector .marcados .hoja { display: grid; place-items: center; font-size: clamp(0.6rem, 2.6vw, 0.8rem); font-weight: 700; }
+  .detector .hoja.ia { background: #2b3558; border-color: #2b3558; color: #fff; }
+  .detector .opciones { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .detector .opciones button { font: inherit; font-weight: 600; min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid #8f8576; border-radius: 8px; background: #fffdf9; color: var(--tinta); cursor: pointer; }
+  .detector .opciones button[aria-pressed='true'] { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .detector .opciones button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .detector .leyenda { font-size: 0.9rem; }
+  .detector .leyenda .hoja { display: inline-block; width: 0.8rem; vertical-align: -0.15rem; margin-right: 0.2rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .detector .marcados .hoja { animation: detector-cae 0.35s backwards; animation-delay: calc(var(--n) * 25ms); }
+    @keyframes detector-cae { from { opacity: 0; transform: translateY(-0.8rem); } }
+  }
+  @media print { .detector { display: none; } }
+</style>
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-detector]');
+  if (caja) {
+    const hojas = (ia: number, mano: number, texto = false) =>
+      Array.from({ length: ia + mano }, (_, i) =>
+        `<span class="hoja${i < ia ? ' ia' : ''}" style="--n:${i}">${texto && i < ia ? 'IA' : ''}</span>`).join('');
+    const leyenda = '<p class="leyenda"><span class="hoja ia"></span>con IA · <span class="hoja"></span>sin IA</p>';
+    caja.innerHTML = `
+      <div data-antes>
+        <p><strong>Los 100 trabajos:</strong> 10 con IA y 90 sin IA.</p>
+        <div class="hojas" aria-hidden="true">${hojas(10, 90)}</div>
+        ${leyenda}
+        <p id="detector-pregunta">El detector marca los trabajos que le parecen hechos con IA. <strong>De los trabajos marcados, ¿cuántos crees que serán de tramposos?</strong></p>
+        <div class="opciones" role="group" aria-labelledby="detector-pregunta">
+          <button type="button" data-r="alta">Casi todos</button>
+          <button type="button" data-r="media">Más o menos la mitad</button>
+          <button type="button" data-r="baja">Casi ninguno</button>
+        </div>
+      </div>
+      <div data-despues hidden>
+        <p data-respuesta role="status" tabindex="-1"></p>
+        <div data-cambiar hidden>
+          <p id="detector-cuantos"><strong>¿Cuántos de los 100 usan IA?</strong> El detector es el mismo.</p>
+          <div class="opciones" role="group" aria-labelledby="detector-cuantos">
+            ${[0, 10, 20, 50].map((n) => `<button type="button" data-n="${n}">${n === 0 ? 'Ninguno' : n}</button>`).join('')}
+          </div>
+        </div>
+        <ul data-pasos></ul>
+        <div class="marcados">
+          <p data-marcados aria-live="polite"></p>
+          <div class="hojas" aria-hidden="true"></div>
+          ${leyenda}
+        </div>
+        <div data-alba>
+          <p>Uno de esos 18 trabajos es el de <strong>Alba</strong>. ¿Ha hecho trampa? No se puede saber: 9 de los 18 sí y los otros 9 no.</p>
+          <div class="opciones"><button type="button" data-seguir>¿Y si cambia el número de tramposos?</button></div>
+        </div>
+      </div>`;
+    const q = <T extends HTMLElement = HTMLElement>(s: string) => caja.querySelector<T>(s)!;
+    const ideas: Record<number, string> = {
+      0: 'Nadie ha hecho trampa y, aun así, el detector marca 10 trabajos. Todos por error.',
+      10: 'La mitad de los marcados son inocentes.',
+      20: 'Ya hay más tramposos que inocentes entre los marcados: 18 y 8.',
+      50: 'Si la mitad hace trampa, casi todos los marcados son tramposos. El detector no ha mejorado: lo que ha cambiado es el grupo.',
+    };
+    const pintar = (n: number) => {
+      const bien = (n * 9) / 10;
+      const mal = (100 - n) / 10;
+      q('[data-pasos]').innerHTML =
+        (n ? `<li>De los ${n} con IA, pilla <strong>${bien}</strong>.</li>` : '') +
+        `<li>De los ${100 - n} sin IA, marca por error <strong>${mal}</strong>.</li>`;
+      q('[data-marcados]').innerHTML = `<strong>Trabajos marcados: ${bien + mal}</strong> (${bien} con IA y ${mal} sin IA)`;
+      q('.marcados .hojas').innerHTML = hojas(bien, mal, true);
+      caja.querySelectorAll<HTMLElement>('[data-n]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.n) === n)));
+    };
+    const alInicio = () => {
+      q('[data-respuesta]').focus({ preventScroll: true });
+      if (caja.getBoundingClientRect().top < 0) caja.scrollIntoView();
+    };
+    const respuestas: Record<string, string> = {
+      alta: 'Eso parece, porque falla poco. Pero no: solo <strong>la mitad</strong> son de tramposos. La otra mitad son de inocentes. Mira por qué:',
+      media: '¡Eso es! <strong>La mitad</strong> son de tramposos y la otra mitad, de inocentes. Mira por qué:',
+      baja: 'Son más: <strong>la mitad</strong>. La otra mitad son de inocentes. Mira por qué:',
+    };
+    caja.querySelectorAll<HTMLElement>('[data-r]').forEach((b) =>
+      b.addEventListener('click', () => {
+        q('[data-respuesta]').innerHTML = respuestas[b.dataset.r!];
+        pintar(10);
+        q('[data-antes]').hidden = true;
+        q('[data-despues]').hidden = false;
+        alInicio();
+      }));
+    q('[data-seguir]').addEventListener('click', () => {
+      q('[data-alba]').hidden = true;
+      q('[data-cambiar]').hidden = false;
+      q('[data-respuesta]').textContent = 'Prueba a cambiar cuántos hacen trampa y mira a quién marca el detector.';
+      alInicio();
+    });
+    caja.querySelectorAll<HTMLElement>('[data-n]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const n = Number(b.dataset.n);
+        pintar(n);
+        q('[data-respuesta]').textContent = ideas[n];
+      }));
+  }
+</script>
