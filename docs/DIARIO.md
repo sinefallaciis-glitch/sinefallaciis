@@ -5,15 +5,17 @@ Registro de cada revisión. Lo más reciente, arriba.
 ## 2026-12-26 (sábado, 3.ª revisión) · «Olvido de la tasa base»: por qué una buena alarma puede acusar a inocentes
 
 **Hecho**
-- **Ficha nueva: «Olvido de la tasa base»** (/sesgos/olvido-de-la-tasa-base/; adolescentes y adultos). Ninguna ficha explicaba las falsas alarmas. Empieza con un **experimento para tocar**: un detector de
+- **Ficha nueva: «Olvido de la tasa base»** (/sesgos/olvido-de-la-tasa-base/; adolescentes y adultos). Ninguna ficha explicaba los falsos positivos. Empieza con un **experimento para tocar**: un detector de
   textos hechos con IA, inventado, que acierta 9 de cada 10 marca el trabajo de Alba. Quien lee dice qué probabilidad hay de que la haya pillado, ve a quién ha marcado (9 con IA y 9 sin ella) y cambia cuántos
   alumnos usan IA. Componente `Detector.astro`; sin JavaScript queda la cuenta escrita.
-- Con su dibujo, dos casos de práctica (el arco de la biblioteca y el pájaro de Martín), «Falsa alarma» en el glosario y enlaces desde «Sesgo de disponibilidad» y el libro de Kahneman.
+- Con su dibujo, dos casos de práctica (el arco de la biblioteca y el pájaro de Martín), «Falso positivo» en el glosario y enlaces desde «Sesgo de disponibilidad» y el libro de Kahneman.
 - **Rigor** (sin haber visto la redacción): las cinco fuentes, confirmadas con búsqueda web (los originales completos de 1973, 1978 y 1996 no se pudieron leer: se usaron resúmenes y estudios posteriores). Dos cambios
   obligatorios, hechos: a Koehler (1996) se le atribuía algo que su resumen no dice, y el caso del arco tenía un fallo de lógica.
 - **Lector escéptico**: nueve cambios obligatorios, hechos. Entre ellos: faltaba decir que el trabajo era sin IA; en el caso del pájaro, Martín podía tener razón; y el aviso del banco no prevenía de las estafas por mensaje.
 - **Pedagógica**: siete obligatorios, hechos; el principal, quitar 9-12 del público (es densa en números para esa edad).
 - **QA**: nada obligatorio; hechas tres de sus cuatro sugerencias (los botones ya no se mueven al pulsarlos y el lector de pantalla anuncia las cifras). Los retoques finales los he mirado yo, no un segundo revisor.
+- **Miguel, tras leerla: «falsa alarma» no es lo mismo que «falso positivo».** En textos técnicos se usan como sinónimos, pero en el habla corriente una falsa alarma es un susto que acaba en nada, y un trabajo mal
+  marcado no es eso. Ahora la ficha, el experimento, la práctica y el glosario dicen «falso positivo» o «por error», y la tasa base está definida de otra forma. Releído por un revisor nuevo.
 - PR #90 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
 
 **KPIs antes → después**

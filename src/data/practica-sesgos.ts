@@ -151,7 +151,7 @@ export const casosSesgos: CasoPractica[] = [
     opciones: ['sesgo-de-disponibilidad', 'olvido-de-la-tasa-base', 'sesgo-retrospectivo'],
     correcta: 'olvido-de-la-tasa-base',
     explicacion:
-      'El conserje piensa en lo poco que falla el arco y se olvida de lo raro que es que alguien se lleve un libro. Con 400 personas al día, 1 de cada 20 son unos 20 pitidos sin motivo cada día; libros que faltaban antes del arco, unos dos al mes. Casi todos los pitidos son falsas alarmas. Mirar la mochila de Darío tiene sentido; darlo por culpable, no. No es sesgo de disponibilidad: no calcula con los casos que más recuerda, sino con un dato verdadero al que le falta otro.',
+      'El conserje piensa en lo poco que falla el arco y se olvida de lo raro que es que alguien se lleve un libro. Con 400 personas al día, 1 de cada 20 son unos 20 pitidos sin motivo cada día; libros que faltaban antes del arco, unos dos al mes. Casi todos los pitidos son errores del arco. Mirar la mochila de Darío tiene sentido; darlo por culpable, no. No es sesgo de disponibilidad: no calcula con los casos que más recuerda, sino con un dato verdadero al que le falta otro.',
   },
 ];
 
