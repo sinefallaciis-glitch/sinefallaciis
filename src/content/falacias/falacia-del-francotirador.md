@@ -21,14 +21,15 @@ Vas a tirar bolas de pintura a una pared **con los ojos vendados**. Y aun así v
 <details>
 <summary>El truco del juego</summary>
 
-Las 30 bolas caen siempre **al azar**. Aun así, en algún sitio quedan varias juntas. Si pintas la diana ahí después de
-tirar, parece puntería. Si la dejas quieta y vuelves a tirar, casi siempre caen menos dentro.
+Las bolas caen siempre **al azar**. Si pintas una diana alrededor de cada mancha, todas dan en el centro: no puedes fallar.
+Si las dianas ya están pintadas cuando tiras, casi ninguna bola da en el centro. Y si alguna da, es por suerte.
 </details>
 
 ## Qué es
 
-Imagina a un vaquero que hace lo mismo que en el juego. Dispara sin apuntar contra la pared de un granero. Luego busca el sitio donde hay más agujeros
-juntos y pinta una diana alrededor. Al día siguiente presume: «¡Mirad qué puntería!».
+Imagina ahora a un vaquero que hace una trampa parecida, pero con una sola diana. Dispara sin apuntar contra la pared de
+un granero. Luego busca el sitio donde hay más agujeros juntos y pinta la diana alrededor. Al día siguiente presume:
+«¡Mirad qué puntería!». De los agujeros que quedan fuera no dice nada.
 
 Ese chiste da nombre a la falacia. En inglés se llama *Texas sharpshooter*, «el francotirador de Texas».
 Nadie sabe bien quién lo contó primero. Hay historias parecidas, sin Texas, mucho más antiguas.

@@ -64,7 +64,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   vino», «El gallo Ramón», «Los dos tarros de la rana Rita», «La encuesta del brócoli» (25-12) y «El canguro Simón» (26-12).
   **Siguiente: «El misterio del bocadillo de la osa Olga».** /cuentos/ está en 9,6 de 10 pantallas y /para/peques/ en 9,3 (27-12): antes de otro cuento, ganar sitio (p. ej. que los animados no salgan dos veces, o quitar «Para:»). Motor común en `public/cuentos-animados/motor.js` (al principio explica cómo se escribe un guion). Tarjetas
   de dos en dos en el móvil desde el 25-12 (`CuentoDestacado.astro`). Voces grabadas desde el 25-12 (`scripts/voces-cuentos/LEEME.md`), pendientes de que Miguel las escuche; si no convencen, grabarlas con personas. No escribir cuentos nuevos solo de texto.
-- **«Falacia del francotirador»**, experimento hecho el 27-12 (`src/components/Diana.astro`, 14,4 de 16 pantallas). Si gusta: valorarla en las rutas de 9-12 y de adolescentes de «Empieza aquí», y en la guía de 9-12 (con pegatinas en una cartulina).
+- **«Falacia del francotirador»**, experimento hecho el 27-12 (`src/components/Diana.astro`, 14,4 de 16 pantallas). Si gusta: valorarla en las rutas de 9-12 y de adolescentes de «Empieza aquí», y en la guía de 9-12 (con pegatinas redondas en una cartulina y dianas pintadas después).
 - **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
 
 ## P2
