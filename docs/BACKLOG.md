@@ -34,6 +34,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Historias con opciones, en formato videojuego** (Miguel, 23-12): hechas el 23-12 /juegos/el-poto-mustio/ (9-12) y /juegos/ya-que-estamos/
     (adolescentes, coste hundido; fines de semana en `MUNDOS`, textos en `CHAT`, `MIRAR` y `FINALES`). Si gustan, la siguiente para peques o sobre
     disponibilidad. Si cambia un dato del libro-juego, cambiarlo también en el videojuego.
+  - **«A la caza del bulo»** (27-12, acción en 3D; `public/juegos/a-la-caza-del-bulo/`): textos en `bulos.js`, dibujos en `escena.js`, motor en `juego.html`, música en `scripts/sonidos-juegos/bulo.py`. Probarlo en un móvil de verdad (fluidez,
+    gestos, dificultad y sonido). Si gusta: más bulos y mundos (nieve, feria, bajo el mar), otros personajes y retos del día. Más acción y menos lectura es lo que Miguel pide en los juegos nuevos.
+  - Clase preparada «Puntería a ciegas» y página de docentes rehecha: **descartadas por Miguel el 27-12** (PR #97). No volver a proponerlas.
   - «El último trozo de tarta» (juegos de sobremesa): **descartado por Miguel el 23-12**. No volver a proponerlo.
   - **Bloque «Para jugar» en la portada** (23-12, con dibujos desde el 24-12; portada en 8,7 de 10 pantallas): cambiar sus seis enlaces de vez en cuando
     (constante `paraJugar` en `src/pages/index.astro`) y, cuando haya visitas, ver cuáles se abren.

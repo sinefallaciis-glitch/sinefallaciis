@@ -1,0 +1,65 @@
+---
+// «A la caza del bulo» (/juegos/a-la-caza-del-bulo/, 27-12-2026): juego de acción en 3D con Three.js (MIT, public/juegos/vendor/).
+// En public/juegos/a-la-caza-del-bulo/: bulos.js (todos los textos), escena.js (dibujos), juego.html (motor y menús) y sonidos/.
+import Base from '../../layouts/Base.astro';
+import Comentario from '../../components/Comentario.astro';
+import Juego from '../../components/Juego.astro';
+---
+
+<Base
+  titulo="A la caza del bulo"
+  material={{ tipo: 'juego', publico: ['mayores', 'jovenes', 'adultos'] }}
+  descripcion="Juego de acción en 3D: persigue a un bulo por los tejados, esquiva los ecos y sigue la pista hasta quien lo dijo primero. Gratis, en el móvil o el ordenador."
+>
+  <p class="antetitulo"><a href="/juegos/">Juegos</a> · Desde 9 años, adolescentes y adultos</p>
+  <h1>A la caza del bulo</h1>
+  <p class="intro">
+    Un bulo anda suelto y engorda cada vez que alguien lo repite. Súbete a tu tabla voladora, persíguelo a toda velocidad
+    y descubre qué pasó de verdad. ¿Un dragón en el ayuntamiento? Seguro que no era para tanto.
+  </p>
+
+  <Juego src="/juegos/a-la-caza-del-bulo/juego.html" titulo="A la caza del bulo, juego de acción en 3D" texto="Jugar" imagen="/juegos/a-la-caza-del-bulo/portada.jpg" propio />
+
+  <h2>Cómo se juega</h2>
+  <ul>
+    <li><strong>En el móvil:</strong> desliza el dedo a los lados para esquivar, hacia arriba para saltar y hacia abajo para agacharte.</li>
+    <li><strong>Con teclado:</strong> las flechas o WASD. La P es la pausa.</li>
+    <li><strong>Los ecos rosas</strong> son gente repitiendo el bulo. Si chocas con uno, tú también lo repites y el bulo engorda. También engorda si te das un golpe o fallas un cruce.</li>
+    <li><strong>Cada mundo tiene su peligro:</strong> carriles que arden en los tejados, olas en el puerto y el foco de una nave en el campo.</li>
+    <li><strong>Las lupas</strong> cargan el turbo. Con él revientas los ecos y puedes embestir al bulo. Se lanza con el botón redondo o la barra espaciadora.</li>
+    <li><strong>En cada cruce</strong> hay tres carteles. Elige el que te acerque más al principio del bulo. Si aciertas, el bulo pierde una exageración. Si se acaba el tiempo, sigues por tu carril.</li>
+  </ul>
+  <p>
+    Hay tres bulos, de unos dos minutos cada uno, y una carrera sin fin para batir tu récord. Las estrellas abren tablas nuevas.
+    Si quieres leer los carteles con calma, marca «Sin límite de tiempo en los cruces».
+  </p>
+  <p class="meta">
+    Necesita un navegador con gráficos en 3D; en móviles antiguos puede ir lento. Tus estrellas y tu récord solo se guardan en tu dispositivo.
+  </p>
+
+  <h2>Para cazar bulos de verdad</h2>
+  <p>El truco del juego sirve fuera de él: en vez de discutir si algo es verdad, tira del hilo.</p>
+  <ul>
+    <li><strong>¿Quién lo dijo primero?</strong> Que lo repitan muchos <a href="/falacias/apelacion-a-la-mayoria/">no lo hace verdad</a>, y oírlo muchas veces hace que <a href="/sesgos/efecto-de-verdad-ilusoria/">parezca más cierto</a>.</li>
+    <li><strong>¿Lo vio, o se lo contaron?</strong> Que lo diga alguien famoso <a href="/falacias/apelacion-a-la-autoridad/">no es una prueba</a>. ¿Estaba allí? ¿Sabe del tema?</li>
+    <li><strong>¿Se puede comprobar?</strong> Que nadie haya demostrado que es falso <a href="/falacias/apelacion-a-la-ignorancia/">no demuestra que sea cierto</a>.</li>
+  </ul>
+  <p>Y antes de pasar un mensaje, <a href="/recursos/tres-preguntas-antes-de-compartir/">tres preguntas antes de compartir</a>.</p>
+
+  <div class="caja">
+    <p><strong>Para hablar después:</strong> al final de cada bulo se ve cómo creció, de la verdad a la exageración. ¿En qué paso
+    cambió más? ¿Mintió alguien a propósito, o cada uno añadió un poquito? Inventad una cadena así: una frase aburrida y cuatro personas que la exageran.</p>
+  </div>
+
+  <p class="meta">
+    ¿Te ha gustado? Prueba <a href="/juegos/la-bruma/">La Bruma</a>, también en 3D, o el misterio de <a href="/recursos/el-rumor-del-patio/">El rumor del patio</a>.
+    Hecho con Three.js (licencia MIT). La música y los sonidos salen de grabaciones de dominio público.
+  </p>
+
+  <Comentario titulo="A la caza del bulo" pagina="/juegos/a-la-caza-del-bulo/" />
+</Base>
+
+<style>
+  .intro { max-width: var(--ancho-texto); font-size: 1.2rem; }
+  ul, p { max-width: 46rem; }
+</style>

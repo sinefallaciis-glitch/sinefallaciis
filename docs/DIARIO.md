@@ -2,6 +2,29 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-27 (domingo, 4.ª revisión) · «A la caza del bulo», videojuego de acción en 3D
+
+**Primera propuesta, descartada por Miguel** (PR #97, cerrada): una clase preparada y la página de docentes rehecha. Pidió otro videojuego, más atractivo y entretenido que los que hay. De tres ideas eligió esta, y salvar solo los dibujos de los recursos.
+
+**Hecho**
+- **«A la caza del bulo»** (/juegos/a-la-caza-del-bulo/, desde 9 años). Se persigue a un bulo con forma de monstruo sobre una tabla voladora: esquivar, saltar, agacharse y embestirlo con el turbo. Chocar con un eco es repetirlo, y engorda. En cada cruce
+  se elige el cartel que más acerca al principio; al acertar, el bulo pierde una exageración, hasta llegar a lo que pasó de verdad (el dragón del ayuntamiento era el conserje roncando). Tres mundos, cada uno con su peligro, carrera sin fin y cinco tablas.
+- Poco texto y mucha acción: los juegos anteriores son de leer y elegir. Música propia, tocada con instrumentos grabados.
+- **Dibujo propio para los 10 recursos**; el KPI «sin dibujo» los cuenta desde hoy.
+- El juego sale el primero en /juegos/ y en la portada (sustituye allí a «El poto mustio», que sigue en /juegos/).
+- **Lector escéptico, rigor y pedagógica** (un solo revisor): acertó 20 de 20 cruces a ciegas (eran fáciles) y puso once obligatorios, hechos. Ahora hay dos variantes por cruce y carteles que parecen buenos pero alejan del principio. También se corrigió que la carrera sin fin daba a
+  entender que los bulos eran ciertos.
+- **Lectura en voz alta** por un tercero: siete obligatorios, hechos.
+- **QA**, en dos rondas y jugando: nueve obligatorios, hechos (huecos que no se veían, tarjetas que se elegían sin querer, el botón de salir tapaba el juego). De su opinión como jugador salen los peligros de cada mundo, la embestida y la racha. Los últimos retoques los he comprobado yo.
+- PR #96 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: la fluidez y los gestos en un móvil de verdad, y cómo suena.
+
+**KPIs antes → después**
+- Juegos 6 → 7 · recursos con dibujo 0 → 10 de 10 · fichas 79 (sin cambios) · portada 8,8 → 8,8, /juegos/ 6,4 → 7 y /recursos/ 4,6 → 5,2 de 10 pantallas · enlaces rotos 0 · demasiado largas 0 ✅. Audiencia: 10 visitas estimadas en 7 días.
+
+**Siguiente**: lo que diga Miguel al jugarlo; después, otro cuento de solo texto, a animado («Las piedras del mapache Toni»).
+
 ## 2026-12-27 (domingo, 3.ª revisión) · Reto del día: 16 casos nuevos, y a veces no hay trampa
 
 **Hecho** (ninguna ficha nueva: mejorar algo que ya existe)

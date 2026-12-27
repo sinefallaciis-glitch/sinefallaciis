@@ -302,7 +302,7 @@ const kpis = {
     ideasRepetidas,
     // Cuentos que solo se pueden leer (sin versión animada) y fichas de ideas con un experimento para tocar dentro (27-12-2026; solo datos)
     cuentosSoloTexto: fichas.filter((f) => f.seccion === 'cuentos' && !f.datos.animado).length,
-    fichasConExperimento: fichas.filter((f) => /^<div class="\w+" data-(detector|podcast|remedio|diana)>/m.test(leer(path.join(RAIZ, 'src/content', `${f.id}.md`)))).map((f) => f.id),
+    fichasConExperimento: fichas.filter((f) => /^(falacias|sesgos)\//.test(f.id) && /^<div class="\w+" data-(detector|podcast|remedio|diana)>/m.test(leer(path.join(RAIZ, 'src/content', `${f.id}.md`)))).map((f) => f.id),
     pctFalaciasConPractica: pct(falaciasTodas.length - falaciasSinPractica.length, falaciasTodas.length),
     falaciasSinPractica,
     pctSesgosConPractica: pct(sesgosTodos.length - sesgosSinPractica.length, sesgosTodos.length),
@@ -322,8 +322,8 @@ const kpis = {
     paginasFueraDelMapa: tecnico.fueraDelMapa,
     // Fichas sin imagen propia para compartir (public/og/<sección>/<ficha>.png): se arregla con `npm run og`
     fichasSinImagenOg: fichas.filter((f) => !fs.existsSync(path.join(RAIZ, 'public/og', `${f.id}.png`))).map((f) => f.id),
-    // Falacias, sesgos, historias, libros y cuentos (menos los animados, que usan su portada) sin viñeta en src/data/dibujos.ts (26 y 27-12-2026)
-    fichasSinDibujo: fichas.filter((f) => /^(falacias|sesgos|historias|libros|cuentos)\//.test(f.id) && !f.datos.animado && !DIBUJOS.includes(`'${f.id}':`)).map((f) => f.id),
+    // Fichas de todas las secciones (menos los cuentos animados, que usan su portada; recursos, desde el 27-12) sin viñeta en src/data/dibujos.ts (26 y 27-12-2026)
+    fichasSinDibujo: fichas.filter((f) => /^(falacias|sesgos|historias|libros|cuentos|recursos)\//.test(f.id) && !f.datos.animado && !DIBUJOS.includes(`'${f.id}':`)).map((f) => f.id),
   },
 };
 
@@ -390,7 +390,7 @@ ${pantallas?.largas.length ? 'Demasiado largas en el móvil: ' + pantallas.larga
 | Imágenes sin texto alternativo | ${t.imagenesSinAlt} ${ok(t.imagenesSinAlt === 0)} | 0 |
 | Páginas sin meta descripción | ${t.paginasSinDescripcion.length} ${ok(t.paginasSinDescripcion.length === 0)} | 0 |
 | Fichas sin imagen para compartir | ${t.fichasSinImagenOg.length} ${ok(t.fichasSinImagenOg.length === 0)} | 0 |
-| Falacias, sesgos, historias, libros y cuentos sin dibujo | ${t.fichasSinDibujo.length} ${ok(t.fichasSinDibujo.length === 0)} | 0 |
+| Fichas sin dibujo (los cuentos animados usan su portada) | ${t.fichasSinDibujo.length} ${ok(t.fichasSinDibujo.length === 0)} | 0 |
 | Páginas fuera del mapa del sitio (sitemap.xml) | ${t.paginasFueraDelMapa.length} ${ok(t.paginasFueraDelMapa.length === 0)} | 0 |
 ${t.paginasFueraDelMapa.length ? '\nFuera del mapa del sitio: ' + t.paginasFueraDelMapa.join(', ') + '\n' : ''}${t.fichasSinImagenOg.length ? '\nSin imagen para compartir (ejecuta `npm run og`): ' + t.fichasSinImagenOg.join(', ') + '\n' : ''}${t.fichasSinDibujo.length ? '\nSin dibujo (añádelo en src/data/dibujos.ts): ' + t.fichasSinDibujo.join(', ') + '\n' : ''}${t.detalleEnlacesRotos.length ? '\nEnlaces rotos:\n' + t.detalleEnlacesRotos.map((e) => '- ' + e).join('\n') : ''}
 ${t.paginas === 0 ? '\n⚠️ No hay carpeta dist/: ejecuta `npm run build` antes.' : ''}`);

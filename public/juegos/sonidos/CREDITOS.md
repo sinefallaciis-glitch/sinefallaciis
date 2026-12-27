@@ -12,3 +12,12 @@ Todo es de dominio público (CC0). No hace falta citar a nadie, pero lo dejamos 
 | `sirena` | tuba y trombón grabados, tocando a la vez: VSCO-2-CE (CC0), los mismos paquetes |
 
 `nota`, `gana` y `toca` son los de los cuentos: `public/cuentos-animados/sonidos/`.
+
+## «A la caza del bulo» (`public/juegos/a-la-caza-del-bulo/sonidos/`)
+
+Se preparan con `scripts/sonidos-juegos/bulo.py`. También CC0.
+
+| Archivo | Origen |
+|---|---|
+| `tejados`, `puerto`, `noche` (música propia) | instrumentos grabados: piano, violonchelos, violines, trompa, tuba y bombo de VSCO-2-CE y caja china de VCSL (Versilian Studios, CC0), paquetes npm `@minicut/music-samples-1` y `-2`; palmas y golpe metálico de `game-sound-effects` 0.2.5 |
+| los demás | `game-sound-effects` 0.2.5 (CC0): de `opengameart/`, `rpg-audio/` e `impact-sounds/`; cuál es cada uno se ve en el script |

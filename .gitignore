@@ -16,3 +16,6 @@ Thumbs.db
 .env.*
 .dev.vars
 .wrangler/
+
+# Restos de los programas de Python
+__pycache__/
