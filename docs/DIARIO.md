@@ -2,6 +2,26 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-27 (domingo, 3.ª revisión) · Reto del día: 16 casos nuevos, y a veces no hay trampa
+
+**Hecho** (ninguna ficha nueva: mejorar algo que ya existe)
+- **16 casos nuevos en el Reto del día** (/reto/), uno cada dos días del 30 de diciembre al 29 de enero. Desde mañana solo quedaban casos que ya están en /practica/. Van desde un batido de plátano, queso y gominolas hasta
+  alguien que juega al Reto y cree que los sesgos ya no le afectan.
+- **Pregunta nueva: «¿Hay trampa?»**, en ocho de ellos. En cuatro la respuesta es «Ninguna: razona bien». Quien aprende falacias tiende a verlas en todas partes; reconocer un buen razonamiento también es pensar críticamente.
+- **Fallo corregido**: el orden de los días se calculaba con las listas de /practica/. Al añadir allí un caso se movían los retos, y desde el 28 se habrían movido también los de días ya jugados. Ahora el orden está escrito a mano y la compilación avisa si falta un caso.
+- **Modo de revisión** solo en la vista previa: `/reto/?revisar=2026-12-30` enseña juntos los casos que aún no han llegado, con su fecha.
+- **Lector escéptico**: 16 de 16 a ciegas; seis obligatorios, hechos. Entre ellos, la lubina podía ser barata de verdad para ese restaurante y el encargado que presumía de croquetas quizá estaba dando una excusa válida (ahora es una pastelería).
+- **Rigor y pedagógica** (un solo revisor): soluciones y cuentas correctas; siete obligatorios de redacción, hechos.
+- **Relectura en voz alta** de la versión corregida, por un lector nuevo: un obligatorio (el truco de la lubina aconsejaba lo que Félix ya había hecho) y tres sugerencias, hechos. Estos últimos retoques los he comprobado yo.
+- **QA**: sin fallos; los días ya jugados enseñan el mismo caso que antes. Hecha una de sus sugerencias (el texto de compartir).
+- PR #95 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**KPIs antes → después**
+- Casos del Reto 70 → 86 (propios 14 → 30); da la vuelta el 22 de febrero → 10 de marzo · /reto/ 4,7 de 20 pantallas · fichas 79 (sin cambios) · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots; medido antes de
+  los cambios, no incluye /reto/). Audiencia: 10 visitas estimadas en 7 días.
+
+**Siguiente**: preparar con Miguel el primer paso para darse a conocer en enero (`docs/DIFUSION.md`).
+
 ## 2026-12-27 (domingo, 2.ª revisión) · «El misterio del bocadillo de la osa Olga», sexto cuento animado
 
 **Hecho** (nada nuevo: un cuento que solo era texto pasa a cuento animado)
