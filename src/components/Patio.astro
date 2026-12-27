@@ -1,0 +1,201 @@
+---
+// Experimento de la ficha «Generalización apresurada» (27-12-2026): un patio con 100 alumnos (65 quieren playa y 35 montaña). Quien juega
+// pregunta a 3; luego diez libretas de 3 no se ponen de acuerdo, diez libretas de 30 sí, y las 20 respuestas de Vero engañan porque son
+// todas de la cola de la pared de escalar. Enseña las dos mitades de la ficha: pocos casos y casos que no se parecen al resto.
+// Da vida al <div data-patio> escrito en la ficha. El azar es de verdad: con 3, las diez libretas coinciden unas 4 veces de cada 100 (el texto dice que es raro);
+// con 30, alguna se equivoca o empata a veces. En la cola hay 17 de montaña y 3 de playa; en el resto, 18 y 62.
+// Sin JavaScript queda la explicación escrita («El truco del juego»).
+---
+<style is:global>
+  .patio:empty { display: none; }
+  .patio { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
+  @media (max-width: 379px) { .patio { padding: 0.7rem; } }
+  .patio p { margin: 0.6rem 0; }
+  /* Con JavaScript, el hueco se reserva antes de que cargue el juego: así el texto de debajo no salta. */
+  @media (scripting: enabled) { .patio:empty { display: block; min-height: min(calc(82vw + 5.2rem), 31rem); } }
+  .patio [data-mensaje] { outline: none; }
+  .patio svg.escena { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 auto; border-radius: 8px; touch-action: manipulation; }
+  .patio svg.escena.elegir { cursor: pointer; }
+  .patio svg.icono { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; margin-right: 0.15em; }
+  .patio .leyenda { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; justify-content: center; margin: 0.5rem 0 0; font-size: 0.95rem; }
+  .patio .nada { white-space: nowrap; }
+  .patio .opciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 0; }
+  .patio .opciones button { font: inherit; font-weight: 600; min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid #8f8576; border-radius: 8px; background: #fffdf9; color: #1f1b16; cursor: pointer; }
+  .patio .opciones button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .patio .sale { animation: patio-sale 0.3s backwards; transform-box: fill-box; transform-origin: center; }
+    @keyframes patio-sale { from { opacity: 0; transform: scale(0.3); } }
+  }
+  /* Móvil tumbado: el patio, más pequeño, para que quepa también la respuesta. */
+  @media (max-height: 450px) { .patio svg.escena { max-width: 15rem; } }
+  @media print { .patio { display: none; } }
+</style>
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-patio]');
+  if (caja) {
+    const ANCHO = 300, ALTO = 214, POCOS = 3, MUCHOS = 30, LIBRETAS = 10;
+    type Nino = { x: number; y: number; playa: boolean; cola: boolean; piel: string; pelo: string };
+    type Libreta = { playa: number; total: number };
+    const PLAYA = '#1f6fb2', MONTANA = '#c4530f';
+    const pieles = ['#f3d1b0', '#e0ac7e', '#b97a4b', '#8a5532', '#f7dcc4'], pelos = ['#3a2a1e', '#6b4423', '#1f1b16', '#b8803a', '#8c3f1f'];
+    const forma = (playa: boolean) => playa ? `<circle r="6" fill="${PLAYA}"/>` : `<path d="M0 -7L7.5 6H-7.5Z" fill="${MONTANA}"/>`;
+    const icono = (playa: boolean) => `<svg class="icono" viewBox="-8 -8 16 16" aria-hidden="true">${forma(playa)}</svg>`;
+
+    caja.innerHTML = `
+      <svg class="escena" viewBox="0 0 ${ANCHO} ${ALTO}" role="img"></svg>
+      <p class="leyenda"><span>${icono(true)} quiere playa</span><span>${icono(false)} quiere montaña</span></p>
+      <div data-mensaje role="status" tabindex="-1"></div>
+      <div class="opciones" data-botones role="group" aria-label="Qué hacer ahora"></div>`;
+    const svg = caja.querySelector<SVGSVGElement>('svg.escena')!;
+    const mensaje = caja.querySelector<HTMLElement>('[data-mensaje]')!;
+    const opciones = caja.querySelector<HTMLElement>('[data-botones]')!;
+    let ninos: Nino[] = [], vistos = new Set<Nino>(), mios: Nino[] = [], apunto = false, eligiendo = false, primeras: Libreta[] = [];
+
+    const barajar = <T,>(lista: T[]): T[] => {
+      const a = [...lista];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    };
+    const al = <T,>(lista: T[]): T => lista[Math.floor(Math.random() * lista.length)];
+    const crear = () => {
+      const grupo = (cola: boolean, columnas: number, filas: number, x0: number, paso: number, cuantos: number, playa: number) => {
+        const quieren = barajar(Array.from({ length: cuantos }, (_, i) => i < playa));
+        return quieren.map((q, i): Nino => ({
+          x: x0 + (i % columnas) * paso + (Math.random() - 0.5) * 4, y: 20 + Math.floor(i / columnas) * ((ALTO - 34) / (filas - 1)) + (Math.random() - 0.5) * 5,
+          playa: q, cola, piel: al(pieles), pelo: al(pelos),
+        }));
+      };
+      ninos = [...grupo(false, 10, 8, 13, 20.5, 80, 62), ...grupo(true, 3, 7, 229, 20, 20, 3)];
+      vistos = new Set(); primeras = [];
+    };
+    const contar = (lista: Nino[]): Libreta => ({ playa: lista.filter((n) => n.playa).length, total: lista.length });
+    const preguntarA = (n: number) => contar(barajar(ninos).slice(0, n));
+
+    const patio = (nuevos: Nino[] = [], etiqueta = '') => {
+      const presas = Array.from({ length: 14 }, (_, i) => `<circle cx="${i % 2 ? 297 : 284}" cy="${10 + i * 14.6}" r="2.2" fill="${['#c62f24', '#f2c230', '#2f7d5b'][i % 3]}"/>`).join('');
+      const gente = [...ninos].sort((a, b) => a.y - b.y).map((n) => {
+        const cuerpo = vistos.has(n) ? `<g transform="translate(0 4)">${forma(n.playa)}</g>` : '<rect x="-5" y="-2" width="10" height="11" rx="3.5" fill="#9b958a"/>';
+        return `<g transform="translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})"><g ${nuevos.includes(n) ? 'class="sale"' : ''}>${cuerpo}<circle cy="-6" r="4.6" fill="${n.piel}"/><path d="M-4.8 -6a4.8 4.8 0 0 1 9.6 0q-4.8 -2.6 -9.6 0Z" fill="${n.pelo}"/></g></g>`;
+      }).join('');
+      svg.innerHTML = `<rect width="${ANCHO}" height="${ALTO}" fill="#dfe6cf"/><path d="M8 ${ALTO / 2}H206M107 6V${ALTO - 6}" stroke="#fff" stroke-width="2"/><circle cx="107" cy="${ALTO / 2}" r="26" fill="none" stroke="#fff" stroke-width="2"/>
+        <rect x="281" width="19" height="${ALTO}" fill="#6f675b"/>${presas}<text transform="translate(294 ${ALTO / 2}) rotate(-90)" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle" fill="#fff">PARED DE ESCALAR</text>${gente}`;
+      svg.classList.toggle('elegir', eligiendo);
+      svg.setAttribute('aria-label', etiqueta);
+    };
+    const dibujarLibretas = (lista: Libreta[], etiqueta: string) => {
+      const una = (l: Libreta, i: number) => {
+        const x = 4 + (i % 5) * 59, y = i < 5 ? 5 : 111, m = l.total - l.playa, gana = l.playa === m ? null : l.playa > m;
+        const cuenta = l.total <= 5
+          ? Array.from({ length: l.total }, (_, k) => `<g transform="translate(${12 + k * 16} 44)">${forma(k < l.playa)}</g>`).join('')
+          : `<g transform="translate(14 36) scale(.8)">${forma(true)}</g><text x="25" y="41" font-size="14">${l.playa}</text><g transform="translate(14 54) scale(.8)">${forma(false)}</g><text x="25" y="59" font-size="14">${m}</text>`;
+        const fondo = gana === null ? '#e4ded2' : gana ? '#d3e5f4' : '#fbdcc6';
+        return `<g transform="translate(${x} ${y})"><g class="sale" style="animation-delay:${i * 70}ms"><rect width="56" height="98" rx="5" fill="#fffdf9" stroke="${i ? '#8f8576' : '#1f1b16'}" stroke-width="${i ? 1 : 2.5}"/>
+          <path d="M10 0v6M19 0v6M28 0v6M37 0v6M46 0v6" stroke="#8f8576" stroke-width="2"/><text x="28" y="22" font-size="12" text-anchor="middle" font-weight="${i ? 400 : 700}">${i ? `N.º ${i + 1}` : 'Tú'}</text>${cuenta}
+          <rect x="3" y="70" width="50" height="23" rx="3" fill="${fondo}"/><text x="28" y="86" font-size="11.5" font-weight="700" text-anchor="middle">${gana === null ? 'Empate' : gana ? 'Playa' : 'Montaña'}</text></g></g>`;
+      };
+      svg.innerHTML = `<rect width="${ANCHO}" height="${ALTO}" fill="#efe6d4"/><g fill="#1f1b16" font-family="system-ui, sans-serif">${lista.map(una).join('')}</g>`;
+      svg.classList.remove('elegir');
+      svg.setAttribute('aria-label', etiqueta);
+    };
+    const recuento = (lista: Libreta[]) => {
+      const p = lista.filter((l) => l.playa * 2 > l.total).length, e = lista.filter((l) => l.playa * 2 === l.total).length;
+      return { p, e, m: lista.length - p - e };
+    };
+    const botones = (lista: [string, () => void][]) => {
+      const desde = performance.now();
+      opciones.replaceChildren(...lista.map(([texto, f]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = texto;
+        b.addEventListener('click', () => { if (performance.now() - desde > 450) f(); }); // un toque doble no contesta la pantalla siguiente
+        return b;
+      }));
+    };
+    // Que se vean a la vez el dibujo y la respuesta (o, si no caben, el dibujo).
+    const alMensaje = () => {
+      mensaje.focus({ preventScroll: true });
+      opciones.scrollIntoView({ block: 'nearest' });
+      if (svg.getBoundingClientRect().top < 0) svg.scrollIntoView({ block: 'start' });
+    };
+
+    const alAzar = () => {
+      const nuevos = barajar(ninos.filter((n) => !vistos.has(n))).slice(0, POCOS - vistos.size);
+      nuevos.forEach((n) => vistos.add(n));
+      tengoTres(nuevos);
+    };
+    const inicio = (foco: boolean) => {
+      crear(); eligiendo = true;
+      patio([], 'Un patio con 100 alumnos. A la derecha, 20 de ellos hacen cola en una pared de escalar.');
+      mensaje.innerHTML = `<p>Aquí están los 100. <strong>Toca a ${POCOS}</strong> para preguntarles qué prefieren.</p>`;
+      botones([[`Preguntar a ${POCOS} al azar`, alAzar]]);
+      if (foco) alMensaje();
+    };
+    svg.addEventListener('click', (e) => {
+      if (!eligiendo) return;
+      const r = svg.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * ANCHO, y = ((e.clientY - r.top) / r.height) * ALTO;
+      const lejos = (n: Nino) => Math.hypot(n.x - x, n.y - y);
+      const n = ninos.filter((k) => !vistos.has(k) && lejos(k) < 20).sort((a, b) => lejos(a) - lejos(b))[0];
+      if (!n) return;
+      vistos.add(n);
+      if (vistos.size === POCOS) return tengoTres([n]);
+      patio([n], `El patio. Has preguntado a ${vistos.size} de ${POCOS}.`);
+      mensaje.innerHTML = `<p>«¡Yo, ${n.playa ? 'playa' : 'montaña'}!». Te ${POCOS - vistos.size === 1 ? 'falta' : 'faltan'} <strong>${POCOS - vistos.size}</strong>.</p>`;
+      botones([[POCOS - vistos.size === 1 ? 'Elegir al último al azar' : 'Elegir al azar a los que faltan', alAzar]]);
+    });
+    const tengoTres = (nuevos: Nino[]) => {
+      eligiendo = false; mios = [...vistos];
+      const l = contar([...vistos]), m = l.total - l.playa, playa = l.playa > m;
+      primeras = [l];
+      const dicho = m === 0 ? 'Los tres quieren <strong>playa</strong>.' : l.playa === 0 ? 'Los tres quieren <strong>montaña</strong>.'
+        : playa ? 'Dos quieren <strong>playa</strong> y uno, <strong>montaña</strong>.' : 'Dos quieren <strong>montaña</strong> y uno, <strong>playa</strong>.';
+      patio(nuevos, `El patio. Has preguntado a ${POCOS}: ${l.playa} de playa y ${m} de montaña.`);
+      mensaje.innerHTML = `<p>${dicho} ¿Qué apuntas en tu libreta?</p>`;
+      const seguir = (sabe: boolean) => { apunto = sabe; diezDeTres(sabe
+        ? `Apuntado: «El cole prefiere ${playa ? 'playa' : 'montaña'}». Vamos a ver qué les ha salido a los demás.`
+        : 'Bien visto: tres son muy pocos. Vamos a ver qué les ha salido a los demás.'); };
+      botones([[`El cole prefiere ${playa ? 'playa' : 'montaña'}`, () => seguir(true)], ['Con tres no lo sé', () => seguir(false)]]);
+      alMensaje();
+    };
+    const diezDeTres = (entrada: string) => {
+      const lista = [primeras[0], ...Array.from({ length: LIBRETAS - 1 }, () => preguntarA(POCOS))];
+      primeras = lista;
+      const { p, m } = recuento(lista);
+      dibujarLibretas(lista, `Diez libretas, cada una con ${POCOS} respuestas. Playa gana en ${p} y montaña en ${m}.`);
+      mensaje.innerHTML = `<p>${entrada}</p><p>Otros nueve compañeros también han preguntado a ${POCOS} cada uno. ` + (p && m
+        ? `Gana la playa en <strong class="nada">${p} ${p === 1 ? 'libreta' : 'libretas'}</strong> y la montaña en <strong class="nada">${m}</strong>. ¡Y el patio es el mismo!</p>`
+        : `Esta vez las ${LIBRETAS} coinciden, pero es raro: casi siempre alguna dice lo contrario.</p>`);
+      botones([[`Que cada uno pregunte a ${MUCHOS}`, diezDeTreinta]]);
+      alMensaje();
+    };
+    const diezDeTreinta = () => {
+      const lista = Array.from({ length: LIBRETAS }, () => preguntarA(MUCHOS));
+      const { p, m, e } = recuento(lista), antes = recuento(primeras);
+      dibujarLibretas(lista, `Diez libretas, cada una con ${MUCHOS} respuestas. Playa gana en ${p}, montaña en ${m} y hay ${e} empates.`);
+      const mejora = p > antes.p, tuya = primeras[0].playa * 2 > POCOS;
+      mensaje.innerHTML = `<p>Con ${MUCHOS} elegidos al azar por todo el patio, la playa gana en ${p === LIBRETAS ? `<strong>las ${LIBRETAS} libretas</strong>` : `<strong class="nada">${p} de ${LIBRETAS}</strong> libretas`}. Con ${POCOS}, ganaba en ${antes.p}.</p>
+        <p>${mejora ? 'Con pocos casos, la suerte manda mucho. Con más, manda menos.' : `Esta vez ha salido parecido, pero no es lo normal: con ${MUCHOS} se falla muchas menos veces que con ${POCOS}.`}${apunto && tuya ? ` Tú acertaste, pero con ${POCOS} podía haberte salido lo contrario.` : ''}</p>
+        <p>Entonces llega Vero: «Pues yo he preguntado a 20, ¡y gana la <strong>montaña</strong>!».</p>`;
+      botones([['Ver a quién ha preguntado Vero', vero]]);
+      alMensaje();
+    };
+    const vero = () => {
+      const suyos = ninos.filter((n) => n.cola), l = contar(suyos);
+      vistos = new Set(suyos);
+      patio(suyos, `El patio. Vero ha preguntado solo a los 20 que hacen cola en la pared de escalar: ${l.playa} quieren playa y ${l.total - l.playa}, montaña.`);
+      mensaje.innerHTML = `<p>Vero no miente: de sus 20, <strong>${l.total - l.playa} quieren montaña</strong> y ${l.playa}, playa. Y 20 son bastantes más que ${POCOS}.</p><p>Mira dónde están. ¿Te sirve su libreta para saber qué quiere el cole?</p>`;
+      botones([['Sí, 20 son bastantes', () => final(true)], ['No, aunque sean 20', () => final(false)]]);
+      alMensaje();
+    };
+    const final = (sirve: boolean) => {
+      const nuevos = ninos.filter((n) => !vistos.has(n)), l = contar(ninos);
+      ninos.forEach((n) => vistos.add(n));
+      patio(nuevos, `El patio entero: ${l.playa} quieren playa y ${l.total - l.playa}, montaña. Casi todos los de la cola de la pared de escalar quieren montaña.`);
+      mensaje.innerHTML = `<p>${sirve ? 'Son bastantes, pero todos están' : 'Eso es. Todos están'} en el mismo sitio: la cola de la pared de escalar. A quien le gusta escalar suele gustarle la montaña.${mios.every((n) => n.cola) ? ` Tus ${POCOS} primeros también estaban en esa cola.` : ''}</p>
+        <p>Ahora han contestado los 100: <strong>${l.playa} quieren playa</strong> y ${l.total - l.playa}, montaña.</p>
+        <p>Has visto dos formas de equivocarse: preguntar a <strong>muy pocos</strong> o preguntar solo a los que <strong>no se parecen al resto</strong>.</p>`;
+      botones([['Jugar otra vez', () => inicio(true)]]);
+      alMensaje();
+    };
+    inicio(false);
+  }
+</script>

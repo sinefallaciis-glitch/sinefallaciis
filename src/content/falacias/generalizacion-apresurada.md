@@ -11,14 +11,28 @@ tambienLlamada: [salto a la conclusión, accidente inverso, «por uno, todos»]
 orden: 4
 ---
 
+## Pruébalo: ¿playa o montaña?
+
+Un cole con 100 alumnos va a elegir excursión: playa o montaña. ¿Qué prefiere la mayoría? Averígualo sin preguntar a todos.
+
+<div class="patio" data-patio></div>
+
+<details>
+<summary>El truco del juego</summary>
+
+De los 100, 65 quieren playa y 35, montaña. Si preguntas a 3 al azar, más o menos una de cada cuatro veces te tocarán dos o tres de
+montaña, y creerás lo contrario. Si preguntas a 30 al azar, casi siempre aciertas. Pero si preguntas solo a los 20 de la cola de la
+pared de escalar, donde casi todos prefieren la montaña, te equivocarás.
+</details>
+
 ## Qué es
 
-Ves una cosa una vez, o dos, y ya lo dices de todo. Pasas de «algunos» a «todos» sin mirar más. Es como
+Ves algo una o dos veces y ya dices que siempre es así. Pasas de «algunos» a «todos» sin mirar más. Es como
 probar una cucharada del borde de la olla, que se ha enfriado, y decir que toda la sopa está fría. Sin
 remover, esa cucharada no se parece al resto.
 
 El problema no es [generalizar](/glosario/#generalizacion). El problema es hacerlo **con prisa**: con muy pocos casos o con casos
-que no representan al resto.
+que no representan al resto. (Algunos libros llaman a esto último *muestra sesgada* y lo cuentan aparte.)
 
 ## Ejemplo
 

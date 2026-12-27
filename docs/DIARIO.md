@@ -2,6 +2,24 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-27 (domingo, 8.ª revisión) · «Generalización apresurada» empieza jugando: ¿playa o montaña?
+
+**Hecho** (ninguna ficha nueva: mejorar una de las básicas, que solo era texto)
+- **«Generalización apresurada» empieza con un experimento** (/falacias/generalizacion-apresurada/; `src/components/Patio.astro`; desde 9 años). Un patio con 100 alumnos: ¿qué excursión prefieren? Se pregunta a 3; luego se comparan diez libretas
+  de 3 respuestas (no se ponen de acuerdo) con diez de 30 (casi siempre sí). Al final llega Vero con 20 respuestas que dicen lo contrario: preguntó solo en la cola de la pared de escalar. Enseña las dos mitades de la idea: pocos casos, y casos que
+  no se parecen al resto. El azar es de verdad. Sin JavaScript queda la explicación escrita.
+- **Lector escéptico, pedagógica y lectura en voz alta** (un solo revisor, sin haber visto la redacción): un obligatorio, hecho, y sus nueve sugerencias. La mejor: si quien juega preguntó solo en la cola, el juego ahora se lo dice. Releyó los textos corregidos: sin obligatorios.
+- **Rigor y QA** (otro revisor): probabilidades calculadas y correctas; 1.500 partidas sin errores. Un obligatorio, hecho: un toque doble se saltaba la pantalla siguiente. Se añade que algunos libros cuentan la *muestra sesgada* aparte. De Walton solo se vieron el índice y un
+  resumen; la página de Fallacy Files aparece en el buscador, pero no se pudo abrir. Los últimos arreglos del juego los he comprobado yo (25 partidas), no el segundo revisor. El hueco del juego se reserva mientras carga, para que el texto no salte.
+- PR #102 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad y con un lector de pantalla real.
+
+**KPIs antes → después**
+- Falacias y sesgos con experimento 5 → 6 · la ficha, 10,4 → 11,5 de 16 pantallas · fichas 79 (sin cambios) · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 10 visitas estimadas en 7 días.
+
+**Siguiente**: preparar con Miguel el primer paso para darse a conocer en enero (`docs/DIFUSION.md`).
+
 ## 2026-12-27 (domingo, 7.ª revisión) · «Sesgo de confirmación» empieza jugando: la máquina de la regla secreta
 
 **Hecho** (ninguna ficha nueva: mejorar una de las más importantes)

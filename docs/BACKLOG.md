@@ -72,6 +72,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **«Falacia del francotirador»**, experimento hecho el 27-12 (`src/components/Diana.astro`, 14,4 de 16 pantallas). Si gusta: valorarla en las rutas de 9-12 y de adolescentes de «Empieza aquí», y en la guía de 9-12 (con pegatinas redondas en una cartulina y dianas pintadas después).
 - **«Sesgo de confirmación»**, experimento hecho el 27-12 (`src/components/Maquina.astro`; 15,7 de 16 pantallas: no alargarla). Si gusta: más máquinas en `MAQUINAS` (el examen tiene que desmentir las ideas fáciles), una página propia en
   /juegos/ con diez o más, de menor a mayor dificultad, y una versión para clase (el docente hace de máquina).
+- **«Generalización apresurada»**, experimento hecho el 27-12 (`src/components/Patio.astro`, 11,5 de 16 pantallas; el reparto del patio, en `crear`). Si gusta: versión para clase, sin pantalla (papelitos de dos colores en una caja), en la guía de 9-12.
+  Abrir la fuente de Fallacy Files, que no se pudo leer. Con seis experimentos, valorar una página que los reúna antes de hacer otro.
 - **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
 
 ## P2
