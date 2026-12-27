@@ -2,6 +2,27 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-27 (domingo, 6.ª revisión) · «Las piedras del mapache Toni», séptimo cuento animado, y listas de cuentos más cortas
+
+**Hecho** (nada nuevo: un cuento que solo era texto pasa a cuento animado)
+- **Cuento animado: «Las piedras del mapache Toni»** (/cuentos/las-piedras-del-mapache-toni/), sobre fijarse solo en lo que nos da la razón. Toni decide a primera hora que es un día de mala suerte. El niño le pone el jersey, salta en los charcos,
+  guarda una piedra gris por cada cosa mala y una blanca por cada cosa buena, sopla las nubes hasta que sale el arcoíris y apuesta cuántas blancas habrá antes de contarlas. También se ve solo, en menos de 5 minutos. 97 frases grabadas y música propia.
+- **Cambios en la historia, también en el cuento escrito:** Toni dice en voz alta cuántas grises lleva y nunca cuántas blancas; por eso cree que son «dos o tres» y son seis. A la mañana siguiente no hay charcos (gris), pero sí un montón de hojas (blanca).
+- **Los cuentos animados ya no salen dos veces** en /cuentos/ ni en /para/peques/: arriba, los animados; debajo, los que son para leer en voz alta.
+- **En los siete cuentos animados**: las respuestas dicen quién habla; al apagar y encender la voz se repite la frase correcta; y nadie cruza la escena volando la primera vez que sale.
+- **Lector escéptico y pedagógica** (un solo revisor, sin haber visto la redacción): cinco obligatorios, hechos. El mejor: Toni celebraba cada piedra blanca y luego no se acordaba de ellas; ahora las señala Clara y él ni las mira. También se corrigió la actividad de los
+  botes («los lunes siempre llueve» no se puede contar en una semana) en el cuento y en la guía.
+- **QA y lectura en voz alta** (otro revisor): dos obligatorios, hechos (con las animaciones desactivadas, las salpicaduras se quedaban sobre las caras). Los arreglos posteriores los he comprobado yo, no un segundo revisor.
+- No hay datos ni fuentes nuevos que verificar. PR #100 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: cómo suenan las voces, la música y los tres sonidos nuevos (piedra, charco y hojas), y el cuento en un móvil de verdad.
+
+**KPIs antes → después**
+- Cuentos que solo se leen 12 → 11 de 18 · animados 6 → 7 · /cuentos/ 9,5 → 6,6 y /para/peques/ 9,2 → 7,1 de 10 pantallas; la ficha, 12,2 → 13,6 de 16 · fichas 79 (sin cambios) · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 10 visitas
+  estimadas en 7 días.
+
+**Siguiente**: preparar con Miguel el primer paso para darse a conocer en enero (`docs/DIFUSION.md`).
+
 ## 2026-12-27 (domingo, 5.ª revisión) · «El juicio del dragón», segundo caso: «Las lenguas azules»
 
 **Hecho** (mejorar un juego que ya existe)

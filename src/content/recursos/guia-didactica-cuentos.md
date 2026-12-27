@@ -334,7 +334,7 @@ encima), se cambia entre todos por otra que sí lo sea.
 <summary><h2>10. Las piedras del mapache Toni</h2></summary>
 
 **La idea, para el adulto:** Toni se pone el jersey del revés, ve que llueve y decide que es un día de mala
-suerte. Desde ese momento, cada cosa mala «lo demuestra» y las buenas «no cuentan». La urraca Clara le propone
+suerte. Desde ese momento, cada cosa mala «lo demuestra» y a las buenas no les hace caso. La urraca Clara le propone
 guardar una piedra gris por cada cosa mala y una blanca por cada cosa buena, todas. Al contar, salen cinco grises
 y seis blancas. Las grises no desaparecen: eran de verdad. Y a la mañana siguiente, con sol, Toni tampoco decide
 nada antes de contar.
@@ -343,22 +343,23 @@ nada antes de contar.
 
 **Durante:**
 - Cuando Toni dice que saltar en los charcos «no cuenta»: «¿Tú qué piedra le darías? ¿Por qué no la quiere guardar?».
-- Cuando vacían los bolsillos en la mesa: «¿Qué crees que habrá más, grises o blancas?».
+- Cuando vacían los bolsillos en la mesa: «¿De qué crees que habrá más, de grises o de blancas?».
 
 **Después:**
 1. ¿Por qué estaba Toni tan seguro de que era un día de mala suerte?
 2. ¿Por qué creía Toni que había poquitas piedras blancas? ¿Estaban ahí?
 3. A la mañana siguiente hacía sol. ¿Por qué Toni no dijo «hoy es un día de buena suerte»?
 
-**Actividad: los dos botes.** Elegid una frase que se oiga en clase o en casa («los lunes siempre llueve», «a
-mí nunca me toca ser el primero»). Durante una semana, poned una pinza en un bote cada vez que pasa y otra en
+**Actividad: los dos botes.** Elegid una frase que se oiga en clase o en casa («en el recreo siempre
+llueve», «siempre me toca el último»). Durante una semana, poned una pinza en un bote cada vez que pasa y otra en
 otro bote cada vez que no pasa. Antes de empezar, cada uno dice qué cree que saldrá. El viernes, contad los dos
 botes. Celebrad que no se haya quedado fuera ninguna, no quién acertó.
 
 Elegid frases sobre el tiempo, turnos o rutinas, nunca sobre un compañero concreto («fulanito siempre…»).
 
 - **4-5 años:** con pinzas de la ropa grandes o pegatinas en dos cartulinas de colores (no piedras ni botones
-  pequeños), y solo durante un día, como Toni.
+  pequeños), y solo durante un día, como Toni. Elegid algo que pase varias veces al día («siempre me toca el
+  último de la fila»).
 - **7-8 años:** que apunten cada caso con una raya y una palabra, y comparen lo que creían al principio con lo
   que salió. ¿Recordaban igual los casos que encajaban y los que no?
 

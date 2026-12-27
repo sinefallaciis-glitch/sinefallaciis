@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Las piedras del mapache Toni</title>
+<!-- Cuento animado para tocar (27-12-2026). Dibujos SVG, música y sonidos propios. El guion está en PASOS; cómo se escribe, al principio de
+     /cuentos-animados/motor.js. El texto largo sigue en src/content/cuentos/las-piedras-del-mapache-toni.md: si cambia la historia, cambiar los dos.
+     Tres claves: salen 5 grises y 6 blancas (si se añade o quita algo, revisar GRIS y BLANCA); Toni dice en voz alta cuántas grises lleva y nunca
+     cuántas blancas (las señala Clara, y él ni las mira), y ni el dibujo ni el texto lo avisan antes de contarlas; y las grises son de verdad: no es un cuento de «piensa en positivo». -->
+<link rel="stylesheet" href="/cuentos-animados/cuento.css">
+<style>
+body{background:#c98f3f}
+.ceja,.pena,.susto{display:none}.duda .ceja,.triste .pena,.asusta .susto{display:block}
+.triste .boca .cerrada,.asusta .boca .cerrada{transform:scaleY(-1);transform-box:fill-box;transform-origin:center}
+.jersey,.reves,.barro{display:none}.puesto .jersey,.puesto.alreves .reves,.sucio .barro{display:block}
+.puesto.alreves .dere{display:none}
+.penacho{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.mirabajo .ojos circle{transform:translateY(3px)}
+.alza .penacho{transform:translateY(-15px)}
+.caido .cue{animation:none;transform:translateY(20px) rotate(-14deg)}.caido .patas{transform:translate(0,-15px)}
+.salta .cue{animation:brinco .55s ease-in-out infinite}
+@keyframes brinco{50%{transform:translateY(-34px)}}
+.gota{animation:llueve .8s linear infinite}
+@keyframes llueve{from{transform:translate(12px,-120px)}to{transform:translate(-12px,120px)}}
+.cae{animation:cae .75s cubic-bezier(.5,0,.8,.6) both}
+@keyframes cae{0%{transform:translate(0,-96px) scale(1.5)}70%{opacity:1}100%{transform:none;opacity:0}}
+.nueva{animation:pinta .4s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes pinta{from{transform:scale(0)}}
+.salpica{animation:salpica .7s ease-out both}
+@keyframes salpica{from{transform:scale(.3);opacity:1}70%{opacity:1}to{transform:scale(1.15);opacity:0}}
+.rueda{animation:rueda 1.5s cubic-bezier(.5,0,.9,.7) both}
+@keyframes rueda{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),var(--dy)) rotate(760deg)}}
+.arco path{stroke-dasharray:900;animation:arco 1.6s ease-out both}
+@keyframes arco{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+.gris{transition:transform 1s ease-in-out}
+.humo{animation:humo 2.6s ease-in-out infinite}
+@keyframes humo{0%{transform:translateY(8px);opacity:0}40%{opacity:.8}100%{transform:translateY(-16px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.gota{animation:none}.cae{opacity:1}.salpica{opacity:0}.rueda{transform:translate(var(--dx),var(--dy))}}
+</style>
+</head>
+<body>
+<script src="voz/voces.js"></script>
+<script src="/cuentos-animados/motor.js"></script>
+<script>
+(()=>{
+const {$,ojos,boca,moflete,sombra,nube,pon,quita,clase,globo,nota,son,donde}=Cuento;
+const T='#2c1a26';
+/* ---------- Dibujos (los pies, en 0,0) ---------- */
+const mira=(y,d,R,r,c=T)=>`<circle cx="${-d}" cy="${y-1}" r="${R}" fill="#fff"/><circle cx="${d}" cy="${y-1}" r="${R}" fill="#fff"/>${ojos(0,y,d-.5,r)}<path class="ceja" d="M${d-7} ${y-R-5}q7-7 15-3" fill="none" stroke="${c}" stroke-width="3.500" stroke-linecap="round"/><path class="pena" d="M${-d-8} ${y-R-2}q7-3 11-8M${d+8} ${y-R-2}q-7-3-11-8" fill="none" stroke="${c}" stroke-width="3.500" stroke-linecap="round"/><path class="susto" d="M${-d-7} ${y-R-5}q7-6 13-3M${d+7} ${y-R-5}q-7-6-13-3" fill="none" stroke="${c}" stroke-width="3.500" stroke-linecap="round"/>`;
+// Una piedra: gris (algo malo) o blanca (algo bueno). El lustre y la forma cambian un poco, para que no dependa solo del color.
+const piedra=(x,y,k,blanca,c='')=>`<g transform="translate(${x} ${y})"><g class="${c}"><g transform="scale(${k})">${blanca?'<ellipse cx="0" cy="0" rx="17" ry="13" fill="#fffdf6" stroke="#b9ab94" stroke-width="2.500"/><path d="M-9-4q5-5 11-4" fill="none" stroke="#e3dac8" stroke-width="3" stroke-linecap="round"/>':'<path d="M-17 4Q-18-9-7-12L7-13Q18-8 17 3Q14 13 0 13T-17 4z" fill="#69707c" stroke="#3f444e" stroke-width="2.500"/><path d="M-9-5l7-3M3 4l6-2" stroke="#99a1ad" stroke-width="3" stroke-linecap="round"/>'}</g></g></g>`;
+const manzana=(x,y,k=1,c='',st='')=>`<g transform="translate(${x} ${y})"><g class="${c}" style="${st}"><g transform="scale(${k})"><path d="M0-9Q-17-14-15 1Q-12 10 0 8Q12 10 15 1Q17-14 0-9z" fill="#d9372c"/><path d="M-9-5q-3 3-2 7" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".8"/><path d="M0-8q0-6 3-9" fill="none" stroke="#6b4423" stroke-width="2.600" stroke-linecap="round"/><path d="M2-12q8-7 12-2-6 6-12 2z" fill="#5da24e"/></g></g></g>`;
+const mediaPera='<path d="M0-26Q9-26 10-14Q12-4 18 4Q22 20 0 21Q-22 20-18 4Q-12-4-10-14Q-9-26 0-26z" fill="#b9cf4a"/><path d="M0-20Q5-20 6-11Q8-1 13 6Q15 16 0 16.500Q-15 16-13 6Q-8-1-6-11Q-5-20 0-20z" fill="#fbf6d6"/><path d="M-3 7q0-5 3-6 3 1 3 6-3 3-6 0z" fill="#7a4a2a"/><path d="M0-25q0-7 4-10" fill="none" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>';
+const mapa=(o)=>`<path d="M22-18Q64-10 60-46Q58-62 66-72" fill="none" stroke="${o.pelo}" stroke-width="20" stroke-linecap="round"/><path d="M22-18Q64-10 60-46Q58-62 66-72" fill="none" stroke="#33343c" stroke-width="20" stroke-dasharray="8 11" stroke-dashoffset="-16"/>`;
+const cabezaM=(o)=>`<path d="M-37-119Q-43-144-36-147Q-22-144-16-132zM37-119Q43-144 36-147Q22-144 16-132z" fill="${o.pelo}" stroke="${o.pelo}" stroke-width="4" stroke-linejoin="round"/><path d="M-33-127Q-36-139-33-141Q-26-139-23-133zM33-127Q36-139 33-141Q26-139 23-133z" fill="#33343c"/><path d="M0-140Q30-140 35-112L43-103L33-99Q22-82 0-82T-33-99L-43-103L-35-112Q-30-140 0-140z" fill="${o.pelo}"/><path d="M-38-109Q-27-125-5-121L0-114L5-121Q27-125 38-109L43-103L33-99Q22-82 0-82T-33-99L-43-103z" fill="#fffdf9"/><path d="M-4-114Q-22-125-36-107Q-30-95-15-99Q-5-102-4-114zM4-114Q22-125 36-107Q30-95 15-99Q5-102 4-114z" fill="#33343c"/><path d="M0-140L5-115L0-106L-5-115z" fill="${o.raya}"/>${mira(-109,16,7.6,4.8)}<ellipse cx="0" cy="-98" rx="6" ry="4.500" fill="#1f1b16"/>${boca(0,-92,5.5)}`;
+const brazos=(c,p)=>`<path d="M-26-70q-15 12-8 30M26-70q15 12 8 30" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round"/><circle cx="-34" cy="-37" r="7" fill="${p}"/><circle cx="34" cy="-37" r="7" fill="${p}"/>`;
+const DIB={
+tula:()=>`${sombra(40)}<g class="cue">${mapa({pelo:'#b3b4ba'})}<ellipse cx="-15" cy="-5" rx="15" ry="7" fill="#4a4b55"/><ellipse cx="15" cy="-5" rx="15" ry="7" fill="#4a4b55"/><path d="M-30-6Q-42-10-34-40Q-30-80-14-88H14Q30-80 34-40Q42-10 30-6Q0 2-30-6z" fill="#a8456b"/><g fill="#f4c6d6"><circle cx="-14" cy="-34" r="3"/><circle cx="8" cy="-42" r="3"/><circle cx="-2" cy="-20" r="3"/><circle cx="20" cy="-22" r="3"/><circle cx="-24" cy="-18" r="3"/></g>${brazos('#a8456b','#4a4b55')}<path d="M-32-74Q0-92 32-74L6-46Q0-42-6-46z" fill="#f3e3b3"/><path d="M-28-73L-5-49M28-73L5-49M-15-79L0-56 15-79" fill="none" stroke="#d6bd7c" stroke-width="2.500"/>${cabezaM({pelo:'#b3b4ba',raya:'#8b8c95'})}<g fill="none" stroke="#c98a1f" stroke-width="3"><circle cx="-16" cy="-110" r="12"/><circle cx="16" cy="-110" r="12"/><path d="M-4-111q4-3 8 0"/></g><circle cx="0" cy="-148" r="12" fill="#d5d6db"/><path d="M-7-150q7-5 14 0M-6-144q6-4 12 0" fill="none" stroke="#a5a6ae" stroke-width="2"/></g>`,
+clara:()=>`${sombra(26)}<g class="cue"><path d="M-8-16V-3M8-16V-3M-17 0L-8-4L-2 0M2 0L8-4L17 0" fill="none" stroke="#4a4650" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M14-30L66-4Q74-6 70-14L28-52z" fill="#1f5b86"/><path d="M22-34L64-10" stroke="#3f93c4" stroke-width="4" stroke-linecap="round"/><path d="M-30-40Q-32-66-14-78H14Q32-66 30-40Q26-12 0-12T-30-40z" fill="#26242e"/><path d="M-21-34Q-20-54 0-56T21-34Q17-14 0-14T-21-34z" fill="#fff"/><path d="M-28-70Q-44-52-34-24Q-24-32-22-54zM28-70Q44-52 34-24Q24-32 22-54z" fill="#1f5b86"/><path d="M-33-50Q-38-40-35-30M33-50Q38-40 35-30" stroke="#3f93c4" stroke-width="4" fill="none" stroke-linecap="round"/><path class="penacho" d="M6-92Q8-124 28-126Q27-112 18-92z" fill="#3f93c4"/><path d="M-29-88Q-30-118 0-118T29-88Q27-66 0-66T-29-88z" fill="#26242e"/>${mira(-95,12,8,5,'#fff')}${moflete(0,-83,20)}<g class="boca"><g class="abierta"><path d="M-8-80Q0-62 8-80z" fill="#7a1f33"/><path d="M-9-78Q0-59 9-78Q0-68-9-78z" fill="#55525f"/></g></g><path d="M-12-86Q0-95 12-86Q8-74 0-71T-12-86z" fill="#77748a"/><path d="M-12-86Q0-80 12-86" fill="none" stroke="#4a4757" stroke-width="2"/></g>`,
+pipo:()=>`${sombra(24)}<g class="cue"><path d="M16-14Q46-10 44-34Q43-48 54-50" fill="none" stroke="#e0a6a0" stroke-width="5" stroke-linecap="round"/><path d="M-19-20h15V-4Q-4 0-9 0H-24Q-27-8-19-10zM19-20H4V-4Q4 0 9 0H24Q27-8 19-10z" fill="#d23f2b"/><path d="M-20-20h17M3-20h17" stroke="#fff" stroke-width="3.500"/><path d="M-22-16Q-26-40-12-54H12Q26-40 22-16Q0-10-22-16z" fill="#ffc93c"/><path d="M0-50V-15" stroke="#d99a12" stroke-width="2.500"/><circle cx="5" cy="-38" r="2.500" fill="#b87b0a"/><circle cx="5" cy="-26" r="2.500" fill="#b87b0a"/><path d="M-19-47q-11 9-4 20M19-47q11 9 4 20" fill="none" stroke="#e8ae1f" stroke-width="8.500" stroke-linecap="round"/><circle cx="-23" cy="-25" r="5" fill="#e0a6a0"/><circle cx="23" cy="-25" r="5" fill="#e0a6a0"/><circle cx="-27" cy="-94" r="17" fill="#a48a76"/><circle cx="27" cy="-94" r="17" fill="#a48a76"/><circle cx="-27" cy="-93" r="10" fill="#f0b9b3"/><circle cx="27" cy="-93" r="10" fill="#f0b9b3"/><path d="M-28-72Q-28-98 0-98T28-72Q26-50 0-50T-28-72z" fill="#bba08a"/><ellipse cx="0" cy="-61" rx="15" ry="10" fill="#f4e6d8"/>${mira(-76,11,7.6,4.8)}<ellipse cx="0" cy="-67" rx="4.500" ry="3.500" fill="#d9636b"/>${boca(0,-61,5.5)}${moflete(0,-64,20)}<path d="M-16-65l-14-3M-16-61l-14 2M16-65l14-3M16-61l14 2" stroke="#8a7260" stroke-width="1.600" stroke-linecap="round"/><g class="barro" fill="#7a5230"><circle cx="-14" cy="-34" r="4"/><circle cx="12" cy="-46" r="3"/><circle cx="-20" cy="-82" r="4"/><circle cx="17" cy="-22" r="4.500"/></g></g>`,
+toni:()=>`${sombra(40)}<g class="cue">${mapa({pelo:'#8b919c'})}<g class="patas"><ellipse cx="-15" cy="-5" rx="16" ry="7.500" fill="#33343c"/><ellipse cx="15" cy="-5" rx="16" ry="7.500" fill="#33343c"/></g><path d="M-29-28Q-32-70-14-88H14Q32-70 29-28Q0-14-29-28z" fill="#8b919c"/><ellipse cx="0" cy="-58" rx="18" ry="24" fill="#d9dce2"/><path d="M-31-38H31Q35-16 26-9H4L0-20-4-9H-26Q-35-16-31-38z" fill="#8a5a35"/><path d="M-26-34q0 12 12 13M26-34q0 12-12 13" fill="none" stroke="#5f3a1f" stroke-width="2.500"/>${brazos('#8b919c','#33343c')}<g class="jersey"><path d="M-31-34Q-37-66-20-86H20Q37-66 31-34Q0-26-31-34z" fill="#2f7f86"/><path d="M-26-70q-15 12-8 27M26-70q15 12 8 27" fill="none" stroke="#2f7f86" stroke-width="14" stroke-linecap="round"/><path d="M-31-38Q0-30 31-38" fill="none" stroke="#1f5f66" stroke-width="5"/><g class="dere"><path d="M-33-58Q0-50 33-58" fill="none" stroke="#f6c445" stroke-width="7"/><path d="M0-52q-9-6-8-13 1-7 8-8 7 1 8 8 1 7-8 13z" fill="#7a3f1c"/><path d="M-7-54Q0-49 7-54L5-58Q0-55-5-58z" fill="#e8c193"/></g><g class="reves"><path d="M-18-84Q-26-60-22-37M18-84Q26-60 22-37M-31-62q-7 9-3 18M31-62q7 9 3 18" fill="none" stroke="#fffdf9" stroke-width="2.200" stroke-dasharray="4 3.500"/><g transform="rotate(8)"><rect x="-7" y="-78" width="14" height="19" rx="2" fill="#fff3a8" stroke="#1f5f66" stroke-width="1.500"/><path d="M-3-72H4M-3-67H3" stroke="#a8432a" stroke-width="2"/></g></g></g>${cabezaM({pelo:'#8b919c',raya:'#6b717c'})}<g class="barro" fill="#7a5230"><circle cx="-22" cy="-48" r="5"/><circle cx="14" cy="-60" r="4"/><circle cx="24" cy="-22" r="5"/><circle cx="-29" cy="-126" r="4.500"/><circle cx="-12" cy="-26" r="4"/></g></g>`,
+bolsaG:()=>`<ellipse cx="0" cy="0" rx="26" ry="5" fill="#5f3a1f" opacity=".3"/><g class="cue">${piedra(-9,-38,.62,0)}${piedra(8,-39,.62,0)}<path d="M-16-36Q-34-14-24-2Q0 5 24-2Q34-14 16-36z" fill="#5b6472"/><path d="M-19-37Q0-30 19-37" fill="none" stroke="#e8553f" stroke-width="5" stroke-linecap="round"/><g transform="translate(0 -15) scale(.62)">${piedra(0,0,1,0)}</g></g>`,
+bolsaB:()=>`<ellipse cx="0" cy="0" rx="26" ry="5" fill="#5f3a1f" opacity=".3"/><g class="cue">${piedra(-9,-38,.62,1)}${piedra(8,-39,.62,1)}<path d="M-16-36Q-34-14-24-2Q0 5 24-2Q34-14 16-36z" fill="#f3e6c8" stroke="#cbb68a" stroke-width="2.500"/><path d="M-19-37Q0-30 19-37" fill="none" stroke="#e8553f" stroke-width="5" stroke-linecap="round"/><g transform="translate(0 -15) scale(.62)">${piedra(0,0,1,1)}</g></g>`,
+charco:()=>`<g class="cue"><ellipse cx="0" cy="0" rx="86" ry="17" fill="#8a5f33"/><ellipse cx="0" cy="-1" rx="78" ry="13" fill="#7fb7cf"/><path d="M-44-5q22-6 44 0M8 3q18 5 34 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>`,
+raiz:()=>`<g class="cue"><path d="M-62 4Q-44-4-30-20Q-6-40 14-16Q30 0 60 4Q0 12-62 4z" fill="#7a4e2c"/><path d="M-24-15Q-4-28 10-10" fill="none" stroke="#a8713f" stroke-width="4" stroke-linecap="round"/>${[[-66,8,'#c4522a',20],[-40,12,'#e8a33a',-25],[-8,10,'#b8431f',10],[30,12,'#f2c14e',35],[62,8,'#c4522a',-15],[84,2,'#e8a33a',40],[-88,3,'#f2c14e',0]].map(([x,y,c,g])=>`<g transform="translate(${x} ${y}) rotate(${g})"><path d="M-14 0Q0-13 14 0Q0 13-14 0z" fill="${c}"/><path d="M-12 0H13" stroke="#7a3a16" stroke-width="1.600"/></g>`).join('')}</g>`,
+fruta:()=>`<g class="cue">${manzana(0,-12,1.25)}</g>`,
+pera:()=>`<g class="cue">${mediaPera}</g>`,
+hojas:()=>`<ellipse cx="0" cy="0" rx="92" ry="12" fill="#7a5230" opacity=".35"/><g class="cue"><path d="M-88 2Q-74-26-46-30Q-26-54 4-50Q34-54 50-30Q78-24 88 2Q0 12-88 2z" fill="#d9772b"/>${[[-58,-12,'#e8a33a',20],[-34,-28,'#c4522a',-30],[-10,-40,'#f2c14e',10],[16,-32,'#b8431f',50],[40,-20,'#e8a33a',-20],[62,-8,'#c4522a',30],[-14,-14,'#f2c14e',70],[22,-8,'#e8a33a',0],[-72,-2,'#b8431f',-40]].map(([x,y,c,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-14 0Q0-13 14 0Q0 13-14 0z" fill="${c}"/><path d="M-12 0H13" stroke="#7a3a16" stroke-width="1.600"/></g>`).join('')}</g>`,
+olla:()=>`<ellipse cx="0" cy="0" rx="42" ry="6" fill="#5f3a1f" opacity=".35"/><g class="cue"><g class="humo" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"><path d="M-14-62q-8-10 0-18t0-18M12-62q-8-10 0-18t0-18"/></g><path d="M-40-46H40L35-8Q33 0 24 0H-24Q-33 0-35-8z" fill="#c23a2f"/><ellipse cx="0" cy="-46" rx="40" ry="9" fill="#e8a33a" stroke="#932717" stroke-width="4"/><circle cx="-14" cy="-47" r="4" fill="#d9601f"/><circle cx="8" cy="-44" r="4" fill="#5da24e"/><circle cx="20" cy="-49" r="3.500" fill="#d9601f"/><path d="M-40-36h-10M40-36h10" stroke="#932717" stroke-width="8" stroke-linecap="round"/></g>`
+};
+/* ---------- Lo que recuerda el cuento ---------- */
+let creia='',no=[];
+const quedan=(ops,id)=>{no.push(id);return ops.filter(o=>!no.includes(o[0]))};
+/* ---------- Decorado ---------- */
+const lin=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const defs=`<defs>${lin('gCie','#b9c8d3','#e9e6d6')}${lin('gSol','#86d0ea','#fbf0cf')}${lin('gSue','#d9a54f','#c98f3f')}${lin('gRio','#7cc6e6','#4fa3cf')}${lin('gPar','#8d6a8f','#6a4c73')}</defs>`;
+const castano=(x,y,k,c,d)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-11 0Q-8-40-10-74h20Q8-40 11 0z" fill="#7a4e2c"/><g fill="${c}"><circle cx="-34" cy="-92" r="30"/><circle cx="34" cy="-92" r="30"/><circle cx="0" cy="-122" r="36"/><circle cx="0" cy="-84" r="28"/></g><g fill="${d}"><circle cx="-14" cy="-132" r="10"/><circle cx="26" cy="-104" r="9"/><circle cx="-36" cy="-98" r="8"/></g></g>`;
+const seta=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-5 0Q-3-9-5-14H5Q3-9 5 0z" fill="#fff6e3"/><path d="M-15-12Q-13-28 0-28T15-12Q0-7-15-12z" fill="#c9412f"/><circle cx="-5" cy="-19" r="2.500" fill="#fff"/><circle cx="5" cy="-16" r="2.200" fill="#fff"/></g>`;
+const erizo=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-10 0L-13-5-9-7-10-13-5-11 0-16 4-11 10-13 9-7 13-4 10 0Q0 5-10 0z" fill="#a9b04a"/><ellipse cx="0" cy="-3" rx="5" ry="4" fill="#7a3f1c"/></g>`;
+const ARB=[[-560,.95],[-430,1.15],[-290,1],[-160,1.15],[-40,.95],[70,.8],[190,.72],[310,.84],[440,1.1],[580,1],[720,1.15],[860,1]].map(([x,k],i)=>castano(x,244+(i%3)*4,k,...[['#d9772b','#f0a24a'],['#c4522a','#e27b48'],['#e0a030','#f6c95c']][i%3])).join('');
+const cielo=(g,sol)=>`<rect x="-1200" y="-900" width="2800" height="902" fill="${sol?'#86d0ea':'#b9c8d3'}"/><rect x="-1200" width="2800" height="290" fill="url(#${g})"/>${sol?'<circle cx="70" cy="80" r="28" fill="#ffd34f"/>':''}`;
+const campo=`<path d="M-1200 226Q-700 190-300 218T160 212T620 218T1600 208V320H-1200z" fill="#e3b566"/>${ARB}<path d="M-1200 250Q-600 236-160 250T210 246T640 252T1600 244V1300H-1200z" fill="url(#gSue)"/><g fill="#b8762c" opacity=".6">${[[-90,330],[36,290],[150,276],[286,300],[372,340],[-220,300],[480,310],[600,360],[-340,360]].map(([x,y])=>`<path d="M${x} ${y}q9-9 18 0-9 9-18 0z"/>`).join('')}</g>${seta(24,344,.9)}${seta(-80,392,1.2)}${seta(462,390,1.2)}${erizo(388,302)}${erizo(-30,300)}`;
+const nubes=(c='#d7dde2')=>`<g style="filter:grayscale(1)" opacity="1"><g fill="${c}">${[[-300,60,1.4],[-90,90,1.1],[60,60,1.3],[230,84,1.2],[380,56,1.4],[560,86,1.3],[760,60,1.5]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})"><circle r="26"/><circle cx="30" cy="-12" r="32"/><circle cx="66" r="25"/><rect x="-24" width="114" height="25" rx="12"/></g>`).join('')}</g></g>`;
+const lluvia=`<g stroke="#6f93ad" stroke-width="3" stroke-linecap="round" opacity=".6" pointer-events="none">${Array.from({length:90},(_,j)=>{const x=-560+(j*137)%1500,y=(j*61)%430;return `<path class="gota" style="animation-delay:-${(j*.137%.8).toFixed(2)}s" d="M${x} ${y}l-4 20"/>`}).join('')}</g>`;
+const fondo=cielo('gCie')+nubes()+campo;
+const soleado=cielo('gSol',1)+nube(190,64,.9,'nube1')+nube(-260,70,1.2,'nube2')+nube(560,60,1.2,'nube1')+campo;
+const ARCO=['#e8553f','#f59a3a','#ffd34f','#6cbf6a','#4fa3cf','#8a5fc0'];
+const arco=`<g class="arco" fill="none" stroke-width="13" opacity=".92">${ARCO.map((c,j)=>`<path d="M${-60+j*13} 262A${260-j*13} ${236-j*13} 0 0 1 ${460-j*13} 262" stroke="${c}"/>`).join('')}</g>`;
+// Las nubes que se soplan, una a una, para que aparezca el arcoíris.
+const tapa=n=>`<g fill="#d7dde2">${[[-20,-1],[130,0],[290,1]].map(([x,s],j)=>`<g class="gris" style="transform:translateX(${j<n?(s||-1)*760:0}px)"><g transform="translate(${x} 88) scale(1.8)"><circle r="30"/><circle cx="34" cy="-16" r="36"/><circle cx="74" r="30"/><circle cx="34" cy="16" r="30"/><rect x="-26" width="128" height="30" rx="15"/></g></g>`).join('')}</g>`;
+const claro=(n,conArco)=>cielo('gSol',1)+(conArco?arco:'')+campo+tapa(n);
+const pared=`<rect x="-1200" y="-900" width="2800" height="2200" fill="#f0d2a0"/><g stroke="#e3bd80" stroke-width="5">${Array.from({length:24},(_,j)=>`<path d="M${-1180+j*120}-900V330"/>`).join('')}</g><rect x="-1200" y="322" width="2800" height="980" fill="#b97e4a"/><rect x="-1200" y="316" width="2800" height="12" fill="#8a5a35"/>`;
+const cama=`<g transform="translate(-18 366)"><rect x="-60" y="-88" width="16" height="96" rx="6" fill="#8a5a35"/><rect x="-50" y="-40" width="140" height="40" rx="10" fill="#8a5a35"/><path d="M-46-46Q20-64 90-46V-14H-46z" fill="#4f8fc0"/><rect x="-48" y="-66" width="46" height="26" rx="12" fill="#fff"/><path d="M-10-54V-14M30-56V-14M66-51V-14" stroke="#ffd34f" stroke-width="5"/></g>`;
+const ventana=sol=>`<rect x="216" y="70" width="158" height="146" rx="10" fill="#8a5a35"/><svg x="226" y="80" width="138" height="126" viewBox="0 0 138 126">${sol?`<rect width="138" height="126" fill="#9adcf0"/><circle cx="98" cy="34" r="19" fill="#ffd34f"/>`:'<rect width="138" height="126" fill="#aebdc9"/>'}<circle cx="26" cy="112" r="34" fill="#d9772b"/><circle cx="82" cy="122" r="38" fill="#e0a030"/><circle cx="128" cy="110" r="30" fill="#c4522a"/>${sol?'':`<g stroke="#5f87a3" stroke-width="3.500" stroke-linecap="round">${Array.from({length:14},(_,j)=>`<path class="gota" style="animation-delay:-${(j*.17%.8).toFixed(2)}s" d="M${(j*31)%138} ${(j*47)%120}l-3 15"/>`).join('')}</g>`}</svg><path d="M295 80V206M226 143H364" stroke="#8a5a35" stroke-width="7"/><rect x="208" y="210" width="174" height="12" rx="5" fill="#6b4423"/>`;
+const cuarto=sol=>pared+ventana(sol)+cama+`<ellipse cx="200" cy="420" rx="150" ry="24" fill="#c9412f" opacity=".75"/><ellipse cx="200" cy="420" rx="118" ry="17" fill="none" stroke="#ffe0a8" stroke-width="5"/>`;
+// La cuesta, con el arroyo abajo del todo.
+const cuesta=cielo('gCie')+nubes()+`<path d="M-1200 226Q-700 190-300 218T160 212T620 218T1600 208V420H-1200z" fill="#e3b566"/>${ARB}<path d="M-1200 270Q-300 250 120 282Q230 296 300 372Q330 400 420 404H1600V1300H-1200z" fill="url(#gSue)"/><path d="M262 1300Q286 420 330 396Q420 384 1600 390V1300z" fill="url(#gRio)"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M336 414q14-6 28 0t28 0M318 432q14-6 28 0t28 0M440 420q14-6 28 0t28 0"/></g>${seta(-60,330)}`;
+const cocina=`<rect x="-1200" y="-900" width="2800" height="902" fill="#8d6a8f"/><rect x="-1200" width="2800" height="440" fill="url(#gPar)"/><g><rect x="34" y="44" width="112" height="100" rx="9" fill="#5f3a1f"/><rect x="42" y="52" width="96" height="84" fill="#22305a"/><path d="M112 66a17 17 0 1 0 12 28a14 14 0 0 1-12-28z" fill="#ffe9a8"/><g fill="#fff"><circle cx="60" cy="72" r="2"/><circle cx="76" cy="104" r="2"/><circle cx="96" cy="118" r="1.800"/><circle cx="54" cy="122" r="1.800"/></g><path d="M90 52v84M42 94h96" stroke="#5f3a1f" stroke-width="5"/></g><path d="M282-900V60" stroke="#4a3350" stroke-width="4"/><path d="M250 84Q256 54 282 54T314 84z" fill="#ffc93c"/><path d="M250 84L170 440H394L314 84z" fill="#ffe9a8" opacity=".16"/><path d="M-1200 408H1600V1300H-1200z" fill="#7a4e2c"/>`;
+const tablero=`<path d="M-30 398H430L446 420Q200 430-46 420z" fill="#d99a4b"/><path d="M-46 420Q200 430 446 420V436Q200 446-46 436z" fill="#a8713a"/><path d="M-10 436V640M410 436V640" stroke="#8a5a35" stroke-width="22"/>`;
+// La casa de Toni: un castaño muy grueso, con su puerta.
+const casa=`<path d="M-46 352Q-14 300-16 120V-900H176V120Q174 300 206 352Q80 376-46 352z" fill="#8a5a35"/><path d="M4-20v150M158 40v120M2 190v70M160 210v70" stroke="#6b4423" stroke-width="7" stroke-linecap="round"/><path d="M28 356V214Q28 156 80 156T132 214V356z" fill="#5f3a1f"/><path d="M38 356V216Q38 167 80 167T122 216V356z" fill="#c9412f"/><path d="M80 168V356M59 176V356M101 176V356" stroke="#932717" stroke-width="3"/><circle cx="110" cy="272" r="6" fill="#ffd34f"/><circle cx="80" cy="212" r="15" fill="#ffe9a8" stroke="#5f3a1f" stroke-width="5"/><g fill="#d9772b"><circle cx="-40" cy="20" r="56"/><circle cx="20" cy="-26" r="60"/><circle cx="110" cy="-30" r="64"/><circle cx="196" cy="14" r="58"/></g>`;
+/* ---------- Escena ---------- */
+const ACT=['bolsaG','bolsaB','tula','charco','raiz','clara','toni','pipo','hojas','olla','fruta','pera'];
+const TODOS=['tula','clara','toni','pipo'];
+const J='puesto alreves',D='puesto';
+const lugar=(k='bosque',v)=>{globo();$('#delante').innerHTML=k==='bosque'||k==='puerta'?lluvia:k==='mesa'?tablero:'';$('#cosas').innerHTML={cuarto:()=>cuarto(v),cuesta:()=>cuesta,puerta:()=>casa,sol:()=>soleado,claro:()=>claro(v,v>0),mesa:()=>cocina}[k]?.()||''};
+const solo=(...v)=>ACT.forEach(a=>{if(!v.includes(a))quita(a)});
+// Lo que está cayendo (piedras, gotas, hojas) se quita al cambiar de escena, aunque aún no haya caído.
+let citas=[];const luego=(f,t)=>citas.push(setTimeout(f,t));
+const calma=()=>{citas.forEach(clearTimeout);citas=[];const c=$('#caen');if(c)c.innerHTML='';globo();['baila','rie','duda','triste','asusta','alza','salta','caido','mirabajo'].forEach(c=>clase(TODOS,c,false))};
+// La piedra cae en el bolsillo de Toni: gris, a la izquierda; blanca, a la derecha.
+const guarda=(blanca,t=0)=>luego(()=>{const p=donde('toni');if(!p)return;let g=$('#caen');if(!g){$('#fx').insertAdjacentHTML('beforebegin','<g id="caen" pointer-events="none"></g>');g=$('#caen')}g.innerHTML=piedra(p.x+(blanca?22:-22)*p.s,p.y-32*p.s,.8*p.s,blanca,'cae');son('clinc',.5)},t);
+// Lo que Toni tiene en la cabeza: solo las grises que lleva.
+const fila=(n,blanca,y,k=1,p=44)=>Array.from({length:n},(_,j)=>piedra(200+(j-(n-1)/2)*p,y,k,blanca)).join('');
+const piensa=n=>globo('toni',n<4?fila(n,0,124,1.35,54):fila(3,0,98,1.2,50)+fila(n-3,0,146,1.2,50),.8);
+const salpica=(x,y,c,k=1)=>{let g=$('#caen');if(!g){$('#fx').insertAdjacentHTML('beforebegin','<g id="caen" pointer-events="none"></g>');g=$('#caen')}g.innerHTML=`<g transform="translate(${x} ${y}) scale(${k})"><g class="salpica" fill="${c}">${[[-80,-24,8],[-62,-54,10],[-36,-76,8],[-10,-90,11],[18,-82,8],[44,-66,10],[68,-40,8],[86,-16,7],[-50,-28,7],[34,-36,8]].map(([a,b,r])=>`<path d="M${a} ${b-r*1.5}q${r} ${r} ${r} ${r*1.6}a${r} ${r} 0 0 1-${2*r} 0q0-${r*.6} ${r}-${r*1.6}z"/>`).join('')}</g></g>`};
+const vuelaHojas=(k=1)=>{salpica(0,0,'#000');$('#caen').innerHTML=`<g transform="translate(200 390) scale(${k})"><g class="salpica">${Array.from({length:16},(_,j)=>{const a=Math.PI*(j+.5)/16,r=90+(j*37)%60;return `<g transform="translate(${(-Math.cos(a)*r*1.3).toFixed(0)} ${(-Math.sin(a)*r).toFixed(0)}) rotate(${j*47})"><path d="M-14 0Q0-13 14 0Q0 13-14 0z" fill="${['#e8a33a','#c4522a','#f2c14e','#b8431f'][j%4]}"/></g>`}).join('')}</g></g>`};
+const uno=(a,k=1.6,c='')=>{calma();solo(a);pon(a,200,416,k,c)};
+// Toni a la izquierda y otro a la derecha. `c`, cómo lleva el jersey Toni.
+const dos=(b,k=1.3,m=1.5,c=J)=>{calma();solo('toni',b);pon('toni',112,418,k,c);pon(b,292,418,m)};
+const saltan=(...v)=>{calma();solo('charco','toni','pipo','clara');pon('charco',178,404,1.7);pon('toni',122,410,1.12,J+' sucio');pon('pipo',236,410,1.2,'sucio');pon('clara',352,420,.95);v.forEach(x=>clase(x,'salta'))};
+const mesa=(...v)=>{lugar('mesa');calma();solo('toni','clara',...v);pon('toni',104,424,1.35,J);pon('clara',300,424,1.35)};
+const cena=()=>{lugar('mesa');calma();solo('tula','toni','clara','pipo','olla');pon('toni',80,424,1.1,J);pon('tula',180,414,1.15);pon('pipo',276,430,1.1);pon('clara',346,424,.95);pon('olla',160,424,.9)};
+// Las piedras, sobre la mesa y vistas desde arriba: una fila de grises y otra de blancas, emparejadas.
+const cuento=(g,b,nueva)=>{globo();calma();solo('toni','clara');pon('toni',74,212,.95,J);pon('clara',334,212,1);$('#delante').innerHTML=`<path d="M-1200 208H1600V1300H-1200z" fill="#d99a4b"/><path d="M-1200 208H1600V220H-1200z" fill="#eab66c"/><path d="M-900 300H1300M-900 384H1300" stroke="#c4833a" stroke-width="3" opacity=".6"/>${Array.from({length:g},(_,j)=>piedra(56+j*58,284,1.45,0,nueva==='g'&&j===g-1?'nueva':'')).join('')}${Array.from({length:b},(_,j)=>piedra(56+j*58,364,1.45,1,nueva==='b'&&j===b-1?'nueva':'')).join('')}`};
+const ico=(h,v='0 0 80 62')=>`<svg viewBox="${v}" aria-hidden="true">${h}</svg>`;
+const icoG=ico(piedra(40,31,1.7,0)),icoB=ico(piedra(40,31,1.7,1));
+const icoNo=ico('<circle cx="40" cy="31" r="22" fill="none" stroke="#3a2330" stroke-width="6"/><path d="M25 46L55 16" stroke="#3a2330" stroke-width="6" stroke-linecap="round"/>');
+const interroga=ico('<circle cx="40" cy="31" r="26" fill="#ffd34f"/><path d="M31 24q1-10 10-10t9 9q0 6-8 9v5" fill="none" stroke="#3a2330" stroke-width="6" stroke-linecap="round"/><circle cx="42" cy="47" r="3.800" fill="#3a2330"/>');
+const tira=(g,b)=>ico('<rect y="2" width="80" height="58" rx="8" fill="#d99a4b"/>'+Array.from({length:g},(_,j)=>piedra(7.5+j*10.8,18,.32,0)).join('')+Array.from({length:b},(_,j)=>piedra(7.5+j*10.8,44,.32,1)).join(''));
+const sol=ico('<circle cx="40" cy="31" r="14" fill="#ffc21f"/><path d="M40 4v8M40 50v8M13 31h8M59 31h8M21 12l6 6M53 44l6 6M59 12l-6 6M27 44l-6 6" stroke="#ffc21f" stroke-width="5" stroke-linecap="round"/>');
+const lluv=ico('<g fill="#8fa3b3"><circle cx="26" cy="26" r="13"/><circle cx="42" cy="19" r="16"/><circle cx="57" cy="27" r="12"/><rect x="14" y="25" width="54" height="14" rx="7"/></g><path d="M26 45l-4 11M42 45l-4 11M58 45l-4 11" stroke="#4f8fc0" stroke-width="5" stroke-linecap="round"/>');
+const CHARCOS=[['gris','Gris',icoG],['blanca','Blanca',icoB],['nada','Ninguna',icoNo]];
+const PERA=[['gris','Gris',icoG],['blanca','Blanca',icoB]];
+const CREES=[['menos','Menos que grises',tira(5,3)],['igual','Las mismas',tira(5,5)],['mas','Más que grises',tira(5,7)]];
+const FRASE=[['buena','Buena suerte',sol],['mala','Mala suerte',lluv],['nose','No sé qué todavía',interroga]];
+/* ---------- Lo que pasa en el día. Si cambia, cambiar también las cuentas de Toni en el guion ---------- */
+const GRIS=['Una, por el jersey.','Dos, por la lluvia.','Tres, por el charco.','Cuatro, por la manzana.','¡Y cinco, por el culetazo!'];
+const BLANCA=['Una, por los saltos.','Dos, por la pera.','Tres, por la ayuda de Pipo.','Cuatro, por el arcoíris.','Cinco, por la sopa.','¡Y seis, por el cuento de la abuela!'];
+/* ---------- Guion ---------- */
+const PASOS=[
+{t:'Una mañana, el mapache Toni se puso el jersey.',b:'Ponerle el jersey',toca:'toni',veces:1,espera:2200,e(){creia='';lugar('cuarto',0);uno('toni',1.6)},vez(){pon('toni',200,416,1.6,J);son('puf');return '¡Del revés!'}},
+{t:'Miró por la ventana. Llovía.',e(){solo('toni');pon('toni',120,416,1.45,J)}},
+{q:'toni',t:'¡Lo sabía! ¡Hoy es un día de mala suerte!',e(){uno('toni',1.75,J+' triste')}},
+{t:'En la puerta estaba su amiga, la urraca Clara. Le encantaba coleccionar piedras.',e(){lugar('puerta');calma();solo('clara','bolsaG','bolsaB');pon('clara',250,416,1.7);pon('bolsaG',64,418,1.35);pon('bolsaB',142,424,1.35)}},
+{q:'clara',t:'¿Mala suerte? ¿Cómo lo sabes?',e(){dos('clara');clase('clara','alza')}},
+{q:'toni',t:'Por el jersey del revés. Y por la lluvia. ¡Ya van dos cosas malas!',e(){calma();clase('toni','triste')}},
+{q:'clara',t:'Vamos a jugar a una cosa. Por cada cosa mala, guardas una piedra gris.',e(){solo('clara','bolsaG');pon('clara',250,416,1.65);pon('bolsaG',110,414,2)}},
+{q:'clara',t:'Y por cada cosa buena, guardas una piedra blanca.',e(){solo('clara','bolsaB');pon('clara',250,416,1.65);pon('bolsaB',110,414,2)}},
+{q:'toni',t:'Fácil. ¡Solo voy a necesitar grises!',e(){uno('toni',1.75,J)}},
+{q:'clara',t:'Puede ser. Pero hay que contarlo todo. Lo que te gusta y lo que no.',e(){uno('clara',1.8)}},
+{t:'Las grises, en un bolsillo. Las blancas, en el otro.',b:'Guardar una gris',bv:'Guardar otra gris',toca:'toni',veces:2,entre:500,espera:1900,e(){uno('toni',1.75,J)},vez(n){guarda(0);return ['','Una, por el jersey del revés.','Y otra, por la lluvia.'][n]}},
+{t:'Salieron al bosque. ¡Cuidado, Toni!',b:'¡Uy!',toca:'charco',veces:1,espera:2300,e(){lugar();calma();solo('toni','charco','clara');pon('charco',236,410,1.35);pon('toni',70,404,1.25,J);pon('clara',352,372,.95)},vez(){pon('toni',214,410,1.25,J+' asusta sucio');son('chof',.45);luego(()=>salpica(214,410,'#7fb7cf',1.3),500);return 'Metió la pata en un charco.'}},
+{q:'toni',t:'¡Lo sabía! ¡Día de mala suerte! ¡Ya van tres!',tras:'clinc',e(){uno('toni',1.5,J+' triste sucio');piensa(3)}},
+{t:'Al lado del charco estaba el ratón Pipo, con sus botas de agua.',e(){lugar();calma();solo('pipo','charco');pon('charco',270,412,1.3);pon('pipo',140,416,1.9)}},
+{q:'pipo',t:'¡Toni! ¿Saltamos?',e(){clase('pipo','baila')}},
+{t:'¿Saltamos con ellos?',b:'¡Saltar!',bv:'¡Saltar más!',toca:'charco',veces:3,entre:300,espera:2400,e(){saltan()},vez(n){saltan(...[[],['toni'],['pipo'],['toni','pipo']][n]);son('chof',.12);salpica([0,122,236,180][n],404,'#7fb7cf',.9+n*.25);return ['','Saltó Toni.','Saltó Pipo.','¡Y saltaron los dos a la vez!'][n]}},
+{t:'Acabaron llenos de barro y muertos de risa.',e(){saltan();clase(['toni','pipo'],'rie')}},
+{q:'toni',t:'Eso no cuenta.',e(){uno('toni',1.75,J+' sucio')}},
+{t:'¿Y tú qué dices? <b>¿Qué piedra guardamos por los saltos?</b>',voz:'¿Y tú qué dices? ¿Qué piedra guardamos por los saltos? ¿Una gris? ¿Una blanca? ¿O ninguna?',auto:'blanca',e(){no=[];dos('clara');clase('toni','sucio')},ops:CHARCOS,
+ op(id){return {gris:{q:'clara',t:'¿Gris? ¡Pero si se reía a carcajadas!',ops:quedan(CHARCOS,'gris')},nada:{q:'clara',t:'Dijimos que se cuenta todo. Esto también.',ops:quedan(CHARCOS,'nada')},blanca:{q:'clara',t:'¡Eso es! Se lo ha pasado bien. Piedra blanca.'}}[id]}},
+{t:'Toni la guardó muy deprisa, como si nadie la hubiera visto.',e(){uno('toni',1.75,J+' sucio');clase('toni','duda');guarda(1,500)}},
+{t:'Después fueron a ver a la abuela Tula. Toni sacó su manzana.',b:'¡Que se escurre!',toca:'fruta',veces:1,espera:2900,e(){lugar('cuesta');calma();solo('toni','tula','clara','fruta');pon('tula',84,336,1.05);pon('toni',182,352,1.1,J+' sucio');pon('clara',-20,336,.9);pon('fruta',236,318,1)},vez(){quita('fruta');salpica(0,0,'none');$('#caen').innerHTML=manzana(236,306,1.25,'rueda','--dx:112px;--dy:108px');clase('toni','asusta');son('chof',1.35);luego(()=>salpica(346,420,'#cdeaf6',.8),1450);return 'Rodó cuesta abajo… ¡y cayó al arroyo!'}},
+{q:'toni',t:'¡Lo sabía! ¡Día de mala suerte! ¡Ya van cuatro!',tras:'clinc',e(){uno('toni',1.5,J+' sucio triste');piensa(4)}},
+{q:'tula',t:'Toma, Toni. La mitad de mi pera, para ti.',e(){dos('tula',1.3,1.3,J+' sucio');pon('pera',206,366,1.15);clase('toni','triste')}},
+{t:'Toni miró la pera. Miró a Clara. Clara no dijo nada. Solo levantó una ceja.',e(){dos('clara',1.3,1.5,J+' sucio');solo('toni','clara','pera');pon('pera',160,372,1);clase('clara','alza')}},
+{t:'Bueno, una pluma. Las urracas no tienen cejas.',e(){uno('clara',1.9,'alza')}},
+{t:'<b>¿Qué piedra guarda Toni por la pera?</b>',voz:'¿Qué piedra guarda Toni por la pera? ¿Una gris? ¿O una blanca?',auto:'blanca',e(){no=[];solo('toni','pera');pon('toni',160,416,1.6,J+' sucio');pon('pera',280,372,1.7)},ops:PERA,
+ op(id){if(id==='blanca')guarda(1,900);return {gris:{q:'toni',t:'Gris no. ¡Está muy rica!',ops:quedan(PERA,'gris')},blanca:{q:'toni',t:'Bueno, vale. Blanca.'}}[id]}},
+{t:'Por la tarde dejó de llover. Toni solo miraba su bolsillo de las grises. No miraba el suelo.',b:'¡Uy, la raíz!',toca:'raiz',veces:1,espera:2500,e(){lugar('claro',0);calma();solo('toni','pipo','clara','raiz');pon('raiz',250,418,1.1);pon('toni',90,412,1.3,J+' sucio');pon('pipo',350,372,1);pon('clara',-20,372,.95);clase('toni','mirabajo');piensa(4)},vez(){globo();pon('toni',214,410,1.3,J+' sucio asusta caido');luego(()=>son('puf'),600);return '¡Pumba! De culo en las hojas mojadas.'}},
+{q:'toni',t:'¡Lo sabía! ¡Día de mala suerte! ¡Ya van cinco!',tras:'clinc',e(){uno('toni',1.5,J+' sucio triste caido');piensa(5)}},
+{t:'Pipo le dio la mano y Toni se levantó.',e(){globo();dos('pipo',1.35,1.6,J+' sucio');pon('toni',130,418,1.35,J+' sucio');pon('pipo',246,418,1.6)}},
+{q:'clara',t:'Pipo te ha ayudado. Eso es una blanca.',e(){calma();solo('toni','clara');dos('clara',1.3,1.5,J+' sucio')}},
+{t:'Toni guardó la blanca. Ni la miró.',e(){uno('toni',1.75,J+' sucio');clase('toni','triste');guarda(1,500)}},
+{t:'Entonces algo de colores asomó entre las nubes.',b:'Soplar las nubes',bv:'Soplar más',toca:'toni',veces:3,entre:300,espera:2600,e(){lugar('claro',0);calma();solo('toni','pipo','clara');pon('toni',90,424,1.05,J+' sucio');pon('pipo',208,426,1.15);pon('clara',318,424,1.05)},vez(n){if(n===1)$('#cosas').innerHTML=claro(0,1);requestAnimationFrame(()=>requestAnimationFrame(()=>$('#cosas').querySelectorAll('.gris').forEach((e,j)=>{if(j<n)e.style.transform=`translateX(${j===2?760:-760}px)`})));son('soplo');return ['','¡Fuera una!','¡Fuera otra!','¡Un arcoíris!'][n]}},
+{q:'clara',t:'¡Qué bonito! Otra blanca, Toni.',e(){clase(['pipo','clara'],'baila');guarda(1,1300)}},
+{t:'Por la noche, la abuela Tula hizo sopa calentita.',b:'Servir la sopa',toca:'olla',veces:1,espera:2300,e(){cena()},vez(){$('#delante').innerHTML=tablero+[80,226,281,336].map(x=>`<g class="nueva"><path d="M${x-24} 394H${x+24}Q${x+20} 416 ${x} 416T${x-24} 394z" fill="#4f8fc0"/><ellipse cx="${x}" cy="394" rx="24" ry="6" fill="#e8a33a" stroke="#2b6f8c" stroke-width="3"/></g>`).join('');son('bocado',.3);return '¡Qué rica estaba!'}},
+{t:'Toni guardó otra blanca. Tampoco la miró.',e(){uno('toni',1.6,J);guarda(1,500)}},
+{t:'Y luego les contó un cuento. Otra blanca al bolsillo.',e(){cena();solo('tula','toni','pipo','clara');globo('tula','<path d="M130 160Q200 176 270 160L252 186H148z" fill="#a8713a"/><path d="M200 156V62" stroke="#6b4423" stroke-width="6"/><path d="M206 66Q256 92 256 142H206z" fill="#fff" stroke="#c9b48a" stroke-width="2.500"/><path d="M194 80Q150 102 150 142H194z" fill="#ffd9a0" stroke="#c9b48a" stroke-width="2.500"/><path d="M200 62l26 8-26 9z" fill="#d23f2b"/>',.78);guarda(1,1500)}},
+{t:'Después de cenar, Toni y Clara se sentaron a contar.',e(){mesa()}},
+{q:'toni',t:'Grises tengo cinco. ¡Me acuerdo de todas!',e(){uno('toni',1.5,J);piensa(5)}},
+{q:'clara',t:'¿Y blancas?',e(){mesa()}},
+{q:'toni',t:'Pocas. Dos o tres.',e(){uno('toni',1.7,J)}},
+{t:'¿Y tú? <b>¿Cuántas blancas crees que hay?</b>',voz:'¿Y tú? ¿Cuántas blancas crees que hay? ¿Menos que grises? ¿Las mismas? ¿O más que grises?',auto:'menos',ops:CREES,e(){mesa()},op(id,yo){creia=yo?id:''}},
+{t:'Primero, las grises.',b:'Sacar una gris',bv:'Sacar otra gris',veces:5,entre:350,espera:2300,e(){cuento(0,0)},vez(n){cuento(n,0,'g');son('clinc');return GRIS[n-1]}},
+{t:'Y ahora, las blancas.',b:'Sacar una blanca',bv:'Sacar otra blanca',veces:6,entre:350,espera:3000,e(){cuento(5,0)},vez(n){cuento(5,n,'b');son('clinc');if(n===6)son('gana',.5);return BLANCA[n-1]}},
+{q:'toni',t:'¿Seis? ¡Yo creía que eran dos o tres!',e(){cuento(5,6);clase('toni','asusta')}},
+{q:'clara',t:'Estaban ahí. Pero tú solo llevabas la cuenta de las grises.',e(){cuento(5,6)}},
+{q:'toni',t:'Entonces, ¿las grises no valen?',e(){cuento(5,6);clase('toni','duda')}},
+{q:'clara',t:'Claro que valen. La manzana se fue al arroyo de verdad.',e(){cuento(5,6)}},
+{q:'toni',t:'¡Y el culetazo también fue de verdad!',e(){cuento(5,6);clase(['toni','clara'],'rie')}},
+{t:'Las grises y las blancas se quedaron juntas en la mesa.',pausa:1600,e(){cuento(5,6)}},
+{t:'A la mañana siguiente, Toni se puso el jersey.',b:'Ponerle el jersey',toca:'toni',veces:1,espera:2200,e(){lugar('cuarto',1);uno('toni',1.6)},vez(){pon('toni',200,416,1.6,D);son('puf');return '¡Del derecho!'}},
+{t:'Miró por la ventana. ¡Hacía sol!',e(){solo('toni');pon('toni',120,416,1.45,D)}},
+{q:'toni',t:'¡Hoy es un día de…!',e(){uno('toni',1.75,D+' baila')}},
+{t:'Y se paró. <b>¿Cómo crees que acabó la frase?</b>',voz:'Y se paró. ¿Cómo crees que acabó la frase? ¿Un día de buena suerte? ¿Un día de mala suerte? ¿O un día de no sé qué todavía?',auto:'nose',e(){no=[];uno('toni',1.7,D+' duda')},ops:FRASE,
+ op(id){return {buena:{q:'toni',t:'¡Casi lo digo! Pero el día acaba de empezar.',ops:quedan(FRASE,'buena')},mala:{q:'toni',t:'¿Con este sol? Bueno, tampoco lo sé. Acaba de empezar.',ops:quedan(FRASE,'mala')},nose:{q:'toni',t:'¡De no sé qué todavía! Luego lo contamos.'}}[id]}},
+{q:'pipo',t:'¡Toni! ¿Saltamos en los charcos?',e(){lugar('sol');dos('pipo',1.3,1.7,D)}},
+{q:'toni',t:'Hoy no hay charcos. Vaya. Una gris.',e(){clase('toni','triste');guarda(0,1500)}},
+{q:'clara',t:'Pero mirad qué montón de hojas.',e(){calma();solo('clara','hojas');pon('hojas',250,414,1.3);pon('clara',84,414,1.4)}},
+{t:'¡Al montón!',b:'¡Saltar!',bv:'¡Saltar más!',toca:'hojas',veces:3,entre:300,espera:2400,e(){calma();solo('toni','pipo','hojas','clara');pon('toni',136,396,1.15,D);pon('pipo',246,396,1.25);pon('hojas',190,420,1.45);pon('clara',366,420,.95)},vez(n){calma();clase([[],['toni'],['pipo'],['toni','pipo','clara']][n],'salta');son('hojas');vuelaHojas(.75+n*.18);return ['','Saltó Toni.','Saltó Pipo.','¡Y Clara también!'][n]}},
+{q:'toni',t:'¡Esta es blanca! Y la guardo yo solo.',e(){uno('toni',1.7,D+' baila');guarda(1,900)}},
+{t:'¿Y qué más pasó ese día? Lo contaron por la noche. Todo.',pausa:1800,e(){calma();solo('toni','pipo','clara','bolsaG','bolsaB');pon('toni',150,414,1.2,D);pon('pipo',256,418,1.3);pon('clara',352,416,1.1);pon('bolsaG',28,418,1);pon('bolsaB',74,424,1)}}
+];
+Cuento.monta({titulo:'Las piedras del mapache Toni',descripcion:'Un bosque de castaños en otoño, con un mapache que lleva el jersey del revés, una urraca con dos bolsitas de piedras, un ratón con botas de agua y una abuela mapache',defs,fondo,act:ACT,dib:DIB,vuelan:['clara','fruta','pera','charco','raiz','hojas','olla','bolsaG','bolsaB'],
+ halos:{charco:[4,66],raiz:[14,58],fruta:[12,34],hojas:[24,82],olla:[30,58],toni:[76,72]},sonidos:{clinc:.55,chof:.6,hojas:.7},
+ col:{toni:'#1f5f66',clara:'#1f4f78',pipo:'#8a4a12',tula:'#8a2f54'},nom:{toni:'Toni',clara:'Clara',pipo:'Pipo',tula:'La abuela Tula'},voces:window.VOCES,
+ mel:[349,0,440,523,0,440,392,349,392,0,466,587,0,523,466,392,440,523,698,0,587,523,440,392,349,392,440,392,349,0,349,0],baj:[175,220,196,233,175,233,196,175],
+ pasos:PASOS,
+ portada(){creia='';lugar();calma();solo('clara','toni','pipo','bolsaG','bolsaB');pon('toni',190,420,1.35,J);pon('clara',330,416,1.2);pon('pipo',70,414,1.1);pon('bolsaG',122,436,.85);pon('bolsaB',262,438,.85)},
+ fin(){lugar('sol');calma();solo('tula','toni','clara','pipo','hojas');pon('tula',56,380,.95);pon('hojas',200,424,1);pon('toni',160,392,1.05,D);pon('pipo',250,394,1.1);pon('clara',344,404,1);clase(TODOS,'baila');return [{menos:'Creías que había menos blancas que grises. ¿Qué te hizo pensarlo?',igual:'Creías que había las mismas. ¿Llevabas tú la cuenta?',mas:'Creías que había más blancas que grises. ¿Cómo lo supiste?'}[creia]||'¿Cuántas blancas creías que había?','Toni se acordaba de todas las grises. ¿Por qué no de las blancas?','Hacía sol, y Toni no dijo «día de buena suerte». ¿Por qué?']}});
+})();
+</script>
+</body>
+</html>
