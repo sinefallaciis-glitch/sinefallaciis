@@ -12,6 +12,7 @@ import Detector from '../../components/Detector.astro';
 import Podcast from '../../components/Podcast.astro';
 import Remedio from '../../components/Remedio.astro';
 import Diana from '../../components/Diana.astro';
+import Maquina from '../../components/Maquina.astro';
 import { secciones, getSeccion, publicos, urlPublico } from '../../data/secciones';
 import { fichasDe, formatoFecha, relacionadas, ideasDeCuento, cuentosSobre } from '../../data/contenido';
 import { palabrasDeFichas } from '../../data/glosario';
@@ -186,6 +187,7 @@ const datosEstructurados = [
     {(f.body ?? '').includes('data-podcast') && <Podcast />}
     {(f.body ?? '').includes('data-remedio') && <Remedio />}
     {(f.body ?? '').includes('data-diana') && <Diana />}
+    {(f.body ?? '').includes('data-maquina') && <Maquina />}
 
     {cuentosPeques.length > 0 && (
       <aside class="para-peques no-imprimir" aria-labelledby="para-peques">

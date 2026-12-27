@@ -2,6 +2,26 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-27 (domingo, 7.ª revisión) · «Sesgo de confirmación» empieza jugando: la máquina de la regla secreta
+
+**Hecho** (ninguna ficha nueva: mejorar una de las más importantes)
+- **«Sesgo de confirmación» empieza con un experimento** (/sesgos/sesgo-de-confirmacion/; `src/components/Maquina.astro`; desde 9 años). Una máquina se enciende con unas palabras y con otras no, y hay que descubrir su regla.
+  Antes de cada prueba se dice qué se espera. Al final, cinco palabras comprueban si la regla era esa, y se ve si solo se probó lo que daba la razón. Tres máquinas, sin prisa. Adapta el experimento de Wason (1960), que la ficha solo contaba,
+  con palabras en vez de números: así sirve también a quien ya lo conocía o lo jugó en «El Trilero».
+- **Ejemplo «En redes» cambiado**: antes elegía la aplicación, no la persona, y no ilustraba bien la idea. El experimento famoso y el ejemplo del cargador, más cortos.
+- **Rigor** (con búsqueda web, sobre el artículo original): Wason, correcto (de 29 personas, 22 dijeron primero una regla equivocada). **QA** (el mismo revisor): cinco obligatorios, hechos. Los mejores: varias reglas falsas acertaban
+  las cinco palabras del final, y un doble toque contestaba también la siguiente.
+- **Lector escéptico y pedagógica** (otro revisor, jugando sin saber la solución): seis obligatorios, hechos (las respuestas seguían siempre el orden sí-no-sí-no-sí; elogios de más por una sola prueba).
+- **Relectura en voz alta** (un tercer lector): siete obligatorios, hechos. Entre ellos, otras tres reglas falsas que aún acertaban las cinco palabras. Las palabras definitivas y estos últimos retoques los he comprobado yo, no otro revisor.
+- PR #101 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad y con un lector de pantalla real.
+
+**KPIs antes → después**
+- Falacias y sesgos con experimento 4 → 5 · la ficha, 15 → 15,7 de 16 pantallas (no alargarla) · fichas 79 (sin cambios) · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots; medido antes de los cambios). Audiencia: 10 visitas estimadas en 7 días.
+
+**Siguiente**: preparar con Miguel el primer paso para darse a conocer en enero (`docs/DIFUSION.md`).
+
 ## 2026-12-27 (domingo, 6.ª revisión) · «Las piedras del mapache Toni», séptimo cuento animado, y listas de cuentos más cortas
 
 **Hecho** (nada nuevo: un cuento que solo era texto pasa a cuento animado)
