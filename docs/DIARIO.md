@@ -2,6 +2,26 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-27 (domingo, 10.ª revisión) · Cada enlace que se comparte enseña su dibujo, y las barajas también
+
+**Hecho** (nada nuevo que leer: preparar la web para enseñarla en enero)
+- **Imágenes al compartir un enlace** (WhatsApp, X…): antes eran solo texto, y casi todos los juegos, los experimentos y las páginas por edad enseñaban la misma. Ahora cada ficha, juego, experimento y página por edad lleva la suya, con su
+  dibujo; la portada enseña la viñeta de la urraca («¿Y cómo lo sabes?»). Son 107, con nuestros propios dibujos (`npm run og`). «El juicio del dragón» conserva la que tenía.
+- **Las 24 cartas de las dos barajas llevan dibujo**, en pantalla y al imprimir (`src/components/Cartas.astro`). Siguen saliendo 12 cartas en dos hojas.
+- **Reglas de las barajas**: se dice que no se enseñe la carta, porque el dibujo también da pistas. La carta del sesgo del superviviente cambia las casas viejas por la nevera de la abuela, como su ficha y su dibujo.
+- «El bote de caramelos» y «El rumor del patio» ya no dicen en su resumen qué trampa esconden: destripaba el misterio.
+- El barquito de la portada de «El faro» salía cortado: arreglado.
+- **QA y lector escéptico** (un solo revisor, que no había hecho los cambios): miró las 107 imágenes y las barajas en tres tamaños y en PDF. Un obligatorio (avisar de no enseñar la carta), hecho, y cinco de sus siete sugerencias. Releyó después los textos corregidos.
+  No hay datos ni fuentes nuevos que verificar.
+- PR #104 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: las imágenes dentro de WhatsApp y X (pueden tardar días en cambiar en enlaces ya enviados) y las barajas en una impresora de verdad.
+
+**KPIs antes → después**
+- Juegos y experimentos sin imagen propia para compartir 13 → 0 ✅ (el KPI los cuenta desde hoy) · fichas 79 y páginas 137 (sin cambios) · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 99-100/100/96-100/100 (el 96, el antirrobots). Audiencia: 10 visitas estimadas en 7 días.
+
+**Siguiente**: preparar con Miguel el primer paso para darse a conocer en enero (`docs/DIFUSION.md`).
+
 ## 2026-12-27 (domingo, 9.ª revisión) · «Experimentos»: seis juegos cortos que no destripan la trampa
 
 **Hecho** (nada nuevo que aprender: lo que ya había, más fácil de encontrar y con más gracia)

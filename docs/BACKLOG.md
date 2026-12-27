@@ -56,7 +56,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - No usar «lookbehind» (`(?<=`, `(?<!`) en el código que llega al navegador: los iPhone y iPad con iOS anterior a 16.4 no arrancan la página.
 - **Pulir los juegos que ya hay antes de hacer otro** (Miguel, 24-12): jugar cada uno entero, en móvil y ordenador, y anotar qué aburre, qué no
   se entiende y qué queda feo. Mejorar uno a fondo cada vez. También cuenta que la web sea bonita:
-  portada hecha el 24-12 (`EscenaPortada.astro`, `DibujoPublico.astro`); un dibujo por falacia y sesgo, hecho el 26-12 (`src/data/dibujos.ts`; si gustan: usarlos en las barajas, en /practica/ y en las imágenes para compartir). Historias y libros, hechos el 26-12 (4.ª revisión). Cuentos sin animar, hechos el 27-12. Los
+  portada hecha el 24-12 (`EscenaPortada.astro`, `DibujoPublico.astro`); un dibujo por falacia y sesgo, hecho el 26-12 (`src/data/dibujos.ts`; si gustan: usarlos en /practica/; en las barajas y en las imágenes para compartir, hechos el 27-12). Historias y libros, hechos el 26-12 (4.ª revisión). Cuentos sin animar, hechos el 27-12. Los
   juegos, jugados enteros el 25-12 («El faro», el 26-12, con sus fallos corregidos; falta en un móvil de verdad). La urraca, redibujada el 25-12 (portada y El Trilero: si se retoca, en los dos sitios).
 - **«Olvido de la tasa base»** hecha el 26-12 (15 de 16 pantallas; experimento en `src/components/Detector.astro`). Si gusta: el mismo tipo de experimento para tocar en otras fichas que se entienden mejor viéndolo
   («Sesgo del superviviente», hecho el 26-12 en `src/components/Podcast.astro`, 15,1 de 16 pantallas: no alargarla; siguiente, si acaso, la falacia del jugador, recortando antes porque está en 15,8; ojo, a Miguel no le gustan las piezas de lotería), una versión para 9-12 con el arco de la biblioteca, y valorarla en la ruta de adolescentes de «Empieza aquí» y en `data/ideas-clave.json`.
@@ -75,7 +75,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **«Generalización apresurada»**, experimento hecho el 27-12 (`src/components/Patio.astro`, 11,5 de 16 pantallas; el reparto del patio, en `crear`). Si gusta: versión para clase, sin pantalla (papelitos de dos colores en una caja), en la guía de 9-12.
   Abrir la fuente de Fallacy Files, que no se pudo leer.
 - **«Experimentos»** (/juegos/experimentos/, 27-12): los seis, reunidos y sin destripar la trampa. Uno nuevo: `src/data/experimentos.ts`, su componente en `[experimento].astro` y su dibujo en `PortadaJuego.astro`; reservar su hueco
-  con `:empty` para que el texto no salte. Si gusta: imagen propia para compartir cada uno (hoy sale la general) y enlazarlos en /para/9-12/ (está en 9,7 de 10: quitar algo antes).
+  con `:empty` para que el texto no salte. Si gusta: enlazarlos en /para/9-12/ (está en 9,7 de 10: quitar algo antes).
 - **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
 
 ## P2
@@ -119,7 +119,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Guía didáctica de cuentos: al publicar cada cuento nuevo, añadir su sección (ya están los dieciocho).
 - Cuento «El canguro Simón» (21-12, animado el 26-12; si se toca la historia, Rocío lleva verde las dos veces y cambia Simón): si gusta, hoja imprimible de la actividad «los dibujos sin pañuelo». La ficha «Sesgo de grupo» está en 15,7 de 16 pantallas: no alargarla.
 - Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
-- Imágenes para compartir: al publicar una ficha nueva, ejecutar `npm run og` (el KPI «Fichas sin imagen para compartir» lo avisa).
+- Imágenes para compartir (con dibujo desde el 27-12): al publicar una ficha o un juego, o al cambiar un título, un resumen o un dibujo, ejecutar `npm run og` (el KPI avisa si falta alguna, no si está anticuada). Sin imagen propia: /reto/, /empieza/, /glosario/ y las tandas de /practica/.
 - Glosario: añadir términos nuevos (ensayo controlado, grupo de comparación) cuando tenga sitio (ver P1). «A ciegas» y «placebo», hechos el 06-12: vigilar que «a ciegas» en sentido figurado no active el recuadro.
 - Más sesgos (hay 15; «Efecto de verdad ilusoria» hecho el 18-12): exceso de confianza, efecto de mera exposición (ojo: se parece a la verdad ilusoria; distinguir bien gustar de creer).
 - «Efecto de verdad ilusoria» (18-12, 15,6 pantallas de 16): no alargarla. Valorarla en la ruta de adolescentes de «Empieza aquí» (cadenas, audios, bulos) y en la guía didáctica de 9-12 (el juego del «me suena»). Glosario posible: «fluidez». Cuento para peques posible (un rumor del patio que crece al repetirse, sin burla).

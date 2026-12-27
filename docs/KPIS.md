@@ -125,7 +125,7 @@ de cuentos, 8.
 | Enlaces internos rotos | 0 |
 | Imágenes sin texto alternativo | 0 |
 | Páginas sin meta descripción | 0 |
-| Fichas sin imagen para compartir (`public/og/<sección>/<ficha>.png`; se arregla con `npm run og`) | 0 |
+| Fichas y juegos sin imagen para compartir (`public/og/`, misma ruta que la página; juegos, desde el 27-12; se arregla con `npm run og`) | 0 |
 | Fichas sin dibujo, menos los cuentos animados (`src/data/dibujos.ts`; recursos, desde el 27-12) | 0 |
 | Lighthouse: rendimiento, accesibilidad, buenas prácticas, SEO | ≥95 en todas |
 

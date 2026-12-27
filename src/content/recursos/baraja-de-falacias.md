@@ -1,6 +1,6 @@
 ---
 titulo: Baraja de falacias
-resumen: Doce cartas para imprimir y recortar, con una trampa del pensamiento en cada una. Tres juegos para clase o para casa.
+resumen: Doce cartas con dibujo para imprimir y recortar, con una trampa del pensamiento en cada una. Tres juegos para clase o para casa.
 fecha: 2026-12-15
 publico: [mayores, jovenes, educadores]
 formato: imprimible
@@ -96,7 +96,7 @@ Si la imprimes en cartulina o la pegas en cartón, aguantará muchas partidas.
 **Para** 4 o más, en dos equipos.
 
 1. Escribid en la pizarra (o en un papel a la vista) los nombres de las cartas en juego. Barajadlas y ponedlas boca abajo.
-2. Alguien de un equipo roba una carta, tapa el nombre con el dedo y lee solo el ejemplo, con mucho teatro.
+2. Alguien de un equipo roba una carta y, sin enseñarla, lee solo el ejemplo, con mucho teatro.
 3. El otro equipo lo habla en voz baja medio minuto. Luego, un portavoz dice qué trampa es y por qué. En cada turno habla alguien distinto.
 4. Si acierta, su equipo se queda la carta. Si no da con el nombre pero explica bien la trampa, también se la queda: lo decide quien ha leído, mirando la pista.
 5. Si no, la carta vuelve debajo del montón. Si nadie la acierta en dos intentos, se lee la pista en voz alta y se aparta.
@@ -108,10 +108,10 @@ Si la imprimes en cartulina o la pegas en cartón, aguantará muchas partidas.
 
 **Para** 3 o más. En clase, grupos de 4 o 5 con una baraja cada uno.
 
-1. En tu turno, roba una carta y léela en silencio.
+1. En tu turno, roba una carta y léela en silencio, sin enseñarla: el dibujo también da pistas.
 2. Tienes un minuto para inventar otro ejemplo de esa trampa: en casa, en el cole, en el deporte, en un juego.
    Sin nombres de compañeros ni de gente real: inventa los personajes.
-3. Dilo en voz alta. Los demás adivinan qué carta tienes.
+3. Dilo en voz alta, sin decir el nombre de la trampa. Los demás, mirando la lista de nombres (escribidla antes en la pizarra, como en el juego 1), adivinan qué carta tienes.
 4. Si alguien acierta, el grupo suma un punto.
 5. Si se acaban las cartas, se barajan otra vez.
 

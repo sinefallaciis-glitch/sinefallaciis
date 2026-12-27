@@ -11,6 +11,6 @@
 <path d="M279 370v-22a7 7 0 0114 0v22z" fill="#46264f"/><rect x="281" y="284" width="9" height="13" rx="4" fill="#46264f"/>
 <path d="M196 372h52v38h-52z" fill="#dce9dd"/><path d="M190 374l32-22 32 22z" fill="#9c261d"/><rect x="204" y="384" width="12" height="13" fill="#ffd766"/><rect x="226" y="384" width="12" height="13" fill="#ffd766"/>
 <path d="M-600 424q60-18 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0V760H-600z" fill="#1a5659"/>
-<g><path d="M60 432l44 0-7 15H70z" fill="#321a3a"/><path d="M83 431v-22l15 18z" fill="#f1f7ef"/></g>
+<g transform="translate(0 -34)"><path d="M60 432l44 0-7 15H70z" fill="#321a3a"/><path d="M83 431v-22l15 18z" fill="#f1f7ef"/></g>
 
 </svg>

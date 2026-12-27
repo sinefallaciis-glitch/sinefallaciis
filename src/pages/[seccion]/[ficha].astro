@@ -8,6 +8,7 @@ import Comentario from '../../components/Comentario.astro';
 import { trampasFaro } from '../../data/faro';
 import { experimentos, experimentoDeFicha } from '../../data/experimentos';
 import Juego from '../../components/Juego.astro';
+import Cartas from '../../components/Cartas.astro';
 import Candado from '../../components/Candado.astro';
 import Detector from '../../components/Detector.astro';
 import Podcast from '../../components/Podcast.astro';
@@ -183,7 +184,7 @@ const datosEstructurados = [
       </details>
     )}
 
-    <Content />
+    {(f.body ?? '').includes('class="baraja"') ? <Cartas><Content /></Cartas> : <Content />}
     {(f.body ?? '').includes('data-candado=') && <Candado />}
     {(f.body ?? '').includes('data-detector') && <Detector />}
     {(f.body ?? '').includes('data-podcast') && <Podcast />}
