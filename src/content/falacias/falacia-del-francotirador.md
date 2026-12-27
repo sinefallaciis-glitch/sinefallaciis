@@ -132,4 +132,5 @@ que la diana (el grupo, la fecha o la zona del mapa) se elige **después** de ve
 Pista: cuando alguien presuma de acertar siempre, pregunta por la lista completa. Si no la enseña,
 quizá solo te esté enseñando la diana pintada.
 
-¿Quieres practicar más? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).
+¿Quieres practicar más? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/). Y para hacer el experimento en clase con
+papel y lápiz, hay [una clase lista](/recursos/una-clase-lista-punteria-a-ciegas/).

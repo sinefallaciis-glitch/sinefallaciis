@@ -365,3 +365,8 @@ main:focus { outline: none; }
   .ficha details.armario { break-before: page; page-break-before: always; break-after: page; page-break-after: always; break-inside: auto; }
   .ficha details.armario::details-content { content-visibility: visible; display: contents; } /* sin JavaScript también salen */
 }
+
+/* Las tres hojas de «Una clase lista: puntería a ciegas» (27-12-2026) */
+.ficha .tres-hojas { margin: 1.5rem 0; }
+.ficha .tres-hojas svg { display: block; width: 100%; height: auto; max-width: 34rem; margin: 0 auto; }
+@media print { .ficha blockquote:has(+ details) { break-after: avoid; page-break-after: avoid; } }

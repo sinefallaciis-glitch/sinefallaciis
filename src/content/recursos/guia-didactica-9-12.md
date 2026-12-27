@@ -11,7 +11,7 @@ orden: 5
 Esta guía sirve para trabajar en clase, con chicas y chicos de **9 a 12 años**, el material de la web pensado
 para esa edad: seis historias reales de la ciencia, dos fichas de acertijos y los ejercicios de práctica. Cada
 material da para una sesión de **45-55 minutos**. Si no da tiempo, elegid dos preguntas de «Después» y dejad la
-actividad para otro día.
+actividad para otro día. ¿Es la primera vez y quieres algo más corto? Empieza por [Una clase lista para usar: puntería a ciegas](/recursos/una-clase-lista-punteria-a-ciegas/).
 
 **Cómo usarla.** Trabajad en parejas o en grupos de tres o cuatro. Leed en voz alta (el docente o voluntarios, por
 turnos) y parad donde se indica. Dejad siempre un rato para pensar antes de hablar y **no deis la solución**: que la busquen ellos.

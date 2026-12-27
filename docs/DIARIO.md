@@ -2,6 +2,28 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-27 (domingo, 4.ª revisión) · Una clase lista para usar, y la página de docentes con dibujos
+
+**Hecho** (preparar enero: que un docente que llega por primera vez sepa qué probar mañana)
+- **«Una clase lista para usar: puntería a ciegas»** (/recursos/una-clase-lista-punteria-a-ciegas/; desde 9 años, 30-40 minutos). Con papel y lápiz: cinco puntos a ciegas, una diana alrededor de cada uno y todos aciertan
+  cinco de cinco. Luego, con las dianas dibujadas antes, casi nadie. Tres casos para preguntar y unas predicciones que se abren otro día. Trae las frases que decir, respuestas y el juego de la ficha para proyectar.
+- **/para/docentes/, rehecha**: arriba, dos propuestas para la primera vez (esta clase y el cuento de la osa Olga); el tiempo disponible, en cuatro bloques; recursos y cuentos antes que sesgos y libros. Antes empezaba por una lista de enlaces y un sesgo suelto.
+- **Dibujo propio para los 11 recursos**, también en /recursos/. El KPI «sin dibujo» los cuenta desde hoy.
+- **Mensaje para docentes** (`docs/DIFUSION.md`): ahora invita a probar esa clase, no a mirar una lista.
+- «Empieza aquí», ruta de docentes: entra la clase y sale «El bote de caramelos» (sigue en la guía de 9-12).
+- **Lector escéptico, rigor y pedagógica** (un solo revisor, sin haber visto la redacción): siete obligatorios, hechos. Simuló el experimento: con una cruz pequeña salen de 0 a unos 4 aciertos de 125; si se contara todo el círculo, la
+  clase saldría al revés. Por eso la regla se avisa antes. También cambió el caso del fútbol (quien presumía podía tener razón) y añadió que una predicción tiene que poder fallar. No hay datos nuevos con fuente.
+- **QA**: un obligatorio, hecho (al imprimir quedaba un apartado vacío). **Lectura en voz alta** por un tercero: tres obligatorios, hechos. Los últimos retoques los he comprobado yo.
+- PR #96 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: la clase con alumnos de verdad. Los tiempos son una estimación.
+
+**KPIs antes → después**
+- Fichas 79 → 80 · recursos con dibujo 0 → 11 de 11 · /para/docentes/ 7,3 → 9,2 de 10 pantallas; /recursos/ 4,6 → 5,5; la clase, 13 de 16 · enlaces rotos 0 · demasiado largas 0 ✅ ·
+  Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 10 visitas estimadas en 7 días.
+
+**Siguiente**: otro cuento de solo texto, a animado («Las piedras del mapache Toni»), ganando antes sitio en /cuentos/.
+
 ## 2026-12-27 (domingo, 3.ª revisión) · Reto del día: 16 casos nuevos, y a veces no hay trampa
 
 **Hecho** (ninguna ficha nueva: mejorar algo que ya existe)

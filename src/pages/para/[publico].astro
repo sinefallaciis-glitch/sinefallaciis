@@ -26,6 +26,14 @@ const grupos = (
     })),
   )
 ).filter((g) => g.fichas.length > 0);
+// Docentes y familias: primero lo que se usa en clase (recursos y cuentos) y al final lo que se lee por cuenta propia (27-12-2026).
+if (id === 'educadores') {
+  const orden = ['recursos', 'cuentos'];
+  const puesto = (s: string) => (orden.includes(s) ? orden.indexOf(s) : orden.length);
+  // La clase lista ya sale arriba, en «¿Primera vez aquí?».
+  for (const g of grupos) g.fichas = g.fichas.filter((f) => f.id !== 'una-clase-lista-punteria-a-ciegas');
+  grupos.sort((a, b) => puesto(a.seccion.id) - puesto(b.seccion.id));
+}
 // En los cuentos, qué falacia o sesgo trabaja cada uno (para que familias y docentes elijan por idea).
 const ideasCuentos = new Map(
   await Promise.all((await fichasDe('cuentos')).map(async (c) => [c.id, (await ideasDeCuento(c)).map((i) => i.data.titulo)] as const)),
@@ -34,40 +42,74 @@ const ideasCuentos = new Map(
 const VISIBLES = 6;
 const MAX_SIN_PLEGAR = 7;
 const PLEGAR_SI_HAY_MAS_DE = 20;
-const total = grupos.reduce((n, g) => n + g.fichas.length, 0);
+const total = grupos.reduce((n, g) => n + g.fichas.length, 0) + (id === 'educadores' ? 1 : 0);
 const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== id);
 ---
 
 <Base titulo={pagina.titulo} descripcion={`${pagina.intro} ${total} fichas en Sine Fallaciis.`}>
-  <p class="antetitulo">Por edad</p>
+  <p class="antetitulo">{id === 'educadores' ? 'En casa y en clase' : 'Por edad'}</p>
   <h1>{pagina.titulo}</h1>
   <p class="lema" style="color: var(--tinta-suave); font-size: 1.2rem; max-width: 40rem;">{pagina.intro}</p>
-  <p class="meta">{total} fichas. ¿No sabes por cuál empezar? Mira la ruta en <a href="/empieza/">Empieza aquí</a>.</p>
+  {id !== 'educadores' && <p class="meta">{total} fichas. ¿No sabes por cuál empezar? Mira la ruta en <a href="/empieza/">Empieza aquí</a>.</p>}
   {id === 'ninos' && <CuentoDestacado />}
   {id === 'ninos' && (
     <p class="ver-todo">Para jugar: <a href="/juegos/el-misterio-de-las-galletas/">El misterio de las galletas</a>. Busca pistas y descubre quién ha cogido la galleta. También con voz, para quien aún no lee.</p>
   )}
   {/* Docentes y familias (24-12-2026): el material suelto, ordenado por el tiempo que se tiene. */}
   {id === 'educadores' && (
+    <>
+    <section aria-labelledby="primera-vez">
+      <h2 id="primera-vez">¿Primera vez aquí? Prueba con esto</h2>
+      <ul class="para-probar">
+        <li><a href="/recursos/una-clase-lista-punteria-a-ciegas/">
+          <DibujoFicha seccion="recursos" ficha="una-clase-lista-punteria-a-ciegas" />
+          <div><p class="edad">Desde 9 años · de 30 a 40 minutos</p><h3>Una clase lista para usar: puntería a ciegas</h3>
+          <p>Solo con papel y lápiz. Todos aciertan cinco de cinco con los ojos cerrados… ¿dónde está la trampa?</p></div>
+        </a></li>
+        <li><a href="/cuentos/el-bocadillo-de-la-osa-olga/">
+          <DibujoFicha seccion="cuentos" ficha="el-bocadillo-de-la-osa-olga" animado="el-bocadillo-de-la-osa-olga" />
+          <div><p class="edad">De 4 a 8 años · 15 minutos</p><h3>El misterio del bocadillo de la osa Olga</h3>
+          <p>Un cuento animado que se toca en la pantalla, entre todos: hay que buscar pistas antes de acusar a nadie. Con preguntas para hablar después.</p></div>
+        </a></li>
+      </ul>
+    </section>
     <section class="por-tiempo" aria-labelledby="por-tiempo">
       <h2 id="por-tiempo">¿Cuánto tiempo tienes?</h2>
-      <dl>
-        <dt>5 minutos</dt>
-        <dd><a href="/reto/">Reto del día</a>: un caso corto distinto cada día (desde 9 años).</dd>
-        <dd><a href="/juegos/el-misterio-de-las-galletas/">El misterio de las galletas</a>: pistas y preguntas, también con voz (4-8 años).</dd>
-        <dt>De 15 a 30 minutos</dt>
-        <dd><a href="/cuentos/">Un cuento</a> y sus preguntas para después (4-8 años).</dd>
-        <dd>Barajas para recortar: <a href="/recursos/baraja-de-falacias/">de falacias</a> y <a href="/recursos/baraja-de-sesgos/">de sesgos</a> (desde 9 años).</dd>
-        <dd><a href="/practica/te-la-cuelan/">¿Te la cuelan?</a> Anuncios y mensajes inventados: toca el trozo donde está la trampa (adolescentes).</dd>
-        <dt>Una sesión entera</dt>
-        <dd><a href="/recursos/sala-de-escape-el-armario-de-la-musica/">Sala de escape: el armario de la música</a> (9-12 años).</dd>
-        <dd><a href="/recursos/elige-tu-camino-el-poto-mustio/">Elige tu camino: el poto mustio</a>, para leer en voz alta y votar (9-12 años).</dd>
-        <dd>Jugar a <a href="/juegos/ya-que-estamos/">Ya que estamos…</a> y comparar los finales (adolescentes).</dd>
-        <dt>Varias semanas</dt>
-        <dd>Guías didácticas: <a href="/recursos/guia-didactica-cuentos/">cuentos (4-8 años)</a> y <a href="/recursos/guia-didactica-9-12/">9-12 años</a>.</dd>
-      </dl>
-      <p class="ver-todo">Para la pared: las chuletas <a href="/falacias/chuleta/">de falacias</a> y <a href="/sesgos/chuleta/">de sesgos</a>. Con peques, <a href="/recursos/hoja-de-los-palitos/">la hoja de los palitos</a>. Para practicar por su cuenta: <a href="/practica/">¿Qué falacia es?</a>, <a href="/practica/sesgos/">¿Qué sesgo es?</a> y todos los <a href="/juegos/">juegos</a>.</p>
+      <div class="tiempos">
+        <div>
+          <h3>5 minutos</h3>
+          <ul>
+            <li><a href="/reto/">Reto del día</a>: un caso corto distinto cada día (desde 9 años).</li>
+            <li><a href="/juegos/el-misterio-de-las-galletas/">El misterio de las galletas</a>: pistas y preguntas, también con voz (4‑8 años).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>De 15 a 30 minutos</h3>
+          <ul>
+            <li><a href="/cuentos/">Un cuento</a> y sus preguntas para después (4‑8 años).</li>
+            <li>Para recortar: <a href="/recursos/baraja-de-falacias/">baraja de falacias</a> y <a href="/recursos/baraja-de-sesgos/">baraja de sesgos</a> (desde 9 años).</li>
+            <li><a href="/practica/te-la-cuelan/">¿Te la cuelan?</a> Anuncios y mensajes inventados: toca el trozo donde está la trampa (adolescentes).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Una sesión entera</h3>
+          <ul>
+            <li><a href="/recursos/sala-de-escape-el-armario-de-la-musica/">Sala de escape: el armario de la música</a> (9‑12 años).</li>
+            <li><a href="/recursos/elige-tu-camino-el-poto-mustio/">Elige tu camino: el poto mustio</a>, para leer en voz alta y votar (9‑12 años).</li>
+            <li>Jugar a <a href="/juegos/ya-que-estamos/">Ya que estamos…</a> y comparar los finales (adolescentes).</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Varias semanas</h3>
+          <ul>
+            <li>Guía didáctica de los <a href="/recursos/guia-didactica-cuentos/">cuentos (4‑8 años)</a>.</li>
+            <li>Guía didáctica <a href="/recursos/guia-didactica-9-12/">de 9 a 12 años</a>: nueve sesiones con historias reales y acertijos.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ver-todo">Para la pared: la <a href="/falacias/chuleta/">chuleta de falacias</a> y la <a href="/sesgos/chuleta/">chuleta de sesgos</a>. Con peques, <a href="/recursos/hoja-de-los-palitos/">la hoja de los palitos</a>. Para practicar por su cuenta: <a href="/practica/">¿Qué falacia es?</a>, <a href="/practica/sesgos/">¿Qué sesgo es?</a> y todos los <a href="/juegos/">juegos</a>.</p>
     </section>
+    </>
   )}
   {(['mayores', 'jovenes'] as PublicoId[]).includes(id) && (
     <p class="ver-todo">Para practicar: <a href="/practica/">¿Qué falacia es? {casosPractica.length} casos cortos para ponerte a prueba</a> y <a href="/practica/sesgos/">¿Qué sesgo es? {todosCasosSesgos.length} casos</a>. Para jugar: <a href="/juegos/la-bruma/">La Bruma</a>, una ciudad en 3D{id !== 'jovenes' && <>; <a href="/juegos/el-poto-mustio/">El caso del poto mustio</a>, de detectives; <a href="/juegos/el-faro-de-las-trampas/">El faro de las trampas</a>, un misterio, y <a href="/recursos/sala-de-escape-el-armario-de-la-musica/">la sala de escape</a></>}.</p>
@@ -96,8 +138,8 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
         {visibles.map((f) => (
           <li>
             <a class="tarjeta" href={`/${g.seccion.id}/${f.id}/`}>
-              {id === 'ninos' && g.seccion.id === 'cuentos'
-                ? <div class="tarjeta-cabeza"><DibujoFicha seccion="cuentos" ficha={f.id} animado={(f.data as any).animado} /><h3>{f.data.titulo}</h3></div>
+              {(id === 'ninos' && g.seccion.id === 'cuentos') || id === 'educadores'
+                ? <div class="tarjeta-cabeza"><DibujoFicha seccion={g.seccion.id} ficha={f.id} animado={(f.data as any).animado} /><h3>{f.data.titulo}</h3></div>
                 : <h3>{f.data.titulo}</h3>}
               <p>{f.data.resumen}</p>
               {g.seccion.id === 'cuentos' && (ideasCuentos.get(f.id)?.length ?? 0) > 0 && (
@@ -114,8 +156,8 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
             {resto.map((f) => (
           <li>
             <a class="tarjeta" href={`/${g.seccion.id}/${f.id}/`}>
-              {id === 'ninos' && g.seccion.id === 'cuentos'
-                ? <div class="tarjeta-cabeza"><DibujoFicha seccion="cuentos" ficha={f.id} animado={(f.data as any).animado} /><h3>{f.data.titulo}</h3></div>
+              {(id === 'ninos' && g.seccion.id === 'cuentos') || id === 'educadores'
+                ? <div class="tarjeta-cabeza"><DibujoFicha seccion={g.seccion.id} ficha={f.id} animado={(f.data as any).animado} /><h3>{f.data.titulo}</h3></div>
                 : <h3>{f.data.titulo}</h3>}
               <p>{f.data.resumen}</p>
               {g.seccion.id === 'cuentos' && (ideasCuentos.get(f.id)?.length ?? 0) > 0 && (
@@ -139,10 +181,21 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
 </Base>
 
 <style>
-  .por-tiempo { margin-top: 1.5rem; max-width: var(--ancho-texto); }
-  .por-tiempo h2 { margin: 0 0 0.5rem; }
-  .por-tiempo dt { font-family: var(--sans); font-weight: 700; color: var(--acento); margin-top: 0.9rem; }
-  .por-tiempo dd { margin: 0.3rem 0 0; padding-left: 0.9rem; border-left: 2px solid var(--linea); }
+  .para-probar { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+  .para-probar a { display: flex; gap: 1.1rem; align-items: flex-start; height: 100%; padding: 1.2rem; background: var(--papel-2); border-radius: 12px; color: var(--tinta); text-decoration: none; }
+  .para-probar a:hover h3, .para-probar a:focus-visible h3 { text-decoration: underline; }
+  .para-probar h3 { margin: 0.1rem 0 0.4rem; font-size: 1.3rem; color: var(--acento-oscuro); }
+  .para-probar p { margin: 0; line-height: 1.5; font-size: 1.05rem; }
+  .para-probar .edad { font-family: var(--sans); font-size: 0.9rem; color: var(--tinta-suave); }
+  .para-probar :global(.dibujo-ficha) { width: 6.5rem; height: 6.5rem; }
+  @media (max-width: 40rem) { .para-probar a { padding: 1rem; } .para-probar :global(.dibujo-ficha) { width: 4rem; height: 4rem; } }
+  .por-tiempo { margin-top: 2.2rem; }
+  .tiempos { display: grid; gap: 1.2rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+  .tiempos > div { border-top: 3px solid var(--acento); padding-top: 0.6rem; }
+  .tiempos h3 { margin: 0; font-family: var(--sans); font-size: 1.1rem; }
+  .tiempos ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+  .tiempos li { margin: 0.35rem 0; line-height: 1.5; }
+  .por-tiempo > .ver-todo { margin-top: 1.4rem; max-width: 48rem; }
   .grupo-publico { margin-top: 2rem; }
   .grupo-publico h2 { margin-bottom: 0.5rem; }
   .otros-publicos { margin-top: 2.5rem; }

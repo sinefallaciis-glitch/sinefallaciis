@@ -40,8 +40,11 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
   `npm run kpis`): **32/32 desde el 21-12** (peques completo con «El canguro Simón y los pañuelos de colores»).
   Revisar la lista cada mes (¿faltan ideas importantes para alguna edad?).
-- **Darse a conocer** (O2-KR3): 5 cargas reales en 30 días y 0 en 7. Plan sencillo propuesto el 24-12 en `docs/DIFUSION.md` (docentes conocidos, X
-  y grupos de docentes, en enero). Depende de Miguel. 🔒 Search Console.
+- **Darse a conocer** (O2-KR3): 6 cargas reales en 30 días. Plan en `docs/DIFUSION.md`; desde el 27-12 el mensaje lleva a una clase concreta
+  (/recursos/una-clase-lista-punteria-a-ciegas/). Depende de Miguel, la semana del 7 de enero. 🔒 Search Console.
+- **«Una clase lista para usar»** (27-12): no la ha probado aún ninguna clase de verdad. Con lo que cuente el primer docente, corregirla antes de hacer
+  otra. Si gusta: la misma idea con el pódcast del superviviente (adolescentes) y una de 20 minutos para 4-8 años.
+- /para/docentes/ rehecha el 27-12 (9,2 de 10 pantallas con los dibujos): no añadir nada sin quitar algo. Cambiar de vez en cuando las dos propuestas de «¿Primera vez aquí?».
 - «¿Cambias de idea?» (casos para votar en clase): **descartado por Miguel el 24-12**. No volver a proponerlo.
 - **«Ya que estamos…»**: el corto propio, hecho el 25-12 (escenas en `GUION`, decorados en `DECO`). Si gusta: guardar el corto como vídeo o imagen para enseñarlo, y retos opcionales en cada escena
   («¿y si salta en el charco?»).
