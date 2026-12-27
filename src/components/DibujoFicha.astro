@@ -1,8 +1,11 @@
 ---
-// Viñeta de una falacia o un sesgo (dibujos en src/data/dibujos.ts). Decorativa: no la leen los lectores de pantalla.
+// Viñeta de una falacia, un sesgo, una historia, un libro o un cuento (dibujos en src/data/dibujos.ts). Decorativa: no la leen los lectores de pantalla.
 // El tamaño y el sitio, en global.css (.dibujo-ficha).
 import { dibujoDe } from '../data/dibujos';
-interface Props { seccion: string; ficha: string }
+// `animado` (solo en los listados): un cuento animado no tiene viñeta y enseña su portada recortada en cuadrado.
+interface Props { seccion: string; ficha: string; animado?: string }
 const d = dibujoDe(Astro.props.seccion, Astro.props.ficha);
+const { animado } = Astro.props;
 ---
 {d && <svg class="dibujo-ficha" viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill={d[0]} /><Fragment set:html={d[1]} /></svg>}
+{!d && animado && <img class="dibujo-ficha" src={`/cuentos-animados/${animado}/portada.svg`} alt="" width="600" height="432" loading="lazy" />}

@@ -300,6 +300,9 @@ const kpis = {
     pctIdeasConCuento: pct(ideasTodas.length - ideasSinCuento.length, ideasTodas.length),
     ideasSinCuento,
     ideasRepetidas,
+    // Cuentos que solo se pueden leer (sin versión animada) y fichas de ideas con un experimento para tocar dentro (27-12-2026; solo datos)
+    cuentosSoloTexto: fichas.filter((f) => f.seccion === 'cuentos' && !f.datos.animado).length,
+    fichasConExperimento: fichas.filter((f) => /^<div class="\w+" data-(detector|podcast|remedio|diana)>/m.test(leer(path.join(RAIZ, 'src/content', `${f.id}.md`)))).map((f) => f.id),
     pctFalaciasConPractica: pct(falaciasTodas.length - falaciasSinPractica.length, falaciasTodas.length),
     falaciasSinPractica,
     pctSesgosConPractica: pct(sesgosTodos.length - sesgosSinPractica.length, sesgosTodos.length),
@@ -319,8 +322,8 @@ const kpis = {
     paginasFueraDelMapa: tecnico.fueraDelMapa,
     // Fichas sin imagen propia para compartir (public/og/<sección>/<ficha>.png): se arregla con `npm run og`
     fichasSinImagenOg: fichas.filter((f) => !fs.existsSync(path.join(RAIZ, 'public/og', `${f.id}.png`))).map((f) => f.id),
-    // Falacias, sesgos, historias y libros sin viñeta en src/data/dibujos.ts (26-12-2026)
-    fichasSinDibujo: fichas.filter((f) => /^(falacias|sesgos|historias|libros)\//.test(f.id) && !DIBUJOS.includes(`'${f.id}':`)).map((f) => f.id),
+    // Falacias, sesgos, historias, libros y cuentos (menos los animados, que usan su portada) sin viñeta en src/data/dibujos.ts (26 y 27-12-2026)
+    fichasSinDibujo: fichas.filter((f) => /^(falacias|sesgos|historias|libros|cuentos)\//.test(f.id) && !f.datos.animado && !DIBUJOS.includes(`'${f.id}':`)).map((f) => f.id),
   },
 };
 
@@ -361,6 +364,8 @@ ${q.resumenLargo.length ? 'Resumen de más de 25 palabras: ' + q.resumenLargo.jo
 | KPI | Valor | Objetivo |
 |---|---|---|
 | Falacias y sesgos con cuento para peques (solo dato) | ${kpis.aprendizaje.pctIdeasConCuento}% | — |
+| Cuentos que solo se leen, sin versión animada (solo dato) | ${kpis.aprendizaje.cuentosSoloTexto} de ${c.porSeccion.cuentos ?? 0} | — |
+| Falacias y sesgos con un experimento para tocar en la ficha (solo dato) | ${kpis.aprendizaje.fichasConExperimento.length} | — |
 | Ideas con más de ${OBJ.cuentosPorIdeaMax} cuentos (repetición) | ${kpis.aprendizaje.ideasRepetidas.length} ${ok(kpis.aprendizaje.ideasRepetidas.length === 0)} | 0 |
 | Falacias con caso en /practica/ | ${kpis.aprendizaje.pctFalaciasConPractica}% ${ok(kpis.aprendizaje.pctFalaciasConPractica >= OBJ.ideasConPractica)} | ≥${OBJ.ideasConPractica}% |
 | Sesgos con caso en /practica/sesgos/ | ${kpis.aprendizaje.pctSesgosConPractica}% ${ok(kpis.aprendizaje.pctSesgosConPractica >= OBJ.ideasConPractica)} | ≥${OBJ.ideasConPractica}% |
@@ -385,7 +390,7 @@ ${pantallas?.largas.length ? 'Demasiado largas en el móvil: ' + pantallas.larga
 | Imágenes sin texto alternativo | ${t.imagenesSinAlt} ${ok(t.imagenesSinAlt === 0)} | 0 |
 | Páginas sin meta descripción | ${t.paginasSinDescripcion.length} ${ok(t.paginasSinDescripcion.length === 0)} | 0 |
 | Fichas sin imagen para compartir | ${t.fichasSinImagenOg.length} ${ok(t.fichasSinImagenOg.length === 0)} | 0 |
-| Falacias, sesgos, historias y libros sin dibujo | ${t.fichasSinDibujo.length} ${ok(t.fichasSinDibujo.length === 0)} | 0 |
+| Falacias, sesgos, historias, libros y cuentos sin dibujo | ${t.fichasSinDibujo.length} ${ok(t.fichasSinDibujo.length === 0)} | 0 |
 | Páginas fuera del mapa del sitio (sitemap.xml) | ${t.paginasFueraDelMapa.length} ${ok(t.paginasFueraDelMapa.length === 0)} | 0 |
 ${t.paginasFueraDelMapa.length ? '\nFuera del mapa del sitio: ' + t.paginasFueraDelMapa.join(', ') + '\n' : ''}${t.fichasSinImagenOg.length ? '\nSin imagen para compartir (ejecuta `npm run og`): ' + t.fichasSinImagenOg.join(', ') + '\n' : ''}${t.fichasSinDibujo.length ? '\nSin dibujo (añádelo en src/data/dibujos.ts): ' + t.fichasSinDibujo.join(', ') + '\n' : ''}${t.detalleEnlacesRotos.length ? '\nEnlaces rotos:\n' + t.detalleEnlacesRotos.map((e) => '- ' + e).join('\n') : ''}
 ${t.paginas === 0 ? '\n⚠️ No hay carpeta dist/: ejecuta `npm run build` antes.' : ''}`);
@@ -403,13 +408,15 @@ if (fs.existsSync(VISITAS)) {
     muestreo: v.muestreo ?? null,
   };
   const a = kpis.audiencia;
+  // Con menos de 100 cargas registradas, el aviso ⚠️ de páginas por visita no significa nada (27-12-2026).
+  const pocosDatos = a.muestreo?.intervaloMedio > 1 && (a.muestreo.cargasRegistradas30d ?? 0) < 100;
   console.log(`
 ## Audiencia (Cloudflare Web Analytics, datos del ${String(a.actualizado).slice(0, 10)})
 | KPI | Valor | Objetivo |
 |---|---|---|
 | Visitas últimos 7 días | ${a.visitas7d} | crecer semana a semana |
 | Visitas últimos 30 días | ${a.visitas30d} | crecer mes a mes |
-| Páginas por visita (30 d) | ${a.paginasPorVisita30d ?? '—'} ${ok((a.paginasPorVisita30d ?? 0) >= 2)} | ≥2 |
+| Páginas por visita (30 d) | ${a.paginasPorVisita30d ?? '—'} ${pocosDatos ? '(muy pocos datos para valorarlo)' : ok((a.paginasPorVisita30d ?? 0) >= 2)} | ≥2 |
 
 Páginas más vistas: ${a.top5.join(' · ') || '—'}
 Procedencia: ${(v.procedencia || []).slice(0, 5).map((r) => `${r.refererHost || 'directo'} (${r.visitas})`).join(' · ') || '—'}

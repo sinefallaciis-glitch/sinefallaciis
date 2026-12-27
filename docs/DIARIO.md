@@ -2,6 +2,33 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-27 (domingo) · Puntería a ciegas en «Falacia del francotirador», un dibujo para cada cuento y revisión de la semana
+
+**Hecho** (ninguna ficha nueva: mejorar las que hay)
+- **«Falacia del francotirador» empieza con un experimento** (/falacias/falacia-del-francotirador/; `src/components/Diana.astro`; desde 9 años). Se tiran 30 bolas de pintura con los ojos vendados, se pinta la diana
+  donde más hay, se hace la foto y se vuelve a tirar sin mover la diana. El azar es de verdad: unas 7 dentro la primera vez y unas 3 las siguientes. Sin JavaScript queda la explicación escrita.
+- **Dibujos propios para los 13 cuentos sin animar**, en /cuentos/, /para/peques/ y la cabecera de cada cuento. Los animados enseñan su portada en los listados.
+- **Arreglo para iPhone y iPad antiguos** (iOS anterior a 16.4): no entendían cómo se escribían los estilos adaptados al móvil. Corregido en `astro.config.mjs` para toda la web.
+- **Rigor** (sin haber visto la redacción): fuentes y datos, correctos (Thompson y Gilovich no se pudieron leer enteros). Dos obligatorios, hechos («muchas menos» exageraba y un texto invitaba a tirar cuando ya no había botón). También se
+  aclara en la caja de Snow que contó fallecidos y que el brote ya estaba bajando.
+- **Lector escéptico y pedagógica** (un solo revisor): los 13 animales, reconocidos a ciegas. Dos obligatorios, hechos: la explicación se perdía si la primera repetición salía con suerte, y una frase confundía.
+- **QA**: sin fallos en el juego ni en los dibujos; el obligatorio (volver a medir el largo de las páginas), hecho. Los retoques finales (textos, mapache y marmota) los he comprobado yo, con 150 partidas automáticas, no un segundo revisor.
+- PR #93 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: el arreglo en un iPhone antiguo de verdad.
+
+**KPIs antes → después**
+- Cuentos con dibujo o portada en los listados 0 → 18 de 18 · fichas con experimento para tocar 3 → 4 · /cuentos/ 8,6 → 9,6 y /para/peques/ 8,4 → 9,3 de 10 pantallas; la ficha, 13,4 → 14,4 de 16 · fichas 79 (sin cambios) ·
+  enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 10 visitas estimadas en 7 días (una sola carga registrada).
+
+**La semana (21 al 27 de diciembre)**
+- Fichas 74 → 79 · páginas 106 → 126 · ideas clave con puerta de entrada, 32 de 32 toda la semana · seis juegos en /juegos/, cinco cuentos animados con voces, cuatro experimentos y un dibujo en cada falacia, sesgo, historia, libro y cuento.
+- Lo que no se mueve: la audiencia. Seis cargas registradas en 30 días.
+- **Revisión de los KPIs** (`docs/KPIS.md`): dos datos nuevos sin meta (cuentos que solo se leen, 13 de 18; experimentos, 4) y «Páginas por visita» no sale en rojo con menos de 100 cargas al mes.
+- **Prioridades de la semana que viene**: 1) «El misterio del bocadillo de la osa Olga», animado; 2) preparar con Miguel el primer paso para darse a conocer en enero (`docs/DIFUSION.md`); 3) casos nuevos para el Reto del día, que da la vuelta el 31 de enero.
+
+**Siguiente**: «El misterio del bocadillo de la osa Olga» como cuento animado.
+
 ## 2026-12-26 (sábado, 5.ª revisión) · El remedio que nunca falla: «Olvido de la regresión a la media», y «El faro», jugado entero
 
 **Hecho**

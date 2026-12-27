@@ -1,0 +1,150 @@
+---
+// Experimento de la ficha «Falacia del francotirador» (27-12-2026): 30 bolas de pintura caen al azar en una pared, quien juega pinta
+// la diana donde más hay y luego vuelve a tirar sin moverla. Da vida al <div data-diana> escrito en la ficha.
+// El azar es de verdad (con la diana en el mejor sitio, unas 7 dentro la primera vez y unas 3 las siguientes); si alguna vez no
+// salen menos (1 de cada 50; más a menudo si se pinta en un sitio peor), el texto lo dice. Se piden al menos 5 dentro (o las que permita el mejor sitio) antes de la foto. Sin JavaScript queda vacío y la ficha se entiende igual («El truco del juego»).
+---
+<style is:global>
+  .diana:empty { display: none; }
+  .diana { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
+  @media (max-width: 379px) { .diana { padding: 0.7rem; } }
+  .diana p { margin: 0.6rem 0; }
+  .diana [data-mensaje] { outline: none; }
+  .diana svg { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 auto; border-radius: 8px; touch-action: manipulation; }
+  .diana svg.elegir { cursor: crosshair; }
+  .diana svg.foto { box-sizing: border-box; max-width: 15rem; border: 10px solid #fffdf9; border-bottom-width: 28px; border-radius: 3px; box-shadow: 0 2px 10px rgb(0 0 0 / 0.3); transform: rotate(-2deg); margin-block: 0.6rem; }
+  .diana .opciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 0; }
+  .diana .opciones button { font: inherit; font-weight: 600; min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid #8f8576; border-radius: 8px; background: #fffdf9; color: #1f1b16; cursor: pointer; }
+  .diana .opciones button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .diana .cae { animation: diana-cae 0.25s backwards; transform-box: fill-box; transform-origin: center; }
+    @keyframes diana-cae { from { opacity: 0; transform: scale(2.2); } }
+  }
+  /* Móvil tumbado: la pared, más pequeña, para que quepa también la respuesta. */
+  @media (max-height: 450px) { .diana svg { max-width: 17rem; } .diana svg.foto { max-width: 10rem; } }
+  @media print { .diana { display: none; } }
+</style>
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-diana]');
+  if (caja) {
+    const ANCHO = 300, ALTO = 200, R = 38, BOLAS = 30;
+    type Punto = [x: number, y: number];
+    const colores = ['#2b5a8c', '#2f7d5b', '#6a3d8f'];
+    caja.innerHTML = `
+      <svg viewBox="0 0 ${ANCHO} ${ALTO}" role="img"></svg>
+      <div data-mensaje role="status" tabindex="-1"></div>
+      <div class="opciones" data-botones role="group" aria-label="Qué hacer ahora"></div>`;
+    const svg = caja.querySelector('svg')!;
+    const mensaje = caja.querySelector<HTMLElement>('[data-mensaje]')!;
+    const opciones = caja.querySelector<HTMLElement>('[data-botones]')!;
+    let bolas: Punto[] = [], centro: Punto | null = null, fase: 'inicio' | 'elegir' | 'foto' | 'fija' = 'inicio';
+    let antes = 0, explicada = false;
+    let rondas: number[] = [];
+
+    const tirar = (): Punto[] => Array.from({ length: BOLAS }, () => [8 + Math.random() * (ANCHO - 16), 8 + Math.random() * (ALTO - 16)]);
+    const estaDentro = ([x, y]: Punto, c: Punto) => Math.hypot(x - c[0], y - c[1]) <= R;
+    const dentro = (c: Punto) => bolas.filter((p) => estaDentro(p, c)).length;
+    const cuantas = (n: number) => (n === 1 ? '1 bola' : `${n} bolas`);
+    // La diana cabe siempre entera en la pared.
+    const encajar = ([x, y]: Punto): Punto => [Math.min(ANCHO - R - 2, Math.max(R + 2, x)), Math.min(ALTO - R - 2, Math.max(R + 2, y))];
+    const mejorSitio = (): Punto => {
+      let mejor: Punto = [ANCHO / 2, ALTO / 2], n = -1;
+      for (let x = R + 2; x <= ANCHO - R - 2; x += 4) for (let y = R + 2; y <= ALTO - R - 2; y += 4) {
+        const k = dentro([x, y]);
+        if (k > n) { n = k; mejor = [x, y]; }
+      }
+      return mejor;
+    };
+
+    const pintar = (animar = false) => {
+      const tablas = [40, 80, 120, 160].map((y) => `<path d="M0 ${y}H${ANCHO}" stroke="#c9ae84" stroke-width="2"/>`).join('');
+      const d = centro
+        ? `<g transform="translate(${centro[0]} ${centro[1]})"><circle r="${R}" fill="#fff" stroke="#c62f24" stroke-width="4"/><circle r="24" fill="none" stroke="#c62f24" stroke-width="6"/><circle r="9" fill="#c62f24"/></g>`
+        : '';
+      // En la foto, solo las de dentro: si asoman otras por las esquinas, la cuenta parece mal hecha.
+      const visibles = fase === 'foto' ? bolas.filter((p) => estaDentro(p, centro!)) : bolas;
+      const b = visibles.map(([x, y], i) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><g ${animar ? `class="cae" style="animation-delay:${i * 35}ms"` : ''} fill="${colores[i % 3]}" stroke="#fff" stroke-width="1"><circle r="5"/><circle cx="5.5" cy="-3.5" r="1.8"/><circle cx="-4.5" cy="4.8" r="1.6"/></g></g>`).join('');
+      svg.innerHTML = `<rect width="${ANCHO}" height="${ALTO}" fill="#e6cfa8"/>${tablas}${d}${b}`;
+      svg.classList.toggle('elegir', fase === 'elegir');
+      svg.classList.toggle('foto', fase === 'foto');
+      svg.setAttribute('viewBox', fase === 'foto' && centro ? `${centro[0] - R - 2} ${centro[1] - R - 2} ${2 * R + 4} ${2 * R + 4}` : `0 0 ${ANCHO} ${ALTO}`);
+      svg.setAttribute('aria-label', fase === 'inicio' ? 'Una pared de madera, vacía.'
+        : fase === 'foto' ? `Foto de la diana con ${cuantas(dentro(centro!))} dentro. No se ve el resto de la pared.`
+        : `Una pared con ${BOLAS} manchas de pintura repartidas al azar${centro ? ` y una diana con ${dentro(centro)} dentro` : ''}.`);
+    };
+    const botones = (lista: [string, () => void][]) => {
+      opciones.replaceChildren(...lista.map(([texto, f]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = texto;
+        b.addEventListener('click', f);
+        return b;
+      }));
+    };
+    // Que se vean a la vez la pared y la respuesta (o, si no caben, la pared).
+    const alMensaje = () => {
+      mensaje.focus({ preventScroll: true });
+      opciones.scrollIntoView({ block: 'nearest' });
+      if (svg.getBoundingClientRect().top < 0) svg.scrollIntoView({ block: 'start' });
+    };
+
+    const inicio = (foco: boolean) => {
+      fase = 'inicio'; bolas = []; centro = null; rondas = []; explicada = false;
+      pintar();
+      mensaje.innerHTML = '<p>Esta es la pared. Tienes los ojos vendados y 30 bolas de pintura.</p>';
+      botones([['Tirar las 30 bolas', primera]]);
+      if (foco) alMensaje();
+    };
+    const primera = () => {
+      fase = 'elegir'; bolas = tirar();
+      pintar(true);
+      mensaje.innerHTML = '<p>Ya puedes mirar. Ahora, <strong>pinta la diana donde más te convenga</strong> para presumir de puntería: toca la pared.</p>';
+      botones([['Que elija el juego el mejor sitio', () => poner(mejorSitio())]]);
+      alMensaje();
+    };
+    const poner = (c: Punto) => {
+      centro = encajar(c);
+      pintar();
+      const n = dentro(centro), tope = dentro(mejorSitio());
+      const pocas = n < Math.min(5, tope);
+      mensaje.innerHTML = pocas
+        ? `<p>Dentro de la diana: <strong>${cuantas(n)}</strong>. Así no presumes mucho. Toca otro sitio donde haya más juntas.</p>`
+        : `<p>Dentro de la diana: <strong>${cuantas(n)}</strong>. Puedes moverla tocando otro sitio. Cuando te guste, hazle una foto.</p>`;
+      botones([
+        ...(pocas ? [] : [['Hacer la foto', foto] as [string, () => void]]),
+        ...(n < tope ? [['Que elija el juego el mejor sitio', () => poner(mejorSitio())] as [string, () => void]] : []),
+      ]);
+      alMensaje();
+    };
+    svg.addEventListener('click', (e) => {
+      if (fase !== 'elegir') return;
+      const r = svg.getBoundingClientRect();
+      poner([((e.clientX - r.left) / r.width) * ANCHO, ((e.clientY - r.top) / r.height) * ALTO]);
+    });
+    const foto = () => {
+      fase = 'foto'; antes = dentro(centro!);
+      pintar();
+      mensaje.innerHTML = `<p>¡Menuda foto! <strong>${cuantas(antes)} en la diana</strong>, y con los ojos vendados. Quien la vea pensará que tienes muy buena puntería.</p>
+        <p>¿Y si vuelves a tirar, pero <strong>sin mover la diana</strong>?</p>`;
+      botones([['Tirar otras 30 bolas', otra]]);
+      alMensaje();
+    };
+    const otra = () => {
+      fase = 'fija'; bolas = tirar();
+      const n = dentro(centro!);
+      rondas.push(n);
+      pintar(true);
+      const lista = rondas.length > 1 ? `<strong>${rondas.slice(0, -1).join(', ')} y ${n}</strong> (una cifra por tirada)` : `<strong>${n}</strong>`;
+      const explicar = n < antes && !explicada;
+      explicada ||= explicar;
+      const quedan = rondas.length < 6;
+      mensaje.innerHTML = `<p>Con la diana pintada <strong>después</strong> de tirar: <strong>${antes}</strong> dentro.<br />Con la diana pintada <strong>antes</strong> de tirar: ${lista}.</p>`
+        + (n >= antes ? `<p>Esta vez el azar te ha echado una mano. Pasa pocas veces${quedan ? ': tira más y verás' : ''}.</p>`
+          : explicar ? '<p>Tu puntería es la misma: siempre has tirado a ciegas. Lo que ha cambiado es <strong>cuándo se pintó la diana</strong>.</p><p>La foto no mentía, pero no contaba dos cosas: que muchas bolas cayeron fuera y que la diana se pintó al final.</p>'
+          : '<p>Ahora la diana ya estaba pintada antes de tirar. Por eso caen menos dentro.</p>');
+      botones([...(quedan ? [['Tirar otras 30 bolas', otra] as [string, () => void]] : []), ['Empezar de nuevo', () => inicio(true)]]);
+      alMensaje();
+    };
+    inicio(false);
+  }
+</script>

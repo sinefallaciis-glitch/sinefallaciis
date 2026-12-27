@@ -21,6 +21,12 @@ con cuento» bajaba cada vez que se publicaba una falacia (y empujaba a escribir
 ideas que no tienen sentido para peques), y «≥8 fichas al mes» premia el volumen. Con 25 falacias y 9 sesgos, lo
 básico ya está; ahora importa más **que apetezca** y que se practique.
 
+**Revisión del 27-12-2026** (domingo, con la pregunta de la misión: ¿qué haría que más gente se interese y practique?):
+- Se añaden dos datos, **sin meta**: cuentos que solo se leen (Miguel, 24-12: a peques y padres no les interesan) y falacias y
+  sesgos con un experimento para tocar en su ficha. No hay que llegar a ningún número: un experimento solo se hace si la idea se entiende mejor viéndola.
+- «Páginas por visita» deja de salir en rojo mientras Cloudflare registre menos de 100 cargas al mes: con 6 no dice nada.
+- Los demás se quedan igual.
+
 **O1. Que apetezca: formatos que enganchen a cada edad.** Que alguien llegue por curiosidad y se quede jugando.
 - KR1: un formato nuevo y original al mes, más allá de la ficha de texto (reto del día, juego de «pillar» la
   trampa en anuncios inventados, carnet de detective, baraja imprimible para clase…), probado en el móvil y con
@@ -100,6 +106,8 @@ está documentado (G. Law, LINGUIST List, 2011). Las cifras de legibilidad anter
 | KPI | Objetivo | Por qué importa |
 |---|---|---|
 | Falacias y sesgos con cuento para peques (campo `ideas` de los cuentos) | solo dato (desde el 13-12) | Ver O1-KR2: lo que importa es que las ideas clave para peques tengan su puerta de entrada |
+| Cuentos que solo se leen (sin campo `animado`) | solo dato (desde el 27-12) | Los cuentos de solo texto no enganchan: pasarlos a animados poco a poco |
+| Falacias y sesgos con un experimento para tocar en la ficha | solo dato (desde el 27-12) | Hacer entra mejor que leer. Un experimento nuevo se añade a la lista de `scripts/kpis.mjs` |
 | Ideas con más de 2 cuentos | 0 | No repetir mientras otras ideas no tienen ninguno |
 | Falacias con caso en /practica/ | ≥80 % | Practicar cada idea, no solo leerla |
 | Sesgos con caso en /practica/sesgos/ | ≥80 % | Practicar también las trampas de la propia mente (hoy 100 %: al publicar un sesgo nuevo, añadir su caso) |
@@ -118,7 +126,7 @@ de cuentos, 8.
 | Imágenes sin texto alternativo | 0 |
 | Páginas sin meta descripción | 0 |
 | Fichas sin imagen para compartir (`public/og/<sección>/<ficha>.png`; se arregla con `npm run og`) | 0 |
-| Falacias, sesgos, historias y libros sin dibujo (`src/data/dibujos.ts`) | 0 |
+| Falacias, sesgos, historias, libros y cuentos no animados sin dibujo (`src/data/dibujos.ts`) | 0 |
 | Lighthouse: rendimiento, accesibilidad, buenas prácticas, SEO | ≥95 en todas |
 
 ## 4. Audiencia
@@ -131,7 +139,7 @@ Necesita los secretos `CLOUDFLARE_API_TOKEN` (solo lectura de analítica) y `CLO
 | KPI | Objetivo inicial |
 |---|---|
 | Visitantes únicos semanales | Establecer línea base y crecer |
-| Páginas vistas por visita | ≥2 |
+| Páginas vistas por visita | ≥2 (solo se valora con 100 cargas registradas al mes o más) |
 | Fichas más y menos leídas | Revisar cada semana |
 | Procedencia (buscadores, redes, directo) | Diversificar |
 | Sugerencias y errores recibidos (GitHub Issues) | Responder en ≤7 días |

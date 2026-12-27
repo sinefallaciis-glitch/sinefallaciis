@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { secciones, paginasPublico, urlPublico, type PublicoId } from '../../data/secciones';
 import { fichasDe, ideasDeCuento } from '../../data/contenido';
 import RetoRapido from '../../components/RetoRapido.astro';
+import DibujoFicha from '../../components/DibujoFicha.astro';
 import CuentoDestacado from '../../components/CuentoDestacado.astro';
 import { casosPractica } from '../../data/practica';
 import { casosSesgos, todosCasosSesgos } from '../../data/practica-sesgos';
@@ -95,7 +96,9 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
         {visibles.map((f) => (
           <li>
             <a class="tarjeta" href={`/${g.seccion.id}/${f.id}/`}>
-              <h3>{f.data.titulo}</h3>
+              {id === 'ninos' && g.seccion.id === 'cuentos'
+                ? <div class="tarjeta-cabeza"><DibujoFicha seccion="cuentos" ficha={f.id} animado={(f.data as any).animado} /><h3>{f.data.titulo}</h3></div>
+                : <h3>{f.data.titulo}</h3>}
               <p>{f.data.resumen}</p>
               {g.seccion.id === 'cuentos' && (ideasCuentos.get(f.id)?.length ?? 0) > 0 && (
                 <p class="tarjeta-para">Idea de fondo: {ideasCuentos.get(f.id)!.join(' · ')}</p>
@@ -111,7 +114,9 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
             {resto.map((f) => (
           <li>
             <a class="tarjeta" href={`/${g.seccion.id}/${f.id}/`}>
-              <h3>{f.data.titulo}</h3>
+              {id === 'ninos' && g.seccion.id === 'cuentos'
+                ? <div class="tarjeta-cabeza"><DibujoFicha seccion="cuentos" ficha={f.id} animado={(f.data as any).animado} /><h3>{f.data.titulo}</h3></div>
+                : <h3>{f.data.titulo}</h3>}
               <p>{f.data.resumen}</p>
               {g.seccion.id === 'cuentos' && (ideasCuentos.get(f.id)?.length ?? 0) > 0 && (
                 <p class="tarjeta-para">Idea de fondo: {ideasCuentos.get(f.id)!.join(' · ')}</p>

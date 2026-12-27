@@ -112,7 +112,7 @@ Usa subagentes independientes para que el trabajo no se corrija a sí mismo:
 - **Toda página nueva de contenido** (ficha, juego, reto, práctica, actividad) lleva al pie el cuadro de comentarios
   (`<Comentario titulo=… pagina=… />`, `src/components/Comentario.astro`), para que cualquiera pueda preguntar o
   discutir un ejemplo (decisión de Miguel del 20-12-2026). Las fichas ya lo llevan solas.
-- Una falacia, un sesgo, una historia o un libro nuevos llevan su **dibujo** en `src/data/dibujos.ts` (26-12-2026): propio (nunca la portada del libro), que cuente la idea y no solo adorne.
+- Una falacia, un sesgo, una historia, un libro o un cuento sin animar llevan su **dibujo** en `src/data/dibujos.ts` (26-12-2026; cuentos, 27-12): propio (nunca la portada del libro), que cuente la idea y no solo adorne.
 - Enlaza al menos 2 fichas relacionadas con enlaces internos (`[hombre de paja](/falacias/hombre-de-paja/)`).
 - Nombre del archivo: minúsculas, sin tildes, con guiones (`pendiente-resbaladiza.md`).
 
