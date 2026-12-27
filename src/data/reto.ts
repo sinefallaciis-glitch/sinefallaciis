@@ -2,15 +2,22 @@
 //
 // - casosRetoNuevos: casos escritos para el reto (no salen en /practica/). Mismo formato que
 //   src/data/practica.ts, más `coleccion` (falacias o sesgos), porque aquí se mezclan las dos.
-// - secuenciaReto: el orden de los días. Primero los casos nuevos; después se alternan los de «¿Qué falacia es?»
-//   y «¿Qué sesgo es?». Cuando se acaba la lista, vuelve a empezar. Los casos nuevos se añaden al final de
-//   casosRetoNuevos solo mientras no se haya llegado a ellos; si no, se cambiaría el reto de días ya pasados.
-//   Lo seguro es añadirlos al final de secuenciaReto (ver abajo).
+// - ORDEN: qué caso toca cada día, escrito a mano (27-12-2026). Cuando se acaba la lista, vuelve a empezar. Antes se
+//   calculaba mezclando las listas de /practica/, y al añadir un caso allí se movían los retos de otros días.
+//   Un caso nuevo (aquí o en /practica/) se añade AL FINAL de ORDEN o en un día que aún no haya llegado.
+//   Si a ORDEN le falta un caso o le sobra uno, la compilación falla y lo dice.
+// - «¿Hay trampa?» (27-12-2026): si una de las opciones es NINGUNA, la pregunta es «¿Hay trampa?» y puede que el
+//   personaje razone bien. Más o menos la mitad de esos casos no tienen trampa, para que ver «Ninguna» no dé la pista.
+//   Si la correcta es NINGUNA, `tentadora` dice con qué ficha se confunde (es la que se enlaza en la solución).
 // - El día 0 es INICIO_RETO. Cada lector ve el caso de SU fecha local (lo calcula el navegador), así que cambia a
 //   medianoche aunque no se publique la web. Sin JavaScript se ve el caso del día en que se compiló.
 import { casosPractica, type CasoPractica } from './practica';
 import { casosSesgos, casosSesgosTanda2 } from './practica-sesgos';
-export interface CasoReto extends CasoPractica { coleccion: 'falacias' | 'sesgos'; }
+export interface CasoReto extends CasoPractica { coleccion: 'falacias' | 'sesgos'; tentadora?: string; }
+
+export const NINGUNA = 'ninguna';
+export const NOMBRE_NINGUNA = 'Ninguna: razona bien';
+
 export const casosRetoNuevos: CasoReto[] = [
   {
     id: 'la-impresora-de-la-oficina',
@@ -166,30 +173,217 @@ export const casosRetoNuevos: CasoReto[] = [
     explicacion:
       'El número de la pregunta era solo eso, una pregunta, y no daba ninguna pista sobre la jirafa. Aun así, cada mitad de la clase partió de su cifra y no se alejó lo bastante de ella. Con un grupo grande se ve lo que una sola persona no notaría. Para no caer en la trampa, mejor partir de algo que sí sepas: un piso mide unos 3 metros; ¿hasta qué piso llegaría la cabeza de una jirafa?',
   },
+  // Escritos el 27-12-2026: ocho con la pregunta «¿Hay trampa?» (cuatro la tienen y cuatro no).
+  {
+    id: 'el-batido-de-julio',
+    coleccion: 'falacias',
+    caso:
+      'Julio, de 11 años, va a hacer un batido para la merienda de su cumpleaños. En la batidora va a echar plátano, queso, patatas fritas y gominolas. Su prima lo mira con cara rara. «Tranquila», dice Julio, «cada cosa por separado me encanta, así que todo junto va a estar buenísimo».',
+    opciones: ['generalizacion-apresurada', 'falacia-de-composicion', NINGUNA],
+    correcta: 'falacia-de-composicion',
+    explicacion:
+      'Que cada ingrediente esté rico no dice cómo sabrá la mezcla: al juntarlos, unos sabores pueden tapar o estropear a otros. No es generalización apresurada: Julio no saca una regla de pocos casos, sino que pasa de las partes al todo. ¿Cómo saberlo? Batiendo primero un poquito de cada cosa y probándolo, antes de gastarlo todo.',
+  },
+  {
+    id: 'la-experta-del-reto',
+    coleccion: 'sesgos',
+    caso:
+      'Elsa lleva dos semanas jugando a este Reto del día. En la cena no deja pasar una: «Papá, eso es sesgo de confirmación. Abuela, lo tuyo es efecto halo». Su hermana le pregunta: «¿Y tú, esta semana, en cuál has caído?». Elsa se lo piensa un momento: «Yo, en ninguno. Como ya me los sé, a mí no me pasan».',
+    opciones: ['efecto-barnum', 'efecto-halo', 'punto-ciego-del-sesgo'],
+    correcta: 'punto-ciego-del-sesgo',
+    explicacion:
+      'Elsa ve los sesgos de toda la mesa menos los suyos. Conocerlos ayuda, pero no te libra: desde dentro no se notan, solo parece que tienes razón. Por eso la pregunta de su hermana es tan buena. ¿Y tú? ¿En cuál has caído esta semana?',
+  },
+  {
+    id: 'los-frenos-de-vega',
+    coleccion: 'falacias',
+    caso:
+      'Vega lleva su bici al taller porque chirría al frenar. La mecánica desmonta las pastillas de freno y se las enseña: están gastadas hasta el metal. «Así no frena bien. No la uses hasta que cambiemos las pastillas», le dice. Vega le escribe a su amigo: «Hoy voy andando. Me lo ha dicho la mecánica».',
+    opciones: ['apelacion-a-la-autoridad', 'apelacion-a-la-emocion', NINGUNA],
+    correcta: NINGUNA,
+    tentadora: 'apelacion-a-la-autoridad',
+    explicacion:
+      'Vega se fía de alguien que sabe de bicis, que ha mirado la suya y que le ha enseñado el problema. Fiarse así es razonable: nadie puede ser experto en todo. Habría trampa si su única razón fuera que lo dice un famoso que no sabe de frenos. Tampoco es apelación a la emoción: la mecánica no la asusta para convencerla, le enseña las pastillas.',
+  },
+  {
+    id: 'la-cola-de-la-noria',
+    coleccion: 'sesgos',
+    caso:
+      'En la feria, Abel y su amiga Carlota llevan 40 minutos en la cola de la noria. Avisan por megafonía: hay una avería, tardarán al menos otra hora y no es seguro que vuelva a abrir. Al lado, los coches de choque, que les gustan igual que la noria, no tienen cola. «Ahora no nos vamos», dice Abel, «que llevamos aquí 40 minutos».',
+    opciones: ['coste-hundido', 'efecto-anclaje', 'sesgo-de-disponibilidad'],
+    correcta: 'coste-hundido',
+    explicacion:
+      'Los 40 minutos ya han pasado, se queden o se vayan: no los recuperan esperando más. Lo que cuenta es lo que viene ahora: una hora o más de cola, quizá para nada, o divertirse ya en los coches de choque. Si la noria les hiciera muchísima más ilusión, esperar podría tener sentido. Pero Abel no da esa razón, solo cuenta el tiempo gastado.',
+  },
+  {
+    id: 'la-lubina-de-felix',
+    coleccion: 'sesgos',
+    caso:
+      'Félix va a cenar fuera y sale de casa con una idea: no gastarse más de 15 € en el plato. Abre la carta y lo primero que lee, en grande, es «Arroz con bogavante: 58 €». Más abajo ve unos canelones a 14 € y una lubina a 29 €. «Uf, 58 €. Al lado de eso, la lubina sale barata», dice. Y la pide.',
+    opciones: ['efecto-anclaje', 'sesgo-de-grupo', NINGUNA],
+    correcta: 'efecto-anclaje',
+    explicacion:
+      'La lubina cuesta casi el doble de lo que Félix pensaba gastar, y más del doble que los canelones. Le parece barata porque la compara con los 58 € del arroz, el primer precio que ha visto. Puede cambiar de idea y darse un capricho, claro. Pero entonces la razón sería que le apetece, no que sea barata. Truco: no basta con llevar un tope pensado. Compara cada precio con él, no con el más caro de la carta.',
+  },
+  {
+    id: 'los-dias-de-natacion',
+    coleccion: 'falacias',
+    caso:
+      'Vera, de 10 años, quiere hacer el curso de natación de la piscina de su barrio. En la entrada les explican: «Para su edad solo hay dos grupos, el del lunes y el del miércoles, y no se pueden mezclar. Los demás días no hay curso». Su padre le dice: «Pues, si quieres hacer este curso, tienes que elegir: lunes o miércoles».',
+    opciones: [NINGUNA, 'pregunta-compleja', 'falso-dilema'],
+    correcta: NINGUNA,
+    tentadora: 'falso-dilema',
+    explicacion:
+      'Para ese curso solo hay dos opciones, y se lo acaban de explicar en la piscina. Un falso dilema esconde otras salidas, y aquí el padre no esconde ninguna. Además, dice «si quieres hacer este curso»: Vera también puede no apuntarse o buscar otra piscina. Antes de gritar «¡falso dilema!», busca la tercera opción. Si no aparece, quizá no haya trampa.',
+  },
+  {
+    id: 'la-pianista-de-la-serie',
+    coleccion: 'sesgos',
+    caso:
+      'Gonzalo y sus amigas ven una serie de misterio y, tras cada capítulo, cada cual escribe en el chat del grupo quién cree que robó el cuadro. Gonzalo dijo que la vecina, luego que el chófer y luego otra vez que la vecina. En el último capítulo se descubre que fue la pianista. Gonzalo escribe: «¿Veis? Yo ya lo sabía desde el primer capítulo».',
+    opciones: ['sesgo-de-confirmacion', 'sesgo-retrospectivo', 'sesgo-de-grupo'],
+    correcta: 'sesgo-retrospectivo',
+    explicacion:
+      'Basta con subir por el chat: Gonzalo nunca nombró a la pianista. Ahora que conoce el final, las pistas le parecen evidentes y cree que ya lo sabía. No tiene por qué estar mintiendo: la memoria nos juega esa mala pasada a casi todos. Por eso es tan útil apuntar lo que piensas antes de saber el resultado.',
+  },
+  {
+    id: 'la-pista-de-atras',
+    coleccion: 'falacias',
+    caso:
+      'En el polideportivo, Iria, de 13 años, pregunta por qué no se puede usar la pista de atrás, que siempre está vacía. «Porque está prohibido», le contesta el encargado. «¿Y por qué está prohibido?», insiste Iria. «Pues porque ahí no se puede jugar».',
+    opciones: ['apelacion-a-la-emocion', 'peticion-de-principio', 'causa-falsa'],
+    correcta: 'peticion-de-principio',
+    explicacion:
+      '«Está prohibido» y «no se puede jugar» son lo mismo dicho de dos maneras. El encargado parece dar una razón, pero vuelve al punto de partida. Puede que haya una buena razón: el suelo roto, una obra, una gotera. Iria hace bien en no entrar mientras tanto y en seguir preguntando con educación: «¿Qué le pasa a la pista?».',
+  },
+  {
+    id: 'la-pared-azul',
+    coleccion: 'sesgos',
+    caso:
+      'Darío ha pintado de azul tres de las cuatro paredes de su cuarto. Entonces ve en una revista un verde que le gusta un poco más. Echa cuentas: «Terminar en azul es una hora, y ya tengo la pintura. Cambiar a verde son dos días más y otros 60 €. Para que me guste solo un poco más, no me compensa». Y termina en azul.',
+    opciones: ['coste-hundido', NINGUNA, 'sesgo-de-confirmacion'],
+    correcta: NINGUNA,
+    tentadora: 'coste-hundido',
+    explicacion:
+      'Parece coste hundido, porque Darío sigue con lo que ya había empezado. Pero fíjate en su razón: no dice «con lo que ya llevo pintado…», sino que compara lo que le falta por gastar en cada caso, una hora frente a dos días y 60 €. Eso es mirar hacia delante. La pintura azul que le queda sí importa, pero porque le ahorra comprar más, no por lo que costó. Si odiara el azul, la misma cuenta podría salirle al revés.',
+  },
+  {
+    id: 'la-mancha-del-techo',
+    coleccion: 'falacias',
+    caso:
+      'En el techo del baño de Sonia ha salido una mancha de humedad que crece cada semana. Sonia sube a hablar con el vecino de arriba, que no ha mirado sus tuberías. «Nadie ha demostrado que yo tenga una fuga», contesta él. «Así que no tengo ninguna fuga».',
+    opciones: [NINGUNA, 'apelacion-a-la-ignorancia', 'apelacion-a-la-tradicion'],
+    correcta: 'apelacion-a-la-ignorancia',
+    explicacion:
+      'El vecino acierta en una cosa: todavía no está demostrado que la fuga sea suya. El agua podría venir de otro sitio, como una tubería del edificio. Pero de «no está demostrado» no se pasa a «no la tengo», y menos si nadie ha mirado. Lo honesto sería decir «no lo sé, vamos a comprobarlo» y avisar a alguien que lo revise.',
+  },
+  {
+    id: 'el-autobus-de-las-740',
+    coleccion: 'falacias',
+    caso:
+      'Candela, de 14 años, cree que el autobús de las 7:40 llega siempre tarde, pero no se fía de su impresión. Durante seis semanas apunta a qué hora pasa cada día de clase. En 26 de los 30 días llegó con más de diez minutos de retraso. «Ese autobús suele llegar tarde», concluye. «Los días de examen, que no quiero ir justa, cogeré el anterior».',
+    opciones: ['generalizacion-apresurada', NINGUNA, 'causa-falsa'],
+    correcta: NINGUNA,
+    tentadora: 'generalizacion-apresurada',
+    explicacion:
+      'Treinta días de clase, contando también los cuatro en que no llegó tan tarde, son una buena base. Y Candela no exagera: dice «suele», no «siempre», y habla de ese autobús, no de todos. Tampoco dice por qué se retrasa, así que no hay causa falsa. Generalizar no es malo: lo malo es hacerlo con dos o tres casos, o con casos que no se parecen al resto.',
+  },
+  {
+    id: 'la-prueba-del-gimnasio',
+    coleccion: 'falacias',
+    caso:
+      'A la salida del metro, un chico con una carpeta para a Eva: «¡Hola! Tenemos una semana de prueba en el gimnasio nuevo. ¿Cuándo prefieres empezar, el lunes o el jueves?». Eva mira el calendario del móvil. «Mejor el jueves», contesta. Dos calles más allá se da cuenta de que ella no quería apuntarse a ningún gimnasio.',
+    opciones: ['pregunta-compleja', 'hombre-de-paja', 'apelacion-a-la-mayoria'],
+    correcta: 'pregunta-compleja',
+    explicacion:
+      'La pregunta da por hecho que Eva quiere ir, y eso nadie se lo ha preguntado. Diga lunes o jueves, ya ha dicho que sí. La salida es separar las dos preguntas y contestar primero la escondida: «Antes de hablar de días: no sé si quiero apuntarme». Es una técnica de venta conocida: elegir entre dos fechas parece inofensivo.',
+  },
+  {
+    id: 'el-98-de-abril',
+    coleccion: 'sesgos',
+    caso:
+      'Abril compite en gimnasia y suele sacar entre un 7 y un 8. Un sábado le sale todo redondo: 9,8, la mejor nota de su vida. El club cuelga su foto en la entrada. En la siguiente competición saca un 7,9. «Quitad la foto», dice su entrenador. «Desde que está ahí, se ha relajado».',
+    opciones: ['efecto-halo', 'sesgo-de-disponibilidad', 'olvido-de-la-regresion-a-la-media'],
+    correcta: 'olvido-de-la-regresion-a-la-media',
+    explicacion:
+      'El día del 9,8 fue excepcional. Después de un día así, lo normal es volver a lo de siempre, con foto o sin ella, y un 7,9 es de sus notas buenas. El entrenador le echa la culpa a la foto porque es lo que cambió entre medias. Para saber si influye, tendría que comparar muchas competiciones, no dos.',
+  },
+  {
+    id: 'el-bocadillo-y-las-vacaciones',
+    coleccion: 'falacias',
+    caso:
+      'Bruno, de 12 años, dice que puede demostrar que un bocadillo es mejor que las vacaciones: «No hay nada mejor que las vacaciones, ¿verdad? Pues un bocadillo es mejor que nada. Entonces, ¡un bocadillo es mejor que las vacaciones!». Su amiga Zoe sabe que algo falla, pero no sabría decir qué.',
+    opciones: ['equivoco', 'causa-falsa', 'ad-hominem'],
+    correcta: 'equivoco',
+    explicacion:
+      'El truco está en la palabra «nada». En la primera frase quiere decir «ninguna cosa»: ninguna cosa es mejor que las vacaciones. En la segunda quiere decir «quedarse sin comer». Es la misma palabra con dos sentidos, y Bruno salta de uno a otro. Prueba a cambiar «nada» por lo que significa en cada frase y verás cómo el razonamiento se deshace.',
+  },
+  {
+    id: 'el-ascensor-de-tona',
+    coleccion: 'sesgos',
+    caso:
+      'Esta semana, a Toña le han salido en el móvil cinco vídeos de gente atrapada en ascensores. Desde entonces sube andando a su casa, un octavo, cargada con la compra. «Es que los ascensores se paran cada dos por tres», le dice a su vecina. El de su edificio no se ha parado ni una vez en los doce años que lleva viviendo allí.',
+    opciones: [NINGUNA, 'sesgo-de-disponibilidad', 'sesgo-de-grupo'],
+    correcta: 'sesgo-de-disponibilidad',
+    explicacion:
+      'Toña tiene los vídeos frescos en la memoria, y por eso cree que los ascensores se paran a menudo. Pero casi nadie sube un vídeo de un ascensor que funciona. Además, cuando ves uno de estos vídeos, la aplicación suele enseñarte más. Y para decidir si coge el de su casa, tiene un dato mejor que los vídeos: doce años sin una sola parada. Subir andando puede ser buen ejercicio, pero esa sería otra razón.',
+  },
+  {
+    id: 'la-tarta-de-raquel',
+    coleccion: 'falacias',
+    caso:
+      'Raquel encargó una tarta de cumpleaños para las cinco. Son las cinco y media y la tarta no está. Le pregunta al pastelero qué ha pasado. «Mire», contesta él, «nuestras tartas han ganado tres premios y llevan el mejor chocolate que existe».',
+    opciones: ['tu-quoque', 'conclusion-irrelevante', 'falso-dilema'],
+    correcta: 'conclusion-irrelevante',
+    explicacion:
+      'Puede que las tartas estén buenísimas: tres premios son una buena pista. Pero Raquel no ha preguntado si están ricas, sino por qué la suya no está, y eso sigue sin respuesta. Es fácil que la conversación acabe en el chocolate y la queja se olvide. Para volver al tema basta una frase: «No lo dudo. ¿Y mi tarta?».',
+  },
 ];
 
 export const INICIO_RETO = '2026-12-14'; // día 0 del reto (fecha local del lector)
 
-function alternar(a: CasoReto[], b: CasoReto[]): CasoReto[] {
-  const r: CasoReto[] = [];
-  for (let i = 0; i < Math.max(a.length, b.length); i++) {
-    if (i < a.length) r.push(a[i]);
-    if (i < b.length) r.push(b[i]);
-  }
-  return r;
-}
-
-// Orden fijo: los nuevos y, detrás, los de práctica (falacia, sesgo, falacia, sesgo…; cuando se acaban los
-// sesgos, siguen las falacias). Para añadir casos sin mover los días ya pasados, añadirlos AL FINAL de esta lista.
-export const secuenciaReto: CasoReto[] = [
-  ...casosRetoNuevos,
-  ...alternar(
-    casosPractica.map((c) => ({ ...c, coleccion: 'falacias' as const })),
-    casosSesgos.map((c) => ({ ...c, coleccion: 'sesgos' as const })),
-  ),
-  // Añadidos el 17-12-2026 (tanda 2 de «¿Qué sesgo es?»), al final para no mover los días ya pasados.
-  ...casosSesgosTanda2.map((c) => ({ ...c, coleccion: 'sesgos' as const })),
+// El día 0 es el primero de la lista. No mover los que ya han pasado (se pueden volver a jugar con /reto/?dia=…).
+const ORDEN: string[] = [
+  'la-impresora-de-la-oficina', 'la-resena-del-juego', 'baloncesto-o-violin', 'la-musica-de-la-panaderia',
+  'el-sushi-de-noelia', 'el-balon-en-el-patio', 'la-encuesta-del-pez', 'el-precio-del-comedor',
+  'la-ubicacion-de-teo', 'el-robot-aspirador', 'la-lavadora-del-hermano', 'la-hamburgueseria-nueva',
+  'las-libretas-de-los-millonarios', 'la-jirafa-de-clase', 'gorro-de-pollo', 'el-libro-de-carla',
+  'el-batido-de-julio', 'el-plato-de-pablo', 'la-experta-del-reto', 'los-comics-de-valeria',
+  'los-frenos-de-vega', 'la-app-de-la-cantante', 'la-cola-de-la-noria', 'la-academia-de-ingles',
+  'la-lubina-de-felix', 'el-patinete-mas-vendido', 'los-dias-de-natacion', 'el-bote-del-equipo',
+  'la-pianista-de-la-serie', 'helados-y-quemaduras', 'la-pista-de-atras', 'los-calcetines-de-german',
+  'la-pared-azul', 'la-camiseta-manchada', 'la-mancha-del-techo', 'el-examen-de-mates',
+  'el-autobus-de-las-740', 'el-movil-de-900-euros', 'la-prueba-del-gimnasio', 'la-encuesta-de-baile',
+  'el-98-de-abril', 'moviles-en-la-comida', 'el-bocadillo-y-las-vacaciones', 'la-tienda-de-juegos',
+  'el-ascensor-de-tona', 'musica-en-el-recreo', 'la-tarta-de-raquel', 'el-plan-de-la-excursion',
+  'la-mochila-del-video', 'el-torneo-de-ajedrez', 'la-piscina-secreta', 'el-informe-de-la-letra',
+  'la-libreta-del-club', 'la-encuesta-de-tutoria', 'la-basura-y-la-ropa', 'la-joroba-del-camello',
+  'las-preguntas-de-bruno', 'el-arco-de-la-biblioteca', 'los-trucos-de-celia', 'el-boton-de-rosa',
+  'el-cromo-del-mercadillo', 'metro-o-coche', 'el-youtuber-fiable', 'la-agenda-de-papel',
+  'la-cancion-del-arcoiris', 'el-equipo-de-estrellas', 'la-edad-del-castillo', 'la-flecha-de-los-temas',
+  'la-mente-abierta', 'la-letra-de-mario', 'los-auriculares-del-youtuber', 'el-movil-de-carmen',
+  'la-tienda-de-las-cajas', 'la-aplicacion-de-turnos', 'el-test-del-viajero', 'la-entrada-de-edu',
+  'la-bici-de-ana', 'la-radio-de-clasicos', 'el-fotografo-de-la-boda', 'la-carrera-del-recargo',
+  'la-investigacion-de-iker', 'la-evaluacion-de-marina', 'el-tribunal-de-beatriz', 'el-enlace-de-las-ofertas',
+  'el-pajaro-de-martin', 'el-espejo-del-aparcamiento',
 ];
+
+const todos = new Map<string, CasoReto>(
+  [
+    ...casosRetoNuevos,
+    ...casosPractica.map((c) => ({ ...c, coleccion: 'falacias' as const })),
+    ...[...casosSesgos, ...casosSesgosTanda2].map((c) => ({ ...c, coleccion: 'sesgos' as const })),
+  ].map((c) => [c.id, c]),
+);
+const enOrden = new Set(ORDEN);
+const faltan = [...todos.keys()].filter((id) => !enOrden.has(id));
+if (faltan.length) throw new Error(`Reto del día: añade al final de ORDEN (src/data/reto.ts): ${faltan.join(', ')}.`);
+
+export const secuenciaReto: CasoReto[] = ORDEN.map((id) => {
+  const c = todos.get(id);
+  if (!c) throw new Error(`Reto del día: «${id}» está en ORDEN, pero ese caso no existe.`);
+  return c;
+});
 
 /** Número de día (0, 1, 2…) de una fecha 'AAAA-MM-DD' contando desde INICIO_RETO. */
 export function diaReto(fecha: string): number {

@@ -8,16 +8,17 @@
 //   La racha cuenta días jugados, no aciertos: fallar un caso difícil también enseña (ver docs/KPIS.md).
 // - Retos anteriores (19-12-2026): con ?dia=AAAA-MM-DD se ve el reto de un día YA PASADO (desde INICIO_RETO), para
 //   quien se perdió alguno o recibe uno compartido. Una fecha futura o mal escrita se ignora (nada de adelantar
-//   retos). Los retos pasados no cuentan para la racha. Al pie, enlaces a los últimos días.
+//   retos). En la vista previa (*.workers.dev) sí se puede, y /reto/?revisar=AAAA-MM-DD enseña juntos los casos
+//   propios del reto desde ese día, para que Miguel los lea antes de aprobar. Los retos pasados no cuentan para la racha. Al pie, enlaces a los últimos días.
 import Comentario from '../components/Comentario.astro';
 import Base from '../layouts/Base.astro';
 import '../styles/practica.css';
 import { fichasDe } from '../data/contenido';
-import { secuenciaReto, diaReto, indiceReto, INICIO_RETO } from '../data/reto';
+import { casosRetoNuevos, secuenciaReto, diaReto, indiceReto, INICIO_RETO, NINGUNA, NOMBRE_NINGUNA } from '../data/reto';
 
 const nombres = {
-  falacias: new Map((await fichasDe('falacias')).map((f) => [f.id, f.data.titulo as string])),
-  sesgos: new Map((await fichasDe('sesgos')).map((f) => [f.id, f.data.titulo as string])),
+  falacias: new Map([...(await fichasDe('falacias')).map((f) => [f.id, f.data.titulo as string] as const), [NINGUNA, NOMBRE_NINGUNA] as const]),
+  sesgos: new Map([...(await fichasDe('sesgos')).map((f) => [f.id, f.data.titulo as string] as const), [NINGUNA, NOMBRE_NINGUNA] as const]),
 };
 const ids = new Set<string>();
 for (const c of secuenciaReto) {
@@ -26,6 +27,7 @@ for (const c of secuenciaReto) {
     if (!n.has(s)) throw new Error(`Reto del día: el caso «${c.id}» usa «${s}», que no existe en src/content/${c.coleccion}/.`);
   }
   if (!c.opciones.includes(c.correcta)) throw new Error(`Reto del día: en «${c.id}» la respuesta correcta no está entre las opciones.`);
+  if (c.correcta === NINGUNA && (!c.tentadora || c.tentadora === NINGUNA || !c.opciones.includes(c.tentadora))) throw new Error(`Reto del día: a «${c.id}» le falta una «tentadora» que esté entre sus opciones.`);
   if (ids.has(c.id)) throw new Error(`Reto del día: el caso «${c.id}» está repetido.`);
   ids.add(c.id);
 }
@@ -33,6 +35,7 @@ const hoy = new Date();
 const fechaCompilacion = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
 const indiceCompilacion = indiceReto(diaReto(fechaCompilacion));
 const total = secuenciaReto.length;
+const propios = new Set(casosRetoNuevos.map((c) => c.id));
 ---
 
 <Base
@@ -45,8 +48,8 @@ const total = secuenciaReto.length;
     <h1>Reto del día</h1>
     <p class="practica-intro">
       Cada día, un caso nuevo, el mismo para todo el que entre. Unas veces se esconde una trampa al discutir (una
-      falacia) y otras, una trampa de la propia mente (un sesgo). Te lleva un minuto. Lo importante no es acertar
-      el nombre, sino ver <em>por qué</em> falla el razonamiento.
+      falacia) y otras, una trampa de la propia mente (un sesgo). Y si la pregunta es «¿Hay trampa?», ojo: puede que no
+      haya ninguna. Lo importante no es acertar el nombre, sino ver <em>por qué</em> falla el razonamiento… o por qué no.
     </p>
 
     <p class="meta practica-aviso" data-aviso-js hidden>
@@ -62,9 +65,11 @@ const total = secuenciaReto.length;
     <div class="casos">
       {secuenciaReto.map((c, i) => {
         const n = nombres[c.coleccion];
-        const pregunta = c.coleccion === 'falacias' ? '¿Qué falacia es?' : '¿Qué sesgo es?';
+        const pregunta = c.opciones.includes(NINGUNA) ? '¿Hay trampa?' : c.coleccion === 'falacias' ? '¿Qué falacia es?' : '¿Qué sesgo es?';
+        const sinTrampa = c.correcta === NINGUNA;
+        const ficha = sinTrampa ? c.tentadora! : c.correcta;
         return (
-          <article class="caso" id={`reto-${c.id}`} data-caso data-indice={i} data-correcta={c.correcta} hidden={i !== indiceCompilacion}>
+          <article class="caso" id={`reto-${c.id}`} data-caso data-indice={i} data-correcta={c.correcta} data-propio={propios.has(c.id)} hidden={i !== indiceCompilacion}>
             <h2 tabindex="-1">El reto de hoy <span class="reto-tipo">· {c.coleccion === 'falacias' ? 'Falacias' : 'Sesgos'}</span></h2>
             <p class="caso-texto">{c.caso}</p>
             <p class="caso-pregunta" id={`pregunta-${c.id}`}>{pregunta}</p>
@@ -76,8 +81,8 @@ const total = secuenciaReto.length;
             <details class="solucion" data-solucion>
               <summary>Ver la solución</summary>
               <div data-explicacion>
-                <p><strong>Respuesta: {n.get(c.correcta)}.</strong> {c.explicacion}</p>
-                <p class="leer-ficha"><a href={`/${c.coleccion}/${c.correcta}/`}>Lee la ficha: {n.get(c.correcta)}</a></p>
+                <p><strong>{sinTrampa ? 'No hay trampa: aquí se razona bien.' : `Respuesta: ${n.get(c.correcta)}.`}</strong> {c.explicacion}</p>
+                <p class="leer-ficha"><a href={`/${c.coleccion}/${ficha}/`}>{sinTrampa ? '¿Y cuándo sí la hay? Lee la ficha' : 'Lee la ficha'}: {n.get(ficha)}</a></p>
               </div>
             </details>
             <div class="respuesta" aria-live="polite" data-respuesta></div>
@@ -146,7 +151,18 @@ const total = secuenciaReto.length;
     try { localStorage.setItem(CLAVE, JSON.stringify(e)); return true; } catch { return false; }
   }
 
-  if (raiz) {
+  // Solo en la vista previa (o en local): permite ver retos que aún no han llegado.
+  const vistaPrevia = /(^localhost|^127\.0\.0\.1|\.workers\.dev)$/.test(location.hostname);
+  const revisarDesde = vistaPrevia ? new URLSearchParams(location.search).get('revisar') : null;
+
+  if (raiz && revisarDesde && !Number.isNaN(msDe(revisarDesde))) {
+    const inicio = msDe(raiz.dataset.inicio!);
+    raiz.querySelectorAll<HTMLElement>('[data-caso]').forEach((c) => {
+      const ms = inicio + Number(c.dataset.indice) * 86400000;
+      c.hidden = c.dataset.propio === undefined || c.dataset.propio === 'false' || ms < msDe(revisarDesde);
+      c.querySelector('h2')!.textContent = new Date(ms).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    });
+  } else if (raiz) {
     const hoy = fechaLocal(new Date());
     const inicio = raiz.dataset.inicio || hoy;
     const total = Number(raiz.dataset.total);
@@ -154,7 +170,7 @@ const total = secuenciaReto.length;
     // ¿Piden el reto de un día pasado? Solo se acepta entre el inicio del reto y ayer.
     const pedido = new URLSearchParams(location.search).get('dia') || '';
     const valido = /^\d{4}-\d{2}-\d{2}$/.test(pedido) && !Number.isNaN(msDe(pedido)) && fechaDeMs(msDe(pedido)) === pedido;
-    const fechaReto = valido && diasEntre(inicio, pedido) >= 0 && diasEntre(pedido, hoy) > 0 ? pedido : hoy;
+    const fechaReto = valido && diasEntre(inicio, pedido) >= 0 && (vistaPrevia || diasEntre(pedido, hoy) > 0) ? pedido : hoy;
     const esHoy = fechaReto === hoy;
     const dia = diasEntre(inicio, fechaReto);
     const indice = ((dia % total) + total) % total;
@@ -292,7 +308,10 @@ const total = secuenciaReto.length;
       const textoCaso = caso.querySelector('.caso-texto')?.textContent?.trim() ?? '';
       const pregunta = caso.querySelector('.caso-pregunta')?.textContent?.trim() ?? '';
       const opciones = botones.map((b) => b.firstChild?.textContent?.trim() ?? '').filter(Boolean);
-      const lista = opciones.length > 1 ? `${opciones.slice(0, -1).join(', ')} o ${opciones[opciones.length - 1]}` : opciones.join('');
+      // «Ninguna» va siempre la última y dicha de otra forma, para que la pregunta suene natural.
+      const conNinguna = opciones.filter((o) => !o.startsWith('Ninguna'));
+      if (conNinguna.length < opciones.length) conNinguna.push('ninguna');
+      const lista = `${conNinguna.slice(0, -1).join(', ')} o ${conNinguna[conNinguna.length - 1]}`;
       const texto = `${esHoy ? 'Reto del día' : `Reto del ${nombreDia(fechaReto)}`}: ${textoCaso}\n\n${pregunta} ¿${lista}?`;
       const enlace = new URL(esHoy ? '/reto/' : `/reto/?dia=${fechaReto}`, location.href).href;
       const botonCompartir = compartir.querySelector('button');

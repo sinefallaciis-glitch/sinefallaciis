@@ -90,9 +90,11 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - «El rumor del patio» (19-12, ~890 palabras, roza las 900): no alargarlo. Valorarlo en la ruta de 9-12 de «Empieza aquí» (sustituyendo) y en la guía didáctica de 9-12 (sesión sobre rumores). Si gusta, versión para peques (cuento) o una hoja imprimible del «mapa de flechas».
 - Reto del día: botón «Compartir el reto de hoy» hecho el 15-12; ver si llegan visitas a /reto/ desde WhatsApp o redes.
 - Hoja de los palitos (/recursos/hoja-de-los-palitos/, 16-12): enlazada desde /recursos/ y /para/docentes/ el 17-12. Si se usa, valorar hacer hojas parecidas para otros cuentos con actividad.
-- **Reto del día** (/reto/, 14-12): 48 casos (14 propios + los 34 de /practica/), da la vuelta el 31-01-2027.
-  Antes, escribir más casos propios y añadirlos AL FINAL de `secuenciaReto` (src/data/reto.ts) para no cambiar
-  los días pasados. Ideas: un reto del día para peques (con dibujo y para leer con un adulto) y medir si /reto/ trae visitas que vuelven. Si gusta, valorar un enlace en el menú (🔒).
+- **Reto del día** (/reto/, 14-12): 86 casos (30 propios + los 56 de /practica/) desde el 27-12; da la vuelta el 10-03-2027. El orden de los
+  días está escrito a mano en `ORDEN` (`src/data/reto.ts`): un caso nuevo, aquí o en /practica/, se añade al final o en un día que no haya llegado
+  (si se olvida, la compilación falla y lo dice). Ocho casos preguntan «¿Hay trampa?» y cuatro no la tienen. Del 31 de enero al 9 de marzo solo quedan casos
+  de /practica/: si gusta, escribir otra tanda propia en enero e intercalarla. Para leerlos antes: `/reto/?revisar=AAAA-MM-DD` en la vista previa.
+  Ideas: llevar «¿Hay trampa?» a /practica/, un reto del día para peques (con dibujo y para leer con un adulto) y medir si /reto/ trae visitas que vuelven. Si gusta, valorar un enlace en el menú (🔒).
   Si alguien deja la página abierta pasada la medianoche, el caso no cambia hasta recargar (aceptable).
 - Más libros posibles: *El cisne negro* (Taleb), *Influencia* (Cialdini). Verificarlos con búsqueda web antes de proponerlos.
 - Medir si se usa el botón «Imprimir» (no hay forma sin analítica de eventos; valorar con Miguel 🔒).
