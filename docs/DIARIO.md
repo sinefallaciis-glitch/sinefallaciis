@@ -2,6 +2,24 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-27 (domingo, 9.ª revisión) · «Experimentos»: seis juegos cortos que no destripan la trampa
+
+**Hecho** (nada nuevo que aprender: lo que ya había, más fácil de encontrar y con más gracia)
+- **Página «Experimentos»** (/juegos/experimentos/; textos en `src/data/experimentos.ts`). Los seis experimentos estaban escondidos dentro de sus fichas, donde el título ya da la pista. Ahora cada uno tiene su página: se juega primero y
+  la explicación, plegada, viene al final, con el nombre de la trampa, el enlace a su ficha y una pregunta para pensar. Tres son desde 9 años y tres para adolescentes y adultos. Siete dibujos propios.
+- **Enlaces**: primera tarjeta de /juegos/ y de «Para jugar» en la portada (sale «La Bruma», que sigue en /juegos/), una línea en /para/docentes/ y otra en las seis fichas.
+- **El texto ya no salta al cargar** un experimento, tampoco en sus fichas (antes, hasta 0,25 de salto; ahora, 0,07 como mucho en las que se han medido).
+- **Lector escéptico y pedagógica** (un revisor, jugando): tres obligatorios, hechos. El mejor: se decía «descubre en qué trampa has caído», y hay quien no cae. **Rigor y QA** (otro revisor): cinco obligatorios, hechos; el mejor,
+  «ocho de cada diez que triunfan madrugan» parecía un dato real en la tarjeta. Las definiciones de cinco de las seis trampas las contrastó con nuestras fichas, no con fuentes nuevas.
+- PR #103 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad y con un lector de pantalla real.
+
+**KPIs antes → después**
+- Fichas 79 (sin cambios) · páginas 130 → 137 · /juegos/ 7 → 7,6 de 10 pantallas · portada 8,8 (igual) · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (medido antes de los cambios). Audiencia: 10 visitas estimadas en 7 días.
+
+**Siguiente**: preparar con Miguel el primer paso para darse a conocer en enero (`docs/DIFUSION.md`).
+
 ## 2026-12-27 (domingo, 8.ª revisión) · «Generalización apresurada» empieza jugando: ¿playa o montaña?
 
 **Hecho** (ninguna ficha nueva: mejorar una de las básicas, que solo era texto)

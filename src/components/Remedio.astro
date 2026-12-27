@@ -6,6 +6,10 @@
 ---
 <style is:global>
   .remedio:empty { display: none; }
+  /* Con JavaScript, el hueco se reserva antes de que cargue el juego: así el texto de debajo no salta. */
+  @media (scripting: enabled) { .remedio:empty { display: block; min-height: 642px; } }
+  @media (scripting: enabled) and (min-width: 480px) { .remedio:empty { min-height: 518px; } }
+  @media (scripting: enabled) and (min-width: 768px) { .remedio:empty { min-height: 495px; } }
   .remedio { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
   .remedio p { margin: 0.6rem 0; }
   .remedio [hidden] { display: none !important; }

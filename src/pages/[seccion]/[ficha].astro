@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import DibujoFicha from '../../components/DibujoFicha.astro';
 import Comentario from '../../components/Comentario.astro';
 import { trampasFaro } from '../../data/faro';
+import { experimentos, experimentoDeFicha } from '../../data/experimentos';
 import Juego from '../../components/Juego.astro';
 import Candado from '../../components/Candado.astro';
 import Detector from '../../components/Detector.astro';
@@ -223,6 +224,9 @@ const datosEstructurados = [
         )}
         {f.collection === 'falacias' && trampasFaro.some(([id]) => id === f.id) && (
           <p>Para jugar: cázala en <a href="/juegos/el-faro-de-las-trampas/">El faro de las trampas</a>, un caso de detectives.</p>
+        )}
+        {experimentoDeFicha(`/${f.collection}/${f.id}/`) && (
+          <p>¿Te ha gustado el experimento de esta ficha? <a href="/juegos/experimentos/">Hay {experimentos.length - 1} más</a>.</p>
         )}
         {publicacionRedes && (
           <p>

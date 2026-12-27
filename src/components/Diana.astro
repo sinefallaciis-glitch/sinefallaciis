@@ -7,6 +7,8 @@
 ---
 <style is:global>
   .diana:empty { display: none; }
+  /* Con JavaScript, el hueco se reserva antes de que cargue el juego: así el texto de debajo no salta. */
+  @media (scripting: enabled) { .diana:empty { display: block; min-height: min(calc(82vw + 2.2rem), 27.6rem); } }
   .diana { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
   @media (max-width: 379px) { .diana { padding: 0.7rem; } }
   .diana p { margin: 0.6rem 0; }

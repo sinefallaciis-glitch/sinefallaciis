@@ -1,0 +1,67 @@
+---
+// Página de un experimento (p. ej. /juegos/experimentos/la-regla-secreta/). Textos en src/data/experimentos.ts.
+// La explicación va plegada para no destripar la trampa a quien aún no ha jugado.
+import Base from '../../../layouts/Base.astro';
+import Comentario from '../../../components/Comentario.astro';
+import PortadaJuego from '../../../components/PortadaJuego.astro';
+import Detector from '../../../components/Detector.astro';
+import Podcast from '../../../components/Podcast.astro';
+import Remedio from '../../../components/Remedio.astro';
+import Diana from '../../../components/Diana.astro';
+import Maquina from '../../../components/Maquina.astro';
+import Patio from '../../../components/Patio.astro';
+import { experimentos, urlExperimento } from '../../../data/experimentos';
+
+export const getStaticPaths = () =>
+  experimentos.map((e, i) => ({ params: { experimento: e.id }, props: { e, siguiente: experimentos[(i + 1) % experimentos.length] } }));
+
+const { e, siguiente } = Astro.props;
+const c = e.componente;
+---
+
+<Base
+  titulo={e.titulo}
+  material={{ tipo: 'experimento interactivo', publico: [...(e.desde9 ? ['mayores'] : []), 'jovenes', 'adultos', 'educadores'] }}
+  descripcion={`${e.pregunta} Un experimento para tocar.`}
+>
+  <p class="antetitulo"><a href="/juegos/">Juegos</a> · <a href="/juegos/experimentos/">Experimentos</a></p>
+  <h1>{e.titulo}</h1>
+  <p class="meta">{e.desde9 ? 'Desde 9 años' : 'Adolescentes y adultos'} · {e.duracion}</p>
+  <div class="hoja">
+    <p set:html={e.intro} />
+    <div class={c} {...{ [`data-${c}`]: '' }}></div>
+    <noscript><p class="caja">Para jugar hace falta tener JavaScript activado.</p></noscript>
+    {c === 'diana' && <Diana />}
+    {c === 'patio' && <Patio />}
+    {c === 'maquina' && <Maquina />}
+    {c === 'remedio' && <Remedio />}
+    {c === 'podcast' && <Podcast />}
+    {c === 'detector' && <Detector />}
+
+    <details class="caja">
+      <summary><strong>¿Qué ha pasado?</strong> (ábrelo cuando hayas jugado)</summary>
+      <p set:html={e.explicacion} />
+      <p>Esta trampa tiene nombre: <a href={e.ficha}>{e.nombre}</a>. En su ficha verás cómo se cuela en la vida diaria y cómo evitarla.</p>
+      <p><strong>Para pensar:</strong> {e.pensar}</p>
+    </details>
+  </div>
+
+  <h2>Otro experimento</h2>
+  <a class="siguiente" href={urlExperimento(siguiente.id)}>
+    <PortadaJuego juego={siguiente.id} mini />
+    <strong>{siguiente.titulo}</strong>
+    <span>{siguiente.pregunta}</span>
+    {e.desde9 && !siguiente.desde9 && <span class="meta">Para adolescentes y adultos</span>}
+  </a>
+  <p class="meta"><a href="/juegos/experimentos/">Todos los experimentos</a> · <a href="/juegos/">Todos los juegos</a></p>
+
+  <Comentario titulo={e.titulo} pagina={urlExperimento(e.id)} />
+</Base>
+
+<style>
+  .hoja { max-width: var(--ancho-texto); }
+  .siguiente { display: block; max-width: 24rem; padding: 0.7rem 0.7rem 1rem; background: var(--papel-2); border-radius: 12px; color: var(--tinta); text-decoration: none; }
+  .siguiente strong { display: block; margin: 0 0.3rem 0.2rem; font-size: 1.2rem; color: var(--acento-oscuro); }
+  .siguiente span { display: block; margin: 0 0.3rem; }
+  .siguiente:hover strong, .siguiente:focus-visible strong { text-decoration: underline; }
+</style>
