@@ -2,6 +2,27 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-27 (domingo, 4.ª revisión) · «El juicio del dragón»: un juego donde pensar es el juego
+
+**Dos propuestas descartadas por Miguel hoy**: una clase preparada con la página de docentes rehecha (PR #97) y «A la caza del bulo», una persecución en 3D (PR #98): «demasiado dinámico; pone el foco en pulsar botones y no tanto en el pensamiento crítico y las falacias».
+Aprendizaje: en un juego nuevo, reconocer trampas y razonar tiene que ser la forma de jugar, no una parada entre acción y acción. Y enseñar primero una partida corta antes de construirlo entero.
+
+**Hecho**
+- **«El juicio del dragón»** (/juegos/el-juicio-del-dragon/, desde 9 años, unos 10 minutos), elegido por Miguel entre tres ideas. Primer caso, completo. Se defiende a un dragón acusado de comerse el reloj del ayuntamiento. Cada testigo dice tres o cuatro frases, siempre a la vista y sin tiempo:
+  se le pregunta, se protesta (y hay que decir por qué) o se le cree. Dos de los siete razonan bien, y uno de ellos no conviene a la defensa. Al final se decide, con los hechos del cuaderno, qué es lo más probable. Trampas: causa falsa, ad hominem, apelación a la autoridad, rumor y falso dilema; cierra con la carga de la prueba.
+- **Dibujo propio para los 10 recursos** (de la PR #97, a petición de Miguel); el KPI «sin dibujo» los cuenta desde hoy.
+- El juego sale el primero en /juegos/ y en la portada (sustituye allí a «El poto mustio», que sigue en /juegos/).
+- **Rigor, lector escéptico, pedagógica y lectura en voz alta** (un solo revisor): las falacias, correctas; once obligatorios, hechos (pistas que daban mal la instrucción, una testigo que se contradecía y un destripe del final). Acertó todo a la primera, así que los motivos malos ahora tientan más.
+- **QA** en dos rondas: ocho obligatorios, hechos (sobre todo, que tocar deprisa elegía sin querer). Los últimos retoques los he comprobado yo.
+- PR #96 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad, con un lector de pantalla real y cómo suena.
+
+**KPIs antes → después**
+- Juegos 6 → 7 · recursos con dibujo 0 → 10 de 10 · fichas 79 (sin cambios) · portada 8,8 → 8,8, /juegos/ 6,4 → 7 y /recursos/ 4,6 → 5,2 de 10 pantallas · enlaces rotos 0 · demasiado largas 0 ✅. Audiencia: 10 visitas estimadas en 7 días.
+
+**Siguiente**: lo que diga Miguel al jugarlo. Si gusta, un segundo caso con otras falacias.
+
 ## 2026-12-27 (domingo, 3.ª revisión) · Reto del día: 16 casos nuevos, y a veces no hay trampa
 
 **Hecho** (ninguna ficha nueva: mejorar algo que ya existe)

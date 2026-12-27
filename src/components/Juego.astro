@@ -2,12 +2,12 @@
 // Botón «Jugar» de los juegos de /juegos/ (20-12-2026).
 // El juego es una página aparte (public/juegos/<juego>/juego.html) que solo se descarga al pulsar el botón, para
 // que la ficha del juego cargue rápido. Con JavaScript se abre a pantalla completa encima de la página, con un
-// botón para salir (con `imagen`, el dibujo de portada también se puede tocar; con `barra`, el botón va en una franja propia y no tapa el juego); sin JavaScript, el enlace abre el juego como página normal.
-interface Props { src: string; titulo: string; texto?: string; barra?: boolean; imagen?: string; salir?: string }
-const { src, titulo, texto = 'Jugar', barra = false, imagen, salir = 'Salir del juego' } = Astro.props;
+// botón para salir (con `imagen`, el dibujo de portada también se puede tocar; con `barra`, el botón va en una franja propia y no tapa el juego; con `propio`, el juego trae su botón de salir y el de la página se quita al cargar); sin JavaScript, el enlace abre el juego como página normal.
+interface Props { src: string; titulo: string; texto?: string; barra?: boolean; imagen?: string; salir?: string; propio?: boolean }
+const { src, titulo, texto = 'Jugar', barra = false, imagen, salir = 'Salir del juego', propio = false } = Astro.props;
 ---
 <p class="juego-arranque">
-  <a class:list={['juego-enlace', { 'con-imagen': imagen }]} href={src} data-juego={src} data-titulo={titulo}>
+  <a class:list={['juego-enlace', { 'con-imagen': imagen }]} href={src} data-juego={src} data-titulo={titulo} data-propio={propio || undefined}>
     {imagen && <img src={imagen} alt="" />}
     <span class="boton juego-boton">{texto}</span>
   </a>
@@ -33,6 +33,7 @@ const { src, titulo, texto = 'Jugar', barra = false, imagen, salir = 'Salir del 
     font: 600 0.95rem/1 var(--sans); padding: 0.7rem 1rem; min-height: 44px; border-radius: 999px;
     border: 2px solid #ffffff88; background: #00000099; color: #fff; cursor: pointer;
   }
+  .juego-salir[hidden] { display: none; }
   .juego-salir:focus-visible { outline: 3px solid #ffb547; outline-offset: 2px; }
 </style>
 
@@ -43,6 +44,7 @@ const { src, titulo, texto = 'Jugar', barra = false, imagen, salir = 'Salir del 
     const fondo = () => document.querySelectorAll('body > header, body > main, body > footer, body > .saltar');
     const cerrar = () => {
       capa.querySelector('iframe')?.remove();
+      salir.hidden = false;
       capa.hidden = true;
       fondo().forEach((el) => { el.inert = false; });
       document.documentElement.style.overflow = '';
@@ -64,6 +66,7 @@ const { src, titulo, texto = 'Jugar', barra = false, imagen, salir = 'Salir del 
       document.addEventListener('keydown', esc);
       f.addEventListener('load', () => {
         f.focus();
+        try { if (a.dataset.propio && f.contentDocument.querySelector('.fue:not([hidden])')) salir.hidden = true; } catch {}
         try { f.contentWindow.addEventListener('keydown', esc); } catch {}
       }, { once: true });
     });

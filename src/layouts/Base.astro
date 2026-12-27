@@ -22,11 +22,11 @@ const ruta = Astro.url.pathname;
 const partes = ruta.split('/').filter(Boolean);
 const seccion = secciones.find((s) => s.id === partes[0]);
 const esFicha = Boolean(seccion) && partes.length >= 2;
-const ogFicha = esFicha ? `og/${partes[0]}/${partes[1]}.png` : null;
+const ogFicha = esFicha || partes[0] === 'juegos' ? `og/${partes[0]}/${partes[1]}.png` : null;
 const tieneOgFicha = ogFicha !== null && existsSync(join(process.cwd(), 'public', ogFicha));
 const imagenOg = new URL(tieneOgFicha ? `/${ogFicha}` : `/og/${seccion ? seccion.id : 'sine-fallaciis'}.png`, Astro.site);
 const altOg = tieneOgFicha && titulo
-  ? `${titulo} · ${seccion!.singular} · Sine Fallaciis`
+  ? `${titulo} · ${seccion?.singular ?? 'Juego'} · Sine Fallaciis`
   : seccion ? `${seccion.nombre} · Sine Fallaciis` : 'Sine Fallaciis · Pensamiento crítico para todas las edades';
 // La página de error no debe declararse como página propia ante buscadores y redes.
 const esError = ruta.replace(/\/$/, '') === '/404' || ruta === '/404.html';

@@ -12,3 +12,12 @@ Todo es de dominio público (CC0). No hace falta citar a nadie, pero lo dejamos 
 | `sirena` | tuba y trombón grabados, tocando a la vez: VSCO-2-CE (CC0), los mismos paquetes |
 
 `nota`, `gana` y `toca` son los de los cuentos: `public/cuentos-animados/sonidos/`.
+
+## «El juicio del dragón» (`public/juegos/el-juicio-del-dragon/sonidos/`)
+
+Se preparan con `scripts/sonidos-juegos/juicio.py`. También CC0.
+
+| Archivo | Origen |
+|---|---|
+| `musica` (propia) | piano y violonchelos de VSCO-2-CE y caja china de VCSL (Versilian Studios, CC0), paquetes npm `@minicut/music-samples-1` y `-2` |
+| los demás | `game-sound-effects` 0.2.5 (CC0): de `opengameart/`, `rpg-audio/` e `impact-sounds/`; cuál es cada uno se ve en el script |

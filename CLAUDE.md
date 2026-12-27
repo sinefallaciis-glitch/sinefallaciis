@@ -38,6 +38,7 @@ Lee antes de trabajar: `docs/ESTRATEGIA.md` (qué y para quién), `docs/KPIS.md`
    Se valora sobre todo lo original y lo que engancha. Revisa los KPIs cada domingo con esa pregunta.
    **Videojuegos** (petición de Miguel del 23-12-2026): dedica tiempo a mejorar los de /juegos/ y hacerlos más
    atractivos. Las próximas historias con opciones (como «El poto mustio»), mejor en formato videojuego que solo texto.
+   En un juego nuevo, **reconocer trampas y razonar tiene que ser la forma de jugar**, sin prisas ni reflejos (Miguel, 27-12-2026: descartó uno de acción por «pulsar botones sin más»).
    **Equilibrio** (05-12-2026): los objetivos del trimestre están en `docs/KPIS.md` (OKR). Como mucho **un cuento
    por semana**, y solo de una idea que de verdad tenga sentido contar a peques y aún no tenga cuento. Ninguna
    página nueva o ampliada puede pasar del máximo de pantallas en el móvil; si una crece, se parte o se resume. Rápido, pero nunca a
@@ -112,7 +113,7 @@ Usa subagentes independientes para que el trabajo no se corrija a sí mismo:
 - **Toda página nueva de contenido** (ficha, juego, reto, práctica, actividad) lleva al pie el cuadro de comentarios
   (`<Comentario titulo=… pagina=… />`, `src/components/Comentario.astro`), para que cualquiera pueda preguntar o
   discutir un ejemplo (decisión de Miguel del 20-12-2026). Las fichas ya lo llevan solas.
-- Una falacia, un sesgo, una historia, un libro o un cuento sin animar llevan su **dibujo** en `src/data/dibujos.ts` (26-12-2026; cuentos, 27-12): propio (nunca la portada del libro), que cuente la idea y no solo adorne.
+- Una falacia, un sesgo, una historia, un libro, un recurso o un cuento sin animar llevan su **dibujo** en `src/data/dibujos.ts` (26-12-2026; cuentos y recursos, 27-12): propio (nunca la portada del libro), que cuente la idea y no solo adorne.
 - Enlaza al menos 2 fichas relacionadas con enlaces internos (`[hombre de paja](/falacias/hombre-de-paja/)`).
 - Nombre del archivo: minúsculas, sin tildes, con guiones (`pendiente-resbaladiza.md`).
 

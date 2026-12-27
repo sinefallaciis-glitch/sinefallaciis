@@ -1,0 +1,96 @@
+// Textos de «El juicio del dragón» (27-12-2026). Aquí se cambia todo lo que se lee; el motor está en juego.html y los personajes en escena.js.
+// Cada testigo: `frases` (t: lo que dice; q: tu pregunta; r: lo que contesta; pista: aviso, sin castigo, si protestas en esa frase y aún no toca).
+// Una respuesta puede cambiar la declaración: `cambia` sustituye la frase, y desde ahí ya se puede protestar.
+// `falla`: en qué frases se puede protestar (vacío = razona bien y lo acertado es creerle). `motivos`: el primero es el bueno; salen barajados.
+// `notas`: hechos que pasan al cuaderno al terminar con el testigo.
+window.CASO={
+ titulo:'El reloj desaparecido',
+ intro:[
+  ['jueza','Silencio en la sala. Se juzga a Brasa, dragón, vecino del pueblo desde el lunes.'],
+  ['fiscal','¡Señoría! Esta mañana ha desaparecido el reloj del ayuntamiento. ¡Y ha sido él! ¡Se lo ha comido!'],
+  ['brasa','Yo no he sido. A mí me gusta la sopa.'],
+  ['jueza','Lo defiendes tú. Escucha a cada testigo. Si hace trampa al razonar, protesta. Y si razona bien, créele, aunque no te convenga.']],
+ testigos:[
+ {id:'paca',nombre:'Paca, la panadera',cara:'normal',
+  frases:[
+   {t:'Soy Paca, la panadera. A las ocho he mirado la torre, y el reloj no estaba.',q:'¿Lo has visto tú?',r:'Con estos ojos, desde la puerta de la panadería. Había un agujero redondo.',pista:'Eso lo ha visto ella misma. La trampa está en otra frase.'},
+   {t:'El dragón llegó al pueblo el lunes. Y hoy, jueves, no hay reloj.',q:'¿Seguro que llegó el lunes?',r:'Seguro. Le vi la maleta. Echaba humo.',pista:'Las dos cosas son verdad. Mira qué conclusión saca de ellas.'},
+   {t:'Primero viene el dragón y luego falta el reloj. Así que se lo ha llevado él.',q:'¿Y por qué él?',r:'Hombre… Antes de que viniera teníamos reloj, y ahora no. ¡Blanco y en botella!'}],
+  falla:[2],
+  motivos:[['Que una cosa pase después de otra no quiere decir que pase por su culpa.'],['No ha dicho a qué hora se lo llevó.','Aunque diera una hora, seguiría sin probar que fue él.'],['Paca no ha visto la torre.','Sí la ha visto: a las ocho, desde la panadería. El fallo está en lo que concluye.']],
+  bien:'El lunes también llegó la primavera, y nadie la ha detenido.',
+  sello:['Causa falsa','/falacias/causa-falsa/'],reaccion:'Uy. Pues también es verdad. El lunes estrené yo el horno, y tampoco ha sido el horno.',
+  creer:'Paca vio que el reloj no estaba. Pero ¿vio al dragón llevárselo?',notas:['ocho']},
+ {id:'fermin',nombre:'Fermín, el vecino de abajo',cara:'enfado',
+  frases:[
+   {t:'Soy Fermín. Vivo debajo del dragón. Anoche dormí como un tronco: no vi nada.',q:'¿Y no oíste nada?',r:'Nada. Duermo con dos almohadas: una debajo y otra encima.',pista:'Reconoce que no vio nada. Eso es ser sincero. Mira las otras frases.'},
+   {t:'Pero ese dragón huele a chamusquina, arrastra la cola y nunca saluda.',q:'¿Qué tiene que ver con el reloj?',r:'Con el reloj, nada. ¡Pero que se sepa!'},
+   {t:'Dice que no ha sido. ¿Y vais a creer a alguien que huele así?',q:'¿Los que huelen mal mienten?',r:'Bueno… Mi queso huele fatal y nunca me ha mentido.'}],
+  falla:[2,1],
+  motivos:[['Ataca al dragón en vez de hablar de si se llevó el reloj.'],['Solo da dos opciones y hay más.','Fermín no ha planteado opciones. Ha hablado del olor, de la cola y de los saludos.'],['No puede saber nada: estaba dormido.','Dormía, y lo ha reconocido. Pero ahora no habla de lo que vio, sino de cómo es Brasa.']],
+  bien:'Oler a chamusquina no es un delito. Y tampoco es una prueba.',
+  sello:['Ad hominem','/falacias/ad-hominem/'],reaccion:'Vale, vale. Lo retiro. Pero que salude, ¿eh?',
+  creer:'¿Qué ha contado Fermín sobre el reloj? Vuelve a leerlo.',notas:[]},
+ {id:'lola',nombre:'Lola, la que nunca duerme',cara:'normal',
+  frases:[
+   {t:'Duermo fatal. Anoche estaba en mi ventana, mirando la plaza.',q:'¿Se ve bien la torre desde allí?',r:'La tengo justo enfrente. Por eso duermo fatal: por las campanadas.'},
+   {t:'A las doce, el reloj seguía en la torre. Lo vi iluminado.',q:'¿Cómo sabes que eran las doce?',r:'Lo ponía el reloj.'},
+   {t:'Brasa estaba pescando en el puente de la plaza. Se fue a la una.',q:'¿Seguro que era Brasa?',r:'No conozco a muchos pescadores con alas.'},
+   {t:'Luego me dormí por fin. Brasa pudo volver después: eso no lo sé.',q:'¿Lo viste volver?',r:'No. Pero tampoco puedo decir que no volviera. Yo ya no miraba.'}],
+  falla:[],
+  protesta:'Lola cuenta lo que vio, y también dice hasta dónde sabe. Ahí no hay trampa.',
+  creer:'Cuenta lo que vio y reconoce lo que no sabe. Es una buena testigo, aunque lo último no nos convenga.',reaccion:'Gracias. ¿Puedo irme ya a dormir?',notas:['doce','puente']},
+ {id:'pinon',nombre:'El famoso profesor Piñón',cara:'contento',
+  frases:[
+   {t:'Soy el profesor Piñón. Seguro que me conocéis: salgo en la tele todos los martes.',q:'¿En qué programa?',r:'«Cocina con calabaza». Vamos por la temporada once.',pista:'Presentarse no es hacer trampa. Mira para qué usa su fama después.'},
+   {t:'Pues bien: los dragones comen relojes. Lo digo yo, y con eso basta.',q:'¿Has estudiado a los dragones?',r:'A los dragones, no. A las calabazas, muchísimo. Y este dragón tiene las alas naranjas.',pista:'¿Y si de verdad es experto en dragones? Pregúntaselo antes de protestar.'},
+   {t:'¿Quién sabe más, un profesor famoso o vosotros?',q:'¿Nos enseñas alguna prueba?',r:'¿Una prueba? ¡Pero si salgo en la tele!',pista:'¿Y si de verdad es experto en dragones? Pregúntale si los ha estudiado.'}],
+  falla:[1,2],necesita:1,
+  motivos:[['Ser famoso, o experto en calabazas, no demuestra nada sobre dragones.'],['Los expertos no saben más que los demás.','Muchos expertos saben mucho, pero de lo suyo. El problema es que él sabe de calabazas.'],['No hay que creer a los que salen en la tele.','Salir en la tele no le quita la razón. Pero tampoco se la da.']],
+  bien:'Para una sopa de calabaza, le llamaremos. Para esto hace falta alguien que sepa de dragones.',
+  sello:['Apelación a la autoridad','/falacias/apelacion-a-la-autoridad/'],reaccion:'Hum. Visto así… ¿A alguien le interesa una receta?',
+  creer:'Piñón es muy famoso. Pero ¿de qué sabe de verdad?',notas:[]},
+ {id:'tomas',nombre:'Tomás, el cartero',cara:'normal',
+  frases:[
+   {t:'Soy Tomás, el cartero. Traigo una noticia importantísima.',q:'¿Cuál?',r:'¡Paciencia, que voy! Primero me seco el sudor.',pista:'Ahí todavía no cuenta nada. Mira las otras frases.'},
+   {t:'Anoche, a las dos, el dragón estaba subido a la torre.',q:'¿Lo viste tú?',r:'¿Yo? No, no. Me lo dijo Berta. A Berta se lo dijo su primo. Y su primo… cree que lo soñó.',cambia:'Anoche, a las dos, el dragón estaba subido a la torre. Me lo han dicho.',pista:'Suena grave. Pero aún no sabemos cómo lo sabe. Pregúntaselo.'},
+   {t:'Así que a las dos estaba allí. Eso es un dato.',q:'¿Seguro que es un dato?',r:'Lo es: tiene un número.',pista:'¿De dónde sale ese dato? Pregúntale por la frase de antes.'}],
+  falla:[1,2],necesita:1,
+  motivos:[['No lo vio él. Se lo contaron, y el primero que lo dijo cree que lo soñó.'],['Lola dijo que a las dos Brasa no estaba allí.','Lola no dijo eso. A esa hora ya dormía.'],['Los carteros exageran siempre.','Eso es atacar a los carteros. Es la misma trampa que ha hecho Fermín.']],
+  bien:'Tres personas lo repiten, y ninguna puede decir que lo vio.',
+  sello:['Un rumor no es una prueba','/recursos/el-rumor-del-patio/'],reaccion:'Vaya. Y yo que he corrido tanto para contarlo.',
+  creer:'Sería gravísimo… si alguien lo hubiera visto. ¿Quién lo vio?',notas:[]},
+ {id:'nadia',nombre:'Nadia, la farolera',cara:'normal',
+  frases:[
+   {t:'Soy Nadia. Apago los faroles. Esta mañana he mirado debajo de la torre.',q:'¿Tocaste algo?',r:'Nada. Lo miré todo y llamé a la jueza.'},
+   {t:'En el barro hay dos agujeros recién hechos, a medio metro uno del otro. Como los de una escalera.',q:'¿Lo has comprobado?',r:'Sí. La jueza ha puesto una escalera encima, y encaja.'},
+   {t:'Al lado había una caja con los cuatro tornillos del reloj. Enteros y sin un arañazo.',q:'¿Seguro que son los del reloj?',r:'La jueza los ha probado. Encajan en la torre.'}],
+  falla:[],
+  protesta:'Nadia ha mirado con cuidado, y todo está comprobado. No ha acusado a nadie. Ahí no hay trampa.',
+  creer:'No ha adivinado nada: cuenta lo que ha visto, y está comprobado. Son las mejores pruebas del día.',reaccion:'De nada. Si hace falta otra escalera, tengo una.',notas:['escalera','tornillos']},
+ {id:'severo',nombre:'Don Severo, el fiscal',cara:'enfado',
+  frases:[
+   {t:'Basta de testigos. Ahora hablo yo. ¡El reloj ya no está!',q:'¿Eso lo discute alguien?',r:'No. Pero dicho en voz alta queda mejor.',pista:'En eso tiene razón: el reloj no está. Mira qué dice después.'},
+   {t:'Solo hay dos posibilidades: o se lo comió el dragón, o se fue él solito.',q:'¿Solo dos?',r:'¡Dos! Las he contado con los dedos de esta mano.'},
+   {t:'Y un reloj no se va él solito. ¡Luego se lo comió el dragón!',q:'¿No pudo ser otra cosa?',r:'¿Otra cosa? No se me ha ocurrido ninguna. Y eso que he pensado un minuto entero.'}],
+  falla:[1,2],
+  motivos:[['Solo da dos opciones, y puede haber más.'],['No ha demostrado que los relojes no se vayan solos.','Eso no hace falta: nadie lo discute. Lo que falla es otra cosa.'],['Brasa estaba pescando, así que no pudo ser.','Pescó hasta la una. El reloj pudo desaparecer después.']],
+  bien:'¿Y si se cayó? Con esa, ya son tres. Y puede haber más.',
+  sello:['Falso dilema','/falacias/falso-dilema/'],reaccion:'¿Tres? ¡Protesto! Ah, no, que eso lo dices tú.',
+  creer:'¿De verdad no pudo pasar nada más? Repasa el cuaderno.',notas:[]}],
+ notas:{ocho:'A las ocho de la mañana, el reloj ya no estaba.',doce:'A las doce de la noche, el reloj seguía en la torre.',puente:'Brasa estuvo pescando hasta la una. Después, no sabemos dónde estuvo.',escalera:'En el barro hay dos marcas recientes, y una escalera encaja en ellas.',tornillos:'Los cuatro tornillos están en una caja, enteros y sin arañazos.'},
+ sinJurado:'El jurado ya no te cree. Hacemos un descanso y volvemos a escuchar a este testigo. Esta vez, piénsalo con calma.',
+ otraMala:'Ya van varias protestas sin motivo con este testigo. El jurado se cansa. Lee otra vez sus frases.',
+ repasa:'El jurado se impacienta. Abre el cuaderno y repásalo con calma.',
+ pregunta:'Te toca. Con lo que sabemos, ¿qué es lo más probable?',
+ hipotesis:[['Alguien lo desmontó con cuidado, subido a una escalera.'],['Brasa se lo comió de un bocado.','¿Y desatornilló antes los cuatro tornillos y los guardó en una caja? Además, ¿para qué quiere una escalera alguien con alas?'],['Lo quitó Lola, para dormir sin campanadas.','Tener un motivo no es una prueba. Ningún hecho del cuaderno la señala.'],['Lo tiró el viento.','El viento no quita los tornillos ni los guarda en una caja.']],
+ pregunta2:'¿Qué hecho del cuaderno lo apoya mejor?',
+ apoyo:{tornillos:1,escalera:1,ocho:'Eso dice cuándo faltaba, pero no cómo desapareció.',doce:'Eso ayuda a saber cuándo pasó, pero no cómo.',puente:'Eso ayuda a Brasa solo hasta la una. No dice cómo desapareció el reloj.'},
+ final:[
+  ['jueza','Marcas de escalera y tornillos bien guardados. Esto lo ha hecho alguien con herramientas.'],
+  ['clara','¡Buenas! ¿Qué hace aquí todo el pueblo?'],
+  ['clara','Soy Clara, la relojera. El reloj atrasaba y me lo he llevado esta mañana, a las siete, para arreglarlo. ¡Dejé una nota!'],
+  ['fermin','¿Una nota? Ah… ¿La que he usado para envolver el queso?'],
+  ['jueza','Brasa queda libre. Y que conste: no le tocaba a él demostrar que era inocente. Quien acusa es quien tiene que probarlo.'],
+  ['brasa','¡Bien! ¡Invito a sopa! La caliento yo.']]
+};
