@@ -2,70 +2,115 @@
 titulo: El misterio del bocadillo de la osa Olga
 edad: 4-8 años
 publico: [ninos]
-resumen: Alguien se ha comido el bocadillo de Olga y todo el bosque sabe quién ha sido. ¿Seguro? La topo Mía tiene una pregunta.
+resumen: Alguien se ha comido el bocadillo de Olga y todos dicen quién ha sido. ¿Seguro? La topo Mía tiene una pregunta.
 fecha: 2026-11-28
 etiquetas: [pruebas, prejuicios, preguntar]
 orden: 1
+animado: el-bocadillo-de-la-osa-olga
 ideas: [falacias/generalizacion-apresurada, falacias/ad-hominem]
 ---
 
-La osa Olga dejó su bocadillo de miel encima de una piedra, junto al río, y se fue a beber agua.
+La osa Olga tenía un sombrero de paja y un bocadillo de miel.
 
-Glu, glu, glu.
+—Espérame aquí, bocadillo —dijo, y lo dejó en una piedra, junto al río—. Voy a beber agua.
 
-Cuando volvió, en la piedra no había bocadillo. Solo unas migas.
+Bebió un trago. Y otro. Y otro más.
+
+Cuando volvió, en la piedra no había bocadillo. Solo migas.
 
 —¡Me han robado el bocadillo! —rugió Olga, tan fuerte que a la ardilla se le cayó una bellota.
 
-Pronto llegaron todos los animales del bosque.
+Llegaron corriendo el conejo, la ardilla y el jabalí.
 
-—Ha sido el zorro —dijo el conejo—. Los zorros siempre roban.
+—¡Ha sido el zorro! —dijo el conejo—. ¡Los zorros siempre roban!
 
-—¡Sí, sí, ha sido el zorro! —dijo la ardilla—. Tiene cara de comer bocadillos.
+—¡Sí, sí! —dijo la ardilla—. Tiene cara de comer bocadillos.
 
-—Seguro que ha sido el zorro —dijo el jabalí, que ni siquiera había mirado.
+—¡Seguro! —dijo el jabalí, que ni siquiera había mirado la piedra.
 
-El zorro Leo, que pasaba por allí con su cesta de manzanas, se quedó quieto como una piedra.
+Entonces pasó por allí el zorro Leo, con su cesta.
 
-—Pero… ¡si yo no he sido!
+—¡Te has comido el bocadillo de Olga! —le dijo el conejo.
 
-Nadie le escuchó. Bueno, casi nadie.
+Leo se quedó muy quieto.
 
-Del suelo salió una cabecita con unas gafas enormes. Era Mía, la topo, que veía muy poquito pero pensaba mucho.
+—¡Pero si yo no he sido!
+
+Nadie le hizo caso. Bueno, casi nadie.
+
+Del suelo salió una cabecita con unas gafas enormes. Era la topo Mía, que veía muy poquito, pero pensaba mucho.
 
 —Un momento —dijo Mía—. ¿Y cómo lo sabemos?
 
-Todos se callaron.
+—Pues… ¡porque es un zorro! —dijo el conejo.
 
-—Porque… porque es un zorro —dijo el conejo.
+—Ser zorro no es una pista. Vamos a buscar pistas de verdad.
 
-—Ser zorro no es una pista —dijo Mía—. Vamos a buscar pistas de verdad.
+Primero miraron en la cesta de Leo. Había manzanas. Y ni una miga.
 
-Mía acercó su nariz a la piedra. Olió. Olió otra vez.
+—¡Porque ya se ha comido el bocadillo! —dijo el conejo.
 
-—Aquí hay migas —dijo—. Y las migas van hacia… ¡allí!
+—A lo mejor sí. O a lo mejor no —dijo Mía—. Hay que seguir mirando.
 
-Siguieron las migas: una, dos, tres, diez, veinte… Las migas no se acercaban a la cesta de Leo. Iban en línea recta hacia el árbol grande.
+En la piedra empezaba un camino de migas. Lo siguieron: cinco, diez, quince, ¡veinte! No iba hacia Leo. Iba hacia el árbol grande.
 
-—Mirad —dijo Mía—. Si hubiera sido Leo, las migas irían hacia él. Pero van hacia el árbol.
+Y al pie del árbol había una pluma blanca.
 
-Al pie del árbol había una pluma blanca. Y arriba, en una rama, una gaviota se chupaba el pico, muy contenta, con la barriga redonda como una pelota.
+—Leo no tiene plumas —dijo Mía—. ¿Quién tiene plumas?
 
-—¡Iiiaaa! —chilló la gaviota, que no sabía guardar un secreto—. ¡Qué bocadillo tan rico!
+Miraron hacia arriba. En una rama estaba la gaviota, con migas en el pico.
 
-Todos miraron a la gaviota. Luego miraron a Leo. Y luego se miraron los pies.
+—¡Ha sido ella! ¡Seguro! —dijo el conejo.
 
-—Perdona, Leo —dijo el conejo, muy rojo—. Te echamos la culpa sin mirar.
+—Espera. Primero, vamos a preguntarle. Gaviota, ¿has visto un bocadillo?
 
-—Perdona —dijeron la ardilla y el jabalí.
+—¿El de la piedra? ¡Sí! ¡Qué rico estaba!
 
-Leo sonrió y abrió su cesta.
+—¡Era mío! —dijo Olga.
 
-—¿Alguien quiere manzanas? Hay para todos. Para ti también, Olga.
+—¿Tuyo? ¡Ay! Lo vi solo y no pregunté. Perdona, Olga.
 
-Esa tarde, cuando a alguien se le perdía algo en el bosque, ya nadie decía «¡ha sido el zorro!». Decían:
+—¡Claro! —dijo el conejo—. ¡Las gaviotas siempre roban!
 
-—¡Llamad a Mía! Vamos a buscar pistas.
+Mía lo miró por encima de las gafas.
+
+—¿Todas? ¿Siempre? ¿Y cómo lo sabemos?
+
+—Ay… —dijo el conejo—. ¡Lo he vuelto a hacer!
+
+Todos miraron a Leo. Y luego se miraron los pies.
+
+—Perdona, Leo —dijo el conejo—. Te echamos la culpa sin ninguna pista.
+
+—Y yo, ¡por tu cara! —dijo la ardilla.
+
+—Y yo, ¡sin mirar siquiera! —dijo el jabalí.
+
+—Me he puesto muy triste —dijo Leo—. Nadie me escuchaba.
+
+—Yo tampoco te escuché —dijo Olga—. Ahora sí. ¿Qué quieres hacer?
+
+Leo se lo pensó.
+
+—¡Merendar! ¡Hay manzanas para todos!
+
+—Y mañana, Olga, te traigo yo un bocadillo —dijo la gaviota—. ¡De miel!
+
+Al día siguiente, Olga llegó corriendo.
+
+—¡Mi sombrero! ¡Me han robado el sombrero!
+
+Nadie dijo «¡ha sido el zorro!». Dijeron todos a la vez:
+
+—¿Y cómo lo sabemos?
+
+Buscaron en la cesta. Buscaron en el árbol. Y entonces Leo miró a Olga y se echó a reír.
+
+¡Lo llevaba puesto!
+
+Se rieron todos. Y entonces llegó la gaviota con un bocadillo de miel.
+
+—¡Gracias! —dijo Olga—. Este no lo suelto.
 
 ---
 
@@ -74,10 +119,11 @@ Esa tarde, cuando a alguien se le perdía algo en el bosque, ya nadie decía «�
 - ¿Por qué pensaban todos que había sido el zorro? ¿Tenían alguna pista?
 - ¿Qué pistas encontró Mía? ¿Qué te hizo saber que Leo no había sido?
 - ¿Cómo crees que se sintió Leo cuando todos le echaban la culpa?
+- El conejo dijo «los zorros siempre roban». Y luego, «las gaviotas siempre roban». ¿Qué tienen de parecido?
 - ¿Te ha pasado alguna vez que te culparan de algo que no habías hecho?
 
 <div class="caja">
 
-**Para madres, padres y docentes.** El cuento tiene dos ideas: que **una opinión sobre alguien no es una prueba** (el prejuicio contra el zorro) y que **cuando muchos dicen lo mismo, no por eso es verdad** (el jabalí repite sin mirar). La pregunta de Mía, «¿y cómo lo sabemos?», es una buena pregunta para usar en casa o en clase. Para mayores, estas trampas tienen nombre: culpar a alguien por ser de un grupo es un prejuicio que nace de una [generalización apresurada](/falacias/generalizacion-apresurada/); y no oír a Leo solo por ser zorro es un [ad hominem](/falacias/ad-hominem/). Y si os ha gustado Mía, la pollita Pita también hace preguntas en [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/). ¿Queréis buscar pistas vosotros? Jugad a [El misterio de las galletas](/juegos/el-misterio-de-las-galletas/).
+**Para madres, padres y docentes.** El cuento tiene dos ideas: que **una opinión sobre alguien no es una prueba** (el prejuicio contra el zorro) y que **cuando muchos dicen lo mismo, no por eso es verdad** (el jabalí repite sin mirar). La pregunta de Mía, «¿y cómo lo sabemos?», es una buena pregunta para usar en casa o en clase. Y al final, cuando ya se sabe quién ha sido, el conejo vuelve a caer: cambia al zorro por «las gaviotas». Que una gaviota se coma un bocadillo no dice nada de las demás. Para mayores, estas trampas tienen nombre: culpar a alguien por ser de un grupo es un prejuicio que nace de una [generalización apresurada](/falacias/generalizacion-apresurada/); y no oír a Leo solo por ser zorro es un [ad hominem](/falacias/ad-hominem/). Y si os ha gustado Mía, la pollita Pita también hace preguntas en [El gallo Ramón y el sol dormilón](/cuentos/el-gallo-ramon-y-el-sol/). ¿Queréis buscar pistas vosotros? Jugad a [El misterio de las galletas](/juegos/el-misterio-de-las-galletas/).
 
 </div>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El misterio del bocadillo de la osa Olga</title>
+<!-- Cuento animado para tocar (27-12-2026). Dibujos SVG, música y sonidos propios. El guion está en PASOS; cómo se escribe, al principio de
+     /cuentos-animados/motor.js. El texto largo sigue en src/content/cuentos/el-bocadillo-de-la-osa-olga.md: si cambia la historia, cambiar los dos.
+     Dos claves: nadie acusa con pruebas hasta que la gaviota lo cuenta (la pluma y las migas son pistas, no una condena), y Olga lleva el sombrero
+     puesto en todas las escenas, también cuando dice que se lo han robado. -->
+<link rel="stylesheet" href="/cuentos-animados/cuento.css">
+<style>
+body{background:#7fb45c}
+.ceja,.pena,.susto{display:none}.duda .ceja,.triste .pena,.asusta .susto{display:block}
+.triste .boca .cerrada,.asusta .boca .cerrada{transform:scaleY(-1);transform-box:fill-box;transform-origin:center}
+.migas,.dulces{display:none}.con .migas{display:block}
+.abajo .ojos circle{transform:translateY(3.5px)}
+.abre .tela{display:none}
+.topo{transition:transform .7s cubic-bezier(.3,1.5,.5,1)}.dentro .topo{transform:translateY(96px)}
+.dentro.rie .monte{animation:rie .25s linear infinite}
+.nueva{animation:pinta .4s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+@keyframes pinta{from{transform:scale(0)}}
+.reflejo{animation:pasa 3.4s .5s ease-in-out both}
+@keyframes pasa{from{transform:translate(-420px,16px)}to{transform:translate(640px,-14px)}}
+.onda{animation:onda 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes onda{from{transform:scale(.3);opacity:.9}to{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.reflejo{transform:translate(110px,0)}}
+</style>
+</head>
+<body>
+<script src="voz/voces.js"></script>
+<script src="/cuentos-animados/motor.js"></script>
+<script>
+(()=>{
+const {$,ojos,boca,moflete,sombra,nube,pon,quita,clase,globo,nota,son}=Cuento;
+const T='#2c1a26';
+/* ---------- Dibujos (los pies, en 0,0) ---------- */
+// Ojos con fondo blanco. `ceja`, cuando duda; `pena`, cuando está triste.
+const mira=(y,d,R,r)=>`<circle cx="${-d}" cy="${y-1}" r="${R}" fill="#fff"/><circle cx="${d}" cy="${y-1}" r="${R}" fill="#fff"/>${ojos(0,y,d-.5,r)}<path class="ceja" d="M${d-7} ${y-R-5}q7-7 15-3" fill="none" stroke="${T}" stroke-width="3.500" stroke-linecap="round"/><path class="pena" d="M${-d-8} ${y-R-2}q7-3 11-8M${d+8} ${y-R-2}q-7-3-11-8" fill="none" stroke="${T}" stroke-width="3.500" stroke-linecap="round"/><path class="susto" d="M${-d-7} ${y-R-5}q7-6 13-3M${d+7} ${y-R-5}q-7-6-13-3" fill="none" stroke="${T}" stroke-width="3.500" stroke-linecap="round"/>`;
+const sombrero='<g><ellipse cx="0" cy="-137" rx="58" ry="11" fill="#d9a336"/><ellipse cx="0" cy="-139.500" rx="58" ry="10" fill="#f6cf6a"/><path d="M-50-139Q0-126 50-139M-43-143Q0-134 43-143" fill="none" stroke="#d9a336" stroke-width="2" stroke-dasharray="7 4"/><path d="M-27-141L-24-163Q0-171 24-163L27-141Q0-132-27-141z" fill="#f9d97f"/><path d="M-20-157Q0-150 20-157M-23-151" fill="none" stroke="#d9a336" stroke-width="2" stroke-dasharray="7 4"/><path d="M-26-150Q0-141 26-150L27.500-140Q0-131-27.500-140z" fill="#d23f2b"/></g>';
+const manzana=(x,y,k=1,c='')=>`<g class="${c}"><g transform="translate(${x} ${y}) scale(${k})"><path d="M0-17Q-17-22-15-7Q-12 2 0 0Q12 2 15-7Q17-22 0-17z" fill="#d9372c"/><path d="M-9-13q-3 3-2 7" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" opacity=".8"/><path d="M0-16q0-6 3-9" fill="none" stroke="#6b4423" stroke-width="2.600" stroke-linecap="round"/><path d="M2-20q8-7 12-2-6 6-12 2z" fill="#5da24e"/></g></g>`;
+const miga=(x,y,r=4)=>`<circle cx="${x}" cy="${y+1.500}" r="${r}" fill="#8a5a24" opacity=".45"/><circle cx="${x}" cy="${y}" r="${r}" fill="#f7dc9f" stroke="#b97e2c" stroke-width="1.500"/>`;
+const pluma='<path d="M-30-4Q-22-20 4-32T40-40Q38-20 18-10T-20-4z" fill="#fff" stroke="#9fb0c4" stroke-width="2.500" stroke-linejoin="round"/><path d="M-38 2Q-6-16 32-36" fill="none" stroke="#9fb0c4" stroke-width="2.600" stroke-linecap="round"/><path d="M-6-15l2 8M8-23l3 9M20-30l3 8" stroke="#9fb0c4" stroke-width="1.800" stroke-linecap="round"/>';
+const bocata='<ellipse cx="0" cy="0" rx="34" ry="6" fill="#6b5a3a" opacity=".3"/><path d="M-36-8Q-36 0-28 0H28Q36 0 36-8z" fill="#d99a4b"/><path d="M-38-14H38V-7Q32-3 26-7T14-7T2-7V1Q-1 4-4 1V-7H-26Q-34-3-38-8z" fill="#ffb81f"/><path d="M-36-13Q-38-36 0-36T36-13z" fill="#e6ad5e"/><path d="M-22-28l7 8M-4-32l7 9M14-30l7 8" stroke="#fbe0ac" stroke-width="3.500" stroke-linecap="round"/>';
+const DIB={
+arbol:()=>`<ellipse cx="0" cy="0" rx="62" ry="10" fill="#4d7a3a" opacity=".45"/><g class="cue"><path d="M-30 2Q-16-10-17-40L-19-120H19L17-40Q16-10 30 2Q12-4 0 2Q-12-4-30 2z" fill="#8a5a35"/><path d="M-8-20v-34M7-44v-40" stroke="#6b4423" stroke-width="4" stroke-linecap="round"/><g fill="#438a4b"><circle cx="-52" cy="-136" r="38"/><circle cx="52" cy="-134" r="40"/><circle cx="0" cy="-124" r="36"/></g><g fill="#4f9a55"><circle cx="-34" cy="-176" r="42"/><circle cx="36" cy="-178" r="42"/><circle cx="0" cy="-204" r="38"/><circle cx="0" cy="-156" r="40"/></g><g fill="#79bd6c"><circle cx="-26" cy="-196" r="14"/><circle cx="20" cy="-212" r="11"/><circle cx="46" cy="-176" r="10"/><circle cx="-54" cy="-148" r="9"/></g></g>`,
+piedra:()=>`<ellipse cx="0" cy="0" rx="66" ry="10" fill="#4d7a3a" opacity=".45"/><path d="M-60 0Q-66-26-46-38Q-24-52 8-48T54-32Q66-16 58 0Q0 8-60 0z" fill="#9aa3ad"/><path d="M-46-38Q-24-52 8-48T54-32Q20-26-6-30T-46-38z" fill="#c3cad1"/><path d="M-34-14q10 5 18 0M20-12q8 4 16-2" fill="none" stroke="#7d8791" stroke-width="3" stroke-linecap="round"/><g class="migas">${[[-22,-39,4],[-10,-36,3],[2,-41,4.500],[14,-35,3.500],[26,-37,4],[-2,-33,3]].map(m=>miga(...m)).join('')}</g>`,
+jabali:()=>`${sombra(44)}<g class="cue"><path d="M-24-14V-3M24-14V-3" stroke="#4a3830" stroke-width="13" stroke-linecap="round"/><path d="M-42-26Q-46-62-22-74H22Q46-62 42-26Q0-2-42-26z" fill="url(#gJab)"/><path d="M-20-104l-8-22 12 8 4-15 10 12 8-14 6 14 11-9-4 24z" fill="#4a3830" stroke="#4a3830" stroke-width="3" stroke-linejoin="round"/><path d="M-32-98Q-52-118-50-94Q-44-82-30-86zM32-98Q52-118 50-94Q44-82 30-86z" fill="#6b5145"/><path d="M-40-74Q-42-110 0-110T40-74Q36-38 0-38T-40-74z" fill="url(#gJab)"/>${mira(-84,16,8.4,5.2)}<ellipse cx="0" cy="-62" rx="21" ry="15" fill="#d9a08f"/><ellipse cx="-7" cy="-64" rx="3.600" ry="5" fill="#6b3f35"/><ellipse cx="7" cy="-64" rx="3.600" ry="5" fill="#6b3f35"/>${moflete(0,-68,31)}${boca(0,-47,6)}<path d="M-20-54q-9-3-8-15 6 8 13 7zM20-54q9-3 8-15-6 8-13 7z" fill="#fff" stroke="#d8cdbb" stroke-width="1.500"/></g>`,
+olga:()=>`${sombra(48)}<g class="cue"><ellipse cx="-22" cy="-6" rx="20" ry="9" fill="#7a4a2a"/><ellipse cx="22" cy="-6" rx="20" ry="9" fill="#7a4a2a"/><path d="M-44-22Q-50-66-22-86H22Q50-66 44-22Q0 2-44-22z" fill="url(#gOlg)"/><ellipse cx="0" cy="-36" rx="27" ry="27" fill="#eccfa6"/><circle cx="-35" cy="-130" r="14" fill="#8f5a34"/><circle cx="35" cy="-130" r="14" fill="#8f5a34"/><circle cx="-35" cy="-129" r="7" fill="#e3b088"/><circle cx="35" cy="-129" r="7" fill="#e3b088"/><path d="M-42-106Q-42-144 0-144T42-106Q40-72 0-72T-42-106z" fill="url(#gOlg)"/><ellipse cx="0" cy="-94" rx="21" ry="15" fill="#eccfa6"/>${mira(-113,15,8.8,5.4)}<path d="M-8-103Q0-108 8-103Q6-95 0-95T-8-103z" fill="${T}"/>${boca(0,-92,7)}${moflete(0,-97,30)}<path d="M-38-70q-15 13-4 30M38-70q15 13 4 30" fill="none" stroke="#8f5a34" stroke-width="13" stroke-linecap="round"/>${sombrero}</g>`,
+bocata:()=>`<g class="cue">${bocata}</g>`,
+conejo:()=>`${sombra(30)}<g class="cue"><circle cx="25" cy="-18" r="9" fill="#fff"/><ellipse cx="-14" cy="-5" rx="16" ry="7" fill="#c2c6d1"/><ellipse cx="14" cy="-5" rx="16" ry="7" fill="#c2c6d1"/><path d="M-27-18Q-30-44-14-58H14Q30-44 27-18Q0-2-27-18z" fill="url(#gCon)"/><ellipse cx="0" cy="-26" rx="16" ry="17" fill="#fff"/><g transform="translate(-13 -100) rotate(-9)"><path d="M-9 6Q-15-22-3-50Q12-24 9 6z" fill="#c2c6d1"/><path d="M-4 2Q-8-20-2-38Q6-20 4 2z" fill="#f2b3b8"/></g><g transform="translate(13 -100) rotate(12)"><path d="M9 6Q15-22 3-50Q-12-24-9 6z" fill="#c2c6d1"/><path d="M4 2Q8-20 2-38Q-6-20-4 2z" fill="#f2b3b8"/></g><path d="M-30-80Q-30-106 0-106T30-80Q28-54 0-54T-30-80z" fill="url(#gCon)"/><ellipse cx="0" cy="-68" rx="17" ry="11" fill="#fff"/>${mira(-84,12,8.2,5.1)}<path d="M-5-76Q0-79 5-76Q4-71 0-71T-5-76z" fill="#e2788a"/>${boca(0,-68,6)}<path d="M-4-66h8v7h-8z" fill="#fff" stroke="#c9cfdb"/>${moflete(0,-71,22)}<path d="M-23-48q-10 10-2 20M23-48q10 10 2 20" fill="none" stroke="#c2c6d1" stroke-width="8" stroke-linecap="round"/></g>`,
+ardilla:()=>`${sombra(26)}<g class="cue"><path d="M12-8Q58 0 56-44Q54-62 66-74Q40-88 30-60Q24-38 12-24z" fill="#c4622c"/><path d="M26-14Q46-20 43-46Q42-60 52-70" fill="none" stroke="#ea9a5e" stroke-width="7" stroke-linecap="round"/><ellipse cx="-11" cy="-4" rx="13" ry="6" fill="#a84d1f"/><ellipse cx="11" cy="-4" rx="13" ry="6" fill="#a84d1f"/><path d="M-22-16Q-25-38-12-50H12Q25-38 22-16Q0-3-22-16z" fill="url(#gArd)"/><ellipse cx="0" cy="-23" rx="13" ry="15" fill="#fbe6c9"/><path d="M-25-82l-3-25 18 14zM25-82l3-25-18 14z" fill="#a84d1f" stroke="#a84d1f" stroke-width="3" stroke-linejoin="round"/><path d="M-29-68Q-29-94 0-94T29-68Q27-44 0-44T-29-68z" fill="url(#gArd)"/><ellipse cx="0" cy="-57" rx="17" ry="11" fill="#fbe6c9"/>${mira(-72,12,8,5)}<ellipse cx="0" cy="-64" rx="4.500" ry="3.500" fill="${T}"/>${boca(0,-58,6)}${moflete(0,-60,22)}<path d="M-19-42q-9 8-2 17M19-42q9 8 2 17" fill="none" stroke="#a84d1f" stroke-width="7" stroke-linecap="round"/></g>`,
+leo:()=>`${sombra(32)}<g class="cue"><path d="M14-14Q66 2 62-44Q60-66 74-82Q36-84 32-50Q28-30 14-28z" fill="#e2701f"/><path d="M74-82Q52-84 41-70Q52-66 63-60Q66-74 74-82z" fill="#fff"/><ellipse cx="-14" cy="-5" rx="15" ry="7" fill="#5b3326"/><ellipse cx="14" cy="-5" rx="15" ry="7" fill="#5b3326"/><path d="M-27-18Q-30-46-14-62H14Q30-46 27-18Q0-2-27-18z" fill="url(#gLeo)"/><path d="M-15-22Q-18-46 0-56T15-22Q0-10-15-22z" fill="#fff"/><path d="M-32-96L-35-132L-6-114zM32-96L35-132L6-114z" fill="#e2701f" stroke="#e2701f" stroke-width="4" stroke-linejoin="round"/><path d="M-28-106L-30-123L-15-113zM28-106L30-123L15-113z" fill="#5b3326"/><path d="M-36-90Q-34-120 0-120T36-90Q30-66 0-58T-36-90z" fill="url(#gLeo)"/><path d="M-35-88Q-18-92-6-80Q0-74 6-80Q18-92 35-88Q28-66 0-58T-35-88z" fill="#fff"/>${mira(-95,13,8.4,5.2)}<path d="M-6-82Q0-86 6-82Q5-75 0-75T-6-82z" fill="${T}"/>${boca(0,-72,6)}${moflete(0,-78,24)}<path d="M-24-52q-11 11-2 22M24-52q11 11 2 22" fill="none" stroke="#5b3326" stroke-width="8" stroke-linecap="round"/><path d="M-21-59Q0-46 21-59L19-49Q0-36-19-49z" fill="#2b8c9b"/><path d="M8-46l-5 22 11-3 5-20z" fill="#2b8c9b"/></g>`,
+gaviota:()=>`${sombra(28)}<g class="cue"><path d="M-9-20V-3M9-20V-3M-19 0L-9-4L-2 0M2 0L9-4L19 0" fill="none" stroke="#f0962b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-40-44Q-42-78-14-90H14Q42-78 40-44Q32-12 0-12T-40-44z" fill="url(#gGav)"/><ellipse cx="0" cy="-42" rx="27" ry="25" fill="#fff"/><path d="M-3-34q3-3 6 0" fill="none" stroke="#c3cddb" stroke-width="3" stroke-linecap="round"/><path d="M-31-82Q-56-62-46-26Q-32-34-29-58zM31-82Q56-62 46-26Q32-34 29-58z" fill="#93a4b8"/><path d="M-50-42Q-52-32-46-26Q-37-31-33-42zM50-42Q52-32 46-26Q37-31 33-42z" fill="#3b4250"/><path d="M-28-108Q-28-134 0-134T28-108Q27-84 0-84T-28-108z" fill="#fff" stroke="#dfe5ee" stroke-width="1.500"/>${mira(-113,12.500,8.4,5.2)}${moflete(0,-100,21)}<g class="boca"><g class="abierta"><path d="M-7-92Q0-76 7-92z" fill="#7a1f33"/><path d="M-8-91Q0-73 8-91Q0-82-8-91z" fill="#e8901f"/></g></g><path d="M-13-101Q0-112 13-101Q9-88 0-86T-13-101z" fill="#ffb52e"/><path d="M-13-101Q0-95 13-101" fill="none" stroke="#c97a12" stroke-width="2"/><circle cx="4" cy="-92" r="2.800" fill="#e2412f"/><g class="migas">${miga(-14,-93,4.200)}${miga(14,-90,3.800)}${miga(-6,-81,3.600)}${miga(7,-66,3.600)}</g></g>`,
+cesta:()=>`<ellipse cx="0" cy="0" rx="42" ry="7" fill="#4d7a3a" opacity=".45"/><g class="cue"><path d="M-30-34Q-30-78 0-78T30-34" fill="none" stroke="#a8713a" stroke-width="7"/><path d="M-36-36H36L30-46H-30z" fill="#6b4423"/>${manzana(-20,-28,1)}${manzana(20,-28,1)}${manzana(-8,-34,1)}${manzana(9,-32,1.050)}<path d="M-38-36H38L30 0H-30z" fill="#cf9550"/><path d="M-35-24H35M-33-12H33" stroke="#a8713a" stroke-width="3"/><path d="M-22-36l3 36M-7-36l1 36M8-36l-1 36M23-36l-3 36" stroke="#a8713a" stroke-width="3"/><rect x="-41" y="-41" width="82" height="9" rx="4.500" fill="#b97e3f"/><g class="tela"><path d="M-40-38Q-30-60 0-60T40-38L34-24 24-34 12-22 0-34-12-22-24-34-34-24z" fill="#fff"/><path d="M-26-50l6 14M-8-58l4 22M10-58l-2 22M27-50l-5 14M-34-42Q0-52 34-42" fill="none" stroke="#e8736a" stroke-width="3"/></g></g>`,
+mia:()=>`<defs><clipPath id="cMia"><rect x="-90" y="-160" width="180" height="147"/></clipPath></defs><ellipse cx="0" cy="0" rx="56" ry="9" fill="#4d7a3a" opacity=".45"/><g clip-path="url(#cMia)"><g class="topo"><g class="cue"><path d="M-32 0Q-36-62-26-80Q-14-98 0-98T26-80Q36-62 32 0z" fill="url(#gMia)"/><path d="M-9-96q-2-9 3-12M2-97q2-9 8-9" fill="none" stroke="#4a4258" stroke-width="3" stroke-linecap="round"/><circle cx="-16" cy="-70" r="16" fill="#fff"/><circle cx="16" cy="-70" r="16" fill="#fff"/>${ojos(0,-69,14,4.6)}<g fill="none" stroke="#c23a63" stroke-width="5"><circle cx="-17" cy="-70" r="17"/><circle cx="17" cy="-70" r="17"/></g><path d="M-26-80q4-5 9-5M8-80q4-5 9-5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="-51" rx="9" ry="7" fill="#f08fa0"/><ellipse cx="-3" cy="-53" rx="2.500" ry="1.800" fill="#fff" opacity=".8"/>${boca(0,-43,6)}${moflete(0,-46,21,'#e58aa8')}</g></g></g><path class="monte" d="M-56 0Q-46-24-26-22Q-14-30 2-24Q22-32 32-20Q50-20 56 0Q0 8-56 0z" fill="#8a5a35"/><g fill="#a8713f"><circle cx="-34" cy="-9" r="5"/><circle cx="-8" cy="-14" r="6"/><circle cx="20" cy="-10" r="5"/><circle cx="40" cy="-6" r="4"/></g><g class="topo"><path d="M-36-22q6-7 13-3v11h-13zM36-22q-6-7-13-3v11h13z" fill="#f08fa0" clip-path="url(#cMia)"/></g>`,
+pluma:()=>`<g class="cue">${pluma}</g>`
+};
+/* ---------- Lo que recuerda el cuento ---------- */
+let creia='',no=[];
+// Una elección en la que se puede fallar: quita la opción que ya se ha probado y deja las demás.
+const quedan=(ops,id)=>{no.push(id);return ops.filter(o=>!no.includes(o[0]))};
+/* ---------- Decorado ---------- */
+const rad=(id,a,b)=>`<radialGradient id="${id}" cx=".35" cy=".2" r=".9"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+const lin=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const defs=`<defs>${lin('gCie','#86d0ea','#f1f8dd')}${lin('gSue','#a7d17a','#7fb45c')}${lin('gRio','#7cc6e6','#4fa3cf')}${rad('gOlg','#b47a4c','#8f5a34')}${rad('gCon','#eceef4','#c2c6d1')}${rad('gArd','#e88a4a','#c4622c')}${rad('gJab','#8f7060','#6b5145')}${rad('gLeo','#fb9a48','#e2701f')}${rad('gMia','#7d7392','#564d6b')}${rad('gGav','#fff','#dfe5ee')}</defs>`;
+const pino=(x,y,k,c='#4f9a55')=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0V-24H6V0z" fill="#8a5a35"/><path d="M-34-18L0-74L34-18z" fill="${c}"/><path d="M-28-48L0-98L28-48z" fill="${c}"/><path d="M-20-78L0-118L20-78z" fill="${c}"/></g>`;
+const redondo=(x,y,k,c='#5aa55d')=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-8 0L-5-54h10L8 0z" fill="#8a5a35"/><circle cy="-88" r="38" fill="${c}"/><circle cx="-26" cy="-66" r="25" fill="${c}"/><circle cx="27" cy="-66" r="25" fill="${c}"/><circle cx="-9" cy="-100" r="18" fill="#8cc97c"/></g>`;
+const flor=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M0 0v12" stroke="#4d8a3f" stroke-width="3"/><g fill="${c}"><circle cx="-5" cy="-2" r="4"/><circle cx="5" cy="-2" r="4"/><circle cx="0" cy="-7" r="4"/><circle cx="0" cy="3" r="4"/></g><circle cy="-2" r="3" fill="#ffd34f"/></g>`;
+const ola=(y,d=0)=>{let s=`M${-1200+d} ${y}`;for(let x=-1200;x<1600;x+=80)s+='q20-8 40 0t40 0';return s};
+const cielo=`<rect x="-1200" y="-900" width="2800" height="902" fill="#86d0ea"/><rect x="-1200" width="2800" height="290" fill="url(#gCie)"/><circle cx="60" cy="96" r="27" fill="#ffd34f"/>${nube(170,74,.8,'nube1')}${nube(-300,80,1.2,'nube2')}${nube(560,60,1.2,'nube1')}`;
+const fondo=cielo+`<path d="M-1200 226Q-700 176-300 214T160 206T620 214T1600 200V320H-1200z" fill="#a9d694"/>${[[-560,236,1.1],[-330,238,.9],[-215,236,1.2],[-20,238,.9],[128,234,.72],[262,234,.66],[420,238,1],[610,236,1.2],[830,238,.9]].map(([x,y,k],i)=>i%2?redondo(x,y,k):pino(x,y,k)).join('')}<path d="M-1200 236H1600V290H-1200z" fill="url(#gRio)"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"><path class="ola" d="${ola(252)}" stroke-dasharray="46 60"/><path class="ola2" d="${ola(268,30)}" stroke-dasharray="30 84"/></g><path d="M-1200 282Q-600 268-160 282T210 276T640 284T1600 274V1300H-1200z" fill="url(#gSue)"/>${flor(-60,330,'#fff')}${flor(28,300,'#f2a0c0')}${flor(386,306,'#fff')}${flor(-210,372,'#f2a0c0')}${flor(470,364,'#f2a0c0')}${flor(560,320,'#fff')}<g fill="none" stroke="#6da04c" stroke-width="3.500" stroke-linecap="round"><path d="M150 312q2-9 6-12M156 312q0-9 0-15M162 312q-2-9-6-12M300 322q2-9 6-12M306 322q0-9 0-15M-120 350q2-9 6-12M-114 350q0-9 0-15M440 420q2-9 6-12M446 420q0-9 0-15"/></g>`;
+const hojas=(l,c)=>`<g fill="${c}">${l.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`;
+// El árbol de cerca: el pie, con las raíces, y la copa, con la rama.
+const pie=`<path d="M-1200 200Q-400 176 100 190T900 184T1600 190V330H-1200z" fill="#8cc472"/><rect x="-1200" y="286" width="2800" height="900" fill="url(#gSue)"/><path d="M176 372Q214 340 212 260V-900H338V260Q336 340 384 374Q330 362 300 378Q276 360 250 376Q220 362 176 372z" fill="#8a5a35"/><path d="M240-40v120M236 130v90M300 20v110M312 180v90M268 250v60" stroke="#6b4423" stroke-width="7" stroke-linecap="round"/><ellipse cx="275" cy="150" rx="17" ry="23" fill="#5b3a20"/>${hojas([[130,20,58],[200,-10,70],[300,-20,80],[400,10,66],[60,-30,60],[480,-20,70],[-40,-40,60],[570,-40,60]],'#438a4b')}${hojas([[170,-20,48],[260,-30,54],[350,-20,50],[100,-40,44],[440,-40,50]],'#4f9a55')}${flor(60,330,'#f2a0c0')}${flor(28,400,'#fff')}`;
+const copa=`<rect x="-1200" y="-900" width="2800" height="2200" fill="#bfe6f0"/><path d="M322 1300V-900H452V1300z" fill="#8a5a35"/><path d="M350 40v110M420 90v130M356 290v90M408 300v110" stroke="#6b4423" stroke-width="7" stroke-linecap="round"/><path d="M336 224Q230 236 40 232Q30 246 42 250Q230 262 336 268z" fill="#8a5a35"/><path d="M300 238Q200 244 90 240" fill="none" stroke="#a8713f" stroke-width="5" stroke-linecap="round"/>${hojas([[-150,30,80],[-60,-10,80],[40,-50,80],[160,-60,80],[280,-50,86],[400,-10,90],[520,10,90],[-260,60,90],[640,40,90],[-90,260,56]],'#438a4b')}${hojas([[-110,-20,56],[0,-60,56],[120,-80,56],[240,-80,60],[350,-50,60],[470,-20,60],[20,250,34],[-20,226,30]],'#4f9a55')}${hojas([[-70,-20,16],[70,-36,14],[210,-34,16],[330,-20,14],[10,240,10]],'#79bd6c')}`;
+// La orilla: el agua va por delante de Olga, y en ella se ve pasar el reflejo de algo blanco.
+const orilla=`<path d="M-1200 226Q-600 200-160 216T210 208T640 218T1600 206V420H-1200z" fill="url(#gSue)"/>`;
+const agua=`<path d="M-1200 330Q-500 318 0 330T500 326T1600 332V1300H-1200z" fill="url(#gRio)"/><path d="M-1200 330Q-500 318 0 330T500 326T1600 332" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/><g class="reflejo"><path d="M-62 384Q-34 364-8 382Q0 376 8 382Q34 364 62 384Q34 380 12 396Q0 404-12 396Q-34 380-62 384z" fill="#fff" opacity=".85"/></g><g fill="none" stroke="#fff" stroke-width="4"><ellipse class="onda" cx="200" cy="352" rx="60" ry="12"/><ellipse class="onda" cx="200" cy="352" rx="60" ry="12" style="animation-delay:-1.2s"/></g><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"><path class="ola" d="${ola(410)}" stroke-dasharray="46 60"/><path class="ola2" d="${ola(432,30)}" stroke-dasharray="30 84"/></g>`;
+/* ---------- Escena ---------- */
+const ACT=['arbol','piedra','jabali','olga','conejo','ardilla','leo','gaviota','bocata','cesta','mia','pluma'];
+const TODOS=['jabali','olga','conejo','ardilla','leo','gaviota','mia'];
+const lugar=k=>{globo();$('#delante').innerHTML=k==='orilla'?agua:'';$('#cosas').innerHTML={orilla,pie,copa}[k]||''};
+const solo=(...v)=>ACT.forEach(a=>{if(!v.includes(a))quita(a)});
+const calma=()=>['baila','rie','duda','triste','asusta'].forEach(c=>clase(TODOS,c,false));
+// Quién va a hablar, de cerca: uno o dos personajes en el claro.
+const uno=(a,k=1.6,c='')=>{lugar();calma();solo(a);pon(a,200,416,k,c)};
+const dos=(a,b,k=1.35,m=1.35)=>{lugar();calma();solo(a,b);pon(a,108,416,k);pon(b,292,416,m)};
+// La piedra a la izquierda y el árbol a la derecha: por aquí van las migas. Leo y su cesta quedan delante.
+const RASTRO=Array.from({length:20},(_,j)=>[146+j*7.9,350-j*.9+[0,-9,5,-4,9,-11,2][j%7],[4.6,3.2,4,2.8][j%4]]);
+const claro=(n=0,nuevas=0)=>{$('#cosas').innerHTML=RASTRO.slice(0,n).map((m,j)=>`<g class="${j>=n-nuevas?'nueva':''}">${miga(...m)}</g>`).join('')};
+const camino=(n)=>{lugar();calma();solo('piedra','arbol','leo','cesta','mia');pon('piedra',82,350,.95,'con');pon('arbol',326,336,1);pon('leo',46,438,.7);pon('cesta',104,438,.6);pon('mia',210,434,.86);claro(n)};
+const acusan=()=>{lugar();calma();solo('piedra','jabali','conejo','ardilla','olga');pon('piedra',200,338,.8,'con');pon('olga',58,416,.95);pon('conejo',152,424,1);pon('ardilla',240,426,1.05);pon('jabali',338,420,1)};
+const arriba=(...v)=>{lugar('copa');calma();solo('gaviota',...v);pon('gaviota',190,238,1.1,'con');v.forEach((a,j)=>pon(a,v.length===1?170:90+j*170,a==='mia'?456:a==='olga'?486:474,1.25))};
+const corro=()=>{lugar();calma();solo(...TODOS,'cesta');pon('jabali',292,342,.82);pon('olga',66,350,.86);pon('gaviota',190,336,.72);pon('conejo',352,434,.88);pon('ardilla',60,434,.9);pon('leo',150,430,.98);pon('mia',256,432,.8);pon('cesta',206,436,.6,'abre')};
+const ico=(h,v='0 0 80 62')=>`<svg viewBox="${v}" aria-hidden="true">${h}</svg>`;
+const cabeza=(a,v)=>ico(DIB[a](),v);
+const CARA={leo:'-52 -140 104 84',conejo:'-50 -152 100 100',olga:'-60 -178 120 110'};
+const interroga=ico('<circle cx="40" cy="31" r="26" fill="#ffd34f"/><path d="M31 24q1-10 10-10t9 9q0 6-8 9v5" fill="none" stroke="#3a2330" stroke-width="6" stroke-linecap="round"/><circle cx="42" cy="47" r="3.800" fill="#3a2330"/>');
+const bichos=ico('<g fill="#7a6a72"><circle cx="20" cy="26" r="12"/><path d="M4 56q0-20 16-20t16 20z"/><circle cx="60" cy="26" r="12"/><path d="M44 56q0-20 16-20t16 20z"/></g><circle cx="40" cy="22" r="14" fill="#a08f98" stroke="#fff" stroke-width="3"/><path d="M20 60q0-24 20-24t20 24z" fill="#a08f98" stroke="#fff" stroke-width="3"/>');
+const voces=ico('<g stroke="#3a2330" stroke-width="2.500" stroke-linejoin="round"><path d="M4 8h30v18H20l-8 8v-8H4z" fill="#ffd34f"/><path d="M46 4h30v18h-6v8l-8-8H46z" fill="#f2a0c0"/><path d="M24 34h32v18H44l-8 8v-8H24z" fill="#9fd6e8"/></g>');
+const icoMigas=ico([[14,40,6],[28,28,5],[40,44,7],[50,26,5],[62,38,7],[36,14,4],[70,18,5]].map(m=>miga(...m)).join(''));
+const icoArbol=ico(DIB.arbol(),'-120 -250 240 260'),icoCesta=ico(DIB.cesta(),'-52 -84 104 92');
+const icoRio=ico('<rect y="6" width="80" height="50" rx="10" fill="#4fa3cf"/><path d="M8 22q8-7 16 0t16 0 16 0 16 0M8 40q8-7 16 0t16 0 16 0 16 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>');
+const icoPajaro=ico('<path d="M56 34L77 24 70 38 78 44 56 44z" fill="#2f6fb0"/><path d="M14 30Q14 10 32 10Q46 10 50 24Q64 28 62 42Q56 54 38 54Q14 54 14 30z" fill="#5b9be0"/><path d="M30 34Q46 30 58 40Q46 50 32 44z" fill="#2f6fb0"/><path d="M15 24L3 29 15 33z" fill="#ffb52e"/><circle cx="25" cy="23" r="5" fill="#fff"/><circle cx="24" cy="23" r="2.800" fill="#2c1a26"/>');
+const PISTA=[['leo','Que Leo es un zorro',cabeza('leo',CARA.leo)],['voces','Que lo dicen todos',voces],['piedra','Las migas',icoMigas]];
+const PLUMA=[['leo','Leo',cabeza('leo',CARA.leo)],['pajaro','Un pájaro',icoPajaro],['conejo','El conejo',cabeza('conejo',CARA.conejo)]];
+const DICEN=[['zorro','¡Ha sido el zorro!',cabeza('leo',CARA.leo)],['como','¿Y cómo lo sabemos?',interroga]];
+const SOMBRERO=[['cesta','En la cesta',icoCesta],['arbol','En el árbol',icoArbol],['olga','En la cabeza de Olga',cabeza('olga',CARA.olga)]];
+/* ---------- Guion ---------- */
+const PASOS=[
+{t:'La osa Olga tenía un sombrero de paja y un bocadillo de miel.',e(){creia='';lugar();calma();solo('olga','bocata');pon('olga',190,418,1.6);pon('bocata',196,386,1.25)}},
+{q:'olga',t:'Espérame aquí, bocadillo. Voy a beber agua.',b:'Ponerlo en la piedra',toca:'bocata',veces:1,espera:1700,e(){solo('olga','bocata','piedra');pon('piedra',286,408,1.3);pon('olga',104,418,1.45);pon('bocata',108,390,1.1)},vez(){pon('bocata',286,354,1.05);son('toca');return '¡Y no te muevas!'}},
+{t:'Bebió un trago. Y otro. Y otro más.',pausa:1800,tras:'soplo',e(){lugar('orilla');calma();solo('olga');pon('olga',200,378,1.35)}},
+{t:'Cuando volvió, en la piedra no había bocadillo. Solo migas.',e(){lugar();solo('olga','piedra');pon('piedra',282,412,1.5,'con');pon('olga',104,418,1.4,'asusta')}},
+{q:'olga',t:'¡Me han robado el bocadillo!',e(){uno('olga',1.75,'asusta')}},
+{t:'Llegaron corriendo el conejo, la ardilla y el jabalí.',e(){acusan();clase('olga','asusta')}},
+{q:'conejo',t:'¡Ha sido el zorro! ¡Los zorros siempre roban!',e(){globo('conejo',`<g transform="translate(204 222) scale(1.35)">${DIB.leo()}</g>`,.86)}},
+{q:'ardilla',t:'¡Sí, sí! Tiene cara de comer bocadillos.',e(){globo('ardilla',`<g transform="translate(204 222) scale(1.35)">${DIB.leo()}</g>`,.86)}},
+{q:'jabali',t:'¡Seguro! ¡Ha sido el zorro!',e(){globo('jabali',`<g transform="translate(204 222) scale(1.35)">${DIB.leo()}</g>`,.86)}},
+{t:'El jabalí ni siquiera había mirado la piedra.',e(){lugar();calma();solo('jabali','piedra');pon('piedra',290,404,1.3,'con');pon('jabali',116,418,1.6)}},
+{t:'Entonces pasó por allí el zorro Leo, con su cesta.',e(){lugar();calma();solo('leo','cesta');pon('leo',150,418,1.5);pon('cesta',276,424,1.25)}},
+{q:'leo',t:'¡Hola! ¿Por qué me miráis todos?',e(){clase('leo','duda')}},
+{t:'¿Y tú? <b>¿Quién crees que se ha comido el bocadillo?</b>',voz:'¿Y tú? ¿Quién crees que se ha comido el bocadillo? ¿El zorro Leo? ¿Otro animal? ¿O todavía no lo sabes?',ops:[['leo','El zorro Leo',cabeza('leo',CARA.leo)],['otro','Otro animal',bichos],['nose','Todavía no lo sé',interroga]],op(id,yo){creia=yo?id:''}},
+{q:'conejo',t:'¡Te has comido el bocadillo de Olga!',e(){dos('conejo','leo');clase('leo','duda')}},
+{q:'leo',t:'¡Pero si yo no he sido!',e(){uno('leo',1.7,'triste')}},
+{t:'Nadie le hizo caso. Bueno, casi nadie.',e(){lugar();calma();solo('leo','cesta','mia');pon('leo',96,418,1.3,'triste');pon('cesta',186,424,.95);pon('mia',304,424,1.3,'dentro')}},
+{t:'¡Algo se mueve bajo la tierra!',b:'Escarbar',bv:'Escarbar más',toca:'mia',veces:3,entre:300,espera:2000,e(){solo('mia');pon('mia',200,418,1.7,'dentro')},vez(n){son('puf');if(n<3){pon('mia',200,418,1.7+n*.12,'dentro rie');return ['','¡Uy! ¡Se mueve más!','¡Ya casi sale!'][n]}pon('mia',200,418,1.75);return '¡Es la topo Mía!'}},
+{q:'mia',t:'Un momento. ¿Y cómo lo sabemos?',e(){uno('mia',1.9)}},
+{q:'conejo',t:'Pues… ¡porque es un zorro!',e(){dos('mia','conejo',1.4,1.4)}},
+{q:'mia',t:'Ser zorro no es una pista.'},
+{q:'mia',t:'Una pista nos ayuda a saber qué ha pasado. <b>¿Cuál de estas es una pista?</b>',voz:'Una pista nos ayuda a saber qué ha pasado. ¿Cuál de estas es una pista? ¿Que Leo es un zorro? ¿Que lo dicen todos? ¿O las migas?',auto:'piedra',ops:PISTA,e(){no=[];lugar();calma();solo('mia','piedra','leo');pon('piedra',206,344,1,'con');pon('leo',84,420,1.2);pon('mia',302,424,1.35)},
+ op(id){return {leo:{q:'mia',t:'Hay muchos zorros. Eso no nos dice qué ha pasado hoy.',ops:quedan(PISTA,'leo')},voces:{q:'mia',t:'Lo dicen todos, sí. Pero ¿alguien lo ha visto?',ops:quedan(PISTA,'voces')},piedra:{q:'mia',t:'¡Eso sí! Las migas son del bocadillo.'}}[id]}},
+{q:'mia',t:'Pero yo veo muy poquito. ¿Miras tú por mí?',b:'¡Vale!',e(){uno('mia',1.9)}},
+{q:'mia',t:'Primero, la cesta. ¿Podemos mirar, Leo?',e(){lugar();calma();solo('leo','cesta','mia');pon('leo',74,418,1.2);pon('cesta',196,426,1.4);pon('mia',322,424,1.15)}},
+{q:'leo',t:'Claro. Mirad.',b:'Mirar en la cesta',toca:'cesta',veces:1,espera:2200,e(){},vez(){pon('cesta',196,426,1.5,'abre');son('puf');return '¡Son manzanas! ¡Y ni una miga!'}},
+{q:'conejo',t:'¡Porque ya se ha comido el bocadillo!',e(){uno('conejo',1.65)}},
+{q:'mia',t:'A lo mejor sí. O a lo mejor no. Hay que seguir mirando.',e(){dos('conejo','mia',1.35,1.45)}},
+{q:'mia',t:'En la piedra empieza un camino de migas. <b>¿Adónde crees que va?</b>',voz:'En la piedra empieza un camino de migas. ¿Adónde crees que va? ¿Hacia Leo? ¿Hacia el árbol? ¿O hacia el río?',auto:'arbol',e(){camino(2)},ops:[['leo','Hacia Leo',cabeza('leo',CARA.leo)],['arbol','Hacia el árbol',icoArbol],['rio','Hacia el río',icoRio]],op(){}},
+{t:'Vamos a seguir las migas.',b:'Seguir las migas',bv:'Seguir más',toca:'piedra',veces:4,entre:250,espera:2100,e(){camino(2)},vez(n){claro(n*5,5);pon('mia',210+n*8,434,.86);son('toca');nota(392*Math.pow(1.122,n));return ['','¡Cinco migas!','¡Ya van diez!','¡Ya van quince!','¡Y veinte! ¡Llegan hasta el árbol!'][n]}},
+{q:'mia',t:'No van hacia Leo. ¡Van hacia el árbol!',e(){camino(20)}},
+{t:'Al pie del árbol había otra cosa.',b:'¿Qué es?',toca:'pluma',veces:1,espera:1700,e(){lugar('pie');calma();solo('pluma','mia');pon('mia',318,434,1.15);pon('pluma',150,408,1.1)},vez(){pon('pluma',128,330,2);son('puf');return '¡Una pluma blanca!'}},
+{q:'mia',t:'¡Otra pista! <b>¿De quién puede ser?</b>',voz:'¡Otra pista! ¿De quién puede ser? ¿De Leo? ¿De un pájaro? ¿O del conejo?',auto:'pajaro',e(){no=[]},ops:PLUMA,
+ op(id){return {leo:{q:'mia',t:'Leo tiene pelo, no plumas.',ops:quedan(PLUMA,'leo')},conejo:{q:'mia',t:'El conejo tiene pelo, no plumas.',ops:quedan(PLUMA,'conejo')},pajaro:{q:'mia',t:'¡Sí! Los pájaros tienen plumas. ¿Miramos arriba?'}}[id]}},
+{t:'Arriba, en una rama, estaba la gaviota. ¡Tenía migas en el pico!',e(){arriba()}},
+{q:'conejo',t:'¡Ha sido ella! ¡Seguro!',e(){arriba('conejo')}},
+{q:'mia',t:'Espera. Primero, vamos a preguntarle.',e(){arriba('conejo','mia')}},
+{q:'mia',t:'Gaviota, ¿has visto un bocadillo?',e(){arriba('mia')}},
+{q:'gaviota',t:'¿El de la piedra? ¡Sí! ¡Qué rico estaba!',e(){clase('gaviota','baila')}},
+{q:'olga',t:'¡Era mío!',e(){arriba('olga');clase('olga','asusta')}},
+{q:'gaviota',t:'¿Tuyo? ¡Ay! Lo vi solo y no pregunté. Perdona, Olga.',e(){clase('gaviota','triste')}},
+{q:'conejo',t:'¡Claro! ¡Las gaviotas siempre roban!',e(){dos('conejo','mia',1.4,1.45)}},
+{q:'mia',t:'¿Todas? ¿Siempre? ¿Y cómo lo sabemos?',e(){clase('mia','rie')}},
+{q:'conejo',t:'Ay… ¡Lo he vuelto a hacer!',e(){calma();clase('conejo','triste')}},
+{t:'Todos miraron a Leo. Y luego se miraron los pies.',e(){lugar();calma();solo('leo','conejo','ardilla','jabali');pon('leo',62,420,1.1,'triste');pon('conejo',160,424,1,'triste abajo');pon('ardilla',242,426,1.05,'triste abajo');pon('jabali',338,420,1,'triste abajo')}},
+{q:'conejo',t:'Perdona, Leo. Te echamos la culpa sin ninguna pista.',e(){dos('leo','conejo');clase(['leo','conejo'],'triste')}},
+{q:'ardilla',t:'Y yo, ¡por tu cara! Perdona.',e(){dos('leo','ardilla');clase(['leo','ardilla'],'triste')}},
+{q:'jabali',t:'Y yo, ¡sin mirar siquiera! Perdona.',e(){dos('leo','jabali');clase(['leo','jabali'],'triste')}},
+{q:'leo',t:'Me he puesto muy triste. Nadie me escuchaba.',e(){uno('leo',1.7,'triste')}},
+{q:'olga',t:'Yo tampoco te escuché. Ahora sí. ¿Qué quieres hacer?',e(){dos('leo','olga',1.35,1.3);clase('leo','triste')}},
+{q:'leo',t:'¡Merendar! ¡Hay manzanas para todos!',e(){calma();clase('leo','baila')}},
+{t:'Leo abrió su cesta.',b:'Repartir manzanas',bv:'Repartir más',toca:'cesta',veces:3,entre:300,espera:2300,e(){corro()},vez(n){const L=[[96,352],[226,340],[92,436],[296,434],[334,346],[384,436],[118,436]],k=[0,2,4,7][n];$('#delante').innerHTML=L.slice(0,k).map(([x,y],j)=>manzana(x,y,.95,j>=[0,0,2,4][n]?'nueva':'')).join('');son('puf');return ['','Para Olga y para la gaviota.','Para la ardilla y para Mía.','Para el jabalí, para el conejo… ¡y para Leo!'][n]}},
+{q:'gaviota',t:'Olga, mañana te traigo yo un bocadillo. ¡De miel!',e(){dos('gaviota','olga',1.35,1.3)}},
+{t:'Al día siguiente, Olga llegó corriendo.',e(){uno('olga',1.5,'asusta')}},
+{q:'olga',t:'¡Mi sombrero! ¡Me han robado el sombrero!'},
+{t:'<b>¿Qué crees que dijeron los demás?</b>',voz:'¿Qué crees que dijeron los demás? ¿Que había sido el zorro? ¿O preguntaron cómo lo sabemos?',auto:'como',e(){no=[];lugar();calma();solo('conejo','ardilla','jabali','leo');pon('leo',62,420,1.1);pon('conejo',160,424,1);pon('ardilla',242,426,1.05);pon('jabali',338,420,1)},ops:DICEN,
+ op(id){return id==='zorro'?{t:'¡No! Esta vez no lo dijo nadie.',ops:quedan(DICEN,'zorro')}:{q:'conejo',t:'¿Y cómo lo sabemos? ¡Vamos a buscar pistas!'}}},
+{q:'mia',t:'¿Miras tú por mí? <b>¿Dónde está el sombrero?</b>',voz:'¿Miras tú por mí? ¿Dónde está el sombrero? ¿En la cesta? ¿En el árbol? ¿O en la cabeza de Olga?',auto:'olga',e(){no=[];lugar();calma();solo('arbol','cesta','olga','mia');pon('arbol',72,344,1.05);pon('cesta',72,430,1,'abre');pon('olga',214,420,1.35,'asusta');pon('mia',338,428,1.1)},ops:SOMBRERO,
+ op(id){if(id==='olga'){clase('olga','asusta',false);son('gana')}return {cesta:{q:'mia',t:'En la cesta solo hay manzanas.',ops:quedan(SOMBRERO,'cesta')},arbol:{q:'mia',t:'En el árbol solo hay hojas.',ops:quedan(SOMBRERO,'arbol')},olga:{q:'mia',t:'¡En la cabeza de Olga! ¡Lo lleva puesto!'}}[id]}},
+{q:'olga',t:'¡Anda! ¡Pues es verdad!',e(){uno('olga',1.7)}},
+{t:'Y se rieron todos. Olga, la que más.',e(){corro();clase(TODOS,'rie')}},
+{q:'gaviota',t:'Olga, ¡tu bocadillo de miel!',e(){dos('gaviota','olga',1.35,1.3);solo('gaviota','olga','bocata');pon('bocata',150,392,.95)}},
+{q:'olga',t:'¡Gracias! Este no lo suelto.',e(){pon('bocata',294,392,1.1);clase('olga','baila')}}
+];
+Cuento.monta({titulo:'El misterio del bocadillo de la osa Olga',descripcion:'El claro de un bosque junto a un río, con una osa con sombrero de paja, un zorro, un conejo, una ardilla, un jabalí, una topo con gafas enormes y una gaviota',defs,fondo,act:ACT,dib:DIB,vuelan:['gaviota','bocata','pluma','mia','cesta','piedra','arbol'],
+ halos:{bocata:[18,48],mia:[16,46],cesta:[34,52],piedra:[30,62],pluma:[18,48],olga:[90,70]},
+ col:{olga:'#8f5a34',conejo:'#5d6478',ardilla:'#a84d1f',jabali:'#6b5145',leo:'#b34f0c',mia:'#a02a52',gaviota:'#3f5a78'},nom:{olga:'Olga',conejo:'El conejo',ardilla:'La ardilla',jabali:'El jabalí',leo:'Leo',mia:'Mía',gaviota:'La gaviota'},voces:window.VOCES,
+ mel:[294,0,370,440,0,392,370,0,330,0,392,494,0,440,392,0,370,440,587,0,494,440,392,370,330,392,330,277,294,0,294,0],baj:[147,185,165,196,147,196,165,147],
+ pasos:PASOS,
+ portada(){creia='';lugar();calma();solo('piedra','olga','leo','mia','conejo');pon('piedra',200,330,1,'con');pon('olga',88,420,1.15,'asusta');pon('conejo',266,336,.8);pon('leo',334,424,1.1);pon('mia',204,428,1.1)},
+ fin(){calma();corro();clase(TODOS,'baila');return [{leo:'Al principio creías que había sido Leo. ¿Qué te hizo cambiar?',otro:'Al principio dijiste que había sido otro animal. ¿Qué pistas has encontrado?',nose:'Al principio dijiste que no lo sabías. ¿Cuándo lo supiste?'}[creia]||'¿Qué pistas has encontrado?','El conejo culpó al zorro y luego a todas las gaviotas. ¿Qué hizo mal las dos veces?','Mientras Olga bebía, algo pasó por el agua. ¿Lo viste?']}});
+})();
+</script>
+</body>
+</html>
