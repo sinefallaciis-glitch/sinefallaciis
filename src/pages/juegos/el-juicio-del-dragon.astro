@@ -1,0 +1,52 @@
+---
+// «El juicio del dragón» (/juegos/el-juicio-del-dragon/, 27-12-2026): juego de razonar por turnos, con sala y personajes en 3D (Three.js, MIT, public/juegos/vendor/).
+// En public/juegos/el-juicio-del-dragon/: caso.js (todos los textos), escena.js (sala y personajes), juego.html (motor) y sonidos/.
+import Base from '../../layouts/Base.astro';
+import Comentario from '../../components/Comentario.astro';
+import Juego from '../../components/Juego.astro';
+---
+
+<Base
+  titulo="El juicio del dragón"
+  material={{ tipo: 'juego', publico: ['mayores', 'jovenes', 'adultos'] }}
+  descripcion="Defiende a un dragón en un juicio: escucha a los testigos, pregunta cómo lo saben y descubre quién hace trampa al razonar. Juego gratis, sin prisa, desde 9 años."
+>
+  <p class="antetitulo"><a href="/juegos/">Juegos</a> · Desde 9 años, adolescentes y adultos</p>
+  <h1>El juicio del dragón</h1>
+  <p class="intro">
+    Ha desaparecido el reloj del ayuntamiento y todo el pueblo señala a Brasa, el dragón recién llegado. Tú lo defiendes.
+    Escucha a los testigos, pregúntales cómo lo saben y protesta cuando hagan trampa al razonar.
+  </p>
+
+  <Juego src="/juegos/el-juicio-del-dragon/juego.html" titulo="El juicio del dragón" texto="Jugar" imagen="/juegos/el-juicio-del-dragon/portada.jpg" propio />
+
+  <h2>Cómo se juega</h2>
+  <ul>
+    <li><strong>Escucha.</strong> Cada testigo dice tres o cuatro frases, y las tienes siempre delante. No hay tiempo límite.</li>
+    <li><strong>Pregunta.</strong> Toca una frase para saber más. A veces, la respuesta lo cambia todo.</li>
+    <li><strong>Protesta.</strong> Si una frase hace trampa, protesta y di por qué. El jurado te creerá un poco más.</li>
+    <li><strong>O créele.</strong> No todos hacen trampa. Si protestas contra alguien que razona bien, el jurado se fía menos de ti. Y si crees a quien hace trampa, también.</li>
+    <li><strong>Concluye.</strong> Los hechos comprobados van al cuaderno. Al final, decide con ellos qué pasó de verdad.</li>
+  </ul>
+  <p class="meta">
+    Dura unos 10 minutos. Necesita un navegador con gráficos en 3D. No guarda ni envía nada sobre quien juega.
+  </p>
+
+  <div class="caja">
+    <p><strong>En clase o en casa:</strong> una persona lee lo que dice cada testigo y el resto decide si protesta o le cree. Lo interesante es
+    explicar por qué, antes de tocar el botón.</p>
+    <p><strong>Para hablar después:</strong> ¿a qué testigo habrías creído si no hubieras podido preguntarle nada?</p>
+  </div>
+
+  <p class="meta">
+    ¿Te ha gustado? Prueba <a href="/juegos/el-faro-de-las-trampas/">El faro de las trampas</a>, otro caso con sospechosos.
+    Hecho con Three.js (licencia MIT). La música y los sonidos salen de grabaciones de dominio público.
+  </p>
+
+  <Comentario titulo="El juicio del dragón" pagina="/juegos/el-juicio-del-dragon/" />
+</Base>
+
+<style>
+  .intro { max-width: var(--ancho-texto); font-size: 1.2rem; }
+  ul, p { max-width: 46rem; }
+</style>

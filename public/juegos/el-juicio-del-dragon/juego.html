@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>El juicio del dragón</title>
+<!-- Juego de razonar, por turnos y sin prisa (27-12-2026, elegido por Miguel). Textos: caso.js · Sala y personajes: escena.js · Aquí, el motor y los menús.
+ Se ve entero lo que dice cada testigo. Se toca una frase para preguntar o protestar, y si protestas hay que decir por qué. Algunos testigos razonan bien: a esos se les cree.
+ window.JUICIO deja mirar el estado (pruebas automáticas); no se guarda ni se envía nada. -->
+<style>
+@font-face{font-family:Londrina;src:url(/juegos/vendor/fuentes/londrina-solid-latin-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:Atkinson;src:url(/juegos/vendor/fuentes/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Atkinson;src:url(/juegos/vendor/fuentes/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#3a2236;color:#2b1c28;font:18px/1.4 Atkinson,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+.t{font-family:Londrina,Impact,system-ui,sans-serif;font-weight:900;line-height:1;letter-spacing:.01em}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:4px solid #1f6fd0;outline-offset:2px}
+/* Arriba: jurado y cuaderno */
+#arr{position:fixed;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+#jur{background:#fffaf0;border-radius:14px;padding:6px 10px;box-shadow:0 3px 0 #0004;font-size:14px;font-weight:700}
+#jur div{display:flex;gap:3px;margin-top:3px}#jur i{width:20px;height:20px;border-radius:50%;border:2.5px solid #7a6a72;display:block;transition:background .3s,transform .3s}#jur i.si{background:#2f9e5b;border-color:#1d6b3c}
+#jur.mas{animation:bota .5s}#jur.menos{animation:tiembla .4s;background:#ffd9d0}@keyframes bota{40%{transform:scale(1.14)}}@keyframes tiembla{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+#arr .bs{display:flex;gap:6px;pointer-events:auto}
+.re{min-width:46px;min-height:46px;border-radius:14px;background:#fffaf0;box-shadow:0 3px 0 #0004;font-weight:700;font-size:15px;padding:0 12px}
+#cua.nuevo{animation:bota .5s 2;background:#ffd166}
+/* Panel */
+#pan{position:fixed;left:0;right:0;bottom:0;max-height:60%;background:#fffaf0;border-radius:22px 22px 0 0;box-shadow:0 -6px 0 #c98a28;display:flex;flex-direction:column}
+#nom{position:absolute;left:14px;top:-25px;background:#8f2f5c;color:#fff;border-radius:12px;padding:7px 16px;font-size:22px;max-width:calc(100% - 28px)}
+#cue{overflow:auto;padding:20px 14px 8px;-webkit-overflow-scrolling:touch}
+#cue p{margin:0 0 8px}#cue .gr{font-size:20px}
+.fr{display:block;width:100%;text-align:left;background:#fff;border:2px solid #94806a;border-radius:14px;padding:9px 12px;margin:0 0 7px;position:relative;min-height:44px}
+button.fr:hover{border-color:#8f2f5c}.fr[aria-pressed=true]{border-color:#8f2f5c;box-shadow:0 0 0 2px #8f2f5c;background:#fff4f8}
+.fr small{display:block;margin-top:5px;padding-left:10px;border-left:3px solid #e3b04b;font-size:16px;color:#5a4552}.fr small b{color:#2b1c28}
+.fr.tachada{text-decoration:line-through;color:#7d6a75}.fr.tachada small{text-decoration:none}
+.fr.mo:disabled{background:#eee3d8;color:#75646e;text-decoration:line-through}
+#bot{padding:4px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;flex-wrap:wrap}
+.b{flex:1 1 auto;min-height:50px;border-radius:14px;padding:8px 16px;font-weight:700;font-size:18px;background:#e9dccb;box-shadow:0 4px 0 #b9a48c}
+.b:active{transform:translateY(3px);box-shadow:0 1px 0 #b9a48c}
+.b.pr{background:#c62f4a;color:#fff;box-shadow:0 4px 0 #7f1a2e}.b.si{background:#2b7d4b;color:#fff;box-shadow:0 4px 0 #195130}.b.am{background:#ffd166;box-shadow:0 4px 0 #c98a28}
+.ay{font-size:15px;color:#5a4552;flex:1 1 100%;margin:0}
+@media (orientation:landscape){#pan{left:auto;right:0;top:0;bottom:0;max-height:none;width:min(47%,600px);border-radius:22px 0 0 22px;box-shadow:-6px 0 0 #c98a28;justify-content:center}#nom{position:static;align-self:flex-start;margin:0 14px}#cue{padding-top:12px}#arr{right:min(47%,600px)}}
+@media (orientation:landscape) and (max-height:520px){body{font-size:16px}#cue .gr{font-size:17px}.b{min-height:44px;font-size:16px;padding:5px 12px}#nom{font-size:18px;padding:5px 12px}.fr{padding:6px 10px;margin-bottom:5px}.fr small{font-size:14.5px}#cue{padding:8px 14px 4px}}
+/* Protesto y sello */
+#gri{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5}
+#gri span{font-size:clamp(52px,16vw,130px);color:#fff;-webkit-text-stroke:3px #7f1a2e;text-shadow:0 6px 0 #7f1a2e;background:#c62f4a;padding:.28em .5em .34em;clip-path:polygon(4% 18%,16% 14%,20% 0,34% 11%,50% 1%,62% 12%,80% 3%,84% 17%,98% 20%,93% 48%,100% 76%,85% 82%,80% 98%,64% 88%,48% 100%,36% 88%,19% 97%,15% 83%,1% 78%,7% 50%);animation:gri 1s both}
+@keyframes gri{0%{transform:scale(.2) rotate(-14deg);opacity:0}18%{transform:scale(1.2) rotate(-7deg);opacity:1}30%,80%{transform:scale(1) rotate(-6deg);opacity:1}100%{transform:scale(1.1) rotate(-6deg);opacity:0}}
+.se{display:inline-block;border:4px solid #c62f4a;color:#c62f4a;border-radius:10px;padding:5px 14px 7px;font-size:27px;transform:rotate(-3deg);margin:4px 0 10px;animation:sel .35s both}@keyframes sel{0%{transform:scale(2.2) rotate(8deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
+.se.v{border-color:#2b7d4b;color:#2b7d4b}
+/* Capas */
+.capa{position:fixed;inset:0;z-index:8;overflow:auto;display:grid;padding:18px}
+.capa>div{margin:auto;width:min(100%,560px);background:#fffaf0;border-radius:22px;padding:20px;box-shadow:0 8px 0 #0005}
+#ini{background:linear-gradient(#3a223600 34%,#3a2236e6 74%);padding-bottom:calc(20px + env(safe-area-inset-bottom))}#ini>div{background:none;box-shadow:none;text-align:center;color:#fff;margin:auto auto 0;padding:0}
+#ini h1{font-size:clamp(56px,16vw,104px);margin:0 0 8px;line-height:.86;text-shadow:0 5px 0 #8f2f5c,0 10px 0 #3a2236}#ini h1 small{display:block;font-size:.46em;color:#ffd166;text-shadow:0 3px 0 #3a2236}
+#ini p{margin:0 auto 14px;max-width:30rem;font-size:19px;text-shadow:0 1px 6px #000}#ini .b{flex:none;font-size:28px;padding:12px 40px}
+.fil{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#cuad{background:#3a2236b3}#cuad h2,#fin h2{margin:0 0 10px;font-size:34px}#cuad ul,#fin ul{padding:0;margin:0;list-style:none}#cuad li{padding:9px 0 9px 14px;border-left:4px solid #e3b04b;margin-bottom:8px;background:#fff}
+#fin{background:linear-gradient(#3a223600,#3a2236b3)}#fin>div{margin:auto auto 0}#fin .es{font-size:46px;color:#a86e00;line-height:1}#fin li{margin:7px 0}#fin a{color:#8f2f5c;font-weight:700}#fin h3{margin:14px 0 4px;font-size:18px}
+@media (orientation:landscape){#fin>div{margin:auto 0 auto auto}#ini{background:linear-gradient(90deg,#3a2236e0 20%,#3a223600 70%)}#ini>div{margin:auto auto auto 3vw;width:min(46%,520px)}}
+@media (orientation:landscape) and (max-height:520px){#fin ul{columns:2}#fin li{margin:3px 0}#fin h2{font-size:26px;display:inline}#fin .es{font-size:26px;display:inline;margin-left:10px}#fin p{margin:4px 0}#fin h3{margin:6px 0 2px;font-size:16px}#fin .fil{margin-top:8px}#ini h1{font-size:44px}#ini p{font-size:16px}#ini .b{font-size:22px;padding:6px 30px}.capa{padding:8px}.capa>div{padding:12px 16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition:none!important}#gri span{animation:none}}
+#voz{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#menu,#cuad{background:#3a2236b3}#menu h2{margin:0 0 12px;font-size:34px}.col{display:grid;gap:10px}#nom{z-index:1}.re{flex:none}#cua svg{margin-right:6px;vertical-align:-5px}#ini .re,#ini .b{color:#2b1c28}.re{display:inline-grid;place-items:center;white-space:nowrap}
+@media (min-width:1000px) and (min-height:600px){body{font-size:21px}#cue .gr{font-size:24px}.fr{padding:12px 15px;margin-bottom:9px}.fr small{font-size:19px}.b{font-size:21px;min-height:56px}.ay{font-size:18px}#cue{padding:16px 24px 10px}#bot{padding:6px 24px 14px}#nom{margin:0 24px;font-size:27px}#jur{font-size:16px}#jur i{width:24px;height:24px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="arr" hidden><div id="jur" role="img"><span id="jt"></span><div></div></div><div class="bs"><button class="re" id="cua"></button><button class="re" id="men" aria-label="Menú"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 5h16M3 11h16M3 17h16" stroke="#2b1c28" stroke-width="3" stroke-linecap="round"/></svg></button></div></div>
+<div id="pan" hidden><div id="nom" class="t"></div><div id="cue"></div><div id="bot"></div></div>
+<div id="voz" aria-live="polite"></div>
+<div id="gri" hidden><span class="t">¡Protesto!</span></div>
+<div id="ini" class="capa"><div><h1 class="t"><small>El juicio del</small>DRAGÓN</h1><p>Ha desaparecido el reloj del ayuntamiento y todos señalan a Brasa. Defiéndelo: escucha, pregunta y descubre quién hace trampa al razonar.</p><button class="b am t" id="emp">Empezar</button><div class="fil"><button class="re son" aria-label="Sonido"></button><button class="re fue" hidden>Salir</button></div></div></div>
+<div id="cuad" class="capa" hidden role="dialog" aria-modal="true" aria-labelledby="ct"><div><h2 class="t" id="ct">Lo que sabemos</h2><ul id="cl"></ul><div class="fil"><button class="b am" id="cc">Cerrar</button></div></div></div>
+<div id="menu" class="capa" hidden role="dialog" aria-modal="true" aria-label="Menú"><div><h2 class="t">Pausa</h2><div class="col"><button class="b am" id="ms">Seguir con el juicio</button><button class="b son2" type="button"></button><button class="b" id="mo">Empezar de nuevo</button><button class="b fue" hidden>Salir del juego</button></div></div></div>
+<div id="fin" class="capa" hidden><div><h2 class="t">Brasa, en libertad</h2><div class="es" id="fe" role="img"></div><p id="ft"></p><h3>Para no caer en la trampa</h3><ul id="fl"></ul><div class="fil"><button class="b am" id="rep">Otra vez</button><button class="b fue" hidden>Salir</button></div></div></div>
+<div id="err" class="capa" hidden><div><h2 class="t">Aquí no arranca</h2><p>Este juego necesita gráficos en 3D y tu navegador no los tiene activados. Prueba con otro navegador o con otro dispositivo.</p></div></div>
+<script src="/juegos/vendor/three-r128.min.js"></script>
+<script src="caso.js"></script>
+<script src="escena.js"></script>
+<script>
+(()=>{
+const $=x=>document.getElementById(x),T=THREE,K=CASO,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const baraja=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// ---------- Escena ----------
+let ren;try{ren=new T.WebGLRenderer({canvas:$('c'),antialias:true})}catch(e){$('ini').hidden=true;$('err').hidden=false;return}
+let pr=Math.min(devicePixelRatio||1,2);ren.setPixelRatio(pr);ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
+const es=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,80);es.background=new T.Color('#5a3040');
+es.add(new T.HemisphereLight('#fff1dc','#a0705a',.68));const sol=new T.DirectionalLight('#ffe9c4',.62);sol.position.set(-7,14,9);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-14,right:14,top:12,bottom:-12,near:1,far:40});sol.shadow.bias=-.0015;sol.shadow.normalBias=.03;es.add(sol);
+es.add(JU.sala());
+const P={};const pon=(id,p,x,y,z,ry=0)=>{p.g.position.set(x,y,z);p.g.rotation.y=ry;es.add(p.g);P[id]=p;return p};
+pon('jueza',JU.persona('jueza'),0,1.95,-7);pon('severo',JU.persona('severo'),6.6,0,.6,-.5);P.fiscal=P.severo;pon('brasa',JU.dragon(),-5.6,.24,-2.1,.32);
+for(let i=0;i<6;i++)pon('j'+i,JU.persona(i),i%2?11.1:9.5,i%2?1:.45,-6.3+Math.floor(i/2)*2.4+(i%2)*.7,-Math.PI/2+.12);
+const ma=JU.mazo();ma.position.set(1.25,2.7,-5.95);ma.rotation.z=-.5;es.add(ma);let maz=0;
+// Encuadres: posición y a dónde mira la cámara.
+const PLA={general:[[0,6.6,15],[0,2.4,-4]],testigo:[[1.9,2.3,4.1],[1.6,1.75,-1.4]],brasa:[[-3.9,2.6,4],[-5.5,1.9,-2]],jueza:[[0,4.1,.4],[0,3.8,-7]],fiscal:[[4.4,2.2,5.6],[6.6,1.7,.6]],jurado:[[3.4,3.4,-2.2],[10.4,2,-3.6]],menu:[[-2.6,2.7,5.6],[-5.2,2.2,-2]]};
+let pla='menu';const cp=new T.Vector3(...PLA.menu[0]),cm=new T.Vector3(...PLA.menu[1]),_v=new T.Vector3();const plano=p=>{pla=p};
+const mide=()=>{const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;
+ cam.updateProjectionMatrix()};
+// Que quien habla quede en el trozo de sala que se ve: se descuenta lo que ocupa el panel (cambia con el texto).
+let ox=0,oy=0,zo=1;const encuadra=k=>{const w=innerWidth,h=innerHeight,ap=w>h,ini=!$('ini').hidden,fi=!$('fin').hidden;let x=0,y=0,z=1;
+ if(ap)x=ini?-w*.2:Math.min(w*.47,600)/2;else{const ph=ini?h*.42:fi?$('fin').firstElementChild.offsetHeight+20:$('pan').offsetHeight,v=Math.max(.2,(h-ph-56)/h);y=ph/2-(ini?0:28);z=Math.max(1,Math.min(1.7,.56/v))}
+ ox+=(x-ox)*k;oy+=(y-oy)*k;zo+=(z-zo)*k;cam.fov=2*Math.atan(Math.tan((ap?40:54)*Math.PI/360)*zo)*180/Math.PI;cam.setViewOffset(w,h,ox,oy,w,h)};addEventListener('resize',mide);
+// ---------- Sonido ----------
+let conSon=true,ac=null,ms=null;try{conSon=localStorage.getItem('juicio-son')!=='no'}catch(e){}const bu={},SFX='/juegos/el-juicio-del-dragon/sonidos/';
+const abre=()=>{if(!conSon)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){}return ac};
+const carga=k=>bu[k]=bu[k]||fetch((k==='nota'||k==='gana'?'/cuentos-animados/sonidos/':SFX)+k+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((s,n)=>ac.decodeAudioData(b,s,n))).catch(()=>{delete bu[k];return null});
+const son=(k,v=1,tono=1)=>{if(!abre()||document.hidden)return;const p=performance.now();carga(k).then(b=>{if(!b||!conSon||performance.now()-p>900)return;const o=ac.createBufferSource(),g=ac.createGain();o.buffer=b;o.playbackRate.value=tono;g.gain.value=v;o.connect(g);g.connect(ac.destination);o.start()})};
+let mv=0;const musica=()=>{if(!abre()||ms)return;ms='va';const v=++mv;carga('musica').then(b=>{if(v!==mv)return;if(!b||!conSon){ms=null;return}ms=ac.createBufferSource();const g=ac.createGain();g.gain.value=.2;ms.buffer=b;ms.loop=true;ms.loopStart=.1;ms.loopEnd=.1+16*4*60/104;ms.connect(g);g.connect(ac.destination);ms.start(0,.1)})};
+const pintaSon=()=>{document.querySelectorAll('.son').forEach(b=>{b.innerHTML=conSon?`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2b1c28" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9.500H7L12 5.500V18.500L7 14.500H4Z" fill="#2b1c28"/><path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>`:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2b1c28" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9.500H7L12 5.500V18.500L7 14.500H4Z" fill="#2b1c28"/><path d="M16 9l5 6M21 9l-5 6"/></svg>`;b.setAttribute('aria-label',conSon?'Quitar el sonido':'Poner el sonido')});document.querySelectorAll('.son2').forEach(b=>b.textContent=conSon?'Quitar el sonido':'Poner el sonido')};pintaSon();
+document.querySelectorAll('.son,.son2').forEach(b=>b.onclick=()=>{conSon=!conSon;try{localStorage.setItem('juicio-son',conSon?'si':'no')}catch(e){}pintaSon();if(conSon)musica();else{if(ms&&ms.stop)try{ms.stop()}catch(e){}ms=null;mv++;if(ac)ac.suspend()}});
+document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():conSon&&ac.resume()});
+const golpea=()=>{maz=1;son('mazo')};
+// ---------- Panel ----------
+const NOM={jueza:'La jueza Remedios',fiscal:'Don Severo, el fiscal',severo:'Don Severo, el fiscal',brasa:'Brasa',clara:'Clara, la relojera',tu:'Tú, la defensa'};K.testigos.forEach(t=>NOM[t.id]=NOM[t.id]||t.nombre);
+let partida=0,S=null,vuelve=null,ocupado=false,pint=0;
+// Una acción de juego solo vale si no hay otra en marcha y si el botón lleva un momento a la vista (que no se pulse solo al pasar el texto deprisa).
+// Ni si viene de una ráfaga: quien toca deprisa para pasar el texto tiene que parar un momento (0,7 s) antes de decidir.
+let toque=-9e9,rafaga=0,auto=0;addEventListener('pointerdown',()=>{const a=performance.now();if(a-toque>700)rafaga=a;toque=a},true);
+const ac_=f=>()=>{const a=performance.now();if(ocupado||a-pint<350||(a-toque<600&&rafaga<auto))return;Promise.resolve(f()).catch(e=>{if(e!=='otra')throw e})};
+const vale=p=>{if(p!==partida)throw 'otra'};
+const callan=()=>Object.values(P).forEach(p=>p.habla(false));
+const nombre=q=>{$('nom').textContent=NOM[q]||q};
+const botones=l=>{$('bot').innerHTML='';l.filter(x=>x).forEach(([txt,cl,f])=>{const b=document.createElement('button');b.type='button';b.className='b '+cl;b.textContent=txt;b.onclick=f;$('bot').append(b)})};
+const ayuda=t=>{const p=document.createElement('p');p.className='ay';p.textContent=t;$('bot').prepend(p)};
+// Escribe el texto poco a poco; al tocar, sale entero.
+let avisoJ='';const voz=t=>{$('voz').textContent=avisoJ+t;avisoJ=''};
+const escribe=(el,t,q)=>new Promise(ok=>{const p=P[q];voz((NOM[q]||'')+': '+t);if(quieto){el.textContent=t;return ok()}if(p)p.habla(true);el.innerHTML='';const a=document.createElement('span'),b=document.createElement('span');b.style.visibility='hidden';el.append(a,b);el.setAttribute('aria-hidden','true');let i=0,fin=false,limpia=()=>{};const acaba=()=>{if(fin)return;fin=true;clearInterval(r);el.textContent=t;el.removeAttribute('aria-hidden');removeEventListener('keydown',tec,true);limpia();callan();ok()};
+ const r=setInterval(()=>{if(!$('cuad').hidden||!$('menu').hidden)return;i+=1;a.textContent=t.slice(0,i);b.textContent=t.slice(i);if(i>=t.length)acaba()},17);const corta=e=>{e&&e.stopPropagation();acaba()},tec=e=>{if((e.key==='Enter'||e.key===' ')&&$('cuad').hidden&&$('menu').hidden){e.preventDefault();e.stopPropagation();acaba()}};limpia=()=>$('pan').removeEventListener('click',corta,true);setTimeout(()=>{if(!fin){$('pan').addEventListener('click',corta,true);addEventListener('keydown',tec,true)}},120)});
+const enfoca=e=>{if(!e)return;if(!$('cuad').hidden||!$('menu').hidden)vuelve=e;else e.focus({preventScroll:true})};
+const pulsa=(t='Sigue',cl='am',ex)=>new Promise(ok=>{botones([[t,cl,()=>ok()]]);if(ex)ayuda(ex);enfoca($('bot').querySelector('button'))});
+const plaDe=q=>q==='clara'||(K.testigos.some(t=>t.id===q)&&q!=='severo')?'testigo':q==='severo'?'fiscal':q;
+const dice=async(q,t,{plan,html,bot}={})=>{const p=partida;plano(plan||plaDe(q));nombre(q);botones([]);$('cue').innerHTML=(html||'')+'<p class="gr"></p>';$('cue').scrollTop=0;await escribe($('cue').lastChild,t,q);vale(p);await pulsa(bot);vale(p)};
+const jurado=(d)=>{if(d)S.j=Math.max(0,Math.min(6,S.j+d));const c=$('jur').querySelector('div');c.innerHTML='<i></i>'.repeat(6);[...c.children].forEach((x,i)=>x.classList.toggle('si',i<S.j));$('jt').textContent='El jurado te cree';if(d)avisoJ=`${d>0?'El jurado te cree más':'El jurado te cree menos'}: ${S.j} de 6. `;$('jur').setAttribute('aria-label',`${S.j} de 6 miembros del jurado te creen`);
+ for(let i=0;i<6;i++)P['j'+i].cara(i<S.j?'contento':'piensa');if(d){$('jur').className='';void $('jur').offsetWidth;$('jur').className=d>0?'mas':'menos';son('murmullo',.6);d>0?[523,659,784].forEach((f,i)=>setTimeout(()=>son('nota',.4,f/523.25),i*100)):son('nota',.5,.5)}};
+const nota=ids=>{ids.forEach(i=>S.notas.includes(i)||S.notas.push(i));if(ids.length){$('cua').classList.remove('nuevo');void $('cua').offsetWidth;$('cua').classList.add('nuevo')}$('cua').innerHTML=`<span><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><rect x="3" y="1" width="15" height="20" rx="2" fill="#8f2f5c"/><path d="M1 6h4M1 11h4M1 16h4" stroke="#2b1c28" stroke-width="2"/><path d="M8 7h7M8 11h7" stroke="#fff" stroke-width="2"/></svg>${S.notas.length}</span>`;$('cua').setAttribute('aria-label',`Cuaderno, ${S.notas.length} ${S.notas.length===1?'hecho':'hechos'}`)};
+$('cua').onclick=()=>{vuelve=document.activeElement;$('cl').innerHTML='';(S.notas.length?S.notas.map(i=>K.notas[i]):['Todavía nada. Aquí se apuntan los hechos comprobados.']).forEach(t=>{const l=document.createElement('li');l.textContent=t;$('cl').append(l)});$('cuad').hidden=false;$('cc').focus()};
+const cierraC=()=>{$('cuad').hidden=true;(vuelve&&vuelve.isConnected?vuelve:$('bot').querySelector('button')||$('cua')).focus({preventScroll:true})};$('cc').onclick=cierraC;$('cuad').onclick=e=>e.target===$('cuad')&&cierraC();
+// ---------- Un testigo ----------
+let quien=null;const entra=async t=>{const p=partida;if(t.id==='severo'){plano('fiscal');P.severo.cara(t.cara);return}const m=JU.persona(t.id);pon(t.id,m,1.6,.28,-1.4,.08);m.cara(t.cara||'normal');quien={m,id:t.id,x:6,va:1.6};m.g.position.x=6;son('puerta',.7);plano('testigo')};
+const sale=()=>{if(quien){quien.va=7.5;quien.sale=1}};
+const quitaT=()=>{if(quien){es.remove(quien.m.g);quien.m.g.traverse(o=>o.geometry&&!o.geometry.userData.c&&o.geometry.dispose());delete P[quien.id];quien=null}};
+const frase=(f,i,E)=>{const b=document.createElement('button');b.type='button';b.className='fr';b.dataset.i=i;b.setAttribute('aria-pressed',E.sel===i);b.append(document.createElement('span'));b.firstChild.textContent=E.txt[i];if(E.preg[i]){const s=document.createElement('small'),n=document.createElement('b');n.textContent=f.q+' ';s.append(n,f.r);b.append(s)}return b};
+const testigo=t=>new Promise(async(ok,mal)=>{const p=partida;try{
+ quitaT();await entra(t);const E={sel:-1,txt:t.frases.map(f=>f.t),preg:{},n:0};S.t=t;S.E=E;nombre(t.id);$('cue').innerHTML='';botones([]);await new Promise(r=>setTimeout(r,quieto?0:650));vale(p);
+ for(let i=0;i<t.frases.length;i++){const b=frase(t.frases[i],i,E);b.disabled=true;$('cue').append(b);b.scrollIntoView({block:'nearest'});plano(plaDe(t.id));await escribe(b.firstChild,E.txt[i],t.id);vale(p);if(i<t.frases.length-1){await pulsa();vale(p)}botones([])}
+ const pinta=foco=>{ocupado=false;pint=performance.now();if(foco===undefined)auto=pint;nombre(t.id);const y=$('cue').scrollTop;$('cue').innerHTML='';t.frases.forEach((f,i)=>{const b=frase(f,i,E);b.onclick=ac_(()=>{E.sel=i;plano(plaDe(t.id));pinta(i)});$('cue').append(b)});$('cue').scrollTop=y;
+  const f=t.frases[E.sel];botones([f&&!E.preg[E.sel]&&[f.q,'am',ac_(pregunta)],f&&['¡Protesto!','pr',ac_(protesta)],f&&['Le creo','si',ac_(cree)]]);
+  if(!f)ayuda(S.sabe?'¿Razona bien o hace trampa? Toca una frase.':'Esto es todo lo que ha dicho. ¿Razona bien o hace trampa? Toca una frase para preguntarle, para protestar o para decir que le crees.');
+  if(foco!==undefined){const b=$('cue').children[foco];enfoca(b);b.scrollIntoView({block:'nearest'})}else enfoca($('cue').firstChild)};
+ const agotado=async()=>{if(S.j>0)return false;golpea();await dice('jueza',K.sinJurado);jurado(3);sale();ok('repite');return true};
+ const jz=async(q,x,o)=>{await dice(q,x,o);if(await agotado())return;E.sel=-1;pinta();plano(plaDe(t.id))};
+ const pregunta=async()=>{ocupado=true;const i=E.sel,f=t.frases[i];S.sabe=1;E.preg[i]=1;pinta(i);ocupado=true;botones([]);const s=$('cue').children[i].querySelector('small'),n=s.firstChild;s.innerHTML='';const r=document.createElement('span');s.append(n,r);s.scrollIntoView({block:'nearest'});P[t.id].cara(f.cambia?'apuro':'sorpresa');await escribe(r,f.r,t.id);vale(p);if(f.cambia){E.txt[i]=f.cambia;son('sello',.5)}setTimeout(()=>p===partida&&P[t.id]&&P[t.id].cara(f.cambia?'apuro':t.cara||'normal'),900);pinta(i)};
+ const protesta=async()=>{ocupado=true;S.sabe=1;const i=E.sel,f=t.frases[i];$('gri').hidden=false;son('protesto');botones([]);P[t.id].cara('sorpresa');await new Promise(r=>setTimeout(r,quieto?700:950));$('gri').hidden=true;vale(p);
+  if(!t.falla.length){S.err++;golpea();jurado(-1);P[t.id].cara('apuro');await jz('jueza',t.protesta);P[t.id]&&P[t.id].cara('normal');return}
+  if(!t.falla.includes(i)||(t.necesita!==undefined&&!E.preg[t.necesita])){P[t.id].cara(t.cara||'normal');if(!t.falla.includes(i))E.malas=(E.malas||0)+1;if(E.malas>2&&!t.falla.includes(i)){S.err++;golpea();jurado(-1);await jz('jueza',K.otraMala)}else await jz('jueza',f.pista);return}
+  motivos(i,E.mot=E.mot||baraja(t.motivos.map((m,k)=>({m,k,no:false}))))};
+ const motivos=(i,l,msg)=>{ocupado=false;auto=pint=performance.now();plano(plaDe(t.id));nombre('tu');voz('¿Por qué protestas?');$('cue').innerHTML='<p class="gr"><b>¿Por qué protestas?</b></p>';const c=document.createElement('p');c.className='ay';c.textContent='«'+E.txt[i]+'»';$('cue').append(c);if(msg){const m=document.createElement('p');m.innerHTML='<b></b>';m.firstChild.textContent=msg;$('cue').append(m)}
+  l.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='fr mo';b.textContent=o.m[0];b.disabled=o.no;b.onclick=ac_(async()=>{ocupado=true;if(o.k===0)return acierta(i);S.err++;o.no=true;golpea();jurado(-1);await dice('jueza',o.m[1]);if(await agotado())return;motivos(i,l)});$('cue').append(b)});botones([['Volver a la declaración','',ac_(()=>pinta(i))]]);$('cue').scrollTop=0;enfoca($('cue').querySelector('.fr:not(:disabled)'))};
+ const acierta=async i=>{son('sello');jurado(1);S.sellos.push(t.sello);P[t.id].cara('apuro');P.brasa.cara('contento');await dice('tu',t.bien,{plan:plaDe(t.id),html:`<div class="se t">${t.sello[0]}</div>`});await dice(t.id,t.reaccion);cierra()};
+ const cree=async()=>{ocupado=true;S.sabe=1;if(t.falla.length){S.err++;jurado(-1);P[t.id].cara('contento');await jz('jueza',t.creer);P[t.id]&&P[t.id].cara(t.cara||'normal');return}son('sello');jurado(1);P[t.id].cara('contento');await dice('tu',t.creer,{plan:'testigo',html:'<div class="se v t">Razona bien</div>'});await dice(t.id,t.reaccion);cierra()};
+ const cierra=async()=>{sale();if(t.notas.length){nota(t.notas);son('nota',.4,1.5);plano('brasa');nombre('tu');$('cue').innerHTML='<p><b>Al cuaderno:</b></p>';t.notas.forEach(n=>{const d=document.createElement('p');d.className='fr';d.textContent=K.notas[n];$('cue').append(d)});await pulsa();vale(p)}P.brasa.cara('normal');ok()};
+ pinta()}catch(e){mal(e)}});
+// ---------- Conclusión ----------
+const elige=(tit,l,plan='general')=>new Promise(ok=>{plano(plan);nombre('tu');$('cue').innerHTML='<p class="gr"><b></b></p>';$('cue').querySelector('b').textContent=tit;l.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='fr mo';b.textContent=o.t;b.disabled=!!o.no;b.onclick=ac_(()=>ok(o));$('cue').append(b)});ocupado=false;auto=pint=performance.now();botones([]);$('cue').scrollTop=0;voz(tit);enfoca($('cue').querySelector('.fr:not(:disabled)'))});
+const anima=async()=>{if(S.j<1){await dice('jueza',K.repasa);jurado(3)}};
+const conclusion=async()=>{const p=partida;golpea();await dice('jueza','Hemos oído a todos. Defensa, mira tu cuaderno y dinos qué crees que ha pasado.');
+ const h=baraja(K.hipotesis.map((x,k)=>({t:x[0],r:x[1],k})));for(;;){const o=await elige(K.pregunta,h,'jurado');vale(p);if(o.k===0)break;o.no=1;S.err++;jurado(-1);await dice('jueza',o.r);await anima()}son('sello');
+ const a=S.notas.map(i=>({t:K.notas[i],i}));for(;;){const o=await elige(K.pregunta2,a,'jurado');vale(p);if(K.apoyo[o.i]===1)break;o.no=1;S.err++;jurado(-1);await dice('jueza',K.apoyo[o.i]);await anima()}jurado(1);
+ for(const [q,t] of K.final){if(q==='clara'&&!P.clara){quitaT();await entra({id:'clara',cara:'contento'});P.brasa.cara('sorpresa');P.severo.cara('sorpresa');P.jueza.cara('sorpresa')}if(q==='fermin'&&!P.fermin){const f=pon('fermin',JU.persona('fermin'),3.6,0,.2,-.2);f.cara('apuro')}if(q==='jueza'&&P.clara){golpea();P.jueza.cara('contento')}if(q==='brasa'){P.brasa.cara('contento');son('fuego')}
+  await dice(q,t,{plan:q==='fermin'?'fermin':undefined})}
+ fin()};PLA.fermin=[[3.4,2.2,5.2],[3.4,1.7,.2]];
+const fin=()=>{$('pan').hidden=true;$('arr').hidden=true;$('fin').hidden=false;mide();plano('brasa');P.brasa.cara('contento');for(let i=0;i<6;i++)P['j'+i].cara('contento');son('gana');son('aplauso',.7);const e=S.err===0?3:S.err<=3?2:1;$('fe').textContent='★'.repeat(e)+'☆'.repeat(3-e);$('fe').setAttribute('aria-label',e+' de 3 estrellas');
+ $('ft').textContent=S.err===0?'Ni una protesta de más ni un engaño sin descubrir.':S.err===1?'Solo un tropiezo en todo el juicio.':`Has tropezado ${S.err} veces y aun así has llegado al fondo.`;$('fl').innerHTML='';[...S.sellos,['Quien acusa tiene que probarlo','/falacias/carga-de-la-prueba/']].forEach(([n,u])=>{const l=document.createElement('li'),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=n;l.append(a);$('fl').append(l)});$('fin').scrollTop=0;$('rep').focus({preventScroll:true})};
+const empieza=async()=>{const p=++partida;$('gri').hidden=true;avisoJ='';S={j:3,err:0,notas:[],sellos:[],sabe:0,n:0};quitaT();if(P.fermin){es.remove(P.fermin.g);P.fermin.g.traverse(o=>o.geometry&&o.geometry.dispose());delete P.fermin}ocupado=false;$('ini').hidden=$('fin').hidden=true;$('pan').hidden=$('arr').hidden=false;mide();P.brasa.cara('apuro');P.severo.cara('enfado');P.jueza.cara('normal');jurado(0);nota([]);musica();golpea();
+ try{for(const [i,[q,t]] of K.intro.entries())await dice(q,t,{plan:i===0?'jueza':undefined});for(const t of K.testigos){S.n++;while(await testigo(t)==='repite')vale(p);vale(p)}await conclusion()}catch(e){if(e!=='otra')throw e}};
+$('emp').onclick=empieza;$('rep').onclick=empieza;
+const jugando=()=>!$('pan').hidden;let deja=false;
+const abreM=()=>{vuelve=document.activeElement;$('menu').hidden=false;$('ms').focus()},cierraM=()=>{$('menu').hidden=true;(vuelve&&vuelve.isConnected?vuelve:$('men')).focus({preventScroll:true})};
+$('men').onclick=abreM;$('ms').onclick=cierraM;$('mo').onclick=()=>{$('menu').hidden=true;empieza()};
+// Escape cierra lo que esté abierto; en mitad de una partida abre el menú, para no perderla sin querer. Tabulador: no se sale de la capa abierta.
+addEventListener('keydown',e=>{if(e.repeat&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();return}const c=!$('menu').hidden?$('menu'):!$('cuad').hidden?$('cuad'):null;
+ if(e.key==='Escape'&&!deja){if(c){e.stopImmediatePropagation();c===$('menu')?cierraM():cierraC()}else if(jugando()){e.stopImmediatePropagation();abreM()}}
+ else if(e.key==='Tab'&&c){const l=[...c.querySelectorAll('button:not([hidden])')],k=l.indexOf(document.activeElement);e.preventDefault();l[(k+(e.shiftKey?-1:1)+l.length)%l.length].focus()}},true);
+// Dentro de la página, «Salir» avisa a la página como si se pulsara Escape.
+if(window.parent!==window)document.querySelectorAll('.fue').forEach(b=>{b.hidden=false;b.onclick=()=>{deja=true;dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));deja=false}});
+// ---------- Bucle ----------
+let ul=0,cf=0,tf=0;const cuadro=(t,dt)=>{const vistos=new Set();Object.values(P).forEach(p=>{if(!vistos.has(p)){vistos.add(p);p.mueve(t,dt)}});
+ if(quien){const g=quien.m.g,d=quien.va-g.position.x;if(Math.abs(d)>.03){g.position.x+=Math.sign(d)*Math.min(Math.abs(d),dt*7.5);g.position.y=(g.position.x<3.1?.28:0)+Math.abs(Math.sin(g.position.x*2.4))*.3;g.rotation.y=quien.sale?1:-.7}else if(quien.sale)quitaT();else{g.position.y=.28;g.rotation.y=.08}}
+ maz=Math.max(0,maz-dt*1.6);ma.rotation.z=-.5+(maz>0?Math.sin(maz*12)*.7*maz:0)+(maz>0?.4:0);
+ const [a,b]=PLA[pla],k=quieto?1:Math.min(1,dt*4.2),v=innerHeight>innerWidth?1.12:1;_v.set(a[0],a[1],a[2]);if(v!==1){_v.x+=(a[0]-b[0])*(v-1);_v.z+=(a[2]-b[2])*(v-1)}cp.lerp(_v,k);cm.lerp(_v.set(b[0],b[1],b[2]),k);cam.position.copy(cp);if(!quieto){cam.position.x+=Math.sin(t*.35)*.05;cam.position.y+=Math.sin(t*.5)*.04}cam.lookAt(cm);encuadra(k)};
+const bucle=t=>{requestAnimationFrame(bucle);const dt=Math.min(.08,(t-ul)/1000||.016);ul=t;if(document.hidden)return;cf++;tf+=dt;if(tf>2.5){const f=cf/tf;cf=tf=0;if(f<32){if(pr>1){pr=1;ren.setPixelRatio(1);mide()}else if(sol.castShadow)sol.castShadow=false}}cuadro(t/1000,dt);ren.render(es,cam)};
+window.JUICIO={get S(){return S},P,plano,empieza,ren,es,cam,PLA};
+P.brasa.cara('apuro');mide();requestAnimationFrame(bucle);
+})();
+</script>
+</body>
+</html>
