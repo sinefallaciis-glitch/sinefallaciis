@@ -34,8 +34,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Historias con opciones, en formato videojuego** (Miguel, 23-12): hechas el 23-12 /juegos/el-poto-mustio/ (9-12) y /juegos/ya-que-estamos/
     (adolescentes, coste hundido; fines de semana en `MUNDOS`, textos en `CHAT`, `MIRAR` y `FINALES`). Si gustan, la siguiente para peques o sobre
     disponibilidad. Si cambia un dato del libro-juego, cambiarlo también en el videojuego.
-  - **«El juicio del dragón»** (27-12; `public/juegos/el-juicio-del-dragon/`): textos en `caso.js`, sala y personajes en `escena.js`, motor en `juego.html`, música en `scripts/sonidos-juegos/juicio.py`. Es el primer caso. Si gusta: más casos con otras falacias
-    (hombre de paja, pendiente resbaladiza, generalización, petición de principio), usar el cuaderno para desmontar a un testigo en directo y un testigo que mezcle un hecho cierto con una mala conclusión.
+  - **«El juicio del dragón»** (27-12; `public/juegos/el-juicio-del-dragon/`): textos en `caso.js` y `caso2.js` (el segundo, «Las lenguas azules», 27-12), sala y personajes en `escena.js`, motor en `juego.html`, música en `scripts/sonidos-juegos/juicio.py`.
+    Un caso nuevo es otro archivo que se añade a `CASOS`; con `cuaderno:true` se puede enseñar un hecho (`choca`), y con `partes` un testigo hace varias trampas. Si gusta: un tercer caso con ideas sin usar (falsa equivalencia, coste hundido, equívoco,
+    sesgo del superviviente), mejor con un acusado distinto, y casos cortos de un solo testigo para clase.
   - **Juegos nuevos: el razonamiento es la forma de jugar** (Miguel, 27-12). Ni reflejos ni botones por pulsar. «A la caza del bulo» (persecución en 3D): **descartado por Miguel el 27-12** (PR #98). No volver a proponerlo.
   - Clase preparada «Puntería a ciegas» y página de docentes rehecha: **descartadas por Miguel el 27-12** (PR #97). No volver a proponerlas.
   - «El último trozo de tarta» (juegos de sobremesa): **descartado por Miguel el 23-12**. No volver a proponerlo.
