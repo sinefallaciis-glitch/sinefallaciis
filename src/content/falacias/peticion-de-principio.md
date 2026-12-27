@@ -125,4 +125,5 @@ importa cuando alguien quiere convencer a otro.
 
 Pariente cercana: la [carga de la prueba](/falacias/carga-de-la-prueba/), cuando alguien no da razones y además te pide que demuestres tú que se equivoca.
 
-¿Quieres practicar más? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/).
+¿Quieres practicar más? Prueba los acertijos de [Detectives de falacias](/recursos/detectives-de-falacias/) o busca al
+testigo que da vueltas en [El juicio del dragón](/juegos/el-juicio-del-dragon/) (segundo caso).

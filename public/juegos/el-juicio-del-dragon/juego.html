@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>El juicio del dragón</title>
-<!-- Juego de razonar, por turnos y sin prisa (27-12-2026, elegido por Miguel). Textos: caso.js · Sala y personajes: escena.js · Aquí, el motor y los menús.
+<!-- Juego de razonar, por turnos y sin prisa (27-12-2026, elegido por Miguel). Textos: caso.js (el reloj) y caso2.js (las lenguas azules) · Sala y personajes: escena.js · Aquí, el motor y los menús.
  Se ve entero lo que dice cada testigo. Se toca una frase para preguntar o protestar, y si protestas hay que decir por qué. Algunos testigos razonan bien: a esos se les cree.
  window.JUICIO deja mirar el estado (pruebas automáticas); no se guarda ni se envía nada. -->
 <style>
@@ -55,13 +55,14 @@ button.fr:hover{border-color:#8f2f5c}.fr[aria-pressed=true]{border-color:#8f2f5c
 .capa>div{margin:auto;width:min(100%,560px);background:#fffaf0;border-radius:22px;padding:20px;box-shadow:0 8px 0 #0005}
 #ini{background:linear-gradient(#3a223600 34%,#3a2236e6 74%);padding-bottom:calc(20px + env(safe-area-inset-bottom))}#ini>div{background:none;box-shadow:none;text-align:center;color:#fff;margin:auto auto 0;padding:0}
 #ini h1{font-size:clamp(56px,16vw,104px);margin:0 0 8px;line-height:.86;text-shadow:0 5px 0 #8f2f5c,0 10px 0 #3a2236}#ini h1 small{display:block;font-size:.46em;color:#ffd166;text-shadow:0 3px 0 #3a2236}
-#ini p{margin:0 auto 14px;max-width:30rem;font-size:19px;text-shadow:0 1px 6px #000}#ini .b{flex:none;font-size:28px;padding:12px 40px}
+#ini p{margin:0 auto 14px;max-width:30rem;font-size:19px;text-shadow:0 1px 6px #000}#ini .b{flex:none;font-size:25px;padding:10px 18px;min-width:min(100%,21rem)}#casos{display:grid;gap:12px;justify-content:center}#casos small{display:block;font:700 15px/1.3 Atkinson,sans-serif;letter-spacing:0;margin-bottom:2px}
 .fil{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 #cuad{background:#3a2236b3}#cuad h2,#fin h2{margin:0 0 10px;font-size:34px}#cuad ul,#fin ul{padding:0;margin:0;list-style:none}#cuad li{padding:9px 0 9px 14px;border-left:4px solid #e3b04b;margin-bottom:8px;background:#fff}
 #fin{background:linear-gradient(#3a223600,#3a2236b3)}#fin>div{margin:auto auto 0}#fin .es{font-size:46px;color:#a86e00;line-height:1}#fin li{margin:7px 0}#fin a{color:#8f2f5c;font-weight:700}#fin h3{margin:14px 0 4px;font-size:18px}
 @media (orientation:landscape){#fin>div{margin:auto 0 auto auto}#ini{background:linear-gradient(90deg,#3a2236e0 20%,#3a223600 70%)}#ini>div{margin:auto auto auto 3vw;width:min(46%,520px)}}
-@media (orientation:landscape) and (max-height:520px){#fin ul{columns:2}#fin li{margin:3px 0}#fin h2{font-size:26px;display:inline}#fin .es{font-size:26px;display:inline;margin-left:10px}#fin p{margin:4px 0}#fin h3{margin:6px 0 2px;font-size:16px}#fin .fil{margin-top:8px}#ini h1{font-size:44px}#ini p{font-size:16px}#ini .b{font-size:22px;padding:6px 30px}.capa{padding:8px}.capa>div{padding:12px 16px}}
+@media (orientation:landscape) and (max-height:520px){#fin ul{columns:2}#fin li{margin:3px 0}#fin h2{font-size:26px;display:inline}#fin .es{font-size:26px;display:inline;margin-left:10px}#fin p{margin:4px 0}#fin h3{margin:6px 0 2px;font-size:16px}#fin .fil{margin-top:8px}#ini h1{font-size:44px}#ini p{font-size:16px}#ini .b{font-size:20px;padding:5px 14px;min-width:0}#casos{grid-template-columns:1fr 1fr;gap:8px}#casos small{font-size:13px}.capa{padding:8px}.capa>div{padding:12px 16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition:none!important}#gri span{animation:none}}
+@media (max-width:350px) and (orientation:portrait){#pan{max-height:68%}#bot{gap:6px;padding:4px 10px calc(8px + env(safe-area-inset-bottom))}#bot .b{font-size:15.5px;padding:6px 8px;min-height:44px}#cue{padding:18px 10px 6px}.fr{padding:7px 10px}}
 #voz{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#menu,#cuad{background:#3a2236b3}#menu h2{margin:0 0 12px;font-size:34px}.col{display:grid;gap:10px}#nom{z-index:1}.re{flex:none}#cua svg{margin-right:6px;vertical-align:-5px}#ini .re,#ini .b{color:#2b1c28}.re{display:inline-grid;place-items:center;white-space:nowrap}
 @media (min-width:1000px) and (min-height:600px){body{font-size:21px}#cue .gr{font-size:24px}.fr{padding:12px 15px;margin-bottom:9px}.fr small{font-size:19px}.b{font-size:21px;min-height:56px}.ay{font-size:18px}#cue{padding:16px 24px 10px}#bot{padding:6px 24px 14px}#nom{margin:0 24px;font-size:27px}#jur{font-size:16px}#jur i{width:24px;height:24px}}
 </style>
@@ -72,30 +73,32 @@ button.fr:hover{border-color:#8f2f5c}.fr[aria-pressed=true]{border-color:#8f2f5c
 <div id="pan" hidden><div id="nom" class="t"></div><div id="cue"></div><div id="bot"></div></div>
 <div id="voz" aria-live="polite"></div>
 <div id="gri" hidden><span class="t">¡Protesto!</span></div>
-<div id="ini" class="capa"><div><h1 class="t"><small>El juicio del</small>DRAGÓN</h1><p>Ha desaparecido el reloj del ayuntamiento y todos señalan a Brasa. Defiéndelo: escucha, pregunta y descubre quién hace trampa al razonar.</p><button class="b am t" id="emp">Empezar</button><div class="fil"><button class="re son" aria-label="Sonido"></button><button class="re fue" hidden>Salir</button></div></div></div>
+<div id="ini" class="capa"><div><h1 class="t"><small>El juicio del</small>DRAGÓN</h1><p>El pueblo acusa a Brasa y tú lo defiendes. Escucha, pregunta y descubre quién hace trampa al razonar.</p><div id="casos"></div><div class="fil"><button class="re son" aria-label="Sonido"></button><button class="re fue" hidden>Salir</button></div></div></div>
 <div id="cuad" class="capa" hidden role="dialog" aria-modal="true" aria-labelledby="ct"><div><h2 class="t" id="ct">Lo que sabemos</h2><ul id="cl"></ul><div class="fil"><button class="b am" id="cc">Cerrar</button></div></div></div>
-<div id="menu" class="capa" hidden role="dialog" aria-modal="true" aria-label="Menú"><div><h2 class="t">Pausa</h2><div class="col"><button class="b am" id="ms">Seguir con el juicio</button><button class="b son2" type="button"></button><button class="b" id="mo">Empezar de nuevo</button><button class="b fue" hidden>Salir del juego</button></div></div></div>
-<div id="fin" class="capa" hidden><div><h2 class="t">Brasa, en libertad</h2><div class="es" id="fe" role="img"></div><p id="ft"></p><h3>Para no caer en la trampa</h3><ul id="fl"></ul><div class="fil"><button class="b am" id="rep">Otra vez</button><button class="b fue" hidden>Salir</button></div></div></div>
+<div id="menu" class="capa" hidden role="dialog" aria-modal="true" aria-label="Menú"><div><h2 class="t">Pausa</h2><div class="col"><button class="b am" id="ms">Seguir con el juicio</button><button class="b son2" type="button"></button><button class="b" id="mo">Empezar de nuevo</button><button class="b otro">Elegir otro caso</button><button class="b fue" hidden>Salir del juego</button></div></div></div>
+<div id="fin" class="capa" hidden><div><h2 class="t" id="fh"></h2><div class="es" id="fe" role="img"></div><p id="ft"></p><h3>Para no caer en la trampa</h3><ul id="fl"></ul><div class="fil"><button class="b am" id="sig"></button><button class="b" id="rep">Otra vez</button><button class="b fue" hidden>Salir</button></div></div></div>
 <div id="err" class="capa" hidden><div><h2 class="t">Aquí no arranca</h2><p>Este juego necesita gráficos en 3D y tu navegador no los tiene activados. Prueba con otro navegador o con otro dispositivo.</p></div></div>
 <script src="/juegos/vendor/three-r128.min.js"></script>
 <script src="caso.js"></script>
+<script src="caso2.js"></script>
 <script src="escena.js"></script>
 <script>
 (()=>{
-const $=x=>document.getElementById(x),T=THREE,K=CASO,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=x=>document.getElementById(x),T=THREE,quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let K=CASOS[0];
 const baraja=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // ---------- Escena ----------
 let ren;try{ren=new T.WebGLRenderer({canvas:$('c'),antialias:true})}catch(e){$('ini').hidden=true;$('err').hidden=false;return}
 let pr=Math.min(devicePixelRatio||1,2);ren.setPixelRatio(pr);ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
 const es=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,80);es.background=new T.Color('#5a3040');
 es.add(new T.HemisphereLight('#fff1dc','#a0705a',.68));const sol=new T.DirectionalLight('#ffe9c4',.62);sol.position.set(-7,14,9);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-14,right:14,top:12,bottom:-12,near:1,far:40});sol.shadow.bias=-.0015;sol.shadow.normalBias=.03;es.add(sol);
-es.add(JU.sala());
+const sala=JU.sala();es.add(sala);
 const P={};const pon=(id,p,x,y,z,ry=0)=>{p.g.position.set(x,y,z);p.g.rotation.y=ry;es.add(p.g);P[id]=p;return p};
 pon('jueza',JU.persona('jueza'),0,1.95,-7);pon('severo',JU.persona('severo'),6.6,0,.6,-.5);P.fiscal=P.severo;pon('brasa',JU.dragon(),-5.6,.24,-2.1,.32);
 for(let i=0;i<6;i++)pon('j'+i,JU.persona(i),i%2?11.1:9.5,i%2?1:.45,-6.3+Math.floor(i/2)*2.4+(i%2)*.7,-Math.PI/2+.12);
 const ma=JU.mazo();ma.position.set(1.25,2.7,-5.95);ma.rotation.z=-.5;es.add(ma);let maz=0;
 // Encuadres: posición y a dónde mira la cámara.
-const PLA={general:[[0,6.6,15],[0,2.4,-4]],testigo:[[1.9,2.3,4.1],[1.6,1.75,-1.4]],brasa:[[-3.9,2.6,4],[-5.5,1.9,-2]],jueza:[[0,4.1,.4],[0,3.8,-7]],fiscal:[[4.4,2.2,5.6],[6.6,1.7,.6]],jurado:[[3.4,3.4,-2.2],[10.4,2,-3.6]],menu:[[-2.6,2.7,5.6],[-5.2,2.2,-2]]};
+const PLA={general:[[0,6.6,15],[0,2.4,-4]],testigo:[[1.9,2.3,4.1],[1.6,1.75,-1.4]],brasa:[[-3.9,2.6,4],[-5.5,1.9,-2]],jueza:[[0,4.1,.4],[0,3.8,-7]],fiscal:[[4.4,2.2,5.6],[6.6,1.7,.6]],mesa:[[-1.75,2.9,2.4],[-1.75,1,-2.4]],jurado:[[3.4,3.4,-2.2],[10.4,2,-3.6]],menu:[[-2.6,2.7,5.6],[-5.2,2.2,-2]]};
 let pla='menu';const cp=new T.Vector3(...PLA.menu[0]),cm=new T.Vector3(...PLA.menu[1]),_v=new T.Vector3();const plano=p=>{pla=p};
 const mide=()=>{const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;
  cam.updateProjectionMatrix()};
@@ -114,7 +117,7 @@ document.querySelectorAll('.son,.son2').forEach(b=>b.onclick=()=>{conSon=!conSon
 document.addEventListener('visibilitychange',()=>{if(!ac)return;document.hidden?ac.suspend():conSon&&ac.resume()});
 const golpea=()=>{maz=1;son('mazo')};
 // ---------- Panel ----------
-const NOM={jueza:'La jueza Remedios',fiscal:'Don Severo, el fiscal',severo:'Don Severo, el fiscal',brasa:'Brasa',clara:'Clara, la relojera',tu:'Tú, la defensa'};K.testigos.forEach(t=>NOM[t.id]=NOM[t.id]||t.nombre);
+const NOM={jueza:'La jueza Remedios',fiscal:'Don Severo, el fiscal',severo:'Don Severo, el fiscal',brasa:'Brasa',clara:'Clara, la relojera',tu:'Tú, la defensa'};CASOS.forEach(k=>k.testigos.forEach(t=>NOM[t.id]=NOM[t.id]||t.nombre));
 let partida=0,S=null,vuelve=null,ocupado=false,pint=0;
 // Una acción de juego solo vale si no hay otra en marcha y si el botón lleva un momento a la vista (que no se pulse solo al pasar el texto deprisa).
 // Ni si viene de una ráfaga: quien toca deprisa para pasar el texto tiene que parar un momento (0,7 s) antes de decidir.
@@ -127,7 +130,7 @@ const botones=l=>{$('bot').innerHTML='';l.filter(x=>x).forEach(([txt,cl,f])=>{co
 const ayuda=t=>{const p=document.createElement('p');p.className='ay';p.textContent=t;$('bot').prepend(p)};
 // Escribe el texto poco a poco; al tocar, sale entero.
 let avisoJ='';const voz=t=>{$('voz').textContent=avisoJ+t;avisoJ=''};
-const escribe=(el,t,q)=>new Promise(ok=>{const p=P[q];voz((NOM[q]||'')+': '+t);if(quieto){el.textContent=t;return ok()}if(p)p.habla(true);el.innerHTML='';const a=document.createElement('span'),b=document.createElement('span');b.style.visibility='hidden';el.append(a,b);el.setAttribute('aria-hidden','true');let i=0,fin=false,limpia=()=>{};const acaba=()=>{if(fin)return;fin=true;clearInterval(r);el.textContent=t;el.removeAttribute('aria-hidden');removeEventListener('keydown',tec,true);limpia();callan();ok()};
+let cortar=null;const escribe=(el,t,q)=>new Promise(ok=>{const p=P[q];voz((NOM[q]||'')+': '+t);if(quieto){el.textContent=t;return ok()}if(p)p.habla(true);el.innerHTML='';const a=document.createElement('span'),b=document.createElement('span');b.style.visibility='hidden';el.append(a,b);el.setAttribute('aria-hidden','true');let i=0,fin=false,limpia=()=>{};const acaba=()=>{if(fin)return;fin=true;clearInterval(r);el.textContent=t;el.removeAttribute('aria-hidden');removeEventListener('keydown',tec,true);limpia();callan();cortar=null;ok()};cortar=acaba;
  const r=setInterval(()=>{if(!$('cuad').hidden||!$('menu').hidden)return;i+=1;a.textContent=t.slice(0,i);b.textContent=t.slice(i);if(i>=t.length)acaba()},17);const corta=e=>{e&&e.stopPropagation();acaba()},tec=e=>{if((e.key==='Enter'||e.key===' ')&&$('cuad').hidden&&$('menu').hidden){e.preventDefault();e.stopPropagation();acaba()}};limpia=()=>$('pan').removeEventListener('click',corta,true);setTimeout(()=>{if(!fin){$('pan').addEventListener('click',corta,true);addEventListener('keydown',tec,true)}},120)});
 const enfoca=e=>{if(!e)return;if(!$('cuad').hidden||!$('menu').hidden)vuelve=e;else e.focus({preventScroll:true})};
 const pulsa=(t='Sigue',cl='am',ex)=>new Promise(ok=>{botones([[t,cl,()=>ok()]]);if(ex)ayuda(ex);enfoca($('bot').querySelector('button'))});
@@ -139,51 +142,59 @@ const nota=ids=>{ids.forEach(i=>S.notas.includes(i)||S.notas.push(i));if(ids.len
 $('cua').onclick=()=>{vuelve=document.activeElement;$('cl').innerHTML='';(S.notas.length?S.notas.map(i=>K.notas[i]):['Todavía nada. Aquí se apuntan los hechos comprobados.']).forEach(t=>{const l=document.createElement('li');l.textContent=t;$('cl').append(l)});$('cuad').hidden=false;$('cc').focus()};
 const cierraC=()=>{$('cuad').hidden=true;(vuelve&&vuelve.isConnected?vuelve:$('bot').querySelector('button')||$('cua')).focus({preventScroll:true})};$('cc').onclick=cierraC;$('cuad').onclick=e=>e.target===$('cuad')&&cierraC();
 // ---------- Un testigo ----------
-let quien=null;const entra=async t=>{const p=partida;if(t.id==='severo'){plano('fiscal');P.severo.cara(t.cara);return}const m=JU.persona(t.id);pon(t.id,m,1.6,.28,-1.4,.08);m.cara(t.cara||'normal');quien={m,id:t.id,x:6,va:1.6};m.g.position.x=6;son('puerta',.7);plano('testigo')};
+let quien=null;const entra=async t=>{const p=partida;if(t.id==='severo'){plano('fiscal');P.severo.cara(t.cara);return}const m=JU.persona(t.id);pon(t.id,m,1.6,.28,-1.4,.08);m.cara(t.cara||'normal');m.lengua(t.lengua);quien={m,id:t.id,x:6,va:1.6};m.g.position.x=6;son('puerta',.7);plano('testigo')};
 const sale=()=>{if(quien){quien.va=7.5;quien.sale=1}};
 const quitaT=()=>{if(quien){es.remove(quien.m.g);quien.m.g.traverse(o=>o.geometry&&!o.geometry.userData.c&&o.geometry.dispose());delete P[quien.id];quien=null}};
-const frase=(f,i,E)=>{const b=document.createElement('button');b.type='button';b.className='fr';b.dataset.i=i;b.setAttribute('aria-pressed',E.sel===i);b.append(document.createElement('span'));b.firstChild.textContent=E.txt[i];if(E.preg[i]){const s=document.createElement('small'),n=document.createElement('b');n.textContent=f.q+' ';s.append(n,f.r);b.append(s)}return b};
+const frase=(f,i,E)=>{const b=document.createElement('button');b.type='button';b.className='fr'+(E.hechas[i]?' tachada':'');b.disabled=!!E.hechas[i];b.dataset.i=i;b.setAttribute('aria-pressed',E.sel===i);b.append(document.createElement('span'));b.firstChild.textContent=E.txt[i];if(E.preg[i]){const s=document.createElement('small'),n=document.createElement('b');n.textContent=f.q+' ';s.append(n,f.r);b.append(s)}return b};
 const testigo=t=>new Promise(async(ok,mal)=>{const p=partida;try{
- quitaT();await entra(t);const E={sel:-1,txt:t.frases.map(f=>f.t),preg:{},n:0};S.t=t;S.E=E;nombre(t.id);$('cue').innerHTML='';botones([]);await new Promise(r=>setTimeout(r,quieto?0:650));vale(p);
- for(let i=0;i<t.frases.length;i++){const b=frase(t.frases[i],i,E);b.disabled=true;$('cue').append(b);b.scrollIntoView({block:'nearest'});plano(plaDe(t.id));await escribe(b.firstChild,E.txt[i],t.id);vale(p);if(i<t.frases.length-1){await pulsa();vale(p)}botones([])}
+ quitaT();await entra(t);const E={sel:-1,txt:t.frases.map(f=>f.t),preg:{},hechas:{},mot:{},n:0};S.t=t;S.E=E;nombre(t.id);$('cue').innerHTML='';botones([]);await new Promise(r=>setTimeout(r,quieto?0:650));vale(p);
+ for(let i=0;i<t.frases.length;i++){const b=frase(t.frases[i],i,E);b.disabled=true;$('cue').append(b);b.scrollIntoView({block:'nearest'});plano(plaDe(t.id));const m=P[t.id],le=t.frases[i].saca===2;await escribe(b.firstChild,E.txt[i],t.id);vale(p);if(le){m.saca(true);if(i===t.frases.length-1)setTimeout(()=>m.saca(false),3500)}else if(m.saca)m.saca(false);if(i<t.frases.length-1){await pulsa();vale(p)}botones([])}
  const pinta=foco=>{ocupado=false;pint=performance.now();if(foco===undefined)auto=pint;nombre(t.id);const y=$('cue').scrollTop;$('cue').innerHTML='';t.frases.forEach((f,i)=>{const b=frase(f,i,E);b.onclick=ac_(()=>{E.sel=i;plano(plaDe(t.id));pinta(i)});$('cue').append(b)});$('cue').scrollTop=y;
-  const f=t.frases[E.sel];botones([f&&!E.preg[E.sel]&&[f.q,'am',ac_(pregunta)],f&&['¡Protesto!','pr',ac_(protesta)],f&&['Le creo','si',ac_(cree)]]);
+  const f=t.frases[E.sel];botones([f&&!E.preg[E.sel]&&[f.q,'am',ac_(pregunta)],f&&['¡Protesto!','pr',ac_(protesta)],f&&K.cuaderno&&S.notas.length&&['Enseñar el cuaderno','',ac_(()=>ensena(E.sel))],f&&['Le creo','si',ac_(cree)]]);
   if(!f)ayuda(S.sabe?'¿Razona bien o hace trampa? Toca una frase.':'Esto es todo lo que ha dicho. ¿Razona bien o hace trampa? Toca una frase para preguntarle, para protestar o para decir que le crees.');
   if(foco!==undefined){const b=$('cue').children[foco];enfoca(b);b.scrollIntoView({block:'nearest'})}else enfoca($('cue').firstChild)};
  const agotado=async()=>{if(S.j>0)return false;golpea();await dice('jueza',K.sinJurado);jurado(3);sale();ok('repite');return true};
  const jz=async(q,x,o)=>{await dice(q,x,o);if(await agotado())return;E.sel=-1;pinta();plano(plaDe(t.id))};
- const pregunta=async()=>{ocupado=true;const i=E.sel,f=t.frases[i];S.sabe=1;E.preg[i]=1;pinta(i);ocupado=true;botones([]);const s=$('cue').children[i].querySelector('small'),n=s.firstChild;s.innerHTML='';const r=document.createElement('span');s.append(n,r);s.scrollIntoView({block:'nearest'});P[t.id].cara(f.cambia?'apuro':'sorpresa');await escribe(r,f.r,t.id);vale(p);if(f.cambia){E.txt[i]=f.cambia;son('sello',.5)}setTimeout(()=>p===partida&&P[t.id]&&P[t.id].cara(f.cambia?'apuro':t.cara||'normal'),900);pinta(i)};
+ const pregunta=async()=>{ocupado=true;const i=E.sel,f=t.frases[i];S.sabe=1;E.preg[i]=1;pinta(i);ocupado=true;botones([]);const s=$('cue').children[i].querySelector('small'),n=s.firstChild;s.innerHTML='';const r=document.createElement('span');s.append(n,r);s.scrollIntoView({block:'nearest'});P[t.id].cara(f.saca?'normal':f.cambia?'apuro':'sorpresa');if(f.saca){P[t.id].saca(true);setTimeout(()=>p===partida&&P[t.id]&&P[t.id].saca(false),4200)}await escribe(r,f.r,t.id);vale(p);if(f.cambia){E.txt[i]=f.cambia;son('sello',.5)}setTimeout(()=>p===partida&&P[t.id]&&P[t.id].cara(f.cambia?'apuro':t.cara||'normal'),900);pinta(i)};
  const protesta=async()=>{ocupado=true;S.sabe=1;const i=E.sel,f=t.frases[i];$('gri').hidden=false;son('protesto');botones([]);P[t.id].cara('sorpresa');await new Promise(r=>setTimeout(r,quieto?700:950));$('gri').hidden=true;vale(p);
   if(!t.falla.length){S.err++;golpea();jurado(-1);P[t.id].cara('apuro');await jz('jueza',t.protesta);P[t.id]&&P[t.id].cara('normal');return}
   if(!t.falla.includes(i)||(t.necesita!==undefined&&!E.preg[t.necesita])){P[t.id].cara(t.cara||'normal');if(!t.falla.includes(i))E.malas=(E.malas||0)+1;if(E.malas>2&&!t.falla.includes(i)){S.err++;golpea();jurado(-1);await jz('jueza',K.otraMala)}else await jz('jueza',f.pista);return}
-  motivos(i,E.mot=E.mot||baraja(t.motivos.map((m,k)=>({m,k,no:false}))))};
+  if(t.choca&&t.choca[i]){P[t.id].cara(t.cara||'normal');await jz('jueza',f.pista);return}
+  const c=t.partes?i:0;motivos(i,E.mot[c]=E.mot[c]||baraja((t.partes?t.partes[i]:t).motivos.map((m,k)=>({m,k,no:false}))))};
+ // Enseñar un hecho del cuaderno. Solo cuesta un voto equivocarse cuando la frase de verdad choca con un hecho.
+ const ensena=i=>{ocupado=false;auto=pint=performance.now();plano(plaDe(t.id));nombre('tu');voz('¿Qué hecho dice lo contrario?');$('cue').innerHTML='<p class="gr"><b>¿Qué hecho dice lo contrario?</b></p>';const c=document.createElement('p');c.className='ay';c.textContent='«'+E.txt[i]+'»';$('cue').append(c);const clave=t.choca&&t.choca[i];E.vistos=E.vistos||{};
+  S.notas.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='fr mo';b.textContent=K.notas[n];b.disabled=!!(clave&&E.vistos[n]);b.onclick=ac_(async()=>{ocupado=true;S.sabe=1;if(n===clave)return acierta(i);const m=t.otroHecho&&(clave||t.falla.includes(i))&&t.otroHecho[n]||K.noChoca;if(!clave)return jz('jueza',m);S.err++;E.vistos[n]=1;golpea();jurado(-1);await dice('jueza',m);if(await agotado())return;ensena(i)});$('cue').append(b)});
+  botones([['Volver a la declaración','',ac_(()=>pinta(i))]]);$('cue').scrollTop=0;enfoca($('cue').querySelector('.fr:not(:disabled)'))};
  const motivos=(i,l,msg)=>{ocupado=false;auto=pint=performance.now();plano(plaDe(t.id));nombre('tu');voz('¿Por qué protestas?');$('cue').innerHTML='<p class="gr"><b>¿Por qué protestas?</b></p>';const c=document.createElement('p');c.className='ay';c.textContent='«'+E.txt[i]+'»';$('cue').append(c);if(msg){const m=document.createElement('p');m.innerHTML='<b></b>';m.firstChild.textContent=msg;$('cue').append(m)}
   l.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='fr mo';b.textContent=o.m[0];b.disabled=o.no;b.onclick=ac_(async()=>{ocupado=true;if(o.k===0)return acierta(i);S.err++;o.no=true;golpea();jurado(-1);await dice('jueza',o.m[1]);if(await agotado())return;motivos(i,l)});$('cue').append(b)});botones([['Volver a la declaración','',ac_(()=>pinta(i))]]);$('cue').scrollTop=0;enfoca($('cue').querySelector('.fr:not(:disabled)'))};
- const acierta=async i=>{son('sello');jurado(1);S.sellos.push(t.sello);P[t.id].cara('apuro');P.brasa.cara('contento');await dice('tu',t.bien,{plan:plaDe(t.id),html:`<div class="se t">${t.sello[0]}</div>`});await dice(t.id,t.reaccion);cierra()};
+ const acierta=async i=>{const d=t.partes?t.partes[i]:t;son('sello');jurado(1);if(!S.sellos.includes(d.sello))S.sellos.push(d.sello);P[t.id].cara('apuro');P.brasa.cara('contento');await dice('tu',d.bien,{plan:plaDe(t.id),html:`<div class="se t">${d.sello[0]}</div>`});await dice(t.id,d.reaccion);E.hechas[i]=1;if(t.partes&&t.falla.some(k=>!E.hechas[k])){P[t.id].cara(t.cara);P.brasa.cara('normal');await jz('jueza',t.otraTrampa);return}cierra()};
  const cree=async()=>{ocupado=true;S.sabe=1;if(t.falla.length){S.err++;jurado(-1);P[t.id].cara('contento');await jz('jueza',t.creer);P[t.id]&&P[t.id].cara(t.cara||'normal');return}son('sello');jurado(1);P[t.id].cara('contento');await dice('tu',t.creer,{plan:'testigo',html:'<div class="se v t">Razona bien</div>'});await dice(t.id,t.reaccion);cierra()};
  const cierra=async()=>{sale();if(t.notas.length){nota(t.notas);son('nota',.4,1.5);plano('brasa');nombre('tu');$('cue').innerHTML='<p><b>Al cuaderno:</b></p>';t.notas.forEach(n=>{const d=document.createElement('p');d.className='fr';d.textContent=K.notas[n];$('cue').append(d)});await pulsa();vale(p)}P.brasa.cara('normal');ok()};
  pinta()}catch(e){mal(e)}});
 // ---------- Conclusión ----------
 const elige=(tit,l,plan='general')=>new Promise(ok=>{plano(plan);nombre('tu');$('cue').innerHTML='<p class="gr"><b></b></p>';$('cue').querySelector('b').textContent=tit;l.forEach(o=>{const b=document.createElement('button');b.type='button';b.className='fr mo';b.textContent=o.t;b.disabled=!!o.no;b.onclick=ac_(()=>ok(o));$('cue').append(b)});ocupado=false;auto=pint=performance.now();botones([]);$('cue').scrollTop=0;voz(tit);enfoca($('cue').querySelector('.fr:not(:disabled)'))});
 const anima=async()=>{if(S.j<1){await dice('jueza',K.repasa);jurado(3)}};
-const conclusion=async()=>{const p=partida;golpea();await dice('jueza','Hemos oído a todos. Defensa, mira tu cuaderno y dinos qué crees que ha pasado.');
- const h=baraja(K.hipotesis.map((x,k)=>({t:x[0],r:x[1],k})));for(;;){const o=await elige(K.pregunta,h,'jurado');vale(p);if(o.k===0)break;o.no=1;S.err++;jurado(-1);await dice('jueza',o.r);await anima()}son('sello');
- const a=S.notas.map(i=>({t:K.notas[i],i}));for(;;){const o=await elige(K.pregunta2,a,'jurado');vale(p);if(K.apoyo[o.i]===1)break;o.no=1;S.err++;jurado(-1);await dice('jueza',K.apoyo[o.i]);await anima()}jurado(1);
- for(const [q,t] of K.final){if(q==='clara'&&!P.clara){quitaT();await entra({id:'clara',cara:'contento'});P.brasa.cara('sorpresa');P.severo.cara('sorpresa');P.jueza.cara('sorpresa')}if(q==='fermin'&&!P.fermin){const f=pon('fermin',JU.persona('fermin'),3.6,0,.2,-.2);f.cara('apuro')}if(q==='jueza'&&P.clara){golpea();P.jueza.cara('contento')}if(q==='brasa'){P.brasa.cara('contento');son('fuego')}
-  await dice(q,t,{plan:q==='fermin'?'fermin':undefined})}
+const gesto=(q,a)=>{const p=P[q==='fiscal'?'severo':q];if(a.cara)p.cara(a.cara);if(p.lengua){if(a.lengua)p.lengua(a.lengua);p.saca(!!a.lengua)}};
+const conclusion=async()=>{const p=partida;golpea();await dice('jueza',K.concluye,{plan:K.mesa?'mesa':undefined});const pl=K.mesa?'mesa':'jurado';
+ const h=baraja(K.hipotesis.map((x,k)=>({t:x[0],r:x[1],k})));for(;;){const o=await elige(K.pregunta,h,pl);vale(p);if(o.k===0)break;o.no=1;S.err++;jurado(-1);await dice('jueza',o.r);await anima()}son('sello');
+ const a=S.notas.map(i=>({t:K.notas[i],i}));for(;;){const o=await elige(K.pregunta2,a,pl);vale(p);if(K.apoyo[o.i]===1)break;o.no=1;S.err++;jurado(-1);await dice('jueza',K.apoyo[o.i]);await anima()}jurado(1);
+ for(const [q,t,a={}] of K.final){if(a.entra){quitaT();await entra({id:q,cara:'contento'})}if(a.sube&&!P[q]){pon(q,JU.persona(q),3.6,0,.2,-.2);S.sube=q}
+  if(a.sorpresa)['brasa','severo','jueza'].forEach(x=>P[x].cara('sorpresa'));if(a.mazo)golpea();if(a.fuego)son('fuego');if(a.jurado)for(let i=0;i<6;i++){const m=P['j'+i];m.cara('contento');m.lengua(i%3?'azul':'rosa');m.saca(true)}gesto(q,a);await dice(q,t,{plan:a.sube?'fermin':a.jurado?'jurado':undefined});gesto(q,{})}
  fin()};PLA.fermin=[[3.4,2.2,5.2],[3.4,1.7,.2]];
-const fin=()=>{$('pan').hidden=true;$('arr').hidden=true;$('fin').hidden=false;mide();plano('brasa');P.brasa.cara('contento');for(let i=0;i<6;i++)P['j'+i].cara('contento');son('gana');son('aplauso',.7);const e=S.err===0?3:S.err<=3?2:1;$('fe').textContent='★'.repeat(e)+'☆'.repeat(3-e);$('fe').setAttribute('aria-label',e+' de 3 estrellas');
- $('ft').textContent=S.err===0?'Ni una protesta de más ni un engaño sin descubrir.':S.err===1?'Solo un tropiezo en todo el juicio.':`Has tropezado ${S.err} veces y aun así has llegado al fondo.`;$('fl').innerHTML='';[...S.sellos,['Quien acusa tiene que probarlo','/falacias/carga-de-la-prueba/']].forEach(([n,u])=>{const l=document.createElement('li'),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=n;l.append(a);$('fl').append(l)});$('fin').scrollTop=0;$('rep').focus({preventScroll:true})};
-const empieza=async()=>{const p=++partida;$('gri').hidden=true;avisoJ='';S={j:3,err:0,notas:[],sellos:[],sabe:0,n:0};quitaT();if(P.fermin){es.remove(P.fermin.g);P.fermin.g.traverse(o=>o.geometry&&o.geometry.dispose());delete P.fermin}ocupado=false;$('ini').hidden=$('fin').hidden=true;$('pan').hidden=$('arr').hidden=false;mide();P.brasa.cara('apuro');P.severo.cara('enfado');P.jueza.cara('normal');jurado(0);nota([]);musica();golpea();
- try{for(const [i,[q,t]] of K.intro.entries())await dice(q,t,{plan:i===0?'jueza':undefined});for(const t of K.testigos){S.n++;while(await testigo(t)==='repite')vale(p);vale(p)}await conclusion()}catch(e){if(e!=='otra')throw e}};
-$('emp').onclick=empieza;$('rep').onclick=empieza;
+const fin=()=>{$('pan').hidden=true;$('arr').hidden=true;$('fin').hidden=false;mide();plano('brasa');P.brasa.cara('contento');for(let i=0;i<6;i++){const m=P['j'+i];m.cara('contento')}son('gana');son('aplauso',.7);const e=S.err===0?3:S.err<=3?2:1;$('fe').textContent='★'.repeat(e)+'☆'.repeat(3-e);$('fe').setAttribute('aria-label',e+' de 3 estrellas');
+ $('ft').textContent=S.err===0?'Ni una protesta de más ni un engaño sin descubrir.':S.err===1?'Solo un tropiezo en todo el juicio.':`Has tropezado ${S.err} veces y aun así has llegado al fondo.`;$('fl').innerHTML='';[...S.sellos,K.finLista].forEach(([n,u])=>{const l=document.createElement('li'),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=n;l.append(a);$('fl').append(l)});$('fh').textContent=K.fin;const o=CASOS[(CASOS.indexOf(K)+1)%CASOS.length];$('sig').textContent=(CASOS.indexOf(K)?'Primer caso: ':'Segundo caso: ')+o.titulo;$('sig').onclick=()=>{K=o;empieza()};$('fin').scrollTop=0;$('sig').focus({preventScroll:true})};
+const limpia=()=>{if(cortar)cortar();quitaT();Object.values(P).forEach(p=>{p.habla(false);if(p.saca){p.saca(false);p.lengua('rosa')}})};
+const empieza=async()=>{const p=++partida,sube=S&&S.sube;$('gri').hidden=true;avisoJ='';if(sube&&P[sube]){es.remove(P[sube].g);delete P[sube]}S={j:3,err:0,notas:[],sellos:[],sabe:0,n:0};limpia();ocupado=false;sala.reloj(!!K.reloj);sala.mesa.visible=!!K.mesa;P.severo.lengua((K.testigos.find(t=>t.id==='severo')||{}).lengua);$('ini').hidden=$('fin').hidden=true;$('pan').hidden=$('arr').hidden=false;mide();P.brasa.cara('apuro');P.severo.cara('enfado');P.jueza.cara('normal');jurado(0);nota([]);musica();golpea();
+ try{for(const [q,t,a={}] of K.intro){gesto(q,a);await dice(q,t);gesto(q,{})}for(const t of K.testigos){S.n++;while(await testigo(t)==='repite')vale(p);vale(p)}await conclusion()}catch(e){if(e!=='otra')throw e}};
+CASOS.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className='b t '+(i?'':'am');b.innerHTML='<small></small><span></span>';b.firstChild.textContent=i?'Segundo caso':'Primer caso';b.lastChild.textContent=k.titulo;b.onclick=()=>{K=k;empieza()};$('casos').append(b)});$('rep').onclick=empieza;
+document.querySelectorAll('.otro').forEach(b=>b.onclick=()=>{partida++;limpia();callan();$('gri').hidden=$('menu').hidden=$('fin').hidden=$('pan').hidden=$('arr').hidden=true;$('ini').hidden=false;P.brasa.cara('apuro');plano('menu');sala.mesa.visible=false;$('casos').firstChild.focus({preventScroll:true})});
 const jugando=()=>!$('pan').hidden;let deja=false;
 const abreM=()=>{vuelve=document.activeElement;$('menu').hidden=false;$('ms').focus()},cierraM=()=>{$('menu').hidden=true;(vuelve&&vuelve.isConnected?vuelve:$('men')).focus({preventScroll:true})};
 $('men').onclick=abreM;$('ms').onclick=cierraM;$('mo').onclick=()=>{$('menu').hidden=true;empieza()};
 // Escape cierra lo que esté abierto; en mitad de una partida abre el menú, para no perderla sin querer. Tabulador: no se sale de la capa abierta.
-addEventListener('keydown',e=>{if(e.repeat&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();return}const c=!$('menu').hidden?$('menu'):!$('cuad').hidden?$('cuad'):null;
+addEventListener('keydown',e=>{if(e.repeat&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();return}const c=!$('menu').hidden?$('menu'):!$('cuad').hidden?$('cuad'):null,z=c||(jugando()&&window.parent!==window?document.body:null);
  if(e.key==='Escape'&&!deja){if(c){e.stopImmediatePropagation();c===$('menu')?cierraM():cierraC()}else if(jugando()){e.stopImmediatePropagation();abreM()}}
- else if(e.key==='Tab'&&c){const l=[...c.querySelectorAll('button:not([hidden])')],k=l.indexOf(document.activeElement);e.preventDefault();l[(k+(e.shiftKey?-1:1)+l.length)%l.length].focus()}},true);
+ else if(e.key==='Tab'&&z){const l=[...z.querySelectorAll('button:not([hidden]):not(:disabled)')].filter(b=>b.offsetParent!==null||b.getClientRects().length),k=l.indexOf(document.activeElement);e.preventDefault();l[(k+(e.shiftKey?-1:1)+l.length)%l.length].focus()}},true);
 // Dentro de la página, «Salir» avisa a la página como si se pulsara Escape.
 if(window.parent!==window)document.querySelectorAll('.fue').forEach(b=>{b.hidden=false;b.onclick=()=>{deja=true;dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));deja=false}});
 // ---------- Bucle ----------

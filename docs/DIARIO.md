@@ -2,6 +2,27 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-27 (domingo, 5.ª revisión) · «El juicio del dragón», segundo caso: «Las lenguas azules»
+
+**Hecho** (mejorar un juego que ya existe)
+- **Segundo caso, «Las lenguas azules»** (/juegos/el-juicio-del-dragon/, unos 10 minutos). Brasa invita a sopa y al día siguiente medio pueblo tiene la lengua azul. Siete testigos: cuatro hacen trampa, dos razonan bien y una afirma algo que no es verdad.
+  Trampas: generalización apresurada, apelación a la mayoría, petición de principio, hombre de paja y pendiente resbaladiza.
+- **Forma nueva de jugar: enseñar el cuaderno.** Si alguien dice algo que un hecho desmiente, se le enseña ese hecho. Y el final se resuelve **comparando**: qué tomó cada uno y de qué color tiene la lengua. La jueza lo comprueba después con una prueba.
+- Don Severo hace dos trampas distintas y hay que descubrir las dos. Fermín, que en el primer caso hacía trampa, aquí es un buen testigo.
+- Los personajes sacan la lengua, hay una peluquera nueva (Berta), una mesa con lo que había en la fiesta y el reloj ha vuelto a la torre.
+- Se elige caso al empezar y en el menú. Enlaces nuevos desde «Hombre de paja» y «Petición de principio».
+- **Lector escéptico y pedagógica** (un solo revisor): 7 de 7 a ciegas y la causa; cinco obligatorios, hechos. **Rigor**: etiquetas y lógica correctas; tres obligatorios, hechos (coincidían con los del otro). El mejor hallazgo: la jueza decía que Piñón
+  sabe de sopas «porque sale en la tele», justo la trampa del primer caso. **Lectura en voz alta** (otro revisor): sin obligatorios; cuatro sugerencias, hechas.
+- **QA**: el primer caso sigue igual; un obligatorio, hecho (en móviles muy estrechos los botones tapaban las frases). También arreglado: con el tabulador ya no se sale uno del juego sin querer. Estos retoques los he comprobado yo, no un segundo revisor.
+- PR #99 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad, con un lector de pantalla real y cómo suena.
+
+**KPIs antes → después**
+- Casos en «El juicio del dragón» 1 → 2 · juegos 7 y fichas 79 (sin cambios) · la página del juego, 4 → 4,5 pantallas; /juegos/ 7 y portada 8,8 de 10 (sin cambios) · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 10 visitas estimadas en 7 días.
+
+**Siguiente**: lo que diga Miguel al jugarlo. Si no hay cambios, preparar con él el primer paso para darse a conocer en enero (`docs/DIFUSION.md`).
+
 ## 2026-12-27 (domingo, 4.ª revisión) · «El juicio del dragón»: un juego donde pensar es el juego
 
 **Dos propuestas descartadas por Miguel hoy**: una clase preparada con la página de docentes rehecha (PR #97) y «A la caza del bulo», una persecución en 3D (PR #98): «demasiado dinámico; pone el foco en pulsar botones y no tanto en el pensamiento crítico y las falacias».

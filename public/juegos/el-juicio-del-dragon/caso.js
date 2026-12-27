@@ -1,10 +1,11 @@
-// Textos de «El juicio del dragón» (27-12-2026). Aquí se cambia todo lo que se lee; el motor está en juego.html y los personajes en escena.js.
+// Primer caso de «El juicio del dragón» (27-12-2026): aquí se cambia todo lo que se lee. El segundo está en caso2.js; el motor, en juego.html, y los personajes, en escena.js.
 // Cada testigo: `frases` (t: lo que dice; q: tu pregunta; r: lo que contesta; pista: aviso, sin castigo, si protestas en esa frase y aún no toca).
 // Una respuesta puede cambiar la declaración: `cambia` sustituye la frase, y desde ahí ya se puede protestar.
 // `falla`: en qué frases se puede protestar (vacío = razona bien y lo acertado es creerle). `motivos`: el primero es el bueno; salen barajados.
 // `notas`: hechos que pasan al cuaderno al terminar con el testigo.
-window.CASO={
- titulo:'El reloj desaparecido',
+// `intro` y `final`: [quién, qué dice, {qué pasa}] — cara, lengua ('azul' o 'rosa', la enseña), entra (se pone en el sitio del testigo), sube (aparece en la sala), sorpresa, mazo, fuego, jurado (se ve al jurado con la lengua fuera).
+(window.CASOS=window.CASOS||[]).push({
+ id:'reloj',titulo:'El reloj desaparecido',
  intro:[
   ['jueza','Silencio en la sala. Se juzga a Brasa, dragón, vecino del pueblo desde el lunes.'],
   ['fiscal','¡Señoría! Esta mañana ha desaparecido el reloj del ayuntamiento. ¡Y ha sido él! ¡Se lo ha comido!'],
@@ -86,11 +87,14 @@ window.CASO={
  hipotesis:[['Alguien lo desmontó con cuidado, subido a una escalera.'],['Brasa se lo comió de un bocado.','¿Y desatornilló antes los cuatro tornillos y los guardó en una caja? Además, ¿para qué quiere una escalera alguien con alas?'],['Lo quitó Lola, para dormir sin campanadas.','Tener un motivo no es una prueba. Ningún hecho del cuaderno la señala.'],['Lo tiró el viento.','El viento no quita los tornillos ni los guarda en una caja.']],
  pregunta2:'¿Qué hecho del cuaderno lo apoya mejor?',
  apoyo:{tornillos:1,escalera:1,ocho:'Eso dice cuándo faltaba, pero no cómo desapareció.',doce:'Eso ayuda a saber cuándo pasó, pero no cómo.',puente:'Eso ayuda a Brasa solo hasta la una. No dice cómo desapareció el reloj.'},
+ concluye:'Hemos oído a todos. Defensa, mira tu cuaderno y dinos qué crees que ha pasado.',
  final:[
   ['jueza','Marcas de escalera y tornillos bien guardados. Esto lo ha hecho alguien con herramientas.'],
-  ['clara','¡Buenas! ¿Qué hace aquí todo el pueblo?'],
+  ['clara','¡Buenas! ¿Qué hace aquí todo el pueblo?',{entra:1,sorpresa:1}],
   ['clara','Soy Clara, la relojera. El reloj atrasaba y me lo he llevado esta mañana, a las siete, para arreglarlo. ¡Dejé una nota!'],
-  ['fermin','¿Una nota? Ah… ¿La que he usado para envolver el queso?'],
-  ['jueza','Brasa queda libre. Y que conste: no le tocaba a él demostrar que era inocente. Quien acusa es quien tiene que probarlo.'],
-  ['brasa','¡Bien! ¡Invito a sopa! La caliento yo.']]
-};
+  ['fermin','¿Una nota? Ah… ¿La que he usado para envolver el queso?',{sube:1,cara:'apuro'}],
+  ['jueza','Brasa queda libre. Y que conste: no le tocaba a él demostrar que era inocente. Quien acusa es quien tiene que probarlo.',{mazo:1,cara:'contento'}],
+  ['brasa','¡Bien! ¡Invito a sopa! La caliento yo.',{cara:'contento',fuego:1}]],
+ fin:'Brasa, en libertad',
+ finLista:['Quien acusa tiene que probarlo','/falacias/carga-de-la-prueba/']
+});
