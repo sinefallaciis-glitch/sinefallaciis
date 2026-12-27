@@ -1,6 +1,6 @@
 ---
 titulo: El bote de caramelos
-resumen: Dos clases miran el mismo bote y calculan cifras muy distintas. ¿Por qué? Un misterio, tres retos y un experimento sobre el efecto anclaje.
+resumen: Dos clases miran el mismo bote y calculan cifras muy distintas. ¿Por qué? Un misterio, tres retos y un experimento.
 fecha: 2026-12-02
 publico: [mayores, educadores]
 formato: retos

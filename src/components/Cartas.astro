@@ -1,0 +1,14 @@
+---
+// Pone en cada carta de las barajas (/recursos/baraja-de-falacias/ y /recursos/baraja-de-sesgos/) el dibujo de su ficha
+// (src/data/dibujos.ts). Lo busca por el enlace del título de la carta, así que una carta nueva lo lleva sola.
+// Uso: <Cartas><Content /></Cartas>. El tamaño, en global.css (.carta-dibujo).
+import { dibujoDe } from '../data/dibujos';
+const html = (await Astro.slots.render('default')).replace(
+  /(<section class="carta"[^>]*>)(\s*<h3[^>]*><a href="\/(\w+)\/([\w-]+)\/")/g,
+  (todo: string, seccion: string, titulo: string, tipo: string, ficha: string) => {
+    const d = dibujoDe(tipo, ficha);
+    return d ? `${seccion}<svg class="carta-dibujo" viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="${d[0]}"/>${d[1]}</svg>${titulo}` : todo;
+  },
+);
+---
+<Fragment set:html={html} />

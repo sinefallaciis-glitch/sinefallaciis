@@ -1,6 +1,6 @@
 ---
 titulo: El rumor del patio
-resumen: Aitana oye cuatro veces que van a poner un tobogán en el patio. ¿Cuatro pruebas o una sola? Un misterio sobre la verdad ilusoria.
+resumen: Aitana oye cuatro veces que van a poner un tobogán en el patio. ¿Cuatro pruebas o una sola? Un misterio para detectives de rumores.
 fecha: 2026-12-19
 publico: [mayores, educadores]
 formato: retos

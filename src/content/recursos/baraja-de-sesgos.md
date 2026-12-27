@@ -1,6 +1,6 @@
 ---
 titulo: Baraja de sesgos
-resumen: Doce cartas para imprimir y recortar, con una trampa de nuestra propia cabeza en cada una. Tres juegos para clase o para casa.
+resumen: Doce cartas con dibujo para imprimir y recortar, con una trampa de nuestra propia cabeza en cada una. Tres juegos para clase o para casa.
 fecha: 2026-12-22
 publico: [mayores, jovenes, adultos, educadores]
 formato: imprimible
@@ -49,9 +49,9 @@ pegas en cartón, aguantará muchas partidas.
 </section>
 <section class="carta" aria-labelledby="carta-sesgo-del-superviviente">
 <h3 id="carta-sesgo-del-superviviente"><a href="/sesgos/sesgo-del-superviviente/">Sesgo del superviviente</a></h3>
-<p class="carta-ejemplo">«Las casas viejas del pueblo siguen en pie después de cien años. ¡Antes sí que se construía bien!»</p>
+<p class="carta-ejemplo">«La nevera de mi abuela es viejísima y sigue funcionando. ¡Antes sí que hacían bien las neveras!»</p>
 <p class="carta-pista"><strong>Pista:</strong> solo ves los casos que han llegado hasta hoy; los que fallaron ya no están para verlos.</p>
-<p class="carta-respuesta"><strong>Antídoto:</strong> «¿Y los que no llegaron hasta hoy?»</p>
+<p class="carta-respuesta"><strong>Antídoto:</strong> «¿Y las neveras de entonces que se estropearon? Esas ya no las veo.»</p>
 </section>
 <section class="carta" aria-labelledby="carta-sesgo-retrospectivo">
 <h3 id="carta-sesgo-retrospectivo"><a href="/sesgos/sesgo-retrospectivo/">Sesgo retrospectivo</a></h3>
@@ -98,7 +98,7 @@ pegas en cartón, aguantará muchas partidas.
 **Para** 4 o más, en dos equipos.
 
 1. Escribid en la pizarra (o en un papel a la vista) los nombres de las cartas en juego. Barajadlas y ponedlas boca abajo.
-2. Alguien de un equipo roba una carta, sin enseñar la carta, lee solo el ejemplo, metiéndose en el papel (lo que va entre paréntesis se lee como narrador).
+2. Alguien de un equipo roba una carta y, sin enseñarla, lee solo el ejemplo, metiéndose en el papel (lo que va entre paréntesis se lee como narrador).
 3. El otro equipo lo comenta en voz baja durante medio minuto. Luego, un portavoz dice qué sesgo es y por qué. El portavoz cambia en cada turno.
 4. Si acierta, su equipo se queda la carta. Si no da con el nombre pero explica bien la trampa, también se la queda. Si hay dudas, se lee la pista y lo deciden los dos equipos juntos (si no se ponen de acuerdo, decide el docente o un adulto).
 5. Si no acierta ni explica la trampa, la carta vuelve debajo del montón. Si cuando vuelve a salir tampoco la aciertan, se lee la pista en voz alta y se aparta.
@@ -110,7 +110,7 @@ pegas en cartón, aguantará muchas partidas.
 
 **Para** 3 o más. En clase, grupos de 4 o 5 con una baraja cada uno.
 
-1. En tu turno, roba una carta y léela en silencio.
+1. En tu turno, roba una carta y léela en silencio, sin enseñarla: el dibujo también da pistas.
 2. Tienes un minuto para contar, sin decir el nombre del sesgo, una vez en que **tú** caíste en él (o inventarte
    una, si no se te ocurre ninguna): en casa, en el cole, comprando, jugando.
 3. Solo sobre ti: nada de contar fallos de otras personas. Puedes pasar si no te apetece, y nadie comenta fuera del

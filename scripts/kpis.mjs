@@ -46,6 +46,15 @@ const listar = (dir, ext) =>
       })
     : [];
 
+// Rutas de las páginas de juegos y experimentos ya compiladas (p. ej. juegos/la-bruma), sin los listados
+const paginasDeJuego = (dir = 'juegos') => {
+  const abs = path.join(RAIZ, 'dist', dir);
+  if (!fs.existsSync(abs)) return [];
+  return fs.readdirSync(abs, { withFileTypes: true }).filter((e) => e.isDirectory()).flatMap((e) => {
+    const id = `${dir}/${e.name}`;
+    return [...(fs.existsSync(path.join(RAIZ, 'dist', id, 'index.html')) ? [id] : []), ...paginasDeJuego(id)];
+  });
+};
 function separarFrontmatter(texto) {
   const m = texto.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   return m ? { datos: parseYaml(m[1]) ?? {}, cuerpo: m[2] } : { datos: {}, cuerpo: texto };
@@ -321,6 +330,8 @@ const kpis = {
     paginasSinDescripcion: tecnico.sinDescripcion,
     paginasFueraDelMapa: tecnico.fueraDelMapa,
     // Fichas sin imagen propia para compartir (public/og/<sección>/<ficha>.png): se arregla con `npm run og`
+    // y juegos y experimentos (public/og/juegos/…), desde el 27-12-2026
+    juegosSinImagenOg: paginasDeJuego().filter((j) => !fs.existsSync(path.join(RAIZ, 'public/og', `${j}.png`))),
     fichasSinImagenOg: fichas.filter((f) => !fs.existsSync(path.join(RAIZ, 'public/og', `${f.id}.png`))).map((f) => f.id),
     // Fichas de todas las secciones (menos los cuentos animados, que usan su portada; recursos, desde el 27-12) sin viñeta en src/data/dibujos.ts (26 y 27-12-2026)
     fichasSinDibujo: fichas.filter((f) => /^(falacias|sesgos|historias|libros|cuentos|recursos)\//.test(f.id) && !f.datos.animado && !DIBUJOS.includes(`'${f.id}':`)).map((f) => f.id),
@@ -389,10 +400,10 @@ ${pantallas?.largas.length ? 'Demasiado largas en el móvil: ' + pantallas.larga
 | Enlaces internos rotos | ${t.enlacesRotos} ${ok(t.enlacesRotos === 0)} | 0 |
 | Imágenes sin texto alternativo | ${t.imagenesSinAlt} ${ok(t.imagenesSinAlt === 0)} | 0 |
 | Páginas sin meta descripción | ${t.paginasSinDescripcion.length} ${ok(t.paginasSinDescripcion.length === 0)} | 0 |
-| Fichas sin imagen para compartir | ${t.fichasSinImagenOg.length} ${ok(t.fichasSinImagenOg.length === 0)} | 0 |
+| Fichas y juegos sin imagen para compartir | ${t.fichasSinImagenOg.length + t.juegosSinImagenOg.length} ${ok(t.fichasSinImagenOg.length + t.juegosSinImagenOg.length === 0)} | 0 |
 | Fichas sin dibujo (los cuentos animados usan su portada) | ${t.fichasSinDibujo.length} ${ok(t.fichasSinDibujo.length === 0)} | 0 |
 | Páginas fuera del mapa del sitio (sitemap.xml) | ${t.paginasFueraDelMapa.length} ${ok(t.paginasFueraDelMapa.length === 0)} | 0 |
-${t.paginasFueraDelMapa.length ? '\nFuera del mapa del sitio: ' + t.paginasFueraDelMapa.join(', ') + '\n' : ''}${t.fichasSinImagenOg.length ? '\nSin imagen para compartir (ejecuta `npm run og`): ' + t.fichasSinImagenOg.join(', ') + '\n' : ''}${t.fichasSinDibujo.length ? '\nSin dibujo (añádelo en src/data/dibujos.ts): ' + t.fichasSinDibujo.join(', ') + '\n' : ''}${t.detalleEnlacesRotos.length ? '\nEnlaces rotos:\n' + t.detalleEnlacesRotos.map((e) => '- ' + e).join('\n') : ''}
+${t.paginasFueraDelMapa.length ? '\nFuera del mapa del sitio: ' + t.paginasFueraDelMapa.join(', ') + '\n' : ''}${t.juegosSinImagenOg.length ? '\nJuegos sin imagen para compartir (ejecuta `npm run og`): ' + t.juegosSinImagenOg.join(', ') + '\n' : ''}${t.fichasSinImagenOg.length ? '\nSin imagen para compartir (ejecuta `npm run og`): ' + t.fichasSinImagenOg.join(', ') + '\n' : ''}${t.fichasSinDibujo.length ? '\nSin dibujo (añádelo en src/data/dibujos.ts): ' + t.fichasSinDibujo.join(', ') + '\n' : ''}${t.detalleEnlacesRotos.length ? '\nEnlaces rotos:\n' + t.detalleEnlacesRotos.map((e) => '- ' + e).join('\n') : ''}
 ${t.paginas === 0 ? '\n⚠️ No hay carpeta dist/: ejecuta `npm run build` antes.' : ''}`);
 
 // ---------- audiencia (si la acción de GitHub ha descargado los datos) ----------
