@@ -8,6 +8,7 @@
 //                         cambia una frase, hay que volver a crearlas; mientras tanto, esa frase sale solo escrita
 //   halos                 {personaje:[altura del centro, radio]} del aro que invita a tocar, si no vale el de siempre
 //   mel, baj              melodía y bajo (frecuencias; 0 = silencio): con ellos se toca musica.mp3 (scripts/voces-cuentos/musica.py)
+//   sonidos               los que solo usa este cuento: {nombre:volumen} (archivos de sonidos/)
 //   portada()             coloca la escena del principio (y deja a cero lo que el cuento recuerde)
 //   pasos                 el guion. Cada paso: q (quién habla), t (texto o función), e() (qué cambia en la escena) y, si hace falta,
 //                         b (texto del botón), toca (personaje que hay que tocar), veces + vez(n) + bv (tocar varias veces),
@@ -35,7 +36,9 @@ document.body.innerHTML=`<div id="marco">
 <div id="papel"></div>`;
 /* ---------- Escena ---------- */
 let pos={};
-const pon=(a,x,y,s=1,c='')=>{const g=$('#a-'+a);const antes=pos[a];pos[a]={x,y,s:Math.abs(s)};g.style.transform=`translate(${x}px,${y}px) scale(${s},${Math.abs(s)})`;g.style.opacity=1;g.style.pointerEvents='';g.setAttribute('class','act '+c);
+const pon=(a,x,y,s=1,c='')=>{const g=$('#a-'+a);const antes=pos[a];pos[a]={x,y,s:Math.abs(s)};
+ // La primera vez que sale alguien, aparece en su sitio: si no, cruzaría volando la escena.
+ const nuevo=!g.style.transform;if(nuevo)g.style.transition='none';g.style.transform=`translate(${x}px,${y}px) scale(${s},${Math.abs(s)})`;g.style.opacity=1;g.style.pointerEvents='';g.setAttribute('class','act '+c);if(nuevo){void g.getBoundingClientRect();g.style.transition=''}
  if(antes&&Math.hypot(antes.x-x,antes.y-y)>25&&!cfg.vuelan?.includes(a)){g.classList.add('anda');setTimeout(()=>g.classList.remove('anda'),1000)}};
 const quita=a=>{delete pos[a];const g=$('#a-'+a);g.style.opacity=0;g.style.pointerEvents='none'};
 const clase=(a,c,si=true)=>[].concat(a).forEach(k=>$('#a-'+k).classList.toggle(c,si));
@@ -67,7 +70,8 @@ function musica(){try{abre();Object.keys(VOL).forEach(k=>carga(k,'../sonidos/'+k
 // Lo que se escribe pero no se dice en voz alta: las risas y los ruidos leídos suenan falsos.
 const RUIDOS=/: cri, cri|¡(?:ja, ja|f{3,}|puf|ñam)!\s*|(^|[^a-záéíóúñ])(?:hum|eh|mmm)…\s*/gi;
 const limpio=h=>h.replace(/<[^>]+>/g,'').replace('MO‑RAS','moras').replace(/[A-ZÁÉÍÓÚÑ]{2,}/g,m=>m.toLowerCase()).replace(RUIDOS,'$1').trim();
-function lee(t,q,fin){calla();const yo=++turno;const acaba=()=>{if(yo===turno){habla();clearTimeout(reloj);fin&&fin()}};
+let dicho=['',''];
+function lee(t,q,fin){calla();dicho=[t,q];const yo=++turno;const acaba=()=>{if(yo===turno){habla();clearTimeout(reloj);fin&&fin()}};
  document.dispatchEvent(new CustomEvent('frase',{detail:[q||'',t]}));
  habla(q);clearTimeout(reloj);const largo=900+t.length*62,a=voz&&archivo(q,t);
  if(!a){reloj=setTimeout(acaba,largo);return}
@@ -98,7 +102,7 @@ function avanza(){const p=cfg.pasos[i];if(!p||ocupado)return;
   let ya=0;const sigo=()=>{if(++ya===2&&cfg.pasos[i]===p)paso(i+1)};lee(t,p.q,sigo);setTimeout(sigo,p.espera||1500);return}
  son('toca');paso(i+1)}
 function elige(id,yo=true){const p=cfg.pasos[i];son('toca');const r=p.op?.(id,yo);if(!r)return paso(i+1);cambio=performance.now();
- halo();ops=r.ops;papel(`<p id="texto" aria-live="polite">${r.t}</p><div class="bots">${r.ops?botones(r.ops):'<button class="go" data-sig>Seguir</button>'}</div>`);foco();
+ halo();ops=r.ops;papel(`${r.q?`<p id="quien" style="background:${cfg.col[r.q]}">${cfg.nom[r.q]}</p>`:''}<p id="texto" aria-live="polite">${r.t}</p><div class="bots">${r.ops?botones(r.ops):'<button class="go" data-sig>Seguir</button>'}</div>`);foco();
  lee(limpio(r.t),r.q,seguira=()=>peli&&sigue(900,()=>r.ops?elige(r.ops[0][0],false):paso(i+1)))}
 function fin(){cambio=performance.now();i=cfg.pasos.length;peli=false;halo();const pr=cfg.fin();confeti();
  papel(`<h1>Fin</h1><ul>${pr.map(x=>`<li>${x}</li>`).join('')}</ul><div class="bots"><button class="go" data-otra>Otra vez</button></div>`);foco();lee('Fin. '+pr.join(' '))}
@@ -106,7 +110,7 @@ function portada(){i=-1;peli=false;turno++;clearTimeout(reloj);calla();habla();h
  papel(`<h1>${cfg.titulo}</h1><p class="peq">Un cuento para tocar. De 4 a 8 años.</p><div class="bots"><button class="go" data-ini="toca">Jugar el cuento</button><button class="go b" data-ini="peli">Verlo solo, como un corto</button></div>`)}
 const pulsa=(id,v)=>$(id).setAttribute('aria-pressed',v);
 let tocadaVoz=false;
-function monta(c){cfg=c;$('#esc').setAttribute('aria-label',c.descripcion);
+function monta(c){cfg=c;Object.assign(VOL,c.sonidos);$('#esc').setAttribute('aria-label',c.descripcion);
  $('#esc').innerHTML=c.defs+c.fondo+`<g id="hilos"></g><g id="cosas"></g>`+c.act.map(a=>`<g class="act" id="a-${a}" data-a="${a}" style="opacity:0;pointer-events:none">${c.dib[a]()}</g>`).join('')+`<g id="delante"></g><g id="glo" style="opacity:0;pointer-events:none"><g id="colas" fill="#fffdf6"></g><path id="nub" d="M86 196Q42 190 56 150Q30 112 78 94Q92 48 144 62Q176 28 218 54Q266 32 292 72Q346 76 338 120Q368 158 322 180Q300 210 262 196Q226 218 192 200Q138 220 86 196z" fill="#fffdf6" stroke="#f0d9a8" stroke-width="4"/><g id="idea"></g></g><g id="fx"></g>`;
  document.addEventListener('click',e=>{const b=e.target.closest('button,[data-a]');if(!b||(pronto()&&!b.closest('#barra')))return;
   if(b.dataset.ini){peli=b.dataset.ini==='peli';if(hayVoz&&!tocadaVoz)voz=true;pulsa('#bVoz',voz);musica();return paso(0)}
@@ -117,7 +121,7 @@ function monta(c){cfg=c;$('#esc').setAttribute('aria-label',c.descripcion);
   if(b.dataset.a&&i>=0&&ops?.some(o=>o[0]===b.dataset.a))return elige(b.dataset.a);
   if(b.dataset.a&&cfg.pasos[i]?.toca===b.dataset.a&&$('#papel [data-si]:not([disabled])'))return avanza();
   if(b.dataset.a&&i>=0){nota([392,440,494,587,659][Math.random()*5|0]);clase(b.dataset.a,'rie');setTimeout(()=>clase(b.dataset.a,'rie',false),700)}});
- $('#bVoz').onclick=()=>{voz=!voz;tocadaVoz=true;pulsa('#bVoz',voz);baja();if(!voz)calla();const t=$('#texto');if(i>=0&&cfg.pasos[i]&&t&&!(cfg.pasos[i].veces&&cuenta))lee(limpio(t.innerHTML),cfg.pasos[i].q,seguira)};
+ $('#bVoz').onclick=()=>{voz=!voz;tocadaVoz=true;pulsa('#bVoz',voz);baja();if(!voz)calla();const t=$('#texto');if(i>=0&&cfg.pasos[i]&&t&&!(cfg.pasos[i].veces&&cuenta))lee(...dicho,seguira)};
  hayVoz=!!cfg.voces;$('#bVoz').hidden=!hayVoz;
  $('#bSon').onclick=()=>{sonido=!sonido;pulsa('#bSon',sonido);baja();nota(523)};
  document.addEventListener('visibilitychange',baja);addEventListener('pagehide',()=>{calla();ac?.suspend()});addEventListener('pageshow',e=>{if(e.persisted)ac?.resume()});

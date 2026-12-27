@@ -22,7 +22,8 @@ const grupos = (
   await Promise.all(
     secciones.map(async (s) => ({
       seccion: s,
-      fichas: (await fichasDe(s.id)).filter((f) => (f.data.publico as string[]).includes(id)),
+      // En la página de peques, los cuentos animados ya salen arriba, con su portada: no se repiten en la lista.
+      fichas: (await fichasDe(s.id)).filter((f) => (f.data.publico as string[]).includes(id) && !(id === 'ninos' && (f.data as any).animado)),
     })),
   )
 ).filter((g) => g.fichas.length > 0);
@@ -34,7 +35,8 @@ const ideasCuentos = new Map(
 const VISIBLES = 6;
 const MAX_SIN_PLEGAR = 7;
 const PLEGAR_SI_HAY_MAS_DE = 20;
-const total = grupos.reduce((n, g) => n + g.fichas.length, 0);
+const animados = id === 'ninos' ? (await fichasDe('cuentos')).filter((f) => (f.data as any).animado).length : 0;
+const total = animados + grupos.reduce((n, g) => n + g.fichas.length, 0);
 const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== id);
 ---
 
@@ -91,7 +93,7 @@ const otros = (Object.keys(paginasPublico) as PublicoId[]).filter((p) => p !== i
     const resto = g.fichas.slice(visibles.length);
     return (
     <section class="grupo-publico">
-      <h2>{g.seccion.nombre}</h2>
+      <h2>{id === 'ninos' && g.seccion.id === 'cuentos' ? 'Cuentos para leer en voz alta' : g.seccion.nombre}</h2>
       <ul class="rejilla">
         {visibles.map((f) => (
           <li>
