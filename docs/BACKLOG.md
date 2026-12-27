@@ -70,6 +70,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   **Siguiente, si gustan: uno de los 11 que solo se leen** (p. ej. «La nutria Lupe» o «El koala Nico»). Desde el 27-12 los animados no se repiten en las listas: /cuentos/ en 6,6 de 10 pantallas y /para/peques/ en 7,1. Motor común en `public/cuentos-animados/motor.js` (al principio explica cómo se escribe un guion). Tarjetas
   de dos en dos en el móvil desde el 25-12 (`CuentoDestacado.astro`). Voces grabadas desde el 25-12 (`scripts/voces-cuentos/LEEME.md`), pendientes de que Miguel las escuche; si no convencen, grabarlas con personas. No escribir cuentos nuevos solo de texto.
 - **«Falacia del francotirador»**, experimento hecho el 27-12 (`src/components/Diana.astro`, 14,4 de 16 pantallas). Si gusta: valorarla en las rutas de 9-12 y de adolescentes de «Empieza aquí», y en la guía de 9-12 (con pegatinas redondas en una cartulina y dianas pintadas después).
+- **«Sesgo de confirmación»**, experimento hecho el 27-12 (`src/components/Maquina.astro`; 15,7 de 16 pantallas: no alargarla). Si gusta: más máquinas en `MAQUINAS` (el examen tiene que desmentir las ideas fáciles), una página propia en
+  /juegos/ con diez o más, de menor a mayor dificultad, y una versión para clase (el docente hace de máquina).
 - **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
 
 ## P2

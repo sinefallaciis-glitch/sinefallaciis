@@ -12,6 +12,12 @@ etiquetas: [memoria, información, redes, publicidad]
 orden: 1
 ---
 
+## Pruébalo: la regla secreta
+
+Una máquina se enciende con unas palabras y con otras no. ¿Cuál es su regla? Descúbrela probando, sin prisa.
+
+<div class="maquina" data-maquina>Para jugar hace falta tener JavaScript activado.</div>
+
 ## Qué es
 
 No es que mintamos: es que nuestra atención funciona como un filtro. Lo que encaja con nuestras ideas lo
@@ -31,21 +37,19 @@ Actúa de tres formas:
 > **En el cole.** Álex cree que la profe de Lengua le tiene manía. Si le corrige una falta, piensa:
 > «¿Ves? Siempre a mí».
 
-Pero la profe corrige a toda la clase. Y cuando felicita a Álex por una redacción, él piensa que «ha sido
-suerte». Es el sesgo **al interpretar**: lo malo cuenta como prueba y lo bueno no.
+Pero la profe corrige a toda la clase. Y cuando lo felicita por una redacción, él piensa que «ha sido suerte». Es el sesgo **al interpretar**: lo malo cuenta como prueba y lo bueno no.
 
-> **En casa.** Hugo está seguro de que su hermana le coge siempre el cargador. Recuerda las dos veces que
+> **En casa.** Hugo está seguro de que su hermana le coge siempre el cargador. Se acuerda de las dos veces que
 > lo tenía ella.
 
-No recuerda las cinco veces que estaba en su propia mochila. Es el sesgo **al recordar**, como quien
+No se acuerda de las cinco veces que el cargador estaba en su propia mochila. Es el sesgo **al recordar**, como quien
 jura que «los lunes siempre pasan cosas malas» y olvida los lunes normales.
 
-> **En redes.** Das «me gusta» a vídeos de un truco para estudiar «sin esfuerzo» y la aplicación te
-> enseña muchos más parecidos.
+> **En redes.** Dani quiere creer en un truco para sacar buenas notas sin estudiar. Busca «por qué funciona», nunca
+> «¿funciona de verdad?».
 
-Las aplicaciones suelen recomendar cosas parecidas a las que ya te han gustado. Al final parece que
-«todo el mundo» dice lo mismo, pero solo ves una parte. Es el sesgo **al buscar**, con ayuda de una
-máquina.
+Encuentra justo los vídeos que buscaba. Y la red social le recomienda más del mismo tipo, así que le parece que todo el mundo
+está de acuerdo. Es el sesgo **al buscar**.
 
 > **En las compras.** Marta ya ha decidido comprarse unas zapatillas. Antes de pagar, lee solo las
 > reseñas de cinco estrellas.
@@ -53,19 +57,16 @@ máquina.
 Se salta las de dos y tres estrellas, que podrían avisarle de algún problema. Y si lee una mala, piensa:
 «Esa persona no sabría usarlas». Es el sesgo al buscar (elige qué reseñas lee) y al interpretar (explica la mala sin tomarla en serio).
 
-## Un experimento famoso: la regla secreta
+## Un experimento famoso
 
-En 1960, el psicólogo Peter Wason propuso un juego. Decía: «La serie **2-4-6** cumple una regla que
-tengo en la cabeza. Descúbrela». Cada participante podía proponer otras series de tres números, y Wason
-le decía si cumplían la regla o no. Cuando estuviera seguro, debía decir cuál era.
+La máquina del principio se inspira en un juego que propuso el psicólogo Peter Wason en 1960. Decía: «La serie **2-4-6** cumple una
+regla. Descúbrela». Se podían proponer otras series de tres números, y él respondía si la cumplían o no.
 
-Mucha gente pensaba: «Números pares que suben de dos en dos». Probaba 8-10-12, 20-22-24… Todas cumplían.
-Así que anunciaba su regla con seguridad. Y se equivocaba.
+Mucha gente pensaba: «Números pares que suben de dos en dos». Probaba 8-10-12, 20-22-24… Todas cumplían, así que decía su regla,
+muy segura. Y se equivocaba. La regla era más sencilla: **tres números que vayan subiendo**, los que sean. También valía 5-17-90.
 
-La regla era más sencilla: **tres números cualesquiera que vayan subiendo**. 1-2-3 valía, y 5-17-90
-también. Muchos casi no probaron series que *rompieran* su idea, como 3-7-20, que era justo la prueba que
-podía enseñarles algo. La lección: no basta con buscar casos que encajen; hay que buscar también los que
-podrían demostrar que te equivocas.
+La prueba que podía sacarla del error era una serie que *rompiera* esa idea, como 3-7-20. La lección: no basta con buscar ejemplos
+que encajen; hay que buscar también los que podrían demostrar que te equivocas.
 
 ## Por qué ocurre
 
@@ -135,16 +136,14 @@ podrían demostrar que te equivocas.
 Ahora piensa en algo de lo que estés muy seguro. ¿Qué tendrías que ver para cambiar de opinión? ¿Lo has
 buscado alguna vez?
 
-¿Lo quieres probar jugando? En el videojuego [El caso del poto mustio](/juegos/el-poto-mustio/)
+¿Quieres seguir practicando? En el videojuego [El caso del poto mustio](/juegos/el-poto-mustio/)
 tú decides qué pistas buscar.
 
 **Relacionadas:** la historia de [Hans, el caballo que sabía contar](/historias/el-caballo-hans/) muestra
-cómo un investigador lo esquivó diseñando pruebas que podían salir mal. En cambio,
+cómo un investigador esquivó este sesgo diseñando pruebas que podían salir mal. En cambio,
 [el hombre de Piltdown](/historias/el-hombre-de-piltdown/) muestra lo que pasa cuando una pieza encaja tan
-bien con lo esperado que nadie la mira de cerca. Para el día a día, la ficha
+bien con lo esperado que nadie la mira de cerca. Para el día a día,
 [Tres preguntas antes de compartir](/recursos/tres-preguntas-antes-de-compartir/), y para profundizar,
-[Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/). Cuando lo que nos arrastra es
-una cifra que oímos primero, es el [efecto anclaje](/sesgos/efecto-anclaje/). Y cuando, sabiendo cómo acabó algo,
-«recordamos» que lo veíamos venir, es el [sesgo retrospectivo](/sesgos/sesgo-retrospectivo/). Si damos por buena una idea solo porque viene
-de «los nuestros», es el [sesgo de grupo](/sesgos/sesgo-de-grupo/). Para peques: el cuento
+[Pensar rápido, pensar despacio](/libros/pensar-rapido-pensar-despacio/). Otras trampas de la mente: el [efecto anclaje](/sesgos/efecto-anclaje/),
+el [sesgo retrospectivo](/sesgos/sesgo-retrospectivo/) y el [sesgo de grupo](/sesgos/sesgo-de-grupo/). Para peques: el cuento
 [«Las piedras del mapache Toni»](/cuentos/las-piedras-del-mapache-toni/).

@@ -1,0 +1,184 @@
+---
+// Experimento de la ficha «Sesgo de confirmación» (27-12-2026): una máquina se enciende con unas palabras y con otras no, y hay que
+// descubrir su regla secreta. Adapta la tarea 2-4-6 de Wason (1960) con palabras en vez de números, para que sirva aunque ya se conozca.
+// Lo importante: antes de cada prueba se dice qué se espera. Así se ve al final si solo se probó lo que daba la razón.
+// Da vida al <div data-maquina> escrito en la ficha. Para otra máquina, añadirla a MAQUINAS: el examen tiene que desmentir las ideas
+// más fáciles (la rima, las letras que tiene, el tema), sin palabras dudosas y con los síes y los noes en un orden distinto al de las otras.
+// Sin JavaScript queda el aviso escrito en la ficha.
+---
+<style is:global>
+  .maquina [hidden] { display: none !important; }
+  .maquina { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
+  @media (max-width: 379px) { .maquina { padding: 0.7rem; } }
+  .maquina p { margin: 0.6rem 0; }
+  .maquina [data-mensaje] { outline: none; }
+  .maquina svg { display: block; width: 100%; max-width: 22rem; height: auto; margin: 0 auto; }
+  .maquina .palabras { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; margin: 0.6rem 0; padding: 0; }
+  .maquina .palabras li { margin: 0; padding: 0.1rem 0.55rem; border-radius: 999px; border: 1px solid #8f8576; background: #fffdf9; color: #1f1b16; font-size: 0.95rem; overflow-wrap: anywhere; }
+  .maquina .palabras li.si { background: #ffe08a; border-color: #8a6a10; }
+  .maquina label { display: block; font-weight: 600; }
+  .maquina input { font: inherit; text-transform: uppercase; width: 100%; max-width: 22rem; min-height: 44px; padding: 0.4rem 0.7rem; margin-top: 0.3rem; border: 2px solid #8f8576; border-radius: 8px; background: #fffdf9; color: #1f1b16; }
+  .maquina .opciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 0; }
+  .maquina button { font: inherit; font-weight: 600; min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid #8f8576; border-radius: 8px; background: #fffdf9; color: #1f1b16; cursor: pointer; }
+  .maquina button:focus-visible, .maquina input:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .maquina .luz { animation: maquina-luz 0.35s; }
+    @keyframes maquina-luz { from { opacity: 0; } }
+  }
+  @media (max-height: 450px) { .maquina svg { max-width: 14rem; } }
+  @media print { .maquina { display: none; } }
+</style>
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-maquina]');
+  if (caja) {
+    type Maquina = { inicio: string[]; cumple: (p: string) => boolean; regla: string; examen: string[] };
+    // Las tildes no cuentan: la palabra llega aquí en mayúsculas y sin ellas (la Ñ se queda como Ñ).
+    const MAQUINAS: Maquina[] = [
+      { inicio: ['CASA', 'MASA', 'TASA'], cumple: (p) => p.includes('A'), regla: 'se enciende si la palabra tiene alguna A, esté donde esté', examen: ['BRASA', 'TREN', 'NUBE', 'ESTACIÓN', 'ARAÑA'] },
+      { inicio: ['SOL', 'MAR', 'LUZ'], cumple: (p) => p.length <= 4, regla: 'se enciende si la palabra tiene cuatro letras o menos', examen: ['LUNES', 'UVA', 'TRES', 'ESTRELLA', 'YO'] },
+      { inicio: ['LUNES', 'MARTES', 'JUEVES'], cumple: (p) => p.endsWith('S'), regla: 'se enciende si la palabra termina en S', examen: ['SÁBADO', 'AUTOBÚS', 'SARTÉN', 'MOSCA', 'GAFAS'] },
+    ];
+    type Prueba = { palabra: string; espera: boolean; sale: boolean };
+    const limpia = (t: string) => t.trim().toUpperCase().replace(/Ñ/g, '\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\u0001/g, 'Ñ');
+
+    caja.innerHTML = `
+      <svg viewBox="0 0 240 118" role="img"></svg>
+      <div data-mensaje role="status" tabindex="-1"></div>
+      <form data-prueba novalidate>
+        <label>Escribe una palabra para probarla
+          <input type="text" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+        </label>
+        <p style="margin-bottom:0">Di antes qué crees que pasará. Así sabrás si tu regla acierta o falla.</p>
+      </form>
+      <div class="opciones" data-botones role="group" aria-label="Qué hacer ahora"></div>
+      <ul class="palabras" data-lista aria-label="Palabras probadas"></ul>`;
+    const svg = caja.querySelector('svg')!;
+    const lista = caja.querySelector<HTMLElement>('[data-lista]')!;
+    const mensaje = caja.querySelector<HTMLElement>('[data-mensaje]')!;
+    const form = caja.querySelector<HTMLFormElement>('[data-prueba]')!;
+    const campo = form.querySelector('input')!;
+    const opciones = caja.querySelector<HTMLElement>('[data-botones]')!;
+    let n = 0, pruebas: Prueba[] = [], respuestas: boolean[] = [];
+    const m = () => MAQUINAS[n];
+    const cumple = (p: string) => m().cumple(limpia(p));
+
+    // luz: true encendida, false apagada, undefined todavía no se sabe.
+    const dibujar = (texto: string, luz?: boolean) => {
+      const si = luz === true;
+      const rayos = [-150, -120, -90, -60, -30].map((g) => `<path d="M0 -21V-28" transform="rotate(${g + 90})"/>`).join('');
+      svg.innerHTML = `
+        <rect x="20" y="46" width="200" height="60" rx="10" fill="#3f6f73"/><rect x="34" y="106" width="22" height="8" rx="2" fill="#2b4d50"/><rect x="184" y="106" width="22" height="8" rx="2" fill="#2b4d50"/>
+        <rect x="32" y="56" width="176" height="40" rx="6" fill="#fffdf9" stroke="#2b4d50" stroke-width="2"/>
+        <g fill="#c9b27a"><circle cx="26" cy="52" r="2"/><circle cx="214" cy="52" r="2"/><circle cx="26" cy="100" r="2"/><circle cx="214" cy="100" r="2"/></g>
+        <g transform="translate(120 30)"><rect x="-9" y="9" width="18" height="9" fill="#2b4d50"/>
+          <circle r="15" fill="${si ? '#ffd23f' : '#cfc8bb'}" stroke="#2b4d50" stroke-width="2.5" ${si ? 'class="luz"' : ''}/>
+          ${si ? `<g stroke="#d99a00" stroke-width="3" stroke-linecap="round" class="luz">${rayos}</g>` : ''}${luz === undefined ? '<text y="7" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="20" fill="#1f1b16">?</text>' : ''}</g>
+        <text x="120" y="83" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="${Math.min(21, 270 / texto.length).toFixed(1)}" fill="#1f1b16">${texto}</text>`;
+      svg.setAttribute('aria-label', `Una máquina con una bombilla. En la pantalla pone ${texto}. ${luz === undefined ? 'Aún no se sabe si la bombilla se enciende.' : `La bombilla está ${si ? 'encendida' : 'apagada'}.`}`);
+    };
+    const enseñarLista = () => {
+      lista.innerHTML = [...m().inicio.map((p) => ({ palabra: p, sale: true })), ...pruebas]
+        .map((p) => `<li class="${p.sale ? 'si' : ''}">${p.palabra}: ${p.sale ? 'sí' : 'no'}</li>`).join('');
+    };
+    const botones = (b: [string, () => void][]) => {
+      const desde = performance.now(); // un doble toque no debe contestar también lo siguiente
+      opciones.replaceChildren(...b.map(([texto, f]) => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.textContent = texto;
+        el.addEventListener('click', () => { if (performance.now() - desde > 400) f(); });
+        return el;
+      }));
+    };
+    const alMensaje = () => {
+      mensaje.focus({ preventScroll: true });
+      opciones.scrollIntoView({ block: 'nearest' });
+      if (svg.getBoundingClientRect().top < 0) svg.scrollIntoView({ block: 'start' });
+    };
+    const botonesDeProbar = () => botones([
+      ['Se encenderá', () => probar(true)],
+      ['No se encenderá', () => probar(false)],
+      ...(pruebas.length ? [['Ya sé la regla', () => examinar(true)] as [string, () => void]] : []),
+    ]);
+
+    const empezar = (cual: number, foco: boolean) => {
+      n = cual; pruebas = []; respuestas = [];
+      form.hidden = false; lista.hidden = false; campo.value = '';
+      dibujar(m().inicio[2], true);
+      enseñarLista();
+      mensaje.innerHTML = `<p><strong>Máquina ${n + 1} de ${MAQUINAS.length}.</strong> Se ha encendido con ${m().inicio[0]}, ${m().inicio[1]} y ${m().inicio[2]}. ¿Cuál será su regla? Piensa una y ponla a prueba con las palabras que quieras: valen hasta las inventadas.</p>`;
+      botonesDeProbar();
+      if (foco) alMensaje();
+    };
+    const avisa = (texto: string) => { mensaje.innerHTML = `<p>${texto}</p>`; campo.focus(); };
+    const probar = (espera: boolean) => {
+      const palabra = campo.value.trim().toUpperCase().normalize('NFC');
+      if (!palabra) return avisa('Primero escribe una palabra.');
+      if (!/^[A-ZÑ]+$/.test(limpia(palabra))) return avisa('Una sola palabra, y solo con letras.');
+      if ([...m().inicio, ...pruebas.map((p) => p.palabra)].some((p) => limpia(p) === limpia(palabra))) return avisa(`${palabra} ya está probada. Busca otra.`);
+      const sale = cumple(palabra);
+      pruebas.push({ palabra, espera, sale });
+      campo.value = '';
+      dibujar(palabra, sale);
+      enseñarLista();
+      mensaje.innerHTML = `<p><strong>${palabra}: ${sale ? 'se enciende' : 'no se enciende'}.</strong> ${espera === sale ? 'Justo lo que esperabas.' : '¡Sorpresa! Esperabas lo contrario. ¿Te sigue sirviendo tu regla?'}</p>`;
+      botonesDeProbar();
+      alMensaje();
+    };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!campo.value.trim()) return avisa('Primero escribe una palabra.');
+      mensaje.innerHTML = '<p>¿Qué crees que pasará? Elige abajo.</p>';
+      opciones.querySelector('button')?.focus();
+    });
+
+    const examinar = (primera = false) => {
+      if (primera) respuestas = [];
+      form.hidden = true;
+      const i = respuestas.length, p = m().examen[i];
+      dibujar(p);
+      mensaje.innerHTML = `${primera ? '<p>Vamos a comprobarlo con cinco palabras. Al final verás cuántas has acertado.</p>' : ''}<p><strong>Palabra ${i + 1} de ${m().examen.length}:</strong> según tu regla, ¿se enciende con ${p}?</p>`;
+      const di = (r: boolean) => { respuestas.push(r); if (respuestas.length < m().examen.length) examinar(); else final(); };
+      botones([['Sí', () => di(true)], ['No', () => di(false)], ...(i === 0 ? [['Seguir probando', seguir] as [string, () => void]] : [])]);
+      alMensaje();
+    };
+    const seguir = () => {
+      const u = pruebas[pruebas.length - 1];
+      form.hidden = false;
+      dibujar(u.palabra, u.sale);
+      mensaje.innerHTML = '<p>Sigue probando las palabras que quieras.</p>';
+      botonesDeProbar();
+      alMensaje();
+    };
+    const junta = (p: string[]) => p.length < 2 ? p.join('') : `${p.slice(0, -1).join(', ')} y ${p[p.length - 1]}`;
+    const final = () => {
+      const ex = m().examen, bien = ex.filter((p, i) => cumple(p) === respuestas[i]).length;
+      const todas = bien === ex.length, k = pruebas.length;
+      const noes = pruebas.filter((p) => !p.espera).length, sorpresas = pruebas.filter((p) => p.espera !== p.sale).map((p) => p.palabra);
+      dibujar(todas ? '¡5 DE 5!' : `${bien} DE ${ex.length}`, todas);
+      lista.hidden = true;
+      const examen = ex.map((p, i) => `<li class="${cumple(p) ? 'si' : ''}">${p}: ${cumple(p) ? 'sí' : 'no'}${cumple(p) === respuestas[i] ? '' : ' (fallaste)'}</li>`).join('');
+      const ultima = n + 1 === MAQUINAS.length;
+      const comoProbaste = k === 1
+        ? `Hiciste <strong>1 prueba</strong>: esperabas que ${noes ? 'no ' : ''}se encendiera, y ${sorpresas.length ? 'fue al revés' : 'acertaste'}.`
+        : `Hiciste <strong>${k} pruebas</strong>. ${noes === 0 ? 'En <strong>todas</strong> esperabas que se encendiera.' : noes === k ? 'En todas esperabas que no se encendiera.' : `En ${k - noes} esperabas que se encendiera; en ${noes}, que no.`}`;
+      const alReves = ultima
+        ? 'Cuando estés muy seguro de algo, busca también lo que podría llevarte la contraria.'
+        : 'En la próxima, prueba también alguna palabra que, según tu regla, <strong>no</strong> debería encenderla.';
+      const consejo = sorpresas.length
+        ? `${k > 1 ? `Te sorprendió con ${junta(sorpresas)}. ` : ''}Las sorpresas suelen ser las pruebas que más enseñan.${todas ? '' : ' Esta vez quedaban otras reglas posibles: tras una sorpresa, conviene probar varias palabras con la regla nueva.'}`
+        : noes === 0
+          ? `${k > 1 ? 'Y la máquina siempre te dio la razón. ' : ''}${todas ? '' : 'Pero eso no basta: varias reglas distintas pueden encajar con las mismas palabras. '}${alReves}`
+          : noes === k
+            ? 'Te faltó probar alguna palabra que, según tu regla, sí debería encenderla.'
+            : `Buscaste también palabras que no debían encenderla: así es más fácil descubrir si tu regla se queda corta.${todas ? '' : ' Esta vez quedaban otras reglas posibles.'}`;
+      mensaje.innerHTML = `<p><strong>${todas ? '¡Las cinco!' : `Has acertado ${bien} de ${ex.length}.`}</strong> La máquina ${m().regla}. ¿Era la regla que pensabas?</p>
+        <ul class="palabras" aria-label="Las palabras del final">${examen}</ul><p>${comoProbaste} ${consejo}</p>`;
+      botones(n + 1 < MAQUINAS.length
+        ? [['Probar otra máquina', () => empezar(n + 1, true)]]
+        : [['Volver a la primera máquina', () => empezar(0, true)]]);
+      alMensaje();
+    };
+    empezar(0, false);
+  }
+</script>
