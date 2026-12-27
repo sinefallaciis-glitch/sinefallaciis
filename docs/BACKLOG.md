@@ -73,7 +73,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - **«Sesgo de confirmación»**, experimento hecho el 27-12 (`src/components/Maquina.astro`; 15,7 de 16 pantallas: no alargarla). Si gusta: más máquinas en `MAQUINAS` (el examen tiene que desmentir las ideas fáciles), una página propia en
   /juegos/ con diez o más, de menor a mayor dificultad, y una versión para clase (el docente hace de máquina).
 - **«Generalización apresurada»**, experimento hecho el 27-12 (`src/components/Patio.astro`, 11,5 de 16 pantallas; el reparto del patio, en `crear`). Si gusta: versión para clase, sin pantalla (papelitos de dos colores en una caja), en la guía de 9-12.
-  Abrir la fuente de Fallacy Files, que no se pudo leer. Con seis experimentos, valorar una página que los reúna antes de hacer otro.
+  Abrir la fuente de Fallacy Files, que no se pudo leer.
+- **«Experimentos»** (/juegos/experimentos/, 27-12): los seis, reunidos y sin destripar la trampa. Uno nuevo: `src/data/experimentos.ts`, su componente en `[experimento].astro` y su dibujo en `PortadaJuego.astro`; reservar su hueco
+  con `:empty` para que el texto no salte. Si gusta: imagen propia para compartir cada uno (hoy sale la general) y enlazarlos en /para/9-12/ (está en 9,7 de 10: quitar algo antes).
 - **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
 
 ## P2

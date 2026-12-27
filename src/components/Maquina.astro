@@ -4,9 +4,13 @@
 // Lo importante: antes de cada prueba se dice qué se espera. Así se ve al final si solo se probó lo que daba la razón.
 // Da vida al <div data-maquina> escrito en la ficha. Para otra máquina, añadirla a MAQUINAS: el examen tiene que desmentir las ideas
 // más fáciles (la rima, las letras que tiene, el tema), sin palabras dudosas y con los síes y los noes en un orden distinto al de las otras.
-// Sin JavaScript queda el aviso escrito en la ficha.
+// Sin JavaScript queda el aviso (<noscript>) escrito en la ficha.
 ---
 <style is:global>
+  .maquina:empty { display: none; }
+  /* Con JavaScript, el hueco se reserva antes de que cargue el juego: así el texto de debajo no salta. */
+  @media (scripting: enabled) { .maquina:empty { display: block; min-height: 541px; } }
+  @media (scripting: enabled) and (min-width: 600px) { .maquina:empty { min-height: 503px; } }
   .maquina [hidden] { display: none !important; }
   .maquina { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
   @media (max-width: 379px) { .maquina { padding: 0.7rem; } }

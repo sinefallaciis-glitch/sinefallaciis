@@ -16,7 +16,8 @@ orden: 1
 
 Una máquina se enciende con unas palabras y con otras no. ¿Cuál es su regla? Descúbrela probando, sin prisa.
 
-<div class="maquina" data-maquina>Para jugar hace falta tener JavaScript activado.</div>
+<div class="maquina" data-maquina></div>
+<noscript><p>Para jugar hace falta tener JavaScript activado.</p></noscript>
 
 ## Qué es
 

@@ -5,6 +5,11 @@
 ---
 <style is:global>
   .detector:empty { display: none; }
+  /* Con JavaScript, el hueco se reserva antes de que cargue el juego: así el texto de debajo no salta. */
+  @media (scripting: enabled) { .detector:empty { display: block; min-height: 465px; } }
+  @media (scripting: enabled) and (min-width: 480px) { .detector:empty { min-height: 425px; } }
+  @media (scripting: enabled) and (min-width: 600px) { .detector:empty { min-height: 389px; } }
+  @media (scripting: enabled) and (min-width: 768px) { .detector:empty { min-height: 416px; } }
   .detector { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
   .detector p { margin: 0.6rem 0; }
   .detector ul { margin: 0.6rem 0; padding-left: 1.2rem; }

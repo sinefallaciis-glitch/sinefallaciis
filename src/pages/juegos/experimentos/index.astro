@@ -1,0 +1,59 @@
+---
+// «Experimentos» (/juegos/experimentos/, 27-12-2026): los experimentos de las fichas, reunidos y sin destripar qué trampa enseñan.
+// Datos y textos en src/data/experimentos.ts.
+import Base from '../../../layouts/Base.astro';
+import Comentario from '../../../components/Comentario.astro';
+import PortadaJuego from '../../../components/PortadaJuego.astro';
+import { experimentos, urlExperimento } from '../../../data/experimentos';
+
+const grupos = [
+  { titulo: 'Desde 9 años', lista: experimentos.filter((e) => e.desde9) },
+  { titulo: 'Para adolescentes y adultos', lista: experimentos.filter((e) => !e.desde9) },
+];
+---
+
+<Base
+  titulo="Experimentos"
+  material={{ tipo: 'experimento interactivo', publico: ['mayores', 'jovenes', 'adultos', 'educadores'] }}
+  descripcion="Seis experimentos cortos para tocar: juega primero y descubre después qué trampa escondía cada uno. Gratis, sin registro y desde 9 años."
+>
+  <p class="antetitulo"><a href="/juegos/">Juegos</a> · Para tocar</p>
+  <h1>Experimentos</h1>
+  <p class="intro">
+    Seis experimentos de pocos minutos. Aquí primero se prueba y después se explica: cada uno esconde una trampa en la
+    que es fácil caer. Al final descubrirás cuál es.
+  </p>
+
+  {grupos.map((g) => (
+    <section>
+      <h2>{g.titulo}</h2>
+      <ul class="lista">
+        {g.lista.map((e) => (
+          <li>
+            <a href={urlExperimento(e.id)}>
+              <PortadaJuego juego={e.id} mini />
+              <h3>{e.titulo}</h3>
+              <p>{e.pregunta}</p>
+              <p class="meta">{e.duracion}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <p class="caja intro"><strong>En clase:</strong> proyecta un experimento, pide que voten a mano alzada cuando haya que elegir y abre la explicación al terminar.</p>
+
+  <Comentario titulo="Experimentos" pagina="/juegos/experimentos/" />
+</Base>
+
+<style>
+  .intro { max-width: var(--ancho-texto); }
+  .lista { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+  .lista li { margin: 0; }
+  .lista li > a { display: block; height: 100%; padding: 0.7rem 0.7rem 1rem; background: var(--papel-2); border-radius: 12px; color: var(--tinta); text-decoration: none; transition: transform 0.15s; }
+  .lista li > a:hover { transform: translateY(-2px); }
+  .lista li > a:hover h3, .lista li > a:focus-visible h3 { text-decoration: underline; }
+  .lista h3 { margin: 0 0.3rem 0.2rem; font-size: 1.2rem; color: var(--acento-oscuro); }
+  .lista p { margin: 0 0.3rem 0.3rem; line-height: 1.5; }
+</style>
