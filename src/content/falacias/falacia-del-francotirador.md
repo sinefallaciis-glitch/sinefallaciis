@@ -12,11 +12,24 @@ tambienLlamada: [falacia del tirador de Texas, pintar la diana después de dispa
 orden: 12
 ---
 
+## Pruébalo: puntería a ciegas
+
+Vas a tirar bolas de pintura a una pared **con los ojos vendados**. Y aun así vas a presumir de puntería.
+
+<div class="diana" data-diana></div>
+
+<details>
+<summary>El truco del juego</summary>
+
+Las bolas caen siempre **al azar**. Si pintas una diana alrededor de cada mancha, todas dan en el centro: no puedes fallar.
+Si las dianas ya están pintadas cuando tiras, casi ninguna bola da en el centro. Y si alguna da, es por suerte.
+</details>
+
 ## Qué es
 
-Imagina a un vaquero que dispara al azar contra la pared de un granero. Los agujeros quedan repartidos
-por todas partes. Luego busca el sitio donde hay más agujeros juntos y pinta una diana alrededor. Al día
-siguiente presume: «¡Mirad, todos mis tiros dan en el centro!».
+Imagina ahora a un vaquero que hace una trampa parecida, pero con una sola diana. Dispara sin apuntar contra la pared de
+un granero. Luego busca el sitio donde hay más agujeros juntos y pinta la diana alrededor. Al día siguiente presume:
+«¡Mirad qué puntería!». De los agujeros que quedan fuera no dice nada.
 
 Ese chiste da nombre a la falacia. En inglés se llama *Texas sharpshooter*, «el francotirador de Texas».
 Nadie sabe bien quién lo contó primero. Hay historias parecidas, sin Texas, mucho más antiguas.
@@ -89,9 +102,9 @@ más de lo que daría el azar? ¿Hay una causa que lo explique?
 
 Y a veces el grupo **es real**. En 1854 hubo un brote de cólera en el barrio del Soho, en Londres. El
 médico John Snow ya sospechaba desde hacía años que esa enfermedad se transmitía por el agua. Apuntó
-dónde vivían los afectados y vio que muchos estaban cerca de una misma bomba de agua pública (una
-fuente de la calle), en Broad Street. También revisó los casos que no encajaban a primera vista. Pidió que quitaran la palanca de la
-bomba, y le hicieron caso. Después dibujó un mapa de los casos, que hoy es famoso. Snow no pintó la
+dónde vivían los que habían muerto y vio que muchos estaban cerca de una misma bomba de agua pública (una
+fuente de la calle), en Broad Street. También revisó las muertes que no encajaban a primera vista. Pidió que quitaran la palanca de la
+bomba, y le hicieron caso (aunque para entonces el brote ya estaba bajando). Después dibujó un mapa de las muertes, que hoy es famoso. Snow no pintó la
 diana después: tenía una idea antes y la comprobó.
 
 </div>

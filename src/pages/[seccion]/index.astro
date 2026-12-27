@@ -109,7 +109,7 @@ const paraTodas = fichas.length > 1 && !filtraAlgo
         {fichas.map((f) => (
           <li data-publicos={(f.data.publico as PublicoId[]).map((p) => paginasPublico[p].slug).join(' ')}>
             <a class="tarjeta" href={`/${seccion.id}/${f.id}/`}>
-              <div class="tarjeta-cabeza"><DibujoFicha seccion={seccion.id} ficha={f.id} /><h2>{f.data.titulo}</h2></div>
+              <div class="tarjeta-cabeza"><DibujoFicha seccion={seccion.id} ficha={f.id} animado={(f.data as any).animado} /><h2>{f.data.titulo}</h2></div>
               <p>{f.data.resumen}</p>
               {(ideas.get(f.id)?.length ?? 0) > 0 && <p class="tarjeta-para">Idea de fondo: {ideas.get(f.id)!.join(' · ')}</p>}
               {!paraTodas && <p class="tarjeta-para">Para: {orden.filter((p) => (f.data.publico as string[]).includes(p)).map((p) => corto[p]).join(' · ')}</p>}
