@@ -10,7 +10,7 @@ Registro de cada revisión. Lo más reciente, arriba.
   no se parecen al resto. El azar es de verdad. Sin JavaScript queda la explicación escrita.
 - **Lector escéptico, pedagógica y lectura en voz alta** (un solo revisor, sin haber visto la redacción): un obligatorio, hecho, y sus nueve sugerencias. La mejor: si quien juega preguntó solo en la cola, el juego ahora se lo dice. Releyó los textos corregidos: sin obligatorios.
 - **Rigor y QA** (otro revisor): probabilidades calculadas y correctas; 1.500 partidas sin errores. Un obligatorio, hecho: un toque doble se saltaba la pantalla siguiente. Se añade que algunos libros cuentan la *muestra sesgada* aparte. De Walton solo se vieron el índice y un
-  resumen; la página de Fallacy Files aparece en el buscador, pero no se pudo abrir. Los últimos arreglos del juego los he comprobado yo (25 partidas), no el segundo revisor.
+  resumen; la página de Fallacy Files aparece en el buscador, pero no se pudo abrir. Los últimos arreglos del juego los he comprobado yo (25 partidas), no el segundo revisor. El hueco del juego se reserva mientras carga, para que el texto no salte.
 - PR #102 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
 
 **Sin comprobar**: en un móvil de verdad y con un lector de pantalla real.

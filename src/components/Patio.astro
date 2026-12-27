@@ -11,6 +11,8 @@
   .patio { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
   @media (max-width: 379px) { .patio { padding: 0.7rem; } }
   .patio p { margin: 0.6rem 0; }
+  /* Con JavaScript, el hueco se reserva antes de que cargue el juego: así el texto de debajo no salta. */
+  @media (scripting: enabled) { .patio:empty { display: block; min-height: min(calc(82vw + 5.2rem), 31rem); } }
   .patio [data-mensaje] { outline: none; }
   .patio svg.escena { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 auto; border-radius: 8px; touch-action: manipulation; }
   .patio svg.escena.elegir { cursor: pointer; }
