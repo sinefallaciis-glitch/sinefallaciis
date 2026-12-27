@@ -2,6 +2,29 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-27 (domingo, 2.ª revisión) · «El misterio del bocadillo de la osa Olga», sexto cuento animado
+
+**Hecho** (nada nuevo: un cuento que solo era texto pasa a cuento animado)
+- **Cuento animado: «El misterio del bocadillo de la osa Olga»** (/cuentos/el-bocadillo-de-la-osa-olga/), sobre acusar a alguien por lo que es y no por lo que ha hecho. El niño dice de quién sospecha, desentierra a la topo Mía,
+  distingue qué es una pista, mira en la cesta de Leo, sigue veinte migas, encuentra una pluma y reparte manzanas. También se ve solo, en unos 4 minutos. 86 frases grabadas.
+- **Cambios en la historia, también en el cuento escrito y en la guía:**
+  - Antes bastaba con ver a la gaviota para darla por culpable. Ahora Mía le pregunta primero, y ella lo cuenta y se disculpa.
+  - El conejo vuelve a caer («¡las gaviotas siempre roban!») y Mía repite su pregunta: así no se cambia un prejuicio por otro.
+  - Leo dice cómo se ha sentido y los demás le piden perdón.
+  - Final con broma: Olga cree que le han robado el sombrero, y lo lleva puesto desde la primera escena.
+- **Lector escéptico y pedagógica** (un solo revisor, sin haber visto la redacción): cuatro obligatorios, hechos. Entre ellos, señalar a la gaviota por su barriga repetía el error que el cuento critica: ahora la delatan las migas
+  del pico. También se aplicaron sus seis sugerencias.
+- **QA** (otro revisor): dos obligatorios, hechos (el bocadillo del final quedaba tapado y el aro que invita a tocar el montículo caía fuera). Los arreglos posteriores los he comprobado yo, no un segundo revisor.
+- No hay datos nuevos que verificar. PR #94 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: cómo suenan las voces y la música (un programa ha comprobado que las frases se entienden) y el cuento en un móvil de verdad.
+
+**KPIs antes → después**
+- Cuentos que solo se leen 13 → 12 de 18 · animados 5 → 6 · /cuentos/ 9,6 → 9,5 y /para/peques/ 9,3 → 9,2 de 10 pantallas; la ficha, 8,6 → 11,4 de 16 · fichas 79 (sin cambios) · enlaces rotos 0 · demasiado largas 0 ✅ ·
+  Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 10 visitas estimadas en 7 días (una sola carga registrada).
+
+**Siguiente**: casos nuevos para el Reto del día, que da la vuelta el 31 de enero.
+
 ## 2026-12-27 (domingo) · Puntería a ciegas en «Falacia del francotirador», un dibujo para cada cuento y revisión de la semana
 
 **Hecho** (ninguna ficha nueva: mejorar las que hay)

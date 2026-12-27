@@ -56,18 +56,21 @@ imprimir la guía salen todos abiertos.
 <summary><h2>1. El misterio del bocadillo de la osa Olga</h2></summary>
 
 **La idea, para el adulto:** todos culpan al zorro Leo por ser zorro, sin una sola pista; la topo Mía busca
-pistas de verdad.
+pistas de verdad. Y cuando aparece quien se lo comió, el conejo repite el error con todas las gaviotas.
 
 **Antes de leer:** «Si se te pierde algo en clase, ¿cómo averiguas qué ha pasado?».
 
 **Durante:**
 - Cuando el jabalí culpa al zorro sin mirar nada: «¿Tienen alguna pista? ¿Quién crees que ha sido?».
-- Cuando siguen las migas hacia el árbol: «¿Adónde llevarán?».
+- Cuando siguen las migas: «¿Adónde llevarán?».
+- Cuando el conejo dice que las gaviotas siempre roban: «¿A qué os suena eso?».
 
 **Después:**
 1. ¿Quién se comió el bocadillo?
 2. ¿Por qué todos decían que había sido Leo?
 3. ¿Qué es una pista? ¿«Ser zorro» es una pista?
+4. El conejo dijo «los zorros siempre roban». Y luego, «las gaviotas siempre roban». ¿Qué tienen de parecido?
+5. ¿Dónde estaba el sombrero de Olga?
 
 **Actividad: detectives de la clase.** Esconded un peluche. Dejad un rastro de huellas de papel recortadas
 hacia el escondite y alguna «pista falsa» que no lleve a ningún sitio. Antes de buscar, cada uno dice dónde cree
