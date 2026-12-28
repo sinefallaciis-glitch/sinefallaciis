@@ -57,6 +57,21 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .zonas button[aria-pressed=true]{background:var(--fondo);color:#fff}
 .fila{display:flex;gap:8px;flex-wrap:wrap}.fila>*{flex:1 1 130px}
 .idea{font-size:15px;color:var(--soft)}
+/* cuánto te convence tu idea */
+.fia{border:0;margin:12px 0 0;padding:10px 0 0;border-top:2px dashed #e0d2b6}
+.fia legend{float:left;width:100%;font-weight:700;margin-bottom:8px}
+.fia div{clear:both;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.fia button{padding:4px;font-size:19px;background:#efe4cf;border:3px solid transparent}
+@media (hover:hover){.fia button:hover{background:var(--gold)}}
+.fia button{line-height:1.05}.fia button small{display:block;font-size:12px;font-weight:600}
+.fia button.antes{border-color:var(--acc)}
+.fia .ext{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:4px}
+.luces{display:inline-flex;gap:3px;vertical-align:-1px;margin-left:4px}
+.luces i{width:13px;height:13px;border-radius:50%;border:2px solid #8a5a00}.luces i.si{background:var(--gold)}
+.semana{display:flex;align-items:flex-end;gap:6px;list-style:none;margin:10px 0 0;padding:0}
+.semana li{flex:1 1 0;max-width:64px;text-align:center;font-size:13px;color:var(--soft)}
+.semana b{display:grid;place-items:center;color:var(--ink);background:var(--gold);border-radius:8px 8px 0 0;border-bottom:3px solid #8a5a00;font-size:16px}
+.notas .mov{display:block;margin-top:5px;padding-top:5px;border-top:1px solid #dccba6}
 /* cuaderno y final */
 .sello{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:2px 9px;margin-bottom:3px;color:#fff}
 .s-igual{background:#8a5a00}.s-no{background:#1d5fae}.s-abre{background:var(--verde)}
@@ -69,11 +84,13 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .caja a{color:#a83508;display:inline-block;padding:10px 0}
 .intro h1{font-size:clamp(24px,7.2vw,34px)}
 .portada #marco{width:min(100%,calc((100vh - 395px)*1.143));min-width:min(100%,220px)}
+.conpista #marco{width:min(100%,calc((100vh - 425px)*1.143));min-width:min(100%,170px)}
+@media (max-height:620px) and (max-width:639px){.conpista #marco{min-width:0;width:130px}}
 .intro .ops{position:sticky;bottom:0;background:var(--card);padding:6px 0 10px}
 @media (min-width:820px) and (min-height:480px),(min-width:640px) and (max-height:479px){
  #app{max-width:1120px;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding-bottom:16px}
  #barra{grid-column:1/-1}
- #marco,.portada #marco{width:min(100%,calc((100vh - 90px)*1.143))}
+ #marco,.portada #marco,.conpista #marco{width:min(100%,calc((100vh - 90px)*1.143))}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -128,13 +145,16 @@ function poto(x,y,e,m,am,maceta){
   :'<ellipse cx="0" cy="53" rx="34" ry="5" fill="#a9522f"/><path d="M-27 6H27L21 51H-21Z" fill="#d6723f"/><rect x="-31" y="-2" width="62" height="12" rx="3" fill="#c25f30"/>';
  return `<g transform="translate(${x} ${y}) scale(${e})">${tallos}${mac}<g>${hojas}</g></g>`;
 }
+const BOCA={risa:'<path d="M-7-32Q0-26 7-32" stroke="#2b2140" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ habla:'<path d="M-8-34H8Q7-23 0-23Q-7-23-8-34Z" fill="#7c2a2a"/><path d="M-6-34H6V-31H-6Z" fill="#fff"/>',
+ uy:'<ellipse cx="0" cy="-30" rx="4" ry="5" fill="#7c2a2a"/><g stroke="#2b2140" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M-14-53Q-9-57-4-54M4-54Q9-57 14-53"/></g>'};
 // Una persona de medio cuerpo.
-function gente(x,y,e,{piel,pelo,ropa,tipo,brazo}){
+function gente(x,y,e,{piel,pelo,ropa,tipo,brazo,boca}){
  const cab={corto:`<path d="M-25-46Q-27-76 0-76Q27-76 25-46Q18-62 0-61Q-18-62-25-46Z" fill="${pelo}"/>`,
   largo:`<path d="M-27-20Q-34-78 0-78Q34-78 27-20L19-22Q24-58 0-60Q-24-58-19-22Z" fill="${pelo}"/>`,
   rizos:`<g fill="${pelo}"><circle cx="-20" cy="-60" r="12"/><circle cx="-7" cy="-70" r="13"/><circle cx="9" cy="-70" r="13"/><circle cx="21" cy="-59" r="12"/></g>`,
   mayor:`<path d="M-25-44Q-28-74 0-74Q28-74 25-44Q20-60 0-60Q-20-60-25-44Z" fill="${pelo}"/><g fill="none" stroke="#333" stroke-width="2"><circle cx="-9" cy="-44" r="7"/><circle cx="9" cy="-44" r="7"/><path d="M-2-44H2"/></g><path d="M-14-30Q0-20 14-30Q12-14 0-13Q-12-14-14-30Z" fill="${pelo}"/>`}[tipo];
- return `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-36 42Q-38-8-12-12H12Q38-8 36 42Z" fill="${ropa}"/>${brazo||''}<rect x="-8" y="-24" width="16" height="16" fill="${piel}"/><ellipse cx="0" cy="-43" rx="24" ry="26" fill="${piel}"/><g fill="#2b2140"><circle cx="-9" cy="-44" r="3"/><circle cx="9" cy="-44" r="3"/></g><path d="M-7-32Q0-26 7-32" stroke="#2b2140" stroke-width="2.5" fill="none" stroke-linecap="round"/>${cab}</g>`;
+ return `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-36 42Q-38-8-12-12H12Q38-8 36 42Z" fill="${ropa}"/>${brazo||''}<rect x="-8" y="-24" width="16" height="16" fill="${piel}"/><ellipse cx="0" cy="-43" rx="24" ry="26" fill="${piel}"/><g fill="#2b2140"><circle cx="-9" cy="-44" r="3"/><circle cx="9" cy="-44" r="3"/></g>${BOCA[boca]||BOCA.risa}${cab}</g>`;
 }
 const QUIEN={
  omar:{piel:'#c98d5f',pelo:'#2b1a12',ropa:'#e0a526',tipo:'rizos'},
@@ -182,7 +202,7 @@ const LUPAS={
  paquita:()=>cuad(`<rect width="300" height="240" fill="#a9cfe6"/><rect y="200" width="300" height="40" fill="#fffaf0"/>${poto(150,148,1.35,0,0,'p')}`),
  cuadro:()=>cuad(`<rect width="300" height="200" fill="#fffaf0"/><rect width="300" height="46" fill="#4a7fb5"/>${txt(150,30,'¿Quién riega a Gustavo?','text-anchor="middle" font-weight="700" style="fill:#fff"')}${txt(28,86,'Octubre')}${txt(170,86,'Omar','font-weight="700"')}${txt(28,126,'Noviembre')}${txt(170,126,'Valeria','font-weight="700"')}${txt(28,166,'Diciembre')}${txt(170,166,'Nico','font-weight="700"')}<g stroke="#d9cba8" stroke-width="2"><path d="M20 100H280M20 140H280M20 180H280"/></g>`,200),
  libro:()=>cuad(`<rect width="300" height="220" fill="#b97a45"/><path d="M150 26Q90 6 18 22V200Q90 184 150 206Q210 184 282 200V22Q210 6 150 26Z" fill="#fffaf0"/><path d="M150 26V206" stroke="#c9b48c" stroke-width="3"/><g transform="translate(84 60) scale(2.1)"><path d="M0 0C-9-12-23-3-15 13C-9 24-3 28 0 35C3 28 9 24 15 13C23-3 9-12 0 0Z" fill="#3f9b52"/><path d="M0 1V28" stroke="#fff8" stroke-width="2"/></g><g stroke="#cbbf9f" stroke-width="5" stroke-linecap="round"><path d="M170 54H262M170 76H250M170 98H262M170 120H240M170 142H258"/></g>`,220),
- cara:(...q)=>cuad(`<rect width="300" height="220" fill="#f6e6c8"/>${q.map((k,i)=>gente(q.length>1?92+i*118:150,150,1.55,QUIEN[k])).join('')}`,220)
+ cara:(...q)=>cuad(`<rect width="300" height="220" fill="#f6e6c8"/>${q.map((c,i)=>{const [k,boca]=c.split(':');return gente(q.length>1?92+i*118:150,150,1.55,{...QUIEN[k],boca})}).join('')}`,220)
 };
 
 /* ---------- pistas ----------
@@ -190,15 +210,15 @@ const LUPAS={
  abre = hace pensar en otras causas. */
 const SELLOS={igual:['s-igual','Habría dicho lo mismo de todas formas'],no:['s-no','Podía llevarte la contraria'],abre:['s-abre','Te hizo mirar otra cosa']};
 const PISTAS={
- hojas:{n:'Mirarle bien las hojas',l:LUPAS.hojas,x:'Están caídas, y dos se han puesto amarillas. «Lo que yo decía —piensas—. Es el frío».',c:'Gustavo tiene las hojas caídas y dos amarillas.',t:'igual',p:'Unas hojas mustias pueden ser por frío, pero también por otras cosas: poca agua, demasiada agua, poca luz…'},
- cristal:{n:'Tocar el cristal otra vez',l:LUPAS.cristal,x:'¡Brrr! Sigue helado. «Lo que yo decía —piensas—. Es el frío».',c:'El cristal está helado.',t:'igual',p:'En diciembre el cristal está helado, tenga la culpa o no.'},
+ hojas:{n:'Mirarle bien las hojas',l:LUPAS.hojas,x:'Están caídas, y dos se han puesto amarillas.',si:' «Lo que yo decía —piensas—. Es el frío».',c:'Gustavo tiene las hojas caídas y dos amarillas.',t:'igual',p:'Unas hojas mustias pueden ser por frío, pero también por otras cosas: poca agua, demasiada agua, poca luz…'},
+ cristal:{n:'Tocar el cristal otra vez',l:LUPAS.cristal,x:'¡Brrr! Sigue helado.',si:' «Lo que yo decía —piensas—. Es el frío».',c:'El cristal está helado.',t:'igual',p:'En diciembre el cristal está helado, tenga la culpa o no.'},
  tierraG:{n:'Tocarle la tierra',s:'chof',l:LUPAS.tierraG,x:'Metes un dedo. ¡Chof! Está empapada, como una esponja. Sacas la maceta y, en el fondo del macetero azul (la maceta de adorno), hay un charco. El macetero no tiene agujeros: el agua no puede salir.',c:'La tierra de Gustavo está empapada y hay un charco en el fondo del macetero.',t:'abre',p:'Ya no era solo «¿es el frío?». Había otra pregunta: ¿y si es el agua?'},
  paquita:{n:'Mirar la planta que asoma detrás de la cortina',l:LUPAS.paquita,x:'¡Es Paquita, el poto de Ernesto, el profe! Es el mismo tipo de planta y está pegada al mismo cristal. Tocas el cristal: igual de helado. Y Paquita está… estupenda: hojas verdes, brillantes y bien tiesas.',c:'Paquita vive junto al mismo cristal helado y está estupenda.',t:'no',p:'Si el frío del cristal bastara para poner mustio a un poto, Paquita también estaría mustia. Y no lo estaba.'},
- tierraP:{n:'Tocarle la tierra a Paquita',l:LUPAS.tierraP,x:'Está un poco seca por arriba. Su maceta tiene agujeros y debajo hay un plato. Ni rastro de charco.',c:'La tierra de Paquita está un poco seca. Su maceta tiene agujeros.',t:'abre',p:'Sirve para comparar: ¿está igual la tierra de Gustavo?'},
- omar:{n:'Preguntarle a Omar qué opina',l:()=>LUPAS.cara('omar'),x:'—¡Claro que es el frío! —dice Omar—. Mi abuela dice que las plantas odian el frío. ¡Y tiene cuarenta plantas!',c:'Omar y su abuela dicen que es el frío.',t:'igual',p:'La abuela de Omar sabe mucho de plantas, pero no ha visto a Gustavo. Omar tampoco ha mirado qué más podía ser.'},
+ tierraP:{n:'Tocarle la tierra a Paquita',l:LUPAS.tierraP,x:'Está un poco seca por arriba. Su maceta tiene agujeros y debajo hay un plato. Ni rastro de charco.',c:'La tierra de Paquita está un poco seca. Su maceta tiene agujeros.',t:'abre',p:'Sirve para comparar: ¿está igual la tierra de Gustavo?',p2:'Sirve para comparar: la de Gustavo estaba empapada.'},
+ omar:{n:'Preguntarle a Omar qué opina',l:()=>LUPAS.cara('omar:habla'),x:'—¡Claro que es el frío! —dice Omar—. Mi abuela dice que las plantas odian el frío. ¡Y tiene cuarenta plantas!',c:'Omar y su abuela dicen que es el frío.',t:'igual',p:'La abuela de Omar sabe mucho de plantas, pero no ha visto a Gustavo. Omar tampoco ha mirado qué más podía ser.'},
  cuadro:{n:'Mirar el cuadro de encargados',l:LUPAS.cuadro,x:'En diciembre riega Nico. Pero… ¿no viste a Valeria con la regadera la semana pasada? Se lo preguntas.|—¡Uy! ¡Se me quedó la costumbre! —dice Valeria—. Lo riego los jueves.|—¡Y yo, los lunes! —dice Nico.',c:'A Gustavo lo riegan dos personas: Nico, los lunes, y Valeria, los jueves.',t:'abre',q:1,p:'Ya no era solo «¿es el frío?». Si lo riegan dos personas, a lo mejor le sobra agua.'},
- quien:{n:'Preguntar quién riega a Gustavo',l:()=>LUPAS.cara('valeria','nico'),x:'—Yo, los lunes. Este mes me toca —dice Nico.|—Y yo… los jueves —dice Valeria—. El mes pasado me tocaba a mí y se me quedó la costumbre.|Os miráis y os da la risa. ¡Gustavo bebe el doble!',c:'A Gustavo lo riegan dos personas: Nico, los lunes, y Valeria, los jueves.',t:'abre',q:1,p:'Ya no era solo «¿es el frío?». Si lo riegan dos personas, a lo mejor le sobra agua.'},
- libroF:{n:'Buscar «frío» en el libro de plantas',s:'papel',l:LUPAS.libro,x:'Página 34: «El frío puede hacer que las hojas se caigan y se pongan amarillas». ¡Bingo! Justo lo que buscabas.',c:'El libro dice que el frío puede poner mustias las hojas.',t:'igual',p:'El libro decía la verdad, pero habría dicho lo mismo aunque a Gustavo le pasara otra cosa.'},
+ quien:{n:'Preguntar quién riega a Gustavo',l:()=>LUPAS.cara('valeria:uy','nico:habla'),x:'—Yo, los lunes. Este mes me toca —dice Nico.|—Y yo… los jueves —dice Valeria—. El mes pasado me tocaba a mí y se me quedó la costumbre.|Os miráis y os da la risa. ¡Gustavo bebe el doble!',c:'A Gustavo lo riegan dos personas: Nico, los lunes, y Valeria, los jueves.',t:'abre',q:1,p:'Ya no era solo «¿es el frío?». Si lo riegan dos personas, a lo mejor le sobra agua.'},
+ libroF:{n:'Buscar «frío» en el libro de plantas',s:'papel',l:LUPAS.libro,x:'Página 34: «El frío puede hacer que las hojas se caigan y se pongan amarillas».',si:' ¡Bingo! Justo lo que buscabas.',c:'El libro dice que el frío puede poner mustias las hojas.',t:'igual',p:'El libro decía la verdad, pero habría dicho lo mismo aunque a Gustavo le pasara otra cosa.'},
  libroM:{n:'Buscar «hojas caídas» en el libro de plantas',s:'papel',l:LUPAS.libro,x:'Página 12: «Hojas caídas: puede ser frío, falta de agua, demasiada agua, poca luz… Empieza por tocar la tierra». Vaya, hay más sospechosos.',c:'El libro dice que las hojas caídas pueden tener muchas causas y aconseja tocar la tierra.',t:'abre',p:'Buscaste el problema, no tu respuesta. Por eso salieron más sospechosos.'}
 };
 const ZONAS={
@@ -222,10 +242,15 @@ const TOTAL=Object.keys(FINALES).length;
 
 /* ---------- partida ---------- */
 let e;
-const nueva=(max=5)=>{document.body.classList.remove('portada');e={dia:0,max,pistas:[],zona:'ventana',fase:'juego'}};
+const nueva=(max=5)=>{document.body.classList.remove('portada');e={dia:0,max,pistas:[],zona:'ventana',fase:'juego',fe:[4],mov:{}}};
 const tiene=k=>e.pistas.includes(k);
 const sabeQuien=()=>tiene('quien')||tiene('cuadro');
 const quedan=()=>e.max-e.dia;
+/* Cuánto te convence «es el frío», de 1 a 5. Se empieza en 4 («lo tienes clarísimo») y se decide de nuevo tras cada pista:
+   e.fe guarda la semana entera y e.mov, el antes y el después de cada pista. No hay nota: al final se comenta. */
+const fe=()=>e.fe[e.fe.length-1];
+const luces=n=>`<span class="luces" role="img" aria-label="${n} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'si':''}"></i>`).join('')}</span>`;
+const pregunta=()=>{const m=e.fe.length>1?'antes':'inicio';return `<fieldset class="fia"><legend>¿Cuánto te convence ahora lo del frío?</legend><div>${[1,2,3,4,5].map(n=>`<button data-f="${n}" class="${n===fe()?'antes':''}" aria-label="${n} de 5${n===1?', nada':n===5?', del todo':''}${n===fe()?m==='antes'?' (como antes)':' (como al empezar)':''}">${n}${n===fe()?`<small>${m}</small>`:''}</button>`).join('')}</div><p class="ext" aria-hidden="true"><span>Nada</span><span>Del todo</span></p></fieldset>`};
 
 function dias(){
  // En el reto de tres recreos se empieza el miércoles: los recreos que quedan son siempre los últimos de la semana.
@@ -238,7 +263,7 @@ const hoy=()=>DIAS[e.dia+5-e.max];
 const raya=h=>h.replace(/—(?=[\p{L}¡¿])/gu,'—\u2060').replace(/(\S)—(?=[.,:])/g,'$1\u2060—');
 let pausa=0; // un doble toque no se salta lo que acaba de aparecer
 function panel(html,foco=true){pausa=performance.now()+500;$('panel').innerHTML=raya(html);if(foco){$('panel').focus({preventScroll:true});const y=$('marco').getBoundingClientRect().top;if(y<0)scrollTo({top:0,behavior:CALMA?'auto':'smooth'})}}
-function lupa(s){const l=$('lupa');if(!s){l.hidden=true;l.innerHTML='';return}l.innerHTML=s;l.hidden=false}
+function lupa(s){const l=$('lupa');document.body.classList.toggle('conpista',!!s);if(!s){l.hidden=true;l.innerHTML='';return}l.innerHTML=s;l.hidden=false}
 const escena=s=>{$('esc').innerHTML=s};
 const recreos=n=>n===1?'1 recreo':n+' recreos';
 
@@ -258,7 +283,7 @@ function zona(foco=true){
  $('puntos').innerHTML=pts.join('');
  panel(`<div class="zonas" role="group" aria-label="Dónde mirar">${Object.entries(ZONAS).map(([k,v])=>`<button data-z="${k}" aria-pressed="${k===e.zona}">${v.n}</button>`).join('')}</div>
  <p><b>Es ${hoy()}.</b> ${quedan()===1?'Te queda <b>1 recreo</b>':`Te quedan <b>${recreos(quedan())}</b>`}. Toca algo del dibujo para investigarlo.</p>
- <p class="idea">Tu idea del lunes: «Es el frío».</p>
+ <p class="idea">Tu idea del lunes: «Es el frío». <span style="white-space:nowrap">Te convence: ${luces(fe())}</span></p>
  <div class="ops"><button class="sec" data-a="curar">Ya sé cómo curar a Gustavo</button></div>`,foco);
 }
 function opciones(ks,n){
@@ -268,13 +293,25 @@ function opciones(ks,n){
  panel(`<h2>${n}</h2><p>¿En qué gastas el recreo?</p><div class="ops">${libres.map(k=>`<button class="sec" data-i="${k}">${PISTAS[k].n}<span class="coste">Cuesta 1 recreo</span></button>`).join('')}<button data-a="zona" style="background:none;text-decoration:underline">Mejor miro otra cosa</button></div>`);
 }
 function investigar(k){
- const p=PISTAS[k];e.pistas.push(k);e.dia++;e.fase='pista';$('puntos').innerHTML='';lupa(p.l());(S[p.s]||S.pista)();
- $('bcua').textContent=`Cuaderno (${e.pistas.length})`;
- panel(`${p.x.split('|').map(t=>`<p>${t}</p>`).join('')}<div class="ops"><button class="go" data-a="dia">${quedan()>0?'Seguir investigando':'Se acabó la semana: a decidir'}</button></div><p class="idea">Apuntado en tu cuaderno.</p>`);
+ const p=PISTAS[k];e.pistas.push(k);e.dia++;e.fase='pista';$('puntos').innerHTML='';(S[p.s]||S.pista)();
+ $('bcua').textContent=`Cuaderno (${e.pistas.length})`;e.pend=k;muestra();
+}
+// La pista a la vista, hasta que se contesta cuánto le convence a uno su idea (el cuaderno se puede abrir entre medias).
+function muestra(){
+ const k=e.pend;if(k==='valeria')return muestraValeria();
+ const p=PISTAS[k];lupa(p.l());
+ panel(`${(p.x+(p.si&&fe()>=4?p.si:'')).split('|').map(t=>`<p>${t}</p>`).join('')}${pregunta()}`);
+}
+function fio(n){
+ const k=e.pend==='valeria'?'quien':e.pend;if(!k)return;
+ e.mov[k]=[fe(),n];e.fe.push(n);const gratis=e.pend==='valeria';e.pend=null;gratis?S.toque():S.dia();zona();
 }
 function valeria(){
- e.pistas.push('quien');S.pista();$('puntos').innerHTML='';lupa(LUPAS.cara('valeria','nico'));$('bcua').textContent=`Cuaderno (${e.pistas.length})`;
- panel(`<p>—¿Qué haces, Valeria?</p><p>—Regar a Gustavo, como todos los jueves.</p><p>—¡Pero si este mes me toca a mí! —dice Nico—. ¡Yo lo riego los lunes!</p><p>Os miráis y os da la risa. ¡Gustavo bebe el doble!</p><p class="idea">Lo has visto con tus propios ojos: no te cuesta ningún recreo.</p><div class="ops"><button class="go" data-a="zona">Seguir investigando</button></div>`);
+ e.pistas.push('quien');S.pista();$('puntos').innerHTML='';$('bcua').textContent=`Cuaderno (${e.pistas.length})`;e.pend='valeria';muestra();
+}
+function muestraValeria(){
+ lupa(LUPAS.cara('valeria:uy','nico:habla'));
+ panel(`<p>—Estoy regando a Gustavo, como todos los jueves —dice Valeria.</p><p>—¡Pero si este mes me toca a mí! —dice Nico—. ¡Yo lo riego los lunes!</p><p>Os miráis y os da la risa. ¡Gustavo bebe el doble!</p><p class="idea">Verlo no te ha costado ningún recreo.</p>${pregunta()}`);
 }
 function cuaderno(){
  lupa();
@@ -292,7 +329,7 @@ function curar(){
  }else if(sabeQuien())o.push(['unonico','Que lo riegue solo Nico','para que no beba el doble']);
  // El orden cambia en cada partida para que la buena no esté siempre en el mismo sitio.
  for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
- panel(`<h2>¿Cómo curas a Gustavo?</h2><div class="ops">${o.map(([k,t,s])=>`<button class="sec" data-c="${k}">${t}<span class="coste">${s[0].toUpperCase()+s.slice(1)}</span></button>`).join('')}${quedan()>0?`<button data-a="zona" style="background:none;text-decoration:underline">Aún no: seguir investigando</button>`:''}</div>`);
+ panel(`<h2>¿Cómo curas a Gustavo?</h2>${quedan()<=0?'<p>Se acabó la semana: toca decidir.</p>':''}<div class="ops">${o.map(([k,t,s])=>`<button class="sec" data-c="${k}">${t}<span class="coste">${s[0].toUpperCase()+s.slice(1)}</span></button>`).join('')}${quedan()>0?`<button data-a="zona" style="background:none;text-decoration:underline">Aún no: seguir investigando</button>`:''}</div>`);
 }
 let anim=0;
 function final(k){
@@ -323,9 +360,29 @@ function lupasDe(){
   [no,'Buscaste una pista que podía llevarte la contraria.','mirar una pista que pueda llevarle la contraria a tu idea.'],
   [e.final==='bueno','Cambiaste solo lo del agua, así que ahora sabes que el frío no era el problema principal.','saber con seguridad qué le pasaba.']];
 }
+// Lo que te convencía tu idea, comparado con la cura elegida.
+function balance(k){
+ if(e.fe.length<2)return 'Decidiste sin mirar ninguna pista.';
+ const n=fe(),t=`Cuánto te convencía lo del frío: 4 de 5 al empezar y ${n} de 5 al decidir.`;
+ if((k==='cartulina'||k==='bufanda')&&n<=2)return t+(tiene('tierraG')||sabeQuien()?' Y aun así elegiste protegerlo del frío. ¿Por qué?':' Te faltaba una pista para saber qué le pasaba de verdad.');
+ if(k==='bueno'&&n>=4)return t+' Y aun así probaste otra cosa. ¡Eso es poner a prueba una idea!';
+ return t;
+}
+function comenta(p){
+ const m=e.mov[p];if(!m)return '';const [a,d]=m,t=PISTAS[p].t;
+ let x=a===d?`Te quedaste en ${d}.`:`${d>a?'Subiste':'Bajaste'} de ${a} a ${d}.`;
+ if(t==='igual'&&d>a)x+=' ¿La pista lo merecía?';
+ if(t==='igual'&&d===a)x+=' Tiene sentido: con esta pista no podías saber si era el frío u otra cosa.';
+ if(t==='no'&&d<a)x+=' Cambiar de idea por una buena razón es de buen detective.';
+ if(t==='no'&&d>=a&&d>2)x+=' ¿Cómo explicas que Paquita esté estupenda junto al mismo cristal?';
+ const agua=['tierraG','quien','cuadro'];
+ if(agua.includes(p)&&d<a)x+=(e.pistas.find(k=>agua.includes(k))===p?' Apareció otra sospechosa: el agua.':' El agua parecía cada vez más sospechosa.')+' Buena razón para dudar.';
+ return `<span class="mov">${x}</span>`;
+}
+const semana=()=>e.fe.length<2?'':`<p style="margin-top:12px"><b>Cuánto te convencía lo del frío</b></p><ol class="semana">${e.fe.map((n,i)=>`<li><b style="height:${10+n*14}px">${n}</b>${i?'Pista '+i:'Inicio'}</li>`).join('')}</ol>`;
 function resumen(k){
  const f=FINALES[k],l=lupasDe(),n=l.filter(x=>x[0]).length;
- panel(`<p class="idea">Finales descubiertos: ${vistos.length} de ${TOTAL}</p><h2>${f.t}</h2><p>${f.x[1]}</p>
+ panel(`<p class="idea">Finales descubiertos: ${vistos.length} de ${TOTAL}</p><h2>${f.t}</h2><p>${f.x[1]}</p><p class="idea">${balance(k)}</p>
  <ul class="lupas" aria-label="${n} de 3 lupas">${l.map(([ok,si,no])=>`<li>${LUPA(ok)}<span>${ok?'':'<b>Te falta:</b> '}${ok?si:no}</span></li>`).join('')}</ul>
  <div class="ops">${n===3?(e.max>3?'<button class="go" data-a="reto">Reto: resuélvelo en 3 recreos</button>':''):'<button class="go" data-a="otra">Probar otra vez</button>'}<button class="sec" data-a="dentro">Ver qué decía de verdad cada pista</button>${n===3?'<button class="sec" data-a="otra">Volver al lunes y buscar otros finales</button>':''}</div>
  ${n===3&&e.max===3?'<p class="caja"><b>¡Caso resuelto en 3 recreos!</b> Eso es investigar con puntería.</p>':''}
@@ -334,18 +391,18 @@ function resumen(k){
 const quedaPorVer=()=>vistos.length>=TOTAL?'¡Has descubierto los siete finales!':`Te ${TOTAL-vistos.length===1?'queda 1 final':'quedan '+(TOTAL-vistos.length)+' finales'} por descubrir.`;
 function dentro(){
  const ig=e.pistas.filter(p=>PISTAS[p].t==='igual').length;
- panel(`<h2>Tu cuaderno, por dentro</h2>${e.pistas.length?`<ul class="notas">${e.pistas.map(k=>{const p=PISTAS[k],s=SELLOS[p.t];return `<li><span class="sello ${s[0]}">${s[1]}</span><br><b>${p.c}</b> ${p.p}</li>`}).join('')}</ul>`:'<p>Decidiste sin mirar ninguna pista. ¿Qué mirarías ahora?</p>'}
- <div class="caja"><p>${ig>1?`${ig} de tus pistas te daban la razón, pero no demostraban que fuera el frío. `:''}Cuando creemos algo, sin darnos cuenta buscamos pistas que nos den la razón y nos fijamos menos en las demás. Se llama <b>sesgo de confirmación</b> y nos pasa a todos. El truco: preguntarte <b>«¿qué tendría que ver para darme cuenta de que me equivoco?»</b> y mirar justo ahí.</p><p style="margin-top:8px"><a href="/sesgos/sesgo-de-confirmacion/" target="_blank" rel="noopener">Leer la ficha</a> (se abre aparte).</p></div>
+ panel(`<h2>Tu cuaderno, por dentro</h2>${semana()}${e.pistas.length?`<ul class="notas">${e.pistas.map((k,i)=>{const p=PISTAS[k],s=SELLOS[p.t];return `<li><b>Pista ${i+1}.</b> <span class="sello ${s[0]}">${s[1]}</span><br><b>${p.c}</b> ${p.p2&&tiene('tierraG')?p.p2:p.p}${comenta(k)}</li>`}).join('')}</ul>`:'<p>Decidiste sin mirar ninguna pista. ¿Qué mirarías ahora?</p>'}
+ <div class="caja"><p>${ig>1?`${ig} de tus pistas apuntaban al frío, pero ninguna lo demostraba. `:''}Cuando creemos algo, sin darnos cuenta buscamos pistas que nos den la razón y nos fijamos menos en las demás. Se llama <b>sesgo de confirmación</b> y nos pasa a todos. El truco: preguntarte <b>«¿qué tendría que ver para darme cuenta de que me equivoco?»</b> y mirar justo ahí.</p><p style="margin-top:8px"><a href="/sesgos/sesgo-de-confirmacion/" target="_blank" rel="noopener">Leer la ficha</a> (se abre aparte).</p></div>
  <div class="ops" style="margin-top:12px"><button class="go" data-a="otra">Jugar otra vez</button></div>`);
 }
 
 /* ---------- controles ---------- */
-const HAZ={empezar(){nueva();S.dia();zona()},zona(){S.toque();zona()},dia(){S.dia();zona()},curar(){S.toque();curar()},volver(){e.fase==='curar'||quedan()<=0?curar():zona()},valeria,
+const HAZ={empezar(){nueva();S.dia();zona()},zona(){S.toque();zona()},curar(){S.toque();curar()},volver(){if(e.pend)return muestra();e.fase==='curar'||quedan()<=0?curar():zona()},valeria,
  pasa(){e.pasa()},otra(){cancelAnimationFrame(anim);nueva();S.dia();zona()},reto(){cancelAnimationFrame(anim);nueva(3);S.dia();zona()},dentro(){S.toque();dentro()}};
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('button');if(!b||performance.now()<pausa)return;const d=b.dataset;
  if(d.a)HAZ[d.a]();else if(d.z){e.zona=d.z;S.toque();zona(false);$('panel').querySelector(`[data-z=${d.z}]`).focus({preventScroll:true})}
- else if(d.p)opciones(d.p.split(','),d.n);else if(d.i)investigar(d.i);else if(d.c)final(d.c);
+ else if(d.p)opciones(d.p.split(','),d.n);else if(d.i)investigar(d.i);else if(d.f)fio(+d.f);else if(d.c)final(d.c);
 });
 $('bcua').onclick=()=>{S.papel();cuaderno()};
 intro();

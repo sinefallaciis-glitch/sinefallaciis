@@ -2,6 +2,25 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-28 (lunes, 3.ª revisión) · «El poto mustio»: ahora se juega a cambiar de idea
+
+**Hecho** (nada nuevo que leer: jugar entero un juego que ya hay y pulir lo que fallaba)
+- **«El caso del poto mustio»** (/juegos/el-poto-mustio/; `public/juegos/el-poto-mustio/juego.html`) va de cambiar de idea, pero «Tu idea: es el frío» seguía igual toda la partida, se viera lo que se viera. Ahora, tras cada pista, se decide del 1 al 5
+  cuánto convence todavía lo del frío (un toque, que sustituye al botón «Seguir investigando»). Al final, en «Ver qué decía de verdad cada pista», sale la gráfica de la semana y un comentario por pista: con cuál se cambió de idea y si lo merecía. No hay nota ni número correcto.
+- El juego ya no pone en boca del jugador «Lo que yo decía: es el frío» si ha dicho que ya no se lo cree. Omar, Valeria y Nico hablan y ponen caras. En el móvil, el dibujo se encoge para que la pregunta se vea sin bajar.
+- «Para pensar» y la caja de docentes cuentan cómo usar el número en clase por parejas.
+- **Lector escéptico, pedagógica y QA** (un solo revisor, jugando antes de ver el código; tres lecturas): diez obligatorios, hechos. El mejor: el juego pedía cuentas («¿por qué lo protegiste del frío?») a quien no había encontrado otra salida.
+  Los dos últimos, copiados tal cual, los he comprobado yo. Sin datos nuevos: no ha hecho falta revisión de rigor.
+- 600 partidas al azar en cuatro tamaños de pantalla, sin errores.
+- PR #107 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad y con un lector de pantalla real. En pantallas muy pequeñas (320 × 568), en la pista más larga hay que bajar un poco para ver los números.
+
+**KPIs antes → después**
+- Fichas 79, páginas 139 y experimentos 8 (sin cambios) · la página del juego, 3,3 pantallas · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 10 visitas estimadas en 7 días, casi sin datos reales.
+
+**Siguiente**: un segundo caso con la misma forma de jugar, en el que la primera idea sí sea la buena (para no enseñar que la primera idea siempre falla); o pasar a animado uno de los cuentos que solo se leen.
+
 ## 2026-12-28 (lunes, 2.ª revisión) · «Efecto Barnum» empieza jugando: el búho adivino
 
 **Hecho** (ninguna ficha nueva: una idea que solo era texto, y algo fácil de enseñar en enero)
