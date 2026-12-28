@@ -311,7 +311,7 @@ const kpis = {
     ideasRepetidas,
     // Cuentos que solo se pueden leer (sin versión animada) y fichas de ideas con un experimento para tocar dentro (27-12-2026; solo datos)
     cuentosSoloTexto: fichas.filter((f) => f.seccion === 'cuentos' && !f.datos.animado).length,
-    fichasConExperimento: fichas.filter((f) => /^(falacias|sesgos)\//.test(f.id) && /^<div class="\w+" data-(detector|podcast|remedio|diana|maquina|patio|cables)>/m.test(leer(path.join(RAIZ, 'src/content', `${f.id}.md`)))).map((f) => f.id),
+    fichasConExperimento: fichas.filter((f) => /^(falacias|sesgos)\//.test(f.id) && /^<div class="\w+" data-(detector|podcast|remedio|diana|maquina|patio|cables|buho)>/m.test(leer(path.join(RAIZ, 'src/content', `${f.id}.md`)))).map((f) => f.id),
     pctFalaciasConPractica: pct(falaciasTodas.length - falaciasSinPractica.length, falaciasTodas.length),
     falaciasSinPractica,
     pctSesgosConPractica: pct(sesgosTodos.length - sesgosSinPractica.length, sesgosTodos.length),

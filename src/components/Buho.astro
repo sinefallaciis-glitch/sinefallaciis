@@ -1,0 +1,261 @@
+---
+// Experimento de la ficha «Efecto Barnum» (28-12-2026): el búho adivino, una máquina de feria que dice cómo eres. Da vida al <div data-buho>.
+// Le da el MISMO retrato (`RETRATO`) a todo el mundo, y es a propósito: hay que descubrirlo cambiando las respuestas. Si se toca, que siga siendo único:
+// así dos personas que comparan el suyo ven que es igual. Las respuestas no se guardan ni se envían.
+// Segunda parte: elegir tres frases que distingan a seis personas (`GENTE`). `si` = quién dice que sí; las que valen para todas no llevan `si`.
+// Con las tres frases buenas salen seis retratos distintos: si se cambia una, comprobar que sigue siendo así.
+// Sin JavaScript queda la explicación escrita («El truco del juego»).
+---
+<style is:global>
+  .buho:empty { display: none; }
+  .buho { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
+  @media (max-width: 379px) { .buho { padding: 0.7rem; } }
+  .buho p { margin: 0.6rem 0; }
+  /* Con JavaScript, el hueco se reserva antes de que cargue el juego: así el texto de debajo no salta. */
+  @media (scripting: enabled) { .buho:empty { display: block; min-height: min(calc(60vw + 9.4rem), 30.25rem); } }
+  @media (scripting: enabled) and (max-height: 450px) { .buho:empty { min-height: 21.4rem; } }
+  .buho [data-mensaje] { outline: none; }
+  .buho [data-aviso] { font-weight: 700; }
+  .buho [data-aviso]:empty { display: none; }
+  .buho svg.escena { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 auto; border-radius: 8px; }
+  .buho .opciones { display: grid; gap: 0.5rem; margin: 0.6rem 0 0; }
+  .buho .opciones.dibujos { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 21.2em) { .buho .opciones.dibujos { grid-template-columns: 1fr; } .buho:empty { min-height: calc(60vw + 18.75rem); } }
+  .buho button { font: inherit; font-weight: 600; min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid #857b6c; border-radius: 8px; background: #fffdf9; color: #1f1b16; cursor: pointer; text-align: left; }
+  .buho .dibujos button { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.5rem; line-height: 1.2; }
+  .buho .dibujos svg { width: 2.6rem; height: 2.6rem; flex: none; }
+  .buho button.clave { background: #1f1b16; color: #fffdf9; }
+  .buho button.frase { display: flex; gap: 0.6rem; font-weight: 400; }
+  .buho button.frase::before { content: ''; flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.1rem; border: 2px solid #5b4a9a; border-radius: 5px; background: #fff; }
+  .buho button.frase[aria-pressed='true'] { background: #e9e3fb; border-color: #5b4a9a; }
+  .buho button.frase[aria-pressed='true']::before { background: #5b4a9a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.500l3.200 3.200L13 4.500' fill='none' stroke='%23fff' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100%; }
+  .buho button[aria-disabled='true'] { opacity: 0.55; cursor: default; }
+  .buho button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .buho .papel { margin: 0.7rem 0; padding: 0.7rem 0.9rem 0.7rem 2rem; background: #fffdf9; border: 1px dashed #8f8576; border-radius: 4px; }
+  .buho .papel li { margin: 0.25rem 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .buho .luces circle { animation: buho-luz 1.2s steps(2, jump-none) infinite alternate; }
+    .buho .luces circle:nth-child(even) { animation-direction: alternate-reverse; }
+    .buho .parpado { animation: buho-parpado 4.5s infinite; }
+    .buho .sale { animation: buho-sale 0.9s ease-out backwards; }
+    @keyframes buho-luz { from { opacity: 1; } to { opacity: 0.35; } }
+    @keyframes buho-parpado { 0%, 94%, 100% { transform: scaleY(0); } 97% { transform: scaleY(1); } }
+    @keyframes buho-sale { from { transform: translateY(-34px); } }
+  }
+  .buho .parpado { transform: scaleY(0); transform-box: fill-box; transform-origin: top; }
+  /* Móvil tumbado: la feria, más pequeña, para que quepa también la respuesta. */
+  @media (max-height: 450px) { .buho svg.escena { max-width: 15rem; } }
+  @media print { .buho { display: none; } }
+</style>
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-buho]');
+  if (caja) {
+    // Cada respuesta: cómo sale en el botón, cómo se cuenta después («Ahora eliges…») y su dibujo (40 × 40).
+    type Respuesta = [string, string, string];
+    const puerta = (color: string, x = 11, y = 4, ancho = 18, alto = 34) => `<rect x="${x}" y="${y}" width="${ancho}" height="${alto}" rx="1.500" fill="${color}"/><circle cx="${x + ancho - 4}" cy="${y + alto / 2 + 1}" r="1.700" fill="#ffd166"/>`;
+    const calcetin = (relleno: string, x = 0) => `<g transform="translate(${x} 0)"><path d="M13 4H25V22L34 28Q38 33 32 36H22Q13 35 13 26Z" fill="${relleno}"/></g>`;
+    const PREGUNTAS: { q: string; r: Respuesta[] }[] = [
+      { q: '¿Qué puerta abres?', r: [
+        ['La roja', 'la puerta roja', puerta('#c62f24')],
+        ['La azul', 'la puerta azul', puerta('#2f6fb0')],
+        ['La pequeña', 'la puerta pequeña', puerta('#3c8547', 14, 20, 12, 18)],
+        ['La entreabierta', 'la puerta entreabierta', '<rect x="10" y="4" width="20" height="34" fill="#1f1b16"/><path d="M10 4L22 8V36L10 38Z" fill="#e0912f"/><circle cx="19" cy="22" r="1.500" fill="#fff"/>'],
+      ] },
+      { q: '¿Qué calcetines te pones?', r: [
+        ['Los de rayas', 'los calcetines de rayas', `${calcetin('#fff')}<path d="M13 8H25M13 14H25M13 20H25" stroke="#c62f24" stroke-width="3"/><path d="M13 4H25V22L34 28Q38 33 32 36H22Q13 35 13 26Z" fill="none" stroke="#1f1b16" stroke-width="1.500"/>`],
+        ['Los de lunares', 'los calcetines de lunares', `${calcetin('#2f6fb0')}<g fill="#fff"><circle cx="17" cy="10" r="2"/><circle cx="22" cy="16" r="2"/><circle cx="17" cy="22" r="2"/><circle cx="24" cy="28" r="2"/><circle cx="31" cy="31" r="2"/></g>`],
+        ['Los negros', 'los calcetines negros', calcetin('#1f1b16')],
+        ['Uno de cada', 'un calcetín de cada', `<g transform="translate(-7 6) scale(.8)">${calcetin('#e0912f')}</g><g transform="translate(9 6) scale(.8)">${calcetin('#7b5fc4')}</g>`],
+      ] },
+      { q: '¿Qué botón pulsas?', r: [
+        ['El grande', 'el botón grande', '<circle cx="20" cy="22" r="16" fill="#7f1d16"/><circle cx="20" cy="19" r="16" fill="#d8392c"/>'],
+        ['El pequeño', 'el botón pequeño', '<circle cx="20" cy="21.500" r="6" fill="#1f5c33"/><circle cx="20" cy="20" r="6" fill="#43a55a"/>'],
+        ['El que dice NO', 'el botón que dice NO', '<circle cx="20" cy="20" r="16" fill="#ffd23f" stroke="#1f1b16" stroke-width="2"/><text x="20" y="25" text-anchor="middle" font-size="14" font-weight="800" fill="#1f1b16">NO</text>'],
+        ['Ninguno', 'no pulsar ningún botón', '<circle cx="20" cy="20" r="14" fill="none" stroke="#8f8576" stroke-width="2.500" stroke-dasharray="4 4"/>'],
+      ] },
+      { q: '¿Qué camino coges?', r: [
+        ['El recto', 'el camino recto', '<rect width="40" height="40" rx="5" fill="#8cc474"/><path d="M15 40L18 4H22L25 40Z" fill="#f3e0b5"/>'],
+        ['El de curvas', 'el camino de curvas', '<rect width="40" height="40" rx="5" fill="#8cc474"/><path d="M12 40Q36 30 20 22T24 4" fill="none" stroke="#f3e0b5" stroke-width="6"/>'],
+        ['El de la cuesta', 'el camino de la cuesta', '<rect width="40" height="40" rx="5" fill="#bfe3f5"/><path d="M0 38L30 8Q34 5 40 8V40H0Z" fill="#8cc474"/><path d="M4 37L31 10" stroke="#f3e0b5" stroke-width="5"/>'],
+        ['El del bosque', 'el camino del bosque', '<rect width="40" height="40" rx="5" fill="#bfe3f5"/><path d="M0 30H40V40H0Z" fill="#8cc474"/><path d="M11 6L20 30H2ZM29 6L38 30H20Z" fill="#2f6b3c"/><path d="M17 40L19 30H22L25 40Z" fill="#f3e0b5"/>'],
+      ] },
+    ];
+    const RETRATO = [
+      'Con tu gente te sueltas, pero cuando no conoces a nadie prefieres observar un poco antes.',
+      'Le das más vueltas a las cosas de lo que los demás imaginan.',
+      'Cuando algo te importa de verdad, sacas fuerzas de donde no las hay.',
+      'Te gusta tener planes, pero te agobia que te los impongan.',
+      'Ves mejor los líos de los demás que los tuyos.',
+      'Hay algo que te gustaría hacer y que casi nadie sabe.',
+    ];
+    const GENTE = ['Nora', 'Iván', 'Pilar', 'Samir', 'Lucía', 'Óscar'];
+    const FRASES: { t: string; si?: string[] }[] = [
+      { t: 'Más de una vez te ha dado pena tirar algo que ya no usabas.' },
+      { t: 'Casi siempre llegas tarde.', si: ['Nora', 'Samir', 'Óscar'] },
+      { t: 'Alguna vez has puesto buena cara a un regalo que no te gustaba.' },
+      { t: 'Te apuntas a una fiesta aunque no conozcas a nadie.', si: ['Nora', 'Pilar', 'Lucía'] },
+      { t: 'Prefieres trasnochar a madrugar.', si: ['Iván', 'Samir', 'Lucía'] },
+      { t: 'A veces te apetece estar a solas y otras veces, con gente.' },
+    ];
+    const dice = (persona: string, f: number) => !FRASES[f].si || FRASES[f].si!.includes(persona);
+    const lista = (l: string[]) => l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l[l.length - 1]}` : l[0];
+
+    caja.innerHTML = `
+      <svg class="escena" viewBox="0 0 320 190" role="img"></svg>
+      <div data-mensaje tabindex="-1"></div>
+      <p data-aviso role="status"></p>
+      <div class="opciones" data-botones role="group" aria-label="Qué hacer ahora"></div>`;
+    const svg = caja.querySelector<SVGSVGElement>('svg.escena')!;
+    const mensaje = caja.querySelector<HTMLElement>('[data-mensaje]')!;
+    const opciones = caja.querySelector<HTMLElement>('[data-botones]')!;
+
+    const cara = (id: 'fuera' | 'orgullo' | 'pillado') => {
+      const pillado = id === 'pillado';
+      const ojo = (x: number) => `<circle cx="${x}" cy="66" r="14" fill="#fffaf0" stroke="#5a3a1c" stroke-width="2.500"/><circle cx="${x + (pillado ? 5 : 0)}" cy="${pillado ? 71 : 66}" r="6.500" fill="#1f1b16"/><circle cx="${x + (pillado ? 7 : 2)}" cy="${pillado ? 69 : 63}" r="2" fill="#fff"/>${pillado ? '' : `<rect class="parpado" x="${x - 13}" y="53" width="26" height="26" rx="13" fill="#a8743d"/>`}`;
+      return `<path d="M122 134Q112 60 136 46Q160 38 184 46Q208 60 198 134Z" fill="#a8743d"/><path d="M132 50L128 32L148 44ZM188 50L192 32L172 44Z" fill="#8a5a2b"/>
+        <path d="M138 134Q134 92 160 88Q186 92 182 134Z" fill="#ecd2a2"/><path d="M148 104l5 5 5-5M162 104l5 5 5-5M155 117l5 5 5-5" fill="none" stroke="#a8743d" stroke-width="2.500" stroke-linecap="round"/>
+        <path d="M121 88Q106 108 ${id === 'orgullo' ? '132 118' : '122 130'}M199 88Q214 108 ${id === 'orgullo' ? '188 118' : '198 130'}" fill="none" stroke="#8a5a2b" stroke-width="11" stroke-linecap="round"/>
+        ${ojo(145)}${ojo(175)}<path d="M154 76H166L160 87Z" fill="#f2a531"/>
+        <g transform="rotate(${pillado ? 14 : -4} 160 38)"><path d="M142 14H178V38H142Z" fill="#241a3a"/><path d="M142 30H178V37H142Z" fill="#d8392c"/><path d="M130 39H190" stroke="#241a3a" stroke-width="6" stroke-linecap="round"/></g>
+        ${pillado ? '<path d="M208 50q-6 9 0 13q6-4 0-13Z" fill="#7cc4ea"/>' : ''}`;
+    };
+    // La caseta. Con `papel`, sale un retrato por la ranura.
+    const feria = (id: 'fuera' | 'orgullo' | 'pillado' = 'fuera', papel = 0) => {
+      const luces = [...Array(9)].map((_, i) => `<circle cx="${72 + i * 22}" cy="9" r="3.600"/>`).join('') + [0, 1, 2, 3, 4].map((i) => `<circle cx="66" cy="${30 + i * 25}" r="3.600"/><circle cx="254" cy="${30 + i * 25}" r="3.600"/>`).join('');
+      const hoja = (x: number) => `<g class="sale"><path d="M${x} 148H${x + 44}V188H${x}Z" fill="#fffdf9" stroke="#8f8576"/><path d="M${x + 6} 157h32M${x + 6} 164h28M${x + 6} 171h32M${x + 6} 178h22" stroke="#8f8576" stroke-width="2"/></g>`;
+      svg.innerHTML = `<rect width="320" height="190" fill="#2b2350"/><g fill="#fff" opacity=".7"><circle cx="24" cy="28" r="1.500"/><circle cx="42" cy="70" r="1.200"/><circle cx="292" cy="40" r="1.500"/><circle cx="276" cy="88" r="1.200"/><circle cx="18" cy="112" r="1.300"/><circle cx="304" cy="120" r="1.300"/></g>
+        <rect y="172" width="320" height="18" fill="#4a3a2a"/><rect x="58" y="0" width="204" height="180" fill="#b3261e"/><rect x="76" y="18" width="168" height="116" fill="#1d1738"/>
+        <path d="M76 18H112Q104 70 76 100ZM244 18H208Q216 70 244 100Z" fill="#7b3fa0"/>${cara(id)}
+        <rect x="64" y="132" width="192" height="42" rx="3" fill="#e8b93a"/><rect x="${papel === 2 ? 98 : 128}" y="144" width="${papel === 2 ? 124 : 64}" height="7" rx="3" fill="#1f1b16"/>
+        ${papel === 2 ? hoja(104) + hoja(172) : papel ? hoja(138) : '<text x="160" y="167" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1f1b16">SÉ CÓMO ERES</text>'}
+        <g class="luces" fill="#ffe08a">${luces}</g>`;
+      svg.setAttribute('aria-label', `Un búho mecánico con sombrero de copa, en una caseta de feria. ${{ fuera: 'Te mira fijamente.', orgullo: 'Saca pecho.', pillado: 'Mira al suelo, con una gota de sudor.' }[id]}${papel === 2 ? ' Por la ranura salen dos retratos iguales.' : papel ? ' Por la ranura sale un papel.' : ''}`);
+    };
+    const PELO = ['#3a2418', '#1f1b16', '#c9c4bd', '#1f1b16', '#b5512a', '#d6a23e'], ROPA = ['#c62f24', '#2f6fb0', '#7b3fa0', '#3c8547', '#e0912f', '#4b5a68'], PIEL = ['#e7b48c', '#f0c9a4', '#f0c9a4', '#b97a4c', '#f3d3b3', '#f0c9a4'];
+    const gente = (elegidas: number[]) => {
+      svg.innerHTML = `<rect width="320" height="190" fill="#f3e6cb"/><rect y="84" width="320" height="106" fill="#fffaf0"/>${GENTE.map((p, i) => {
+        const largo = p === 'Nora' || p === 'Lucía';
+        return `<g transform="translate(${54 + i * 47} 0)">${largo ? `<path d="M-15 32Q-17 10 0 10Q17 10 15 32V52H-15Z" fill="${PELO[i]}"/>` : ''}<path d="M-19 84V66Q-19 54 0 54Q19 54 19 66V84Z" fill="${ROPA[i]}"/><circle cy="34" r="14" fill="${PIEL[i]}"/>
+          ${p === 'Pilar' ? `<circle cy="13" r="7" fill="${PELO[i]}"/>` : ''}<path d="M-15 33Q-16 16 0 16Q16 16 15 33Q8 24 -2 24Q-10 24 -15 33Z" fill="${PELO[i]}"/><circle cx="-5" cy="35" r="1.800" fill="#1f1b16"/><circle cx="5" cy="35" r="1.800" fill="#1f1b16"/>${p === 'Pilar' ? '<g fill="none" stroke="#1f1b16" stroke-width="1.200"><circle cx="-5" cy="35" r="4"/><circle cx="5" cy="35" r="4"/></g>' : ''}<path d="M-4 41Q0 44 4 41" fill="none" stroke="#1f1b16" stroke-width="1.600" stroke-linecap="round"/>
+          <text y="99" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1f1b16">${p}</text>
+          ${elegidas.map((f, k) => dice(p, f) ? `<g transform="translate(0 ${118 + k * 27})"><circle r="10.500" fill="#2f7d4a"/><path d="M-5 0l3.500 4L5-4" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></g>` : `<g transform="translate(0 ${118 + k * 27})"><circle r="9.500" fill="#fff" stroke="#a39a8b" stroke-width="2"/><path d="M-4 0H4" stroke="#6f675a" stroke-width="2.400" stroke-linecap="round"/></g>`).join('')}</g>`;
+      }).join('')}${elegidas.map((_, k) => `<text x="13" y="${123 + k * 27}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#5b4a9a">${k + 1}</text>`).join('')}`;
+      svg.setAttribute('aria-label', `Seis personas y lo que contestan a cada frase. ${elegidas.map((f, k) => `Frase ${k + 1}: ${FRASES[f].si ? `dicen que sí ${lista(FRASES[f].si!)}` : 'dicen que sí las seis'}.`).join(' ')}`);
+    };
+
+    // Un toque doble no contesta la pantalla siguiente.
+    let desde = 0;
+    const pantalla = (clase = '') => { caja.querySelector('[data-aviso]')!.textContent = ''; desde = performance.now(); opciones.className = `opciones ${clase}`; opciones.replaceChildren(); };
+    const boton = (html: string, f: () => void, clase = '') => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.innerHTML = html; if (clase) b.className = clase;
+      b.addEventListener('click', () => { if (performance.now() - desde > 400 && b.getAttribute('aria-disabled') !== 'true') f(); });
+      opciones.append(b);
+      return b;
+    };
+    // Que se lea el mensaje y, si cabe, se vea también el dibujo.
+    const alMensaje = () => {
+      mensaje.focus({ preventScroll: true });
+      const arriba = svg.getBoundingClientRect().top;
+      if (arriba < 0 || mensaje.getBoundingClientRect().bottom > innerHeight) svg.scrollIntoView({ block: 'start' });
+    };
+    const di = (html: string) => { mensaje.innerHTML = html; };
+
+    let respuestas: number[] = [], reconocidas: number[] = [], intentos: string[] = [];
+    const preguntar = (foco = true) => {
+      const n = respuestas.length, { q, r } = PREGUNTAS[n];
+      if (!n) feria();
+      di(`<p><strong>Pregunta ${n + 1} de 4.</strong> ${q}</p>`);
+      pantalla('dibujos');
+      r.forEach(([t, , d], i) => boton(`<svg viewBox="0 0 40 40" aria-hidden="true">${d}</svg><span>${t}</span>`, () => { respuestas.push(i); respuestas.length < 4 ? preguntar() : retrato(); }));
+      if (foco) alMensaje();
+    };
+    const frases = (textos: string[], elegidas: number[], alCambiar: () => void) => textos.forEach((t, i) => {
+      const b = boton(`<span>${t}</span>`, () => {
+        const k = elegidas.indexOf(i);
+        k < 0 ? elegidas.push(i) : elegidas.splice(k, 1);
+        b.setAttribute('aria-pressed', String(k < 0));
+        alCambiar();
+      }, 'frase');
+      b.setAttribute('aria-pressed', String(elegidas.includes(i)));
+    });
+    const retrato = () => {
+      reconocidas = []; intentos = [];
+      feria('fuera', 1);
+      di('<p>Clin, clan… El búho te da un papel: <strong>«Así eres tú»</strong>. Marca las frases que te describen.</p>');
+      pantalla();
+      frases(RETRATO, reconocidas, () => {});
+      boton('Ya las he marcado', presume, 'clave');
+      alMensaje();
+    };
+    const presume = () => {
+      const n = reconocidas.length;
+      feria('orgullo');
+      di(`<p>${n > 3 ? `Te reconoces en <strong>${n} de las 6</strong> frases.` : n > 1 ? `Te reconoces en <strong>${n} de las 6</strong> frases. No está mal para cuatro preguntas tan raras.` : `${n ? 'Solo te reconoces en <strong>1 de las 6</strong> frases' : '<strong>No te reconoces en ninguna</strong> frase'}. Contigo no ha tenido suerte, pero el búho ni se inmuta.`}</p><p>El búho saca pecho: «Leo tus respuestas y sé cómo eres». ¿Cómo comprobarías si es verdad?</p>`);
+      pruebas(); alMensaje();
+    };
+    const PRUEBAS: [string, string, () => void][] = [
+      ['mismas', 'Repetir el test con las mismas respuestas', () => { feria('orgullo', 1); di('<p>Sale el mismo retrato. Así que no reparte los papeles al azar, pero todavía no sabes si lee tus respuestas. ¿Qué más puedes probar?</p>'); }],
+      ['contar', 'Contar cuántas frases me encajan', () => { feria('orgullo'); di(`<p>Ya las has contado: ${reconocidas.length || 'ninguna'}${reconocidas.length ? ' de 6' : ''}. Pero eso no dice de dónde las ha sacado el búho. ¿Le encajarían también a tu vecina? ¿Qué más puedes probar?</p>`); }],
+      ['cambiar', 'Repetir el test cambiando todas las respuestas', () => descubierto()],
+    ];
+    const pruebas = () => {
+      pantalla();
+      PRUEBAS.filter(([id]) => !intentos.includes(id)).forEach(([id, t, f]) => boton(t, () => { intentos.push(id); f(); if (id !== 'cambiar') { pruebas(); alMensaje(); } }));
+    };
+    const descubierto = () => {
+      const otras = respuestas.map((r, i) => PREGUNTAS[i].r[(r + 1) % 4][1]);
+      feria('pillado', 2);
+      di(`<p>Buena prueba. Ahora eliges ${lista(otras)}. Sale otro papel… <strong>¡y es el mismo, letra por letra!</strong></p><ul class="papel">${RETRATO.map((t) => `<li>${t}</li>`).join('')}</ul><p>Has cambiado las cuatro respuestas y el papel no cambia: el búho no las lee. Le da este mismo a todo el mundo.</p>`);
+      pantalla();
+      boton(reconocidas.length > 1 ? 'Entonces, ¿por qué parece que acierta?' : 'Entonces, ¿por qué a tanta gente le parece que acierta?', () => arreglar(), 'clave');
+      alMensaje();
+    };
+    let elegidas: number[] = [];
+    const elegir = () => {
+      pantalla();
+      const mirar = () => { const listo = elegidas.length === 3; probar.setAttribute('aria-disabled', String(!listo)); probar.textContent = listo ? 'Probar con seis personas' : elegidas.length > 3 ? 'Quita alguna: solo tres' : `Elige tres (llevas ${elegidas.length})`; };
+      frases(FRASES.map((f) => f.t), elegidas, () => mirar());
+      const probar = boton('', resultado, 'clave');
+      mirar();
+    };
+    const arreglar = () => {
+      elegidas = [];
+      feria('pillado');
+      di(`<p>Porque sus frases le valen a casi cualquiera${reconocidas.length > 1 ? '' : ', aunque a ti no te hayan convencido'}. Vamos a <strong>arreglar al búho</strong>. Necesita frases que distingan a unas personas de otras.</p><p>¿Qué tres frases elegirías? Ojo: alguna engaña.</p>`);
+      elegir(); alMensaje();
+    };
+    const resultado = () => {
+      elegidas.sort((a, b) => a - b);
+      const paraTodos = elegidas.filter((f) => !FRASES[f].si);
+      const distintos = new Set(GENTE.map((p) => elegidas.map((f) => dice(p, f)).join())).size;
+      gente(elegidas);
+      const detalle = `<ol>${elegidas.map((f) => `<li>«${FRASES[f].t}» ${FRASES[f].si ? `Dicen que sí ${lista(FRASES[f].si!)}.` : '<strong>Dicen que sí las seis.</strong>'}</li>`).join('')}</ol>`;
+      if (paraTodos.length) {
+        di(`<p>Seis personas contestan:</p>${detalle}<p>${distintos === 1 ? 'Seis personas y <strong>un solo retrato</strong>, como con el búho.' : `Seis personas y solo <strong>${distintos} retratos distintos</strong>.`} ${paraTodos.length > 1 ? 'Las frases que valen para las seis no distinguen a nadie, aunque parezcan hablar de ti.' : 'La frase que vale para las seis no distingue a nadie, aunque parezca hablar de ti.'}</p>`);
+        pantalla();
+        boton(paraTodos.length > 1 ? 'Cambiar esas frases' : 'Cambiar esa frase', () => {
+          elegidas = elegidas.filter((f) => FRASES[f].si);
+          feria('pillado');
+          di('<p>¿Qué frase les pega a unas personas y a otras no?</p>');
+          elegir(); alMensaje();
+        }, 'clave');
+        return alMensaje();
+      }
+      di(`<p><strong>¡Búho arreglado!</strong> Seis personas, seis retratos distintos.</p>${detalle}<p>Son frases que <strong>pueden fallar</strong>: aciertan con unas personas y con otras no. Una frase que le vale a todo el mundo no dice nada especial de ti.</p><p>Al búho le queda lo más difícil: acertar cuáles de estas frases son las tuyas.</p><p>¿Lo pruebas con alguien que conoces? Pásale el juego sin contarle el truco y comparad vuestros retratos.</p>`);
+      pantalla();
+      if (navigator.share || navigator.clipboard) boton('Pasárselo a alguien', compartir, 'clave');
+      boton('Volver a empezar', () => { respuestas = []; preguntar(); });
+      alMensaje();
+    };
+    const compartir = async () => {
+      const text = 'Un búho de feria me ha dicho cómo soy. Hazte tu retrato y lo comparamos.', url = new URL('/juegos/experimentos/el-buho-adivino/', location.href).href;
+      const aviso = (t: string) => { caja.querySelector('[data-aviso]')!.textContent = t; };
+      if (navigator.share) {
+        try { await navigator.share({ title: 'El búho adivino', text, url }); return; } catch (e) { if ((e as DOMException).name === 'AbortError') return; }
+      }
+      try { await navigator.clipboard.writeText(`${text} ${url}`); aviso('Mensaje copiado. Pégalo donde quieras.'); } catch { aviso('No se ha podido copiar. Copia la dirección de la barra del navegador.'); }
+    };
+    preguntar(false);
+  }
+</script>

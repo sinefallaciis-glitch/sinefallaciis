@@ -5,7 +5,7 @@
 // Títulos, preguntas e introducciones nunca nombran la falacia ni el sesgo. Orden: del más fácil al más difícil dentro de cada grupo.
 export interface Experimento {
   id: string;
-  componente: 'maquina' | 'patio' | 'diana' | 'remedio' | 'podcast' | 'detector' | 'cables';
+  componente: 'maquina' | 'patio' | 'diana' | 'remedio' | 'podcast' | 'detector' | 'cables' | 'buho';
   titulo: string;
   pregunta: string; // en la tarjeta del listado
   intro: string; // HTML: lo que hace falta saber para jugar
@@ -69,6 +69,19 @@ export const experimentos: Experimento[] = [
     ficha: '/sesgos/sesgo-de-confirmacion/',
     nombre: 'el sesgo de confirmación',
     pensar: 'Crees que una amiga está enfadada contigo y solo te fijas en lo seria que está. ¿En qué más podrías fijarte, o qué podrías preguntarle, para saber si te equivocas?',
+  },
+  {
+    id: 'el-buho-adivino',
+    componente: 'buho',
+    titulo: 'El búho adivino',
+    pregunta: 'Cuatro preguntas raras y un búho de feria te dice cómo eres. ¿Cuánto acierta?',
+    intro: 'En la feria hay un búho mecánico que presume de conocer a todo el mundo. Contesta a sus cuatro preguntas y lee tu retrato. <strong>Después te tocará a ti ponerlo a prueba.</strong> Lo que contestes no se guarda ni se envía.',
+    desde9: false,
+    duracion: '3 minutos',
+    explicacion: 'El búho le da el mismo retrato a todo el mundo, conteste lo que conteste. Parece que acierta porque sus frases le encajan a casi cualquiera y porque, al leerlas, buscamos en la memoria algo que encaje. Se descubre cambiando las respuestas o comparando tu retrato con el de otra persona.',
+    ficha: '/sesgos/efecto-barnum/',
+    nombre: 'el efecto Barnum',
+    pensar: 'Un test de internet te dice: «La gente te juzga demasiado deprisa». ¿A quién no le valdría esa frase? ¿Qué frase te convencería de que el test te conoce de verdad?',
   },
   {
     id: 'el-remedio-que-nunca-falla',

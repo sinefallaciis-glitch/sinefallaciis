@@ -2,6 +2,25 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-28 (lunes, 2.ª revisión) · «Efecto Barnum» empieza jugando: el búho adivino
+
+**Hecho** (ninguna ficha nueva: una idea que solo era texto, y algo fácil de enseñar en enero)
+- **«Efecto Barnum» empieza con un experimento** (/sesgos/efecto-barnum/ y /juegos/experimentos/el-buho-adivino/; `src/components/Buho.astro`; adolescentes y adultos). Un búho de feria hace cuatro preguntas raras y te da «tu» retrato. ¿Cómo comprobar si de verdad
+  lee tus respuestas? Hay tres pruebas y solo una lo aclara: cambiarlas todas. Sale el mismo papel. Después se arregla al búho eligiendo tres frases que distingan a seis personas; algunas parecen personales y le valen a cualquiera. Las respuestas no se guardan ni se envían.
+- Es el octavo experimento, con su dibujo y su imagen para compartir. El botón «Pasárselo a alguien» no cuenta el truco: dos personas lo descubren al comparar sus retratos.
+- **La ficha, recortada** para que quepa el juego (sale el ejemplo del test de la saga, que ahora se juega). Dos precisiones: el nombre, de Meehl, partió de una idea de su colega Paterson; y lo de Carlson se cuenta como conclusión de su autor.
+- **`docs/DIFUSION.md`**: propuesta de mensaje para amigos y familia. Pendiente de Miguel.
+- **Lector escéptico y pedagógica** (un revisor, jugando antes de ver el código): cinco obligatorios, hechos. El mejor: el juego decía que repetir con las mismas respuestas «no aclara nada», y sí descarta algo. Releyó en voz alta: uno más, hecho.
+- **Rigor y QA** (otro revisor): datos de la ficha correctos; 500 partidas sin errores y ningún envío de datos. Dos obligatorios, hechos (en móviles muy estrechos se salía un botón). El artículo de Carlson solo se ha visto a través de otros autores. Los arreglos posteriores los he comprobado yo.
+- PR #106 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad, con un lector de pantalla real y el botón de compartir del móvil.
+
+**KPIs antes → después**
+- Falacias y sesgos con experimento 7 → 8 · la ficha, 14,9 → 15,8 de 16 pantallas · páginas 138 → 139 · fichas 79 (sin cambios) · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96/100 (el 96, el antirrobots). Audiencia: 10 visitas estimadas en 7 días, casi sin datos reales.
+
+**Siguiente**: jugar entero uno de los juegos que ya hay y pulir lo que aburra; y lo que decida Miguel sobre darse a conocer en enero.
+
 ## 2026-12-28 (lunes) · «Causa falsa» empieza jugando: la casa de los cables
 
 **Hecho** (ninguna ficha nueva: mejorar una de las ideas más importantes, que solo era texto)

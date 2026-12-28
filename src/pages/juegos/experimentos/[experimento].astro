@@ -11,6 +11,7 @@ import Diana from '../../../components/Diana.astro';
 import Maquina from '../../../components/Maquina.astro';
 import Patio from '../../../components/Patio.astro';
 import Cables from '../../../components/Cables.astro';
+import Buho from '../../../components/Buho.astro';
 import { experimentos, urlExperimento } from '../../../data/experimentos';
 
 export const getStaticPaths = () =>
@@ -35,6 +36,7 @@ const c = e.componente;
     {c === 'diana' && <Diana />}
     {c === 'patio' && <Patio />}
     {c === 'cables' && <Cables />}
+    {c === 'buho' && <Buho />}
     {c === 'maquina' && <Maquina />}
     {c === 'remedio' && <Remedio />}
     {c === 'podcast' && <Podcast />}
