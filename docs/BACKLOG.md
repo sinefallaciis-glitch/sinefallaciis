@@ -76,7 +76,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   Abrir la fuente de Fallacy Files, que no se pudo leer.
 - **«Causa falsa»**, experimento hecho el 28-12 (`src/components/Cables.astro`; 14,7 de 16 pantallas). Si gusta: más habitaciones (causa oculta que solo mueve dos de tres aparatos, o un aparato que falla a veces) y una versión para clase con
   tres alumnos que hacen de aparatos y una regla secreta.
-- **«Experimentos»** (/juegos/experimentos/, 27-12): los siete, reunidos y sin destripar la trampa. Uno nuevo: `src/data/experimentos.ts`, su componente en `[experimento].astro` y su dibujo en `PortadaJuego.astro`; reservar su hueco
+- **«Efecto Barnum»**, experimento hecho el 28-12 (`src/components/Buho.astro`, «El búho adivino»; la ficha está en 15,7 de 16 pantallas: no alargarla). Si gusta: otra tanda de frases para arreglar al búho (`FRASES`) y una versión
+  para clase en papel (el mismo retrato para todos, contando el truco al acabar). Leer el artículo de Carlson (1985), que solo se ha visto a través de otros autores.
+- **«Experimentos»** (/juegos/experimentos/, 27-12): los ocho, reunidos y sin destripar la trampa. Uno nuevo: `src/data/experimentos.ts`, su componente en `[experimento].astro` y su dibujo en `PortadaJuego.astro`; reservar su hueco
   con `:empty` para que el texto no salte. Si gusta: enlazarlos en /para/9-12/ (está en 9,7 de 10: quitar algo antes).
 - **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
 

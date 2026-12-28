@@ -13,15 +13,23 @@ etiquetas: [psicología, sesgos, redes, publicidad, ciencia]
 orden: 11
 ---
 
+## Pruébalo: el búho adivino
+
+En la feria hay un búho mecánico que presume de conocer a todo el mundo. Contesta a sus cuatro preguntas y lee tu retrato. **Después te tocará a ti ponerlo a prueba.** Lo que contestes no se guarda ni se envía.
+
+<div class="buho" data-buho></div>
+<noscript><p class="caja">Para jugar hace falta tener JavaScript activado.</p></noscript>
+
+<details>
+<summary>El truco del juego (ábrelo cuando hayas jugado)</summary>
+
+El búho le da el mismo retrato a todo el mundo: «Le das más vueltas a las cosas de lo que los demás imaginan», «Te gusta tener planes, pero te agobia que te los impongan»… Se descubre repitiendo el test con otras respuestas: sale el mismo papel.
+Para arreglarlo hacen falta frases que les valgan a unas personas y a otras no, como «Casi siempre llegas tarde».
+</details>
+
 ## Qué es
 
-Haces un test en redes: «¿Qué personaje de la saga eres?». Contestas diez preguntas y te sale esto:
-«Eres leal con los tuyos, aunque no te abres a cualquiera. A veces dudas de ti, pero cuando algo te
-importa, no hay quien te pare». Y piensas: «Madre mía, es que soy yo».
-
-Ahora léelo otra vez pensando en tu mejor amiga. Y en tu padre. ¿No les valdría también?
-
-Eso es el efecto Barnum (también llamado **efecto Forer**): **creemos que una descripción habla de
+El efecto Barnum (también llamado **efecto Forer**) es esto: **creemos que una descripción habla de
 nosotros en concreto cuando en realidad vale para casi todo el mundo**. Es un
 [sesgo cognitivo](/glosario/#sesgo-cognitivo): un atajo de la mente que falla de forma parecida en casi
 todas las personas.
@@ -62,7 +70,7 @@ describía. **La nota media fue de 4,26**: casi perfecto.
 Luego les contó el truco. Todos habían recibido **el mismo texto**, y Forer había sacado buena parte de
 sus frases de un libro de astrología de quiosco. El informe no tenía nada que ver con sus respuestas al test.
 
-El nombre «efecto Barnum» lo propuso en 1956 otro psicólogo, Paul Meehl. Se refería a P. T. Barnum, un
+El nombre «efecto Barnum» lo propuso en 1956 otro psicólogo, Paul Meehl, a partir de una idea de su colega Donald Paterson. Se refería a P. T. Barnum, un
 famoso empresario de espectáculos estadounidense del siglo XIX, cuyos números tenían algo para gustar a
 todo el mundo.
 
@@ -79,9 +87,8 @@ todo el mundo.
   cuando la gente cree que la descripción es **solo para ella**.
 - **No nos comparamos con los demás.** Casi nunca leemos el resultado de otra persona al lado del
   nuestro. Si lo hiciéramos, veríamos que se parecen muchísimo.
-- **El prestigio ayuda.** Una bata, un nombre técnico o una aplicación con buen diseño le dan peso a lo
-  que dice. Es primo del [efecto halo](/sesgos/efecto-halo/) y de la
-  [apelación a la autoridad](/falacias/apelacion-a-la-autoridad/).
+- **El prestigio ayuda.** Una bata o un nombre técnico dan peso a lo que se dice, como en el
+  [efecto halo](/sesgos/efecto-halo/) y la [apelación a la autoridad](/falacias/apelacion-a-la-autoridad/).
 
 ## Cómo protegerse
 
@@ -112,7 +119,7 @@ todo el mundo.
   prueba y en que sus resultados pueden decir cosas que no te gustan o que no te encajan.
 - **¿Y la astrología?** Cuando se ha puesto a prueba [a ciegas](/glosario/#a-ciegas), los resultados no
   la han apoyado. En un experimento publicado en *Nature* (Carlson, 1985), astrólogos tenían que
-  emparejar cartas astrales con perfiles de personalidad de personas reales, y no acertaron más de lo
+  emparejar cartas astrales con perfiles de personalidad de personas reales. Según el autor, no acertaron más de lo
   que se esperaría por azar. Se puede respetar a quien la sigue y, a la vez, tener claro qué dicen las
   pruebas.
 
