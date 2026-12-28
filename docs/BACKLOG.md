@@ -74,7 +74,9 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   /juegos/ con diez o más, de menor a mayor dificultad, y una versión para clase (el docente hace de máquina).
 - **«Generalización apresurada»**, experimento hecho el 27-12 (`src/components/Patio.astro`, 11,5 de 16 pantallas; el reparto del patio, en `crear`). Si gusta: versión para clase, sin pantalla (papelitos de dos colores en una caja), en la guía de 9-12.
   Abrir la fuente de Fallacy Files, que no se pudo leer.
-- **«Experimentos»** (/juegos/experimentos/, 27-12): los seis, reunidos y sin destripar la trampa. Uno nuevo: `src/data/experimentos.ts`, su componente en `[experimento].astro` y su dibujo en `PortadaJuego.astro`; reservar su hueco
+- **«Causa falsa»**, experimento hecho el 28-12 (`src/components/Cables.astro`; 14,7 de 16 pantallas). Si gusta: más habitaciones (causa oculta que solo mueve dos de tres aparatos, o un aparato que falla a veces) y una versión para clase con
+  tres alumnos que hacen de aparatos y una regla secreta.
+- **«Experimentos»** (/juegos/experimentos/, 27-12): los siete, reunidos y sin destripar la trampa. Uno nuevo: `src/data/experimentos.ts`, su componente en `[experimento].astro` y su dibujo en `PortadaJuego.astro`; reservar su hueco
   con `:empty` para que el texto no salte. Si gusta: enlazarlos en /para/9-12/ (está en 9,7 de 10: quitar algo antes).
 - **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
 

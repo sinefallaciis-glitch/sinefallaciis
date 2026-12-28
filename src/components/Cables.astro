@@ -1,0 +1,287 @@
+---
+// Experimento de la ficha «Causa falsa» (28-12-2026): la casa de la tía Engracia. Varios aparatos se ponen en marcha siempre a la vez y hay que
+// averiguar cuál mueve a cuál, o si los mueve otra cosa que no se ve. Mirar no basta: hay que tocar uno y ver qué hacen los demás.
+// Da vida al <div data-cables>. Todo se deduce de la lista de flechas de cada idea (`mueve`): qué pasa al tocar un aparato, por qué falla una
+// respuesta y qué otras ideas seguían siendo posibles con lo que se había probado. En la casa no hay azar: a mano, un aparato hace siempre lo mismo.
+// La primera partida es fija (algo escondido, al revés de lo que se lee primero, y una cadena de tres); las siguientes barajan aparatos y cables.
+// Un aparato nuevo: su texto en `APARATOS` y su dibujo en `DIBUJO` (la clase `si` solo se ve en marcha; `no`, solo parado).
+// Sin JavaScript queda la explicación escrita («El truco del juego»).
+---
+<style is:global>
+  .cables:empty { display: none; }
+  .cables { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
+  @media (max-width: 379px) { .cables { padding: 0.7rem; } }
+  .cables p { margin: 0.6rem 0; }
+  /* Con JavaScript, el hueco se reserva antes de que cargue el juego: así el texto de debajo no salta. */
+  @media (scripting: enabled) { .cables:empty { display: block; min-height: min(calc(60vw + 21rem), 38rem); } }
+  .cables [data-mensaje] { outline: none; }
+  .cables svg.escena { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 auto; border-radius: 8px; touch-action: manipulation; }
+  .cables .toca { cursor: pointer; }
+  .cables .si { opacity: 0; }
+  .cables .on .si { opacity: 1; }
+  .cables .on .no { opacity: 0; }
+  .cables .opciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 0; }
+  .cables .opciones.lista { flex-direction: column; }
+  .cables .opciones button { font: inherit; font-weight: 600; min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid #8f8576; border-radius: 8px; background: #fffdf9; color: #1f1b16; cursor: pointer; text-align: left; }
+  .cables .opciones button.clave { background: #1f1b16; color: #fffdf9; }
+  .cables .opciones button[aria-disabled='true'] { opacity: 0.55; cursor: default; }
+  .cables .opciones button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cables .si { transition: opacity 0.2s; }
+    .cables .on .bota { animation: cables-bota 0.5s ease-in-out infinite alternate; }
+    .cables .on .rueda { animation: cables-rueda 1.6s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .cables .on .sube { animation: cables-sube 1.4s ease-out infinite; }
+    .cables .on .va { animation: cables-va 1.2s ease-in-out infinite alternate; }
+    .cables .cable { stroke-dasharray: 400; animation: cables-traza 0.9s ease-out backwards; }
+    @keyframes cables-bota { to { transform: translateY(-4px); } }
+    @keyframes cables-rueda { to { transform: rotate(360deg); } }
+    @keyframes cables-sube { from { transform: translateY(5px); } to { transform: translateY(-7px); } }
+    @keyframes cables-va { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+    @keyframes cables-traza { from { stroke-dashoffset: 400; } }
+  }
+  /* Móvil tumbado: la casa, más pequeña, para que quepa también la respuesta. */
+  @media (max-height: 450px) { .cables svg.escena { max-width: 15rem; } }
+  @media print { .cables { display: none; } }
+</style>
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-cables]');
+  if (caja) {
+    type Aparato = { el: string; hace: string; nada: string; haria: string; tocar: string; tocas: string };
+    const APARATOS: Record<string, Aparato> = {
+      lampara: { el: 'la lámpara', hace: 'se enciende', nada: 'sigue apagada', haria: 'se encendería la lámpara', tocar: 'Encender la lámpara', tocas: 'Enciendes la lámpara a mano' },
+      cuco: { el: 'el cuco', hace: 'canta', nada: 'sigue callado', haria: 'cantaría el cuco', tocar: 'Hacer cantar al cuco', tocas: 'Haces cantar al cuco a mano' },
+      gramofono: { el: 'el gramófono', hace: 'suena', nada: 'sigue callado', haria: 'sonaría el gramófono', tocar: 'Poner el gramófono', tocas: 'Pones el gramófono a mano' },
+      pecera: { el: 'la pecera', hace: 'se ilumina', nada: 'sigue a oscuras', haria: 'se iluminaría la pecera', tocar: 'Iluminar la pecera', tocas: 'Iluminas la pecera a mano' },
+      tren: { el: 'el tren', hace: 'arranca', nada: 'sigue parado', haria: 'arrancaría el tren', tocar: 'Arrancar el tren', tocas: 'Arrancas el tren a mano' },
+      robot: { el: 'el robot', hace: 'baila', nada: 'sigue quieto', haria: 'bailaría el robot', tocar: 'Hacer bailar al robot', tocas: 'Haces bailar al robot a mano' },
+      tetera: { el: 'la tetera', hace: 'silba', nada: 'sigue callada', haria: 'silbaría la tetera', tocar: 'Hacer silbar a la tetera', tocas: 'Haces silbar a la tetera a mano' },
+    };
+    const nota = (x: number, y: number) => `<path d="M${x} ${y}v-11l7-2v10" fill="none" stroke="#1f1b16" stroke-width="1.8"/><ellipse cx="${x - 2}" cy="${y}" rx="3" ry="2.3" fill="#1f1b16"/><ellipse cx="${x + 5}" cy="${y - 2}" rx="3" ry="2.3" fill="#1f1b16"/>`;
+    // Cada dibujo se apoya en (0,0) y mide unos 60 de ancho y 75 de alto.
+    const DIBUJO: Record<string, string> = {
+      lampara: `<g class="si"><circle cy="-48" r="38" fill="#ffe69a" opacity=".75"/></g><path d="M-14 0h28l-4-6h-20Z" fill="#6b4423"/><path d="M0-6V-38" stroke="#6b4423" stroke-width="5"/>
+        <path d="M-24-36L-13-68H13L24-36Z" fill="#a08c6e"/><path class="si" d="M-24-36L-13-68H13L24-36Z" fill="#ffc933"/><path d="M-24-36H24" stroke="#6b4423" stroke-width="3"/>`,
+      cuco: `<path d="M-26-42L0-72 26-42Z" fill="#7a3b1d"/><rect x="-21" y="-44" width="42" height="40" fill="#a5602f"/><circle cy="-21" r="13" fill="#fffaf0" stroke="#5b2c14" stroke-width="2"/><path d="M0-21V-30M0-21L6-17" stroke="#1f1b16" stroke-width="2" stroke-linecap="round"/>
+        <rect x="-8" y="-56" width="16" height="15" rx="2" fill="#5b2c14"/><path class="no" d="M-7-55H7V-42H-7Z" fill="#c98a4f"/><path d="M-10-4v3M10-4v3" stroke="#5b2c14" stroke-width="4"/>
+        <g class="si"><g class="bota"><circle cy="-50" r="8" fill="#2f86c5"/><path d="M7-52L17-49 7-46Z" fill="#f2a531"/><circle cx="3" cy="-52" r="1.8" fill="#1f1b16"/></g>${nota(25, -52)}</g>`,
+      gramofono: `<rect x="-24" y="-20" width="48" height="20" rx="3" fill="#8a4f28"/><ellipse cy="-22" rx="20" ry="4" fill="#1f1b16"/><path d="M12-22Q22-36 6-42" fill="none" stroke="#a87b1d" stroke-width="5"/><path d="M9-38Q-6-40-24-70Q-2-76 14-50Z" fill="#e0ae38"/><ellipse cx="-13" cy="-64" rx="8" ry="13" transform="rotate(58 -13 -64)" fill="#a87b1d"/>
+        <g class="si"><g class="sube">${nota(-28, -74)}${nota(8, -68)}</g></g>`,
+      pecera: `<g class="si"><circle cy="-30" r="38" fill="#a9f0ff" opacity=".7"/></g><path d="M-19-54Q-34-40-29-20Q-25-2-12 0H12Q25-2 29-20Q34-40 19-54Z" fill="#7d98a6"/><path class="si" d="M-19-54Q-34-40-29-20Q-25-2-12 0H12Q25-2 29-20Q34-40 19-54Z" fill="#59cfec"/>
+        <path d="M-19-54H19" stroke="#46616e" stroke-width="4" stroke-linecap="round"/><path d="M-22-6Q0-12 22-6Q18 0 12 0H-12Q-18 0-22-6Z" fill="#d9b877"/><path d="M-16-8Q-22-20-14-28" fill="none" stroke="#3c8547" stroke-width="3"/>
+        <g class="va"><ellipse cx="2" cy="-27" rx="10" ry="6.5" fill="#ee7a2d"/><path d="M-7-27L-16-34V-20Z" fill="#ee7a2d"/><circle cx="7" cy="-28.500" r="1.700" fill="#1f1b16"/></g><g class="si"><g class="sube" fill="#fff"><circle cx="15" cy="-38" r="2.500"/><circle cx="19" cy="-45" r="1.800"/></g></g>`,
+      tren: `<path d="M-36-1H36" stroke="#5e574c" stroke-width="3"/><g class="va"><rect x="-26" y="-24" width="34" height="15" rx="3" fill="#c0392b"/><rect x="6" y="-40" width="20" height="31" rx="2" fill="#8e2a20"/><rect x="10" y="-35" width="12" height="11" fill="#ffe9ad"/><path d="M-20-24v-10h-4v-5h14v5h-4v10Z" fill="#1f1b16"/>
+        <g fill="#2b2b2b"><circle cx="-17" cy="-7" r="6"/><circle cx="-2" cy="-7" r="6"/><circle cx="17" cy="-7" r="6"/></g><g fill="#d9d2c3"><circle cx="-17" cy="-7" r="2"/><circle cx="-2" cy="-7" r="2"/><circle cx="17" cy="-7" r="2"/></g><g class="si"><g class="sube" fill="#fff"><circle cx="-14" cy="-47" r="5"/><circle cx="-6" cy="-56" r="7"/><circle cx="6" cy="-64" r="8"/></g></g></g>`,
+      robot: `<g class="bota"><path d="M-9-12v11M9-12v11" stroke="#4f5b66" stroke-width="6"/><rect x="-17" y="-40" width="34" height="29" rx="4" fill="#7fa3b8"/><rect x="-13" y="-64" width="26" height="21" rx="5" fill="#a9c4d3"/><path d="M0-64v-7" stroke="#4f5b66" stroke-width="2.500"/><circle cy="-72" r="3" fill="#c0392b"/><circle cx="-5.500" cy="-55" r="3" fill="#1f1b16"/><circle cx="5.500" cy="-55" r="3" fill="#1f1b16"/>
+        <path class="no" d="M-17-35L-25-18M17-35L25-18M-4-48H4" stroke="#4f5b66" stroke-width="4" stroke-linecap="round" fill="none"/><path class="si" d="M-17-35L-29-52M17-35L29-52M-5-49Q0-45 5-49" stroke="#4f5b66" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="-7" cy="-27" r="3" fill="#f2c230"/><circle cx="3" cy="-27" r="3" fill="#c0392b"/></g>`,
+      tetera: `<path d="M-12-44Q0-66 14-44" fill="none" stroke="#3b3b3b" stroke-width="4"/><path d="M-22-6Q-26-42 0-42Q26-42 22-6Q21 0 14 0H-14Q-21 0-22-6Z" fill="#2f7d5b"/><path d="M20-26L35-39L31-41L18-34Z" fill="#256248"/><ellipse cy="-42" rx="10" ry="3" fill="#256248"/><circle cy="-46" r="3" fill="#256248"/><path d="M-13-28Q-12-35-4-37" fill="none" stroke="#8fd0b2" stroke-width="3" stroke-linecap="round"/>
+        <g class="si"><g class="sube"><path d="M33-46q-6-6 0-12t0-12M41-46q-6-6 0-12t0-12" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/></g></g>`,
+    };
+
+    // Una idea es una lista de flechas [quién, a quién]; vacía = los mueve otra cosa que no se ve.
+    type Idea = { mueve: [string, string][] };
+    type Ronda = { cosas: string[]; ideas: Idea[]; verdad: number; primero?: string };
+    const mayus = (t: string) => t[0].toUpperCase() + t.slice(1);
+    const lista = (l: string[]) => l.length > 1 ? `${l.slice(0, -1).join(', ')} y ${l[l.length - 1]}` : l[0];
+    const A = (id: string) => APARATOS[id];
+    const pasa = (id: string) => `${A(id).hace} ${A(id).el}`; // «canta el cuco»
+    const efectos = (idea: Idea, id: string): string[] => {
+      const salen: string[] = [];
+      const seguir = (x: string) => idea.mueve.forEach(([a, b]) => { if (a === x) { salen.push(b); seguir(b); } });
+      seguir(id);
+      return salen;
+    };
+    const igual = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x));
+    const barajar = <T,>(l: T[]): T[] => {
+      const a = [...l];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    };
+    const al = (id: string) => `a ${A(id).el}`.replace('a el ', 'al '), de = (id: string) => `de ${A(id).el}`.replace('de el ', 'del ');
+    const texto = (idea: Idea, r: Ronda) => {
+      const m = idea.mueve;
+      if (!m.length) return `Otra cosa, que no vemos, pone en marcha ${r.cosas.length === 2 ? 'las dos cosas' : 'las tres cosas'}`;
+      if (m.length === 1) return `${mayus(A(m[0][0]).el)} pone en marcha ${A(m[0][1]).el}`;
+      if (m[0][0] === m[1][0]) return `${mayus(de(m[0][0]))} salen dos cables: uno ${al(m[0][1])} y otro ${al(m[1][1])}`;
+      return `${mayus(de(m[0][0]))} sale un cable ${al(m[0][1])} y, ${de(m[1][0])}, otro ${al(m[1][1])}`;
+    };
+    const deDos = (a: string, b: string, verdad: number, primero?: string): Ronda => ({ cosas: [a, b], ideas: [{ mueve: [[a, b]] }, { mueve: [[b, a]] }, { mueve: [] }], verdad, primero });
+    // izquierda, centro y derecha; `a` es quien empieza de verdad cuando no hay nada escondido.
+    const deTres = (cosas: string[], a: string, b: string, c: string, verdad: number): Ronda => ({ cosas, ideas: [{ mueve: [[a, b], [a, c]] }, { mueve: [[a, b], [b, c]] }, { mueve: [[c, b], [b, a]] }, { mueve: [] }], verdad });
+    const partida = (primera: boolean): Ronda[] => {
+      if (primera) return [deDos('lampara', 'cuco', 2, 'lampara'), deDos('gramofono', 'pecera', 1), deTres(['tren', 'robot', 'tetera'], 'robot', 'tren', 'tetera', 1)];
+      const n = barajar(Object.keys(APARATOS)), dos = barajar([0, 1, 2]), t = n.slice(4), [a, b, c] = barajar(t);
+      return [deDos(n[0], n[1], dos[0]), deDos(n[2], n[3], dos[1]), deTres(t, a, b, c, Math.floor(Math.random() * 4))];
+    };
+
+    caja.innerHTML = `
+      <svg class="escena" viewBox="0 0 320 190" role="img"></svg>
+      <div data-mensaje role="status" tabindex="-1"></div>
+      <div class="opciones" data-botones role="group" aria-label="Qué hacer ahora"></div>`;
+    const svg = caja.querySelector<SVGSVGElement>('svg.escena')!;
+    const mensaje = caja.querySelector<HTMLElement>('[data-mensaje]')!;
+    const opciones = caja.querySelector<HTMLElement>('[data-botones]')!;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    let rondas: Ronda[] = [], n = 0, probado = new Set<string>(), noches = 0, ocupado = false, tocable = false;
+    const r = () => rondas[n];
+    const espera = (ms: number) => new Promise((ok) => setTimeout(ok, quieto.matches ? 0 : ms));
+
+    const sitio = (id: string) => { const c = r().cosas; return c.length === 2 ? [88, 232][c.indexOf(id)] : [56, 160, 264][c.indexOf(id)]; };
+    const casa = (abierta = false) => {
+      const { cosas, ideas, verdad } = r(), m = ideas[verdad].mueve;
+      let pared = `<g fill="#e3c79c">${Array.from({ length: 8 }, (_, i) => `<rect x="${i * 40 + 10}" y="34" width="14" height="121"/>`).join('')}</g>
+        <g transform="translate(${cosas.length === 2 ? 136 : 86} ${cosas.length === 2 ? 60 : 48})"><rect width="${cosas.length === 2 ? 48 : 40}" height="34" fill="#26375c" stroke="#7a4a2a" stroke-width="4"/><circle cx="${cosas.length === 2 ? 34 : 28}" cy="11" r="6" fill="#fdf3cf"/></g>`;
+      if (abierta) {
+        const flecha = (x: number, y: number) => `<path d="M${x - 6} ${y - 9}h12L${x} ${y}Z" fill="#b3261e"/>`;
+        const cable = (d: string) => `<path class="cable" d="${d}" fill="none" stroke="#b3261e" stroke-width="4" stroke-linecap="round"/>`;
+        let hilos = '';
+        if (!m.length) {
+          hilos = cosas.map((id) => cable(`M160 22V44H${sitio(id)}V66`) + flecha(sitio(id), 75)).join('')
+            + `<g transform="translate(160 16)" data-molino><path d="M0 0V18" stroke="#5e574c" stroke-width="5"/><g class="rueda"><path d="M0 0L-4-15H4ZM0 0L-4 15H4ZM0 0L15-4V4ZM0 0L-15-4V4Z" fill="#f7f1e3" stroke="#1f1b16" stroke-width="1.200"/></g><circle r="2.500" fill="#1f1b16"/></g>`;
+        } else {
+          hilos = m.map(([a, b]) => {
+            // El cable largo pasa por fuera del corto, para que se vea que son dos.
+            const largo = Math.abs(sitio(b) - sitio(a)) > 150, lado = (sitio(b) > sitio(a) ? 9 : -9) * (largo ? -1 : 1), hasta = sitio(b) - lado;
+            return cable(`M${sitio(a) + lado} 74V${largo ? 42 : 58}H${hasta}V66`) + flecha(hasta, 75);
+          }).join('');
+        }
+        pared = `<rect y="34" width="320" height="121" fill="#c9ab7c"/><path d="M0 64H320M0 94H320M0 124H320M50 34V64M130 34V64M210 34V64M290 34V64M20 64V94M95 64V94M175 64V94M250 64V94M50 94V124M130 94V124M210 94V124M290 94V124" stroke="#b08f5e" stroke-width="1.500"/>${hilos}`;
+      }
+      svg.innerHTML = `<rect width="320" height="190" fill="#26375c"/><path d="M0 36L30 12H290L320 36Z" fill="#9c4a2f"/><rect y="34" width="320" height="121" fill="#efd8b2"/>${pared}<rect y="155" width="320" height="35" fill="#8a5a34"/><path d="M0 155H320" stroke="#5f3b1f" stroke-width="3"/>
+        ${cosas.map((id) => `<g data-id="${id}" class="${tocable ? 'toca' : ''}" transform="translate(${sitio(id)} 153)"><rect x="-44" y="-80" width="88" height="110" fill="transparent"/>${DIBUJO[id]}<text y="22" font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">${mayus(A(id).el.replace(/^(el|la) /, ''))}</text></g>`).join('')}`;
+      etiqueta([], abierta);
+    };
+    const etiqueta = (en: string[], abierta = false) => {
+      const { cosas, ideas, verdad } = r();
+      svg.setAttribute('aria-label', `Una habitación de la casa. ${cosas.map((id) => `${mayus(A(id).el)} ${en.includes(id) ? A(id).hace : A(id).nada}.`).join(' ')}${abierta ? ` Se ven los cables: ${texto(ideas[verdad], r()).toLowerCase()}.` : ''}`);
+    };
+    const enMarcha = (ids: string[]) => ids.forEach((id) => svg.querySelector(`[data-id="${id}"]`)?.classList.add('on'));
+    const parar = () => svg.querySelectorAll('.on').forEach((g) => g.classList.remove('on'));
+
+    type Boton = [string, () => void, string?];
+    const botones = (l: Boton[], enLista = false) => {
+      const desde = performance.now();
+      opciones.classList.toggle('lista', enLista);
+      opciones.replaceChildren(...l.map(([t, f, clase]) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = t; if (clase) b.className = clase;
+        b.addEventListener('click', () => { if (!ocupado && performance.now() - desde > 450) f(); }); // un toque doble no contesta la pantalla siguiente
+        return b;
+      }));
+    };
+    const ocupar = (si: boolean) => { ocupado = si; opciones.querySelectorAll('button').forEach((b) => b.setAttribute('aria-disabled', String(si))); };
+    // Que se vean a la vez el dibujo y la respuesta (o, si no caben, el dibujo).
+    const alMensaje = () => {
+      mensaje.focus({ preventScroll: true });
+      opciones.scrollIntoView({ block: 'nearest' });
+      if (svg.getBoundingClientRect().top < 0) svg.scrollIntoView({ block: 'start' });
+    };
+    const verOpciones = () => {
+      tocable = true;
+      svg.querySelectorAll('[data-id]').forEach((g) => g.classList.add('toca'));
+      botones([...r().cosas.map((id): Boton => [A(id).tocar, () => tocar(id)]), ['Esperar otra noche', otraNoche], ['Ya sé qué pasa', preguntar, 'clave']]);
+    };
+
+    const empezar = (foco: boolean) => {
+      probado = new Set(); noches = 0; tocable = true;
+      casa();
+      const { cosas, primero } = r();
+      const visto = primero
+        ? `Cuatro noches de esta semana, primero <strong>${pasa(primero)}</strong> y, un segundo después, <strong>${lista(cosas.filter((c) => c !== primero).map(pasa))}</strong>. Las otras tres noches, nada.`
+        : `Unas noches <strong>${lista(cosas.map(pasa))}</strong>, ${cosas.length === 2 ? 'las dos cosas' : 'las tres'} a la vez. Otras noches, nada. Nunca pasa una cosa sin ${cosas.length === 2 ? 'la otra' : 'las otras'}.`;
+      mensaje.innerHTML = `<p><strong>Habitación ${n + 1} de 3.</strong> ${visto}</p><p>¿Por qué pasan juntas estas cosas? Toca un aparato para probar.</p>`;
+      verOpciones();
+      if (foco) alMensaje();
+    };
+    const tocar = async (id: string) => {
+      const van = efectos(r().ideas[r().verdad], id), otros = r().cosas.filter((c) => c !== id);
+      ocupar(true); parar(); probado.add(id);
+      await espera(150); enMarcha([id]);
+      await espera(700); enMarcha(van); etiqueta([id, ...van]);
+      await espera(300);
+      mensaje.innerHTML = `<p>${A(id).tocas}. ${otros.map((o) => `<strong>${mayus(A(o).el)} ${van.includes(o) ? A(o).hace : A(o).nada}.</strong>`).join(' ')}</p>`;
+      ocupar(false); alMensaje();
+    };
+    const otraNoche = async () => {
+      const { cosas, primero } = r(), hay = noches++ % 3 !== 1;
+      ocupar(true); parar();
+      await espera(300);
+      if (hay) { if (primero) { enMarcha([primero]); await espera(900); } enMarcha(cosas); }
+      etiqueta(hay ? cosas : []);
+      await espera(300);
+      const dos = cosas.length === 2;
+      mensaje.innerHTML = `<p>${hay ? `Otra vez ${dos ? 'las dos cosas' : 'las tres cosas'}${primero ? `: primero, ${A(primero).el}` : ' a la vez'}.` : 'Esta noche no ha pasado nada.'} ${noches > 1 ? 'Mirando ya sabes que esas cosas van juntas, pero no por qué.' : ''}</p>`;
+      ocupar(false); alMensaje();
+    };
+    const preguntar = () => {
+      tocable = false; parar(); casa();
+      const visto = [...probado].map((id) => { const van = efectos(r().ideas[r().verdad], id); return `al ${A(id).tocar.toLowerCase()}, ${van.length ? lista(van.map(pasa)) : 'nada más'}`; });
+      mensaje.innerHTML = `<p>${visto.length ? `<strong>Lo que has probado:</strong> ${visto.join('; ')}.` : 'Todavía no has probado nada.'}</p><p>¿Qué crees que pasa?</p>`;
+      botones([...r().ideas.map((idea, i): Boton => [texto(idea, r()), () => responder(i)]), ['Quiero probar más', () => { mensaje.innerHTML = '<p>Adelante. Toca un aparato y mira qué hacen los demás.</p>'; verOpciones(); alMensaje(); }]], true);
+      alMensaje();
+    };
+    // ¿Se podía descartar esta idea con lo que se ha probado (y con lo que se veía desde el principio)?
+    const porOrden = (i: number) => !!r().primero && r().ideas[i].mueve.some(([, b]) => b === r().primero);
+    const distinta = (i: number, id: string) => !igual(efectos(r().ideas[i], id), efectos(r().ideas[r().verdad], id));
+    const responder = (i: number) => {
+      const { cosas, ideas, verdad, primero } = r();
+      if (i === verdad) return acierto();
+      if (porOrden(i)) {
+        const otro = cosas.find((c) => c !== primero)!;
+        mensaje.innerHTML = `<p>No puede ser: ${A(primero!).el} ${A(primero!).hace} <strong>antes</strong>. ${mayus(A(otro).el)} llega después, así que no puede ser la causa.</p>`;
+      } else {
+        const probada = cosas.find((c) => probado.has(c) && distinta(i, c)), id = probada ?? cosas.find((c) => distinta(i, c))!, van = efectos(ideas[i], id);
+        mensaje.innerHTML = `<p>Si fuera así, al ${A(id).tocar.toLowerCase()} ${van.length ? lista(van.map((v) => A(v).haria)) : 'a mano no pasaría nada más'}. ${probada ? 'Lo has probado, y no ha pasado eso.' : '¿Lo pruebas?'}</p>`;
+      }
+      verOpciones(); alMensaje();
+    };
+    const acierto = () => {
+      const { cosas, ideas, verdad } = r(), m = ideas[verdad].mueve;
+      const posibles = ideas.filter((_, i) => i !== verdad && !porOrden(i) && ![...probado].some((id) => distinta(i, id)));
+      tocable = false; casa(true); enMarcha(cosas); etiqueta(cosas, true);
+      svg.querySelector('[data-molino]')?.classList.add('on');
+      const todas = cosas.length === 2 ? 'las dos cosas' : 'las tres cosas';
+      const abre = m.length
+        ? `La tía Engracia abre la pared. ${texto(ideas[verdad], r())}. Ella puso un temporizador que algunas noches pone en marcha solo ${A(m[0][0]).el}. Del resto se encargan los cables.`
+        : `La tía Engracia abre la pared. Hay un <strong>molino en el tejado</strong>: las noches de viento, pone en marcha ${todas}. Sin viento, no pasa nada.`;
+      const seguro = posibles.length
+        ? `Has acertado, pero ¿cómo lo sabías? Con lo que habías probado también podía ser esto otro: «${texto(posibles[0], r())}».`
+        : 'Y no ha sido suerte: tus pruebas descartaban las otras respuestas.';
+      mensaje.innerHTML = `<p><strong>${posibles.length ? 'Sí, es eso.' : '¡Eso es!'}</strong> ${abre}</p><p>${seguro}</p>`;
+      botones([n < rondas.length - 1 ? ['Siguiente habitación', () => { n++; empezar(true); }] : ['Salir de la casa', planta]]);
+      alMensaje();
+    };
+
+    const planta = () => {
+      const maceta = (x: number, alto: number, piedra: boolean) => `<g transform="translate(${x} 150)"><path d="M0-26V${-26 - alto}" stroke="#3c8547" stroke-width="5"/>${Array.from({ length: Math.floor(alto / 16) }, (_, i) => `<ellipse cx="${i % 2 ? 11 : -11}" cy="${-34 - i * 16}" rx="12" ry="6" transform="rotate(${i % 2 ? -25 : 25} ${i % 2 ? 11 : -11} ${-34 - i * 16})" fill="#5cb567"/>`).join('')}
+        <path d="M-24-28H24L18 0H-18Z" fill="#c4693a"/>${piedra ? '<path d="M8-28L12-42L20-40L23-28Z" fill="#8d4fc0" stroke="#5b2d82" stroke-width="1.500"/>' : ''}</g>`;
+      svg.innerHTML = `<rect width="320" height="190" fill="#f3e6cb"/><rect x="26" y="14" width="268" height="112" fill="#bfe3f5" stroke="#fffaf0" stroke-width="8"/><circle cx="250" cy="44" r="16" fill="#ffd24d"/><rect y="150" width="320" height="40" fill="#8a5a34"/>${maceta(100, 34, true)}${maceta(212, 66, true)}
+        <path d="M134 108H172M164 100L174 108L164 116" fill="none" stroke="#1f1b16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g font-family="system-ui, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#fff"><text x="100" y="174">En marzo</text><text x="212" y="174">En mayo</text></g>`;
+      svg.setAttribute('aria-label', 'La planta de Bruno junto a una ventana, con una piedra morada en la maceta. En marzo era pequeña; en mayo es el doble de alta.');
+      mensaje.innerHTML = '<p>Fuera de la casa no se pueden abrir las paredes. En marzo, Bruno puso una piedra morada en la maceta de su planta. En mayo es el doble de alta. «¡Es la piedra!», dice.</p><p>¿Qué prueba lo aclararía mejor?</p>';
+      botones(PRUEBAS.map(([t], i): Boton => [t, () => final(i)]), true);
+      alMensaje();
+    };
+    const PRUEBAS: [string, string][] = [
+      ['Dejar la piedra y medir la planta en julio', 'Si sigue creciendo, tampoco sabrás por qué: las plantas crecen en primavera y verano, con piedra o sin ella.'],
+      ['Poner piedras moradas en todas sus plantas', 'Si crecen todas, seguirás sin saber si habrían crecido igual sin piedra.'],
+      ['Juntar diez plantas iguales y poner la piedra solo en cinco, elegidas por sorteo', 'Dales a las diez la misma luz y la misma agua. Si las cinco con piedra crecen más o menos como las otras, no parece que la piedra ayude. Si crecen bastante más, habrá que tomársela en serio.'],
+    ];
+    const final = (i: number) => {
+      if (i !== 2) {
+        mensaje.innerHTML = `<p>${PRUEBAS[i][1]} ¿Con qué podrías comparar?</p>`;
+        botones(PRUEBAS.map(([t], k): Boton => [t, () => final(k)]).filter((_, k) => k !== i), true);
+        return alMensaje();
+      }
+      mensaje.innerHTML = `<p><strong>¡Buena prueba!</strong> ${PRUEBAS[2][1]}</p>
+        <p>Si dos cosas van juntas, aún no sabes por qué. Quizá una mueve a la otra, quizá las mueve <strong>algo que no se ve</strong> o quizá es casualidad. Para averiguarlo, cambia una sola cosa y compara.</p>`;
+      botones([['Jugar otra vez, con otros cables', () => { rondas = partida(false); n = 0; empezar(true); }]]);
+      alMensaje();
+    };
+    svg.addEventListener('click', (e) => {
+      const id = (e.target as Element).closest('[data-id]')?.getAttribute('data-id');
+      if (id && tocable && !ocupado) tocar(id);
+    });
+    rondas = partida(true);
+    empezar(false);
+  }
+</script>

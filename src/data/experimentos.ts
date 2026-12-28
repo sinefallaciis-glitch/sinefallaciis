@@ -5,7 +5,7 @@
 // Títulos, preguntas e introducciones nunca nombran la falacia ni el sesgo. Orden: del más fácil al más difícil dentro de cada grupo.
 export interface Experimento {
   id: string;
-  componente: 'maquina' | 'patio' | 'diana' | 'remedio' | 'podcast' | 'detector';
+  componente: 'maquina' | 'patio' | 'diana' | 'remedio' | 'podcast' | 'detector' | 'cables';
   titulo: string;
   pregunta: string; // en la tarjeta del listado
   intro: string; // HTML: lo que hace falta saber para jugar
@@ -43,6 +43,19 @@ export const experimentos: Experimento[] = [
     ficha: '/falacias/generalizacion-apresurada/',
     nombre: 'la generalización apresurada',
     pensar: '«En este cole casi todos juegan a ese juego», dice Leo, que ha preguntado a sus cinco mejores amigos. ¿Por qué puede estar equivocado? ¿A quién preguntarías tú?',
+  },
+  {
+    id: 'la-casa-de-los-cables',
+    componente: 'cables',
+    titulo: 'La casa de los cables',
+    pregunta: 'La lámpara se enciende y, un segundo después, canta el cuco. ¿Quién pone en marcha a quién?',
+    intro: 'En casa de la tía Engracia, inventora, las cosas se ponen en marcha solas por la noche. Los cables van por dentro de las paredes. Averigua qué pasa en cada habitación <strong>sin abrir la pared</strong>.',
+    desde9: true,
+    duracion: '5 minutos',
+    explicacion: 'En todas las habitaciones, las cosas se ponían en marcha juntas, y solo con mirar no se podía saber por qué. Unas veces ninguna movía a la otra: era el viento. Otras veces, una sí movía a la otra. Se descubre al tocar una sola cosa y mirar qué hacen las demás.',
+    ficha: '/falacias/causa-falsa/',
+    nombre: 'la causa falsa',
+    pensar: 'En un cole de primaria, quienes calzan un número más grande leen más deprisa. ¿Los pies grandes ayudan a leer? ¿Qué puede haber detrás de las dos cosas?',
   },
   {
     id: 'la-regla-secreta',

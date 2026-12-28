@@ -2,6 +2,26 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-28 (lunes) · «Causa falsa» empieza jugando: la casa de los cables
+
+**Hecho** (ninguna ficha nueva: mejorar una de las ideas más importantes, que solo era texto)
+- **«Causa falsa» empieza con un experimento** (/falacias/causa-falsa/ y /juegos/experimentos/la-casa-de-los-cables/; `src/components/Cables.astro`; desde 9 años). En casa de una inventora, dos aparatos se ponen en marcha siempre juntos.
+  ¿Uno mueve al otro, es al revés o los mueve algo que no se ve? Esperar otra noche no lo aclara; tocar uno y mirar qué hace el otro, sí. Tres habitaciones, la última con una cadena de tres, y un caso de la vida diaria (la planta de Bruno).
+  Si se acierta sin haberlo probado, el juego lo dice: «¿cómo lo sabías?», y enseña qué otra respuesta seguía siendo posible. Al repetir cambian los aparatos y los cables. Sin JavaScript queda la explicación escrita.
+- Es el séptimo experimento de /juegos/experimentos/ (cuarto desde 9 años), con su dibujo y su imagen para compartir.
+- **Lector escéptico y pedagógica** (un solo revisor, jugando antes de ver el código): tres obligatorios, hechos. El mejor: en la habitación 3 se daba por mala una respuesta que era cierta («el robot pone en marcha las otras dos»); ahora las respuestas dicen
+  por dónde van los cables. Releyó después los textos en voz alta: sin obligatorios; sus tres frases, cambiadas.
+- **Rigor y QA** (otro revisor): 336 habitaciones al azar contra un modelo propio, sin errores de lógica. Tres obligatorios, hechos (el dibujo de la cadena parecía otra cosa; «la piedra no hace nada» exageraba con cinco plantas). La definición de causa falsa no la pudo contrastar con una fuente
+  abierta; no ha cambiado en la ficha. Los arreglos posteriores los he comprobado yo, no el segundo revisor.
+- PR #105 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad y con un lector de pantalla real.
+
+**KPIs antes → después**
+- Falacias y sesgos con experimento 6 → 7 · la ficha, 13,2 → 14,7 de 16 pantallas · páginas 137 → 138 · fichas 79 (sin cambios) · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 10 visitas estimadas en 7 días.
+
+**Siguiente**: dejar preparado el primer paso para darse a conocer en enero (`docs/DIFUSION.md`).
+
 ## 2026-12-27 (domingo, 10.ª revisión) · Cada enlace que se comparte enseña su dibujo, y las barajas también
 
 **Hecho** (nada nuevo que leer: preparar la web para enseñarla en enero)

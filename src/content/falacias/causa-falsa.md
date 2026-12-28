@@ -14,6 +14,20 @@ tambienLlamada: [post hoc, cum hoc ergo propter hoc, «correlación no es causa�
 orden: 7
 ---
 
+## Pruébalo: la casa de los cables
+
+En casa de la tía Engracia, inventora, las cosas se ponen en marcha solas por la noche. Los cables van por dentro de las paredes. Averigua qué pasa en cada habitación **sin abrir la pared**.
+
+<div class="cables" data-cables></div>
+
+<details>
+<summary>El truco del juego (ábrelo cuando hayas jugado)</summary>
+
+La primera vez que juegas, las habitaciones son estas. En la primera se enciende la lámpara y, un segundo después, canta el cuco. Parece que la lámpara lo pone en marcha. Pero si la
+enciendes tú, el cuco no canta: a la lámpara y al cuco los mueve un molino del tejado, las noches de viento. En la segunda, la pecera sí pone en marcha
+el gramófono. En la tercera, el robot arranca el tren, y el tren, la tetera. Mirando no se nota la diferencia. Tocando una cosa cada vez, sí.
+</details>
+
 ## Qué es
 
 Se comete cuando damos por hecho que una cosa **causa** otra solo porque pasó **antes**, o porque las dos
