@@ -2,6 +2,27 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-29 (martes, 3.ª revisión) · «Se dice, se comenta», el juego grande
+
+**Petición de Miguel**: «El caso de los calcetines» le pareció simplón. Quiere un juego más avanzado, con historias y escenarios, de 30 minutos a una hora, con subniveles y partida guardada, que **se mejore en cada iteración igual que la web**. Eligió el tema (un periódico) y la edad (desde 12 años
+y adultos). «Los calcetines» se publica como juego corto (PR #110, que aprueba él).
+
+**Hecho**
+- **«Se dice, se comenta»** (/juegos/se-dice-se-comenta/). En La Gaceta de Valdecotorra hay menos horas que pistas: se entrevista, se comprueba y se decide qué se publica y en qué se apoya. Lo publicado cambia el pueblo (quien fue señalado no te abre la puerta; rectificar igual de grande la reabre). Tres capítulos:
+  una fuente «envenenada», una «pantera» y la cuenta anónima que lo cuenta todo. Ocho subniveles (una tabla con los sanos, tirar del hilo, medir una foto, un eje trucado, un careo…), ocho finales, seis herramientas con su ficha y tres partidas guardadas. Escenarios y personajes, dibujos propios.
+- `LEEME.md` en su carpeta explica cómo añadir un capítulo. Regla nueva en `CLAUDE.md` y prioridad en el backlog.
+- **Lector escéptico, pedagógica y voz alta** (dos lecturas, jugando antes de ver el código): 28 obligatorios y luego seis, hechos. El mejor: un juego sobre «¿y cómo lo sabemos?» dejaba publicar, y premiaba, cosas que no se habían averiguado. De ahí salen los titulares que aciertan sin haberlo demostrado.
+- **Rigor** (otro revisor): datos correctos; dos obligatorios, hechos («había bacterias» no prueba nada: casi todo las tiene). Las alturas de los animales, solo contrastadas en Wikipedia.
+- **QA** (otro revisor): 79 conversaciones sin caminos rotos, 600 partidas al azar, los ocho finales alcanzados y una partida solo con teclado. Cuatro obligatorios, hechos. Tras los arreglos he repetido yo las partidas al azar y una entera con guion; los seis últimos cambios de texto no los ha releído otra persona.
+- Sin *issues* de lectores.
+
+**Sin comprobar**: en un móvil de verdad, con lector de pantalla real, cómo suena y cuánto dura jugado por una persona (los 30 minutos son una estimación por palabras y decisiones). Con el texto al 200 % se pisan etiquetas del mapa.
+
+**KPIs antes → después**
+- Juegos 8 → 9 · páginas 142 → 144 · /juegos/ 8,2 → 8,8 de 10 pantallas · /para/adultos/ 9,9 · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots).
+
+**Siguiente**: el capítulo 4 y más consecuencias que pasen de un capítulo a otro.
+
 ## 2026-12-29 (martes, 2.ª revisión) · «El caso de los calcetines»: cuando la primera idea sí es buena
 
 **Hecho** (juego nuevo, pareja de «El poto mustio», donde la primera idea falla: jugando solo a aquel se podía aprender que la primera idea siempre está mal)

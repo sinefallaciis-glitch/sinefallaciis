@@ -26,6 +26,10 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Sala de escape** hecha el 23-12 (/recursos/sala-de-escape-el-armario-de-la-musica/, 9-12 y clase). Para otra: escribir
     en la ficha `<form class="candado" data-candado="1234" hidden>` y `<details class="armario">`; `Candado.astro` se carga
     solo. Siguiente: si se usa, una para adolescentes (capturas y mensajes) y abrir el DOI de Wason (1968) para confirmarlo.
+  - **«Se dice, se comenta», el juego grande** (Miguel, 29-12; `public/juegos/se-dice-se-comenta/`, leer su `LEEME.md`): PRIORIDAD, algo en cada revisión. Hoy: 3 capítulos, 8 subniveles, 8 finales, unos 30 minutos por partida; Miguel quiere llegar a una hora.
+    Siguiente, por orden: (1) **capítulo 4** (ideas: una encuesta con la pregunta trucada; una foto antigua que se hace pasar por nueva; un concurso con jurado amigo), cuidando que los finales sigan cuadrando; (2) **más ecos entre capítulos** (hoy el 1 solo afecta a Paqui;
+    Samuel, más seco si culpaste a la fuente); (3) que las malas preguntas cuesten algo con Paqui y Rosario, como con Eulogio; (4) una pregunta oculta en el careo que se abra con olfato; (5) animaciones (la fuente, la batida); (6) texto al 200 % en el móvil: se pisan etiquetas del mapa.
+    Si gusta: ponerlo el primero de «Para jugar» en la portada (sustituyendo) y una ficha para clase, un capítulo por sesión.
   - **Mejorar los videojuegos y hacerlos más atractivos** (petición de Miguel, 23-12): PRIORIDAD. La Bruma: niveles, sonido, racha,
     repaso y cuatro frases por falacia hechos el 23-12; cuatro barrios hechos el 24-12 (función `obra` y `BARRIOS` de `juego.html`); probar en un móvil de verdad. **El Trilero**: urraca, cubiletes que se mueven,
     sonido y «La revancha» hechos el 23-12 (4.ª revisión). Siguiente: más tratos (constante `T` de `juego.html`, hoy 11 con trampa y 6
@@ -43,7 +47,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Juegos nuevos: el razonamiento es la forma de jugar** (Miguel, 27-12). Ni reflejos ni botones por pulsar. «A la caza del bulo» (persecución en 3D): **descartado por Miguel el 27-12** (PR #98). No volver a proponerlo.
   - Clase preparada «Puntería a ciegas» y página de docentes rehecha: **descartadas por Miguel el 27-12** (PR #97). No volver a proponerlas.
   - «El último trozo de tarta» (juegos de sobremesa): **descartado por Miguel el 23-12**. No volver a proponerlo.
-  - **Bloque «Para jugar» en la portada** (23-12, con dibujos desde el 24-12; portada en 8,7 de 10 pantallas; /juegos/ en 8,2 desde el 29-12: caben ~3 más): cambiar sus seis enlaces de vez en cuando
+  - **Bloque «Para jugar» en la portada** (23-12, con dibujos desde el 24-12; portada en 8,7 de 10 pantallas; /juegos/ en 8,8 desde el 29-12: caben ~2 más): cambiar sus seis enlaces de vez en cuando
     (constante `paraJugar` en `src/pages/index.astro`) y, cuando haya visitas, ver cuáles se abren.
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
   `npm run kpis`): **32/32 desde el 21-12** (peques completo con «El canguro Simón y los pañuelos de colores»).
