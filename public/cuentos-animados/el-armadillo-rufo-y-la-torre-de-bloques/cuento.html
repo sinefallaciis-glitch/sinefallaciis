@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El armadillo Rufo y la torre de bloques</title>
+<!-- Cuento animado para tocar (29-12-2026). Dibujos SVG, música y sonidos propios. El guion está en PASOS; cómo se escribe, al principio de
+     /cuentos-animados/motor.js. El texto largo sigue en src/content/cuentos/el-armadillo-rufo-y-la-torre-de-bloques.md: si cambia la historia, cambiar los dos.
+     Dos claves: cuando Matilde habla de la torre, Rufo contesta sobre las canicas (se ve en los globos: ella piensa en bloques y él en canicas); y nadie
+     le convence hablando: lo decide la torre, que pone quien juega. -->
+<link rel="stylesheet" href="/cuentos-animados/cuento.css">
+<style>
+body{background:#c98f52}
+.pelota,.ceja,.susto,.arriba,.altisimo{display:none}
+.bola .cuerpo{display:none}.bola .pelota{display:block}
+.enfado .ceja,.asombro .susto{display:block}
+.enfado .boca .cerrada{transform:scaleY(-1);transform-box:fill-box;transform-origin:center}
+.asombro .boca .cerrada{display:none}.asombro .boca .abierta{display:block}
+.alza .arriba{display:block}.alza .abajo{display:none}
+.bola .giro{animation:gira 1.1s linear infinite;transform-box:fill-box;transform-origin:center}
+.bola.quieta .giro{animation:none}
+.puntillas .arriba{display:none}.puntillas .altisimo{display:block}
+.puntillas .cue{animation:none;transform:translateY(-12px)}.puntillas .pies{transform:translateY(8px) scaleY(1.2)}
+.estira .cue{animation:none;transform:scale(.9,1.2);transition:transform .7s}
+.cae{animation:cae .34s cubic-bezier(.5,0,.9,.6) both}
+@keyframes cae{from{transform:translateY(-46px)}80%{transform:none}90%{transform:translateY(-3px)}to{transform:none}}
+.tiembla{animation:tiembla .5s ease-in-out infinite;transform-origin:0 0}
+@keyframes tiembla{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3.5deg)}}
+.vuelca{animation:vuelca .95s linear both}
+@keyframes vuelca{0%{transform:none}22%{transform:translate(calc(var(--dx)*.18),-6px) rotate(calc(var(--r)*.1))}70%{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}82%{transform:translate(calc(var(--dx)*1.03),calc(var(--dy) - 11px)) rotate(var(--r))}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+.polvo{animation:polvo .8s .6s ease-out both}
+@keyframes polvo{from{opacity:0;transform:scale(.4)}30%{opacity:.8}to{opacity:0;transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.vuelca{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}.polvo{opacity:0}}
+</style>
+</head>
+<body>
+<script src="voz/voces.js"></script>
+<script src="/cuentos-animados/motor.js"></script>
+<script>
+(()=>{
+const {$,ojos,boca,moflete,sombra,pon,quita,clase,globo,son}=Cuento;
+const T='#2c1a26';
+/* ---------- Bloques ---------- */
+// r: el rojo enorme · m: medianos · p: pequeñitos. [ancho, alto]
+const TAM={r:[104,42],m:[62,23],p:[34,15]};
+const MED=['#3f8fcf','#58a85a','#8a5fc0','#f0a02e'],PEQ=['#f2c230','#ee7d5a','#46b2b9','#d8639a','#8bbf4d','#5b78c9'];
+const bloque=(t,c)=>{const [w,h]=TAM[t];return `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${t==='p'?3.5:5}" fill="${c}"/><rect x="${-w/2}" y="${h/2-h*.2}" width="${w}" height="${h*.2}" rx="2.500" fill="#2c1a26" opacity=".16"/><rect x="${-w/2+5}" y="${-h/2+3.5}" width="${w*.5}" height="${t==='r'?6:3}" rx="2" fill="#fff" opacity=".5"/>${t==='r'?'<path d="M0-13l3.900 8 8.700 1-6.400 6 1.700 8.600L0 6.400l-7.900 4.200 1.700-8.600-6.400-6 8.700-1z" fill="#ffd34f"/>':''}`};
+const color=l=>{let m=0,p=0;return l.map(t=>t==='r'?'#d8392c':t==='m'?MED[m++%4]:PEQ[p++%6])};
+// Una torre: `l`, de abajo arriba; `o`, cómo se coloca cada bloque: {nuevo:true} cae el último, {vuelca:[[dx,x del suelo,giro]…]} se derrumba.
+const torre=(l,x,y,k=1,o={})=>{const cs=color(l),L=o.ladeo||[];let h=0;const g=l.map((t,j)=>{const a=TAM[t][1],cy=-h-a/2;h+=a;const v=o.vuelca?.[j];
+ return `<g transform="translate(${L[j]||0} ${cy})"><g class="${v?'vuelca':o.nuevo&&j===l.length-1?'cae':''}"${v?` style="--dx:${v[0]}px;--dy:${v[1]-cy}px;--r:${v[2]}deg"`:''}>${bloque(t,cs[j])}</g></g>`}).join('');
+ return `<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="1" rx="${TAM[l[0]]?.[0]*.62||0}" ry="5" fill="#7a3a16" opacity=".22"/><g class="${o.tiembla?'tiembla':''}">${g}</g>${o.vuelca?'<g class="polvo" fill="#fff6e4"><circle cx="-56" cy="-8" r="12"/><circle cx="62" cy="-10" r="15"/><circle cx="92" cy="-4" r="10"/><circle cx="-84" cy="-4" r="9"/></g>':''}</g>`};
+const MAL=['p','p','m','r'],BIEN=['r','m','m','m','m','p','p','p','p','p','p'];
+const canica=(x,y,r,c,d)=>`<g transform="translate(${x} ${y}) scale(${r/20})"><circle r="20" fill="${c}"/><path d="M-13-8Q0-16 6-3T15 9Q4 12-3 3T-13-8z" fill="${d}"/><circle cx="-7" cy="-9" r="4.500" fill="#fff" opacity=".85"/></g>`;
+const CAN=[canica(160,124,30,'#f0a02e','#fff1c4'),canica(240,124,30,'#5bbf74','#e4ffd9'),canica(200,122,46,'#2f7fd0','#bfe6ff')];
+const canicas=n=>n===1?`<g transform="translate(40 0)">${CAN[0]}</g>`:n===2?CAN[0]+CAN[1]:CAN[2];
+// Lo que piensa Rufo cuando debería pensar en la torre: Matilde y las canicas.
+const enfados=n=>(n===1?canica(136,124,28,'#f0a02e','#fff1c4'):n===2?canica(110,124,25,'#f0a02e','#fff1c4')+canica(168,124,25,'#5bbf74','#e4ffd9'):canica(136,122,42,'#2f7fd0','#bfe6ff'))+`<g transform="translate(258 192) scale(.86)">${DIB.matilde()}</g>`;
+const ideaTorre=()=>torre(['r','m','m','p','p'],200,190,1.18);
+/* ---------- Personajes (los pies, en 0,0) ---------- */
+const CO='#a08c80',CL='#cbb8a7',OS='#6e5c54',PI='#f7d3be',PO='#efc0a9';
+const DIB={
+matilde:()=>`${sombra(38)}<g class="cue"><path d="M24-14Q52-14 56-34Q46-40 30-28z" fill="#6b4630"/><g class="pies"><ellipse cx="-15" cy="-5" rx="15" ry="7" fill="#5b3a28"/><ellipse cx="15" cy="-5" rx="15" ry="7" fill="#5b3a28"/></g><path d="M-33-10Q-46-46-26-78H26Q46-46 33-10Q0 4-33-10z" fill="#a8744a"/><path d="M-22-12Q-30-44-15-70H15Q30-44 22-12Q0-4-22-12z" fill="#e9c79b"/>
+<path d="M-24-52Q0-44 24-52L28-14Q0-4-28-14z" fill="#3f8fa8"/><path d="M-24-52L-16-76M24-52L16-76" stroke="#3f8fa8" stroke-width="5"/><circle cx="-12" cy="-32" r="5" fill="#ffd34f"/><circle cx="10" cy="-22" r="4" fill="#ee7d5a"/><circle cx="14" cy="-40" r="3" fill="#fff"/>
+<g class="abajo"><path d="M-30-66q-16 14-7 32M30-66q16 14 7 32" fill="none" stroke="#a8744a" stroke-width="12" stroke-linecap="round"/><circle cx="-37" cy="-33" r="7" fill="#6b4630"/><circle cx="37" cy="-33" r="7" fill="#6b4630"/></g><g class="arriba"><path d="M-28-68Q-68-96-62-148M28-68q17 14 8 32" fill="none" stroke="#a8744a" stroke-width="12" stroke-linecap="round"/><circle cx="-62" cy="-152" r="7" fill="#6b4630"/><circle cx="36" cy="-34" r="7" fill="#6b4630"/></g>
+<circle cx="-27" cy="-126" r="10" fill="#8a5c3a"/><circle cx="27" cy="-126" r="10" fill="#8a5c3a"/><circle cx="-27" cy="-125" r="5" fill="#e9c79b"/><circle cx="27" cy="-125" r="5" fill="#e9c79b"/><path d="M-37-98Q-38-136 0-136T37-98Q36-68 0-68T-37-98z" fill="#a8744a"/><path d="M-14-135Q0-124 14-135Q8-140 0-139Q-8-140-14-135z" fill="#6b4630"/><ellipse cx="0" cy="-86" rx="23" ry="16" fill="#f3dcb8"/><ellipse cx="0" cy="-96" rx="7" ry="5" fill="#4a2c1e"/><path d="M-5-82h10v9q-5 3-10 0z" fill="#fff" stroke="#c9b48a" stroke-width="1.200"/><path d="M0-82v9" stroke="#c9b48a" stroke-width="1.200"/><circle cx="-14" cy="-106" r="7.500" fill="#fff"/><circle cx="14" cy="-106" r="7.500" fill="#fff"/>${ojos(0,-105,13.5,4.8)}<path class="susto" d="M-22-118q8-6 14-3M22-118q-8-6-14-3" fill="none" stroke="${T}" stroke-width="3.200" stroke-linecap="round"/>${moflete(0,-90,27)}${boca(0,-85,6)}</g>`,
+mesa:()=>`<ellipse cx="0" cy="0" rx="64" ry="7" fill="#7a3a16" opacity=".22"/><path d="M-50-44V-2M50-44V-2" stroke="#a8713a" stroke-width="10" stroke-linecap="round"/><path d="M-64-54H64V-42H-64z" fill="#e0a85c"/><path d="M-64-46H64V-41H-64z" fill="#b97e4a"/><path d="M-34-55L-26-72H22L28-55z" fill="#fff"/><circle cx="-2" cy="-63" r="5" fill="#ffc22e"/><path d="M-13-63h4M5-63h4M-2-71v2M-10-69l3 2M6-69l-3 2" stroke="#ffc22e" stroke-width="2" stroke-linecap="round"/><path d="M38-70h16v15H38z" fill="#46b2b9"/><path d="M43-70L40-88M50-70L55-90" stroke="#a8713a" stroke-width="3" stroke-linecap="round"/><path d="M38-87q2-8 4 0zM53-89q3-8 5 0z" fill="#d8392c" stroke="#d8392c" stroke-width="2"/>`,
+rufo:()=>`${sombra(42)}<g class="cue"><g class="cuerpo"><path d="M-30-16Q-62-10-66-34" fill="none" stroke="${CO}" stroke-width="10" stroke-linecap="round"/>
+<path d="M8-6Q-34 0-42-34Q-46-78-12-92Q14-98 26-80Q34-40 24-8z" fill="${CO}"/><path d="M-41-42Q-20-36 4-42L6-80Q-10-94-24-84Q-40-72-41-42z" fill="${CL}"/><path d="M-41-36Q-18-28 6-34M-42-50Q-18-42 6-48M-39-64Q-18-56 6-62M-32-77Q-14-70 6-76" fill="none" stroke="${OS}" stroke-width="4.500" stroke-linecap="round"/><g fill="${CL}"><circle cx="-30" cy="-20" r="3"/><circle cx="-18" cy="-14" r="3"/><circle cx="-5" cy="-18" r="3"/></g>
+<g class="pies"><ellipse cx="-8" cy="-5" rx="15" ry="7" fill="${PO}"/><ellipse cx="22" cy="-5" rx="15" ry="7" fill="${PO}"/></g><path d="M-2-10Q-10-56 8-80H26Q40-46 30-12Q14-2-2-10z" fill="${PI}"/>
+<g class="abajo"><path d="M6-62Q14-40 34-42" fill="none" stroke="${PO}" stroke-width="11" stroke-linecap="round"/></g><g class="arriba"><path d="M14-66Q48-96 52-134" fill="none" stroke="${PO}" stroke-width="11" stroke-linecap="round"/><circle cx="52" cy="-136" r="7.500" fill="${PO}"/></g><g class="altisimo"><path d="M14-66Q58-116 72-164" fill="none" stroke="${PO}" stroke-width="11" stroke-linecap="round"/><circle cx="72" cy="-168" r="7.500" fill="${PO}"/></g>
+<path d="M-12-122Q-24-150-13-158Q2-150 4-126zM12-126Q12-154 24-159Q35-148 26-122z" fill="${PO}"/><path d="M-9-126Q-17-146-12-151Q-3-144-2-127zM16-128Q17-148 23-152Q29-143 22-127z" fill="#d67f78"/>
+<path d="M-24-104Q-24-134 6-134Q34-134 44-108Q60-102 66-93Q64-84 50-80Q30-72 8-74Q-24-76-24-104z" fill="${PI}"/><path d="M-23-108Q-20-134 8-134Q30-133 40-116Q10-124-23-108z" fill="${CO}"/><path d="M-10-126q8-4 17-4" stroke="${CL}" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="65" cy="-94" r="6.500" fill="#4a2c1e"/><circle cx="63" cy="-96" r="1.800" fill="#fff" opacity=".8"/>
+<circle cx="4" cy="-103" r="8" fill="#fff"/><circle cx="30" cy="-103" r="8" fill="#fff"/>${ojos(18,-102,12.5,5)}<path class="ceja" d="M-6-118L12-111M42-117L25-111" fill="none" stroke="${T}" stroke-width="4" stroke-linecap="round"/><path class="susto" d="M-4-117q6-6 13-4M25-121q7-1 12 5" fill="none" stroke="${T}" stroke-width="3.400" stroke-linecap="round"/><ellipse cx="-6" cy="-88" rx="6.500" ry="4.500" fill="#f0938a" opacity=".7"/>${boca(36,-86,6.5)}</g>
+<g class="pelota"><g class="giro"><circle cx="0" cy="-42" r="42" fill="${CO}"/><path d="M-30-71A42 42 0 0 1 30-71L22-13A42 42 0 0 1-22-13z" fill="${CL}"/><path d="M-30-71Q-20-42-24-8M-15-80Q-9-42-11-2M0-84V0M15-80Q9-42 11-2M30-71Q20-42 24-8" fill="none" stroke="${OS}" stroke-width="4.500" stroke-linecap="round"/><g fill="${CL}"><circle cx="-34" cy="-46" r="3"/><circle cx="-33" cy="-32" r="3"/><circle cx="34" cy="-46" r="3"/><circle cx="33" cy="-32" r="3"/></g><path d="M20-79Q34-98 44-92Q46-78 32-68z" fill="${PO}"/><path d="M27-78Q35-88 40-87Q40-79 32-73z" fill="#d67f78"/></g></g></g>`,
+dora:()=>`<g class="cue"><path d="M-12-14l-6 12M12-14l6 12M0-12V0" stroke="${T}" stroke-width="4" stroke-linecap="round"/><g class="ala" style="transform-origin:-14px -46px"><path d="M-14-46Q-52-66-58-34Q-40-20-14-32z" fill="#dff3fa" opacity=".85" stroke="#9cc7d6" stroke-width="2"/></g><g transform="scale(-1 1)"><g class="ala" style="transform-origin:-14px -46px"><path d="M-14-46Q-52-66-58-34Q-40-20-14-32z" fill="#dff3fa" opacity=".85" stroke="#9cc7d6" stroke-width="2"/></g></g><path d="M-32-32Q-32-62 0-62T32-32Q30-8 0-8T-32-32z" fill="#d8392c"/><path d="M0-62V-8" stroke="${T}" stroke-width="3.500"/><g class="puntos" fill="${T}"><circle cx="-17" cy="-40" r="5.500"/><circle cx="17" cy="-40" r="5.500"/><circle cx="-14" cy="-21" r="5"/><circle cx="14" cy="-21" r="5"/></g><path d="M-9-93Q-12-108-22-108M9-93Q12-108 22-108" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><circle cx="-23" cy="-108" r="4" fill="${T}"/><circle cx="23" cy="-108" r="4" fill="${T}"/><path d="M-26-74Q-26-97 0-97T26-74Q24-54 0-54T-26-74z" fill="#3a2736"/><ellipse cx="0" cy="-70" rx="21" ry="14" fill="#f7d3be"/><circle cx="-10" cy="-77" r="8" fill="#fff"/><circle cx="10" cy="-77" r="8" fill="#fff"/>${ojos(0,-76,9.5,5)}${moflete(0,-66,16)}${boca(0,-65,5)}</g>`
+};
+/* ---------- Decorado: el rincón de construcciones ---------- */
+const lin=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const defs=`<defs>${lin('gPar','#bfe3e4','#e2f1e4')}${lin('gSue','#e0ab6b','#c98f52')}</defs>`;
+const libro=(x,h,w,c)=>`<rect x="${x}" y="${178-h}" width="${w}" height="${h}" rx="2" fill="${c}"/><rect x="${x+2}" y="${186-h}" width="${w-4}" height="4" fill="#fff" opacity=".55"/>`;
+const estante=(x)=>`<g transform="translate(${x} 0)"><rect x="-8" y="96" width="176" height="184" rx="6" fill="#b97e4a"/><rect y="104" width="160" height="74" fill="#8a5a35"/><rect y="188" width="160" height="80" fill="#8a5a35"/>${libro(8,56,14,'#d8392c')}${libro(24,48,12,'#3f8fcf')}${libro(38,60,15,'#58a85a')}${libro(55,50,11,'#f2c230')}<circle cx="104" cy="156" r="22" fill="#ee7d5a"/><path d="M83 150q21-12 42 0M104 134v44" stroke="#fff" stroke-width="4" fill="none"/><g transform="translate(40 268)"><path d="M-30-46H30L24 0H-24z" fill="#46b2b9"/><g transform="translate(-10 -52) rotate(-14)">${bloque('p','#f2c230')}</g><g transform="translate(14 -54) rotate(16)">${bloque('p','#d8639a')}</g></g><g transform="translate(118 268)"><path d="M-32-12V-38H4V-12z" fill="#58a85a"/><path d="M4-12V-32H20L32-20V-12z" fill="#f2c230"/><path d="M10-28h8l8 8H10z" fill="#dff3fa"/><circle cx="-18" cy="-8" r="8" fill="#3a2736"/><circle cx="18" cy="-8" r="8" fill="#3a2736"/><circle cx="-18" cy="-8" r="3" fill="#cbb8a7"/><circle cx="18" cy="-8" r="3" fill="#cbb8a7"/></g></g>`;
+const ventana=x=>`<g transform="translate(${x} 0)"><rect x="-6" y="44" width="124" height="130" rx="8" fill="#fffdf6"/><rect x="4" y="54" width="104" height="110" fill="#8fd3ee"/><path d="M4 140Q40 116 70 134T108 128V164H4z" fill="#8bbf6d"/><circle cx="84" cy="78" r="13" fill="#ffd34f"/><path d="M56 54V164M4 108H108" stroke="#fffdf6" stroke-width="6"/><rect x="-14" y="170" width="140" height="11" rx="5" fill="#e2d2b4"/></g>`;
+const dibujo=(x,y,g,h)=>`<g transform="translate(${x} ${y}) rotate(${g})"><rect x="-26" y="-20" width="52" height="40" fill="#fff"/>${h}<circle cx="0" cy="-19" r="3.500" fill="#d8392c"/></g>`;
+const fondo=`<rect x="-1200" y="-900" width="2800" height="920" fill="#bfe3e4"/><rect x="-1200" y="0" width="2800" height="330" fill="url(#gPar)"/><g fill="#fff" opacity=".5">${Array.from({length:60},(_,j)=>`<circle cx="${-900+(j*173)%2200}" cy="${-300+(j*97)%600}" r="4"/>`).join('')}</g>
+${ventana(26)}${ventana(-330)}${ventana(560)}${estante(232)}${estante(-190)}${estante(760)}
+${dibujo(188,70,-5,'<path d="M-14 10L0-10 14 10z" fill="#58a85a"/>')}${dibujo(188,130,4,'<circle r="10" fill="#ee7d5a"/>')}${dibujo(470,90,5,'<path d="M-14 8q14-24 28 0z" fill="#3f8fcf"/>')}
+<rect x="-1200" y="280" width="2800" height="14" fill="#fffdf6"/><rect x="-1200" y="292" width="2800" height="1000" fill="url(#gSue)"/><path d="M-1200 326H1600M-1200 372H1600" stroke="#b97e4a" stroke-width="2.500" opacity=".5"/>
+<ellipse cx="200" cy="400" rx="236" ry="50" fill="#3f8fa8"/><ellipse cx="200" cy="400" rx="212" ry="43" fill="#f3e3b3"/><ellipse cx="200" cy="400" rx="180" ry="35" fill="#5fb3b0"/>`;
+/* ---------- Escena ---------- */
+const ACT=['matilde','mesa','rufo','dora'],TODOS=['matilde','rufo','dora'];
+let citas=[],creia='',vio='';const luego=(f,t)=>citas.push(setTimeout(f,t));
+const calma=()=>{citas.forEach(clearTimeout);citas=[];globo();['baila','rie','enfado','asombro','alza','bola','quieta','puntillas','estira','vuela'].forEach(c=>clase(TODOS,c,false))};
+const solo=(...v)=>ACT.forEach(a=>{if(!v.includes(a))quita(a)});
+const pinta=h=>{$('#cosas').innerHTML=h||''};
+const uno=(a,k=1.6,c='')=>{calma();solo(a);pinta();pon(a,a==='rufo'?186:200,418,k,c)};
+// La torre que se cae, con Rufo a la izquierda.
+const LAD=[0,3,-3,8],mal=(n,o={})=>torre(MAL.slice(0,n),254,412,1.5,{ladeo:LAD,...o});
+const obra=(n=0,c='')=>{calma();solo('rufo');pinta(n?mal(n):'');pon('rufo',92,414,1.3,c)};
+const cataplan=()=>{obra(0,'asombro');pinta(mal(4,{vuelca:[[-52,-8,-180],[8,-8,360],[-14,-12,-360],[34,-21,360]]}));son('cataplan',.35)};
+// Rufo pone él solo los cuatro bloques, uno detrás de otro.
+const solito=()=>{obra();[1,2,3,4].forEach(n=>luego(()=>{pinta(mal(n,{nuevo:true}));son('bloque',.25)},n*750))};
+const suelo=()=>torre(['p'],52,384,1.3)+`<g transform="translate(318 380) scale(1.3)">${bloque('r','#d8392c')}</g><g transform="translate(330 420) scale(1.3)">${bloque('m',MED[0])}</g><g transform="translate(262 428) scale(1.3)">${bloque('p',PEQ[1])}</g>`;
+const rueda=()=>{calma();solo('rufo');pinta(suelo());pon('rufo',92,414,1.3,'bola');luego(()=>pon('rufo',240,418,1.3,'bola'),60);luego(()=>pon('rufo',150,418,1.3,'bola'),1100);luego(()=>clase('rufo','quieta'),2100)};
+const pintando=(k='')=>{calma();solo('matilde','mesa');pinta();pon('matilde',200,398,1.6,k);pon('mesa',200,424,1.7)};
+// Matilde pensando en la torre; las bolitas del globo, a un lado, para que no le tapen la cara.
+const idea=()=>{pintando();globo('matilde',ideaTorre());$('#colas').innerHTML='<g stroke="#f0d9a8" stroke-width="3"><ellipse cx="276" cy="212" rx="13" ry="9"/><ellipse cx="270" cy="232" rx="8" ry="6"/></g>'};
+const dos=(b,k=1.35,m=1.4,c='')=>{calma();solo('rufo',b);pinta();pon('rufo',100,418,k,c);pon(b,300,b==='dora'?366:418,m,b==='dora'?'vuela':'');if(b==='dora')pinta(suelo())};
+// La torre buena: Rufo a un lado y Matilde pintando al otro, hasta que hace falta.
+const bien=(n,o={},r='')=>{calma();solo('rufo','dora');pinta(n?torre(BIEN.slice(0,n),226,412,1.24,o):'');pon('rufo',n>5?88:78,414,1.3+(n>5?.12:0),(n>7?'puntillas ':'')+(n>5?'alza ':'')+r);pon('dora',350,300-(n>5?50:0),.8,'vuela')};
+const tres=(n=10,c='')=>{calma();solo('rufo','matilde','dora');pinta(torre(BIEN.slice(0,n),204,412,1.24));pon('rufo',66,416,1.25,c);pon('matilde',338,418,1.3);pon('dora',318,206,.62,'vuela')};
+// La canica azul de Rufo, en la alfombra.
+const azul=()=>{$('#cosas').innerHTML+=canica(126,410,17,'#2f7fd0','#bfe6ff')};
+/* ---------- Dibujos de los botones ---------- */
+const ico=h=>`<svg viewBox="0 0 80 62" aria-hidden="true">${h}</svg>`;
+const mini=(l,k=.53)=>ico(torre(l,40,59,k));
+const icoBien=mini(['r','m','m','p']),icoMal=mini(['p','m','m','r']);
+const icoCae=ico(`<g transform="translate(24 50) scale(.42) rotate(-8)">${bloque('m',MED[0])}</g><g transform="translate(52 32) scale(.46) rotate(38)">${bloque('r','#d8392c')}</g><g transform="translate(18 24) scale(.5) rotate(-30)">${bloque('p',PEQ[0])}</g><g transform="translate(62 54) scale(.5) rotate(10)">${bloque('p',PEQ[1])}</g>`);
+const icoPie=ico(`<path d="M8 59H72" stroke="#58a85a" stroke-width="4" stroke-linecap="round"/>`+torre(['p','p','m','r'],40,57,.52));
+const icoPieB=ico(`<path d="M8 59H72" stroke="#58a85a" stroke-width="4" stroke-linecap="round"/>`+torre(['r','m','m','p','p'],40,57,.44));
+const icoNose=ico('<circle cx="40" cy="31" r="26" fill="#ffd34f"/><path d="M31 24q1-10 10-10t9 9q0 6-8 9v5" fill="none" stroke="#3a2330" stroke-width="6" stroke-linecap="round"/><circle cx="42" cy="47" r="3.800" fill="#3a2330"/>');
+const suelto=(t,c,k)=>ico(`<g transform="translate(40 31) scale(${k})">${bloque(t,c)}</g>`);
+const DIJO=[['mal','El grande, arriba',icoMal],['bien','Los grandes, abajo',icoBien]];
+const PRIMERO=[['p','Pequeñito',suelto('p',PEQ[0],.72)],['m','Mediano',suelto('m',MED[0],.72)],['r','El rojo enorme',suelto('r','#d8392c',.72)]];
+let no=[];const quedan=(ops,id)=>{no.push(id);return ops.filter(o=>!no.includes(o[0]))};
+/* ---------- Guion ---------- */
+const PASOS=[
+{t:'En el rincón de construcciones del cole, el armadillo Rufo quería hacer la torre más alta del mundo.',e(){creia=vio='';uno('rufo',1.6)}},
+{q:'rufo',t:'El rojo va arriba del todo. ¡Para que se vea desde lejos!',e(){calma();solo('rufo');pon('rufo',110,418,1.5);pinta(`<g transform="translate(300 386) scale(1.5)">${bloque('r','#d8392c')}</g>`)}},
+{t:'¿Le ayudas a construirla?',b:'Poner un bloque',bv:'Poner otro bloque',toca:'rufo',veces:4,entre:400,espera:1800,e(){obra()},vez(n){obra(n);pinta(mal(n,{nuevo:true}));son('bloque',.25);return ['','Un bloque pequeñito.','Encima, otro pequeñito.','Encima, uno mediano.','Y arriba del todo, ¡el rojo enorme!'][n]}},
+{t:'La torre tembló. Se inclinó. Y…',b:'¡Uy, uy, uy!',e(){obra(4,'asombro');pinta(mal(4,{tiembla:true}))}},
+{t:'<b>¡Cataplán!</b>',voz:'',pausa:1500,e(){cataplan()}},
+{t:'Rufo se enfadó tanto que se hizo una bola.',b:'¡A rodar!',toca:'rufo',veces:1,espera:2300,e(){calma();solo('rufo');pinta(suelo());pon('rufo',150,418,1.3,'bola quieta')},vez(){rueda();return 'Rodó un poquito por la alfombra.'}},
+{t:'Luego se desenrolló.',e(){calma();solo('rufo');pinta(suelo());pon('rufo',150,418,1.4,'enfado')}},
+{t:'La marmota Matilde estaba pintando en la mesa de al lado. Levantó la cabeza.',e(){pintando()}},
+{q:'matilde',t:'Rufo, ¿y si pones los bloques grandes abajo y los pequeños arriba?',e(){idea()}},
+{q:'rufo',t:'No pienso hacer lo que tú digas. Esta mañana me has ganado a las canicas.',e(){uno('rufo',1.45,'enfado');globo('rufo',enfados(1));son('clinc',.3)}},
+{t:'Y volvió a empezar. Pequeñito, pequeñito, mediano… y el rojo enorme arriba.',pausa:600,e(){solito()}},
+{t:'¿Y tú qué crees? <b>¿Qué hará la torre esta vez?</b>',voz:'¿Y tú qué crees? ¿Qué hará la torre esta vez? ¿Se caerá? ¿O aguantará?',auto:'cae',ops:[['cae','Se caerá',icoCae],['pie','Aguantará',icoPie]],e(){obra(4);pinta(mal(4))},op(id,yo){vio=yo?id:''}},
+{t:()=>vio==='pie'?'<b>¡Cataplán!</b> Pues no ha aguantado.':'<b>¡Cataplán!</b>',get voz(){return vio==='pie'?'Pues no ha aguantado.':''},pausa:1500,e(){cataplan()}},
+{t:'Rufo se hizo una bola, otra vez.',b:'¡A rodar!',toca:'rufo',veces:1,espera:3600,e(){calma();solo('rufo');pinta(suelo());pon('rufo',150,418,1.3,'bola quieta')},vez(){rueda();luego(()=>pon('rufo',150,418,1.4,'enfado'),2500);return 'Rodó. Se desenrolló.'}},
+{q:'matilde',t:'Rufo, los grandes abajo. Lo digo de verdad.',e(){idea()}},
+{q:'rufo',t:'No pienso hacer lo que tú digas. ¡Me has ganado a las canicas dos veces!',e(){uno('rufo',1.45,'enfado');globo('rufo',enfados(2));son('clinc',.3);son('clinc',.6)}},
+{t:'Otra vez: pequeñito, pequeñito, mediano, el rojo enorme…',b:'¡Uy, uy, uy!',pausa:300,e(){solito()}},
+{t:'<b>¡Cataplán!</b>',voz:'',pausa:1500,e(){cataplan()}},
+{t:'¿Y Rufo? ¡Otra vez hecho una bola!',b:'¡A rodar!',toca:'rufo',veces:1,espera:3600,e(){calma();solo('rufo');pinta(suelo());pon('rufo',150,418,1.3,'bola quieta')},vez(){rueda();luego(()=>pon('rufo',150,418,1.4,'enfado'),2500);return 'Rodar. Desenrollar.'}},
+{q:'matilde',t:'Rufo…',e(){idea()}},
+{q:'rufo',t:'¡No pienso hacer lo que tú digas! ¡Me has ganado con MI canica azul, que te había prestado yo!',e(){uno('rufo',1.45,'enfado');globo('rufo',enfados(3));son('clinc',.3)}},
+{t:'Matilde se encogió de hombros y siguió pintando un sol.',e(){pintando()}},
+{t:'La mariquita Dora lo había visto todo desde la estantería. Bajó volando.',e(){dos('dora');pon('dora',300,366,1.4,'vuela')}},
+{q:'dora',t:'Rufo, una pregunta. ¿Qué ha dicho Matilde?',e(){dos('dora')}},
+{q:'rufo',t:'¡Que me ha ganado a las canicas!',e(){dos('dora',1.35,1.4,'enfado');globo('rufo',canicas(2),.9)}},
+{q:'dora',t:'No. Eso lo has dicho tú. ¿Qué ha dicho ella de la torre?',e(){dos('dora')}},
+{t:'¿Te acuerdas tú? <b>¿Qué ha dicho Matilde de la torre?</b>',voz:'¿Te acuerdas tú? ¿Qué ha dicho Matilde de la torre? ¿El grande, arriba? ¿O los grandes, abajo?',auto:'bien',ops:DIJO,e(){no=[];dos('dora')},
+ op(id){return {mal:{q:'dora',t:'Así la hace Rufo. ¿Y qué ha dicho Matilde?',ops:quedan(DIJO,'mal')},bien:{q:'rufo',t:'Eso… Que los grandes abajo y los pequeños arriba.'}}[id]}},
+{q:'dora',t:'¿Y eso es buena idea o mala idea?',e(){dos('dora');globo('dora',ideaTorre(),.9)}},
+{q:'rufo',t:'¡Mala! Porque lo ha dicho ella.',e(){dos('dora',1.35,1.4,'enfado');clase('dora','asombro')}},
+{q:'dora',t:'Rufo, las canicas no saben hacer torres.',e(){dos('dora');globo('dora',canicas(2),.9)}},
+{q:'dora',t:'Y los bloques no saben quién ha ganado a las canicas. ¿Por qué no lo pruebas?',e(){dos('dora');globo('dora',ideaTorre(),.9)}},
+{q:'rufo',t:'Vale. Lo pruebo. Pero solo para ver cómo se cae.',e(){dos('dora',1.35,1.4,'enfado')}},
+{t:'¿Y tú qué crees? <b>Con el rojo enorme abajo, ¿qué hará la torre?</b>',voz:'¿Y tú qué crees? Con el rojo enorme abajo, ¿qué hará la torre? ¿Se caerá? ¿Aguantará? ¿O no lo sabes?',auto:'nose',ops:[['cae','Se caerá',icoCae],['pie','Aguantará',icoPieB],['nose','No lo sé',icoNose]],e(){dos('dora')},op(id,yo){creia=yo?id:''}},
+{t:'¡A probar! <b>¿Qué bloque va primero, abajo del todo?</b>',voz:'¡A probar! ¿Qué bloque va primero, abajo del todo? ¿Un pequeñito? ¿Un mediano? ¿O el rojo enorme?',auto:'r',ops:PRIMERO,e(){no=[];bien(0)},
+ op(id){if(id==='r'){bien(1,{nuevo:true});son('bloque',.25)}return {p:{q:'dora',t:'Ese es de los de arriba. Busca uno grande.',ops:quedan(PRIMERO,'p')},m:{q:'dora',t:'Hay otro más grande todavía.',ops:quedan(PRIMERO,'m')},r:{t:'¡Eso es! Ya hay uno.'}}[id]}},
+{t:'Ahora, los medianos.',b:'Poner un mediano',bv:'Poner otro mediano',toca:'rufo',veces:4,entre:300,espera:1500,e(){bien(1)},vez(n){bien(n+1,{nuevo:true});son('bloque',.25);return ['','Dos.','Tres.','Cuatro.','¡Cinco!'][n]}},
+{t:'La torre no tembló.',e(){bien(5,{},'asombro')}},
+{t:'Y ahora, los pequeñitos. ¡Con cuidado!',b:'Poner un pequeñito',bv:'Poner otro pequeñito',toca:'rufo',veces:5,entre:300,espera:1500,e(){bien(5)},vez(n){bien(n+5,{nuevo:true});son('bloque',.25);return ['','Seis.','Siete.','Ocho. ¡De puntillas!','Nueve.','¡Y diez!'][n]}},
+{t:'La torre seguía allí, derecha como un palo. Era la más alta que se había hecho nunca en el rincón de construcciones.',pausa:1300,e(){bien(10,{},'asombro');son('gana',.2)}},
+{q:'rufo',t:'No se cae.',e(){bien(10,{},'asombro')}},
+{q:'dora',t:'¡Y se ve desde lejos!',e(){bien(10)}},
+{t:'Rufo se acercó a la mesa de Matilde, despacio.',e(){calma();solo('rufo','matilde','mesa');pinta();pon('rufo',96,424,1.3);pon('matilde',290,398,1.3);pon('mesa',290,420,1.35)}},
+{q:'rufo',t:'Matilde… era buena idea. Muy buena. Y yo no te escuchaba por lo de las canicas.'},
+{q:'matilde',t:'Ya me había dado cuenta.'},
+{q:'rufo',t:'Perdona. ¿Me ayudas a poner el último bloque? No llego.',e(){tres()}},
+{t:'Matilde se estiró sobre las patas de atrás, como hacen las marmotas.',b:'Poner el último',toca:'matilde',veces:1,espera:2200,e(){tres();pon('matilde',326,418,1.42,'estira alza');pon('dora',96,176,.62,'vuela')},vez(){pinta(torre(BIEN,204,412,1.24,{nuevo:true}));son('bloque',.25);son('gana',.6);clase(['rufo','dora'],'baila');return '¡Once!'}},
+{q:'rufo',t:'Oye, Matilde. Esta tarde, ¿me enseñas cómo tiras las canicas? Es que lo haces muy bien.',e(){tres(11)}},
+{q:'matilde',t:'Vale. Pero con tu canica azul.',e(){tres(11);azul();son('clinc',.3)}},
+{q:'rufo',t:'Con mi canica azul.',e(){tres(11);azul();clase('matilde','rie')}},
+{t:'Y esta vez, Rufo se hizo una bola…',b:'¡A rodar!',toca:'rufo',veces:1,espera:2600,e(){tres(11);pon('rufo',66,420,1.05,'bola quieta')},vez(){pon('rufo',66,420,1.05,'bola rie');clase(['matilde','dora'],'baila');return '…de pura risa.'}}
+];
+Cuento.monta({titulo:'El armadillo Rufo y la torre de bloques',descripcion:'El rincón de construcciones de un cole, con un armadillo que hace torres, una marmota que pinta y una mariquita que lo mira todo',defs,fondo,act:ACT,dib:DIB,vuelan:['dora','mesa'],
+ halos:{rufo:[74,78],matilde:[74,74]},sonidos:{bloque:.7,cataplan:.8,clinc:.55},
+ col:{rufo:'#6e5148',matilde:'#256b80',dora:'#b32b20'},nom:{rufo:'Rufo',matilde:'Matilde',dora:'Dora'},voces:window.VOCES,
+ mel:[294,0,370,440,0,370,294,0,330,392,494,0,440,392,330,0,370,440,587,0,554,494,440,370,392,330,0,440,294,0,294,0],baj:[147,185,165,196,147,220,196,147],
+ pasos:PASOS,
+ portada(){creia=vio='';calma();solo('rufo','matilde','dora');pinta(mal(4));pon('rufo',92,414,1.35);pon('matilde',364,372,.95);pon('dora',160,190,.7,'vuela')},
+ fin(){tres(11);pon('rufo',66,416,1.25,'baila');clase(['matilde','dora'],'baila');return [{cae:'Creías que la torre se caería. ¿Qué viste al probarlo?',pie:'Creías que la torre aguantaría. ¿Por qué lo pensabas?',nose:'No sabías qué haría la torre. ¿Cómo lo averiguaste?'}[creia]||'¿Cómo supieron si la idea de Matilde era buena?','Matilde hablaba de la torre. ¿De qué hablaba Rufo?','¿Te ha pasado alguna vez no escuchar una buena idea por estar enfadado?']}});
+})();
+</script>
+</body>
+</html>

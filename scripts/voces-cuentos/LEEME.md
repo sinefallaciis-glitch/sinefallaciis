@@ -25,4 +25,4 @@ misterios y apunta las frases; después, `voces.py` como arriba. Con `comprueba`
 
 Nada de pitidos ni de ruidos leídos por una voz (Miguel, 25-12-2026). Los sonidos comunes están en `public/cuentos-animados/sonidos/` (origen en `CREDITOS.md`) y se usan con
 `son('grillo')`, o con `tras:'grillo'` en un paso para que suene al acabar la frase. Lo que la voz no debe leer se filtra en `RUIDOS`, en `motor.js`.
-`python3 scripts/voces-cuentos/musica.py <muestras>` toca la melodía (`mel`, `baj`) de cada cuento con instrumentos grabados y crea su `musica.mp3`.
+`python3 scripts/voces-cuentos/musica.py <muestras> [cuento]` toca la melodía (`mel`, `baj`) de cada cuento con instrumentos grabados y crea su `musica.mp3`.
