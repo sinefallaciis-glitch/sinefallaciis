@@ -17,7 +17,7 @@ Registro de cada revisión. Lo más reciente, arriba.
 **Sin comprobar**: en un móvil de verdad, con un lector de pantalla real y cómo suena el viento.
 
 **KPIs antes → después**
-- Juegos 7 → 8 · páginas 140 → 141 · fichas 79 (sin cambios) · /juegos/ 7,7 → 8,2 de 10 pantallas · /para/9-12/ 9,7 → 9,8 · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 4 cargas reales registradas en 30 días.
+- Juegos 7 → 8 · páginas 140 → 142 (la del juego y su marco) · fichas 79 (sin cambios) · /juegos/ 7,7 → 8,2 de 10 pantallas · /para/9-12/ 9,7 → 9,8 · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 4 cargas reales registradas en 30 días.
 
 **Siguiente**: otro cuento animado («El koala Nico», que lleva un experimento dentro) o jugar entero «El Trilero» y pulirlo.
 
