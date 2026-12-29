@@ -6,6 +6,7 @@ resumen: "La torre de Rufo se cae sin parar. Matilde tiene una idea, pero Rufo n
 fecha: 2026-12-04
 etiquetas: [escuchar, comprobar, ataque a la persona]
 orden: 13
+animado: el-armadillo-rufo-y-la-torre-de-bloques
 ideas: [falacias/ad-hominem]
 ---
 
@@ -49,7 +50,7 @@ Bola. Rodar. Desenrollar.
 
 —Rufo…
 
-—¡No pienso hacer lo que tú digas! ¡Me has ganado dos veces! ¡Y la segunda, con MI canica azul, que te la había prestado yo!
+—¡No pienso hacer lo que tú digas! ¡Me has ganado dos veces! ¡Y la segunda, con MI canica azul, que te había prestado yo!
 
 Matilde se encogió de hombros y siguió pintando un sol.
 
@@ -97,7 +98,7 @@ Rufo no se hizo una bola. Se quedó con la boca abierta.
 
 —No se cae —dijo bajito.
 
-—No se cae —dijo Dora.
+—¡Y se ve desde lejos! —dijo Dora.
 
 Rufo se rascó la coraza. Se acercó a la mesa de Matilde, despacio.
 

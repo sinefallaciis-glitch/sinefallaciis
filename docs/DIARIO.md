@@ -2,6 +2,25 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-29 (martes) · «El armadillo Rufo y la torre de bloques», ahora para tocar
+
+**Hecho** (nada nuevo que leer: un cuento que solo era texto pasa a ser un juego)
+- **Octavo cuento animado** (/cuentos/el-armadillo-rufo-y-la-torre-de-bloques/; `public/cuentos-animados/el-armadillo-rufo-y-la-torre-de-bloques/`; 4-8 años, ataque a la persona). Quien juega pone los bloques, dice qué cree que hará la torre
+  y la ve caer. Matilde da una idea sobre la torre y Rufo contesta siempre sobre las canicas: se ve en los globos, ella piensa en bloques y él en canicas. Dora pregunta «¿qué ha dicho ella?» y, al final, lo decide la torre, de once bloques.
+  Dibujos, 74 frases grabadas, música y dos sonidos de madera propios o de dominio público. También se ve solo, como un corto (unos 4 minutos).
+- **Arreglo en todos los cuentos animados** (`motor.js`): si se quitaba la voz a mitad de una acción, el cuento se quedaba unos 12 segundos parado. Ahora sigue. Probado en tres.
+- El texto del cuento cambia dos frases: «que te había prestado yo» y, al final, Dora dice «¡Y se ve desde lejos!», que es lo que quería Rufo desde el principio.
+- **Lector escéptico y pedagógica** (un revisor, jugando antes de ver el código): cinco obligatorios, hechos. El mejor: Matilde «se estiraba» para poner el último bloque y no llegaba. Releyó los cambios: sin obligatorios; sus dos últimas sugerencias, hechas y comprobadas por mí.
+- **QA** (otro revisor, antes de los arreglos): 68 partidas al azar en cuatro tamaños de pantalla, sin errores; el cuento entero, solo con teclado. Sin datos nuevos: no ha hecho falta revisión de rigor.
+- PR #108 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: cómo suenan las voces y los golpes (hay que oírlos; un programa que transcribe sí entiende todas las frases), en un móvil de verdad y con un lector de pantalla real.
+
+**KPIs antes → después**
+- Cuentos que solo se leen 11 → 10 de 18 · fichas 79 (sin cambios) · /cuentos/ 6,6 → 6,2 de 10 pantallas · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 99-100/100/96-100/100 (el 96, el antirrobots). Audiencia: 10 visitas estimadas en 7 días, casi sin datos reales.
+
+**Siguiente**: un segundo caso de «El poto mustio» en el que la primera idea sí sea la buena, u otro cuento animado («El koala Nico», que lleva un experimento dentro).
+
 ## 2026-12-28 (lunes, 3.ª revisión) · «El poto mustio»: ahora se juega a cambiar de idea
 
 **Hecho** (nada nuevo que leer: jugar entero un juego que ya hay y pulir lo que fallaba)

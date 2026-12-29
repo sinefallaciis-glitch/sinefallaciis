@@ -1,5 +1,5 @@
 """Toca la música de fondo de los cuentos animados con instrumentos grabados de verdad (piano de pared y violonchelos de VSCO-2-CE, CC0).
-Uso: python3 scripts/voces-cuentos/musica.py <carpeta-con-las-muestras-wav>     La melodía y el bajo salen de `mel` y `baj` de cada cuento."""
+Uso: python3 scripts/voces-cuentos/musica.py <carpeta-con-las-muestras-wav> [cuento]     La melodía y el bajo salen de `mel` y `baj` de cada cuento."""
 import glob, json, os, re, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 R, PASO = 44100, .3
@@ -31,7 +31,7 @@ def guarda(p, nombre, ganancia, kb='64k'):
         sf.write(f.name, p / abs(p).max() * ganancia, R); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f.name, '-ac', '1', '-c:a', 'libmp3lame', '-b:a', kb, '-map_metadata', '-1', nombre], check=True)
 if __name__ == '__main__':
     print('piano', [round(x[0]) for x in piano]); print('chelo', [round(x[0]) for x in chelo])
-    for h in glob.glob(BASE + '/*/cuento.html'):
+    for h in glob.glob(BASE + f"/{sys.argv[2] if len(sys.argv) > 2 else '*'}/cuento.html"):
         s = open(h).read(); m = re.search(r'mel:(\[[^\]]*\]),baj:(\[[^\]]*\])', s); mel, baj = json.loads(m[1]), json.loads(m[2]); L = len(mel)
         p = np.zeros(int(2 * L * PASO * R)); g = np.random.default_rng(3)
         for v in (0, 1):
@@ -42,6 +42,7 @@ if __name__ == '__main__':
         # Un segundo y medio de más, para que el bucle caiga siempre dentro del archivo.
         guarda(np.concatenate([p, p[:int(1.5 * R)]]), os.path.join(os.path.dirname(h), 'musica.mp3'), .7)
         print(os.path.basename(os.path.dirname(h)), round(len(p) / R, 2), 's')
+    if len(sys.argv) > 2: sys.exit()
     d = BASE + '/sonidos/'; os.makedirs(d, exist_ok=True)
     guarda(nota(piano, 523.25, .5, .8), d + 'nota.mp3', .8)
     q = np.zeros(int(2.6 * R))
