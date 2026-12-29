@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El caso de los calcetines</title>
+<style>
+:root{--ink:#2b2140;--soft:#5d5375;--card:#fffaf0;--acc:#c2410c;--gold:#ffc94a;--verde:#1f7a4d;--fondo:#3d3a6b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--fondo);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.01em}
+a{color:var(--acc)}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:14px;min-height:46px;padding:9px 16px;color:var(--ink)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #2b2140;outline-offset:2px;box-shadow:0 0 0 3px #fff,0 0 0 8px #ffc94a;animation:none}
+#panel:focus-visible{outline:0;box-shadow:0 8px 0 #0003}
+.go{background:var(--acc);color:#fff;box-shadow:0 4px 0 #7c2a08}
+.sec{background:#efe4cf}
+#app{display:grid;grid-template-rows:auto auto minmax(0,1fr);max-width:760px;margin:0 auto;min-height:100%;padding:8px 10px 16px;gap:8px}
+/* barra de arriba */
+#barra{display:flex;align-items:center;gap:8px;color:#fff}
+#dias{display:flex;gap:5px;list-style:none;margin:0;padding:0;flex:1}
+#dias li{width:34px;height:44px;line-height:1;align-content:center;gap:2px;border-radius:9px;background:#fffaf0;color:var(--ink);display:grid;place-items:center;font-weight:800;position:relative;border-top:7px solid #d9d0be}
+#dias li.hoy{border-top-color:var(--acc);box-shadow:0 0 0 3px var(--gold)}
+#dias li.fue{opacity:.6}
+#dias li.fue::after{content:"";position:absolute;left:4px;right:4px;top:40%;height:3px;background:var(--acc);transform:rotate(-35deg)}
+.redondo{background:#0000004d;color:#fff;padding:8px 12px;border-radius:99px;font-size:15px;flex:none}
+#bson{width:46px;padding:0;display:grid;place-items:center}#bson svg{width:24px;height:24px}#bson[aria-pressed=false] .on,#bson[aria-pressed=true] .off{display:none}
+/* escena */
+#marco{position:relative;width:min(100%,calc((100vh - 335px)*1.143));min-width:min(100%,300px);aspect-ratio:400/350;margin:0 auto;border-radius:20px;overflow:hidden;background:#f3dfc1;box-shadow:0 8px 0 #0003}
+#marco svg.esc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.punto{position:absolute;transform:translate(-50%,-50%);background:#fffaf0;border:3px solid var(--gold);border-radius:99px;font-size:14px;line-height:1.1;padding:6px 11px;min-height:44px;box-shadow:0 3px 0 #0003;animation:late 2.2s ease-in-out infinite}
+.punto.ya{border-color:#cfc6b4;animation:none}
+.punto:hover{background:var(--gold)}
+@keyframes late{0%,100%{box-shadow:0 3px 0 #0003,0 0 0 0 #ffc94acc}50%{box-shadow:0 3px 0 #0003,0 0 0 8px #ffc94a00}}
+#lupa{position:absolute;inset:0;display:grid;place-items:center;background:#2b2140a6;animation:entra .25s}
+#lupa svg{width:78%;height:auto;max-height:92%;border-radius:18px;background:#fffaf0;border:6px solid var(--gold)}
+@keyframes entra{from{opacity:0;transform:scale(.94)}}
+/* panel */
+#panel{background:var(--card);border-radius:20px;padding:14px 16px 16px;box-shadow:0 8px 0 #0003;align-self:start}
+#panel p+p,#panel p+.ops,#panel h1+p,#panel h2+p,#panel h2+.ops,#panel .ops+p{margin-top:9px}
+#panel h2{font-size:20px}
+.ops{display:grid;gap:8px}
+.ops button{text-align:start}
+.ops .coste{font-weight:400;font-size:14px;color:var(--soft);display:block}
+.go .coste{color:#fff}
+.fila{display:flex;gap:8px;flex-wrap:wrap}.fila>*{flex:1 1 130px}
+.idea{font-size:15px;color:var(--soft)}
+/* cuánto te convence tu idea */
+.fia{border:0;margin:12px 0 0;padding:10px 0 0;border-top:2px dashed #e0d2b6}
+.fia legend{float:left;width:100%;font-weight:700;margin-bottom:8px}
+.fia div{clear:both;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.fia button{padding:4px;font-size:19px;background:#efe4cf;border:3px solid transparent}
+@media (hover:hover){.fia button:hover{background:var(--gold)}}
+.fia button{line-height:1.05}.fia button small{display:block;font-size:12px;font-weight:600}
+.fia button.antes{border-color:var(--acc)}
+.fia .ext{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-top:4px}
+.luces{display:inline-flex;gap:3px;vertical-align:-1px;margin-left:4px}
+.luces i{width:13px;height:13px;border-radius:50%;border:2px solid #8a5a00}.luces i.si{background:var(--gold)}
+.semana{display:flex;align-items:flex-end;gap:6px;list-style:none;margin:10px 0 0;padding:0}
+.semana li{flex:1 1 0;max-width:64px;text-align:center;font-size:13px;color:var(--soft)}
+.semana b{display:grid;place-items:center;color:var(--ink);background:var(--gold);border-radius:8px 8px 0 0;border-bottom:3px solid #8a5a00;font-size:16px}
+.notas .mov{display:block;margin-top:5px;padding-top:5px;border-top:1px solid #dccba6}
+/* cuaderno y final */
+.sello{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:2px 9px;margin-bottom:3px;color:#fff}
+#dias svg{width:18px;height:10px}
+.s-igual{background:#8a5a00}.s-no{background:#1d5fae}.s-abre{background:var(--verde)}
+.notas{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.notas li{background:#f6ecd8;border-radius:12px;padding:9px 12px;font-size:16px}
+.lupas{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.lupas li{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;font-size:16px}
+.lupas svg{width:28px;height:28px}
+.caja{background:#e2f0ea;border-radius:12px;padding:10px 12px;margin-top:10px}
+.caja a{color:#a83508;display:inline-block;padding:10px 0}
+.intro h1{font-size:clamp(24px,7.2vw,34px)}
+.portada #marco{width:min(100%,calc((100vh - 465px)*1.143));min-width:min(100%,160px)}
+.conpista #marco{width:min(100%,calc((100vh - 385px)*1.143));min-width:min(100%,200px)}
+@media (max-height:530px) and (max-width:639px){.conpista #marco{min-width:0;width:170px}}
+.intro .ops{position:sticky;bottom:0;background:var(--card);padding:6px 0 10px}
+@media (min-width:820px) and (min-height:480px),(min-width:640px) and (max-height:479px){
+ #app{max-width:1120px;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;padding-bottom:16px}
+ #barra{grid-column:1/-1}
+ #marco,.portada #marco,.conpista #marco{width:min(100%,calc((100vh - 90px)*1.143))}
+}
+/* preparar la prueba */
+.elige{border:0;margin:10px 0 0;padding:0}
+.elige legend{font-weight:700;margin-bottom:5px;padding:0}
+.elige div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.elige button{padding:6px 4px;font-size:15px;line-height:1.15;background:#efe4cf;border:3px solid transparent}
+.elige button[aria-pressed=true]{background:#fff;border-color:var(--acc)}
+.aviso{background:#fff0c4;border-radius:12px;padding:8px 12px;font-size:16px;margin-top:10px}
+.encaja{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:16px}
+.encaja li{background:#f6ecd8;border-radius:12px;padding:7px 11px}
+.encaja b.no{color:#9b1c1c}.encaja b.si{color:#17633d}.encaja b.duda{color:#7c4a00}
+/* movimiento de la escena */
+.mece{animation:mece 2.6s ease-in-out infinite alternate}
+.viento .mece{animation:vuela .7s ease-in-out infinite alternate}
+@keyframes mece{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+@keyframes vuela{from{transform:rotate(14deg)}to{transform:rotate(38deg)}}
+.viento .gira{animation:gira .9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.cola{animation:cola .5s ease-in-out infinite alternate}
+@keyframes cola{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}
+.punto i{position:absolute;top:-9px;right:-5px;width:20px;height:20px;border-radius:50%;background:#1f7a4d;color:#fff;font:700 13px/20px system-ui,sans-serif;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="barra">
+  <ol id="dias" role="img" aria-label="Días de la semana"></ol>
+  <button class="redondo" id="bcua" hidden>Cuaderno</button>
+  <button class="redondo" id="bson" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9.500H7L12 5.500V18.500L7 14.500H4Z" fill="#fff"/><path class="on" d="M15.500 9Q17.500 12 15.500 15M18.500 6.500Q22 12 18.500 17.500"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button>
+ </div>
+ <div id="marco"><svg class="esc" id="esc" viewBox="0 0 400 350" aria-hidden="true"></svg><div id="puntos"></div><div id="lupa" hidden></div></div>
+ <main id="panel" tabindex="-1"></main>
+</div>
+
+<script src="/juegos/sonidos/sonido.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const CALMA=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- guardado (solo en el dispositivo) ---------- */
+const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const guarda=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+/* ---------- sonido ---------- */
+let soplando=false; // es de noche y hay viento
+let son=lee('calcetines-sonido',true)!==false;
+const A=(window.Sonido||(()=>new Proxy({},{get:()=>()=>{}})))(()=>son,['nota','gana','toca','papel','viento']);
+const S={toque:()=>A.suena('toca'),pista:()=>A.nota([523,784]),papel:()=>A.suena('papel',{v:.7}),dia:()=>A.nota([392,523],.14),
+ viento:()=>A.suena('viento',{canal:'amb',v:.45}),calla:()=>A.calla('amb'),bien:A.gana,regular:()=>A.nota([440,392,349],.18)};
+const pinSon=()=>{$('bson').setAttribute('aria-pressed',son)};
+$('bson').onclick=()=>{son=!son;guarda('calcetines-sonido',son);if(!son)S.calla();pinSon();S.toque();if(son&&soplando)S.viento()};pinSon();
+
+/* ---------- dibujo ---------- */
+const BOCA={risa:'<path d="M-7-32Q0-26 7-32" stroke="#2b2140" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ habla:'<path d="M-8-34H8Q7-23 0-23Q-7-23-8-34Z" fill="#7c2a2a"/><path d="M-6-34H6V-31H-6Z" fill="#fff"/>',
+ uy:'<ellipse cx="0" cy="-30" rx="4" ry="5" fill="#7c2a2a"/><g stroke="#2b2140" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M-14-53Q-9-57-4-54M4-54Q9-57 14-53"/></g>'};
+// Una persona de medio cuerpo.
+function gente(x,y,e,{piel,pelo,ropa,tipo,brazo,boca}){
+ const cab={corto:`<path d="M-25-46Q-27-76 0-76Q27-76 25-46Q18-62 0-61Q-18-62-25-46Z" fill="${pelo}"/>`,
+  largo:`<path d="M-27-20Q-34-78 0-78Q34-78 27-20L19-22Q24-58 0-60Q-24-58-19-22Z" fill="${pelo}"/>`,
+  rizos:`<g fill="${pelo}"><circle cx="-20" cy="-60" r="12"/><circle cx="-7" cy="-70" r="13"/><circle cx="9" cy="-70" r="13"/><circle cx="21" cy="-59" r="12"/></g>`,
+  mayor:`<path d="M-25-44Q-28-74 0-74Q28-74 25-44Q20-60 0-60Q-20-60-25-44Z" fill="${pelo}"/><g fill="none" stroke="#333" stroke-width="2"><circle cx="-9" cy="-44" r="7"/><circle cx="9" cy="-44" r="7"/><path d="M-2-44H2"/></g><path d="M-14-30Q0-20 14-30Q12-14 0-13Q-12-14-14-30Z" fill="${pelo}"/>`}[tipo];
+ return `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-36 42Q-38-8-12-12H12Q38-8 36 42Z" fill="${ropa}"/>${brazo||''}<rect x="-8" y="-24" width="16" height="16" fill="${piel}"/><ellipse cx="0" cy="-43" rx="24" ry="26" fill="${piel}"/><g fill="#2b2140"><circle cx="-9" cy="-44" r="3"/><circle cx="9" cy="-44" r="3"/></g>${BOCA[boca]||BOCA.risa}${cab}</g>`;
+}
+const QUIEN={
+ noa:{piel:'#c98d5f',pelo:'#2b1a12',ropa:'#e0594b',tipo:'rizos'},
+ abuelo:{piel:'#e6b48c',pelo:'#c9c9d1',ropa:'#3f7a6b',tipo:'mayor'}};
+// Un calcetín colgado de (x, y). «dib»: rayas = los del equipo; lunares = el de Trufa; viejo = los de las pruebas.
+const MEDIA='M-8 0H8V26Q8 31 13 34L20 38Q26 43 20 49Q14 54 6 50L-4 43Q-8 40-8 33Z';
+function calcetin(x,y,s=1,{dib='rayas',pinza=false,i=0,giro=0,quieto=false}={}){
+ const fondo=dib==='viejo'?['#8fb7d9','#d99ab0','#a5c98a','#c9b3e6','#e6b27a','#9ad1c9'][i%6]:'#ffcf4a';
+ const adorno=dib==='rayas'?'<g fill="#2c62b8"><path d="M-8 7H8V13H-8ZM-8 19H8V25H-8Z"/></g><path d="M20 38Q26 43 20 49Q17 52 13 52L17 36.500Z" fill="#2c62b8"/>'
+  :dib==='lunares'?'<g fill="#2c62b8"><circle cx="-3" cy="8" r="2.400"/><circle cx="4" cy="15" r="2.400"/><circle cx="-3" cy="23" r="2.400"/><circle cx="2" cy="33" r="2.400"/><circle cx="12" cy="42" r="2.400"/></g>'
+  :'<path d="M-8 0H8V6H-8Z" fill="#ffffff88"/><path d="M20 38Q26 43 20 49Q17 52 13 52L17 36.500Z" fill="#0002"/>';
+ return `<g transform="translate(${x} ${y}) rotate(${giro}) scale(${s})"><g class="${quieto?'':'mece'}" style="animation-delay:-${(i*.37)%2.6}s"><path d="${MEDIA}" fill="${fondo}" stroke="#2b214055" stroke-width="1.500"/>${adorno}</g>${pinza?'<g><rect x="-4" y="-9" width="8" height="19" rx="2" fill="#c2410c" stroke="#7c2a08" stroke-width="1.500"/><path d="M-4 0H4" stroke="#7c2a08" stroke-width="2"/></g>':''}</g>`;
+}
+function trufa(x,y,s=1,chaleco=false){
+ return `<g transform="translate(${x} ${y}) scale(${s})"><g transform="translate(24 -8)"><path class="cola" d="M0 0Q18-6 18-24" stroke="#8a5a34" stroke-width="8" stroke-linecap="round" fill="none"/></g><ellipse cx="4" cy="-20" rx="24" ry="24" fill="#a56c3f"/><ellipse cx="-4" cy="-12" rx="12" ry="15" fill="#f0dcc0"/><g fill="#a56c3f" stroke="#8a5a34" stroke-width="1.500"><ellipse cx="-14" cy="1" rx="9" ry="6"/><ellipse cx="8" cy="1" rx="9" ry="6"/></g>
+ <ellipse cx="-6" cy="-54" rx="21" ry="19" fill="#a56c3f"/><path d="M-24-66Q-38-60-34-36Q-24-36-20-54ZM12-66Q28-60 23-36Q13-36 8-54Z" fill="#6f4425"/><ellipse cx="-7" cy="-46" rx="12" ry="9" fill="#f0dcc0"/><ellipse cx="-7" cy="-51" rx="5" ry="3.500" fill="#2b2140"/><path d="M-13-44Q-7-38-1-44" stroke="#2b2140" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-8-41q0 9 5 8t3-9Z" fill="#e4748a"/><g fill="#2b2140"><circle cx="-14" cy="-59" r="2.800"/><circle cx="1" cy="-59" r="2.800"/></g>${chaleco?'<path d="M-17-36Q-6-28 12-38Q26-34 28-16Q14-4-14-6Q-22-22-17-36Z" fill="#d9f04a"/><path d="M-19-22Q4-10 28-22" stroke="#f7f7f7" stroke-width="5" fill="none"/>':''}<path d="M-20-35Q-6-28 9-35" stroke="#d94f4f" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+}
+const PELOTA='<g transform="translate(262 316)"><circle r="10" fill="#3fae6b"/><path d="M-9-4Q0 2 9-4M-9 5Q0-1 9 5" stroke="#fff" stroke-width="2" fill="none"/></g>';
+const CIELO={tarde:['#ffb98a','#ffe0b8','#b0708a'],noche:['#1d2450','#3b4384','#151a3a'],manana:['#9fd3f2','#e3f4fb','#8fa9c9']};
+// La azotea. «media»: lista de calcetines ({x,dib,pinza}), y null donde falta uno.
+function azotea({hora='tarde',viento=false,puerta=true,media=[],dib='viejo',gent=true,pelota=false,guardia=false}={}){
+ const [c1,c2,ed]=CIELO[hora],n=media.length,paso=228/Math.max(n,1),esc=n>8?.72:1;
+ const cuerda=x=>112+22*Math.sin(Math.PI*(x-34)/254);
+ const ropa=media.map((m,i)=>{const x=34+paso*(i+.5);return m===null?`<circle cx="${x+4}" cy="${cuerda(x)+16}" r="9" fill="none" stroke="${hora==='manana'?'#2b2140':'#fff'}" stroke-width="2" stroke-dasharray="4 4" opacity=".7"/>`:calcetin(x+3,cuerda(x),esc,{dib,pinza:m==='p',i})}).join('');
+ return `<g class="${viento?'viento':''}"><defs><linearGradient id="ci" x2="0" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+ <rect width="400" height="350" fill="url(#ci)"/>
+ ${hora==='noche'?'<circle cx="70" cy="52" r="20" fill="#fdf3c8"/><circle cx="79" cy="46" r="17" fill="#232b5c"/><g fill="#fff"><circle cx="130" cy="34" r="1.800"/><circle cx="190" cy="60" r="1.500"/><circle cx="236" cy="28" r="2"/><circle cx="150" cy="78" r="1.500"/><circle cx="30" cy="92" r="1.500"/><circle cx="262" cy="74" r="1.500"/></g>':hora==='manana'?'<circle cx="70" cy="56" r="20" fill="#ffd95e"/>':'<circle cx="62" cy="150" r="30" fill="#ff8d5c"/>'}
+ <g fill="${ed}" opacity=".75"><path d="M0 170H34V146H70V180H104V130H128V118H134V130H150V176H186V152H222V184H250V140H290V230H0Z"/></g>
+ ${viento?`<g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75"><path d="M20 84H76Q90 84 88 74T74 72M110 58H196Q212 58 209 46T194 46M150 92H250Q262 92 259 82T248 82"/></g>`:''}
+ <rect y="196" width="400" height="60" fill="#e9d8c2"/><rect y="190" width="400" height="10" rx="3" fill="#cdb497"/><g fill="${ed}"><rect x="120" y="206" width="96" height="40" rx="3"/></g><g stroke="#8a7560" stroke-width="4"><path d="M132 206V246M148 206V246M164 206V246M180 206V246M196 206V246M120 206H216M120 246H216"/></g>
+ <rect y="256" width="400" height="94" fill="#c8744e"/><g stroke="#a95c3a" stroke-width="2"><path d="M0 286H400M0 318H400M60 256L30 350M130 256L112 350M200 256V350M270 256L288 350M340 256L372 350"/></g>
+ <rect x="296" y="72" width="104" height="196" fill="#fbeedd"/><rect x="288" y="62" width="112" height="14" rx="3" fill="#b5573a"/>
+ <g><rect x="318" y="126" width="62" height="142" fill="${puerta?'#3a2f4d':'#2f7f9b'}"/>${puerta?'<path d="M318 126L290 138V282L318 268Z" fill="#2f7f9b"/><circle cx="296" cy="212" r="3.500" fill="#ffc94a"/><path d="M330 268V246H346V232H362V218H380V268Z" fill="#5b4d75"/>':'<rect x="328" y="138" width="42" height="48" rx="3" fill="#256a82"/><circle cx="370" cy="206" r="4" fill="#ffc94a"/>'}<rect x="314" y="122" width="70" height="146" fill="none" stroke="#c9a987" stroke-width="5"/></g>
+ <path d="M344 62V28" stroke="#6d452c" stroke-width="4"/><g transform="translate(344 26)"><g class="gira"><path d="M0 0V-20Q14-20 14-8Z" fill="#e0594b"/><path d="M0 0H20Q20 14 8 14Z" fill="#ffc94a"/><path d="M0 0V20Q-14 20-14 8Z" fill="#3fae6b"/><path d="M0 0H-20Q-20-14-8-14Z" fill="#4a7fb5"/></g><circle r="3" fill="#2b2140"/></g>
+ <path d="M34 96V268" stroke="#7b7f8c" stroke-width="7" stroke-linecap="round"/><path d="M34 112Q160 156 296 112" stroke="#fffaf0" stroke-width="2.500" fill="none"/>${ropa}
+ ${pelota?PELOTA:''}${guardia?'<path d="M190 334Q236 318 296 334L300 346H184Z" fill="#4a7fb5"/>'+trufa(240,334,1.15,true):''}
+ ${gent?`${gente(74,306,1.05,QUIEN.abuelo)}${gente(178,308,1,QUIEN.noa)}${trufa(262,328,.95)}`:''}</g>`;
+}
+// La plaza: el árbol donde aparecen los calcetines que se llevó el viento.
+const SITIOS=[[104,62,14],[206,40,-10],[148,112,20],[250,92,-16],[78,112,8],[182,146,-6],[272,136,12],[128,28,-14],[232,10,8],[170,70,10],[108,140,-12],[226,140,14],[60,78,-8],[284,84,10],[168,12,6]];
+function plaza(n,viejos=0){
+ return `<rect width="400" height="350" fill="#bfe3f5"/><g fill="#d9c0a5"><rect y="96" width="84" height="170"/><rect x="292" y="70" width="108" height="196"/></g><g fill="#8fb7d9"><rect x="16" y="116" width="20" height="28"/><rect x="50" y="116" width="20" height="28"/><rect x="312" y="92" width="22" height="30"/><rect x="354" y="92" width="22" height="30"/><rect x="312" y="150" width="22" height="30"/><rect x="354" y="150" width="22" height="30"/></g>
+ <rect y="262" width="400" height="88" fill="#e6d2ae"/><g stroke="#8a5a3c" fill="none" stroke-linecap="round"><path d="M180 276V120" stroke-width="26"/><path d="M180 176Q130 150 96 100M180 160Q230 140 268 94M180 130Q166 80 140 44M180 130Q200 80 226 34" stroke-width="10"/><path d="M118 130Q92 130 74 122M240 128Q270 134 284 130M156 76Q176 60 176 30" stroke-width="6"/></g><g fill="#4f9d56">${[[92,88,22],[70,112,17],[136,40,22],[116,64,16],[176,26,17],[228,30,23],[204,62,16],[270,88,22],[288,120,17],[246,66,15],[150,98,15],[214,104,17],[104,128,14],[254,134,15]].map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}"/>`).join('')}</g><g fill="#c9a23a">${[[60,296],[118,284],[150,304],[206,290],[262,300],[352,286],[24,280]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="3.500" transform="rotate(${i*37} ${x} ${y})"/>`).join('')}</g>
+ ${SITIOS.slice(0,n+viejos).map(([x,y,g],i)=>calcetin(x,y,i<n?.95:.8,{i,giro:g,dib:i<n?'rayas':'viejo'})).join('')}
+ ${gente(74,308,1.05,{...QUIEN.abuelo,boca:'habla'})}${gente(316,308,1.05,{...QUIEN.noa,boca:'habla'})}${trufa(230,330,1)}`;
+}
+const cuad=(s,al=220)=>`<svg viewBox="0 0 300 ${al}" aria-hidden="true">${s}</svg>`;
+const txt=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-family="system-ui,sans-serif" font-size="17" fill="#2b2140" text-anchor="middle" ${o}>${t}</text>`;
+const LUPAS={
+ abuelo:()=>cuad(`<rect width="300" height="220" fill="#ffe0b8"/>${gente(150,150,1.6,{...QUIEN.abuelo,boca:'habla'})}`),
+ noa:()=>cuad(`<rect width="300" height="220" fill="#ffe0b8"/>${gente(104,150,1.5,{...QUIEN.noa,boca:'habla'})}${trufa(226,196,1.15)}`),
+ cesta:()=>cuad(`<rect width="300" height="220" fill="#f6e6c8"/><rect width="150" height="220" fill="#ead2ab"/>${calcetin(68,52,2.1,{dib:'lunares',quieto:true})}<path d="M14 150H136L122 206H28Z" fill="#b97a45"/><path d="M14 150H136M20 172H130M25 190H126M44 150L50 206M75 150V206M106 150L100 206" stroke="#8a5a3c" stroke-width="4"/>${calcetin(212,52,2.1,{dib:'rayas',quieto:true})}${txt(75,30,'En la cesta','font-weight="700"')}${txt(225,30,'Del equipo','font-weight="700"')}`),
+ reja:()=>cuad(`<rect width="300" height="220" fill="#bfe3f5"/><g fill="#d9c0a5"><rect y="40" width="70" height="140"/><rect x="230" y="20" width="70" height="160"/></g><rect y="176" width="300" height="44" fill="#9aa0ab"/><path d="M20 198H60M100 198H140M180 198H220M260 198H290" stroke="#fff" stroke-width="4"/><circle cx="150" cy="130" r="46" fill="#4f9d56"/><circle cx="118" cy="146" r="28" fill="#4f9d56"/><circle cx="184" cy="146" r="30" fill="#4f9d56"/><g stroke="#8a7560" stroke-width="9"><path d="M30 0V220M90 0V220M150 0V220M210 0V220M270 0V220"/></g>`)
+};
+const ICO={v:'<svg viewBox="0 0 18 10" aria-hidden="true"><path d="M1 4H11Q14 4 13.500 2T11 1.500M1 8H14Q17 8 16.500 6" stroke="#2c62b8" stroke-width="1.800" fill="none" stroke-linecap="round"/></svg>',c:'<svg viewBox="0 0 18 10" aria-hidden="true"><path d="M2 5H16" stroke="#a59c8a" stroke-width="1.800" stroke-linecap="round" stroke-dasharray="2 4"/></svg>'};
+
+/* ---------- lo que se puede preguntar (no gasta noches) ---------- */
+const PISTAS={
+ abuelo:{n:'El abuelo',x:'—El domingo tendí yo los catorce, contados —dice el abuelo—. No llevaban pinzas: se me acabaron con las sábanas.|—¿Y la puerta de la azotea?|—Pues… se quedó abierta.',c:'El domingo había catorce calcetines tendidos, sin pinzas y con la puerta abierta.'},
+ noa:{n:'Noa',x:'—¡Ha sido Trufa, seguro! —dice Noa—. Cada noche da una vuelta por la escalera y, si la puerta está abierta, sube a la azotea. ¡Y le chiflan los calcetines! Tiene uno en su cesta.',c:'Noa cree que ha sido Trufa, su perra. Si la puerta está abierta, Trufa sube todas las noches.'},
+ cesta:{n:'Trufa',x:'En la cesta de Trufa hay un calcetín amarillo y azul, muy mordido. ¡Ajá! ¿Es del equipo?',c:'El calcetín de la cesta de Trufa tiene lunares. No es del equipo.',q:1},
+ reja:{n:'La calle',x:'Miras por la reja con el abuelo y luego bajáis a la plaza. No se ve ningún calcetín. Pero hay muchos tejados, y el árbol tiene tantas hojas que tampoco se ve nada.',c:'En la calle y en la plaza no se ve ningún calcetín, pero hay tejados y el árbol tiene muchas hojas.'}
+};
+const PUNTOS=[['abuelo',19,93],['noa',45,93],['cesta',66,93],['reja',37,59]];
+
+/* ---------- las pruebas ----------
+ pin: cuántos de los seis calcetines viejos llevan pinza ('0','3','6'); pta: puerta abierta.
+ Lo que de verdad pasa: el viento se lleva algunos de los que no tienen pinza. Trufa sube si puede, pero no los toca. */
+const NOCHES=[{d:'lunes',v:true},{d:'martes',v:false},{d:'miércoles',v:true}];
+const espV=t=>t.v&&t.pin!=='6';                         // si fuera el viento, ¿faltaría alguno?
+const espT=t=>t.pta?(t.pin==='6'?null:true):false;      // si fuera Trufa (null: con todas las pinzas puestas no está claro)
+const faltan=t=>espV(t)?(t.pin==='0'?3:2):0;
+const duda=t=>espT(t)===null;
+const separa=t=>espT(t)!==null&&espT(t)!==espV(t);
+const FILA={'0':['s','s','s','s','s','s'],'3':['p','s','p','s','p','s'],'6':['p','p','p','p','p','p']};
+const TRAS=t=>{const f=[...FILA[t.pin]];if(faltan(t))(t.pin==='0'?[1,2,4]:[1,5]).forEach(i=>f[i]=null);return f};
+const PIN={'0':'sin pinzas','3':'tres con pinza y tres sin pinza','6':'los seis con pinza'};
+const como=t=>`${PIN[t.pin]} y puerta ${t.pta?'abierta':'cerrada'}`;
+
+/* ---------- partida ---------- */
+let e;
+const nueva=(desde=0)=>{document.body.classList.remove('portada');e={desde,n:desde,pistas:[],pruebas:[],fe:[4],pin:'0',pta:true,fase:'azotea'}};
+const fe=()=>e.fe[e.fe.length-1];
+const quedan=()=>NOCHES.length-e.n;
+const luces=n=>`<span class="luces" role="img" aria-label="${n} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'si':''}"></i>`).join('')}</span>`;
+const pregunta=()=>{const m=e.fe.length>1?'antes':'inicio';return `<fieldset class="fia"><legend>¿Cuánto te convence ahora que fue el viento?</legend><div>${[1,2,3,4,5].map(n=>`<button data-f="${n}" class="${n===fe()?'antes':''}" aria-label="${n} de 5${n===1?', nada':n===5?', del todo':''}${n===fe()?m==='antes'?' (como antes)':' (como al empezar)':''}">${n}${n===fe()?`<small>${m}</small>`:''}</button>`).join('')}</div><p class="ext" aria-hidden="true"><span>Nada</span><span>Del todo</span></p></fieldset>`};
+const probado=()=>e.pruebas.some(separa);
+const pinzasProbadas=()=>e.pruebas.some(t=>t.v&&t.pin==='3')||e.pruebas.some(t=>t.v&&t.pin==='0'&&e.pruebas.some(u=>u.v&&u.pin==='6'&&u.pta===t.pta));
+
+function dias(h=e?e.n:-1){
+ const v=[1,0,1,1,1];
+ $('dias').innerHTML=['L','M','X','J','V'].map((d,i)=>`<li class="${i<h?'fue':i===h?'hoy':''}"${i===h?' aria-current="date"':''}><span aria-hidden="true">${d}</span>${i<4?v[i]?ICO.v:ICO.c:''}</li>`).join('');
+ $('dias').setAttribute('aria-label',(h<0?'De lunes a viernes':'Hoy es '+['lunes','martes','miércoles','jueves','viernes'][h])+'. Noches con viento: lunes, miércoles y jueves. Noche en calma: martes.');
+}
+// La raya no se queda sola al final de una línea ni se separa de su palabra.
+const raya=h=>h.replace(/—(?=[\p{L}¡¿])/gu,'—\u2060').replace(/(\S)—(?=[.,:])/g,'$1\u2060—');
+let pausa=0; // un doble toque no se salta lo que acaba de aparecer
+function panel(html,foco=true){pausa=performance.now()+450;$('panel').innerHTML=raya(html);if(foco){$('panel').focus({preventScroll:true});const y=$('marco').getBoundingClientRect().top;if(y<0)scrollTo({top:0,behavior:CALMA?'auto':'smooth'})}}
+function lupa(s){const l=$('lupa');document.body.classList.toggle('conpista',!!s);if(!s){l.hidden=true;l.innerHTML='';return}l.innerHTML=s;l.hidden=false}
+const escena=(o,chica=false)=>{document.body.classList.toggle('conpista',chica);$('esc').innerHTML=typeof o==='string'?o:azotea(o)};
+const cuenta=()=>{const n=e.pistas.length+e.pruebas.length;$('bcua').hidden=false;$('bcua').textContent=`Cuaderno (${n})`};
+
+function intro(){
+ e=null;document.body.classList.add('portada');dias();lupa();$('puntos').innerHTML='';$('bcua').hidden=true;
+ $('esc').innerHTML=azotea({hora:'manana',viento:true,media:['s','s',null,'s',null,null,'s','s','s',null,'s','s',null,'s'],dib:'rayas'});
+ panel(`<div class="intro"><h1>El caso de los calcetines</h1><p>Lunes. Anoche había catorce calcetines del equipo tendidos en la azotea. Hoy faltan cinco. Hace un viento tremendo. «¡Se los ha llevado el viento!», piensas. Lo tienes clarísimo. Noa, tu vecina, dice que ha sido Trufa, su perra.</p><p><b>¿Lo sabes o te lo imaginas?</b> Tienes tres noches para hacer pruebas. El jueves hay que tender otra vez: ¡el viernes hay partido!</p><div class="ops" style="margin-top:12px"><button class="go" data-a="empezar">Subir a la azotea</button></div></div>`,false);
+}
+function tarde(foco=true){
+ e.fase='azotea';S.calla();lupa();dias();cuenta();
+ if(quedan()<=0)return jueves();
+ const n=NOCHES[e.n];escena({viento:n.v,puerta:true});
+ $('puntos').innerHTML=PUNTOS.map(([k,x,y])=>`<button class="punto ${e.pistas.includes(k)?'ya':''}" style="left:${x}%;top:${y}%" data-i="${k}">${PISTAS[k].n}${e.pistas.includes(k)?'<i aria-label=" (visto)" role="img">✓</i>':''}</button>`).join('');
+ panel(`<p><b>Es ${n.d} por la tarde.</b> Esta noche ${n.v?'<b>soplará el viento</b>':'<b>no habrá nada de viento</b>'}. ${quedan()===1?'Es tu última noche para probar.':`Te quedan ${quedan()} noches para probar.`}</p>
+ <p class="idea">Tu idea del lunes: «Fue el viento». <span style="white-space:nowrap">Te convence: ${luces(fe())}</span></p>
+ <div class="ops"><button class="go" data-a="preparar">Preparar la prueba de esta noche</button><button class="sec" data-a="saltar">No hace falta probar más: ir al jueves</button></div>
+ <p class="idea">Toca el dibujo para preguntar y mirar. No gasta noches.</p>`,foco);
+}
+function pista(k){
+ const p=PISTAS[k];$('puntos').innerHTML='';lupa(LUPAS[k]());const nuevaP=!e.pistas.includes(k);if(nuevaP&&!p.q)e.pistas.push(k);cuenta();$('bcua').hidden=true;S.pista();e.fase='pista';
+ panel(p.x.split('|').map(t=>`<p>${t}</p>`).join('')+(p.q?'<div class="ops"><button class="sec" data-q="si">Sí, es del equipo</button><button class="sec" data-q="no">No, es distinto</button></div>':'<div class="ops"><button class="go" data-a="tarde">Seguir</button></div>'));
+}
+function cesta(r){
+ S.toque();if(!e.pistas.includes('cesta'))e.pistas.push('cesta');
+ panel(`<p>${r==='no'?'¡Buen ojo!':'Míralo otra vez.'} Este tiene lunares y los del equipo tienen rayas. Es suyo desde que era cachorra.</p><p>Entonces, ¿Trufa no ha sido? Con esto no lo sabes: los del equipo podrían estar en otro escondite.</p><div class="ops"><button class="go" data-a="tarde">Seguir</button></div>`);
+}
+const actual=()=>({d:NOCHES[e.n].d,v:NOCHES[e.n].v,pin:e.pin,pta:e.pta});
+const grupo=(leg,k,ops,val)=>`<fieldset class="elige"><legend>${leg}</legend><div>${ops.map(([v,t])=>`<button data-g="${k}" data-v="${v}" aria-pressed="${String(val)===v}">${t}</button>`).join('')}</div></fieldset>`;
+function preparar(foco=true){
+ e.fase='preparar';lupa();$('puntos').innerHTML='';const t=actual();
+ escena({viento:t.v,puerta:e.pta,media:FILA[e.pin],gent:false},true);
+ panel(`<p>Tiendes seis calcetines viejos. Esta noche ${t.v?'hay <b>viento</b>':'<b>no</b> hay viento'}. ¿Cómo los dejas?</p>
+ ${grupo('Pinzas','pin',[['0','Ninguna'],['3','En tres sí, en tres no'],['6','En los seis']],e.pin)}${grupo('Puerta de la azotea','pta',[['true','Abierta'],['false','Cerrada']],e.pta)}
+ <p class="idea" style="margin-top:9px">El domingo no había pinzas y la puerta estaba abierta.</p>
+ <div class="ops"><button class="go" data-a="esperas">Así está bien</button><button data-a="tarde" style="background:none;text-decoration:underline">Volver a la azotea</button></div>`,foco);
+}
+const SN=[['true','Faltará alguno'],['false','Estarán los seis']];
+function esperas(foco=true){
+ e.fase='esperas';lupa();document.body.classList.add('conpista');const t=actual();
+ const listo=e.pv!=null&&e.pt!=null;
+ panel(`<p>Antes de dormir, piensa: ¿qué verás mañana?</p><p class="idea">${t.v?'Con viento':'Sin viento'}, ${como(t)}.</p>
+ ${grupo('Si fue cosa del viento…','pv',SN,e.pv)}${grupo('Si fue cosa de Trufa…','pt',SN,e.pt)}
+ <div role="status">${listo?`<p class="aviso">${duda(t)?'¿Podría Trufa arrancar un calcetín con pinza? Si no lo sabes, mañana te quedará la duda.':e.pv===e.pt?'Esperas lo mismo con las dos ideas. Si aciertas, ¿sabrás cuál de las dos es?':'Con cada idea esperas algo distinto. ¡Mañana se verá!'}</p>`:''}</div>
+ <div class="ops" style="margin-top:10px">${listo?'<button class="go" data-a="noche">¡Buenas noches!</button>':''}<button class="sec" data-a="preparar">Cambiar la prueba</button></div>`,foco);
+}
+function noche(){
+ const t={...actual(),pv:e.pv,pt:e.pt};e.pv=e.pt=null;e.fase='noche';e.pend=t;
+ escena({hora:'noche',viento:t.v,puerta:t.pta,media:FILA[t.pin],gent:false},true);soplando=t.v;t.v?S.viento():S.dia();
+ $('bcua').hidden=true;panel(`<p>Es de noche. ${t.v?'El viento silba en la escalera y tú, en la cama, te mueres de ganas de subir.':'No se mueve ni una hoja. Qué silencio.'}</p><div class="ops"><button class="go" data-a="amanece">Que se haga de día</button></div>`);
+}
+const VER=r=>r===null?'<b class="duda">no está claro</b>':r?'<b class="si">encaja</b>':'<b class="no">no encaja</b>';
+// ¿Encaja lo que ha pasado con cada idea? El viento encaja siempre, porque fue él.
+const encajaT=t=>espT(t)===null?null:espT(t)===(faltan(t)>0);
+function motivoT(t){
+ const f=faltan(t);
+ if(!t.pta)return f?'con la puerta cerrada no pudo subir, y aun así faltan calcetines':'no pudo subir';
+ if(t.pin==='6')return 'subió, pero a lo mejor no pudo con las pinzas';
+ return f?'subió, así que pudo llevárselos':'subió y no se llevó ninguno (aunque, con una sola noche, queda algo de duda)';
+}
+function motivoV(t){return faltan(t)?(t.pin==='3'?'solo faltan de los que no tenían pinza':'hacía viento y no tenían pinzas'):!t.v?'no soplaba':'las pinzas aguantan'}
+function amanece(){
+ const t=e.pend;soplando=false;S.calla();S.pista();e.fase='manana';dias(e.n+1);
+ escena({hora:'manana',viento:false,puerta:t.pta,media:TRAS(t),gent:false,pelota:t.pta},true);cuentaManana(t);
+}
+function cuentaManana(t){
+ lupa();document.body.classList.add('conpista');$('bcua').hidden=false;
+ const f=faltan(t),ojo=[];
+ if(t.pt!==espT(t)&&espT(t)!==null)ojo.push(t.pta?'A Trufa le chiflan los calcetines. Si fuera ella la ladrona, faltaría alguno.':'Con la puerta cerrada, Trufa no podía subir. Si fuera ella la ladrona, esta noche no habría faltado ninguno.');
+ if(t.pv!==espV(t))ojo.push(!t.v?'Esta noche no soplaba: el viento no podía llevarse ninguno.':t.pin==='6'?'Con pinzas, al viento le cuesta mucho llevárselos.':'Con viento y sin pinzas, lo normal es que volara alguno.');
+ panel(`<p><b>${f?`¡Faltan ${f===3?'tres':'dos'}!`:'Están los seis.'}</b> ${f&&t.pin==='3'?'Los dos eran de los que no tenían pinza. ':''}${t.pta?'La pelota de Trufa está en el suelo: ha subido.':'La puerta sigue cerrada: Trufa no ha podido subir.'}</p>
+ <ul class="encaja"><li>¿El viento? ${VER(true)}: ${motivoV(t)}.</li><li>¿Trufa? ${VER(encajaT(t))}: ${motivoT(t)}.</li></ul>
+ ${ojo.length?`<p class="idea" style="margin-top:8px">${ojo.join(' ')}</p>`:''}${pregunta()}`);
+}
+function fio(n){
+ const t=e.pend;if(!t)return;t.de=fe();t.a=n;e.fe.push(n);e.pruebas.push(t);e.pend=null;e.n++;S.dia();tarde();
+}
+function cuaderno(){
+ lupa();
+ const p=e.pistas.map(k=>`<li>${PISTAS[k].c}</li>`).join(''),q=e.pruebas.map(t=>`<li><b>Noche del ${t.d}</b> (${t.v?'viento':'sin viento'}): ${como(t)}. ${faltan(t)?`Faltaron ${faltan(t)}.`:'No faltó ninguno.'}</li>`).join('');
+ panel(`<h2>Tu cuaderno</h2>${p||q?`<ul class="notas">${p}${q}</ul>`:'<p>Todavía está en blanco.</p>'}<div class="ops" style="margin-top:12px"><button class="go" data-a="volver">Cerrar el cuaderno</button></div>`);
+}
+
+/* ---------- el jueves y los finales ---------- */
+const FINALES={
+ pinzas:{t:'Catorce de catorce',bien:1,p:'p',pta:true,x:'Pinza a pinza, los tendéis todos. La puerta, abierta.',y:'El viento ha soplado toda la noche. Trufa ha subido y se ha echado la siesta debajo. ¡Están los catorce!'},
+ dos:{t:'Por si acaso',bien:1,p:'p',pta:false,x:'Pinzas en todos y, además, la puerta cerrada.',y:'El viento ha soplado toda la noche. ¡Están los catorce!'},
+ puerta:{t:'Trufa no ha sido',p:'s',pta:false,x:'Cierras la puerta. No hay pinzas en los calcetines: total, por ahí ya no pasa Trufa.',y:'Faltan cuatro. ¡Y la puerta sigue cerrada! Hoy todo el equipo jugará con un calcetín de cada color. ¡Seréis el equipo más alegre de la liga!'},
+ guardia:{t:'La vigilante nocturna',p:'s',pta:true,x:'Trufa se queda de guardia con su manta y un chaleco amarillo. La puerta, abierta, por si se cansa. Y los calcetines, sin pinzas.',guardia:1,y:'Trufa se ha pasado la noche ladrándole al viento. Faltan cuatro. Hoy todo el equipo jugará con un calcetín de cada color. ¡Seréis el equipo más alegre de la liga!'}
+};
+function jueves(){
+ e.fase='jueves';e.n=3;dias();lupa();$('puntos').innerHTML='';cuenta();
+ escena({viento:true,media:[],gent:true});
+ const o=[['puerta','Cerrar la puerta de la azotea','Así Trufa no sube'],['pinzas','Ponerles pinzas','Una en cada calcetín, con la puerta abierta'],['dos','Las dos cosas','Pinzas y puerta cerrada'],['guardia','Poner a Trufa de guardia','Si viene un ladrón de calcetines, ladrará']];
+ // El orden cambia en cada partida, pero no al abrir y cerrar el cuaderno.
+ e.orden=e.orden||o.map(()=>Math.random());o.map((x,i)=>[e.orden[i],x]).sort((a,b)=>a[0]-b[0]).forEach(([,x],i)=>{o[i]=x});
+ panel(`<h2>Jueves: ¡a tender!</h2><p>Mañana hay partido y esta noche soplará el viento. Volvéis a tener catorce calcetines, con los cinco últimos de repuesto, y el abuelo ha comprado más pinzas. ¿Qué haces?</p><div class="ops">${o.map(([k,t,s])=>`<button class="sec" data-c="${k}">${t}<span class="coste">${s}</span></button>`).join('')}</div>`);
+}
+const kit=f=>Array(14).fill(f.p);
+function final(k){
+ const f=FINALES[k];e.fase='final';e.final=k;$('bcua').hidden=true;soplando=true;S.viento();
+ escena({hora:'noche',viento:true,puerta:f.pta,media:kit(f),dib:'rayas',gent:false,guardia:f.guardia});
+ panel(`<p>${f.x}</p><div class="ops"><button class="go" data-a="viernes">Que llegue el viernes</button></div>`);
+}
+function viernes(){
+ const f=FINALES[e.final],m=kit(f);if(!f.bien)[2,5,9,12].forEach(i=>m[i]=null);
+ soplando=false;S.calla();f.bien?S.bien():S.regular();dias(4);escena({hora:'manana',puerta:f.pta,media:m,dib:'rayas',gent:false,pelota:f.pta&&!f.guardia,guardia:f.guardia},true);
+ panel(`<h2>${f.t}</h2><p>${f.y}</p><p>El viento también ha tirado muchas hojas de los árboles. Noa grita desde la plaza: —¡Eh! ¡Mirad ahí arriba!</p><div class="ops"><button class="go" data-a="arbol">Bajar a la plaza</button></div>`);
+}
+const LUPA=on=>`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="${on?'#ffc94a':'none'}" stroke="${on?'#7c4a00':'#a59c8a'}" stroke-width="3"/><path d="M17 17L25 25" stroke="${on?'#7c4a00':'#a59c8a'}" stroke-width="4" stroke-linecap="round"/></svg>`;
+const RETO='<button class="go" data-a="reto">Reto: consigue las tres lupas con una sola noche</button>';
+function balance(){
+ if(probado())return 'Tu primera idea era buena. Pero ahora hay una diferencia: la pusiste a prueba y aguantó. <b>Ya no te lo imaginas: tienes una buena razón.</b>';
+ if(!e.pruebas.length)return 'Tu primera idea era buena… pero no la comprobaste. <b>Acertaste sin saber si acertabas.</b> ¿Y si hubiera sido Trufa?';
+ return 'Tu primera idea era buena… pero, con tus pruebas, aún podía haber sido Trufa. <b>Acertaste sin saber si acertabas.</b>';
+}
+function arbol(){
+ const f=FINALES[e.final];S.toque();const viejos=e.pruebas.reduce((a,t)=>a+faltan(t),0);escena(plaza(f.bien?5:9,viejos),true);
+ const l=[[f.bien,'El equipo juega con sus catorce calcetines.','que no vuele ningún calcetín la noche del jueves.'],
+  [probado(),'Hiciste una prueba que iba a salir distinta si era el viento o si era Trufa.','hacer una prueba que salga distinta si es el viento o si es Trufa.'],
+  [pinzasProbadas(),'Comprobaste que las pinzas funcionan comparando con pinza y sin pinza.','comprobar si las pinzas funcionan: con viento, unos con pinza y otros sin pinza, y sin cambiar nada más.']],n=l.filter(x=>x[0]).length,una=e.pruebas.length===1;e.reto=n===3&&!una;
+ panel(`<p>En lo alto del árbol hay ${f.bien?'cinco':'nueve'} calcetines a rayas, como banderas${viejos?'. ¡Y también los viejos de tus pruebas!':'.'} Fue el viento.</p><p>${balance()}</p>
+ <ul class="lupas" aria-label="${n} de 3 lupas">${l.map(([ok,si,no])=>`<li>${LUPA(ok)}<span>${ok?'':'<b>Te falta:</b> '}${ok?si:no}</span></li>`).join('')}</ul>
+ ${n===3&&una?'<p class="caja"><b>¡Resuelto con una sola noche!</b> Eso es pensar bien una prueba.</p>':''}
+ <div class="ops">${n===3?(una?'':RETO):'<button class="go" data-a="otra">Probar otra vez</button>'}<button class="sec" data-a="dentro">Ver tus pruebas por dentro</button>${n===3?'<button class="sec" data-a="otra">Volver al lunes</button>':''}</div>`);
+}
+function comenta(t){
+ const s=separa(t),q=duda(t);let x=t.a===t.de?`Te quedaste en ${t.a}.`:`${t.a>t.de?'Subiste':'Bajaste'} de ${t.de} a ${t.a}.`;
+ if(s&&t.a>t.de)x+=' Con razón: tu idea podía fallar y no falló.';
+ if(s&&t.a<t.de)x+=' ¿Qué te hizo dudar? El resultado encajaba con el viento y no con Trufa.';
+ if(!s&&!q&&t.a<t.de)x+=' ¿La prueba lo merecía? Tampoco decía que no fuera el viento.';
+ if(!s&&!q&&t.a>t.de)x+=' ¿La prueba lo merecía? Con Trufa podía haber salido igual.';
+ if(!s&&!q&&t.a===t.de)x+=' Tiene sentido: esta prueba no aclaraba quién fue.';
+ return `<span class="mov">${x}</span>`;
+}
+function porque(t){
+ if(separa(t))return t.pta?'Trufa pudo subir y no faltó ninguno.':'Faltaron calcetines sin que Trufa pudiera subir.';
+ if(!t.v&&!t.pta)return 'Ni viento ni Trufa: no podía faltar ninguno, fuera quien fuera.';
+ if(t.pin==='6')return t.pta?'No faltó ninguno, pero no sabemos si Trufa puede arrancar un calcetín con pinza.':'Con pinzas y la puerta cerrada, lo normal era que no faltara ninguno, fuera quien fuera.';
+ return 'Había viento y también subió Trufa. Pudo ser cualquiera de los dos.';
+}
+function dentro(){
+ S.papel();
+ panel(`<h2>Tus pruebas, por dentro</h2>${e.fe.length<2?'':`<p style="margin-top:12px"><b>Cuánto te convencía que fue el viento</b></p><ol class="semana">${e.fe.map((n,i)=>`<li><b style="height:${10+n*14}px">${n}</b>${i?'Prueba '+i:'Inicio'}</li>`).join('')}</ol>`}
+ ${e.pruebas.length?`<ul class="notas">${e.pruebas.map((t,i)=>`<li><b>Prueba ${i+1}.</b> <span class="sello ${separa(t)?'s-abre':duda(t)?'s-no':'s-igual'}">${separa(t)?'Aclaraba quién fue':duda(t)?'Dejaba la duda':'No aclaraba quién fue'}</span><br>${t.v?'Con viento':'Sin viento'}, ${como(t)}. ${porque(t)}${comenta(t)}</li>`).join('')}</ul>`:'<p>No hiciste ninguna prueba. ¿Cuál harías ahora?</p>'}
+ <div class="caja"><p>A veces la primera idea es buena y a veces no. Lo malo es que, al principio, <b>una idea buena y una mala se parecen mucho</b>: las dos nos convencen. Por eso se comprueban todas, también las que nos encantan.</p><p style="margin-top:8px">El truco: busca una prueba que salga <b>de una manera si aciertas y de otra si te equivocas</b>. Si va a salir igual, no te dirá nada.</p><p style="margin-top:8px"><a href="/sesgos/sesgo-de-confirmacion/" target="_blank" rel="noopener">Por qué nos cuesta comprobar lo que ya creemos</a> (se abre aparte).</p></div>
+ <div class="ops" style="margin-top:12px">${e.reto?RETO:''}<button class="${e.reto?'sec':'go'}" data-a="otra">Jugar otra vez</button></div>`);
+}
+
+/* ---------- controles ---------- */
+const HAZ={empezar(){nueva();S.dia();tarde()},tarde(){S.toque();e.pv=e.pt=null;tarde()},preparar(){S.toque();e.pv=e.pt=null;preparar()},saltar(){S.toque();jueves()},
+ esperas(){S.toque();esperas()},noche,amanece,viernes,arbol,dentro,otra(){nueva();S.dia();tarde()},reto(){nueva(2);S.dia();tarde()},
+ volver(){S.toque();({preparar,esperas,jueves,manana:()=>cuentaManana(e.pend)}[e.fase]||tarde)()}};
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.g){e[d.g]=d.g==='pin'?d.v:d.v==='true';S.toque();(d.g==='pin'||d.g==='pta'?preparar:esperas)(false);$('panel').querySelector(`[data-g=${d.g}][data-v="${d.v}"]`).focus({preventScroll:true});if(e.pv!=null&&e.pt!=null)$('panel').lastElementChild.scrollIntoView({block:'nearest',behavior:CALMA?'auto':'smooth'});return void(pausa=0)}
+ if(performance.now()<pausa)return;
+ if(d.a)HAZ[d.a]();else if(d.i)pista(d.i);else if(d.q)cesta(d.q);else if(d.f)fio(+d.f);else if(d.c)final(d.c);
+});
+$('bcua').onclick=()=>{S.papel();cuaderno()};
+intro();
+})();
+</script>
+<noscript><p style="background:#fffaf0;padding:16px">Este juego necesita JavaScript.</p></noscript>
+</body>
+</html>

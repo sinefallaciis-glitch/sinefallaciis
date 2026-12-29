@@ -34,15 +34,16 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Historias con opciones, en formato videojuego** (Miguel, 23-12): hechas el 23-12 /juegos/el-poto-mustio/ (9-12) y /juegos/ya-que-estamos/
     (adolescentes, coste hundido; fines de semana en `MUNDOS`, textos en `CHAT`, `MIRAR` y `FINALES`). Si gustan, la siguiente para peques o sobre
     disponibilidad. Si cambia un dato del libro-juego, cambiarlo también en el videojuego.
-  - **«El poto mustio», con «¿Cuánto te convence ahora lo del frío?»** tras cada pista (28-12; `pregunta`, `comenta` y `balance` en `juego.html`). Si gusta: **un segundo caso en el que la primera idea sí sea la buena**, pero haya que
-    comprobarla (si no, se aprende que la primera idea siempre falla, y tampoco es eso), con otro lugar y otros personajes.
+  - **«El poto mustio», con «¿Cuánto te convence ahora lo del frío?»** tras cada pista (28-12; `pregunta`, `comenta` y `balance` en `juego.html`).
+  - **«El caso de los calcetines»** (29-12; pareja del poto: aquí la primera idea es buena, pero hay que comprobarla). La lógica está en `espV`, `espT` y `separa` de `juego.html`; los finales, en `FINALES`.
+    Si gusta: ponerlo en «Para jugar» de la portada (sustituyendo) o en la ruta de 9-12, y una versión para clase en papel (dos sospechosos, una tabla y «¿qué esperas ver con cada uno?»).
   - **«El juicio del dragón»** (27-12; `public/juegos/el-juicio-del-dragon/`): textos en `caso.js` y `caso2.js` (el segundo, «Las lenguas azules», 27-12), sala y personajes en `escena.js`, motor en `juego.html`, música en `scripts/sonidos-juegos/juicio.py`.
     Un caso nuevo es otro archivo que se añade a `CASOS`; con `cuaderno:true` se puede enseñar un hecho (`choca`), y con `partes` un testigo hace varias trampas. Si gusta: un tercer caso con ideas sin usar (falsa equivalencia, coste hundido, equívoco,
     sesgo del superviviente), mejor con un acusado distinto, y casos cortos de un solo testigo para clase.
   - **Juegos nuevos: el razonamiento es la forma de jugar** (Miguel, 27-12). Ni reflejos ni botones por pulsar. «A la caza del bulo» (persecución en 3D): **descartado por Miguel el 27-12** (PR #98). No volver a proponerlo.
   - Clase preparada «Puntería a ciegas» y página de docentes rehecha: **descartadas por Miguel el 27-12** (PR #97). No volver a proponerlas.
   - «El último trozo de tarta» (juegos de sobremesa): **descartado por Miguel el 23-12**. No volver a proponerlo.
-  - **Bloque «Para jugar» en la portada** (23-12, con dibujos desde el 24-12; portada en 8,7 de 10 pantallas): cambiar sus seis enlaces de vez en cuando
+  - **Bloque «Para jugar» en la portada** (23-12, con dibujos desde el 24-12; portada en 8,7 de 10 pantallas; /juegos/ en 8,2 desde el 29-12: caben ~3 más): cambiar sus seis enlaces de vez en cuando
     (constante `paraJugar` en `src/pages/index.astro`) y, cuando haya visitas, ver cuáles se abren.
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
   `npm run kpis`): **32/32 desde el 21-12** (peques completo con «El canguro Simón y los pañuelos de colores»).

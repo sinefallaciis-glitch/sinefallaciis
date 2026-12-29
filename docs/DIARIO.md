@@ -2,6 +2,25 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-29 (martes, 2.ª revisión) · «El caso de los calcetines»: cuando la primera idea sí es buena
+
+**Hecho** (juego nuevo, pareja de «El poto mustio», donde la primera idea falla: jugando solo a aquel se podía aprender que la primera idea siempre está mal)
+- **«El caso de los calcetines»** (/juegos/el-caso-de-los-calcetines/; `public/juegos/el-caso-de-los-calcetines/juego.html`; desde 9 años, unos 5 minutos). Faltan calcetines en la azotea: ¿el viento o Trufa, la perra de Noa? Quien juega **prepara la prueba** de cada noche
+  (pinzas sí o no, puerta abierta o cerrada; unas noches sopla y otras no), dice qué espera ver con cada idea y por la mañana compara. Si espera lo mismo con las dos, el juego le pregunta qué va a saber mañana. Acertar no basta: «Acertaste sin saber si acertabas».
+  Cuatro finales, tres lupas y un reto con una sola noche. No guarda ni envía nada (solo si hay sonido).
+- Enlazado desde /juegos/, /para/9-12/, «El poto mustio» y «Sesgo de confirmación» (en la ficha, solo cambia una frase). La imagen para compartir de /cuentos/ se ha puesto al día con el dibujo nuevo de Rufo.
+- **Lector escéptico, pedagógica y voz alta** (un revisor, jugando antes de ver el código; dos lecturas): seis obligatorios, hechos. Los mejores: el juego daba por buena una comparación en la que se habían cambiado dos cosas a la vez, y no aguantaba la pregunta
+  «¿y por qué no miraron en el árbol el lunes?». Releyó: sin obligatorios; sus tres sugerencias, hechas y comprobadas por mí.
+- **QA** (otro revisor, antes de los arreglos): las 216 combinaciones de tres noches contra un modelo propio, sin discrepancias; 300 partidas al azar en cuatro tamaños y una entera con teclado. Tres obligatorios, hechos (el cuaderno chivaba una respuesta). Tras los arreglos repetí yo las partidas al azar. Sin datos nuevos: no ha hecho falta revisión de rigor.
+- PR #109 aprobada por Miguel y publicada. Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad, con un lector de pantalla real y cómo suena el viento.
+
+**KPIs antes → después**
+- Juegos 7 → 8 · páginas 140 → 141 · fichas 79 (sin cambios) · /juegos/ 7,7 → 8,2 de 10 pantallas · /para/9-12/ 9,7 → 9,8 · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 4 cargas reales registradas en 30 días.
+
+**Siguiente**: otro cuento animado («El koala Nico», que lleva un experimento dentro) o jugar entero «El Trilero» y pulirlo.
+
 ## 2026-12-29 (martes) · «El armadillo Rufo y la torre de bloques», ahora para tocar
 
 **Hecho** (nada nuevo que leer: un cuento que solo era texto pasa a ser un juego)

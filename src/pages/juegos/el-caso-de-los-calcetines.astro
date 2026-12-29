@@ -1,0 +1,57 @@
+---
+// «El caso de los calcetines» (/juegos/el-caso-de-los-calcetines/, 29-12-2026): pareja de «El caso del poto mustio».
+// Allí la primera idea falla; aquí es buena, pero hay que comprobarla. Quien juega diseña la prueba de cada noche
+// (pinzas y puerta) y dice qué espera ver con cada idea. El juego está en public/juegos/el-caso-de-los-calcetines/juego.html;
+// la lógica de cada prueba, en `espV`, `espT` y `separa`. No contar la solución fuera de la caja para docentes.
+import Base from '../../layouts/Base.astro';
+import Comentario from '../../components/Comentario.astro';
+import Juego from '../../components/Juego.astro';
+import PortadaJuego from '../../components/PortadaJuego.astro';
+---
+
+<Base
+  titulo="El caso de los calcetines"
+  material={{ tipo: 'juego', publico: ['mayores', 'educadores'] }}
+  descripcion="Un videojuego de detectives: faltan calcetines en la azotea y tienes tres noches para preparar pruebas y descubrir qué ha pasado. Desde 9 años."
+>
+  <p class="antetitulo"><a href="/juegos/">Juegos</a> · Desde 9 años</p>
+  <h1>El caso de los calcetines</h1>
+  <PortadaJuego juego="el-caso-de-los-calcetines" />
+
+  <p class="calcetines-intro">
+    Faltan cinco calcetines del equipo en el tendedero de la azotea. Tú crees que se los ha llevado el viento. Noa, tu vecina, dice que ha sido su perra.
+    ¿Cómo lo averiguas? Tienes tres noches para tender calcetines viejos y preparar una prueba. Piénsala bien: algunas no aclaran nada.
+  </p>
+
+  <Juego src="/juegos/el-caso-de-los-calcetines/juego.html" titulo="El caso de los calcetines" texto="Subir a la azotea" barra />
+
+  <p class="meta">Unos 5 minutos. Se juega tocando, con ratón o con teclado. No se envía ni se guarda nada de lo que hagas.</p>
+
+  <h2>Para pensar</h2>
+  <ul>
+    <li>¿Qué prueba te aclaró más? ¿Hubo alguna que no te sirviera de nada?</li>
+    <li>¿Se puede acertar sin saber si has acertado? ¿Te ha pasado alguna vez?</li>
+    <li>Busca algo que creas saber de tu casa (quién se acaba siempre la leche, por qué se apaga el wifi…). ¿Qué prueba harías?</li>
+  </ul>
+
+  <details class="caja">
+    <summary><strong>Para docentes y familias</strong> (contiene la solución: jugad antes)</summary>
+    <p>En <a href="/juegos/el-poto-mustio/">El caso del poto mustio</a> la primera idea falla. En este es buena: fue el viento. Así no se aprende
+    que «la primera idea siempre está mal», sino que hay que comprobarla tanto si nos gusta como si no.</p>
+    <p>La clave está en <strong>buscar una prueba que salga distinta según quién tenga razón</strong>. Con viento y la puerta abierta, faltarían calcetines
+    tanto si fue el viento como si fue Trufa: no aclara nada. Con viento y la puerta cerrada, solo el viento puede llevárselos. Sin viento y con la puerta
+    abierta, solo Trufa. Y dejar tres con pinza y tres sin pinza la misma noche sirve para saber si las pinzas funcionan.</p>
+    <p><strong>En clase:</strong> antes de tocar «¡Buenas noches!», cada pareja dice en voz alta qué espera ver si fue el viento y qué espera ver si fue Trufa.
+    Si las dos respuestas son iguales, que intente cambiar la prueba. Después, cada pareja inventa un misterio pequeño con dos sospechosos y la prueba que los
+    distingue. Buscar solo lo que nos da la razón, y no la prueba que podría quitárnosla, se llama <a href="/sesgos/sesgo-de-confirmacion/">sesgo de confirmación</a>.</p>
+  </details>
+
+  <p class="meta">¿Quieres más? Descubre qué le pasa a la planta de la clase en <a href="/juegos/el-poto-mustio/">El caso del poto mustio</a> o los cables escondidos de <a href="/juegos/experimentos/la-casa-de-los-cables/">la casa de los cables</a>.</p>
+
+  <Comentario titulo="El caso de los calcetines" pagina="/juegos/el-caso-de-los-calcetines/" />
+</Base>
+
+<style>
+  .calcetines-intro { max-width: var(--ancho-texto); }
+  details.caja summary { cursor: pointer; }
+</style>
