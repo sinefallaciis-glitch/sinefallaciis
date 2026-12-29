@@ -1,19 +1,14 @@
 {
-  "actualizado": "2026-12-28T13:15:33.490Z",
+  "actualizado": "2026-12-29T12:40:06.627Z",
   "periodo": {
-    "desde": "2026-11-28",
-    "hasta": "2026-12-27"
+    "desde": "2026-11-29",
+    "hasta": "2026-12-28"
   },
   "visitas7d": 10,
-  "visitas30d": 50,
+  "visitas30d": 40,
   "paginasVistas7d": 10,
-  "paginasVistas30d": 50,
+  "paginasVistas30d": 40,
   "porDia": [
-    {
-      "date": "2026-11-28",
-      "paginasVistas": 10,
-      "visitas": 10
-    },
     {
       "date": "2026-11-29",
       "paginasVistas": 10,
@@ -35,26 +30,47 @@
       "visitas": 10
     }
   ],
-  "paginasMasVistas": [],
+  "paginasMasVistas": [
+    {
+      "requestPath": "/cuentos/la-encuesta-del-brocoli/",
+      "paginasVistas": 10,
+      "visitas": 10
+    },
+    {
+      "requestPath": "/",
+      "paginasVistas": 10,
+      "visitas": 10
+    },
+    {
+      "requestPath": "/empieza/",
+      "paginasVistas": 10,
+      "visitas": 10
+    },
+    {
+      "requestPath": "/libros/pensar-rapido-pensar-despacio/",
+      "paginasVistas": 10,
+      "visitas": 10
+    }
+  ],
   "procedencia": [
     {
       "refererHost": "",
-      "paginasVistas": 80,
-      "visitas": 80
+      "paginasVistas": 40,
+      "visitas": 40
     }
   ],
   "paises": [
     {
       "countryName": "US",
-      "paginasVistas": 50,
-      "visitas": 50
+      "paginasVistas": 40,
+      "visitas": 40
     }
   ],
   "dispositivos": [
     {
       "deviceType": "desktop",
-      "paginasVistas": 40,
-      "visitas": 40
+      "paginasVistas": 30,
+      "visitas": 30
     },
     {
       "deviceType": "mobile",
@@ -63,8 +79,8 @@
     }
   ],
   "muestreo": {
-    "intervaloMedio": 100,
-    "cargasRegistradas30d": 1
+    "intervaloMedio": 10,
+    "cargasRegistradas30d": 4
   },
   "paginasPorVisita30d": 1
 }
