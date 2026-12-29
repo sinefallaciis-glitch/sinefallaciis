@@ -1,0 +1,62 @@
+---
+// «Porquesí» (/juegos/porquesi/, 29-12-2026): el juego grande de la web, una aventura 2D con duelos de argumentos.
+// Se amplía en cada revisión; cómo está hecho, en public/juegos/porquesi/LEEME.md.
+import Base from '../../layouts/Base.astro';
+import Comentario from '../../components/Comentario.astro';
+import Juego from '../../components/Juego.astro';
+import PortadaJuego from '../../components/PortadaJuego.astro';
+---
+
+<Base
+  titulo="Porquesí"
+  material={{ tipo: 'juego', publico: ['jovenes', 'adultos', 'educadores'] }}
+  descripcion="Un videojuego de aventura gratis para aprender falacias y sesgos: explora un reino en 2D y desmonta doce falacias en duelos de argumentos. Desde 12 años."
+>
+  <p class="antetitulo"><a href="/juegos/">Juegos</a> · Desde 12 años y adultos</p>
+  <h1>Porquesí</h1>
+  <PortadaJuego juego="porquesi" />
+
+  <p class="porquesi-intro">
+    En el reino de Porquesí había una campana que sonaba cada vez que alguien preguntaba «¿por qué?». Una noche apareció rota. Desde entonces todo se hace
+    porque sí, y las falacias, que vivían escondidas en las palabras, han echado patas. Recorre el reino, plántales cara y recupera los tres trozos.
+  </p>
+
+  <Juego src="/juegos/porquesi/juego.html" titulo="Porquesí" texto="Entrar en Porquesí" barra />
+
+  <p class="meta">Alrededor de una hora. Se juega tocando, con ratón o con teclado, sin prisas ni reflejos. La partida se guarda sola en tu dispositivo (hay sitio para tres) y no se envía nada.</p>
+
+  <h2>Cómo se juega</h2>
+  <ul>
+    <li><strong>Encuentra la trampa.</strong> Alguien te da sus razones: toca el trozo que no se sostiene. A veces no hay trampa y tiene razón.</li>
+    <li><strong>Ponle nombre.</strong> Cada falacia que descubres pasa a tu cuaderno, con su definición y cómo pillarla.</li>
+    <li><strong>Contesta.</strong> Con la respuesta que la desmonta. Cuidado: es fácil contestar a una trampa con otra.</li>
+    <li><strong>Vigila tu cabeza.</strong> En algunos retos nadie te engaña: los sesgos los pones tú.</li>
+  </ul>
+
+  <h2>Para pensar</h2>
+  <ul>
+    <li>¿Qué falacia se te ha resistido más? ¿Te la han colado alguna vez?</li>
+    <li>¿Alguna vez viste una trampa donde no la había? ¿Qué te hizo sospechar?</li>
+    <li>¿Qué harías tú con la campana?</li>
+  </ul>
+
+  <details class="caja">
+    <summary><strong>Para docentes y familias</strong> (cuenta algún secreto: jugad antes)</summary>
+    <p><strong>Doce falacias</strong>, por zonas. Aldea: ataque a la persona. Mercado: falso dilema y apelaciones a la mayoría, a la emoción y a la autoridad. Bosque: causa falsa,
+    generalización apresurada, pendiente resbaladiza y apelación a la ignorancia. Castillo: hombre de paja, petición de principio y «y tú más».</p>
+    <p><strong>Cuatro sesgos</strong>, sin que nadie los anuncie: el precio de un farol (anclaje), la regla de un guardián (confirmación), un puente que nunca acaba de bajar (coste hundido)
+    y un espejo (punto ciego).</p>
+    <p>El juego repite más las falacias que peor se dan y mezcla argumentos buenos, para que no se aprenda a ver trampas por todas partes. El cuaderno dice cuántas veces se ha reconocido cada una.</p>
+    <p><strong>En clase:</strong> una zona por sesión, por parejas. Antes de tocar, cada pareja dice en voz alta por qué ese trozo no se sostiene. Para acabar, que cada una traiga un ejemplo real
+    de una de las falacias del día. Las <a href="/falacias/chuleta/">chuletas</a> y la <a href="/recursos/baraja-de-falacias/">baraja de falacias</a> sirven para repasar.</p>
+  </details>
+
+  <p class="meta">Porquesí irá creciendo con zonas y bichos nuevos. ¿Qué falacia echas de menos? Cuéntanoslo aquí abajo.</p>
+
+  <Comentario titulo="Porquesí" pagina="/juegos/porquesi/" />
+</Base>
+
+<style>
+  .porquesi-intro { max-width: var(--ancho-texto); }
+  details.caja summary { cursor: pointer; }
+</style>
