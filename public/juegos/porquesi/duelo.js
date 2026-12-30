@@ -15,7 +15,7 @@ function siguiente(st,c,G,zi){
  const q=st.plan[t%st.plan.length];return(q==='l'?li():q==='r'?re():null)||pr()}
 
 async function jugar(c,quien,G,zona,U){
- const zi={mercado:1,bosque:2,castillo:3}[zona]||0,max=100+G.mej.clar*20,reto=G.modo==='reto',ESC=U.escena;
+ const zi={mercado:1,bosque:2,castillo:3,puerto:4}[zona]||0,max=100+G.mej.clar*20,reto=G.modo==='reto',ESC=U.escena;
  const st={turno:0,mazo:mazo(c,G,zona),fallados:[],vistos:[]};st.todo=st.mazo&&[...st.mazo];
  let conv=c.conv,clar=max,car=3+G.mej.preg,racha=0,xp=0,dis=false,avisoNiebla=false;
  const info=k=>FAL[k]||SES[k],conocidas=()=>c.espejo?Object.keys(SES):Object.keys(G.fal).filter(k=>FAL[k]);
@@ -30,8 +30,8 @@ async function jugar(c,quien,G,zona,U){
  while(conv>0&&clar>0){
   if(c.nom&&!st.mazo.length){conv=0;barras();break}
   const a=siguiente(st,c,G,zi),rep=c.nom&&st.vistos.includes(a);st.vistos.push(a);st.turno++;
-  let extra='',fuera=-1,menos=false,sinFloja=false,fallo=0,msg='',err=0,ok=null;if(rep)msg='<p class="nota">Volvemos a uno que se te atragantó.</p>';if(c.caso)ESC.bicho('movil');ESC.habla();
-  const razones=(vivas=true,marca=[])=>`<p class="quien">${rep?'Repaso. ':''}${a.de||(c.espejo?'Tu reflejo piensa':quien.n+' dice')}:</p><div class="dicho ${a.de?'pantalla':''}">${a.t.map((t,i)=>vivas?`<button class="trozo" data-r="t${i}" ${i===fuera?'disabled':''}>${t}</button>`:`<span class="trozo ${marca.includes(i)?'mal':''}">${t}</span>`).join(' ')}</div>${vivas?extra:''}`;
+  let extra='',dato='',graf=a.g,fuera=-1,menos=false,sinFloja=false,fallo=0,msg='',err=0,ok=null;if(rep)msg='<p class="nota suave">Volvemos a uno que se te atragantó.</p>';if(c.caso)ESC.bicho('movil');ESC.habla();
+  const razones=(vivas=true,marca=[])=>`<p class="quien">${rep?'Repaso. ':''}${a.de||(c.espejo?'Tu reflejo piensa':quien.n+' dice')}:</p>${graf?GRAF(graf):''}<div class="dicho ${a.de?'pantalla':''}">${a.t.map((t,i)=>vivas?`<button class="trozo" data-r="t${i}" ${i===fuera?'disabled':''}>${t}</button>`:`<span class="trozo ${marca.includes(i)?'mal':''}">${t}</span>`).join(' ')}</div>${vivas?extra+dato:''}`;
   const dice=()=>a.p.replace('__CIEGO__',G.inicio==='menos'?`Al empezar dijiste que caes en menos trampas que la mayoría. ${G.fallos?`Hoy has fallado ${G.fallos} veces.`:'Hoy no has fallado ni una vez. Eso no quiere decir que no falles nunca.'}`:G.fallos?`Bueno… hoy he fallado ${G.fallos} veces. Pero eso no cuenta, ¿no?`:'Hoy no he fallado ni una vez. Así que no fallo nunca, ¿no?');
   /* 1. ¿dónde está la trampa? */
   while(ok===null){
@@ -40,7 +40,7 @@ async function jugar(c,quien,G,zona,U){
    msg='';
    if(r[0]==='q'){car--;barras();U.son('pregunta');ESC.tilin();const q=+r[1];
     if(q===0){const pt=dice();extra=`<p class="resp"><b>${a.de?'¿Cómo lo sabemos?':'¿Cómo lo sabes?'}</b> ${pt}</p>`}
-    if(q===1){menos=true;msg=`<p class="nota">Si hay que ponerle nombre, habrá dos cartas menos entre las que elegir.</p>`}
+    if(q===1){menos=true;if(a.c)dato=`<p class="resp"><b>¿Comparado con qué?</b> ${a.c}</p>${a.g2?GRAF(a.g2):''}`;msg=`<p class="nota">${a.c?'Y si':'Si'} hay que ponerle nombre, habrá dos cartas menos entre las que elegir.</p>`}
     if(q===2){const l=a.t.map((_,i)=>i).filter(i=>!(a.k||[]).includes(i));if(l.length&&(a.f||Math.random()<.8))fuera=l[Math.random()*l.length|0];else fuera=9;sinFloja=true;msg=`<p class="nota">${fuera<9?'El trozo gris queda descartado.':'Ningún trozo se puede descartar.'} Y si toca contestar, habrá una mala respuesta menos.</p>`}
     if(q===3){dis=true;msg='<p class="nota">Se levanta la niebla: ya no hay corazonadas que te empujen.</p>'}
     continue}
@@ -53,6 +53,7 @@ async function jugar(c,quien,G,zona,U){
    fallo++;err++;pierde(6);
    if(fallo>1){ok='si';msg=`<p class="nota">La trampa estaba aquí: «${a.t[a.k[a.k.length-1]]}»</p>`;break}
    msg='<p class="nota mala">Por ahí no se cuela. Busca el salto: la razón que no sostiene lo que se quiere demostrar.</p>'}
+  if(a.g2)graf=a.g2;
   if(ok==='limpia'||ok==='injusto'){
    const b=ok==='limpia';if(b){G.aciertos++;xp+=12;racha++;pega(30+Math.min(racha,3)*4)}else vuelve(a);
    const L=G.limpias=G.limpias||{ok:0,mal:0};b?L.ok++:L.mal++;
@@ -63,7 +64,7 @@ async function jugar(c,quien,G,zona,U){
   if(!bolsa[k]){bolsa[k]={ok:0,mal:0};U.son('nuevo');xp+=8;
    await U.pide(`${msg}<p class="etq">${FAL[k]?'¡Bicho nuevo: '+FAL[k].b+'!':'¡Sesgo nuevo!'}</p>${ficha(k)}<div class="ops"><button class="go" data-r="x">Al cuaderno</button></div>`);
   }else if(conocidas().length>1){
-   const esF=!!FAL[k],pos=(esF?Object.keys(G.fal).filter(x=>FAL[x]):Object.keys(SES)).filter(x=>x!==k&&!(a.x||[]).includes(x)),n=Math.max(1,Math.min(pos.length,(reto?4:3)-(menos?2:0))),op=baraja([k,...baraja(pos).slice(0,n)]);
+   const esF=!!FAL[k],pos=(esF?Object.keys(G.fal).filter(x=>FAL[x]):Object.keys(SES)).filter(x=>x!==k&&![...(a.x||[]),...(PARECEN[k]||[])].includes(x)),n=Math.max(1,Math.min(pos.length,(reto?4:3)-(menos?2:0))),op=baraja([k,...baraja(pos).slice(0,n)]);
    const nie=c.niebla&&!dis?(Math.random()<.6?op.find(x=>x!==k):k):null;
    const r=await U.pide(`${razones(false,a.k)}${msg}<h3>¿Qué trampa es?</h3>${nie?`<p class="nota">${avisoNiebla?'Otra corazonada.':'Una carta brilla: es tu corazonada.'} ¿Encaja, o solo te apetece que encaje?</p>`:''}<div class="cartas">${op.map(x=>`<button class="carta ${x===nie?'brilla':''}" data-r="${x}">${FAL[x]?carta(x):''}<span><b>${info(x).n}</b>${reto?'':`<small>${info(x).d}</small>`}</span></button>`).join('')}</div>`);avisoNiebla=avisoNiebla||!!nie;
    if(r===k){bolsa[k].ok++;G.aciertos++;xp+=8;pega(12)}else{bolsa[k].mal++;err++;pierde(10);
@@ -76,7 +77,7 @@ async function jugar(c,quien,G,zona,U){
   let h;
   if(r==='b'){G.aciertos++;xp+=6;if(!err)racha++;pega(14+(racha>1?Math.min(racha,4)*3:0));h=`<h3>${err?'Desmontada':racha>1?`¡Limpio! ${racha} seguidas`:'¡Limpio!'}</h3><p>${a.e}</p>`}
   else if(r==='t'){err++;pierde(12);const f=FAL[a.r[1][1]];h=`<h3>¡Ay! Te ha salido una trampa a ti</h3><p><b>${f.n}:</b> ${f.d}</p><p>Habría servido: ${a.r[0]}</p><p class="peq">${a.e}</p>`}
-  else{err++;pierde(5);h=`<h3>Eso deja la trampa en pie</h3><p>Puede ser, pero la trampa sigue ahí. Habría servido: ${a.r[0]}</p><p class="peq">${a.e}</p>`}
+  else{err++;pierde(5);h=`<h3>Eso deja la trampa en pie</h3><p>No es mala frase, pero la trampa sigue ahí. Habría servido: ${a.r[0]}</p><p class="peq">${a.e}</p>`}
   if(err&&st.mazo)vuelve(a);
   await U.pide(`${razones(false,a.k)}<div class="fin ${r==='b'?'bien':'regular'}">${h}</div><div class="ops"><button class="go" data-r="x">Seguir</button></div>`);
  }

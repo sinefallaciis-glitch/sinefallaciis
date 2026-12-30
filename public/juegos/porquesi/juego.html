@@ -52,12 +52,16 @@ button small{display:block;font-weight:400;font-size:0.875rem;color:var(--soft)}
 .fin{border-radius:11px;padding:11px 13px;display:grid;gap:7px}.bien{background:#d9efd8;border:3px solid #2c7a45}.regular{background:#ffe6d2;border:3px solid #b5622c}
 .cartas{display:grid;gap:9px}.carta{display:flex;gap:11px;align-items:center;background:#fff;border:3px solid var(--ink);padding:7px 11px}.carta.brilla{border-color:#d99a1a;box-shadow:0 0 0 3px var(--oro),0 0 18px 4px #ffd35c}
 .bicho{width:52px;height:52px;image-rendering:pixelated;flex:none}.bicho.g{width:112px;height:112px}.cara{flex:none;line-height:0}
-.nueva{display:flex;gap:12px;align-items:center}.nueva>div{display:grid;gap:5px}
+.nueva{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.nueva>div{flex:1 1 9em}.nueva h2{overflow-wrap:anywhere}.nueva>div{display:grid;gap:5px}
 .real{background:#e4f0f8;border-radius:10px;padding:9px 12px;display:grid;gap:3px}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}.album>*{background:#fff;border:3px solid var(--ink);border-radius:10px;padding:6px 4px;text-align:center;font-size:0.8125rem;line-height:1.1;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px}.album .bicho{width:64px;height:64px}.sombra{filter:brightness(0) opacity(.35)}.falta{border-style:dashed!important;border-color:#a99bbd!important;background:none!important}
 .desl{text-align:center;font-size:1.125rem}.desl b{font-size:2rem}.desl input{width:100%;height:44px;accent-color:var(--rojo);display:block}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:0.875rem}.nums input{width:100%;font:800 26px system-ui;text-align:center;padding:7px 2px;border:3px solid var(--ink);border-radius:9px;background:#fff;color:var(--ink)}
 .tabla{display:flex;flex-wrap:wrap;gap:6px}.tabla span{border-radius:8px;padding:4px 10px;font-weight:700}.si{background:#d9efd8;color:#17532c}.no{background:#ffdcd4;color:#8a1f1a}
+.graf{background:#fff;border:3px solid var(--ink);border-radius:8px;padding:8px 10px 7px;margin:0;display:grid;gap:5px}.graf figcaption{font-weight:800;font-size:0.9375rem}.graf svg{display:block;width:100%;height:auto;max-height:190px}.graf text{font:700 11px system-ui;fill:var(--ink);stroke:#fff;stroke-width:3px;paint-order:stroke}@media (max-width:480px){.graf text{font-size:13px}}
+.cien{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;background:#3b95cc;border:3px solid var(--ink);border-radius:8px;padding:7px}.cien i{aspect-ratio:1;border-radius:2px 2px 6px 6px;background:#e9f3fa;display:grid;place-items:center;font:800 11px/1 system-ui;font-style:normal;color:var(--ink)}.cien .gra{background:#ff9a4a}.cien .que{background:#ffd35c;outline:3px solid var(--ink)}.cien .nada{background:#ffcc9f}@media (max-width:480px){.cien{grid-template-columns:repeat(10,1fr);padding:5px;gap:2px 4px}.cien i{aspect-ratio:2}}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:0.9375rem}.leyenda i{display:inline-block;width:15px;height:15px;border-radius:3px;border:2px solid var(--ink);vertical-align:-2px;margin-right:5px}
+.dos{grid-template-columns:1fr 1fr}.casco{display:block;width:100%;max-width:330px;margin:0 auto;background:#bfe4f4;border:3px solid var(--ink);border-radius:8px}
 .barra2{height:20px;border:3px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.barra2 i{display:block;height:100%;background:#d99a1a;transition:width .5s}
 .notas{padding-left:20px;display:grid;gap:5px}.centro{text-align:center}.campana{width:110px;height:110px;image-rendering:pixelated}
 .looks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.looks button{background:#fff;border:3px solid var(--ink);text-align:center;padding:8px 0}.looks img{width:60px;max-width:90%;image-rendering:pixelated}
@@ -80,6 +84,6 @@ button small{display:block;font-weight:400;font-size:0.875rem;color:var(--soft)}
 <main id="panel" tabindex="-1" aria-label="Lo que pasa ahora" hidden></main>
 <noscript><p style="background:#fff8e6;padding:16px">Este juego necesita JavaScript.</p></noscript>
 <script src="/juegos/sonidos/sonido.js"></script>
-<script src="pixel.js"></script><script src="datos.js"></script><script src="mundo.js"></script><script src="duelo.js"></script><script src="retos.js"></script><script src="motor.js"></script>
+<script src="pixel.js"></script><script src="datos.js"></script><script src="mundo.js"></script><script src="duelo.js"></script><script src="retos.js"></script><script src="numeros.js"></script><script src="motor.js"></script>
 </body>
 </html>

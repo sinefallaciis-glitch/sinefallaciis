@@ -1,5 +1,26 @@
 # Diario de mejoras
 
+## 2026-12-30 (miércoles, 3.ª revisión) · «Porquesí» tiene puerto: discutir con números y gráficas
+
+**Hecho** (Miguel aprobó y publicó hoy la PR #113; sigue ampliándose el juego grande)
+- **«Puerto de los Números»**, zona nueva y opcional de «Porquesí» (/juegos/porquesi/), al este del mercado. También se juega suelta, una media hora (`juego.html?ir=puerto`), pensada para clase de Matemáticas. Un puerto donde basta con decir un número para tener razón.
+  **Tres falacias nuevas** con su bicho: francotirador, composición y falsa equivalencia. **Dos sesgos que se juegan**: los barcos que vuelven llenos de golpes (superviviente) y la oca de la aduana, con cien barcos (tasa base).
+  El jefe, Don Redondo, **discute con gráficas**: se le baja el eje hasta el cero y se le piden los meses que faltan. A veces su gráfica es buena, también cuando no empieza en cero.
+- **Encaja con la historia**: la gráfica tramposa es la que se usó para recoger las firmas contra la campana.
+- **La pregunta «¿Comparado con qué?» trae ahora un dato** (en el puerto). Dos falacias que se confunden con razón ya no salen juntas como cartas.
+- **Arreglo en todo el juego**: en pantallas pequeñas, la respuesta podía quedar debajo del borde y parecía que el botón no hacía nada. Ahora se baja hasta ella.
+- **Rigor** (un revisor): cinco obligatorios, hechos. El mejor: los barcos no cuadraban entre sí (cien al mes, trescientos, 636 al año), justo en la zona que enseña a revisar números. Y el cuñado que decía «hoy sube» acertaba siempre: la marea sube todos los días.
+- **Lector escéptico, pedagógica y voz alta** (otro revisor, jugando antes de ver el código): doce obligatorios, hechos (se castigaba a quien tocaba un trozo razonable). Releyó: uno más, hecho; sus cuatro sugerencias, también.
+- **QA** (otro revisor, antes de los arreglos): partidas antiguas, historia entera con y sin puerto, cuatro tamaños y solo teclado; dos obligatorios, hechos. Tras los arreglos repetí yo el puerto en tres tamaños, «Tu barrio» y la historia entera.
+- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad ni en Safari, con un lector de pantalla real, y cuánto dura jugado por una persona. No se hizo un control de plagio completo (textos propios).
+
+**KPIs antes → después**
+- Falacias en «Porquesí» 12 → 15 y sesgos 4 → 6 · fichas 79 y páginas 145 (sin cambios) · /juegos/ 8,9 de 10 pantallas · /juegos/porquesi/ 5,2 · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 3 cargas reales en 30 días.
+
+**Siguiente**: jugar entero «El Trilero» y pulirlo, u otro cuento animado.
+
 ## 2026-12-30 (miércoles, 2.ª revisión) · «Porquesí» sale a la calle: los casos de hoy
 
 **Hecho** (Miguel aprobó y publicó hoy las PR #110, #111 y #112; toca ampliar el juego grande)
