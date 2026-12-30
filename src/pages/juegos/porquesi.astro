@@ -10,7 +10,7 @@ import PortadaJuego from '../../components/PortadaJuego.astro';
 <Base
   titulo="Porquesí"
   material={{ tipo: 'juego', publico: ['jovenes', 'adultos', 'educadores'] }}
-  descripcion="Un videojuego de aventura gratis para aprender falacias y sesgos: explora un reino en 2D y desmonta doce falacias en duelos de argumentos. Desde 12 años."
+  descripcion="Un videojuego de aventura gratis para aprender falacias y sesgos: explora un reino en 2D y desmonta doce falacias, también en mensajes y anuncios de hoy. Desde 12 años."
 >
   <p class="antetitulo"><a href="/juegos/">Juegos</a> · Desde 12 años y adultos</p>
   <h1>Porquesí</h1>
@@ -23,7 +23,14 @@ import PortadaJuego from '../../components/PortadaJuego.astro';
 
   <Juego src="/juegos/porquesi/juego.html" titulo="Porquesí" texto="Entrar en Porquesí" barra />
 
-  <p class="meta">Alrededor de una hora. Se juega tocando, con ratón o con teclado, sin prisas ni reflejos. La partida se guarda sola en tu dispositivo (hay sitio para tres) y no se envía nada.</p>
+  <p class="meta">Entre una hora y hora y media. Se juega tocando, con ratón o con teclado, sin prisas ni reflejos. La partida se guarda sola en tu dispositivo (hay sitio para tres) y no se envía nada.</p>
+
+  <h2>¿Solo tienes veinte minutos?</h2>
+  <p class="porquesi-intro">
+    Al final de la aventura se sale del reino y se llega a un sitio conocido: <strong>tu barrio</strong>. Un rumor en el grupo de clase, una llamada del «banco», un anuncio, unas reseñas, una
+    discusión por el móvil. Aquí los bichos no se ven: hay que pillarlos solo por las palabras. Se puede jugar suelto, sin haber pasado por el resto (así no se guarda la partida).
+  </p>
+  <Juego src="/juegos/porquesi/juego.html?ir=barrio" titulo="Porquesí: Tu barrio" texto="Ir directo a «Tu barrio»" barra />
 
   <h2>Cómo se juega</h2>
   <ul>
@@ -43,11 +50,12 @@ import PortadaJuego from '../../components/PortadaJuego.astro';
   <details class="caja">
     <summary><strong>Para docentes y familias</strong> (cuenta algún secreto: jugad antes)</summary>
     <p><strong>Doce falacias</strong>, por zonas. Aldea: ataque a la persona. Mercado: falso dilema y apelaciones a la mayoría, a la emoción y a la autoridad. Bosque: causa falsa,
-    generalización apresurada, pendiente resbaladiza y apelación a la ignorancia. Castillo: hombre de paja, petición de principio y «y tú más».</p>
+    generalización apresurada, pendiente resbaladiza y apelación a la ignorancia. Castillo: hombre de paja, petición de principio y «y tú más».
+    En «Tu barrio», la última zona, vuelven todas, mezcladas con mensajes que tienen razón.</p>
     <p><strong>Cuatro sesgos</strong>, sin que nadie los anuncie: el precio de un farol (anclaje), la regla de un guardián (confirmación), un puente que nunca acaba de bajar (coste hundido)
     y un espejo (punto ciego).</p>
     <p>El juego repite más las falacias que peor se dan y mezcla argumentos buenos, para que no se aprenda a ver trampas por todas partes. El cuaderno dice cuántas veces se ha reconocido cada una.</p>
-    <p><strong>En clase:</strong> una zona por sesión, por parejas. Antes de tocar, cada pareja dice en voz alta por qué ese trozo no se sostiene. Para acabar, que cada una traiga un ejemplo real
+    <p><strong>En clase:</strong> una zona por sesión, por parejas; si solo hay una sesión, «Tu barrio». Antes de tocar, cada pareja dice en voz alta por qué ese trozo no se sostiene. Para acabar, que cada una traiga un ejemplo real
     de una de las falacias del día. Las <a href="/falacias/chuleta/">chuletas</a> y la <a href="/recursos/baraja-de-falacias/">baraja de falacias</a> sirven para repasar.</p>
   </details>
 

@@ -1,5 +1,24 @@
 # Diario de mejoras
 
+## 2026-12-30 (miércoles, 2.ª revisión) · «Porquesí» sale a la calle: los casos de hoy
+
+**Hecho** (Miguel aprobó y publicó hoy las PR #110, #111 y #112; toca ampliar el juego grande)
+- **«Tu barrio»**, zona nueva al final de «Porquesí» (/juegos/porquesi/). Al terminar se abre un camino al sur de la aldea y se llega a una calle de hoy. Cinco vecinos enseñan su móvil: un rumor en el grupo de clase, una llamada del «banco», el anuncio de una aplicación para
+  aprobar, reseñas de restaurantes y una discusión por mensajes. **Aquí los bichos no se ven** hasta que se pillan: solo quedan las palabras, como fuera del juego. Cada caso cuenta una historia y acaba con un mensaje que tiene razón. Al final, el Sinfín: tu propio móvil. 22 mensajes, unos 20 minutos.
+- **Se puede jugar suelto**, sin la hora anterior: segundo botón en la página, pensado para clase. No toca las partidas guardadas. Las partidas ya terminadas siguen desde donde estaban.
+- **Arreglos en todo el juego**: el contorno de los bichos estaba corrido y dejaba una línea suelta. En `Juego.astro`, dos botones en una misma página ya no se estorban.
+- **Rigor** (un revisor): cuatro obligatorios, hechos (una reseña «sin trampa» sí la llevaba; una encuesta comparaba con gente a la que no había preguntado). Consejos sobre el banco comprobados con el Banco de España, el INCIBE y la EBA.
+- **Lector escéptico, pedagógica y voz alta** (otro revisor, jugando antes de ver el código): once obligatorios, hechos (dar el código al estafador era el fallo más barato; lo fallado volvía después del desenlace; quien entraba directo no sabía quién era Tilín). Releyó: sin obligatorios.
+- **QA** (otro revisor, antes de los arreglos): sin obligatorios; partida antigua, teclado y cuatro tamaños. Tras los arreglos repetí yo siete partidas enteras del barrio y seis duelos de las zonas de antes, sin bloqueos.
+- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad ni en Safari, con un lector de pantalla real, y cuánto dura jugado por una persona.
+
+**KPIs antes → después** (la línea «antes» es la del 29-12)
+- Cuentos que solo se leen 10 → 9 de 18 (por la PR #112) · fichas 79 · páginas 145 · /juegos/ y lo demás, dentro del máximo · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 10 visitas estimadas en 7 días, casi sin datos reales.
+
+**Siguiente**: jugar entero «El Trilero» y pulirlo, u otro cuento animado; en «Porquesí», la zona de los números.
+
 ## 2026-12-30 (miércoles) · «El koala Nico y los rotuladores», ahora para tocar
 
 **Hecho** (nada nuevo que leer: otro cuento que solo era texto pasa a ser un juego, y es el que lleva un experimento dentro)

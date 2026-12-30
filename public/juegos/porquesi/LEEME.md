@@ -4,12 +4,20 @@ El juego grande de la web (Miguel, 29-12-2026). Aventura 2D con duelos: las fala
 te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión, igual que la web.**
 
 - `datos.js`: lo que se aprende. `FAL` y `SES` (definición, cómo pillarla, cómo contestar, ejemplo real, ficha), `ARG` (argumentos), `JEFES`, `ESPEJO` y `PREG`.
+- También en `datos.js`: `HOY`, los casos de «Tu barrio», y `JEFES.sinfin` (30-12-2026). Llevan `de` (de dónde sale el mensaje), `p` cuenta lo que se ve al mirar un poco más y `x` son falacias que también podrían valer y por eso no salen como opción.
 - `mundo.js`: mapas, habitantes y guiones. `duelo.js`: los duelos. `retos.js`: anclaje, confirmación, coste hundido y el juicio. `pixel.js`: todo el arte, por código. `motor.js`: lo demás.
 
 ## Añadir
 - **Un argumento**: a `ARG`, con `t` (trozos), `k` (dónde está la trampa), `p` (qué contesta a «¿Cómo lo sabes?»), `r` (buena, [trampa, cuál], floja) y `e`. Sin trampa: `f:null` y `z` (zona). Al final de los suyos: las partidas guardan su número de orden (`usados`).
 - **Una falacia**: `FAL`, cinco argumentos o más, su bicho en `pixel.js` (`B`) y alguien que la lleve encima en `mundo.js` (`bicho` y `duelo.pool`).
 - **Una zona**: otro bloque de `mundo.js`, su paleta en `PAL`, `FON` y `COL`, y una salida. Comprobar que se llega a todo.
+
+- **Un caso de hoy**: a la lista de una persona de `HOY` (de tres a cuatro mensajes que cuenten una historia, y el último, sin trampa). Lo fallado vuelve antes del último, para que la historia acabe bien. Se gana al resolverlos todos; `conv` solo mueve la barra (unos 35 por mensaje).
+
+## «Tu barrio»: los casos de hoy
+- Se abre al terminar (camino del sur de la aldea). Aquí los bichos **no se ven** hasta que se pillan, y la trampa va en el mensaje, no en la persona que lo enseña.
+- Se puede jugar suelto en `juego.html?ir=barrio` (no guarda nada ni toca las partidas): para clase, y para revisarlo sin jugar la hora entera.
+- El asfalto (`k`) no se pisa: se cruza por el paso de cebra (`z`).
 
 ## Reglas
 - Una falacia no se nombra hasta que se ha visto en acción. Se vence al bicho, nunca a la persona.

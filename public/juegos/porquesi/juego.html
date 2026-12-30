@@ -36,7 +36,7 @@ button small{display:block;font-weight:400;font-size:0.875rem;color:var(--soft)}
 #panel{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,720px);max-height:72%;overflow:auto;background:var(--papel);border:4px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;padding:14px 15px calc(15px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:9px;outline:0;overscroll-behavior:contain}
 #panel>*{flex:none}
 .duelo #panel{max-height:none;top:min(30%,270px);bottom:0;border-radius:0;width:100%}
-.menu #panel{max-height:56%}
+.menu #panel{max-height:56%}.menu.suelto #panel{max-height:78%}
 @media (min-width:621px) and (orientation:landscape){.duelo #panel{left:46%;transform:none;width:54%;top:0;border-width:0 0 0 4px;padding:18px 22px}.menu #panel{left:auto;right:4%;transform:none;width:min(46%,520px);max-height:92%;top:50%;bottom:auto;translate:0 -50%;border-bottom:4px solid var(--ink);border-radius:14px}.duelo #barras{right:54%}#panel{margin-bottom:0}}
 .ops{display:grid;gap:9px}.etq{font-size:0.8125rem;font-weight:800;color:var(--rojo)}.peq{font-size:0.9375rem;color:var(--soft)}
 .dice{background:#fff;border:3px solid var(--ink);border-radius:4px 14px 14px 14px;padding:8px 12px}.dice b:first-child{display:block;font-size:0.875rem;color:var(--rojo)}
@@ -45,6 +45,7 @@ button small{display:block;font-weight:400;font-size:0.875rem;color:var(--soft)}
 .quien{font-weight:800;font-size:0.9375rem;color:var(--rojo)}
 .dicho{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px;font-size:1.125rem;display:flex;flex-wrap:wrap;gap:6px}
 .trozo{background:#fdf0cf;border:2px dashed #b59a5c;border-radius:8px;font-weight:500;padding:7px 10px;min-height:44px;line-height:1.3;display:inline-block}span.trozo{border-color:transparent;background:none;padding:2px 3px;min-height:0}span.trozo.mal{background:#ffd9d2;border:2px solid var(--rojo);font-weight:700;padding:3px 7px}
+.pantalla{border:0;border-radius:16px;background:#eef2f7;box-shadow:0 0 0 4px var(--ink),0 0 0 6px #7d86a8;margin:6px;padding:10px}.pantalla .trozo:not(span){background:#fff;border-color:#66738f}
 .resp{background:#e4f0f8;border-left:5px solid var(--azul);padding:7px 11px}
 .preg{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.preg .peq{width:100%}
 .nota{background:#fff0b8;border-radius:9px;padding:8px 11px;font-size:1rem}.mala{background:#ffe0d8}

@@ -39,6 +39,9 @@ const { src, titulo, texto = 'Jugar', barra = false, imagen, salir = 'Salir del 
 
 <script is:inline>
   document.querySelectorAll('[data-juego]').forEach((a) => {
+    // Con dos botones en la misma página, este código se repite: cada botón se prepara una sola vez.
+    if (a.dataset.listo) return;
+    a.dataset.listo = '1';
     const capa = a.closest('.juego-arranque').nextElementSibling;
     const salir = capa.querySelector('[data-juego-salir]');
     const fondo = () => document.querySelectorAll('body > header, body > main, body > footer, body > .saltar');
