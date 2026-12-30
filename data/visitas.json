@@ -1,19 +1,14 @@
 {
-  "actualizado": "2026-12-29T12:40:06.627Z",
+  "actualizado": "2026-12-30T11:56:47.244Z",
   "periodo": {
-    "desde": "2026-11-29",
-    "hasta": "2026-12-28"
+    "desde": "2026-11-30",
+    "hasta": "2026-12-29"
   },
   "visitas7d": 10,
-  "visitas30d": 40,
+  "visitas30d": 30,
   "paginasVistas7d": 10,
-  "paginasVistas30d": 40,
+  "paginasVistas30d": 30,
   "porDia": [
-    {
-      "date": "2026-11-29",
-      "paginasVistas": 10,
-      "visitas": 10
-    },
     {
       "date": "2026-12-01",
       "paginasVistas": 10,
@@ -32,55 +27,45 @@
   ],
   "paginasMasVistas": [
     {
-      "requestPath": "/cuentos/la-encuesta-del-brocoli/",
-      "paginasVistas": 10,
-      "visitas": 10
+      "requestPath": "/libros/pensar-rapido-pensar-despacio/",
+      "paginasVistas": 30,
+      "visitas": 30
+    },
+    {
+      "requestPath": "/falacias/non-sequitur/",
+      "paginasVistas": 20,
+      "visitas": 20
     },
     {
       "requestPath": "/",
-      "paginasVistas": 10,
-      "visitas": 10
-    },
-    {
-      "requestPath": "/empieza/",
-      "paginasVistas": 10,
-      "visitas": 10
-    },
-    {
-      "requestPath": "/libros/pensar-rapido-pensar-despacio/",
-      "paginasVistas": 10,
-      "visitas": 10
+      "paginasVistas": 20,
+      "visitas": 20
     }
   ],
   "procedencia": [
     {
       "refererHost": "",
-      "paginasVistas": 40,
-      "visitas": 40
+      "paginasVistas": 30,
+      "visitas": 30
     }
   ],
   "paises": [
     {
       "countryName": "US",
-      "paginasVistas": 40,
-      "visitas": 40
+      "paginasVistas": 30,
+      "visitas": 30
     }
   ],
   "dispositivos": [
     {
       "deviceType": "desktop",
-      "paginasVistas": 30,
-      "visitas": 30
-    },
-    {
-      "deviceType": "mobile",
-      "paginasVistas": 10,
-      "visitas": 10
+      "paginasVistas": 70,
+      "visitas": 70
     }
   ],
   "muestreo": {
     "intervaloMedio": 10,
-    "cargasRegistradas30d": 4
+    "cargasRegistradas30d": 3
   },
   "paginasPorVisita30d": 1
 }
