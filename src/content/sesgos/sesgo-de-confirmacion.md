@@ -137,8 +137,8 @@ que encajen; hay que buscar también los que podrían demostrar que te equivocas
 Ahora piensa en algo de lo que estés muy seguro. ¿Qué tendrías que ver para cambiar de opinión? ¿Lo has
 buscado alguna vez?
 
-¿Quieres seguir practicando? En el videojuego [El caso del poto mustio](/juegos/el-poto-mustio/)
-tú decides qué pistas buscar.
+¿Quieres seguir practicando? En [El caso del poto mustio](/juegos/el-poto-mustio/)
+decides qué pistas buscar y, en [El caso de los calcetines](/juegos/el-caso-de-los-calcetines/), inventas tú la prueba.
 
 **Relacionadas:** la historia de [Hans, el caballo que sabía contar](/historias/el-caballo-hans/) muestra
 cómo un investigador esquivó este sesgo diseñando pruebas que podían salir mal. En cambio,
