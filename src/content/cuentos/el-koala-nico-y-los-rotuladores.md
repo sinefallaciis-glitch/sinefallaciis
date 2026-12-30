@@ -6,6 +6,7 @@ resumen: "Celia le dice a Nico que tape los rotuladores. Nico responde: «¡Pues
 fecha: 2026-12-05
 etiquetas: [escuchar, comprobar, tu quoque]
 orden: 15
+animado: el-koala-nico-y-los-rotuladores
 ideas: [falacias/tu-quoque]
 ---
 
@@ -59,6 +60,8 @@ Celia lo pensó. Era verdad que no era nuevo.
 
 —Puede ser. ¿Lo comprobamos?
 
+—Vale. Pero con dos nuevos —dijo Nico—. Y los dos iguales.
+
 En la caja de la clase había dos rotuladores amarillos nuevecitos. Iguales, iguales.
 
 A uno le pusieron la tapa. Clic.
@@ -87,7 +90,7 @@ Nico miró los dos soles. Miró a Celia.
 
 Nico se fue a su mesa. Allí seguían sus doce rotuladores, destapados desde ayer.
 
-Probó el rojo. Pintaba. Pero un poquito menos rojo.
+Probó el rojo. ¡También pintaba flojito!
 
 —¡Las tapas! —gritó—. ¡Rápido!
 
@@ -99,7 +102,7 @@ Nico se rascó la cabeza peluda. Rebuscó entre el pelo. Y sacó la tapa del mor
 
 Clic. Doce.
 
-Esa tarde, Nico terminó su dragón. Con colores brillantes. Y cada vez que dejaba un rotulador, clic, le ponía la tapa.
+Esa tarde, Nico terminó su dragón. El cielo le salió clarito, clarito. Y cada vez que dejaba un rotulador, clic, le ponía la tapa.
 
 Celia también. Clic.
 

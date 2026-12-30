@@ -1,5 +1,24 @@
 # Diario de mejoras
 
+## 2026-12-30 (miércoles) · «El koala Nico y los rotuladores», ahora para tocar
+
+**Hecho** (nada nuevo que leer: otro cuento que solo era texto pasa a ser un juego, y es el que lleva un experimento dentro)
+- **Noveno cuento animado** (/cuentos/el-koala-nico-y-los-rotuladores/; `public/cuentos-animados/el-koala-nico-y-los-rotuladores/`; 4-8 años, *tu quoque*: «¡pues anda que tú!»). Quien juega pinta el dragón, dice si el consejo de Celia le parece bueno y **monta la prueba**: con qué rotuladores
+  (uno viejo no vale, y Nico explica por qué), a cuál le pone la tapa y qué espera ver al día siguiente. En los globos se ve que Celia piensa en el rotulador y Nico, en Celia. La tapa morada está en el pelo de Nico desde el primer dibujo. Unos 4 minutos si se ve solo.
+  Dibujos, 79 frases grabadas y música propios; dos sonidos de dominio público.
+- **Cambios en el texto del cuento**: es Nico quien pide que los dos rotuladores de la prueba sean nuevos e iguales; y sus rotuladores, que llevaban un día destapados, también pintan flojito (antes, «un poquito menos», y eso no casaba con el amarillo nuevo). Una pregunta de la guía de cuentos, más clara.
+- **En todos los cuentos animados** (`motor.js`): tocar dos veces seguidas «Otra vez» ya no se salta la portada.
+- **Lector escéptico, pedagógica y voz alta** (un revisor, jugando antes de ver el código): un obligatorio (el de los rotuladores de Nico) y ocho sugerencias, hechas. **QA** (otro revisor, antes de los arreglos): 40 partidas al azar en cuatro tamaños, sin bloqueos; el cuento entero, solo con teclado;
+  un obligatorio, hecho (los dos amarillos cambiaban de lado de un día para otro). Los arreglos los he comprobado yo, con 28 partidas más y las voces puestas. Sin datos nuevos: no ha hecho falta revisión de rigor.
+- Sin *issues* de lectores. Siguen pendientes de Miguel las PR #110 («Los calcetines») y #111 («Porquesí»): no se han tocado, y por eso hoy no se ha ampliado «Porquesí». PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: cómo suenan las voces y los sonidos (un programa que transcribe sí entiende todas las frases), en un móvil de verdad y con un lector de pantalla real.
+
+**KPIs antes → después**
+- Cuentos que solo se leen 10 → 9 de 18 · fichas 79 (sin cambios) · páginas 140 → 141 · /cuentos/ 6,3 de 10 pantallas; la ficha, 12,7 de 16 · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 99-100/100/96-100/100 (el 96, el antirrobots). Audiencia: 10 visitas estimadas en 7 días, casi sin datos reales. La línea de hoy no se guarda en `data/kpis-historico.jsonl` ni en `data/pantallas.json`: chocaría con las PR #110 y #111, y Miguel no podría aprobar las dos cosas sin ayuda.
+
+**Siguiente**: si Miguel aprueba «Porquesí», su duelo final con casos de hoy; si no, lo que diga de él.
+
 Registro de cada revisión. Lo más reciente, arriba.
 
 ## 2026-12-29 (martes, 3.ª revisión) · «Porquesí», el juego grande
