@@ -1,0 +1,89 @@
+// Los duelos de «Porquesí». Cada turno: 1) encontrar el trozo con trampa (o ver que no la hay), 2) ponerle nombre, 3) contestar.
+window.DUELO=(()=>{
+const baraja=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
+const flojo=(G,k)=>{const f=G.fal[k]||{ok:0,mal:0};return (f.mal+1)/(f.ok+f.mal+1.5)};
+// Qué argumento toca: primero lo nuevo de este duelo; en medio, repaso de lo que peor se da y argumentos sin trampa.
+function mazo(c,G,zona){
+ if(c.jefe)return[...JEFES[c.jefe]];
+ if(c.espejo){const p=Object.keys(G.fal).filter(k=>FAL[k]).sort((a,b)=>flojo(G,b)-flojo(G,a)).slice(0,2),ex=p.map(k=>toma(ARG.filter(a=>a.f===k),G));const l=[...ESPEJO];l.splice(2,0,ex[0]);l.splice(4,0,ex[1]);return l.filter(Boolean)}
+ return null}
+function toma(l,G){const lib=l.filter(a=>!G.usados.includes(ARG.indexOf(a))),q=(lib.length?lib:l),a=q[Math.random()*q.length|0];if(a)G.usados.push(ARG.indexOf(a));return a}
+function siguiente(st,c,G,zi){
+ if(st.mazo){if(!st.mazo.length)st.mazo=st.fallados.length?st.fallados.splice(0):baraja(st.todo);return st.mazo.shift()}
+ const t=st.turno,pr=()=>toma(ARG.filter(a=>c.pool.includes(a.f)),G),li=()=>toma(ARG.filter(a=>a.f===null&&a.z===zi),G),re=()=>{const o=(c.rep||[]).filter(k=>G.fal[k]).sort((a,b)=>flojo(G,b)-flojo(G,a));return o.length?toma(ARG.filter(a=>a.f===o[0]),G):null};
+ if(!st.plan)st.plan=zi?(Math.random()<.5?['p','r','p','l']:['p','l','p','r']):['p','p','p'];
+ const q=st.plan[t%st.plan.length];return(q==='l'?li():q==='r'?re():null)||pr()}
+
+async function jugar(c,quien,G,zona,U){
+ const zi={mercado:1,bosque:2,castillo:3}[zona]||0,max=100+G.mej.clar*20,reto=G.modo==='reto',ESC=U.escena;
+ const st={turno:0,mazo:mazo(c,G,zona),fallados:[]};st.todo=st.mazo&&[...st.mazo];
+ let conv=c.conv,clar=max,car=3+G.mej.preg,racha=0,xp=0,dis=false,avisoNiebla=false;
+ const info=k=>FAL[k]||SES[k],conocidas=()=>c.espejo?Object.keys(SES):Object.keys(G.fal).filter(k=>FAL[k]);
+ ESC.abre({quien,bicho:c.jefe||(c.espejo?'reflejo':c.pool[0]),zona});
+ const barras=()=>U.barras({quien:quien.n,conv:Math.max(0,conv),convMax:c.conv,clar:Math.max(0,clar),clarMax:max,car});
+ const pega=n=>{conv-=n;ESC.golpe(n);U.son('golpe');barras()},pierde=n=>{n=reto?n:Math.round(n*.85);clar-=n;G.fallos++;racha=0;ESC.herida(n);U.son('mal');barras()};
+ const carta=k=>`<span class="cara">${U.cara(k)}</span>`;
+ const ficha=k=>{const f=info(k);return `<div class="nueva">${FAL[k]?U.cara(k,'g'):''}<div><p class="etq">${FAL[k]?'Falacia':'Sesgo'}</p><h2>${f.n}${f.l?` <small>(${f.l})</small>`:''}</h2><p><b>${f.d}</b></p></div></div>${f.s?`<p>${U.tilin} <b>Cómo pillarla:</b> ${f.s}</p>`:''}<p><b>Cómo contestar:</b> ${f.a}</p>`};
+ barras();
+ while(conv>0&&clar>0){
+  const a=siguiente(st,c,G,zi);st.turno++;
+  let extra='',fuera=-1,menos=false,sinFloja=false,fallo=0,msg='',err=0,ok=null;ESC.habla();
+  const razones=(vivas=true,marca=[])=>`<p class="quien">${c.espejo?'Tu reflejo piensa':quien.n+' dice'}:</p><div class="dicho">${a.t.map((t,i)=>vivas?`<button class="trozo" data-r="t${i}" ${i===fuera?'disabled':''}>${t}</button>`:`<span class="trozo ${marca.includes(i)?'mal':''}">${t}</span>`).join(' ')}</div>${vivas?extra:''}`;
+  const dice=()=>a.p.replace('__CIEGO__',G.inicio==='menos'?`Al empezar dijiste que caes en menos trampas que la mayoría. ${G.fallos?`Hoy has fallado ${G.fallos} veces.`:'Hoy no has fallado ni una vez. Eso no quiere decir que no falles nunca.'}`:G.fallos?`Bueno… hoy he fallado ${G.fallos} veces. Pero eso no cuenta, ¿no?`:'Hoy no he fallado ni una vez. Así que no fallo nunca, ¿no?');
+  /* 1. ¿dónde está la trampa? */
+  while(ok===null){
+   const r=await U.pide(`${razones()}${msg}<p class="peq">Toca el trozo donde está la trampa.</p><div class="ops"><button class="sec" data-r="no">No veo trampa: tiene razón</button></div>
+   <div class="preg"><p class="peq">Preguntas de la campana: ${'●'.repeat(car)||'ninguna'}</p>${PREG.slice(0,G.trozos+1).map((p,i)=>`<button class="azul" data-r="q${i}" ${!car||(i===0&&extra)||(i===1&&menos)||(i===2&&fuera>=0)||(i===3&&(dis||!c.niebla))?'disabled':''}>${p.n}</button>`).join('')}</div>`);
+   msg='';
+   if(r[0]==='q'){car--;barras();U.son('pregunta');ESC.tilin();const q=+r[1];
+    if(q===0){const pt=dice();extra=`<p class="resp"><b>¿Cómo lo sabes?</b> ${pt}</p>`}
+    if(q===1){menos=true;msg=`<p class="nota">Si hay que ponerle nombre, habrá dos cartas menos entre las que elegir.</p>`}
+    if(q===2){const l=a.t.map((_,i)=>i).filter(i=>!(a.k||[]).includes(i));if(l.length&&(a.f||Math.random()<.8))fuera=l[Math.random()*l.length|0];else fuera=9;sinFloja=true;msg=`<p class="nota">${fuera<9?'El trozo gris queda descartado.':'Ningún trozo se puede descartar.'} Y si toca contestar, habrá una mala respuesta menos.</p>`}
+    if(q===3){dis=true;msg='<p class="nota">Se levanta la niebla: ya no hay corazonadas que te empujen.</p>'}
+    continue}
+   if(r==='no'){
+    if(!a.f){ok='limpia';break}
+    pierde(12);err++;fallo++;msg=`<p class="nota mala">Tiene trampa. Vuelve a leerlo: ¿qué trozo no se sostiene?</p>`;continue}
+   const i=+r[1];
+   if(!a.f){pierde(12);ok='injusto';break}
+   if(a.k.includes(i)){ok='si';break}
+   fallo++;err++;pierde(6);
+   if(fallo>1){ok='si';msg=`<p class="nota">La trampa estaba aquí: «${a.t[a.k[a.k.length-1]]}»</p>`;break}
+   msg='<p class="nota mala">Por ahí no se cuela. Busca el salto: la razón que no sostiene lo que se quiere demostrar.</p>'}
+  if(ok==='limpia'||ok==='injusto'){
+   const b=ok==='limpia';if(b){G.aciertos++;xp+=12;racha++;pega(30+Math.min(racha,3)*4)}else st.fallados.push(a);
+   const L=G.limpias=G.limpias||{ok:0,mal:0};b?L.ok++:L.mal++;
+   await U.pide(`${razones(false)}<div class="fin ${b?'bien':'regular'}"><h3>${b?'Bien visto: tiene razón':'Aquí no había trampa'}</h3><p>${a.e}</p>${b?'<p class="peq">Dar la razón a quien la tiene también gana duelos.</p>':'<p class="peq">Ver trampas por todas partes también es equivocarse.</p>'}</div><div class="ops"><button class="go" data-r="x">Seguir</button></div>`);continue}
+  if(!err){pega(9);xp+=4}
+  /* 2. ¿cómo se llama? */
+  const k=a.f,bolsa=FAL[k]?G.fal:G.ses;ESC.bicho(FAL[k]?k:null);
+  if(!bolsa[k]){bolsa[k]={ok:0,mal:0};U.son('nuevo');xp+=8;
+   await U.pide(`${msg}<p class="etq">${FAL[k]?'¡Bicho nuevo: '+FAL[k].b+'!':'¡Sesgo nuevo!'}</p>${ficha(k)}<div class="ops"><button class="go" data-r="x">Al cuaderno</button></div>`);
+  }else if(conocidas().length>1){
+   const esF=!!FAL[k],pos=(esF?Object.keys(G.fal).filter(x=>FAL[x]):Object.keys(SES)).filter(x=>x!==k),n=Math.max(1,Math.min(pos.length,(reto?4:3)-(menos?2:0))),op=baraja([k,...baraja(pos).slice(0,n)]);
+   const nie=c.niebla&&!dis?(Math.random()<.6?op.find(x=>x!==k):k):null;
+   const r=await U.pide(`${razones(false,a.k)}${msg}<h3>¿Qué trampa es?</h3>${nie?`<p class="nota">${avisoNiebla?'Otra corazonada.':'Una carta brilla: es tu corazonada.'} ¿Encaja, o solo te apetece que encaje?</p>`:''}<div class="cartas">${op.map(x=>`<button class="carta ${x===nie?'brilla':''}" data-r="${x}">${FAL[x]?carta(x):''}<span><b>${info(x).n}</b>${reto?'':`<small>${info(x).d}</small>`}</span></button>`).join('')}</div>`);avisoNiebla=avisoNiebla||!!nie;
+   if(r===k){bolsa[k].ok++;G.aciertos++;xp+=8;pega(12)}else{bolsa[k].mal++;err++;pierde(10);
+    await U.pide(`${razones(false,a.k)}<div class="fin regular"><h3>Se parece, pero no</h3><p><b>${info(r).n}:</b> ${info(r).d}</p><p><b>Lo de aquí es «${info(k).n}»:</b> ${info(k).d}</p></div><div class="ops"><button class="go" data-r="x">Entendido</button></div>`)}
+  }
+  if(clar<=0)break;
+  /* 3. ¿qué contestas? */
+  const rs=baraja([['b',a.r[0]],['t',a.r[1][0]],...(sinFloja?[]:[['f',a.r[2]]])]);
+  const r=await U.pide(`${razones(false,a.k)}<p class="resp">Y añade: ${dice()}</p><h3>¿Qué contestas?</h3><div class="ops">${rs.map(([z,t])=>`<button class="sec" data-r="${z}">${t}</button>`).join('')}</div>`);
+  let h;
+  if(r==='b'){G.aciertos++;xp+=6;if(!err)racha++;pega(14+(racha>1?Math.min(racha,4)*3:0));h=`<h3>${err?'Desmontada':racha>1?`¡Limpio! ${racha} seguidas`:'¡Limpio!'}</h3><p>${a.e}</p>`}
+  else if(r==='t'){err++;pierde(12);const f=FAL[a.r[1][1]];h=`<h3>¡Ay! Te ha salido una trampa a ti</h3><p><b>${f.n}:</b> ${f.d}</p><p>Habría servido: ${a.r[0]}</p><p class="peq">${a.e}</p>`}
+  else{err++;pierde(5);h=`<h3>Eso deja la trampa en pie</h3><p>Puede ser, pero la trampa sigue ahí. Habría servido: ${a.r[0]}</p><p class="peq">${a.e}</p>`}
+  if(err&&st.mazo)st.fallados.push(a);
+  await U.pide(`${razones(false,a.k)}<div class="fin ${r==='b'?'bien':'regular'}">${h}</div><div class="ops"><button class="go" data-r="x">Seguir</button></div>`);
+ }
+ const gana=conv<=0;G.xp+=xp;
+ if(gana){const mon=c.jefe?25:c.espejo?0:10;G.monedas+=mon;if(!G.gan.includes(c.id))G.gan.push(c.id);ESC.vence();U.son('gana');
+  const k=c.pool&&c.pool[0],l=c.jefe?[...new Set(JEFES[c.jefe].map(a=>a.f).filter(Boolean))]:null;
+  await U.pide(`<h2>${c.jefe||c.espejo?'¡Duelo ganado!':'¡Fuera bicho!'}</h2>${mon?`<p>+${mon} monedas · +${xp} de experiencia</p>`:`<p>+${xp} de experiencia</p>`}${k?`<div class="real"><p class="etq">Fuera de Porquesí</p><p><b>${FAL[k].n}.</b> ${FAL[k].v}</p></div>`:l?`<p>Venían mezcladas: ${l.map(x=>'«'+FAL[x].n+'»').join(', ')}.</p>`:''}<div class="ops"><button class="go" data-r="x">Seguir</button></div>`);
+  await U.nivel()}
+ else{ESC.pierde();const p=Object.keys(G.fal).filter(k=>FAL[k]&&G.fal[k].mal).sort((a,b)=>flojo(G,b)-flojo(G,a))[0];
+  const r=await U.pide(`<h2>Te has hecho un lío</h2><p>${U.tilin} No pasa nada. Pensar cansa. Respira y vuelve cuando quieras: lo aprendido no se pierde.</p>${p?`<div class="real"><p class="etq">La que más se te resiste</p><p><b>${FAL[p].n}.</b> ${FAL[p].s}</p></div>`:''}<div class="ops"><button class="go" data-r="otra">Intentarlo otra vez</button><button class="sec" data-r="x">Dejarlo por ahora</button></div>`);
+  if(r==='otra'){ESC.cierra();return jugar(c,quien,G,zona,U)}}
+ ESC.cierra();U.barras(null);return gana}
+return{jugar,baraja}})();

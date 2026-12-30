@@ -26,6 +26,11 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Sala de escape** hecha el 23-12 (/recursos/sala-de-escape-el-armario-de-la-musica/, 9-12 y clase). Para otra: escribir
     en la ficha `<form class="candado" data-candado="1234" hidden>` y `<details class="armario">`; `Candado.astro` se carga
     solo. Siguiente: si se usa, una para adolescentes (capturas y mensajes) y abrir el DOI de Wason (1968) para confirmarlo.
+  - **«Porquesí», el juego grande** (Miguel, 29-12; `public/juegos/porquesi/`, leer su `LEEME.md`): PRIORIDAD, algo en cada revisión. Hoy: 5 zonas, 12 falacias, 4 sesgos, 95 argumentos, 4 jefes, 3 finales; alrededor de una hora.
+    Siguiente, por orden: (1) **un duelo final con casos de hoy** (móvil, reseñas, vídeos, anuncios); hoy solo salen al ganar; (2) **zona nueva** (ideas: el Puerto de los Números, con gráficas y estadísticas: francotirador, tasa base, composición, falsa equivalencia; un bicho por falacia);
+    (3) que «¿Comparado con qué?» traiga un dato, no solo quite cartas; (4) más argumentos por falacia (hoy 5), con la buena y las malas de largo parecido; (5) decisiones que pesen antes del final; (6) misiones secundarias y un duelo de repaso al día;
+    (7) lector de pantalla: anunciar las barras. Si gusta: el primero de «Para jugar» en la portada (sustituyendo) y una ficha para clase, una zona por sesión.
+  - El juego del periódico («Se dice, se comenta»): **descartado por Miguel el 29-12** («muy genérico y básico, y no enseña nada de falacias»). No volver a proponerlo.
   - **Mejorar los videojuegos y hacerlos más atractivos** (petición de Miguel, 23-12): PRIORIDAD. La Bruma: niveles, sonido, racha,
     repaso y cuatro frases por falacia hechos el 23-12; cuatro barrios hechos el 24-12 (función `obra` y `BARRIOS` de `juego.html`); probar en un móvil de verdad. **El Trilero**: urraca, cubiletes que se mueven,
     sonido y «La revancha» hechos el 23-12 (4.ª revisión). Siguiente: más tratos (constante `T` de `juego.html`, hoy 11 con trampa y 6
@@ -43,7 +48,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   - **Juegos nuevos: el razonamiento es la forma de jugar** (Miguel, 27-12). Ni reflejos ni botones por pulsar. «A la caza del bulo» (persecución en 3D): **descartado por Miguel el 27-12** (PR #98). No volver a proponerlo.
   - Clase preparada «Puntería a ciegas» y página de docentes rehecha: **descartadas por Miguel el 27-12** (PR #97). No volver a proponerlas.
   - «El último trozo de tarta» (juegos de sobremesa): **descartado por Miguel el 23-12**. No volver a proponerlo.
-  - **Bloque «Para jugar» en la portada** (23-12, con dibujos desde el 24-12; portada en 8,7 de 10 pantallas; /juegos/ en 8,2 desde el 29-12: caben ~3 más): cambiar sus seis enlaces de vez en cuando
+  - **Bloque «Para jugar» en la portada** (23-12, con dibujos desde el 24-12; portada en 8,7 de 10 pantallas; /juegos/ en 8,9 desde el 29-12: caben ~2 más): cambiar sus seis enlaces de vez en cuando
     (constante `paraJugar` en `src/pages/index.astro`) y, cuando haya visitas, ver cuáles se abren.
 - **Ideas clave sin puerta de entrada** (O1-KR2; lista en `data/ideas-clave.json`, hecha el 18-12, y aviso en
   `npm run kpis`): **32/32 desde el 21-12** (peques completo con «El canguro Simón y los pañuelos de colores»).

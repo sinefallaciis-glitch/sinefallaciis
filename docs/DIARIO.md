@@ -2,6 +2,26 @@
 
 Registro de cada revisión. Lo más reciente, arriba.
 
+## 2026-12-29 (martes, 3.ª revisión) · «Porquesí», el juego grande
+
+**Peticiones de Miguel**: «Los calcetines» le pareció simplón; pidió un juego avanzado, de 30 minutos a una hora, con historias, escenarios, subniveles y partida guardada, que se mejore en cada iteración. La primera respuesta, un periódico de pueblo («Se dice, se comenta»), la descartó: genérica, básica y sin
+enseñar falacias. Tenía razón: la trampa iba en la trama y casi no se nombraba. Eligió una aventura con duelos, en 2D y moviendo al personaje. «Los calcetines» se queda como juego corto (PR #110).
+
+**Hecho**
+- **«Porquesí»** (/juegos/porquesi/, desde 12 años). Un reino donde nadie pregunta por qué. Cada falacia es un bicho con nombre, definición, forma de pillarla y duelo: se busca el trozo que no se sostiene, se le pone nombre y se contesta. A veces no hay trampa y hay que dar la razón. Cinco zonas, 12 falacias, 95 argumentos,
+  cuatro jefes que las mezclan, cuaderno, niveles, tres partidas y tres finales. Cuatro sesgos en retos donde nadie engaña (anclaje, la regla de Wason, coste hundido, punto ciego) y un juicio en el que lo correcto es no acusar. Repite más lo que peor se da. Todo el arte, por código.
+- **Lector escéptico, pedagógica y voz alta** (dos lecturas): el juego regañaba a veces a quien razonaba bien, el final cometía la trampa que enseña y en «Paseo» se ganaba sin leer. Hecho todo; se reescribieron unas 120 respuestas y ahora quien no lee se atasca en el primer jefe.
+- **Rigor** (otro revisor): nueve obligatorios, hechos (la moraleja de Wason era engañosa; el paraguas es causa común, no al revés). No pudo leer Pronin (2002); se apoya en Scopelliti (2015).
+- **QA** (otro revisor, dos pasadas): ocho obligatorios y uno de la segunda, hechos (una pregunta delataba si había trampa). 960 duelos simulados sin bloqueos y tres partidas enteras andando. Los últimos cambios de texto los he comprobado yo.
+- Sin *issues* de lectores.
+
+**Sin comprobar**: en un móvil de verdad ni en Safari, con un lector de pantalla real, cómo suena y cuánto dura jugado por una persona (la hora es una estimación por palabras y pantallas).
+
+**KPIs antes → después**
+- Juegos 8 → 9 · páginas 142 → 144 · /juegos/ 8,2 → 8,9 de 10 pantallas · /para/adultos/ 9,9 · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots).
+
+**Siguiente**: un duelo final con casos de hoy y la siguiente zona de «Porquesí».
+
 ## 2026-12-29 (martes, 2.ª revisión) · «El caso de los calcetines»: cuando la primera idea sí es buena
 
 **Hecho** (juego nuevo, pareja de «El poto mustio», donde la primera idea falla: jugando solo a aquel se podía aprender que la primera idea siempre está mal)

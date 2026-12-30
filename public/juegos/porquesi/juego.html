@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Porquesí</title>
+<style>
+:root{--ink:#1d1430;--soft:#5a4f70;--papel:#fff8e6;--oro:#ffd35c;--rojo:#b5303f;--azul:#275b8c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--ink);font:1.0625rem/1.42 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:manipulation}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.1;text-wrap:balance}h1{font-size:clamp(34px,10vw,52px);font-weight:900;letter-spacing:-.02em;color:var(--rojo)}h2{font-size:1.4375rem}h3{font-size:1.125rem}h2 small{font-size:0.9375rem;font-weight:500;color:var(--soft)}
+#c{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;outline:0}
+#c:focus-visible{outline:0}.teclado #c:focus{outline:3px solid var(--oro);outline-offset:-3px}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;min-height:46px;padding:8px 14px;color:var(--ink);text-align:start}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 3px #fff,0 0 0 7px var(--oro)}
+a{color:var(--azul);display:inline-block;padding:11px 0}
+.go{background:var(--rojo);color:#fff;box-shadow:0 4px 0 #6f1a28}.sec{background:#f0dfb8;box-shadow:0 3px 0 #cdb27a}.azul{background:#cfe4f4;box-shadow:0 3px 0 #8fb4d0;font-size:0.9375rem;padding:6px 11px;min-height:44px}
+@media (hover:hover){.sec:not(:disabled):hover,.carta:hover,.trozo:not(:disabled):hover{background:var(--oro)}}
+button small{display:block;font-weight:400;font-size:0.875rem;color:var(--soft)}.go small{color:#fff}
+/* arriba */
+#hud{position:fixed;left:0;right:0;top:0;padding:7px 8px;display:grid;grid-template-columns:1fr auto;gap:6px;pointer-events:none;align-items:start}
+#botones{left:8px;flex-wrap:wrap;justify-content:flex-end;pointer-events:none}#botones>*{pointer-events:auto}
+#obj{background:#1d1430e0;color:#fff;border-radius:10px;padding:7px 12px;font-size:0.9375rem;font-weight:600;justify-self:start;max-width:560px}
+#datos{display:flex;gap:9px;align-items:center;background:#1d1430e0;color:#fff;border-radius:10px;padding:7px 11px;font-size:0.875rem;font-weight:700}
+#tro{display:inline-flex;gap:3px}#tro i{width:12px;height:14px;border-radius:6px 6px 2px 2px;border:2px solid var(--oro)}#tro i.si{background:var(--oro)}
+#botones{position:fixed;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:7px}
+#botones button{white-space:nowrap;padding:8px 12px;background:#1d1430e0;color:#fff;border:2px solid #ffffff55;font-size:0.9375rem;text-align:center}
+#bson{width:48px;padding:0!important;display:grid;place-items:center}#bson svg{width:24px}#bson[aria-pressed=false] .on,#bson[aria-pressed=true] .off{display:none}
+.hablando #botones,.menu #botones,.hablando #letrero{display:none}
+@media (max-width:620px){#hud{grid-template-columns:1fr}#datos{justify-self:start;order:-1;padding:4px 10px}}.duelo #hud{display:none}
+#letrero{position:fixed;left:50%;top:24%;transform:translate(-50%,-12px);background:var(--papel);border:4px solid var(--ink);padding:8px 20px;font-size:1.375rem;font-weight:900;opacity:0;transition:.4s;pointer-events:none;text-align:center}#letrero.ve{opacity:1;transform:translate(-50%,0)}
+#velo{position:fixed;inset:0;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .28s}#velo.ve{opacity:1}
+/* panel */
+#panel{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,720px);max-height:72%;overflow:auto;background:var(--papel);border:4px solid var(--ink);border-bottom:0;border-radius:14px 14px 0 0;padding:14px 15px calc(15px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:9px;outline:0;overscroll-behavior:contain}
+#panel>*{flex:none}
+.duelo #panel{max-height:none;top:min(30%,270px);bottom:0;border-radius:0;width:100%}
+.menu #panel{max-height:56%}
+@media (min-width:621px) and (orientation:landscape){.duelo #panel{left:46%;transform:none;width:54%;top:0;border-width:0 0 0 4px;padding:18px 22px}.menu #panel{left:auto;right:4%;transform:none;width:min(46%,520px);max-height:92%;top:50%;bottom:auto;translate:0 -50%;border-bottom:4px solid var(--ink);border-radius:14px}.duelo #barras{right:54%}#panel{margin-bottom:0}}
+.ops{display:grid;gap:9px}.etq{font-size:0.8125rem;font-weight:800;color:var(--rojo)}.peq{font-size:0.9375rem;color:var(--soft)}
+.dice{background:#fff;border:3px solid var(--ink);border-radius:4px 14px 14px 14px;padding:8px 12px}.dice b:first-child{display:block;font-size:0.875rem;color:var(--rojo)}
+.dicho2{display:flex;gap:9px;align-items:flex-start}.dicho2 .dice{flex:1}.dicho2 .tilin{width:44px;height:44px}
+.tilin{width:28px;height:28px;image-rendering:pixelated;vertical-align:-8px}
+.quien{font-weight:800;font-size:0.9375rem;color:var(--rojo)}
+.dicho{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px;font-size:1.125rem;display:flex;flex-wrap:wrap;gap:6px}
+.trozo{background:#fdf0cf;border:2px dashed #b59a5c;border-radius:8px;font-weight:500;padding:7px 10px;min-height:44px;line-height:1.3;display:inline-block}span.trozo{border-color:transparent;background:none;padding:2px 3px;min-height:0}span.trozo.mal{background:#ffd9d2;border:2px solid var(--rojo);font-weight:700;padding:3px 7px}
+.resp{background:#e4f0f8;border-left:5px solid var(--azul);padding:7px 11px}
+.preg{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.preg .peq{width:100%}
+.nota{background:#fff0b8;border-radius:9px;padding:8px 11px;font-size:1rem}.mala{background:#ffe0d8}
+.fin{border-radius:11px;padding:11px 13px;display:grid;gap:7px}.bien{background:#d9efd8;border:3px solid #2c7a45}.regular{background:#ffe6d2;border:3px solid #b5622c}
+.cartas{display:grid;gap:9px}.carta{display:flex;gap:11px;align-items:center;background:#fff;border:3px solid var(--ink);padding:7px 11px}.carta.brilla{border-color:#d99a1a;box-shadow:0 0 0 3px var(--oro),0 0 18px 4px #ffd35c}
+.bicho{width:52px;height:52px;image-rendering:pixelated;flex:none}.bicho.g{width:112px;height:112px}.cara{flex:none;line-height:0}
+.nueva{display:flex;gap:12px;align-items:center}.nueva>div{display:grid;gap:5px}
+.real{background:#e4f0f8;border-radius:10px;padding:9px 12px;display:grid;gap:3px}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}.album>*{background:#fff;border:3px solid var(--ink);border-radius:10px;padding:6px 4px;text-align:center;font-size:0.8125rem;line-height:1.1;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px}.album .bicho{width:64px;height:64px}.sombra{filter:brightness(0) opacity(.35)}.falta{border-style:dashed!important;border-color:#a99bbd!important;background:none!important}
+.desl{text-align:center;font-size:1.125rem}.desl b{font-size:2rem}.desl input{width:100%;height:44px;accent-color:var(--rojo);display:block}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:0.875rem}.nums input{width:100%;font:800 26px system-ui;text-align:center;padding:7px 2px;border:3px solid var(--ink);border-radius:9px;background:#fff;color:var(--ink)}
+.tabla{display:flex;flex-wrap:wrap;gap:6px}.tabla span{border-radius:8px;padding:4px 10px;font-weight:700}.si{background:#d9efd8;color:#17532c}.no{background:#ffdcd4;color:#8a1f1a}
+.barra2{height:20px;border:3px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.barra2 i{display:block;height:100%;background:#d99a1a;transition:width .5s}
+.notas{padding-left:20px;display:grid;gap:5px}.centro{text-align:center}.campana{width:110px;height:110px;image-rendering:pixelated}
+.looks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.looks button{background:#fff;border:3px solid var(--ink);text-align:center;padding:8px 0}.looks img{width:60px;max-width:90%;image-rendering:pixelated}
+.hueco{display:flex;gap:7px}.hueco .go{flex:1}.borra{background:none;text-decoration:underline;font-weight:400}
+#barras{position:fixed;top:0;left:0;right:0;padding:7px 9px;display:grid;grid-template-columns:1fr 1fr;gap:10px;pointer-events:none}#barras>div{background:#1d1430d9;border-radius:9px;padding:5px 9px 8px;color:#fff;order:2}#barras .tu{order:1}
+#barras span{display:flex;justify-content:space-between;font-weight:700;font-size:0.875rem;gap:0 6px;flex-wrap:wrap}#barras small{font-weight:500;opacity:.85}#barras b{display:block;height:11px;background:#0008;border-radius:6px;overflow:hidden}#barras i{display:block;height:100%;background:#ff9a4a;transition:width .45s}#barras .tu i{background:#6fdc9a}
+@media (max-height:480px){#obj{font-size:0.875rem}#panel{max-height:82%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="menu">
+<canvas id="c" tabindex="0" aria-label="Mapa del juego. Muévete con las flechas y habla con Intro, o usa el botón «Ir a…»."></canvas>
+<div id="hud" hidden>
+ <div id="obj" role="status"></div>
+ <div id="datos" role="img"><span id="tro"></span><span>Nivel <b id="niv">1</b></span><span><b id="mon">0</b> mon.</span></div>
+ <div id="botones"><button id="bir">Ir a…</button><button id="bcua">Cuaderno</button><button id="bmenu">Pausa</button><button id="bson" aria-pressed="true" aria-label="Sonido"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9.500H7L12 5.500V18.500L7 14.500H4Z" fill="#fff"/><path class="on" d="M15.500 9Q17.500 12 15.500 15M18.500 6.500Q22 12 18.500 17.500"/><path class="off" d="M16 9.500L21 14.500M21 9.500L16 14.500"/></svg></button></div>
+</div>
+<div id="barras" role="img" hidden></div>
+<div id="letrero" aria-hidden="true"></div><div id="velo"></div>
+<main id="panel" tabindex="-1" aria-label="Lo que pasa ahora" hidden></main>
+<noscript><p style="background:#fff8e6;padding:16px">Este juego necesita JavaScript.</p></noscript>
+<script src="/juegos/sonidos/sonido.js"></script>
+<script src="pixel.js"></script><script src="datos.js"></script><script src="mundo.js"></script><script src="duelo.js"></script><script src="retos.js"></script><script src="motor.js"></script>
+</body>
+</html>
