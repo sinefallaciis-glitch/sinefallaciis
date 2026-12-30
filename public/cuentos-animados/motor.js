@@ -106,7 +106,7 @@ function elige(id,yo=true){const p=cfg.pasos[i];son('toca');const r=p.op?.(id,yo
  lee(limpio(r.t),r.q,seguira=()=>peli&&sigue(900,()=>r.ops?elige(r.ops[0][0],false):paso(i+1)))}
 function fin(){cambio=performance.now();i=cfg.pasos.length;peli=false;halo();const pr=cfg.fin();confeti();
  papel(`<h1>Fin</h1><ul>${pr.map(x=>`<li>${x}</li>`).join('')}</ul><div class="bots"><button class="go" data-otra>Otra vez</button></div>`);foco();lee('Fin. '+pr.join(' '))}
-function portada(){i=-1;peli=false;turno++;clearTimeout(reloj);calla();habla();halo();['cosas','hilos','delante'].forEach(x=>$('#'+x).innerHTML='');$('#prog i').style.width=0;cfg.portada();
+function portada(){cambio=performance.now();i=-1;peli=false;turno++;clearTimeout(reloj);calla();habla();halo();['cosas','hilos','delante'].forEach(x=>$('#'+x).innerHTML='');$('#prog i').style.width=0;cfg.portada();
  papel(`<h1>${cfg.titulo}</h1><p class="peq">Un cuento para tocar. De 4 a 8 años.</p><div class="bots"><button class="go" data-ini="toca">Jugar el cuento</button><button class="go b" data-ini="peli">Verlo solo, como un corto</button></div>`)}
 const pulsa=(id,v)=>$(id).setAttribute('aria-pressed',v);
 let tocadaVoz=false;

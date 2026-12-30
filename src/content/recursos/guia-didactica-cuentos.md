@@ -513,7 +513,7 @@ consejo: hay que mirar el consejo, no solo a quien lo da.
 **Antes de leer:** «¿Qué pasa si dejamos un rotulador sin tapa? ¿Lo habéis visto alguna vez?».
 
 **Durante:**
-- Después del tercer «¡pues anda que tú!»: «¿Nico está hablando de los rotuladores o de Celia?».
+- Después del tercer «¡pues anda que tú!»: «¿Nico ha dicho si los rotuladores se secan o no? ¿De qué habla?».
 - Cuando dejan los dos amarillos en la estantería: «¿Qué creéis que pasará mañana con cada uno?».
 
 **Después:**

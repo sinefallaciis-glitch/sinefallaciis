@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El koala Nico y los rotuladores</title>
+<!-- Cuento animado para tocar (30-12-2026). Dibujos SVG, música y sonidos propios. El guion está en PASOS; cómo se escribe, al principio de
+     /cuentos-animados/motor.js. El texto largo sigue en src/content/cuentos/el-koala-nico-y-los-rotuladores.md: si cambia la historia, cambiar los dos.
+     Tres claves: Nico tiene razón en lo que dice de Celia y aun así su consejo es bueno (en los globos, ella piensa en el rotulador y él en ella);
+     nadie gana hablando: lo deciden dos rotuladores iguales; y la tapa morada está en el pelo de Nico desde el primer dibujo. -->
+<link rel="stylesheet" href="/cuentos-animados/cuento.css">
+<style>
+body{background:#d2a873}
+.ceja,.susto,.arriba{display:none}
+.enfado .ceja,.asombro .susto{display:block}
+.enfado .boca .cerrada{transform:scaleY(-1);transform-box:fill-box;transform-origin:center}
+.asombro .boca .cerrada{display:none}.asombro .boca .abierta{display:block}
+.pinta .arriba,.alza .arriba,.rasca .arriba{display:block}.pinta .abajo,.alza .abajo,.rasca .abajo{display:none}
+.rasca .lapiz{display:none}
+.pinta .arriba{animation:garabato .5s ease-in-out infinite;transform-box:fill-box;transform-origin:20% 90%}
+@keyframes garabato{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(7deg)}}
+.sintapa .tapon,.puesta,.sinlibro .libreta{display:none}.contapa .puesta{display:block}
+.nuevo{animation:aparece .7s ease-out both}
+@keyframes aparece{from{opacity:0}}
+.traza{stroke-dasharray:var(--l);animation:traza 1s ease-out both}
+@keyframes traza{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:0}}
+.gota{animation:gota 1.8s ease-out infinite}
+@keyframes gota{from{opacity:0;transform:none}25%{opacity:.9}to{opacity:0;transform:translateY(-34px)}}
+.humo{animation:nubecita 3s ease-in-out infinite alternate}
+@keyframes nubecita{to{transform:translate(5px,-4px)}}
+.pista{animation:late 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes late{50%{transform:scale(1.12)}}
+#velo{transition:opacity 1.6s;pointer-events:none}
+#cielo,#sol,#luna{transition:opacity 1.6s}
+@media (prefers-reduced-motion:reduce){.gota,.pista,.humo,.pinta .arriba{animation:none}.gota{opacity:.8}}
+</style>
+</head>
+<body>
+<script src="voz/voces.js"></script>
+<script src="/cuentos-animados/motor.js"></script>
+<script>
+(()=>{
+const {$,ojos,boca,moflete,sombra,quita,clase,globo,son}=Cuento;
+const T='#2c1a26';
+let hallada=false;   // ¿ya ha salido la tapa morada del pelo?
+const pon=(a,x,y,k,c='')=>Cuento.pon(a,x,y,k,c+(a==='nico'&&hallada?' sintapa':''));
+/* ---------- Rotuladores: de pie, con la punta arriba y la base en 0,0 (16 × 74) ---------- */
+const rotu=(c,tapa,seco)=>`<rect x="-8" y="-46" width="16" height="46" rx="3" fill="#fff" stroke="#c9ced8" stroke-width="1.500"/><rect x="-8" y="-12" width="16" height="12" rx="3" fill="${c}"/><rect x="-8" y="-38" width="16" height="7" fill="${c}"/>${tapa?tapon(c):`<path d="M-6-46V-54H6V-46z" fill="#c9ced8"/><path d="M-4-54L-1.500-65H1.500L4-54z" fill="${c}"${seco?' opacity=".45"':''}/>`}`;
+const tapon=c=>`<path d="M-8.500-44V-66Q-8.500-72 0-72T8.500-66V-44z" fill="${c}"/><rect x="3" y="-68" width="3.600" height="26" rx="1.800" fill="#2c1a26" opacity=".25"/><rect x="-5.500" y="-66" width="3" height="17" rx="1.500" fill="#fff" opacity=".45"/>`;
+const TONO={rojo:'#d8392c',azul:'#2f6fc0',naranja:'#ee8a24',verde:'#3f9f58',amarillo:'#ffc61a',morado:'#8a4fb0'};
+// Los doce de Nico. El morado, el último: su tapa es la que está en el pelo.
+const DOCE=[TONO.rojo,TONO.azul,'#8a5a35',TONO.verde,'#e76fa6',TONO.naranja,'#46b2b9',TONO.amarillo,'#8bbf4d','#7b8794','#2c2c33',TONO.morado];
+const SITIO=[[-78,20,84],[-34,17,96],[10,21,80],[54,17,99],[-88,37,95],[-42,38,82],[4,40,98],[50,37,86],[-94,58,82],[-46,59,97],[4,61,84],[56,58,97]];
+// La mesa, vista un poco desde arriba, con `n` rotuladores ya tapados.
+// `usa`: el color que tiene Nico en la mano, que no está en la mesa.
+const mesa=(n=0,x=292,y=344,k=1,usa='')=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-92 60V112M92 60V112" stroke="#a8713a" stroke-width="11" stroke-linecap="round"/><path d="M-86 0H86L110 66H-110z" fill="#e9b872"/><path d="M-110 66H110V76H-110z" fill="#b97e4a"/>${DOCE.map((c,j)=>{if(c===usa)return '';const [a,b,g]=SITIO[j];return `<g transform="translate(${a-14} ${b}) rotate(${g}) scale(.55)">${rotu(c,j<n)}</g>`}).join('')}</g>`;
+/* ---------- El dragón, en tres hojas (340 × 160) ---------- */
+// p: partes pintadas {cuerpo, barriga, pinchos, alas (color), fondo, humo}. nuevo: la que aparece ahora.
+const dragon=(p={},nuevo)=>{const f=(k,c)=>p[k]?`fill="${c}"${nuevo===k?' class="nuevo"':''}`:'fill="#fff"',V='#58b368',B='#ffd95c',M='#8a4fb0',L=`stroke="${T}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`,A=p.alas||'#fff',na=nuevo==='alas'?' class="nuevo"':'';
+ const pin=(x,y,g,k=1)=>`<path d="M-9 3L0-15L9 3z" transform="translate(${x} ${y}) rotate(${g}) scale(${k})" ${f('pinchos',M)} ${L}/>`;
+ return `<g>${p.fondo?`<g class="${nuevo==='fondo'?'nuevo':''}"><rect x="2" y="2" width="336" height="156" fill="#c4e8f5"/><path d="M2 138Q90 122 180 138T338 132V158H2z" fill="#9ad06f"/><circle cx="36" cy="32" r="15" fill="${B}"/><path d="M36 8v-4M58 32h6M53 16l4-4M19 16l-4-4M14 32H8" stroke="${B}" stroke-width="4" stroke-linecap="round"/></g>`:''}<g transform="translate(2 13) scale(.91)">
+<path d="M176 74Q196 20 236 10Q230 30 240 42Q222 42 218 58Q206 58 200 76z" fill="${A}"${na} ${L} opacity=".85"/>
+${pin(38,99,-52,.8)}${pin(62,115,-22,.9)}${pin(94,92,-24)}${pin(122,74,-14)}${pin(151,68,0)}${pin(180,71,8)}${pin(207,66,-32)}${pin(221,43,-44,.9)}${pin(238,23,-24,.85)}
+<path d="M22 84L8 70L34 66L36 88z" ${f('pinchos',M)} ${L}/>
+<path d="M110 128Q52 146 24 84L36 80Q58 116 106 88z" ${f('cuerpo',V)} ${L}/>
+<path d="M104 122v26h24v-16M196 126v22h24v-24" ${f('cuerpo',V)} ${L}/>
+<path d="M84 108Q84 68 152 68Q190 68 206 74Q214 30 246 22Q276 16 288 36Q318 34 322 52Q324 72 294 72Q270 74 254 70Q250 90 236 108Q222 138 160 138Q88 138 84 108z" ${f('cuerpo',V)} ${L}/>
+<path d="M112 122Q160 112 214 90Q234 84 240 78Q250 72 252 72Q248 92 234 109Q218 137 160 137Q124 137 112 122z" ${f('barriga',B)} ${L}/>
+<path d="M130 132v18h26v-16M176 134v16h26v-18" ${f('cuerpo',V)} ${L}/>
+<path d="M150 88Q120 66 122 22Q136 34 148 22Q154 38 170 28Q170 46 184 46Q170 60 176 84Q164 78 150 88z" fill="${A}"${na} ${L}/><path d="M148 22Q144 52 156 82M170 28Q160 52 164 80" fill="none" ${L} stroke-width="2"/>
+<circle cx="258" cy="42" r="10" fill="#fff" ${L}/><circle cx="261" cy="43" r="5" fill="${T}"/><circle cx="263" cy="41" r="1.800" fill="#fff"/><circle cx="311" cy="46" r="2.800" fill="${T}"/><path d="M272 62Q292 68 312 60" fill="none" ${L}/><path d="M280 64l4 7 4-6zM298 64l4 6 3-8z" fill="#fff" ${L} stroke-width="1.800"/>
+${p.humo?`<g class="${nuevo==='humo'?'nuevo':''}"><g class="humo" fill="#fff6b8"><circle cx="325" cy="39" r="4.500"/><circle cx="333" cy="30" r="7"/><circle cx="345" cy="20" r="10"/><circle cx="357" cy="13" r="9"/><circle cx="346" cy="8" r="9"/><circle cx="356" cy="25" r="7"/></g></g>`:''}</g></g>`};
+const mural=(p,nuevo,x=30,y=34,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="3" y="5" width="340" height="160" fill="#7a5a3a" opacity=".18"/><rect width="340" height="160" fill="#fff"/>${dragon(p,nuevo)}<path d="M113 0V160M227 0V160" stroke="#c9c2b4" stroke-width="1.500"/><g fill="#fff4c2" opacity=".85" stroke="#e8d9a0"><rect x="101" y="6" width="24" height="10"/><rect x="101" y="142" width="24" height="10"/><rect x="215" y="6" width="24" height="10"/><rect x="215" y="142" width="24" height="10"/></g></g>`;
+/* ---------- Personajes (los pies, en 0,0) ---------- */
+const G='#a3acb9',GO='#8f98a6',R1='#d9713c',R2='#b3531f',CR='#fbe6c9';
+const DIB={
+nico:()=>`${sombra(40)}<g class="cue"><ellipse cx="-16" cy="-5" rx="16" ry="7.500" fill="${GO}"/><ellipse cx="16" cy="-5" rx="16" ry="7.500" fill="${GO}"/><path d="M-30-12Q-40-44-22-70H22Q40-44 30-12Q0 2-30-12z" fill="${G}"/><path d="M-32-28Q-36-50-22-68H22Q36-50 32-28Q0-18-32-28z" fill="#f2b632"/><path d="M-34-42Q0-32 34-42M-29-58Q0-48 29-58" fill="none" stroke="#fff6dc" stroke-width="5"/>
+<g class="abajo"><path d="M-27-60q-16 12-9 30M27-60q16 12 9 30" fill="none" stroke="${GO}" stroke-width="12" stroke-linecap="round"/></g><g class="abajo"><circle cx="-36" cy="-29" r="2.600" fill="#d8392c"/><circle cx="37" cy="-31" r="2.600" fill="#2f6fc0"/></g><path class="arriba" d="M-27-60q-16 12-9 30" fill="none" stroke="${GO}" stroke-width="12" stroke-linecap="round"/><g class="arriba"><path d="M26-62Q66-74 74-116" fill="none" stroke="${GO}" stroke-width="12" stroke-linecap="round"/><g class="lapiz" transform="translate(74 -108) rotate(12) scale(.62)">${rotu('currentColor',false)}</g></g>
+<g fill="${GO}"><circle cx="-41" cy="-122" r="19"/><circle cx="41" cy="-122" r="19"/><circle cx="-54" cy="-112" r="8"/><circle cx="54" cy="-112" r="8"/><circle cx="-50" cy="-137" r="8"/><circle cx="50" cy="-137" r="8"/><circle cx="-57" cy="-125" r="7"/><circle cx="57" cy="-125" r="7"/></g><circle cx="-41" cy="-121" r="11" fill="#f6dcd8"/><circle cx="41" cy="-121" r="11" fill="#f6dcd8"/>
+<path d="M-40-98Q-40-134-10-137L-7-146 0-139 8-147 10-137Q40-134 40-98Q38-64 0-64T-40-98z" fill="${G}"/><g class="tapon" transform="translate(15 -113) rotate(24) scale(.62)">${tapon(TONO.morado)}</g><path d="M4-136L8-147 13-137 21-146 22-134 31-139 29-128Q17-139 4-136z" fill="${G}"/>
+<circle cx="-18" cy="-104" r="8.500" fill="#fff"/><circle cx="18" cy="-104" r="8.500" fill="#fff"/>${ojos(0,-103,17,5.4)}<path class="ceja" d="M-29-119L-11-112M29-119L11-112" fill="none" stroke="${T}" stroke-width="4" stroke-linecap="round"/><path class="susto" d="M-27-117q8-6 15-2M27-117q-8-6-15-2" fill="none" stroke="${T}" stroke-width="3.200" stroke-linecap="round"/><path d="M0-110Q11-110 10-95Q9-84 0-84T-10-95Q-11-110 0-110z" fill="#2c2c33"/><path d="M-4-104q2-3 5-3" stroke="#fff" stroke-width="2.600" stroke-linecap="round" fill="none" opacity=".75"/>${moflete(0,-87,26)}${boca(0,-79,6)}</g>`,
+celia:()=>`${sombra(30)}<g class="cue"><path d="M12-8Q62 2 62-46Q60-68 74-84Q42-98 32-66Q26-40 12-24z" fill="${R2}"/><path d="M28-14Q50-20 48-50Q47-66 58-79" fill="none" stroke="#eda06a" stroke-width="7" stroke-linecap="round"/><ellipse cx="-12" cy="-4" rx="14" ry="6.500" fill="${R2}"/><ellipse cx="12" cy="-4" rx="14" ry="6.500" fill="${R2}"/><path d="M-24-12Q-28-40-14-56H14Q28-40 24-12Q0 0-24-12z" fill="${R1}"/><path d="M-25-14Q-28-40-15-55H15Q28-40 25-14Q0-4-25-14z" fill="#2f8f8a"/><path d="M-15-55Q0-42 15-55L10-58H-10z" fill="#fff"/><g fill="#fff"><circle cx="0" cy="-36" r="2.400"/><circle cx="0" cy="-24" r="2.400"/></g>
+<path d="M-26-92l-4-30 22 17zM26-92l4-30-22 17z" fill="${R2}" stroke="${R2}" stroke-width="3" stroke-linejoin="round"/><path d="M-25-98l-2-15 11 9zM25-98l2-15-11 9z" fill="#f3b48b"/><path d="M-33-80Q-33-110 0-110T33-80Q31-50 0-50T-33-80z" fill="${R1}"/><path d="M-12-108Q0-122 12-108Q0-112-12-108z" fill="${R2}"/><ellipse cx="0" cy="-66" rx="19" ry="13" fill="${CR}"/><circle cx="-13" cy="-83" r="8.500" fill="#fff"/><circle cx="13" cy="-83" r="8.500" fill="#fff"/>${ojos(0,-82,12.5,5.2)}<path class="ceja" d="M-23-97L-7-91M23-97L7-91" fill="none" stroke="${T}" stroke-width="3.600" stroke-linecap="round"/><path class="susto" d="M-21-96q7-5 13-2M21-96q-7-5-13-2" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="-74" rx="5" ry="3.800" fill="${T}"/>${moflete(0,-69,25)}${boca(0,-66,6)}
+<g class="abajo"><path d="M-22-46q-8 10 2 20" fill="none" stroke="${R2}" stroke-width="8" stroke-linecap="round"/><g class="libreta" transform="rotate(-8 -14 -22)"><rect x="-30" y="-36" width="26" height="31" rx="2" fill="#e8553f"/><rect x="-26" y="-30" width="18" height="8" rx="1.500" fill="#fff"/><path d="M-30-32v24" stroke="#fff" stroke-width="2.500" stroke-dasharray="2.500 3"/></g><circle cx="-19" cy="-24" r="5" fill="${R2}"/><path d="M22-46q9 9 2 20" fill="none" stroke="${R2}" stroke-width="8" stroke-linecap="round"/></g><g class="arriba"><path d="M22-46Q40-60 42-84" fill="none" stroke="${R2}" stroke-width="8" stroke-linecap="round"/><path d="M-22-46q-8 10 2 20" fill="none" stroke="${R2}" stroke-width="8" stroke-linecap="round"/><g transform="translate(42 -78) rotate(8) scale(.58)">${rotu('currentColor',false,1)}<g class="puesta">${tapon('currentColor')}</g></g></g></g>`
+};
+/* ---------- Decorado: la clase ---------- */
+const lin=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const defs=`<defs>${lin('gPar','#ffe0b8','#fff0d8')}${lin('gSue','#dcb27c','#d2a873')}</defs>`;
+const ventana=(x,ids)=>`<g${ids?' id="vent"':''} transform="translate(${x} 0)"><rect x="-6" y="36" width="112" height="128" rx="8" fill="#fffdf6"/><rect x="4" y="46" width="92" height="108" fill="#26396b"/><g fill="#fff6cf"><circle cx="20" cy="62" r="2"/><circle cx="38" cy="84" r="1.600"/><circle cx="84" cy="100" r="2"/><circle cx="26" cy="110" r="1.600"/></g><path d="M70 60a15 15 0 1 0 10 25a13 13 0 0 1-10-25z" fill="#fdf3c4"/><g${ids?' id="cielo"':' class="dia"'}><rect x="4" y="46" width="92" height="108" fill="#8fd3ee"/><circle cx="74" cy="70" r="12" fill="#ffd34f"/><path d="M14 92q8-12 18-4q12-6 14 6H14z" fill="#fff" opacity=".9"/></g><path d="M4 136Q36 116 60 130T96 126V154H4z" fill="#8bbf6d"/><path d="M50 46V154M4 100H96" stroke="#fffdf6" stroke-width="6"/><rect x="-14" y="160" width="128" height="11" rx="5" fill="#e2c79a"/></g>`;
+const percha=x=>`<g transform="translate(${x} 0)"><rect y="70" width="150" height="14" rx="6" fill="#c08a4e"/>${[[22,'#d8392c'],[75,'#2f8f8a'],[128,'#8a5fc0']].map(([a,c])=>`<circle cx="${a}" cy="78" r="5" fill="#7a4a2a"/><path d="M${a-15} 92Q${a} 76 ${a+15} 92L${a+18} 150H${a-18}z" fill="${c}"/><path d="M${a} 90V150" stroke="#fff" stroke-width="2" opacity=".6"/>`).join('')}</g>`;
+const fondo=`<rect x="-1200" y="-900" width="2800" height="920" fill="#ffe0b8"/><rect x="-1200" y="0" width="2800" height="310" fill="url(#gPar)"/><g stroke="#fff" stroke-width="10" opacity=".35">${Array.from({length:56},(_,j)=>`<path d="M${-1180+j*50}-900V270"/>`).join('')}</g>
+${ventana(18,1)}${ventana(-330)}${ventana(640)}${percha(-190)}${percha(450)}
+<rect x="-1200" y="262" width="2800" height="14" fill="#fffdf6"/><rect x="-1200" y="274" width="2800" height="1000" fill="url(#gSue)"/><path d="M-1200 314H1600M-1200 366H1600" stroke="#b98a55" stroke-width="2.500" opacity=".5"/>
+<ellipse cx="200" cy="406" rx="230" ry="42" fill="#e8736a"/><ellipse cx="200" cy="406" rx="206" ry="35" fill="#f7cdb0"/>`;
+/* ---------- Escena ---------- */
+const ACT=['nico','celia'];
+let citas=[],creia='',opina='',alas='',lado='d';
+const mano=(a,c)=>{$('#a-'+a).style.color=c};
+const luego=(f,t)=>citas.push(setTimeout(f,t));
+const noche=v=>{$('#cielo').style.opacity=v?0:1;$('#delante').innerHTML=v?'<rect id="velo" x="-1200" y="-900" width="2800" height="2200" fill="#1c2a5e" opacity=".5"/>':''};
+const calma=()=>{citas.forEach(clearTimeout);citas=[];globo();noche(0);['baila','rie','enfado','asombro','alza','pinta','rasca','contapa'].forEach(c=>clase(ACT,c,false))};
+// `tapa`: el papel cuelga donde está la ventana, así que se ve otra pared.
+const pinta=(h,tapa)=>{$('#cosas').innerHTML=h||'';$('#vent').style.display=tapa?'none':''};
+const solo=(...v)=>ACT.forEach(a=>{if(!v.includes(a))quita(a)});
+const TODO=()=>({cuerpo:1,barriga:1,pinchos:1,alas:TONO[alas||'rojo']});
+// Nico delante de su mural. p: lo que ya está pintado.
+const taller=(p,c='',nuevo,n=0,usa=TONO.verde)=>{calma();solo('nico');mano('nico',usa);pinta(mural(p,nuevo)+mesa(n,292,344,1,/pinta/.test(c)?usa:''),1);pon('nico',104,416,1.22,c)};
+const uno=(a,k=1.6,c='')=>{calma();solo(a);pinta();pon(a,a==='celia'?186:200,420,k,c)};
+const dos=(cn='',cc='')=>{calma();solo('nico','celia');pinta();pon('nico',112,418,1.35,cn);pon('celia',286,418,1.42,cc)};
+// Lo que piensa cada uno: Celia, en el rotulador y su tapa; Nico, en Celia.
+const ideaTapa=()=>{const c=TONO.azul;return `<g transform="translate(140 188) scale(1.5)">${rotu(c,false)}</g><g class="gota" fill="${c}"><path d="M140 88q-7 10 0 13q7-3 0-13z"/></g><path d="M176 134h34m-11-10l12 10-12 10" fill="none" stroke="${T}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><g transform="translate(252 188) scale(1.5)">${rotu(c,true)}</g>`};
+const ideaCelia=(...cs)=>`<g transform="translate(142 194) scale(1.02)">${DIB.celia()}</g>${cs.map((c,j)=>`<g transform="translate(${cs.length>1?236+j*24:262} ${cs.length>1?186-(j%2)*10:188}) rotate(${cs.length>1?-9+j*6:8}) scale(${cs.length>1?1.05:1.45})">${rotu(c,false)}</g>`).join('')}`;
+const piensa=(q,h)=>{globo(q,h);$('#colas').innerHTML='<g stroke="#f0d9a8" stroke-width="3"><ellipse cx="292" cy="214" rx="12" ry="8"/><ellipse cx="282" cy="232" rx="7" ry="5"/></g>'};
+const consejo=()=>{uno('celia',1.5);piensa('celia',ideaTapa())};
+const peroTu=(...cs)=>{uno('nico',1.32,'enfado');piensa('nico',ideaCelia(...cs))};
+const sigue=()=>{taller(TODO(),'pinta','',0,TONO.azul);son('raya',.2)};
+// El cuaderno de Celia, de cerca. n: 0 en blanco, 1 la raya floja.
+const cuaderno=(n,nuevo)=>`<g transform="translate(200 122) rotate(-3)"><rect x="-122" y="-78" width="248" height="164" rx="8" fill="#7a5a3a" opacity=".2"/><rect x="-126" y="-84" width="248" height="164" rx="8" fill="#e8553f"/><rect x="-112" y="-80" width="230" height="156" rx="4" fill="#fffef8"/><path d="M-112-50H118M-112-22H118M-112 6H118M-112 34H118M-112 62H118" stroke="#cfe3ee" stroke-width="2"/><g fill="#7a5a3a">${[-66,-38,-10,18,46].map(y=>`<circle cx="-118" cy="${y}" r="4"/>`).join('')}</g>${n?`<path d="M-84 2Q-60-24-36 2T12 2T60 2T96-6" fill="none" stroke="#bfe3c8" stroke-width="13" stroke-linecap="round"${nuevo?' class="traza" style="--l:300"':''}/><path d="M-84 2Q-60-24-36 2T12 2T60 2T96-6" fill="none" stroke="#fffef8" stroke-width="13" stroke-dasharray="3 9" opacity=".75"${nuevo?' class="nuevo"':''}/>`:''}</g>`;
+const verde=(n,nuevo,cn='',cc='')=>{calma();solo('nico','celia');mano('celia',TONO.verde);pinta(cuaderno(n,nuevo),1);pon('nico',96,420,1.16,cn);pon('celia',284,420,1.25,cc+' sinlibro')};
+/* La prueba: dos amarillos nuevos e iguales. `lado` es el que lleva tapa (i o d). */
+const AM=TONO.amarillo,XI=228,XD=322;
+const nota=(q=1,d=q==='solo'?0:q)=>`<g transform="translate(275 222) rotate(-2)"><rect x="-70" y="-20" width="140" height="50" rx="3" fill="#fffef8" stroke="#d9cdb0" stroke-width="1.500"/><text x="${d?-18:0}" y="-1" text-anchor="middle" font-size="16" font-weight="700" fill="${T}">NO TOCAR.</text><text x="${d?-18:0}" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="${T}">EXPERIMENTO</text>${d?`<g transform="translate(28 -13) scale(.118)"${d>1?' class="nuevo"':''}><g transform="scale(1)">${dragon({cuerpo:1,barriga:1,pinchos:1,alas:TONO[alas||'rojo']})}</g></g>`:''}<path d="M-14-26h28v10h-28z" fill="#8fd3ee" opacity=".7"/></g>`;
+const estante=(tapado,not)=>`<rect x="172" y="186" width="206" height="13" rx="4" fill="#c08a4e"/><path d="M188 199v16l14-16zM362 199v16l-14-16z" fill="#a8713a"/><g${tapado?'':' data-a="i" class="toca"'} transform="translate(${XI} 186) scale(1.55)">${rotu(AM,tapado&&lado==='i')}</g><g${tapado?'':' data-a="d" class="toca"'} transform="translate(${XD} 186) scale(1.55)">${rotu(AM,tapado&&lado==='d')}</g>${not?nota(not):''}`;
+const prueba=(tapado,not,cn='',cc='')=>{calma();solo('nico','celia');pinta(estante(tapado,not));pon('nico',84,420,1.14,cn);pon('celia',306,424,1.02,cc)};
+// La hoja con los dos soles. a, b: 0 nada, 1 redondel, 2 con rayos (a: con tapa; b: sin tapa).
+const sol=(n,flojo,nuevo)=>{const c=flojo?'#fff0a3':AM,ray=Array.from({length:10},(_,j)=>{const g=j*36*Math.PI/180;return `M${(35*Math.cos(g)).toFixed(1)} ${(35*Math.sin(g)).toFixed(1)}L${(52*Math.cos(g)).toFixed(1)} ${(52*Math.sin(g)).toFixed(1)}`}).join('');
+ return n?`<circle r="25" fill="${c}"${nuevo&&n===1?' class="nuevo"':''}/>${n>1?`<path d="${ray}" stroke="${c}" stroke-width="8" stroke-linecap="round"${nuevo?' class="nuevo"':''}/>`:''}${flojo?`<path d="M-24-9L9 24M-24 6L-6 24M-12-22L22 12M3-25L25-3" stroke="#fffef8" stroke-width="3.500" opacity=".9"/>`:''}`:''};
+const soles=(a,b,nuevo,cn='',cc='')=>{calma();solo('nico','celia');const xa=lado==='i'?115:285,uno=(x,t,n,nu)=>`<g transform="translate(${x} 0)"><g transform="translate(0 104)">${sol(n,!t,nu)}</g><g transform="translate(0 232) scale(.92)">${cn==='pinta'&&nu?'':rotu(AM,false)}${t?`<g transform="translate(24 28)">${tapon(AM)}</g>`:''}</g></g>`;
+ pinta(`<rect x="33" y="35" width="340" height="140" rx="3" fill="#7a5a3a" opacity=".18"/><rect x="30" y="30" width="340" height="140" rx="3" fill="#fffef8"/><path d="M200 38V162" stroke="#d9cdb0" stroke-width="2" stroke-dasharray="6 6"/>${uno(xa,1,a,nuevo==='a')}${uno(400-xa,0,b,nuevo==='b')}`,1);mano('nico',AM);pon('nico',68,424,1.02,cn);pon('celia',318,424,1.06,cc)};
+// La mesa de cerca, para tapar los doce.
+const tras=(n,...v)=>{calma();solo(...v);pinta();$('#delante').innerHTML=mesa(n,200,236,1.62)};
+const tapar=(n,cn='',cc='')=>{tras(n,'nico','celia');pon('nico',138,292,1.12,cn);pon('celia',270,286,1.12,cc)};
+/* ---------- Dibujos de los botones ---------- */
+const ico=h=>`<svg viewBox="0 0 80 62" aria-hidden="true">${h}</svg>`;
+const mini=(c,t,x,k=.76,s)=>`<g transform="translate(${x} 59) scale(${k})">${rotu(c,t,s)}</g>`;
+const ala=c=>ico(`<path d="M14 54Q10 26 24 6Q32 18 42 8Q48 22 60 16Q60 30 72 32Q56 40 56 56Q36 42 14 54z" fill="${c}" stroke="${T}" stroke-width="3" stroke-linejoin="round"/>`);
+const icoNose=ico('<circle cx="40" cy="31" r="26" fill="#ffd34f"/><path d="M31 24q1-10 10-10t9 9q0 6-8 9v5" fill="none" stroke="#3a2330" stroke-width="6" stroke-linecap="round"/><circle cx="42" cy="47" r="3.800" fill="#3a2330"/>');
+const pulgar=(g,c)=>ico(`<g transform="rotate(${g} 40 31)"><path d="M26 28L38 6Q48 6 45 24H60Q67 26 64 34L59 52Q57 56 51 56H26z" fill="${c}" stroke="${T}" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="27" width="13" height="30" rx="3" fill="#fff" stroke="${T}" stroke-width="3"/></g>`);
+const solito=(x,flojo)=>`<g transform="translate(${x} 31) scale(.34)"><circle r="54" fill="#fffef8"/>${sol(2,flojo)}</g>`;
+const FONDO='<rect x="1" y="6" width="78" height="50" rx="5" fill="#cfe6ef"/>';
+const ALAS=[['rojo','Rojas',ala(TONO.rojo)],['azul','Azules',ala(TONO.azul)],['naranja','Naranjas',ala(TONO.naranja)]];
+const CUALES=[['viejo','El viejo',ico(mini(TONO.verde,false,40,.76,1))],['nuevos','Dos nuevos',ico(mini(AM,false,28)+mini(AM,false,52))],['mezcla','Viejo y nuevo',ico(mini(TONO.verde,false,28,.76,1)+mini(AM,false,52))]];
+const DONDE=[['silla','La silla',ico('<path d="M22 4V58M22 34H56V58" fill="none" stroke="#a8713a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>')],['estuche','El estuche',ico('<rect x="6" y="18" width="68" height="32" rx="12" fill="#2f8f8a"/><path d="M14 27H66" stroke="#fff" stroke-width="4" stroke-dasharray="5 3"/><circle cx="66" cy="31" r="4" fill="#ffd34f"/>')],['pelo','El pelo',ico(`<g transform="translate(40 88) scale(.6)">${DIB.nico().replace(/<g class="tapon"[\s\S]*?<\/g>/,'').replace(/class="ojos"/,'')}</g>`)]];
+let no=[];const quedan=(ops,id)=>{no.push(id);return ops.filter(o=>!no.includes(o[0]))};
+/* ---------- Guion ---------- */
+const PASOS=[
+{t:'El koala Nico estaba pintando un dragón. Un dragón enorme, que ocupaba tres hojas.',e(){creia=opina=alas='';lado='d';hallada=false;taller({},'pinta')}},
+{t:'¿Le ayudas?',b:'Pintar',bv:'Pintar más',toca:'nico',veces:3,entre:500,espera:1700,e(){taller({})},vez(n){const p=[{},{cuerpo:1},{cuerpo:1,barriga:1},{cuerpo:1,barriga:1,pinchos:1}][n];taller(p,'pinta',['','cuerpo','barriga','pinchos'][n],0,[0,TONO.verde,TONO.amarillo,TONO.morado][n]);son('raya');return ['','El cuerpo, verde.','La barriga, amarilla.','Y los pinchos, morados.'][n]}},
+{t:'Faltan las alas. <b>¿De qué color las pintas?</b>',voz:'Faltan las alas. ¿De qué color las pintas? ¿Rojas, azules o naranjas?',auto:'rojo',ops:ALAS,e(){taller({cuerpo:1,barriga:1,pinchos:1})},op(id){alas=id;taller(TODO(),'pinta','alas',0,TONO[id]);son('raya');return {q:'nico',t:'¡Ahora sí que vuela!'}}},
+{t:'Nico tenía doce rotuladores. Y los doce estaban destapados.',e(){tras(0,'nico');pon('nico',200,292,1.2)}},
+{t:'Las tapas estaban por todas partes.',b:'Buscar una tapa',bv:'Buscar otra',veces:3,entre:700,espera:2300,e(){busca(0)},vez(n){busca(n);son('toca');return ['','Una, debajo de la silla.','Otra, dentro del estuche.','Y otra, enredada en el pelo de Nico. Él no se había dado cuenta.'][n]}},
+{t:'Llegó la ardilla Celia con su cuaderno.',e(){dos()}},
+{q:'celia',t:'Nico, tapa los rotuladores. Si no, se secan.',e(){consejo()}},
+{q:'nico',t:'¡Pues anda que tú! Ayer te dejaste el verde destapado. Te vi.',e(){peroTu(TONO.verde)}},
+{t:'Y siguió pintando. Sin tapa.',e(){sigue()}},
+{q:'celia',t:'Nico, de verdad. Tápalos, que se secan.',e(){consejo()}},
+{q:'nico',t:'¡Pues anda que tú! ¡Y el lunes te dejaste el azul!',e(){peroTu(TONO.azul)}},
+{t:'Y siguió pintando. Sin tapa.',e(){sigue()}},
+{q:'celia',t:'Nico…',e(){consejo()}},
+{q:'nico',t:'¡Pues anda que tú! ¡Y el martes te los dejaste todos!',e(){peroTu(TONO.rojo,TONO.verde,AM,TONO.azul)}},
+{q:'celia',t:'Todos no. Casi todos.',e(){dos('enfado')}},
+{t:'Celia dice que hay que taparlos, y ella se los deja sin tapa. <b>¿Y tú qué crees? ¿Es un buen consejo?</b>',voz:'Celia dice que hay que taparlos, y ella se los deja sin tapa. ¿Y tú qué crees? ¿Es un buen consejo? ¿Es un mal consejo? ¿O no lo sabes?',auto:'nose',ops:[['bueno','Es bueno',pulgar(0,'#8fd08a')],['malo','Es malo',pulgar(180,'#f29a8a')],['nose','No lo sé',icoNose]],e(){dos()},op(id,yo){opina=yo?id:''}},
+{t:'Celia se quedó pensando. Luego abrió su estuche y sacó el rotulador verde.',e(){uno('celia',1.6,'alza');mano('celia',TONO.verde)}},
+{q:'celia',t:'Tienes razón, Nico. Ayer me dejé este destapado. Mira cómo ha quedado.',e(){verde(0,0,'','alza')}},
+{t:'Celia abrió el cuaderno por una hoja limpia.',b:'Pintar una raya',toca:'celia',veces:1,espera:2200,e(){verde(0,0,'','alza')},vez(){verde(1,1,'asombro','alza');son('raya');return 'La raya salió clarita, clarita. Casi no se veía.'}},
+{q:'nico',t:'¡Es un verde fantasma!',e(){verde(1)}},
+{q:'celia',t:'Por dejarlo sin tapa.',e(){verde(1)}},
+{q:'nico',t:'A lo mejor tu verde ya era viejo.',e(){verde(1)}},
+{q:'celia',t:'Puede ser. ¿Lo comprobamos?',e(){dos()}},
+{t:'Uno se queda con tapa y otro sin tapa. <b>¿Con cuáles lo probamos?</b>',voz:'Uno se queda con tapa y otro sin tapa. ¿Con cuáles lo probamos? ¿Con el verde viejo? ¿Con dos nuevos? ¿O con uno viejo y otro nuevo?',auto:'nuevos',ops:CUALES,e(){no=[];dos()},
+ op(id){return {viejo:{q:'nico',t:'Ese es solo uno, y ya pinta flojo. Necesitamos dos.',ops:quedan(CUALES,'viejo')},mezcla:{q:'nico',t:'Si el viejo pinta peor, no sabremos si es por la tapa o por viejo.',ops:quedan(CUALES,'mezcla')},nuevos:{q:'nico',t:'¡Eso! Los dos nuevos. Así ninguno es viejo.'}}[id]}},
+{t:'En la caja de la clase había dos amarillos nuevecitos. Iguales, iguales. <b>¿A cuál le pones la tapa?</b>',voz:'En la caja de la clase había dos amarillos nuevecitos. Iguales, iguales. ¿A cuál le pones la tapa?',auto:'i',ops:[['i','A este',ico('<path d="M56 31H22m14-16L20 31l16 16" fill="none" stroke="#d23f2b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>')],['d','A este otro',ico('<path d="M24 31H58M44 15l16 16-16 16" fill="none" stroke="#d23f2b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>')]],e(){prueba(false,0)},op(id){lado=id;prueba(true,0);son('clic');return {t:'Uno, con tapa. El otro, sin tapa.'}}},
+{t:'Los dejaron juntos en la estantería. Celia escribió una nota: «No tocar. Experimento».',e(){prueba(true,'solo')}},
+{t:'Y Nico dibujó un dragón pequeñito, para que vigilara.',e(){prueba(true,2)}},
+{t:'Mañana pintarán un sol con cada uno. <b>¿Cómo crees que saldrán?</b>',voz:'Mañana pintarán un sol con cada uno. ¿Cómo crees que saldrán? ¿Los dos iguales? ¿Uno más flojo? ¿O no lo sabes?',auto:'nose',ops:[['igual','Iguales',ico(FONDO+solito(21)+solito(59))],['flojo','Uno flojo',ico(FONDO+solito(21)+solito(59,1))],['nose','No lo sé',icoNose]],e(){prueba(true,1)},op(id,yo){creia=yo?id:''}},
+{t:'Y llegó la noche.',b:'¿Ya es de día?',pausa:1800,tras:'grillo',e(){calma();solo();pinta(estante(true,1));noche(1)}},
+{t:'Al día siguiente, Nico llegó corriendo.',e(){calma();solo('nico');pinta(estante(true,1));pon('nico',-60,420,1.2);luego(()=>pon('nico',104,420,1.2,'asombro'),80)}},
+{q:'nico',t:'¿Ya? ¿Lo probamos?',e(){prueba(true,1,'baila')}},
+{t:'Primero, el que tenía tapa.',b:'Pintar un sol',bv:'Pintar los rayos',veces:2,entre:500,espera:2200,e(){soles(0,0)},vez(n){soles(n,0,'a','pinta');son('raya');return ['','Un redondel…','¡Amarillo, amarillo! Brillante como un limón.'][n]}},
+{t:'Ahora, el que no tenía tapa.',b:'Pintar otro sol',bv:'Pintar los rayos',veces:2,entre:500,espera:2400,e(){soles(2,0)},vez(n){soles(2,n,'b','pinta');son('raya');return ['','Un redondel…','Un sol clarito, flojito. Un sol con sueño.'][n]}},
+{q:'nico',t:'Y eso que este no era viejo.',e(){soles(2,2,'','asombro')}},
+{q:'celia',t:'Y eso que este no era mío.',e(){soles(2,2)}},
+{t:'Nico se fue corriendo a su mesa. Allí seguían sus doce rotuladores, destapados desde ayer.',e(){tras(0,'nico');pon('nico',200,292,1.2,'asombro')}},
+{t:'Probó el de las alas del dragón. ¡También pintaba flojito!',e(){calma();solo('nico');const c=TONO[alas||'rojo'];pinta(`<rect x="63" y="45" width="280" height="130" rx="4" fill="#7a5a3a" opacity=".18"/><rect x="60" y="40" width="280" height="130" rx="4" fill="#fffef8"/><g stroke-width="18" stroke-linecap="round" fill="none" stroke="${c}"><path d="M96 78Q130 54 164 78T232 78T300 74"/><path d="M96 134Q130 110 164 134T232 134T300 130" opacity=".42" class="traza" style="--l:230"/></g><path d="M96 134Q130 110 164 134T232 134T300 130" fill="none" stroke="#fffef8" stroke-width="18" stroke-dasharray="2 13" opacity=".5"/>`,1);mano('nico',c);pon('nico',200,420,1.18,'pinta');son('raya',.3)}},
+{q:'nico',t:'¡Las tapas! ¡Rápido!',e(){uno('nico',1.5,'asombro')}},
+{t:'Celia buscó debajo de la silla. Nico buscó en el estuche.',b:'Tapar',bv:'Tapar más',veces:3,entre:500,espera:1900,e(){tapar(0)},vez(n){tapar([0,4,8,11][n]);son('clic');son('clic',.18);son('clic',.36);return ['','Cuatro.','Ocho.','¡Once!'][n]}},
+{q:'celia',t:'Falta la del morado.',e(){tapar(11)}},
+{t:'¿Te acuerdas tú? <b>¿Dónde está la tapa del morado?</b>',voz:'¿Te acuerdas tú? ¿Dónde está la tapa del morado? ¿Debajo de la silla? ¿En el estuche? ¿O en el pelo de Nico?',auto:'pelo',ops:DONDE,e(){no=[];dos()},op(id){return {silla:{q:'celia',t:'Ahí ya he mirado yo.',ops:quedan(DONDE,'silla')},estuche:{q:'nico',t:'En el estuche ya no quedan.',ops:quedan(DONDE,'estuche')},pelo:{q:'nico',t:'¿En mi pelo?'}}[id]}},
+{t:'Nico se rascó la cabeza peluda. Rebuscó entre el pelo. Y…',b:'Sacar la tapa',toca:'nico',veces:1,espera:3200,e(){uno('nico',1.6,'rasca')},vez(){hallada=true;tapar(12,'baila','baila');son('clic');son('gana',.5);return '¡Doce!'}},
+{t:'Esa tarde, Nico terminó su dragón. Y cada vez que dejaba un rotulador, le ponía la tapa.',e(){taller({...TODO(),fondo:1},'pinta','fondo',12,'#46b2b9');son('raya');son('clic',1.4)}},
+{t:'Y Celia también tapaba los suyos.',e(){uno('celia',1.6,'alza contapa');mano('celia',TONO.azul);son('clic',.4)}},
+{t:'Y el amarillo flojito lo usaron para una sola cosa.',b:'Pintar el humo',toca:'nico',veces:1,espera:2400,e(){final({...TODO(),fondo:1})},vez(){final({...TODO(),fondo:1,humo:1},'pinta','','humo');son('raya');return 'Para el humo que salía de la nariz del dragón.'}},
+{q:'nico',t:'Es humo de dragón con sueño.',e(){final({...TODO(),fondo:1,humo:1})}},
+{q:'celia',t:'Es el mejor humo que he visto.',e(){final({...TODO(),fondo:1,humo:1})}}
+];
+// Las tapas perdidas: la silla, el estuche y el pelo de Nico. n: cuántas se han visto ya.
+function busca(n){calma();solo('nico');const T1=(x,y,g,c,k=.8)=>`<g transform="translate(${x} ${y}) rotate(${g}) scale(${k})">${tapon(c)}</g>`,aro=(x,y,r)=>`<circle class="pista" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="6"/>`;
+ pinta(`<path d="M300 232V404M300 322H376V404" fill="none" stroke="#a8713a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M294 318H382" stroke="#e0a85c" stroke-width="14" stroke-linecap="round"/>${T1(322,384,78,TONO.rojo)}
+<g transform="translate(64 392)"><rect x="-46" y="-26" width="92" height="42" rx="15" fill="#2f8f8a"/><path d="M-32-20Q0-34 32-20Q0-10-32-20z" fill="#1d5f5c"/></g>${T1(44,392,20,TONO.azul,.72)}<path d="M18 378Q64 388 110 378V394Q110 408 95 408H33Q18 408 18 394z" fill="#2f8f8a"/><path d="M26 384H102" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/>`);
+ pon('nico',200,412,1.5);const A=[0,[368,388,30],[52,360,34],[244,210,34]][n];if(A)luego(()=>{$('#delante').innerHTML=aro(...A)},60)}
+function final(p,cn='',cc='',nuevo){calma();solo('nico','celia');mano('nico',AM);pinta(mural(p,nuevo,34,50,.94),1);pon('nico',104,420,1.25,cn);pon('celia',290,420,1.32,cc)}
+Cuento.monta({titulo:'El koala Nico y los rotuladores',descripcion:'Una clase con ventana, un koala que pinta un dragón enorme y una ardilla con un cuaderno',defs,fondo,act:ACT,dib:DIB,
+ halos:{nico:[76,80],celia:[64,76]},sonidos:{clic:.7,raya:.55},
+ col:{nico:'#5d6675',celia:'#a3481a'},nom:{nico:'Nico',celia:'Celia'},voces:window.VOCES,
+ mel:[330,392,440,0,392,330,294,0,330,392,523,0,494,440,392,0,440,523,587,0,523,440,392,330,294,330,392,0,330,294,262,0],baj:[131,196,131,196,175,131,147,131],
+ pasos:PASOS,
+ portada(){creia=opina=alas='';hallada=false;calma();pinta(mural({cuerpo:1,barriga:1,pinchos:1,alas:TONO.rojo},'',30,92),1);mano('nico',TONO.verde);pon('nico',112,424,1.2,'pinta');pon('celia',296,424,1.24)},
+ fin(){final({...TODO(),fondo:1,humo:1},'baila','baila');return [{bueno:'Dijiste que el consejo de Celia era bueno. ¿Cómo se podía saber?',malo:'Dijiste que el consejo de Celia era malo. ¿Qué piensas ahora?',nose:'No sabías si el consejo de Celia era bueno. ¿Cómo lo averiguaste?'}[opina]||'¿Cómo supieron si el consejo de Celia era bueno?',{igual:'Creías que los dos soles saldrían iguales. ¿Qué viste?',flojo:'Creías que un sol saldría más flojo. ¿Por qué lo pensabas?'}[creia]||'¿Por qué lo probaron con dos rotuladores nuevos e iguales?','¿Alguien te ha dado un consejo que esa persona tampoco cumplía? ¿Era un buen consejo?']}});
+})();
+</script>
+</body>
+</html>

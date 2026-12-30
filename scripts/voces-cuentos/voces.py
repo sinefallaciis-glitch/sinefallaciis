@@ -16,6 +16,7 @@ VOCES = {
  'el-bocadillo-de-la-osa-olga': {'olga': (2, .92, .97), 'conejo': (8, 1.24, 1.03), 'ardilla': (3, 1.34, 1.04), 'jabali': (9, .97, .99), 'leo': (5, 1.14, 1.02), 'mia': (4, 1.3, .97), 'gaviota': (0, 1.2, 1.03)},
  'las-piedras-del-mapache-toni': {'toni': (5, 1.18, 1.04), 'clara': (3, 1.2, 1.0), 'pipo': (8, 1.34, 1.05), 'tula': (2, .95, .94)},
  'el-armadillo-rufo-y-la-torre-de-bloques': {'rufo': (6, 1.2, 1.04), 'matilde': (4, 1.12, 1.0), 'dora': (3, 1.36, 1.03)},
+ 'el-koala-nico-y-los-rotuladores': {'nico': (8, 1.16, 1.03), 'celia': (3, 1.26, 1.02)},
  'los-dos-tarros-de-la-rana-rita': {'gus': (8, .95, .98), 'rita': (2, 1.2, 1), 'dani': (0, 1.3, 1.02), 'lia': (3, 1.32, 1.02), 'coco': (5, 1.1, 1), 'abuela': (4, .96, .95), 'leo': (4, 1.36, 1.05)},
 }
 # Lo que hay que escribir de otra manera para que suene bien.
