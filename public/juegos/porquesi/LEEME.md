@@ -5,6 +5,7 @@ te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión
 
 - `datos.js`: lo que se aprende. `FAL` y `SES` (definición, cómo pillarla, cómo contestar, ejemplo real, ficha), `ARG` (argumentos), `JEFES`, `ESPEJO` y `PREG`.
 - También en `datos.js`: `HOY`, los casos de «Tu barrio», y `JEFES.sinfin` (30-12-2026). Llevan `de` (de dónde sale el mensaje), `p` cuenta lo que se ve al mirar un poco más y `x` son falacias que también podrían valer y por eso no salen como opción.
+- `numeros.js`: lo del Puerto de los Números (30-12-2026): `GRAF` (gráficas de barras) y tres retos: el eje, los barcos que vuelven (superviviente) y la oca de la aduana (tasa base).
 - `mundo.js`: mapas, habitantes y guiones. `duelo.js`: los duelos. `retos.js`: anclaje, confirmación, coste hundido y el juicio. `pixel.js`: todo el arte, por código. `motor.js`: lo demás.
 
 ## Añadir
@@ -18,6 +19,12 @@ te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión
 - Se abre al terminar (camino del sur de la aldea). Aquí los bichos **no se ven** hasta que se pillan, y la trampa va en el mensaje, no en la persona que lo enseña.
 - Se puede jugar suelto en `juego.html?ir=barrio` (no guarda nada ni toca las partidas): para clase, y para revisarlo sin jugar la hora entera.
 - El asfalto (`k`) no se pisa: se cruza por el paso de cebra (`z`).
+
+## Puerto de los Números (opcional)
+- Se abre al ganar en el mercado, por el este. También suelto, en `juego.html?ir=puerto` (no guarda nada). Las zonas sueltas están en `SUELTAS` (`motor.js`); las falacias que solo salen aquí, en `NUEVAS`.
+- Sus argumentos llevan `c`: el dato que trae «¿Comparado con qué?». Con `g`, enseñan una gráfica; con `g2`, la pregunta trae la completa. Sus limpias llevan `z:4`.
+- `PARECEN` (`datos.js`): parejas de falacias que se confunden con razón y no pueden salir juntas como cartas. Al añadir una falacia, revisarla, y también los argumentos que ya hay (`x`).
+- **Los números tienen que cuadrar entre sí**: el puerto recibe entre 28 y 99 barcos al mes, 636 este año; son 2000 marineros; la oca, 4 + 12 de 100.
 
 ## Reglas
 - Una falacia no se nombra hasta que se ha visto en acción. Se vence al bicho, nunca a la persona.
