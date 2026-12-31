@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El puercoespín Fermín y la ventana</title>
+<!-- Cuento animado para tocar (31-12-2026). Dibujos SVG, música y sonidos propios. El guion está en PASOS; cómo se escribe, al principio de
+     /cuentos-animados/motor.js. El texto largo sigue en src/content/cuentos/el-puercoespin-fermin-y-la-ventana.md: si cambia la historia, cambiar los dos.
+     Tres claves: Fermín acierta en el primer paso (sí entra una hoja) y por eso nadie se burla de él; lo que imagina sale siempre dentro de una nube
+     (`sueno`) y lo que pasa de verdad, en la ventana; y la cadena de seis dibujos (`cadena`) enseña hasta dónde llegó. -->
+<link rel="stylesheet" href="/cuentos-animados/cuento.css">
+<style>
+body{background:#cfa574}
+.arriba,.susto,.h1,.h2,.h3{display:none}
+.alza .arriba,.asombro .susto,.g1 .h1,.g2 .h2,.g3 .h3{display:block}.alza .abajo{display:none}
+.asombro .boca .cerrada{display:none}.asombro .boca .abierta{display:block}
+.pc,.pe,.pt{transform:scale(.66);transition:transform .35s cubic-bezier(.3,1.9,.5,1)}
+.p1 .pc,.p2 .pe,.p3 .pt{transform:none}
+.abanica .arriba{animation:abanica .5s ease-in-out infinite alternate;transform-origin:24px -74px}
+@keyframes abanica{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
+#hoja{transition:transform 1.1s cubic-bezier(.4,0,.3,1)}
+.cae{animation:cae 2.6s ease-in-out both}
+@keyframes cae{from{transform:translate(var(--x),var(--y)) rotate(-500deg)}35%{transform:translate(calc(var(--x)*.8 + 34px),calc(var(--y)*.62)) rotate(-300deg)}70%{transform:translate(calc(var(--x)*.3 - 26px),calc(var(--y)*.28)) rotate(-90deg)}to{transform:none}}
+.brisa{animation:brisa 2.4s ease-out infinite}
+@keyframes brisa{from{opacity:0;transform:translateX(-14px)}40%{opacity:.9}to{opacity:0;transform:translateX(26px)}}
+.mece{animation:mece 3.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes mece{from{transform:rotate(-1.500deg)}to{transform:rotate(1.500deg)}}
+.brota{animation:brota .6s cubic-bezier(.3,1.7,.5,1) both;transform-origin:200px 150px}
+@keyframes brota{from{transform:scale(.3);opacity:0}}
+.ahora{animation:ahora 1s ease-in-out infinite}
+@keyframes ahora{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.brisa{opacity:.7}}
+</style>
+</head>
+<body>
+<script src="voz/voces.js"></script>
+<script src="/cuentos-animados/motor.js"></script>
+<script>
+(()=>{
+const {$,ojos,boca,moflete,sombra,quita,clase,son}=Cuento;
+const T='#2c1a26',AM='#f5b82e',NA='#e88a2a',RO='#cf5a2c';
+let puas='',gorro='',abierta=false;   // púas de punta (p1 cabeza, p2 espalda, p3 cola), hojas puestas (g1, g2, g3) y ventana
+const pon=(a,x,y,k,c='')=>Cuento.pon(a,x,y,k,c+(a==='fermin'||a==='dorso'?` ${puas} ${gorro}`:''));
+/* ---------- Hojas (el centro, en 0,0; 22 × 30) ---------- */
+const hoja=(x=0,y=0,g=0,k=1,c=AM)=>`<g transform="translate(${x} ${y}) rotate(${g}) scale(${k})"><path d="M0 9V17" stroke="#8a5530" stroke-width="2.500" stroke-linecap="round"/><path d="M0-15Q4-10 5-6Q9-8 11-6Q9-1 11 3Q7 4 6 7Q3 10 0 11Q-3 10-6 7Q-7 4-11 3Q-9-1-11-6Q-9-8-5-6Q-4-10 0-15z" fill="${c}"/><path d="M0-9V10M0 1L6-3M0 5L-6 0" stroke="#8a5530" stroke-width="1.300" stroke-linecap="round" fill="none" opacity=".55"/></g>`;
+// Montón de hojas repetible: siempre las mismas, sin azar.
+const monton=(n,x0,y0,w,h,k=1.6)=>Array.from({length:n},(_,j)=>hoja(x0+(j*61.8%100)/100*w,y0+(j*37.3%100)/100*h,j*77%360,k*(.85+(j%4)*.12),[AM,NA,RO,'#e2a63a'][j%4])).join('');
+/* ---------- Personajes (los pies, en 0,0) ---------- */
+const pua=(g,r1=70)=>`<g transform="rotate(${g})"><path d="M-6.500-24L0-${r1}L6.500-24z" fill="#4a3228"/><path d="M-1.900-${r1-14}L0-${r1}L1.900-${r1-14}z" fill="#f6dcae" stroke="#f6dcae" stroke-width="1.500"/></g>`;
+const abanico=(a,b,p,r)=>{let h='';for(let g=a;g<=b;g+=p)h+=pua(g,r+(Math.abs(g/p)%2?0:5));return h};
+const DIB={
+fermin:()=>`${sombra(36)}<g class="cue"><g transform="translate(22 -20)"><g class="pt">${abanico(78,138,15,52)}</g></g><g transform="translate(0 -46)"><g class="pe">${abanico(-120,-60,12,74)}${abanico(60,120,12,74)}</g></g><g transform="translate(0 -62)"><g class="pc">${abanico(-54,54,12,72)}</g></g>
+<ellipse cx="-14" cy="-5" rx="15" ry="7" fill="#7a5240"/><ellipse cx="14" cy="-5" rx="15" ry="7" fill="#7a5240"/><path d="M-30-12Q-38-50-18-62H18Q38-50 30-12Q0 2-30-12z" fill="#a8765a"/><path d="M-19-12Q-24-38-10-48H10Q24-38 19-12Q0-3-19-12z" fill="#f3dcbf"/>
+<path d="M-26-42q-13 9-9 22M26-42q13 9 9 22" fill="none" stroke="#7a5240" stroke-width="10" stroke-linecap="round"/>
+<path d="M-38-68Q-38-98 0-98T38-68Q36-40 0-40T-38-68z" fill="#a8765a"/><circle cx="-31" cy="-88" r="8" fill="#7a5240"/><circle cx="31" cy="-88" r="8" fill="#7a5240"/><circle cx="-31" cy="-88" r="4" fill="#e9b8a0"/><circle cx="31" cy="-88" r="4" fill="#e9b8a0"/><path d="M-29-66Q-28-88-12-84Q0-80 12-84Q28-88 29-66Q28-44 0-44T-29-66z" fill="#f3dcbf"/>
+<circle cx="-14" cy="-72" r="8.500" fill="#fff"/><circle cx="14" cy="-72" r="8.500" fill="#fff"/>${ojos(0,-71,13.5,5.3)}<path class="susto" d="M-24-86q7-6 14-3M24-86q-7-6-14-3" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><ellipse cx="0" cy="-61" rx="6.500" ry="5" fill="${T}"/><circle cx="-2" cy="-63" r="1.500" fill="#fff"/>${moflete(0,-58,24)}${boca(0,-53,5.5)}
+<g class="h1">${hoja(-33,-114,-32,1.35)}</g><g class="h2">${hoja(33,-114,32,1.35)}</g><g class="h3">${hoja(-13,-99,200,1)}${hoja(1,-97,184,1)}${hoja(14,-99,165,1)}</g></g>`,
+dorso:()=>`${sombra(36)}<g class="cue"><g transform="translate(0 -46)"><g class="pe">${abanico(-120,-60,12,74)}${abanico(60,120,12,74)}</g></g><g transform="translate(0 -62)"><g class="pc">${abanico(-54,54,12,72)}</g></g><ellipse cx="-14" cy="-5" rx="15" ry="7" fill="#7a5240"/><ellipse cx="14" cy="-5" rx="15" ry="7" fill="#7a5240"/><path d="M-31-12Q-40-50-20-62H20Q40-50 31-12Q0 2-31-12z" fill="#5d4032"/><path d="M-38-68Q-38-98 0-98T38-68Q36-40 0-40T-38-68z" fill="#a8765a"/><circle cx="-32" cy="-88" r="8" fill="#7a5240"/><circle cx="32" cy="-88" r="8" fill="#7a5240"/>
+${[[-12,-90],[12,-90],[0,-80],[-20,-44],[0,-47],[20,-44],[-26,-29],[-9,-32],[9,-32],[26,-29],[-14,-14],[4,-15],[19,-13]].map(([x,y])=>`<path d="M${x-4} ${y-9}L${x+x*.12} ${y+11}L${x+4} ${y-9}z" fill="#3b2720"/><path d="M${x-1.5} ${y+3}L${x+x*.12} ${y+11}L${x+1.5} ${y+3}z" fill="#f6dcae"/>`).join('')}<g class="h1">${hoja(-33,-114,-32,1.35)}</g><g class="h2">${hoja(33,-114,32,1.35)}</g></g>`,
+lola:()=>`${sombra(32)}<g class="cue"><path d="M-17-20V-4M17-20V-4" stroke="#e2cba4" stroke-width="13" stroke-linecap="round"/><path d="M-24-3h14M10-3h14" stroke="#6b4a3a" stroke-width="7" stroke-linecap="round"/>
+<g fill="#f7ead2"><circle cx="-20" cy="-34" r="17"/><circle cx="20" cy="-34" r="17"/><circle cx="-21" cy="-56" r="15"/><circle cx="21" cy="-56" r="15"/><circle cx="0" cy="-32" r="22"/><rect x="-20" y="-70" width="40" height="40" rx="14"/><rect x="-14" y="-116" width="28" height="60" rx="13"/></g><path d="M-16-73Q0-64 16-73V-83Q0-75-16-83z" fill="#2f8f8a"/><path d="M8-76l12 20-11 3-6-21z" fill="#256f6b"/>
+<path d="M-15-136Q-28-160-15-166Q-5-156-7-138zM15-136Q28-160 15-166Q5-156 7-138z" fill="#e2cba4"/><path d="M-14-141Q-21-155-15-159Q-9-152-10-141zM14-141Q21-155 15-159Q9-152 10-141z" fill="#f0b8a8"/>
+<path d="M-23-122Q-24-146 0-146T23-122Q22-94 0-94T-23-122z" fill="#f7ead2"/><ellipse cx="0" cy="-106" rx="15" ry="11" fill="#fffaf0"/><circle cx="-10" cy="-122" r="7" fill="#fff"/><circle cx="10" cy="-122" r="7" fill="#fff"/>${ojos(0,-121,10,4.6)}<path d="M-20-134q6-5 12-2M20-134q-6-5-12-2" class="susto" fill="none" stroke="${T}" stroke-width="2.600" stroke-linecap="round"/>
+<path d="M-21-131Q-24-152 0-153T21-131Q16-137 12-130Q8-138 3-130Q-2-138-6-130Q-11-138-14-130Q-17-136-21-131z" fill="#c9773f"/><path d="M-4-110h8l-4 4z" fill="#8a5a4a"/>${moflete(0,-108,18)}${boca(0,-102,4.5)}
+<g class="abajo"><path d="M-26-60q-10 12-4 24M26-60q10 12 4 24" fill="none" stroke="#e2cba4" stroke-width="10" stroke-linecap="round"/></g><path class="arriba" d="M24-62Q42-66 44-88" fill="none" stroke="#e2cba4" stroke-width="10" stroke-linecap="round"/><g class="arriba" ><path d="M24-62Q42-66 44-88" fill="none" stroke="#e2cba4" stroke-width="10" stroke-linecap="round"/><g transform="rotate(16 44 -104)"><rect x="28" y="-126" width="34" height="42" rx="3" fill="#d8392c"/><rect x="34" y="-118" width="22" height="10" rx="2" fill="#fff"/><path d="M28-122v34" stroke="#fff" stroke-width="3" stroke-dasharray="3 3.500"/></g></g><path class="arriba" d="M-26-60q-10 12-4 24" fill="none" stroke="#e2cba4" stroke-width="10" stroke-linecap="round"/></g>`,
+brigida:()=>`${sombra(26)}<g class="cue"><path d="M-9-84V-6M9-84V-6" stroke="#d9512f" stroke-width="6"/><path d="M-9-4h-13M-9-4l-8 5M9-4h13M9-4l8 5" stroke="#d9512f" stroke-width="5" stroke-linecap="round"/>
+<path d="M-28-92Q-34-140-10-152H10Q34-140 28-92Q0-66-28-92z" fill="#fff"/><path d="M-11-196h22v52h-22z" fill="#fff"/><path d="M-13-152Q0-143 13-152V-163Q0-155-13-163z" fill="#8a4fb0"/><path d="M-4-154L-12-126L0-131L10-128L4-154z" fill="#753f98"/>
+<g class="abajo"><path d="M-27-140Q-42-112-24-80Q-14-92-17-122z" fill="#eceef2"/><path d="M-34-106Q-34-88-24-80Q-14-92-18-108z" fill="#33343f"/><path d="M27-140Q42-112 24-80Q14-92 17-122z" fill="#eceef2"/><path d="M34-106Q34-88 24-80Q14-92 18-108z" fill="#33343f"/></g><g class="arriba"><path d="M27-140Q42-112 24-80Q14-92 17-122z" fill="#eceef2"/><path d="M34-106Q34-88 24-80Q14-92 18-108z" fill="#33343f"/><path d="M-18-142Q-54-152-78-190Q-72-150-20-114z" fill="#eceef2"/><path d="M-52-158Q-70-172-78-190Q-76-164-50-140z" fill="#33343f"/></g>
+<circle cx="0" cy="-206" r="21" fill="#fff"/><path d="M-6-226q-2-10 4-13M2-227q2-9 9-10" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>${ojos(0,-209,9.5,4)}<g fill="none" stroke="#8a4fb0" stroke-width="2.500"><circle cx="-10" cy="-209" r="8.500"/><circle cx="10" cy="-209" r="8.500"/></g>${moflete(0,-198,16)}
+<g class="boca"><path class="cerrada" d="M-7-201Q0-206 7-201L0-162z" fill="#e8662f"/><g class="abierta"><path d="M-7-200L-5-168L0-190L5-168L7-200z" fill="#a83c1c"/><path d="M-7-201Q0-206 7-201L0-174z" fill="#e8662f"/></g></g></g>`,
+elena:()=>`${sombra(20)}<g class="cue"><path d="M-9-16q-12 2-14 14M9-16q12 2 14 14M-8-26q-16-2-20 8M8-26q16-2 20 8" fill="none" stroke="#6e2a26" stroke-width="4" stroke-linecap="round"/><ellipse cx="0" cy="-15" rx="14" ry="15" fill="#a5433a"/><path d="M-13-12Q0-6 13-12" stroke="#c9695c" stroke-width="3" fill="none"/><ellipse cx="0" cy="-33" rx="9" ry="9" fill="#8a3630"/><path d="M-8-36q-13 1-15 12M8-36q13 1 15 12" fill="none" stroke="#6e2a26" stroke-width="4" stroke-linecap="round"/>
+<path d="M-9-76Q-12-96-24-98M9-76Q12-96 24-98" fill="none" stroke="#6e2a26" stroke-width="3.500" stroke-linecap="round"/><circle cx="-25" cy="-98" r="4" fill="#a5433a"/><circle cx="25" cy="-98" r="4" fill="#a5433a"/><path d="M-25-60Q-25-82 0-82T25-60Q23-40 0-40T-25-60z" fill="#a5433a"/><circle cx="-10" cy="-62" r="7.500" fill="#fff"/><circle cx="10" cy="-62" r="7.500" fill="#fff"/>${ojos(0,-61,9.5,4.8)}${moflete(0,-52,17,'#ffb09c')}${boca(0,-50,5)}<path d="M0-82L-13-90V-74zM0-82L13-90V-74z" fill="#ffd34f"/><circle cx="0" cy="-82" r="4" fill="#e8a21e"/></g>`
+};
+/* ---------- Lo que se ve por la ventana y dentro de la nube (360 × 230) ---------- */
+const arbol=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-9 0Q-4-30-7-52H8Q5-28 11 0z" fill="#8a5a38"/><g class="mece"><g fill="#efae2c"><circle cx="-24" cy="-62" r="22"/><circle cx="24" cy="-62" r="22"/><circle cx="0" cy="-82" r="28"/><circle cx="0" cy="-54" r="20"/></g><g fill="#e08a28"><circle cx="-14" cy="-76" r="6"/><circle cx="16" cy="-88" r="5"/><circle cx="26" cy="-62" r="6"/><circle cx="-28" cy="-56" r="5"/><circle cx="4" cy="-60" r="6"/></g></g></g>`;
+const pared='<rect width="360" height="230" fill="#ffe9c9"/><rect y="192" width="360" height="38" fill="#d8ae7a"/>';
+const hueco=(x,y,w,h,ab)=>`<g transform="translate(${x} ${y})"><rect x="-8" y="-8" width="${w+16}" height="${h+14}" rx="5" fill="#fffdf6" stroke="#c9a878" stroke-width="3"/><rect width="${w}" height="${h}" fill="#8fd3ee"/><path d="M0 ${h*.82}Q${w*.4} ${h*.7} ${w} ${h*.8}V${h}H0z" fill="#8bbf6d"/>${ab?'':`<path d="M${w/2} 0V${h}M0 ${h/2}H${w}" stroke="#fffdf6" stroke-width="7"/>`}</g>`;
+const paloma=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-6 0v8M6 0v8" stroke="#d9512f" stroke-width="3"/><path d="M-30-8Q-10-34 8-30Q24-26 22-10Q16 4-6 3Q-20 2-30-8z" fill="#9aa5b8"/><path d="M-20-9Q-4-24 10-14Q2-2-20-9z" fill="#7d889c"/><circle cx="19" cy="-37" r="12" fill="#8792a8"/><path d="M9-29q9 7 19 0" stroke="#58b38a" stroke-width="5" fill="none"/><circle cx="22" cy="-39" r="4" fill="#fff"/><circle cx="23" cy="-39" r="2.200" fill="${T}"/><path d="M30-38l10 4-10 4z" fill="#e8a23a"/></g>`;
+const figura=(a,x,y,k,c='')=>`<g class="${c}" transform="translate(${x} ${y}) scale(${k})">${DIB[a]()}</g>`;
+const VISTA={
+ventana:()=>pared+hueco(96,24,168,150,1)+`<g transform="translate(180 132)"><rect x="-84" y="-108" width="168" height="66" fill="#d8f0fa" opacity=".6"/><path d="M-84-42H84" stroke="#fffdf6" stroke-width="12"/></g><path d="M180 146V104M160 122L180 102L200 122" stroke="#d23f2b" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+una:()=>pared+hueco(96,24,168,130,1)+hoja(180,122,-18,5.2),
+diez:()=>pared+hueco(110,14,140,96,1)+[[60,60,-30],[118,96,20],[180,64,-10],[242,96,35],[300,60,10],[46,150,40],[112,176,-20],[180,142,15],[248,176,-35],[314,150,20]].map(([x,y,g],j)=>hoja(x,y,g,2.35,[AM,NA,AM,RO][j%4])).join(''),
+otono:()=>pared+hueco(110,10,140,150,1)+arbol(180,226,1.85)+monton(12,14,30,332,186,1.5),
+llena:()=>pared+figura('brigida',138,254,1.06)+`<path d="M-10 112H370V262H-10z" fill="#d9812a"/><g>${monton(130,-10,84,380,172,1.9)}</g>`+hoja(60,60,-20,1.3)+hoja(236,48,30,1.6)+hoja(300,58,-40,1.3),
+tejado:()=>`<rect width="360" height="230" fill="#9ed8ef"/><circle cx="44" cy="40" r="20" fill="#ffd34f"/><path d="M-10 150H370V240H-10z" fill="#c9543a"/>${Array.from({length:3},(_,f)=>`<path d="M${-20-f%2*18} ${166+f*24}${Array.from({length:12},()=>'q18 18 36 0').join('')}" fill="none" stroke="#9c3a26" stroke-width="4"/>`).join('')}<rect x="286" y="84" width="38" height="68" fill="#a8432e"/><rect x="280" y="78" width="50" height="12" rx="3" fill="#7f2f1f"/>${figura('lola',62,168,.7)}${figura('fermin',146,172,.74,'p1 p2 p3')}${paloma(226,158,1.05)}${paloma(306,70,.86)}<path d="M26 170h76M108 174h76" stroke="#8a5530" stroke-width="9" stroke-linecap="round"/>`,
+sumar:()=>`<rect width="360" height="230" fill="#9ed8ef"/><path d="M-10 186H370V240H-10z" fill="#c9543a"/><path d="M-20 200${Array.from({length:12},()=>'q18 18 36 0').join('')}" fill="none" stroke="#9c3a26" stroke-width="4"/><rect x="40" y="24" width="190" height="112" rx="6" fill="#8a5530"/><rect x="50" y="34" width="170" height="92" fill="#2f5d50"/><path d="M80 136L64 190M190 136L206 190" stroke="#8a5530" stroke-width="8"/><text x="135" y="94" text-anchor="middle" font-size="40" font-weight="700" fill="#fff">2 + 2 = 7</text>${paloma(276,180,1.7)}`,
+arbolno:()=>pared+hueco(110,10,140,150,1)+arbol(180,170,1.05)+`<rect x="102" y="142" width="156" height="14" fill="#fffdf6"/>`,
+flequillo:()=>`<rect width="360" height="230" fill="#fde3b0"/>${figura('fermin',180,214,1.42,'g1 g2 g3')}`
+};
+/* ---------- Decorado: la clase, con una ventana que se sube ---------- */
+const lin=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+// El borde de la nube: bultos alrededor de un rectángulo de 360 × 230.
+const NUBE=(()=>{let d='M20 30';const l=(n,x,y,r)=>{for(let j=0;j<n;j++)d+=`a${r} ${r} 0 0 1 ${x} ${y}`};l(6,53.4,0,30);l(4,0,50,29);l(6,-53.4,0,30);l(4,0,-50,29);return d+'z'})();
+const defs=`<defs>${lin('gPar','#fbe3bd','#fff1d8')}${lin('gSue','#dcb27c','#cfa574')}<clipPath id="cNube"><path d="${NUBE}"/></clipPath></defs>`;
+const VX=122,VY=54,VW=156,VH=168,PALMO=30;
+const cielo=(x,ids)=>`<rect x="${x-12}" y="${VY-12}" width="${VW+24}" height="${VH+22}" rx="8" fill="#fffdf6"/><rect x="${x}" y="${VY}" width="${VW}" height="${VH}" fill="#9ad9f0"/><path d="M${x+14} ${VY+34}q6-12 17-6q10-10 18 6z" fill="#fff" opacity=".9"/><path d="M${x} ${VY+140}Q${x+60} ${VY+122} ${x+VW} ${VY+138}V${VY+VH}H${x}z" fill="#8bbf6d"/>${arbol(x+98,VY+152,1.12)}`;
+const marco=(x,id)=>`<g${id?` id="${id}"`:''}><rect x="${x}" y="${VY+VH/2}" width="${VW}" height="${VH/2}" fill="#dff4fb" opacity=".32"/><path d="M${x+20} ${VY+VH-14}l34-52M${x+38} ${VY+VH-14}l22-34" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/><path d="M${x+5} ${VY+VH/2}V${VY+VH-5}H${x+VW-5}V${VY+VH/2}" fill="none" stroke="#fffdf6" stroke-width="10"/><rect x="${x+58}" y="${VY+VH-10}" width="40" height="8" rx="4" fill="#d9a05a"/></g><path d="M${x} ${VY+VH/2}h${VW}M${x+VW/2} ${VY}v${VH/2}" stroke="#fffdf6" stroke-width="9"/>`;
+const ventana=(x,id)=>cielo(x,id)+marco(x,id)+`<rect x="${x-20}" y="${VY+VH+4}" width="${VW+40}" height="13" rx="6" fill="#e2c08c"/>`;
+const letras=(x)=>`<g transform="translate(${x} 60)"><rect width="150" height="96" rx="6" fill="#8a5530"/><rect x="8" y="8" width="134" height="80" fill="#2f5d50"/><text x="75" y="58" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" opacity=".9">3 + 4 = ?</text></g>`;
+const fondo=`<rect x="-1800" y="-900" width="4000" height="920" fill="#fbe3bd"/><rect x="-1800" y="0" width="4000" height="310" fill="url(#gPar)"/><g fill="#f3cf9a" opacity=".5">${Array.from({length:52},(_,j)=>`<circle cx="${-1180+j*54}" cy="${j%2?20:-34}" r="5"/><circle cx="${-1180+j*54}" cy="${j%2?128:74}" r="5"/><circle cx="${-1180+j*54}" cy="${j%2?236:182}" r="5"/>`).join('')}</g>
+<g id="vent">${ventana(VX,'hojaV')}</g>${letras(-220)}${letras(480)}${ventana(-470)}${ventana(730)}
+<rect x="-1800" y="272" width="4000" height="14" fill="#fffdf6"/><rect x="-1800" y="284" width="4000" height="1000" fill="url(#gSue)"/><path d="M-1800 324H2200M-1800 372H2200" stroke="#b98a55" stroke-width="2.500" opacity=".5"/>
+<ellipse cx="200" cy="410" rx="236" ry="40" fill="#4f9ea0"/><ellipse cx="200" cy="410" rx="212" ry="33" fill="#8fcac6"/>`;
+/* ---------- Escena ---------- */
+const ACT=['brigida','lola','fermin','dorso','elena'];   // dorso: Fermín de espaldas, cuando mira por la ventana
+let creia='',citas=[];
+const PUNTA='p1 p2 p3';
+const luego=(f,t)=>citas.push(setTimeout(f,t));
+const calma=()=>{citas.forEach(clearTimeout);citas=[];$('#delante').innerHTML='';['baila','rie','asombro','alza','abanica'].forEach(c=>clase(ACT,c,false));$('#hojaV').style.transform=`translateY(${abierta?-PALMO:0}px)`};
+const pinta=(h,tapa)=>{$('#cosas').innerHTML=h||'';$('#vent').style.display=tapa?'none':''};
+const solo=(...v)=>ACT.forEach(a=>{if(!v.includes(a))quita(a)});
+// La mesa: su tablero está a la altura `y`. Encima, los lápices de Elena.
+const lapices=(x,y)=>['#d8392c','#ee8a24','#ffc61a','#3f9f58','#2f6fc0','#8a4fb0'].map((c,j)=>`<g transform="translate(${x+j*9} ${y}) rotate(-6)"><path d="M0 0v-15l3-6 3 6V0z" fill="${c}"/></g>`).join('');
+const mesa=(x,y,w=120)=>`<path d="M${x-w/2+12} ${y}V${y+74}M${x+w/2-12} ${y}V${y+74}" stroke="#a8713a" stroke-width="10" stroke-linecap="round"/><rect x="${x-w/2}" y="${y-6}" width="${w}" height="16" rx="6" fill="#e9b872"/><path d="M${x-w/2+4} ${y+8}h${w-8}" stroke="#b97e4a" stroke-width="4" stroke-linecap="round"/>`;
+// Toda la clase. c: {personaje: clases}. h: cosas de más. Las hojas que ya han entrado se quedan en la mesa de Fermín.
+let dentro=0;
+const HO=[[135,353,-24],[211,353,30]];
+const mesaF=()=>mesa(176,362,112)+HO.slice(0,dentro).map(([x,y,g])=>hoja(x,y,g,1.15)).join('');
+const todos=(c={},h='')=>{calma();solo(...ACT);pinta(mesa(276,340,92)+lapices(286,334)+h);pon('brigida',352,414,1.02,c.brigida);pon('lola',56,414,1.14,c.lola);pon('fermin',164,404,1.06,c.fermin);pon('elena',262,336,.86,c.elena);if(dentro||h==='mesa')$('#delante').innerHTML=mesaF()};
+const uno=(a,k=1.6,c='',x=200)=>{calma();solo(a);pinta();pon(a,x,418,k,c)};
+const par=(a,b,ca='',cb='')=>{calma();solo(a,b);const h=[a,b].includes('elena');pinta(h?mesa(292,344,120)+lapices(316,338):'');const p=(q,x,c)=>q==='elena'?pon(q,280,340,1.22,c):pon(q,x,418,{lola:1.35,fermin:1.45,brigida:1.12}[q],c);p(a,112,ca);p(b,292,cb)};
+// La nube de lo que imagina Fermín. Debajo, él.
+const sueno=(v,c='asombro',quien='fermin')=>{calma();solo(quien);pinta(`<g class="brota"><g transform="translate(20 34)"><path d="${NUBE}" fill="#fffdf6" stroke="#fffdf6" stroke-width="16" stroke-linejoin="round"/><g clip-path="url(#cNube)">${VISTA[v]()}</g><path d="${NUBE}" fill="none" stroke="#e8c98e" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></g></g><g fill="#fffdf6"><ellipse cx="292" cy="296" rx="15" ry="10"/><ellipse cx="274" cy="318" rx="9" ry="6"/><ellipse cx="260" cy="334" rx="6" ry="4"/></g>`,1);pon(quien,quien==='fermin'?196:190,424,1,c)};
+/* La cadena: seis dibujos en dos filas. e: estado de cada uno ('' por ver, 'si', 'no', 'ya' el que toca). */
+const PASO=['ventana','una','diez','otono','llena','tejado'];
+const cuadro=(v,x,y,e='')=>e==='hueco'?`<g transform="translate(${x} ${y})"><rect x="-3" y="-3" width="106" height="78" rx="10" fill="#fdf1d6" stroke="#e8c98e" stroke-width="5" stroke-dasharray="9 8"/><text x="50" y="50" text-anchor="middle" font-size="38" font-weight="700" fill="#d9b26a">?</text></g>`:`<g transform="translate(${x} ${y})"><rect x="-6" y="-6" width="112" height="84" rx="12" fill="${{si:'#4fa05a',no:'#b9ab98',ya:'#d23f2b'}[e]||'#f0c867'}"${e==='ya'?' class="ahora"':''}/><svg width="100" height="72" viewBox="24 0 312 225" preserveAspectRatio="none"${e==='no'?' opacity=".4"':''}><rect width="360" height="230" fill="#fff"/>${VISTA[v]().replace(/class="(?:ojos|mece|cue)"/g,'')}</svg>${e==='si'?'<circle cx="96" cy="68" r="15" fill="#4fa05a" stroke="#fff" stroke-width="3"/><path d="M89 68l5 6 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>':e==='no'?'<circle cx="96" cy="68" r="15" fill="#8c7c68" stroke="#fff" stroke-width="3"/><path d="M90 62l12 12M102 62l-12 12" stroke="#fff" stroke-width="4" stroke-linecap="round"/>':''}</g>`;
+const anilla=(x,y,rota)=>rota?`<g fill="none" stroke="#b9ab98" stroke-width="6" stroke-linecap="round"><path d="M${x-3} ${y-7}q-9-2-11 7q2 9 11 7"/><path d="M${x+5} ${y-7}q9-2 11 7q-2 9-11 7"/></g>`:`<ellipse cx="${x}" cy="${y}" rx="13" ry="8" fill="none" stroke="#d99a2b" stroke-width="6"/>`;
+const cadena=(e,cf='',ce='')=>{calma();solo('fermin','elena');const X=[20,150,280],r=j=>e[j]==='no';
+ pinta(`<rect x="6" y="38" width="388" height="218" rx="18" fill="#fffdf6"/><rect x="6" y="38" width="388" height="218" rx="18" fill="none" stroke="#e8c98e" stroke-width="4"/>${PASO.map((v,j)=>cuadro(v,X[j%3],j<3?58:164,e[j])).join('')}${[1,2].map(j=>anilla(X[j]-15,94,r(j))+anilla(X[j]-15,200,r(j+3))).join('')}<path d="M330 142V149H70V156" fill="none" stroke="${r(3)?'#b9ab98':'#d99a2b'}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"${r(3)?' stroke-dasharray="1 12"':''}/>${mesa(292,366,104)}${lapices(318,360)}`,1);
+ pon('fermin',110,426,1.12,cf);pon('elena',282,362,1,ce)};
+// La ventana de cerca, con quien mira. Una hoja que entra cae en la mesa.
+const mira=(cf='',ce='',n=0)=>{todos({fermin:cf,elena:ce});if(n){const [x,y,g]=HO[n-1];dentro=n-1;$('#delante').innerHTML=mesaF()+`<g class="cae" style="--x:${(200-x)}px;--y:${VY+VH-14-y}px;transform-origin:${x}px ${y}px">${hoja(x,y,g,1.15)}</g>`;dentro=n;son('hojas',.2)}};
+const brisa=()=>{$('#cosas').innerHTML+=`<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path class="brisa" d="M140 236q20-12 40 0t40 0"/><path class="brisa" style="animation-delay:.5s" d="M176 258q20-12 40 0t40 0"/><path class="brisa" style="animation-delay:1s" d="M110 266q20-12 40 0"/></g>`};
+/* ---------- Dibujos de los botones ---------- */
+const ico=h=>`<svg viewBox="0 0 80 62" aria-hidden="true">${h}</svg>`;
+const icoV=v=>`<svg viewBox="30 0 300 230" aria-hidden="true">${VISTA[v]().replace(/class="(?:ojos|mece|cue)"/g,'')}</svg>`;
+const icoNinguna=ico('<rect x="14" y="5" width="52" height="50" rx="4" fill="#fffdf6" stroke="#c9a878" stroke-width="3"/><rect x="20" y="11" width="40" height="38" fill="#9ad9f0"/>');
+const icoPocas=ico(hoja(26,34,-20,1.1)+hoja(54,28,25,1.1,NA)),icoMuchas=ico(monton(26,6,8,68,44,.8));
+const icoHoja=ico(hoja(40,30,-14,1.7)),icoArbol=ico(arbol(40,60,.52)),icoCierra=ico('<rect x="12" y="4" width="56" height="54" rx="4" fill="#fffdf6" stroke="#c9a878" stroke-width="3"/><rect x="19" y="11" width="42" height="40" fill="#9ad9f0"/><path d="M40 16V40M30 31l10 11 10-11" stroke="#d23f2b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>');
+const icoEscoba=ico(`<path d="M54 4L34 38" stroke="#a8713a" stroke-width="6" stroke-linecap="round"/><path d="M26 32L42 42L30 58Q16 56 10 46z" fill="#e8b84a"/><path d="M26 32L42 42" stroke="#d23f2b" stroke-width="6" stroke-linecap="round"/>${hoja(62,48,30,.8)}`);
+const PRIMERO=[['tejado','El tejado',icoV('tejado')],['ventana','La ventana',icoV('ventana')],['diez','Diez hojas',icoV('diez')]];
+const CABE=[['arbol','El árbol',icoArbol],['hoja','Una hoja',icoHoja]];
+const HARIA=[['cerrar','Cerrar',icoCierra],['barrer','Barrer',icoEscoba],['tejado','Ir al tejado',icoV('tejado')]];
+let no=[];const quedan=(ops,id)=>{no.push(id);return ops.filter(o=>!no.includes(o[0]))};
+const cero=()=>{creia='';puas=gorro='';abierta=false;dentro=0;no=[]};
+const SEGUNDO=[['otono','El otoño',icoV('otono')],['una','Una hoja',icoV('una')]];
+// La cadena con los `n` primeros dibujos ya puestos.
+const ORDEN=n=>PASO.map((_,j)=>j<n?'':'hueco');
+const YA2=['si','si','no','','',''],FIN=['si','si','no','no','no','no'];
+/* ---------- Guion ---------- */
+const PASOS=[
+{t:'Después del recreo, la clase olía a carrera. A carrera, a bocadillo y a calcetín.',e(){cero();todos({lola:'alza abanica'})}},
+{q:'lola',t:'¡Uf, qué calor! Seño, ¿abrimos un poquito la ventana?',e(){todos({lola:'alza abanica'})}},
+{t:'¡Fiuuu! Al puercoespín Fermín se le levantaron todas las púas.',voz:'Al puercoespín Fermín se le levantaron todas las púas.',e(){uno('fermin',1.75);luego(()=>{puas=PUNTA;clase('fermin','p1');clase('fermin','p2');clase('fermin','p3');clase('fermin','asombro');son('fiu')},350)}},
+{q:'fermin',t:'¡La ventana no! Si la abrimos, entrará una hoja.',e(){puas=PUNTA;sueno('una')}},
+{q:'lola',t:'Bueno. Una hoja.',b:'¿Y luego?',e(){par('lola','fermin','alza abanica','asombro')}},
+{q:'fermin',t:'Si entra una hoja, ¡entrarán diez!',b:'¿Y luego?',e(){sueno('diez');son('hojas')}},
+{q:'fermin',t:'Y si entran diez, ¡entrará el otoño entero!',b:'¿Y luego?',e(){sueno('otono');son('hojas');son('hojas',.3)}},
+{q:'fermin',t:'¡Y la clase se llenará de hojas hasta el techo! ¡Y no encontraremos a la seño!',e(){sueno('llena');son('hojas');son('hojas',.25);son('hojas',.5)}},
+{q:'brigida',t:'Hombre, Fermín. A mí se me ve bastante.',e(){par('fermin','brigida')}},
+{t:'<b>¿Y tú qué crees?</b> Si abren un poquito la ventana, ¿cuántas hojas entrarán?',voz:'¿Y tú qué crees? Si abren un poquito la ventana, ¿cuántas hojas entrarán? ¿Ninguna? ¿Pocas? ¿O muchas?',auto:'pocas',ops:[['ninguna','Ninguna',icoNinguna],['pocas','Pocas',icoPocas],['muchas','Muchas',icoMuchas]],e(){todos({lola:'alza abanica'})},op(id,yo){creia=yo?id:''}},
+{q:'lola',t:'Solo un poquito, Fermín. Una rendija.',e(){par('lola','fermin','alza abanica')}},
+{q:'fermin',t:'Una rendija es una ventana pequeñita. Entrará una hoja. Y luego diez. Y luego el otoño entero.',b:'¿Y luego?',e(){sueno('otono');son('fiu')}},
+{q:'fermin',t:'¡Y tendremos que dar clase en el tejado! ¡Con las palomas!',b:'¿Y luego?',e(){sueno('tejado')}},
+{q:'fermin',t:'¡Y las palomas no saben sumar!',e(){sueno('sumar')}},
+{t:'Toda la clase se rio. Fermín también, un poquito. Pero las púas seguían de punta.',e(){todos({lola:'rie',brigida:'rie',elena:'rie',fermin:'rie'})}},
+{t:'La hormiga Elena estaba ordenando sus lápices. Uno a uno.',e(){uno('elena',1.9);pinta(mesa(200,424,330)+['#d8392c','#ee8a24','#ffc61a','#3f9f58','#2f6fc0','#8a4fb0'].map((c,j)=>`<g transform="translate(${264+j*15} 416) scale(1.7)"><path d="M0 0v-15l3-6 3 6V0z" fill="${c}"/></g>`).join(''));pon('elena',150,418,1.9)}},
+{q:'elena',t:'Vamos paso a paso, Fermín. <b>¿Qué va primero?</b>',voz:'Vamos paso a paso, Fermín. ¿Qué va primero? ¿El tejado? ¿La ventana? ¿O las diez hojas?',auto:'ventana',ops:PRIMERO,e(){no=[];cadena(ORDEN(0))},
+ op(id){if(id==='ventana')cadena(ORDEN(1));return {tejado:{q:'elena',t:'El tejado va al final. ¿Qué va primero?',ops:quedan(PRIMERO,'tejado')},diez:{q:'elena',t:'Antes de las diez hojas pasa otra cosa. ¿Qué va primero?',ops:quedan(PRIMERO,'diez')},ventana:{q:'fermin',t:'Abrir la ventana.'}}[id]}},
+{q:'elena',t:'<b>¿Y justo después?</b>',voz:'¿Y justo después? ¿Llega el otoño entero? ¿O entra una hoja?',auto:'una',ops:SEGUNDO,e(){no=[];cadena(ORDEN(1))},
+ op(id){if(id==='una')cadena(ORDEN(6));return id==='una'?{q:'fermin',t:'Que entra una hoja. ¡Y luego, todo lo demás!'}:{q:'elena',t:'Eso viene mucho después. ¿Qué pasa justo al abrir la ventana?',ops:quedan(SEGUNDO,'otono')}}},
+{q:'elena',t:'Una hoja. ¿Y eso pasaría de verdad?',e(){cadena(['','ya','','','',''])}},
+{t:'Fermín miró por el cristal. En el patio había un árbol con hojas amarillas.',e(){calma();solo('dorso');pinta();pon('dorso',200,418,1.2)}},
+{q:'fermin',t:'Puede que sí.',e(){par('fermin','elena')}},
+{q:'elena',t:'Pues vamos a verlo.',e(){par('fermin','elena')}},
+{t:'La seño Brígida fue a abrir la ventana. Solo un palmo.',b:'Abrir un palmo',toca:'brigida',veces:1,espera:2600,e(){calma();solo('brigida','fermin','lola');pinta();pon('lola',52,414,1.1,'alza abanica');pon('fermin',150,414,1.02);pon('brigida',330,414,1.08,'alza')},vez(){abierta=true;$('#hojaV').style.transform=`translateY(${-PALMO}px)`;clase('lola','abanica',false);clase('lola','alza',false);son('ventana');son('soplo',.6);brisa();return 'Entró un airecito fresco. Ya no olía a calcetín.'}},
+{t:'Y entonces, una hoja amarilla entró dando vueltas. Y se posó en la mesa de Fermín.',e(){abierta=true;mira('','',1)}},
+{q:'fermin',t:'¿Lo veis?',e(){dentro=1;todos({fermin:'asombro'});son('fiu')}},
+{q:'elena',t:'Muy bien visto. Ese paso sí ha pasado. ¿Y qué viene justo después?',e(){cadena(['si','si','ya','','',''])}},
+{q:'fermin',t:'¡Diez hojas!',e(){cadena(['si','si','ya','','',''],'asombro')}},
+{t:'Todos miraron la ventana. ¿Entrarán diez?',b:'Esperar',bv:'Esperar más',veces:3,entre:900,espera:2400,e(){dentro=1;todos()},vez(n){if(n===2)mira('asombro','',2);else brisa();return ['','Nada. Solo airecito.','¡Otra hoja! Ya van dos.','Esperaron un rato largo. Y no entró ninguna más.'][n]}},
+{q:'elena',t:'Una y dos. Diez, no.',e(){dentro=2;cadena(YA2)}},
+{q:'elena',t:'¿Y el otoño entero? Mira el hueco. <b>¿Qué cabe por ahí?</b>',voz:'¿Y el otoño entero? Mira el hueco. ¿Qué cabe por ahí? ¿El árbol? ¿O una hoja?',auto:'hoja',ops:CABE,e(){no=[];dentro=2;calma();solo('elena','fermin');pinta(mesa(288,346,112)+lapices(308,340));pon('fermin',112,414,1.16);pon('elena',270,342,1.05)},op(id){return id==='arbol'?{q:'fermin',t:'¿El árbol? ¡Ni empujando!',ops:quedan(CABE,'arbol')}:{q:'fermin',t:'Una hoja cabe. El árbol, no.'}}},
+{q:'elena',t:'¿Y si un día entraran muchas hojas? <b>¿Qué haríamos?</b>',voz:'¿Y si un día entraran muchas hojas? ¿Qué haríamos? ¿Cerrar la ventana? ¿Barrer? ¿O ir al tejado?',auto:'cerrar',ops:HARIA,e(){no=[];todos()},
+ op(id){return {cerrar:{q:'lola',t:'¡Cerrar la ventana! Y ya no entra ni una más.'},barrer:{q:'brigida',t:'Eso, barrer. Tengo escoba. Y cerramos la ventana, para que no entren más.'},tejado:{q:'fermin',t:'¡Con las palomas, no! ¿Y otra cosa?',ops:quedan(HARIA,'tejado')}}[id]}},
+{t:'Hoy solo pasaron los dos primeros pasos. Se abrió la ventana y entró una hoja. Bueno, ¡dos hojas!',e(){cadena(FIN)}},
+{t:'Fermín fue bajando las púas. Despacito.',b:'Bajar las púas',bv:'Bajar más',toca:'fermin',veces:3,entre:500,espera:2000,e(){puas=PUNTA;uno('fermin',1.75)},vez(n){puas=['','p2 p3','p3',''][n];clase('fermin','p'+n,false);nota(n);return ['','Primero, las de la cabeza.','Luego, las de la espalda.','Y luego, las de la cola.'][n]}},
+{q:'fermin',t:'Entonces… ¿no vamos a dar clase en el tejado?',e(){puas='';par('fermin','brigida')}},
+{q:'brigida',t:'En el tejado, no. Hoy toca sumar aquí abajo.',e(){par('fermin','brigida')}},
+{t:'Fermín cogió su hoja amarilla. La miró por delante. La miró por detrás.',b:'¿Y qué hizo con ella?',toca:'fermin',veces:1,espera:2600,e(){dentro=0;uno('fermin',1.7);$('#delante').innerHTML=`<g class="mece">${hoja(272,330,14,2.4)}</g>`},vez(){$('#delante').innerHTML='';gorro='g1';clase('fermin','g1');clase('fermin','baila');son('hojas');return 'Se la pinchó en una púa, como un sombrerito.'}},
+{t:'Elena le puso la segunda hoja al otro lado.',e(){gorro='g1 g2';par('fermin','elena','','baila');son('hojas')}},
+{q:'lola',t:'Te quedan muy bien.',e(){par('fermin','lola')}},
+{t:'Fermín se miró en el cristal. Dos hojas amarillas, como dos orejas.',e(){calma();solo('dorso');pinta(`<svg x="${VX}" y="${VY}" width="${VW}" height="${VH-PALMO}" viewBox="0 0 ${VW} ${VH-PALMO}"><g opacity=".62">${figura('fermin',78,158,1,'g1 g2')}</g></svg>`);pon('dorso',200,424,1.14)}},
+{q:'fermin',t:'Seño, ¿mañana abrimos la ventana otra vez?',e(){par('fermin','brigida')}},
+{q:'brigida',t:'¿Y eso?',e(){par('fermin','brigida')}},
+{q:'fermin',t:'Es que quiero más hojas. ¡Para hacerme un flequillo!',e(){sueno('flequillo','baila')}}
+];
+const nota=n=>Cuento.nota([0,587,494,392][n]);
+Cuento.monta({titulo:'El puercoespín Fermín y la ventana',descripcion:'Una clase con una ventana grande, un puercoespín con las púas de punta, una llama que se abanica, una hormiga con lápices y una cigüeña muy alta',defs,fondo,act:ACT,dib:DIB,
+ halos:{fermin:[60,74],brigida:[130,80]},sonidos:{fiu:.6,hojas:.7,ventana:.6},
+ col:{fermin:'#7a4a34',lola:'#1f6f6b',brigida:'#753f98',elena:'#a5332a'},nom:{fermin:'Fermín',lola:'Lola',brigida:'La seño Brígida',elena:'Elena'},voces:window.VOCES,
+ mel:[392,0,440,494,587,0,494,440,392,0,330,392,440,0,0,0,392,0,440,494,587,0,659,587,494,440,392,440,392,0,0,0],baj:[98,147,131,147,98,131,147,98],
+ pasos:PASOS,
+ portada(){cero();puas=PUNTA;abierta=true;calma();solo('fermin','lola','elena');pinta(mesa(300,346,96)+hoja(214,214,24,1.35)+hoja(158,248,-30,1.2,NA));pon('lola',66,418,1.24);pon('fermin',188,420,1.34);pon('elena',300,342,1.06)},
+ fin(){puas='';gorro='g1 g2 g3';abierta=true;dentro=0;todos({fermin:'baila',lola:'baila',elena:'baila',brigida:'baila'});return [{ninguna:'Creías que no entraría ninguna hoja. ¿Qué pasó?',pocas:'Creías que entrarían pocas hojas. ¿Por qué lo pensabas?',muchas:'Creías que entrarían muchas hojas. ¿Qué pasó?'}[creia]||'¿Cuántas hojas entraron?','¿Qué cosas de las que imaginó Fermín pasaron de verdad?','¿Alguna vez has pensado que algo pequeño iba a acabar en algo enorme? ¿Qué pasó al final?']}});
+})();
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ resumen: "Hace calor y Lola quiere abrir la ventana. Fermín imagina que entrar�
 fecha: 2026-12-04
 etiquetas: [consecuencias, comprobar, pendiente resbaladiza]
 orden: 14
+animado: el-puercoespin-fermin-y-la-ventana
 ideas: [falacias/pendiente-resbaladiza]
 ---
 
@@ -93,7 +94,7 @@ Fermín bajó las púas. Despacito. Primero las de la cabeza. Luego las de la es
 
 —Entonces… ¿no vamos a dar clase en el tejado?
 
-—Hoy no —dijo la seño—. Hoy toca sumar aquí abajo.
+—En el tejado, no —dijo la seño—. Hoy toca sumar aquí abajo.
 
 Fermín cogió la hoja amarilla. La miró por delante. La miró por detrás. Y se la pinchó en una púa de la cabeza, como un sombrerito.
 
@@ -107,7 +108,7 @@ Fermín se miró en el cristal de la ventana. Dos hojas amarillas. Una a cada la
 
 —¿Y eso? —preguntó la seño Brígida.
 
-—Es que quiero una tercera. Para hacerme un flequillo.
+—Es que quiero más hojas. Para hacerme un flequillo.
 
 ---
 
