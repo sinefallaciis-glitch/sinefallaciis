@@ -19,6 +19,24 @@
 
 **Siguiente**: jugar entero «El Trilero» y pulirlo, u otro cuento animado; en «Porquesí», la zona de los números.
 
+## 2026-12-31 (jueves) · «El Trilero»: ahora el puesto lo llevas tú
+
+**Hecho** (la PR #114, el puerto de «Porquesí», sigue pendiente de Miguel: ese juego no se ha tocado. Esta entrada va debajo de las del 30-12 para que las dos PR se puedan aprobar sin chocar)
+- **«Al otro lado de la mesa»**, tercera parte de «El Trilero» (/juegos/el-trilero/; suelta en `juego.html?ir=puesto`). Hasta ahora solo había que reconocer trucos. Aquí la urraca te deja su puesto de paraguas: te da una carta con el nombre y la definición de una falacia o un sesgo, eliges **la frase que hace ese truco** y luego
+  **la pregunta que lo estropea**. Nueve clientes, cinco por partida; desde el tercero, las tres frases son trucos. Los clientes son primos de la urraca que ensayan. La última es una clienta de verdad: seis frases ciertas y hay que decirle tres. Si se calla la del viento, vuelve con el paraguas del revés: se puede engañar sin decir ni una mentira.
+  Las preguntas ganadas se guardan y se pueden copiar. Diez pájaros y el paraguas, dibujos propios.
+- **Arreglos en todo El Trilero**: en iPhone o iPad con un sistema anterior a iOS 17.5 casi no se leía (letra clara sobre fondo claro); un doble toque ya no se salta las explicaciones de la revancha; el final del virus decía de más sobre el experimento de 1981; la cabecera cabe con letra grande.
+- **Rigor** (un revisor): cuatro obligatorios, hechos. **Lector escéptico, pedagógica y voz alta** (otro, jugando antes de ver el código): seis obligatorios y, al releer, tres, hechos (dos preguntas «malas» eran buenas: se castigaba a quien razonaba bien). **QA** (otro, 40 partidas y solo teclado, antes de los arreglos): tres obligatorios, hechos.
+  Tras los arreglos repetí yo 24 partidas en cuatro tamaños, la primera parte y cuatro revanchas, sin fallos; y ocho más tras los tres últimos cambios de frase.
+- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad ni en un iPhone antiguo (se ha simulado), con un lector de pantalla real, y cuánto dura jugado por una persona (los 5 minutos son una estimación).
+
+**KPIs antes → después**
+- Fichas 79 y páginas 145 (sin cambios) · /juegos/ 8,9 → 9 de 10 pantallas · /juegos/el-trilero/ 3,7 de 16 · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 3 cargas reales en 30 días. La línea de hoy no se guarda en `data/`: chocaría con la PR #114.
+
+**Siguiente**: otro cuento animado (quedan 9 que solo se leen) o, si Miguel aprueba el puerto, seguir con «Porquesí».
+
 ## 2026-12-30 (miércoles) · «El koala Nico y los rotuladores», ahora para tocar
 
 **Hecho** (nada nuevo que leer: otro cuento que solo era texto pasa a ser un juego, y es el que lleva un experimento dentro)

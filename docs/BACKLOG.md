@@ -102,6 +102,8 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   más sitios que mirar, un modo para mayores que pregunte «¿por qué no puede ser?», y versión en papel con tarjetas para
   clase. Probar la voz en un móvil de verdad.
 - **El Trilero**: 25 tratos desde el 24-12 (16 con trampa y 9 limpios). Al añadir más, cambiar la cifra en `el-trilero.astro`.
+- **El Trilero, «Al otro lado de la mesa»** (31-12; clientes en `PT`, última clienta en `FIN`): si gusta, más clientes (tradición, efecto halo, encuadre, verdad ilusoria; cada uno con su pájaro en `AVE`; cambiar «nueve» en `el-trilero.astro`), otro objeto que vender y una versión para clase en papel (una carta con el truco y otra con la pregunta).
+  Las dos preguntas «malas» nunca pueden ser defendibles: fue el fallo que más salió en la revisión.
 - **Baraja de sesgos** hecha el 22-12 (12 cartas; faltan la tasa base, la regresión a la media y el punto ciego, que podría ser un «comodín»). Si gusta, valorar
   las dos barajas en la ruta de docentes de «Empieza aquí» y una hoja de reglas en una sola cara.
 - Ficha «Efecto de encuadre» en 15,6 de 16 pantallas (22-12, tarjeta de tiros libres): no alargarla.
