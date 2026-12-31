@@ -2,7 +2,7 @@
 
 Respuesta a la *issue* #2 (petición de Miguel, 29-11-2026).
 
-**Decisión de Miguel (29-11-2026): opción C.** Pasos para activarla en `ACTIVAR-COMENTARIOS.md`.
+**Decisión de Miguel (29-11-2026): opción C.** Retirada el 31-12-2026: ahora se escribe por correo (ver `DIARIO.md`).
 
 ## El problema
 

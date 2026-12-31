@@ -1,76 +1,33 @@
 ---
-// Caja «¿Has visto un error o tienes una idea?» al pie de cada ficha.
-import { TURNSTILE_SITEKEY } from '../data/comentarios';
-import { RESPONSABLE } from '../data/contacto';
+// Caja «¿Has visto un error o tienes una idea?» al pie de cada página de contenido. Desde el 31-12-2026 es un correo a Miguel, privado: el formulario
+// anterior publicaba los mensajes en GitHub y daba más obligaciones (mensajes públicos, menores, filtro de Cloudflare) que comentarios. Ver «Legalidad» en CLAUDE.md.
+import { CORREO } from '../data/contacto';
 interface Props { titulo: string; pagina: string }
 const { titulo, pagina } = Astro.props;
-const clave = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || TURNSTILE_SITEKEY;
+const asunto = encodeURIComponent(`Sobre «${titulo}»`);
+const cuerpo = encodeURIComponent(`\n\n---\nPágina: https://sinefallaciis.com${pagina}`);
 ---
-{clave ? (
-  <section class="comentario no-imprimir" aria-labelledby="comentario-titulo">
-    <h2 id="comentario-titulo">¿Has visto un error o tienes una idea?</h2>
-    <form method="post" action="/api/comentario" data-comentario>
-      <input type="hidden" name="pagina" value={pagina} />
-      <label class="oculto" aria-hidden="true">No rellenes esto <input type="text" name="web" tabindex="-1" autocomplete="off" /></label>
-      <label for="comentario-mensaje">Cuéntanoslo sobre «{titulo}»</label>
-      <textarea id="comentario-mensaje" name="mensaje" rows="3" maxlength="2000" required minlength="5" aria-describedby="comentario-aviso"></textarea>
-      <p class="aviso" id="comentario-aviso">
-        Tu mensaje será <strong>público</strong>: cualquiera podrá leerlo en GitHub. No pongas nombres ni otros datos personales.
-        ¿Tienes menos de 14 años? Envíalo con tu madre, tu padre o quien te cuide. Al escribir se carga un filtro antirrobots de Cloudflare.
-        Responsable: {RESPONSABLE}. Es para mejorar la web y puedes pedir que lo quitemos: <a href="/privacidad/">privacidad</a>.
-      </p>
-      <div class="cf-turnstile" data-sitekey={clave} data-language="es"></div>
-      <button type="submit" class="boton">Enviar y publicar</button>
-      <p class="estado" role="status" aria-live="polite"></p>
-    </form>
-  </section>
-  <script is:inline>
-    // El filtro contra robots (Turnstile) manda datos a Cloudflare: solo se carga si alguien va a escribir (31-12-2026; lo dice /privacidad/).
-    document.querySelectorAll('form[data-comentario]').forEach((form) => {
-      let filtro;
-      const cargarFiltro = () => (filtro ??= new Promise((listo) => {
-        const s = document.createElement('script');
-        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-        s.onload = () => listo(true);
-        s.onerror = () => { filtro = undefined; s.remove(); listo(false); };
-        document.head.append(s);
-      }));
-      const pase = () => form.querySelector('[name="cf-turnstile-response"]')?.value;
-      form.querySelector('textarea').addEventListener('input', cargarFiltro);
-      form.addEventListener('submit', async (ev) => {
-        ev.preventDefault();
-        const estado = form.querySelector('.estado');
-        const boton = form.querySelector('button');
-        boton.disabled = true;
-        estado.textContent = 'Enviando…';
-        // Quien escribe muy deprisa puede llegar antes que el filtro: se le espera un poco.
-        const hay = await cargarFiltro();
-        for (let i = 0; hay && !pase() && i < 40; i++) await new Promise((r) => setTimeout(r, 250));
-        if (!pase()) {
-          estado.textContent = hay ? 'Falta comprobar que eres una persona. Mira el recuadro de encima del botón y vuelve a intentarlo.' : 'No se ha podido cargar el filtro contra robots. Comprueba tu conexión y prueba otra vez.';
-          boton.disabled = false; boton.focus();
-          return;
-        }
-        try {
-          const r = await fetch(form.action, { method: 'POST', body: new FormData(form) });
-          const d = await r.json();
-          if (d.ok) {
-            form.reset();
-            estado.textContent = '¡Gracias! Lo leeremos en la próxima revisión.';
-          } else {
-            estado.textContent = d.error || 'No se ha podido enviar.';
-          }
-        } catch {
-          estado.textContent = 'No se ha podido enviar. Inténtalo más tarde.';
-        }
-        if (window.turnstile) window.turnstile.reset();
-        boton.disabled = false; boton.focus();
-      });
-    });
-  </script>
-) : (
-  <p class="meta no-imprimir">
-    ¿Has visto un error o se te ocurre una mejora?{' '}
-    <a href={`https://github.com/sinefallaciis-glitch/sinefallaciis/issues/new?title=${encodeURIComponent('Sobre: ' + titulo)}`} rel="noopener">Cuéntanoslo</a>.
+<section class="comentario no-imprimir" aria-labelledby="comentario-titulo">
+  <h2 id="comentario-titulo">¿Has visto un error o tienes una idea?</h2>
+  <p>Cuéntanoslo por correo. Si tienes menos de 14 años, hazlo con tu madre, tu padre o quien te cuide. Tu mensaje no se publica.</p>
+  <p class="acciones">
+    <a class="boton" href={`mailto:${CORREO}?subject=${asunto}&body=${cuerpo}`}>Escribir un correo</a>
+    <button type="button" class="boton-secundario" data-copiar={CORREO} hidden>Copiar la dirección</button>
   </p>
-)}
+  <p class="estado" role="status"></p>
+  <p class="aviso">
+    ¿No se abre nada? Escríbenos a {CORREO} y dinos de qué página hablas. No hace falta que cuentes nada personal.{' '}
+    <a href="/privacidad/">Qué hacemos con tu correo</a>.
+  </p>
+</section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((boton) => {
+    if (!navigator.clipboard) return;
+    boton.hidden = false;
+    boton.addEventListener('click', async () => {
+      const estado = boton.closest('.comentario')!.querySelector('.estado')!;
+      try { await navigator.clipboard.writeText(boton.dataset.copiar!); estado.textContent = 'Dirección copiada.'; }
+      catch { estado.textContent = 'No se ha podido copiar. Está escrita aquí abajo: cópiala a mano.'; }
+    });
+  });
+</script>

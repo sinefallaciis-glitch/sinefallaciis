@@ -58,7 +58,7 @@ guardar los aciertos de /practica/: no sabemos quién juega por primera vez, fal
 más que acertar uno fácil y, si «más aciertos» fuera un objetivo, la forma más fácil de cumplirlo sería hacer
 casos más obvios. Por eso los indicadores de arriba son **avisos para no dejar huecos, no notas que subir** (igual
 que la legibilidad). Que un caso sea bueno, y no demasiado fácil, lo decide el lector escéptico. Para saber si la
-web ayuda se usan señales cualitativas: lo que escriben los lectores en el formulario de las fichas, lo que
+web ayuda se usan señales cualitativas: lo que escriben los lectores por correo, lo que
 cuentan familias y docentes y, cuando haya visitas reales, si la gente vuelve y pasa de leer a practicar.
 
 ## Indicador principal (North Star)

@@ -2,7 +2,7 @@
 {
   "name": "sinefallaciis",
   "compatibility_date": "2026-11-26",
-  // Pequeño programa que solo atiende /api/* (el formulario de comentarios); todo lo demás son archivos de dist/
+  // Pequeño programa que solo atiende /api/* (avisa de que el formulario antiguo ya no está); todo lo demás son archivos de dist/
   "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
