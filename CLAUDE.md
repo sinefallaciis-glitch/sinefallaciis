@@ -39,6 +39,7 @@ Lee antes de trabajar: `docs/ESTRATEGIA.md` (qué y para quién), `docs/KPIS.md`
    **Videojuegos** (petición de Miguel del 23-12-2026): dedica tiempo a mejorar los de /juegos/ y hacerlos más
    atractivos. Las próximas historias con opciones (como «El poto mustio»), mejor en formato videojuego que solo texto.
    En un juego nuevo, **reconocer trampas y razonar tiene que ser la forma de jugar**, sin prisas ni reflejos (Miguel, 27-12-2026: descartó uno de acción por «pulsar botones sin más»).
+   **Ningún juego puede incitar o enseñar a manipular** (Miguel, 31-12-2026: descartó uno en el que se montaban trucos para vender). Quien juega está siempre del lado de quien los descubre, los desmonta o contesta; nunca del que engaña, ni «de ensayo».
    **El juego grande** (Miguel, 29-12-2026: los juegos de 5 minutos se le quedan «simplones»): «Porquesí» (`public/juegos/porquesi/`, ver su `LEEME.md`) es una aventura 2D larga, con zonas, duelos y partida guardada, y **se mejora un poco en cada iteración, igual que la web**:
    una zona, falacias o sesgos nuevos, más argumentos o pulir lo que aburra. Mejor ampliar este que hacer otro juego corto. Un juego sobre pensamiento crítico **tiene que nombrar, definir y hacer usar las falacias o los sesgos**: una historia que solo los lleva de fondo no enseña (descartado por eso el del periódico, «Se dice, se comenta»).
    **Equilibrio** (05-12-2026): los objetivos del trimestre están en `docs/KPIS.md` (OKR). Como mucho **un cuento

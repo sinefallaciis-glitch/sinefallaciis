@@ -123,35 +123,14 @@ main{max-width:760px;margin:0 auto;padding:0 16px 96px}
 .trio>*{flex:1 1 60px}
 .monedas{display:flex;justify-content:center;gap:6px;margin:8px 0}
 .monedas i{width:26px;height:26px;border-radius:50%;border:3px solid var(--gold)}.monedas i.on{background:var(--gold)}
-/* Al otro lado de la mesa (31-12-2026) */
-.cli{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:end;margin:0 0 14px}
-.cli .bocadillo{margin:0 0 22px;background:light-dark(#fff,#141c40);color:var(--ink);border:2px solid var(--line)}
-.cli .bocadillo::before{left:auto;right:-9px;border:9px solid transparent;border-right:0;border-left-color:var(--line)}
-.carta{background:var(--gold);color:#1a1d2e;border-radius:16px;padding:12px 16px;margin:0 0 16px;border:3px dashed #1a1d2e55}
-.carta span,.bolsillo span{display:block;font-size:14px}.carta b{font-size:20px}.carta p{margin:4px 0 0}
-.bolsillo{border:2px solid var(--line);border-radius:14px;padding:10px 14px}.bolsillo b{font-size:19px}
-.para{display:block;width:150px;max-width:60%;margin:0 auto 10px}
-.pasos{padding-inline-start:1.3em;margin:0 0 18px}.pasos li{margin:4px 0}
-.opt small{display:block;font-size:14px;margin-top:4px}
-.opt[data-p],.opt[data-s]{border:3px solid transparent}.opt:disabled{cursor:default;opacity:1;transform:none}.opt.gris:disabled{opacity:.75}
-[tabindex="-1"]:focus{outline:none}
-.opt.si{border-color:light-dark(#176b44,#6fdca8)}.opt.no{border-color:var(--lnk)}
-.opt[aria-pressed=true]{border-color:light-dark(#1a1d2e,#ffc94a);background:var(--gold);color:#1a1d2e}
-.opt[aria-pressed=true]::before{content:"✓ ";content:"✓ " / ""}
-#cuantas{margin-top:12px}.tras .cli{margin-top:4px}
+@media (prefers-reduced-motion:reduce){.con-mov{display:none!important}}
 #pts{flex:none}@media (max-width:359px){#pts,#son{padding:6px 9px;font-size:14px}}
 header,.cab{flex-wrap:wrap}
-.dichas{padding-inline-start:1.2em;margin:6px 0}.dichas li{margin:8px 0}
-.bols{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
-.bols li{background:light-dark(#efe5d6,#2b3770);border-radius:12px;padding:9px 12px}.bols span{display:block;font-size:14px;color:var(--soft)}
-.bols .nada{background:none;border:2px dashed var(--line)}
-@media (prefers-reduced-motion:reduce){.con-mov{display:none!important}}
 /* Navegadores sin light-dark() (iPhone anterior a iOS 17.5): colores claros fijos. */
 @supports not (color:light-dark(#000,#fff)){
 :root{color-scheme:light;--bg:#20306b;--card:#fff8ef;--ink:#1a1d2e;--soft:#5b5f78;--lnk:#c62828;--line:#e6dccd}
 body{background:var(--bg)}input{background:#fff}
-.opt,.op3,.hist div,.share,.bols li{background:#efe5d6}.bols .nada{background:none}.cli .bocadillo{background:#fff}.y{color:#176b44}
-.op3.con.alto,.opt.si{border-color:#176b44}.opt[aria-pressed=true]{border-color:#1a1d2e;background:var(--gold)}
+.opt,.op3,.hist div,.share{background:#efe5d6}.y{color:#176b44}.op3.con.alto{border-color:#176b44}
 }
 footer{text-align:center;font-size:14px;color:#c9cdea;padding:10px 16px 30px}
 </style>
@@ -223,13 +202,12 @@ function plane(){
 
 function intro(){
  return '<div class="hero"><svg class="cups" viewBox="0 0 520 220" aria-hidden="true"><ellipse cx="260" cy="196" rx="240" ry="20" fill="#0003"/>'+[100,260,420].map((x,j)=>'<g class="cup"><path d="M'+(x-58)+' 190 L'+(x-38)+' 60 Q'+x+' 40 '+(x+38)+' 60 L'+(x+58)+' 190 Z" fill="'+['#ff5d5d','#ffc94a','#ff5d5d'][j]+'"/><path d="M'+(x-58)+' 190 L'+(x+58)+' 190 L'+(x+52)+' 172 L'+(x-52)+' 172 Z" fill="#0002"/><ellipse cx="'+x+'" cy="62" rx="38" ry="9" fill="#fff4"/></g>').join('')+'<circle cx="335" cy="186" r="12" fill="#fff"/></svg>'+
- '<h1>El Trilero</h1><p>Una urraca, tres cubiletes y ocho pruebas rápidas de lógica. Gana puntos, sigue la bola y demuestra que nadie te la cuela.</p><button class="go big" id="start">Empezar a jugar</button><p class="small" style="color:#c9cdea">Unos 5 minutos · sin registro</p><p><button class="ghost" id="rev">Ya he jugado: quiero la revancha</button></p><p><button class="ghost" id="pues">Quiero montar yo los trucos</button></p></div>';
+ '<h1>El Trilero</h1><p>Una urraca, tres cubiletes y ocho pruebas rápidas de lógica. Gana puntos, sigue la bola y demuestra que nadie te la cuela.</p><button class="go big" id="start">Empezar a jugar</button><p class="small" style="color:#c9cdea">Unos 5 minutos · sin registro</p><p><button class="ghost" id="rev">Ya he jugado: quiero la revancha</button></p></div>';
 }
 
 function render(){
  clearInterval(timer);ses++;cerrado=false;pausa=performance.now()+500;
- ptsEl.textContent=P?'Aciertos: '+marca():V?'Bolas: '+V.ok:S.pts+' pts';
- if(P){app.innerHTML=pantPuesto();foc();window.scrollTo(0,0);return}
+ ptsEl.textContent=V?'Bolas: '+V.ok:S.pts+' pts';
  if(V){app.innerHTML=V.j>=V.cola.length?finRevancha():trato();foc();window.scrollTo(0,0);return}
  if(S.i<0){app.innerHTML=intro();return}
  if(S.i>=SEQ.length){app.innerHTML=autopsy();foc();window.scrollTo(0,0);return}
@@ -321,7 +299,7 @@ const vistos=new Set();let ultimo='';
 function revancha(){
  const saca=(l,n)=>{let c=baraja(T.map((_,i)=>i).filter(i=>!!T[i].l===l&&!vistos.has(i)));if(c.length<n){T.forEach((t,i)=>{if(!!t.l===l&&!c.includes(i))vistos.delete(i)});c=c.concat(baraja(T.map((_,i)=>i).filter(i=>!!T[i].l===l&&!c.includes(i))))}c=c.slice(0,n);c.forEach(i=>vistos.add(i));return c};
  const lim=Math.random()<.5?2:3; // así no se puede contar cuántos limpios quedan
- P=null;V={cola:baraja([...saca(false,6-lim),...saca(true,lim)]),j:0,ok:0,res:[]};render();
+ V={cola:baraja([...saca(false,6-lim),...saca(true,lim)]),j:0,ok:0,res:[]};render();
 }
 function trato(){
  const t=T[V.cola[V.j]];V.ops=baraja([[1,t.ok],[0,t.mal[0]],[0,t.mal[1]]]);
@@ -348,180 +326,10 @@ function finRevancha(){
  const l=!n?'Esta vez la urraca te los ha colado todos. Ahora ya sabes cómo eran.':n===tot?'Has distinguido la trampa del juego limpio en todos los tratos.':ac>cu?'Viste trampa en algún trato limpio. Si desconfías de todo, también rechazas cosas ciertas.':cu>ac?'Algún trato sonaba mejor de lo que era. Antes de decir que sí, busca qué falta por contar.':'Se te escapó algún trato. Ayuda preguntarse: ¿qué me falta por saber para creérmelo?';
  ultimo='La revancha de El Trilero · sinefallaciis.com/juegos/el-trilero/\nEncontré '+n+' de '+tot+' bolas\n'+V.res.map(x=>x==='ok'?'🟡':'⚪').join('');
  return '<div class="score"><p>La revancha</p><div class="disp">'+n+'/'+tot+'</div><div class="monedas" aria-hidden="true">'+V.res.map(x=>'<i class="'+(x==='ok'?'on':'')+'"></i>').join('')+'</div><p>'+l+'</p></div>'+
- '<div class="card">'+(rec&&n<=rec?'<p class="small">Tu récord: '+rec+' de '+tot+'.</p>':rec?'<p class="small">¡Récord nuevo! El anterior era '+rec+'.</p>':'')+'<p><b>La diferencia con la primera partida:</b> aquí los aciertos son de verdad. Nadie te ha regalado puntos.</p><p><b>Para seguir jugando:</b> inventa tú un trato, con trampa o limpio, y pónselo a alguien. ¿Sabrá cuál es?</p><div class="share">'+esc(ultimo)+'</div><div class="row"><button class="go" id="rev">Otra revancha</button><button class="ghost" id="copy" style="color:var(--ink)">Copiar resultado</button></div><p style="margin-top:20px"><b>¿Te atreves con lo contrario?</b> La urraca te deja su puesto: ahora los trucos los montas tú.</p><button class="ghost" id="pues" style="color:var(--ink)">Pasar al otro lado de la mesa</button><p class="small" style="margin-top:16px">En la calle, el trile no es un juego, es un timo: el trilero puede esconder la bola sin que lo veas, y quienes ves ganar suelen estar compinchados con él.</p></div>';
+ '<div class="card">'+(rec&&n<=rec?'<p class="small">Tu récord: '+rec+' de '+tot+'.</p>':rec?'<p class="small">¡Récord nuevo! El anterior era '+rec+'.</p>':'')+'<p><b>La diferencia con la primera partida:</b> aquí los aciertos son de verdad. Nadie te ha regalado puntos.</p><p><b>Para seguir jugando:</b> inventa tú un trato, con trampa o limpio, y pónselo a alguien. ¿Sabrá cuál es?</p><div class="share">'+esc(ultimo)+'</div><div class="row"><button class="go" id="rev">Otra revancha</button><button class="ghost" id="copy" style="color:var(--ink)">Copiar resultado</button></div><p class="small" style="margin-top:16px">En la calle, el trile no es un juego, es un timo: el trilero puede esconder la bola sin que lo veas, y quienes ves ganar suelen estar compinchados con él.</p></div>';
 }
 
-/* AL OTRO LADO DE LA MESA (31-12-2026): la urraca te deja el puesto. Con cada cliente se hacen dos cosas: montar el truco de la
-   carta (elegir la frase que lo hace) y dar con la pregunta que lo estropea. Es un ensayo con los primos de la urraca, para que
-   nadie salga engañado; la última clienta es de verdad, y a ella hay que contarle lo que le sirve.
-   n: nombre · f: ficha · como: cómo se monta · quien/ave: el cliente · dice: lo que dice al llegar · ok: frase que hace el truco ·
-   otro: [frase, qué truco es] · limpia: frase sin truco (desde el tercer cliente sale en su lugar `otro2`, otro truco, y es más difícil) · por: por qué funciona · p: pregunta que lo estropea · pr: tu respuesta ·
-   px: por qué · malas: dos preguntas que no, [pregunta, tu respuesta, por qué] · gen: la pregunta, para llevársela puesta. */
-const PT=[
- {n:'Efecto anclaje',f:'/sesgos/efecto-anclaje/',como:'Suelta primero un número muy grande. El que digas después parecerá pequeño.',quien:'la prima paloma',ave:'paloma',otro2:['Doce euros. Y lo compra todo el mundo: por algo será.','apelación a la mayoría'],dice:'¿Cuánto cuesta?',
-  ok:'Un paraguas así vale 40 €. Te lo dejo en 12.',otro:['O te llevas este, o te vas a casa calada.','falso dilema'],limpia:'Cuesta 12 €, igual que en la tienda de enfrente.',
-  por:'El 40 te lo acabas de inventar, pero ya se le ha metido en la cabeza. A su lado, 12 parece un regalo.',
-  p:'¿Cuánto cuesta en la tienda de enfrente?',pr:'Eh… doce.',px:'Busca otro número con el que comparar, uno que no has puesto tú. Adiós al regalo.',
-  malas:[['¿Entonces me ahorro 28 €?','¡Veintiocho, nada menos!','Hace la resta desde tu 40. El truco sigue en pie, y más fuerte que antes.'],['¿Hasta cuándo dura la rebaja?','¡Solo hasta hoy!','Ya se ha creído que hay rebaja. Solo le queda correr.']],gen:'¿Cuánto cuesta en otro sitio?'},
- {n:'Falso dilema',f:'/falacias/falso-dilema/',como:'Enseña solo dos salidas y que una sea malísima. Las demás, ni nombrarlas.',quien:'el primo gorrión',ave:'gorrion',otro2:['Llevas ya un buen rato en el puesto. ¿Y te vas a ir sin nada?','coste hundido'],dice:'Vaya, se ha puesto a llover.',
-  ok:'O me lo compras, o te vas a casa hecho una sopa.',otro:['Este modelo lo lleva todo el mundo. Por algo será.','apelación a la mayoría'],limpia:'Si vas lejos, te vendrá bien. Si no, quizá no te haga falta.',
-  por:'Con solo dos salidas, y una tan mala, parece que no hay nada que pensar.',
-  p:'¿Y si espero bajo un toldo a que pare?',pr:'Hombre, visto así…',px:'Encuentra una tercera salida. Con que aparezca una, el truco se cae.',
-  malas:[['¿Y si llego a casa chorreando?','¡Hasta los calcetines!','Se ha quedado mirando la salida mala, que es justo lo que tú querías.'],['¿Me lo das ya abierto?','¡Marchando!','Ha elegido una de tus dos salidas sin buscar otra.']],gen:'¿No hay más opciones?'},
- {n:'Apelación a la mayoría',f:'/falacias/apelacion-a-la-mayoria/',como:'Di cuánta gente lo compra, como si eso ya fuera una razón.',quien:'la prima gallina',ave:'gallina',otro2:['¿Que si es bueno? Demuéstrame tú que es malo.','carga de la prueba'],dice:'¿Es bueno este paraguas?',
-  ok:'Hoy he vendido treinta. ¡Treinta! Tiene que ser buenísimo.',otro:['Lo lleva una pianista famosísima. No te digo más.','apelación a la autoridad'],limpia:'Ábrelo tú y mira qué te parece.',
-  por:'Treinta personas comprando impresionan. Parece que alguien ya se ha ocupado de comprobarlo.',
-  p:'¿Y a esos treinta les ha ido bien con él?',pr:'Pues… se lo han llevado hace un rato.',px:'Los treinta lo han comprado hoy: ninguno sabe todavía si es bueno. Treinta compras no son treinta pruebas.',
-  malas:[['¿Treinta? ¿No serán veinticinco?','Bueno, veinticinco. ¡Que también son muchos!','Discute la cifra, pero sigue pensando que la cifra es una razón.'],['¿Te queda alguno para mí?','¡El último que tengo a mano!','No quiere quedarse fuera. El truco ha funcionado.']],gen:'¿Y a esa gente le ha ido bien?'},
- {n:'Sesgo del superviviente',f:'/sesgos/sesgo-del-superviviente/',como:'Enseña solo los que salieron bien. De los demás, ni palabra.',quien:'el primo búho',ave:'buho',otro2:['Lo recomienda una campeona de natación. ¡Y esa de agua sabe!','apelación a la autoridad'],dice:'¿Duran mucho?',
-  ok:'Mira estas fotos: tres paraguas que vendí hace diez años, y siguen enteros.',otro:['Duran toda la vida. Y si crees que no, demuéstramelo.','carga de la prueba'],limpia:'De los que he vendido, unos duraron años y otros se rompieron pronto.',
-  por:'Las tres fotos son de verdad. Al verlas, cuesta acordarse de que faltan otras.',
-  p:'¿Cuántos vendiste hace diez años?',pr:'Pues… unos cien.',px:'Pregunta por los que no salen en las fotos. Vendiste unos cien y le enseñas tres: de los demás no habías dicho nada.',
-  malas:[['¿Tienes más fotos como esas?','¡Dos más! Mira qué bien están.','Serán otros dos que salieron bien. Los rotos no los vas a sacar.'],['¿Puedo ver las fotos de cerca?','Toma, toma, con lupa si quieres.','No va a encontrar nada raro: las fotos son auténticas. El truco está en las que faltan.']],gen:'¿Y los que salieron mal?'},
- {n:'Carga de la prueba',f:'/falacias/carga-de-la-prueba/',como:'Asegura algo sin probarlo. Y que sea el otro quien demuestre que es falso.',quien:'el primo loro',ave:'loro',otro2:['Lo lleva media ciudad. ¿Se va a equivocar media ciudad?','apelación a la mayoría'],dice:'¿Aguanta el viento?',
-  ok:'Aguanta hasta un huracán. Y si no, demuéstrame que miento.',otro:['Claro que sí: es el modelo de este año, lo último de lo último.','apelación a la novedad'],limpia:'Si sopla fuerte, se da la vuelta. Con lluvia y sin viento, va bien.',
-  por:'Le has pasado a él tu tarea. Como no puede demostrar que mientes, parece que tienes razón.',
-  p:'Eso lo dices tú. ¿Cómo lo sabes?',pr:'Pues porque… a ver…',px:'Te devuelve la pelota. Quien asegura algo es quien tiene que probarlo.',
-  malas:[['¿Y cómo te lo demuestro?','Ah, eso es cosa tuya.','Se ha puesto a hacer tu trabajo. Tú, tan a gusto.'],['¿Un huracán de los grandes?','¡De los que arrancan árboles!','Pregunta por el tamaño del huracán, pero ya da por hecho que aguanta.']],gen:'¿Y tú cómo lo sabes?'},
- {n:'Apelación a la autoridad',f:'/falacias/apelacion-a-la-autoridad/',como:'Nombra a alguien con fama. Da igual que no sepa del tema.',quien:'el primo flamenco',ave:'flamenco',otro2:['Es de la última colección. ¿Qué más quieres?','apelación a la novedad'],dice:'¿Es de buena calidad?',
-  ok:'Lo recomienda un campeón de ajedrez. ¡Y ese sí que piensa!',otro:['Lo tiene todo tu barrio. Será por algo.','apelación a la mayoría'],limpia:'De materiales no entiendo. Mira tú las varillas y la tela.',
-  por:'El campeón impresiona tanto que nadie se acuerda de preguntar por el paraguas.',
-  p:'¿Y de paraguas sabe algo?',pr:'De paraguas… lo que tú y yo.',px:'Separa ser famoso de saber del tema. El ajedrez no enseña nada sobre paraguas.',
-  malas:[['¿Cuántos campeonatos ha ganado?','¡Siete! Y seguidos.','Eso es más fama, pero de ajedrez. El truco engorda.'],['¿Y él de qué color lo lleva?','Negro. Muy elegante.','Ya lo está imaginando en su mano. Del paraguas sigue sin saber nada.']],gen:'¿Y de esto sabe?'},
- {n:'Coste hundido',f:'/sesgos/coste-hundido/',como:'Recuérdale lo que ya ha gastado: tiempo, dinero o esfuerzo. Que le duela irse.',quien:'la prima cigüeña',ave:'ciguena',otro2:['A todo el mundo le encanta. Algo verán que tú no ves.','apelación a la mayoría'],dice:'No sé, no me acaba de gustar…',
-  ok:'Llevas media hora mirándolo. ¿Te vas a ir ahora con las manos vacías?',otro:['¿Vas a pagar con billete o con monedas?','pregunta compleja'],limpia:'Pues no te lo lleves. Si cambias de idea, aquí estaré.',
-  por:'Irse parece tirar media hora. Pero esa media hora ya se ha ido, compre o no compre.',
-  p:'Si acabara de llegar, ¿lo compraría?',pr:'Hombre, si lo miras así…',px:'Así la media hora deja de contar y solo queda lo que importa: que no le gusta.',
-  malas:[['¿Ya llevo aquí media hora?','¡Media hora larga!','Está mirando lo que ha gastado, justo donde tú querías que mirase.'],['¿Y si me voy y luego me da rabia?','¡Con el rato que llevas aquí!','Piensa en la rabia de irse sin nada, no en si el paraguas le gusta.']],gen:'Si empezara ahora, ¿lo elegiría?'},
- {n:'Pregunta compleja',f:'/falacias/pregunta-compleja/',como:'Haz una pregunta que ya dé por hecho lo que tú quieres.',quien:'el primo pingüino',ave:'pinguino',otro2:['O paraguas, o ducha en plena calle. Tú eliges.','falso dilema'],dice:'Hola, buenas.',
-  ok:'¿Te lo llevas abierto o te lo meto en una bolsa?',otro:['Este vale 50 €. Para ti, 12. ¿Qué me dices?','efecto anclaje'],limpia:'¿Buscas un paraguas o solo estás mirando?',
-  por:'Diga lo que diga, abierto o en bolsa, se lo lleva. Y él todavía no había dicho que lo quisiera.',
-  p:'¿He dicho yo que me lo llevo?',pr:'No… la verdad es que no.',px:'En vez de contestar, mira lo que la pregunta da por hecho.',
-  malas:[['¿La bolsa se paga aparte?','¡Regalo de la casa!','Ya habla de la bolsa como si el paraguas fuera suyo.'],['¿Cómo se lleva mejor?','En la bolsa, dónde va a parar.','Ya está eligiendo entre abierto o en bolsa, como si lo hubiera comprado.']],gen:'¿Qué está dando por hecho?'},
- {n:'Apelación a la novedad',f:'/falacias/apelacion-a-la-novedad/',como:'Di que es lo último y no expliques en qué es mejor.',quien:'la prima golondrina',ave:'golondrina',otro2:['Media calle se ha llevado uno esta mañana. Será por algo.','apelación a la mayoría'],dice:'Yo ya tengo uno, y no cala.',
-  ok:'Pero el tuyo es del año pasado. ¡Este es el modelo nuevo!',otro:['El mío lo usa una actriz de cine. Tú verás.','apelación a la autoridad'],limpia:'Entonces no necesitas otro.',
-  por:'«Nuevo» suena a «mejor», aunque nadie haya dicho qué ha mejorado.',
-  p:'¿Qué hace este que no haga el mío?',pr:'Pues… es nuevo.',px:'Te pide la mejora, y no la hay. «Nuevo» solo dice cuándo se hizo.',
-  malas:[['¿Y es el más nuevo de todos?','¡Recién salido de fábrica!','Da por bueno que lo más nuevo es lo mejor.'],['¿Se nota mucho que el mío es viejo?','Un poquito, sí.','Ya le da vergüenza un paraguas que funciona.']],gen:'¿En qué es mejor?'}
-];
-// La clienta de verdad: las seis frases son ciertas, pero solo tres (1) le sirven para decidir.
-const FIN=[
- [1,'Si sopla fuerte, se da la vuelta.','Es justo lo que necesitaba saber: en el puerto siempre sopla.','viento'],
- [1,'Cuesta 12 €, igual que en la tienda de enfrente.','Así puede comparar sin que nadie le cuele un número.'],
- [1,'Con lluvia normal, no cala.','Le dice cuándo le servirá.'],
- [0,'La semana pasada vendí muchos.','Es verdad, pero no dice si a ella le sirve. Si lo usas como razón, es la apelación a la mayoría.'],
- [0,'Solo me quedan dos.','Es verdad, pero solo le mete prisa.'],
- [0,'Es el modelo de este año.','Es verdad, pero no dice en qué es mejor. Si lo usas como razón, es la apelación a la novedad.']
-];
-// Aves de los clientes: [cuerpo, tripa, ala, pico, adorno]
-const AVE={
- paloma:['#8d97ad','#c3cadb','#66718c','<path d="M28 42L12 46L29 50Z" fill="#e79a8b"/>','<path d="M35 62Q52 74 72 62L74 72Q52 84 34 73Z" fill="#5fa08a"/>'],
- gorrion:['#a9764a','#eadcc8','#7a4f2c','<path d="M29 40L15 45L29 50Z" fill="#4a3a2a"/>','<path d="M31 32Q50 8 74 34Q52 26 31 32Z" fill="#6d3f1f"/>'],
- gallina:['#fff4e2','#fff','#eed3a8','<path d="M28 40L12 46L29 51Z" fill="#f0a020"/><path d="M27 51q-6 9 1 13 6-3 4-12z" fill="#d93a3a"/>','<path d="M36 23q-3-14 7-11 3-10 11-3 9-5 9 7 7 1 3 9-14-8-30-2z" fill="#d93a3a"/>'],
- buho:['#8a6a4d','#e8d6b8','#6a4d34','<path d="M36 45L42 57L48 45Z" fill="#f0a020"/>','<path d="M30 28L24 8L44 19ZM74 28L78 8L60 19Z" fill="#6a4d34"/>'],
- loro:['#2f9e57','#f5d04a','#1f6fb8','<path d="M31 34Q10 34 14 58Q24 50 32 50Z" fill="#3a3f52"/>','<path d="M46 19Q40 2 54 5Q50 10 56 18ZM56 18Q56 2 68 8Q62 12 66 21Z" fill="#f5b83a"/>'],
- flamenco:['#f58fae','#ffc4d4','#e2688d','<path d="M35 18Q14 19 15 41Q25 37 37 31Z" fill="#fff1f4"/><path d="M15.500 32Q14 38 15 41Q23 38 28 35Q20 36 15.500 32Z" fill="#2c2f3f"/>','','largo'],
- ciguena:['#fbfaf5','#fff','#23273a','<path d="M35 20L2 34L36 30Z" fill="#d9442f"/>','','largo'],
- pinguino:['#23273a','#fff','#141828','<path d="M29 41L14 46L29 50Z" fill="#f0a020"/>','<path d="M35 60Q50 72 72 60L70 70Q52 80 37 70Z" fill="#f5c84a"/>'],
- golondrina:['#2b4a8f','#fdf3e6','#1c3266','<path d="M28 41L16 46L29 49Z" fill="#23273a"/>','<path d="M30 50Q34 66 54 64Q48 52 30 50Z" fill="#c8502e"/>'],
- gaviota:['#fbfbfd','#fff','#9aa6bb','<path d="M29 39L8 45Q10 51 16 50L30 50Z" fill="#f5b83a"/><circle cx="16" cy="47.500" r="2" fill="#d9442f"/>','']
-};
-// cara: '' normal, 'duda' o 'feliz'
-function ave(k,cara){
- if(AVE[k][5])return aveLarga(k,cara);
- const [c,t,a,pico,ad]=AVE[k],b=k==='buho',ojo=(x,r)=>cara==='feliz'?'<circle cx="'+x+'" cy="38" r="'+(r+1.5)+'" fill="#fff" stroke="#1a1d2e" stroke-width="1.500"/><path d="M'+(x-4.5)+' 40q4.500-7 9 0" fill="none" stroke="#1a1d2e" stroke-width="3" stroke-linecap="round"/>':cara==='duda'?'<circle cx="'+x+'" cy="38" r="'+(r+1.5)+'" fill="#fff" stroke="#1a1d2e" stroke-width="1.500"/><circle cx="'+(x-2)+'" cy="36" r="2.500" fill="#1a1d2e"/><path d="M'+(x-9)+' 27L'+(x+7)+' 24" stroke="#1a1d2e" stroke-width="3" stroke-linecap="round"/>':'<circle cx="'+x+'" cy="38" r="'+r+'" fill="#fff" stroke="#1a1d2e" stroke-width="1.500"/><circle cx="'+(x-1.5)+'" cy="38" r="3.200" fill="#1a1d2e"/>';
- const cola=k==='golondrina'?'<path d="M80 92L120 116L98 102L116 126L74 106Z" fill="'+a+'"/>':'<path d="M80 88L114 112Q112 120 104 119L72 106Z" fill="'+a+'"/>';
- return '<svg class="urraca" viewBox="0 0 120 128" aria-hidden="true"><g stroke="#1a1d2e" stroke-opacity=".28" stroke-width="1.500" stroke-linejoin="round">'+cola+'<path d="M52 110v13m0 0l-9 3m9-3l5 4M66 110v13m0 0l-9 3m9-3l5 4" stroke="#c77a2e" stroke-opacity="1" stroke-width="3.500" stroke-linecap="round" fill="none"/><path d="M32 46Q18 98 50 113Q80 118 89 92Q92 62 72 42Z" fill="'+c+'"/><path d="M29 74Q28 106 53 112Q70 112 74 100Q50 100 42 74Q34 66 29 74Z" fill="'+t+'"/><circle cx="52" cy="40" r="24" fill="'+c+'"/>'+(b?'<circle cx="41" cy="38" r="12" fill="'+t+'"/><circle cx="64" cy="38" r="12" fill="'+t+'"/>':'')+ad+pico+'<path d="M58 66Q86 60 92 82Q95 96 92 106Q70 104 59 86Q52 74 58 66Z" fill="'+a+'"/></g>'+(b?ojo(41,7)+ojo(64,7):ojo(44,6.5))+'</svg>';
-}
-// Flamenco y cigüeña: cuello y patas largos.
-function aveLarga(k,cara){
- const [c,t,a,pico]=AVE[k],pata=k==='ciguena'?'#d9442f':'#e2688d',d=cara==='duda';
- return '<svg class="urraca" viewBox="0 0 120 128" aria-hidden="true"><path d="M66 90V124m0 0l-10 2m10-2l6 3M80 88V124m0 0l-10 2m10-2l6 3" stroke="'+pata+'" stroke-width="3.500" stroke-linecap="round" fill="none"/><g stroke="#1a1d2e" stroke-opacity=".28" stroke-width="1.500" stroke-linejoin="round"><path d="M96 62L118 74Q116 84 104 82L88 82Z" fill="'+a+'"/><path d="M42 32Q62 46 48 62Q40 88 68 96Q102 98 104 70Q92 50 72 58Q64 60 66 48Q68 34 60 22Z" fill="'+c+'"/><circle cx="48" cy="24" r="15" fill="'+c+'"/>'+pico+'<path d="M66 66Q92 56 104 74Q104 88 90 90Q72 86 66 66Z" fill="'+a+'"/></g><circle cx="45" cy="22" r="'+(cara?6.5:5.5)+'" fill="#fff" stroke="#1a1d2e" stroke-width="1.500"/>'+(cara==='feliz'?'<path d="M41 24q4-6 8 0" fill="none" stroke="#1a1d2e" stroke-width="2.700" stroke-linecap="round"/>':'<circle cx="'+(d?43:44)+'" cy="'+(d?20:22)+'" r="2.700" fill="#1a1d2e"/>')+(d?'<path d="M37 12L51 9" stroke="#1a1d2e" stroke-width="3" stroke-linecap="round"/>':'')+'</svg>';
-}
-// El paraguas del puesto: 'bien' (abierto) o 'mal' (vuelto del revés por el viento)
-const paraguas=k=>'<svg class="para" viewBox="0 0 200 150" aria-hidden="true">'+(k==='mal'
- ?'<path d="M100 84V132q0 12-12 12t-12-11" fill="none" stroke="#5b4636" stroke-width="7" stroke-linecap="round"/><path d="M100 90Q60 82 20 20Q48 34 66 22Q82 40 100 26Q118 40 134 22Q152 34 180 20Q140 82 100 90Z" fill="#c62828"/><path d="M100 88Q78 66 66 22M100 88V26M100 88Q122 66 134 22" fill="none" stroke="#7d1616" stroke-width="3"/>'
- :'<path d="M100 14V124q0 14-13 14t-13-12" fill="none" stroke="#5b4636" stroke-width="7" stroke-linecap="round"/><path d="M12 82Q22 18 100 14Q178 18 188 82Q172 68 156 82Q140 66 122 82Q111 70 100 82Q89 70 78 82Q60 66 44 82Q28 68 12 82Z" fill="#c62828"/><path d="M100 14Q58 34 44 82M100 14Q80 42 78 82M100 14Q120 42 122 82M100 14Q142 34 156 82" fill="none" stroke="#7d1616" stroke-width="2.500"/>')+'</svg>';
-const cli=(k,t,cara='')=>'<div class="cli"><p class="bocadillo">'+t+'</p>'+ave(k,cara)+'</div>';
-const SI=['¡Me lo llevo!','¡Trato hecho!','¡Pues me lo quedo!','¡Me has convencido!'],NO=['Pues me lo voy a pensar.','Entonces, no. Gracias.','Ya decía yo. Otro día.','Casi me la cuelas.'];
-let P=null;
-const CL='trilero-preguntas';
-const guardadas=()=>{try{return (JSON.parse(localStorage.getItem(CL))||[]).filter(n=>PT.some(t=>t.n===n))}catch(e){return []}};
-let mem=[]; // si el navegador no deja guardar, al menos valen las de esta visita
-const tengo=()=>[...new Set([...guardadas(),...mem])];
-function puesto(){
- const ya=tengo(),idx=PT.map((_,i)=>i),nuevos=baraja(idx.filter(i=>!ya.includes(PT[i].n))),viejos=baraja(idx.filter(i=>ya.includes(PT[i].n)));
- V=null;P={cola:baraja([...nuevos,...viejos].slice(0,5)),j:-1,paso:0,mont:0,preg:0,fin:null};render();
-}
-const marca=()=>P.mont+P.preg;
-function pantPuesto(){
- if(P.j<0)return dice('Hoy me duele el ala. ¿Me llevas el puesto? No te preocupes, que es un ensayo: los clientes son mis primos.')+
-  '<div class="card"><p class="k">Al otro lado de la mesa</p><p class="q">¿Sabrías montar un truco? ¿Y estropearlo?</p>'+paraguas('bien')+
-  '<p><b>Lo que vendes:</b> un paraguas de 12 €, igual que en la tienda de enfrente. Con lluvia va bien. Si sopla fuerte, se da la vuelta.</p>'+
-  '<p>Con cada primo harás dos cosas:</p><ol class="pasos"><li><b>Montar el truco</b> de la carta que te dé la urraca.</li><li><b>Encontrar la pregunta</b> que lo estropea. Esa te la quedas tú.</li></ol><button class="go big" id="pseg">Abrir el puesto</button></div>';
- if(P.j>=P.cola.length)return P.fin===null?ultima():finPuesto();
- const t=PT[P.cola[P.j]],cab='<div class="prog">'+Array.from({length:P.cola.length*2+1},(_,i)=>'<i class="'+(i<=P.j*2+P.paso?'on':'')+'"></i>').join('')+'</div>';
- if(!P.paso){
-  P.ops=baraja([[1,t.ok],[0,t.otro[0],t.otro[1]],P.j<2?[0,t.limpia]:[0,...t.otro2]]);
-  return cab+'<div class="card"><p class="k">Cliente '+(P.j+1)+' de '+P.cola.length+' · Monta el truco'+(P.j===2?' (ahora, más difícil)':'')+'</p>'+'<p class="small">Llega '+t.quien+'.</p>'+cli(t.ave,'«'+t.dice+'»')+
-   '<div class="carta"><span>La carta de la urraca</span><b>'+t.n+'</b><p>'+t.como+'</p></div><p class="q">¿Con qué frase haces ese truco?</p>'+opsP()+'</div>';
- }
- P.ops=baraja([[1,t.p],[0,...t.malas[0]],[0,...t.malas[1]]]);
- return cab+'<div class="card"><p class="k">Cliente '+(P.j+1)+' de '+P.cola.length+' · Busca la pregunta</p><p>Le has dicho: <b>«'+t.ok+'»</b></p>'+cli(t.ave,'Mmm… Tengo una pregunta.','duda')+
-  '<p class="q">¿Qué pregunta te estropearía el truco?</p>'+opsP()+'</div>';
-}
-const opsP=()=>'<div class="opts">'+P.ops.map((o,i)=>'<button class="opt" data-p="'+i+'">«'+o[1]+'»</button>').join('')+'</div><div id="tras" aria-live="polite"></div>';
-function eligeP(b){
- if(cerrado)return;cerrado=true;pausa=performance.now()+700; // un doble toque no se salta la explicación
-
- const t=PT[P.cola[P.j]],o=P.ops[+b.dataset.p],ok=!!o[0],bs=[...app.querySelectorAll('.opt')],q=P.paso;
- bs.forEach((x,i)=>{x.disabled=true;if(P.ops[i][0]){x.classList.add('si');x.insertAdjacentHTML('beforeend','<small>'+(q?'Esta lo estropea':'Este es el truco')+'</small>')}else if(x===b){x.classList.add('no');x.insertAdjacentHTML('beforeend','<small>La que has elegido</small>')}else x.classList.add('gris')});
- let h;
- if(!q){
-  if(ok)P.mont++;
-  h=ok?'<p><b>Truco montado.</b> '+t.por+'</p>':o[2]?'<p><b>Eso también es un truco, pero otro:</b> '+o[2]+'.</p><p><b>El de la carta:</b> '+t.por+'</p>':'<p><b>Ahí no hay truco:</b> así puede decidir por su cuenta.</p><p><b>El de la carta:</b> '+t.por+'</p>';
- }else{
-  if(ok)P.preg++;
-  if(!mem.includes(t.n))mem.push(t.n);try{localStorage.setItem(CL,JSON.stringify(tengo()))}catch(e){}
-  h='<p>Contestas: «'+(ok?t.pr:o[2])+'»</p>'+cli(t.ave,'«'+(ok?NO:SI)[P.j%4]+'»',ok?'duda':'feliz')+(ok?'<p><b>Truco estropeado.</b> '+t.px+'</p>':'<p><b>El truco sigue en pie.</b> '+o[3]+'</p><p><b>La pregunta buena:</b> '+t.px+'</p>')+
-   '<p class="bolsillo"><span>Pregunta para el bolsillo</span><b>'+t.gen+'</b></p><p class="small">El truco se llama <a class="enl" href="'+t.f+'" target="_blank" rel="noopener">'+t.n.toLowerCase()+'</a> (la ficha se abre aparte).</p>';
- }
- ok?bien():mal();ptsEl.textContent='Aciertos: '+marca();
- const ult=q&&P.j+1>=P.cola.length;
- document.getElementById('tras').innerHTML='<div class="tras">'+h+'<button class="go" id="pseg">'+(!q?'A ver qué pregunta':ult?'Seguir':'Siguiente cliente')+'</button></div>';
- const s=document.getElementById('pseg');s.focus({preventScroll:true});s.scrollIntoView({block:'nearest'});
-}
-function sigueP(){if(P.j<0){P.j=0}else if(!P.paso)P.paso=1;else{P.paso=0;P.j++}render()}
-function ultima(){
- P.ops=baraja(FIN);P.sel=new Set();
- return '<div class="prog">'+'<i class="on"></i>'.repeat(P.cola.length*2+1)+'</div>'+dice('¡Chist! Esa gaviota no es prima mía. Es una clienta de verdad. ¿Qué truco le hacemos?')+
-  '<div class="card"><p class="k">La última clienta</p>'+cli('gaviota','«Quiero un paraguas para pasear por el puerto. Allí siempre sopla. ¿Me sirve este?»')+
-  '<p>El puesto lo llevas tú, así que decides tú. Estas seis frases son verdad.</p><p class="q">¿Qué tres le dices?</p><div class="opts">'+
-  P.ops.map((o,i)=>'<button class="opt elig" data-s="'+i+'" aria-pressed="false">«'+o[1]+'»</button>').join('')+'</div><p class="aviso" id="cuantas" aria-live="polite">Llevas 0 de 3.</p><button class="go" id="pdec">Decírselo</button></div>';
-}
-function selP(b){
- const i=+b.dataset.s,s=P.sel,c=document.getElementById('cuantas');
- if(s.has(i))s.delete(i);else if(s.size>=3){c.textContent='Ya llevas 3. Quita una para cambiarla.';return}else s.add(i);
- b.setAttribute('aria-pressed',s.has(i));A.suena('toca');c.textContent='Llevas '+s.size+' de 3.';
-}
-function decir(){
- if(P.sel.size<3){const f=3-P.sel.size;document.getElementById('cuantas').textContent=(f===1?'Te falta 1':'Te faltan '+f)+' por elegir.';return}
- P.fin=[...P.sel].map(i=>P.ops[i]);render();
-}
-function finPuesto(){
- const v=P.fin.some(o=>o[3]),b=P.fin.filter(o=>o[0]).length,ya=tengo(),faltan=PT.length-ya.length,m=marca(),tot=P.cola.length*2;
- ultimo='Hoy he llevado el puesto de El Trilero · sinefallaciis.com/juegos/el-trilero/\nPreguntas para que no me la cuelen:\n'+PT.filter(t=>ya.includes(t.n)).map(t=>'· '+t.gen).join('\n');
- return '<div class="score"><p>Al otro lado de la mesa</p><div class="disp">'+m+'/'+tot+'</div><p>'+P.mont+' de '+P.cola.length+' trucos montados y '+P.preg+' de '+P.cola.length+' estropeados.</p></div><div class="aut">'+
- '<div class="card"><h2>'+(v?'La gaviota no compra… de momento':'La gaviota vuelve al rato')+'</h2>'+(v
-  ?cli('gaviota','«Entonces para el puerto no me sirve. Gracias por decírmelo.»')+'<p>Has perdido una venta. Por la tarde vuelve con su hermano, que vive tierra adentro: «Este sí necesita uno para la lluvia. Y de ti me fío».</p>'
-  :'<div class="vuelta">'+paraguas('mal')+cli('gaviota','«En el puerto se me ha dado la vuelta. ¿Tú lo sabías?»','duda')+'</div><p>Lo sabías, y no se lo dijiste. Todo lo que le has contado era verdad, pero faltaba lo que más le importaba. Se puede engañar sin decir ni una mentira.</p>')+
-  '<p><b>Le has dicho</b> ('+b+' de 3 le servían):</p><ul class="dichas">'+P.fin.map(o=>'<li><b>«'+o[1]+'»</b> '+o[2]+'</li>').join('')+'</ul></div>'+
- '<div class="card"><h2>Preguntas para el bolsillo: '+ya.length+' de '+PT.length+'</h2><p>'+(faltan?'La urraca les tiene pánico. Te '+(faltan===1?'falta una: saldrá':'faltan '+faltan+': saldrán')+' si vuelves a abrir el puesto.':'¡Las tienes todas! La urraca está pensando en cambiar de oficio.')+'</p><ul class="bols">'+
-  [...PT].sort((x,y)=>ya.includes(y.n)-ya.includes(x.n)).map(t=>ya.includes(t.n)?'<li><b>'+t.gen+'</b><span>'+t.n+'</span></li>':'<li class="nada"><b>¿…?</b><span>Aún por descubrir</span></li>').join('')+'</ul>'+
-  '<p><b>Para hoy:</b> elige una y hazla la próxima vez que alguien quiera venderte algo o convencerte.</p><div class="row"><button class="go" id="pues">'+(faltan?'Abrir otra vez el puesto':'Volver a jugar')+'</button><button class="ghost" id="copy" style="color:var(--ink)">Copiar mis preguntas</button></div><button class="ghost" id="again" style="color:var(--ink);margin-top:10px;width:100%">Volver a la portada del juego</button></div></div>';
-}
-
-function foc(){const e=(P&&app.querySelector('.dice .bocadillo'))||app.querySelector('.k,.score');if(e){e.setAttribute('tabindex','-1');e.focus({preventScroll:true})}}
+function foc(){const e=app.querySelector('.k,.score');if(e){e.setAttribute('tabindex','-1');e.focus({preventScroll:true})}}
 function spin(){
  const wh=document.getElementById('wh');let n=0;
  timer=setInterval(()=>{tic();wh.textContent=String(Math.floor(Math.random()*99)).padStart(2,'0');if(++n>18){clearInterval(timer);wh.textContent='87';
@@ -555,20 +363,15 @@ function clock(){
 
 app.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-z]');if(!b||performance.now()<pausa)return;
- if(b.id==='pues'){puesto();return}
- if(b.id==='pseg'){sigueP();return}
- if(b.id==='pdec'){decir();return}
- if(b.dataset.p){eligeP(b);return}
- if(b.dataset.s){selP(b);return}
  if(b.id==='start'){V=null;S=nueva(0);render();return}
- if(b.id==='again'){V=null;P=null;S=nueva(-1);render();return}
+ if(b.id==='again'){V=null;S=nueva(-1);render();return}
  if(b.id==='rev'){revancha();return}
  if(b.id==='sigrev'){V.j++;render();return}
  if(b.dataset.o){levanta(b);return}
  if(b.id==='mez'||b.id==='mezl'){mezclar(b.id==='mezl');return}
  if(b.dataset.c){destapa(b);return}
  if(b.id==='sigue'){S.i++;render();return}
- if(b.id==='copy'){navigator.clipboard?.writeText(V||P?ultimo:shareText()).then(()=>b.textContent='¡Copiado!',()=>b.textContent='No se pudo copiar');return}
+ if(b.id==='copy'){navigator.clipboard?.writeText(V?ultimo:shareText()).then(()=>b.textContent='¡Copiado!',()=>b.textContent='No se pudo copiar');return}
  if(b.dataset.mm){S.a.mm=b.dataset.mm;document.getElementById('w3').innerHTML='<p class="q" style="margin-top:16px">¿Y cuántos crees exactamente?</p><div class="row"><input id="est" inputmode="numeric" aria-label="Número de países"><button class="go" id="estok">Responder</button></div>';document.getElementById('est').focus();return}
  if(b.id==='estok'){const v=parseInt(document.getElementById('est').value,10);if(isNaN(v))return;next('af',v);return}
  if(b.dataset.z){next('sv',b.dataset.z);return}
@@ -624,8 +427,7 @@ function autopsy(){
  '<div class="card"><h2>Comparte tu resultado</h2><p>Sin spoilers, para que otros caigan en las mismas trampas:</p><div class="share">'+esc(shareText())+'</div><div class="row"><button class="go" id="copy">Copiar resultado</button><button class="ghost" id="again" style="color:var(--ink)">Jugar otra vez</button></div></div></div>';
 }
 
-// juego.html?ir=puesto abre directamente la tercera parte (para clase y para revisarla).
-if(new URLSearchParams(location.search).get('ir')==='puesto')puesto();else render();
+render();
 }
 </script>
 </body>
