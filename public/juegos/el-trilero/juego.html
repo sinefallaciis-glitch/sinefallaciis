@@ -124,6 +124,14 @@ main{max-width:760px;margin:0 auto;padding:0 16px 96px}
 .monedas{display:flex;justify-content:center;gap:6px;margin:8px 0}
 .monedas i{width:26px;height:26px;border-radius:50%;border:3px solid var(--gold)}.monedas i.on{background:var(--gold)}
 @media (prefers-reduced-motion:reduce){.con-mov{display:none!important}}
+#pts{flex:none}@media (max-width:359px){#pts,#son{padding:6px 9px;font-size:14px}}
+header,.cab{flex-wrap:wrap}
+/* Navegadores sin light-dark() (iPhone anterior a iOS 17.5): colores claros fijos. */
+@supports not (color:light-dark(#000,#fff)){
+:root{color-scheme:light;--bg:#20306b;--card:#fff8ef;--ink:#1a1d2e;--soft:#5b5f78;--lnk:#c62828;--line:#e6dccd}
+body{background:var(--bg)}input{background:#fff}
+.opt,.op3,.hist div,.share{background:#efe5d6}.y{color:#176b44}.op3.con.alto{border-color:#176b44}
+}
 footer{text-align:center;font-size:14px;color:#c9cdea;padding:10px 16px 30px}
 </style>
 
@@ -301,7 +309,7 @@ function trato(){
  V.ops.map((o,i)=>'<button class="op3" data-o="'+i+'"><span class="mini"><i></i>'+vaso(COL[i])+'</span><span>'+o[1]+'</span></button>').join('')+'</div><div id="tras" aria-live="polite"></div></div>';
 }
 async function levanta(b){
- if(cerrado)return;cerrado=true;const mio=ses,t=T[V.cola[V.j]],bs=[...app.querySelectorAll('.op3')],i=+b.dataset.o,ok=!!V.ops[i][0],g=V.ops.findIndex(o=>o[0]);
+ if(cerrado)return;cerrado=true;pausa=performance.now()+700;const mio=ses,t=T[V.cola[V.j]],bs=[...app.querySelectorAll('.op3')],i=+b.dataset.o,ok=!!V.ops[i][0],g=V.ops.findIndex(o=>o[0]);
  bs.forEach(x=>x.disabled=true);
  // tipo: ok · acusa (era limpio) · cuela (dijo «limpio» y había trampa) · otra (vio trampa, pero no cuál)
  const tipo=ok?'ok':t.l?'acusa':V.ops[i][1].startsWith('Juega limpio')?'cuela':'otra';V.res.push(tipo);if(ok)V.ok++;
@@ -315,7 +323,7 @@ async function levanta(b){
 function finRevancha(){
  const c=k=>V.res.filter(x=>x===k).length,n=V.ok,ac=c('acusa'),cu=c('cuela'),tot=V.cola.length;let rec=0;
  try{rec=+localStorage.getItem('trilero-record')||0;if(n>rec)localStorage.setItem('trilero-record',n)}catch(e){}
- const l=n===tot?'Has distinguido la trampa del juego limpio en todos los tratos.':ac>cu?'Viste trampa en algún trato limpio. Si desconfías de todo, también rechazas cosas ciertas.':cu>ac?'Algún trato sonaba mejor de lo que era. Antes de decir que sí, busca qué falta por contar.':'Se te escapó algún trato. Ayuda preguntarse: ¿qué me falta por saber para creérmelo?';
+ const l=!n?'Esta vez la urraca te los ha colado todos. Ahora ya sabes cómo eran.':n===tot?'Has distinguido la trampa del juego limpio en todos los tratos.':ac>cu?'Viste trampa en algún trato limpio. Si desconfías de todo, también rechazas cosas ciertas.':cu>ac?'Algún trato sonaba mejor de lo que era. Antes de decir que sí, busca qué falta por contar.':'Se te escapó algún trato. Ayuda preguntarse: ¿qué me falta por saber para creérmelo?';
  ultimo='La revancha de El Trilero · sinefallaciis.com/juegos/el-trilero/\nEncontré '+n+' de '+tot+' bolas\n'+V.res.map(x=>x==='ok'?'🟡':'⚪').join('');
  return '<div class="score"><p>La revancha</p><div class="disp">'+n+'/'+tot+'</div><div class="monedas" aria-hidden="true">'+V.res.map(x=>'<i class="'+(x==='ok'?'on':'')+'"></i>').join('')+'</div><p>'+l+'</p></div>'+
  '<div class="card">'+(rec&&n<=rec?'<p class="small">Tu récord: '+rec+' de '+tot+'.</p>':rec?'<p class="small">¡Récord nuevo! El anterior era '+rec+'.</p>':'')+'<p><b>La diferencia con la primera partida:</b> aquí los aciertos son de verdad. Nadie te ha regalado puntos.</p><p><b>Para seguir jugando:</b> inventa tú un trato, con trampa o limpio, y pónselo a alguien. ¿Sabrá cuál es?</p><div class="share">'+esc(ultimo)+'</div><div class="row"><button class="go" id="rev">Otra revancha</button><button class="ghost" id="copy" style="color:var(--ink)">Copiar resultado</button></div><p class="small" style="margin-top:16px">En la calle, el trile no es un juego, es un timo: el trilero puede esconder la bola sin que lo veas, y quienes ves ganar suelen estar compinchados con él.</p></div>';
@@ -384,7 +392,7 @@ function verdicts(){
   x:'Se cuenta que en el casino de Montecarlo, en 1913, salió negro 26 veces seguidas en la ruleta, y que muchos jugadores perdieron mucho dinero apostando al rojo porque «ya tocaba».'},
  {n:'Efecto de encuadre',h:1,l:'/sesgos/efecto-de-encuadre/',f:a.fa==='A'&&a.fb==='B',you:'En la prueba 3 elegiste el plan '+(a.fa==='A'?'seguro':'arriesgado')+'; en la 8, el '+(a.fb==='A'?'seguro':'arriesgado')+'.',
   t:'Las pruebas 3 y 8 eran el mismo problema. «Se salvan 200 de 600» es exactamente lo mismo que «mueren 400». Solo cambiaba cómo estaba contado.',
-  r:a.fa==='A'&&a.fb==='B'?'Con vidas salvadas elegiste lo seguro y con muertes, el riesgo: es justo lo que hace la mayoría. Probablemente pesó cómo te lo conté, no lo que estaba en juego.':a.fa!==a.fb?'Cambiaste de opción, pero al revés de lo habitual. Como los dos planes valen lo mismo de media, puede que simplemente te dieran igual.':'Fuiste coherente: elegiste lo mismo aunque cambiara la forma de contarlo.',
+  r:a.fa==='A'&&a.fb==='B'?'Con vidas salvadas elegiste lo seguro y con muertes, el riesgo: es lo que más se eligió en cada versión del experimento original. Probablemente pesó cómo te lo conté, no lo que estaba en juego.':a.fa!==a.fb?'Cambiaste de opción, pero al revés de lo habitual. Como los dos planes valen lo mismo de media, puede que simplemente te dieran igual.':'Fuiste coherente: elegiste lo mismo aunque cambiara la forma de contarlo.',
   x:'El dilema del virus es una versión de un experimento de Tversky y Kahneman (1981). Con la comida pasa algo parecido: en un estudio de 1988, la carne descrita como «75 % magra» gustaba más que la misma carne descrita como «25 % grasa».'},
  {n:'Sesgo de confirmación',l:'/sesgos/sesgo-de-confirmacion/',f:a.ws!=='crec'||div===0,you:(tests.length?'Probaste '+tests.length+' trío'+(tests.length===1?'':'s')+'; '+div+(div===1?' se salía':' se salían')+' del patrón del 2-4-6.':'No probaste ningún trío.')+(a.ws==='crec'?' Acertaste la regla.':' La regla era: cualquier trío en orden creciente.'),
   t:'Mucha gente prueba solo tríos que encajan con su idea (8-10-12, 20-22-24) y ninguno que pudiera desmentirla. Así es difícil descubrir que te equivocas.',

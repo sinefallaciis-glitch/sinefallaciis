@@ -19,6 +19,25 @@
 
 **Siguiente**: jugar entero «El Trilero» y pulirlo, u otro cuento animado; en «Porquesí», la zona de los números.
 
+## 2026-12-31 (jueves) · Arreglos en «El Trilero» y una idea descartada
+
+(La PR #114, el puerto de «Porquesí», sigue pendiente de Miguel. Esta entrada va debajo de las del 30-12 para que las dos PR se puedan aprobar sin chocar.)
+
+**Descartado por Miguel**: «Al otro lado de la mesa», una parte nueva en la que quien jugaba montaba los trucos de la urraca y luego buscaba la pregunta que los desmontaba. No quiere juegos que inciten o enseñen a manipular. Retirada entera; la norma queda en `CLAUDE.md`.
+
+**Hecho** (en «El Trilero», /juegos/el-trilero/, tal como está publicado)
+- En iPhone o iPad con un sistema anterior a iOS 17.5 casi no se leía (letra clara sobre fondo claro). Arreglado.
+- En la revancha, un doble toque ya no se salta la explicación, y quien falla los seis tratos ya no lee «se te escapó algún trato».
+- La explicación del virus decía de más sobre el experimento de 1981 (los grupos eran distintos). Corregida por el revisor de rigor.
+- La cabecera cabe con letra grande y en móviles pequeños.
+- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un iPhone antiguo de verdad (se ha simulado).
+
+**KPIs antes → después**: sin cambios (fichas 79, páginas 145, enlaces rotos 0, demasiado largas 0 ✅, Lighthouse 96-100). Audiencia: 3 cargas reales en 30 días. La línea de hoy no se guarda en `data/`: chocaría con la PR #114.
+
+**Siguiente**: otro cuento animado (quedan 9 que solo se leen) o, si Miguel aprueba el puerto, seguir con «Porquesí».
+
 ## 2026-12-30 (miércoles) · «El koala Nico y los rotuladores», ahora para tocar
 
 **Hecho** (nada nuevo que leer: otro cuento que solo era texto pasa a ser un juego, y es el que lleva un experimento dentro)

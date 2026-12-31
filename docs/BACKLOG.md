@@ -47,6 +47,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
     sesgo del superviviente), mejor con un acusado distinto, y casos cortos de un solo testigo para clase.
   - **Juegos nuevos: el razonamiento es la forma de jugar** (Miguel, 27-12). Ni reflejos ni botones por pulsar. «A la caza del bulo» (persecución en 3D): **descartado por Miguel el 27-12** (PR #98). No volver a proponerlo.
   - Clase preparada «Puntería a ciegas» y página de docentes rehecha: **descartadas por Miguel el 27-12** (PR #97). No volver a proponerlas.
+  - «Al otro lado de la mesa» (en El Trilero, montar tú los trucos para vender paraguas): **descartado por Miguel el 31-12** (PR #115): no quiere juegos que inciten o enseñen a manipular. No volver a proponerlo, tampoco en papel.
   - «El último trozo de tarta» (juegos de sobremesa): **descartado por Miguel el 23-12**. No volver a proponerlo.
   - **Bloque «Para jugar» en la portada** (23-12, con dibujos desde el 24-12; portada en 8,7 de 10 pantallas; /juegos/ en 8,9 desde el 29-12: caben ~2 más): cambiar sus seis enlaces de vez en cuando
     (constante `paraJugar` en `src/pages/index.astro`) y, cuando haya visitas, ver cuáles se abren.
