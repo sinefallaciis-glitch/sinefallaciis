@@ -15,7 +15,9 @@
 
 **KPIs**: páginas 147 → 148 · cosas de otras empresas que se cargan solas 0 · cookies nuestras 0 · páginas sin enlace a Privacidad 0 · enlaces rotos 0 ✅ · Lighthouse 99-100 en todo (antes, 96 en buenas prácticas por el filtro antirrobots)
 
-**Siguiente**: el nombre y los apellidos del responsable (los tiene que decir Miguel); después, seguir con «Porquesí».
+**El responsable** figura como «Miguel, su creador» y un correo. La revisión legal recomienda nombre y apellidos: puede considerarse incompleto. Miguel lo sabe, no quiere mostrarlos por ahora y lo ha dejado a nuestro criterio; se propone así, y consultarlo con un profesional.
+
+**Siguiente**: seguir con «Porquesí».
 
 ## 2026-12-30 (miércoles, 3.ª revisión) · «Porquesí» tiene puerto: discutir con números y gráficas
 

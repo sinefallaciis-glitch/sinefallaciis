@@ -8,6 +8,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 
 ## P1
 - **Legalidad** (31-12; ver `CLAUDE.md`): primera revisión mensual, domingo 3 de enero de 2027. Comprobar en la web publicada, con un navegador, qué cookies hay. Tras publicar, Miguel puede borrar en GitHub la clave `comentarios-sinefallaciis` y en Cloudflare el filtro Turnstile: ya no se usan.
+- **Nombre del responsable** en /privacidad/ (`src/data/contacto.ts`): preguntar a un profesional si basta el nombre de pila con un correo. Nunca poner los apellidos sin que Miguel lo diga.
 - **Volver a un formulario anónimo** solo si faltan comentarios, y con los mensajes en privado (nunca en GitHub público).
 - **Formatos que enganchen (O1, 13-12; uno al mes como mínimo, elegir por impacto):**
   - **«¿Te la cuelan?»** hecho el 20-12 (tanda 1, 9 publicaciones), **tanda 2 y tanda 3 el 22-12** (/practica/te-la-cuelan/tanda-3/,
