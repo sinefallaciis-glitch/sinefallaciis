@@ -92,7 +92,7 @@ reconocer.
 
 **La idea, para el docente:** a principios del siglo XX, un caballo de Berlín parecía resolver operaciones
 dando golpes con el casco. Nadie hacía trampa a propósito: su dueño se lo creía de verdad, y una comisión de
-expertos no encontró truco alguno. Un psicólogo, Oskar Pfungst, descubrió que Hans leía gestos diminutos de
+expertos no encontró truco alguno. El investigador Oskar Pfungst descubrió que Hans leía gestos diminutos de
 quien preguntaba. La clave no fue repetir la prueba, sino cambiar sus condiciones.
 
 **Antes de leer:** «Si un animal acertara siempre las operaciones, ¿qué pensaríais? ¿Cómo lo
@@ -103,7 +103,7 @@ Pfungst y, al final del trimestre, con lo que respondan entonces.
 - Cuando la comisión de expertos no encuentra ningún truco: «¿Eso demuestra que Hans sabe contar? ¿Qué más se
   podría probar?».
 - Antes de leer las dos pruebas de Pfungst: «Si fuerais él, ¿qué cambiaríais?». Que voten una idea antes de
-  seguir.
+  seguir. Con pantalla, pueden montar las pruebas en [El caballo que sumaba](/juegos/experimentos/el-caballo-que-sumaba/).
 
 **Después:**
 1. Hans acertaba de verdad. Entonces, ¿en qué se equivocaba la gente?

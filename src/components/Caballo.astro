@@ -1,0 +1,361 @@
+---
+// Experimento de la historia «Hans, el caballo que sabía contar» (31-12-2026). Da vida al <div data-caballo>.
+// 1) Hans acierta una suma. 2) Quien juega monta pruebas (quién pregunta, si sabe la respuesta, si Hans le ve), apuesta y las apunta en el cuaderno.
+//    Elegir la explicación buena no basta: hay que tener las pruebas que descartan las otras, cambiando una sola cosa cada vez (`concluir`).
+// 3) Quien juega es Hans: no entiende la pregunta y tiene que parar mirando a quien pregunta. La señal es cada vez más pequeña (`RONDAS`) y al final no hay.
+// Sin prisa: nada depende del tiempo. Con lector de pantalla, cada golpe dice cómo está la cabeza de quien pregunta (`data-oido`).
+// Aciertos del juego (9 de 10, 1 de 10…): redondeo de las series de Pfungst (1907). La prueba con dos cambios a la vez (nadie lo sabe y Hans no ve) no consta en el libro: es deducida.
+---
+<style is:global>
+  .caballo:empty { display: none; }
+  .caballo { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; box-sizing: border-box; overflow-wrap: break-word; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
+  @media (max-width: 379px) { .caballo { padding: 0.7rem; } }
+  .caballo p { margin: 0.6rem 0; }
+  @media (scripting: enabled) { .caballo:empty { display: block; min-height: min(calc(60vw + 9rem), 27rem); } }
+  @media (scripting: enabled) and (max-width: 379px) { .caballo:empty { min-height: calc(60vw + 10.25rem); } }
+  @media (scripting: enabled) and (max-height: 450px) { .caballo:empty { min-height: 18rem; } }
+  .caballo [data-mensaje] { outline: none; }
+  .caballo .oido { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .caballo svg.escena { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 auto; border-radius: 8px; }
+  .caballo .opciones { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin: 0.6rem 0 0; }
+  .caballo .opciones.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 21.2em) { .caballo .opciones.dos { grid-template-columns: minmax(0, 1fr); } }
+  .caballo button { font: inherit; font-weight: 600; min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid #857b6c; border-radius: 8px; background: #fffdf9; color: #1f1b16; cursor: pointer; text-align: left; touch-action: manipulation; }
+  .caballo .dos button { text-align: center; }
+  .caballo button.clave { background: #1f1b16; color: #fffdf9; }
+  .caballo button.ancho { grid-column: 1 / -1; }
+  .caballo button:focus-visible, .caballo input:focus-visible + span { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .caballo button[aria-disabled='true'] { opacity: 0.55; cursor: default; }
+  .caballo fieldset { border: 0; padding: 0; margin: 0.7rem 0 0; min-width: 0; }
+  .caballo legend { font-weight: 700; padding: 0; margin-bottom: 0.25rem; }
+  .caballo .par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+  .caballo .par label { position: relative; display: block; cursor: pointer; margin: 0; }
+  .caballo .par input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .caballo .par span { display: flex; align-items: center; height: 100%; min-height: 44px; box-sizing: border-box; padding: 0.35rem 0.7rem; border: 1px solid #857b6c; border-radius: 8px; background: #fffdf9; color: #1f1b16; line-height: 1.25; }
+  .caballo .par input:checked + span { background: #dcebdf; border-color: #2f5d50; box-shadow: inset 0 0 0 2px #2f5d50; font-weight: 700; }
+  .caballo .cuaderno { margin: 0.9rem 0 0; padding: 0.6rem 0.8rem; background: #fffdf9; color: #1f1b16; border: 1px dashed #8f8576; border-radius: 4px; }
+  .caballo .cuaderno p { margin: 0 0 0.3rem; font-weight: 700; }
+  .caballo .cuaderno ul { list-style: none; margin: 0; padding: 0; }
+  .caballo .cuaderno li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; margin: 0; padding: 0.3rem 0; border-top: 1px solid #e4dccd; font-size: 0.93rem; line-height: 1.3; }
+  .caballo .cuaderno b { white-space: nowrap; }
+  @media (max-width: 17em) { .caballo .par, .caballo .cuaderno li { grid-template-columns: minmax(0, 1fr); } }
+  @media (forced-colors: active) { .caballo .par input:checked + span { outline: 3px solid Highlight; outline-offset: -3px; } }
+  .caballo .bien { color: #22613a; }
+  .caballo .mal { color: #a02c1c; }
+  .caballo .pata, .caballo .persona { transform-box: view-box; }
+  @media (prefers-reduced-motion: no-preference) {
+    .caballo .pata { transition: transform 0.13s; }
+    .caballo .persona { transition: transform 0.3s; }
+  }
+  @media (max-height: 450px) { .caballo svg.escena { max-width: 15rem; } }
+  @media print { .caballo { display: none; } }
+</style>
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-caballo]');
+  if (caja) {
+    caja.innerHTML = `
+      <svg class="escena" viewBox="0 0 320 190" role="img"></svg>
+      <div data-mensaje tabindex="-1"></div>
+      <span class="oido" role="status" data-oido></span>
+      <div class="opciones" data-botones role="group" aria-label="Qué hacer ahora"></div>
+      <div data-cuaderno></div>`;
+    const svg = caja.querySelector<SVGSVGElement>('svg.escena')!;
+    const mensaje = caja.querySelector<HTMLElement>('[data-mensaje]')!;
+    const oido = caja.querySelector<HTMLElement>('[data-oido]')!;
+    const opciones = caja.querySelector<HTMLElement>('[data-botones]')!;
+    const cuadernoDiv = caja.querySelector<HTMLElement>('[data-cuaderno]')!;
+
+    // ---------- Dibujos ----------
+    type Quien = 'osten' | 'tu';
+    type Prueba = { quien: Quien; sabe: boolean; ve: boolean };
+    const PELO = '#1f1512', CAPA = '#5a3524', LUZ = '#744732';
+    const pierna = (x: number, atras = false) => `<path d="M${x - 8} 108Q${x - 7} 132 ${x - 4} 142L${x - 4} 164H${x + 4}L${x + 4} 142Q${x + 8} 128 ${x + 9} 108Z" fill="${atras ? '#472819' : CAPA}"/><path d="M${x - 5} 162H${x + 5}L${x + 7} 173H${x - 6}Z" fill="${PELO}"/>`;
+    const caballo = (ve: boolean) => `
+      <path d="M36 86Q12 88 14 122Q14 140 6 150Q26 150 28 124Q30 104 42 98Z" fill="${PELO}"/>
+      ${pierna(60, true)}${pierna(116, true)}
+      <path d="M32 96Q32 76 56 76Q84 82 104 74Q118 62 126 42Q130 26 142 24Q156 26 164 40L182 60Q188 70 181 76Q172 80 163 71Q152 66 147 62Q146 84 137 100Q132 120 114 122Q82 130 58 121Q34 118 32 96Z" fill="${CAPA}"/>
+      <path d="M50 82Q82 90 106 81" fill="none" stroke="${LUZ}" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+      <path d="M137 27L138 10L149 26Z" fill="${CAPA}"/><path d="M146 27L151 14L156 30Z" fill="#472819"/>
+      <path d="M140 18Q122 22 114 48Q108 66 96 76Q112 78 120 64Q130 44 142 30Z" fill="${PELO}"/><path d="M142 20Q152 24 155 36Q146 34 141 28Z" fill="${PELO}"/>
+      ${pierna(44)}
+      <g class="pata" style="transform-origin:128px 108px">${pierna(128)}</g>
+      <path d="M147 62Q158 52 157 34M167 44L160 66" fill="none" stroke="#c9882f" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="154" cy="42" r="3.600" fill="#120c0a"/><circle cx="155.200" cy="40.800" r="1.200" fill="#fff"/>
+      <ellipse cx="180" cy="66" rx="1.800" ry="2.600" fill="${PELO}"/><path d="M181 74Q174 74 170 70" fill="none" stroke="${PELO}" stroke-width="1.600" stroke-linecap="round"/>
+      ${ve ? '' : '<path d="M143 28L166 33L167 53L149 56Z" fill="#111" stroke="#c9882f" stroke-width="1.600" stroke-linejoin="round"/>'}`;
+    // De pie, mirando a Hans (hacia la izquierda). `inclina` son grados.
+    const dePie = (quien: Quien) => {
+      const osten = quien === 'osten';
+      const abrigo = osten ? '#2d3142' : '#2f7d6b';
+      return `<path d="M246 128L243 172H254L258 134L262 172H273L270 126Z" fill="${osten ? '#1d2030' : '#33415c'}"/><path d="M238 170H255V175H236ZM258 170H275V175H257Z" fill="#1f1b16"/>
+        <g class="persona" style="transform-origin:258px 128px"><path d="M243 ${osten ? 148 : 132}Q240 96 250 88Q262 84 272 92Q278 112 276 ${osten ? 148 : 132}Z" fill="${abrigo}"/>
+        <path d="M264 96Q258 112 246 118" fill="none" stroke="${osten ? '#23273a' : '#256555'}" stroke-width="9" stroke-linecap="round"/><circle cx="244" cy="118" r="4.500" fill="#f0c9a4"/>
+        ${osten ? '' : '<path d="M233 106L246 104L248 122L235 124Z" fill="#fffdf9" stroke="#8f8576"/><path d="M237 111L244 110M238 116L245 115" stroke="#8f8576" stroke-width="1.500"/>'}
+        <circle cx="257" cy="71" r="14" fill="#f0c9a4"/><path d="M244 70L239 76L245 78Z" fill="#f0c9a4"/><circle cx="250" cy="69" r="1.800" fill="#1f1b16"/>
+        ${osten
+          ? '<path d="M244 78Q243 102 256 104Q270 98 270 72L264 70Q262 80 252 78Z" fill="#f4f1ea"/><path d="M236 63Q256 54 280 62L278 67Q256 60 238 68Z" fill="#23202a"/><path d="M245 62Q244 44 258 45Q272 45 272 61Q258 57 245 62Z" fill="#23202a"/>'
+          : '<path d="M250 81Q246 82 244 80" stroke="#1f1b16" stroke-width="1.600" fill="none" stroke-linecap="round"/><path d="M247 60Q258 50 270 62Q276 72 270 84Q264 78 264 68Q256 68 247 60Z" fill="#7a3f1d"/><path d="M243 62Q246 48 259 48Q273 50 272 64Q258 57 243 62Z" fill="#c62f24"/><path d="M247 61Q238 60 233 65Q240 66 249 63Z" fill="#8f1d15"/>'}
+        </g>`;
+    };
+    const suelo = `<rect width="320" height="190" fill="#e9d8b8"/><g fill="none" stroke="#d3bd94" stroke-width="2"><path d="M0 24H320M0 50H320M0 76H320M0 102H320M0 128H320M0 154H320"/><path d="M40 0V24M120 0V24M200 0V24M280 0V24M0 24V50M80 24V50M160 24V50M240 24V50M40 50V76M200 50V76M300 50V76M80 76V102M210 76V102M300 102V128M20 102V128M200 102V128M160 128V154M300 76V102"/></g><rect y="154" width="320" height="36" fill="#a89a86"/><g fill="#968873"><ellipse cx="40" cy="182" rx="14" ry="4"/><ellipse cx="96" cy="180" rx="16" ry="4"/><ellipse cx="160" cy="183" rx="14" ry="4"/><ellipse cx="222" cy="181" rx="16" ry="4"/><ellipse cx="288" cy="183" rx="15" ry="4"/></g>`;
+    const patio = (p: Prueba, pizarra: string) => {
+      svg.innerHTML = `${suelo}<rect x="188" y="8" width="${pizarra.length > 5 ? 88 : 76}" height="32" rx="3" fill="#2f5d50" stroke="#7a4a2a" stroke-width="4"/><text x="${pizarra.length > 5 ? 232 : 226}" y="31" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" font-weight="700" fill="#fff">${pizarra}</text>${caballo(p.ve)}${dePie(p.quien)}<g data-golpes></g>`;
+      svg.setAttribute('aria-label', `Un patio. Hans, un caballo oscuro${p.ve ? '' : ' con unas anteojeras grandes'}, frente a ${p.quien === 'osten' ? 'Von Osten, un señor de barba blanca y sombrero negro' : 'ti, que llevas una gorra roja y un cuaderno'}.`);
+    };
+    const globo = (n: number, final = false) => { const g = svg.querySelector('[data-golpes]'); if (g) g.innerHTML = `<circle cx="104" cy="28" r="19" fill="${final ? '#1f1b16' : '#fffdf9'}" stroke="#1f1b16" stroke-width="2.500"/><text x="104" y="35.500" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="800" fill="${final ? '#fffdf9' : '#1f1b16'}">${n}</text>`; };
+    const inclina = (grados: number) => { const p = svg.querySelector<SVGGElement>('.persona'); if (p) p.style.transform = `rotate(${-grados}deg)`; };
+    const pata = (arriba: boolean) => { const p = svg.querySelector<SVGGElement>('.pata'); if (p) p.style.transform = arriba ? 'rotate(-24deg)' : ''; };
+
+    // De cerca, como lo ve Hans. Las piedras rectas del muro ayudan a notar el movimiento.
+    type Cara = 'florista' | 'cartero' | 'osten' | 'panadera';
+    const deCerca = (c: Cara) => {
+      const [piel, ropa] = { florista: ['#f0c9a4', '#8a3f6b'], cartero: ['#e2ae83', '#2f4f7d'], osten: ['#f0c9a4', '#2d3142'], panadera: ['#c98d5f', '#f4f1ea'] }[c];
+      const tocado = {
+        florista: `<path d="M150 58Q182 24 214 58Q226 92 208 112Q194 98 194 78Q170 78 150 58Z" fill="#8a4a1f"/><path d="M112 58Q176 34 238 54L236 64Q176 46 114 67Z" fill="#c99a2e"/><path d="M146 52Q148 22 180 21Q210 22 212 48Q178 42 146 52Z" fill="#dcb04a"/><g fill="#c62f24"><circle cx="160" cy="42" r="8"/><circle cx="176" cy="37" r="8"/></g><g fill="#ffd9d2"><circle cx="160" cy="42" r="3"/><circle cx="176" cy="37" r="3"/></g>`,
+        cartero: `<path d="M192 62Q214 66 206 100L196 98Q196 82 188 70Z" fill="#2b1c14"/><path d="M144 104Q134 104 126 112Q142 118 158 108Q152 102 144 104Z" fill="#2b1c14"/><path d="M144 58Q140 26 178 24Q216 26 212 64Q178 48 144 58Z" fill="#2f4f7d"/><path d="M144 58Q178 48 212 64L211 72Q178 57 146 66Z" fill="#c9882f"/><path d="M148 62Q126 60 114 72Q132 74 150 68Z" fill="#1b2f4d"/>`,
+        osten: `<path d="M140 104Q134 172 172 176Q212 160 208 84L196 80Q192 108 158 104Q148 100 140 104Z" fill="#f4f1ea"/><path d="M144 118Q152 150 172 160M160 116Q166 140 184 150" fill="none" stroke="#d5cfc2" stroke-width="3" stroke-linecap="round"/><path d="M110 60Q176 36 242 58L238 70Q176 50 114 72Z" fill="#23202a"/><path d="M146 54Q144 16 180 18Q216 18 214 52Q178 42 146 54Z" fill="#23202a"/>`,
+        panadera: `<path d="M196 66Q216 74 208 108Q194 104 192 84Z" fill="#2b1c14"/><path d="M144 66Q178 46 212 68L210 54Q226 36 206 24Q194 6 174 16Q148 10 144 32Q134 46 146 54Z" fill="#fffdf9" stroke="#c9c0b0" stroke-width="2.500"/>`,
+      }[c];
+      return `<g class="persona" style="transform-origin:196px 186px"><path d="M118 200Q124 148 164 138H200Q250 146 256 200Z" fill="${ropa}"/>${c === 'panadera' ? '<path d="M118 200Q124 148 164 138H200Q250 146 256 200" fill="none" stroke="#c9c0b0" stroke-width="2.500"/>' : ''}
+        <path d="M160 116H198V146Q180 156 162 146Z" fill="${piel}"/><path d="M146 58Q178 40 206 60Q216 92 198 116Q178 132 156 124Q146 116 146 104L134 94Q134 90 144 84Z" fill="${piel}"/>
+        <circle cx="156" cy="82" r="3.600" fill="#1f1b16"/><path d="M148 72Q156 68 164 72" fill="none" stroke="${c === 'osten' ? '#d5cfc2' : '#2b1c14'}" stroke-width="3" stroke-linecap="round"/><path d="M200 86Q208 84 206 94Q204 100 198 98" fill="${piel}" stroke="#9a6a45" stroke-width="1.500"/>${c === 'cartero' || c === 'osten' ? '' : '<path d="M146 108Q152 111 158 108" fill="none" stroke="#8f3b2c" stroke-width="2.600" stroke-linecap="round"/>'}${tocado}</g>`;
+    };
+    const garabatos = '<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M16 26Q22 12 28 26T38 20"/><path d="M48 16V30M42 20L54 26M42 27L54 19"/><path d="M64 28Q60 12 72 14Q82 18 72 24L78 30"/></g>';
+    const vista = (c: Cara) => {
+      svg.innerHTML = `<rect width="320" height="190" fill="#e9d8b8"/><g fill="none" stroke="#d3bd94" stroke-width="2"><path d="M0 24H320M0 50H320M0 76H320M0 102H320M0 128H320M0 154H320"/><path d="M60 24V50M120 0V24M240 0V24M280 24V50M100 50V76M290 76V102M60 76V102M110 102V128M264 50V76M64 128V154M300 128V154"/></g><rect x="6" y="6" width="84" height="32" rx="3" fill="#2f5d50" stroke="#7a4a2a" stroke-width="4"/>${garabatos}${deCerca(c)}
+        <g class="pata" style="transform-origin:30px 200px"><path d="M22 200L30 156H50L54 200Z" fill="${CAPA}"/><path d="M28 158L22 180Q40 187 62 180L52 158Z" fill="${PELO}"/></g><g data-herraduras></g>`;
+      svg.setAttribute('aria-label', `Lo que ve Hans: ${NOMBRE[c]}, de cerca y de lado, y una pizarra con garabatos que no se entienden.`);
+    };
+    const herraduras = (n: number) => { svg.querySelector('[data-herraduras]')!.innerHTML = [...Array(n)].map((_, i) => `<path transform="translate(${276 + (i % 3) * 15} ${14 + Math.floor(i / 3) * 17})" d="M-4 5Q-7-6 0-6T4 5" fill="none" stroke="#5b4a35" stroke-width="3.200" stroke-linecap="round"/>`).join(''); };
+    const NOMBRE: Record<Cara, string> = { florista: 'la florista', cartero: 'el cartero', osten: 'Von Osten', panadera: 'la panadera' };
+
+    // ---------- Motor ----------
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let desde = 0, turno = 0; // un toque doble no contesta la pantalla siguiente; `turno` corta una animación vieja
+    // La caja no encoge de golpe: si no, el segundo toque de un toque doble caería en un enlace de debajo.
+    let suelta = 0;
+    const sujeta = () => { clearTimeout(suelta); caja.style.minHeight = `${caja.offsetHeight}px`; suelta = window.setTimeout(() => { caja.style.minHeight = ''; }, 500); };
+    const pantalla = (clase = '') => { sujeta(); turno++; desde = performance.now(); oido.textContent = ''; opciones.className = `opciones ${clase}`; opciones.replaceChildren(); cuadernoDiv.replaceChildren(); };
+    const boton = (t: string, f: () => void, clase = '', espera = 400) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = t; if (clase) b.className = clase;
+      b.addEventListener('click', () => { if (performance.now() - desde > espera && b.getAttribute('aria-disabled') !== 'true') f(); });
+      opciones.append(b);
+      return b;
+    };
+    const alMensaje = () => {
+      mensaje.focus({ preventScroll: true });
+      const arriba = svg.getBoundingClientRect().top;
+      if (arriba < 0 || mensaje.getBoundingClientRect().bottom > innerHeight) svg.scrollIntoView({ block: 'start' });
+    };
+    const di = (html: string) => { sujeta(); mensaje.innerHTML = html; };
+    const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    // Hans golpea `n` veces. Si le ven y saben la respuesta, quien pregunta se inclina y, al llegar al número, levanta un poco la cabeza.
+    const golpear = async (n: number, p: Prueba) => {
+      const mio = turno;
+      clearTimeout(suelta); // mientras golpea, la caja conserva su alto
+      inclina(5); await pausa(500);
+      for (let i = 1; i <= n; i++) {
+        if (mio !== turno) return false;
+        pata(true); await pausa(quieto ? 60 : 150);
+        if (mio !== turno) return false;
+        pata(false); globo(i);
+        if (i === n && p.sabe) inclina(1);
+        await pausa(n > 9 ? 210 : 270);
+      }
+      if (mio !== turno) return false;
+      globo(n, true);
+      if (!p.sabe) inclina(0);
+      await pausa(350);
+      return mio === turno;
+    };
+
+    // ---------- 2) Las pruebas ----------
+    // De cada prueba: aciertos de 10 (dos de las tres cosas no cambian el resultado por separado: hace falta que quien pregunta lo sepa Y que Hans le vea).
+    const aciertos = (p: Prueba) => p.sabe && p.ve ? (p.quien === 'osten' ? 10 : 9) : { osten: [1, 0], tu: [0, 1] }[p.quien][p.sabe ? 0 : 1];
+    const clave = (p: Prueba) => `${p.quien}${+p.sabe}${+p.ve}`;
+    const SUMAS: [string, number, number][] = [['5 + 4', 9, 12], ['2 + 6', 8, 5], ['3 + 3', 6, 11], ['4 + 1', 5, 9], ['8 − 2', 6, 10], ['6 + 1', 7, 3], ['9 − 5', 4, 8]]; // cuenta, resultado, lo que da Hans cuando falla
+    let hechas: Prueba[] = [], actual: Prueba = { quien: 'osten', sabe: true, ve: true }, avisos: Record<string, number> = {};
+    const hecha = (f: (p: Prueba) => boolean) => hechas.some(f);
+    const cuaderno = () => {
+      cuadernoDiv.innerHTML = `<div class="cuaderno"><p>Tu cuaderno</p><ul>${hechas.map((p) => {
+        const n = aciertos(p);
+        return `<li><span>${p.quien === 'osten' ? 'Pregunta Von Osten' : 'Preguntas tú'}. ${p.sabe ? 'Sabe la respuesta' : 'Nadie sabe la respuesta'}. Hans ${p.ve ? 've' : '<strong>no</strong> ve'} a quien pregunta.</span><b class="${n > 5 ? 'bien' : 'mal'}">${n} de 10</b></li>`.replace('Preguntas tú. Sabe', 'Preguntas tú. Sabes');
+      }).join('')}</ul></div>`;
+    };
+
+    const inicio = (foco = true) => {
+      hechas = []; avisos = {}; actual = { quien: 'osten', sabe: true, ve: true };
+      patio(actual, '3 + 4');
+      di('<p>Berlín, 1904. Un maestro jubilado, el señor Von Osten, dice que ha enseñado a su caballo a hacer cuentas. Hans contesta dando golpes con la pata.</p>');
+      pantalla();
+      boton('«Hans, ¿cuánto son 3 + 4?»', async () => {
+        pantalla();
+        di('<p>Hans empieza a golpear…</p>'); alMensaje();
+        if (!await golpear(7, actual)) return;
+        hechas = [{ ...actual }];
+        di('<p><strong>¡Siete!</strong> El público aplaude. Le hacen otras nueve preguntas y las acierta todas. No ha sido suerte.</p><p>Tú has venido a averiguar <strong>cómo lo hace</strong>. Puedes preparar las pruebas que quieras.</p>');
+        pantalla();
+        boton('Preparar una prueba', () => preparar(), 'clave');
+        cuaderno(); alMensaje();
+      }, 'clave');
+      if (foco) alMensaje();
+    };
+
+    const preparar = (aviso = '') => {
+      patio(actual, actual.sabe ? '? + ?' : '¿?');
+      di(`${aviso}<p><strong>Prepara la prueba.</strong> ¿Qué quieres cambiar?</p>
+        <fieldset><legend>¿Quién pregunta?</legend><div class="par"><label><input type="radio" name="cab-quien" value="osten"><span>Von Osten</span></label><label><input type="radio" name="cab-quien" value="tu"><span>Tú, y Von Osten se va a casa</span></label></div></fieldset>
+        <fieldset><legend>¿Quién sabe la respuesta?</legend><div class="par"><label><input type="radio" name="cab-sabe" value="1"><span>Quien pregunta</span></label><label><input type="radio" name="cab-sabe" value="0"><span>Nadie</span></label></div></fieldset>
+        <fieldset><legend>¿Hans ve a quien pregunta?</legend><div class="par"><label><input type="radio" name="cab-ve" value="1"><span>Sí</span></label><label><input type="radio" name="cab-ve" value="0"><span>No: anteojeras grandes</span></label></div></fieldset>
+        <p data-como id="cab-como" aria-live="polite"></p>`);
+      const como = mensaje.querySelector<HTMLElement>('[data-como]')!;
+      pantalla('dos');
+      const si = boton('Creo que acertará', () => probar(true), 'clave'), no = boton('Creo que fallará', () => probar(false), 'clave');
+      [si, no].forEach((b) => b.setAttribute('aria-describedby', 'cab-como'));
+      const mirar = () => {
+        const ya = hecha((p) => clave(p) === clave(actual));
+        como.innerHTML = ya ? 'Esta prueba ya está en tu cuaderno. Cambia algo.' : !actual.sabe ? 'Para que nadie lo sepa, dos ayudantes le dicen a Hans un número al oído, cada uno el suyo. Quien pregunta no oye los números. Solo dice: «Súmalos».' + (actual.ve ? '' : ' Y Hans lleva anteojeras: no ve a quien pregunta.') : !actual.ve ? 'Las anteojeras le tapan los ojos a Hans: no ve a quien pregunta. Pero oye la pregunta igual que siempre.' : 'La pregunta se hace en voz alta, como siempre.';
+        [si, no].forEach((b) => b.setAttribute('aria-disabled', String(ya)));
+      };
+      mensaje.querySelectorAll<HTMLInputElement>('input').forEach((i) => {
+        const valor = { 'cab-quien': actual.quien, 'cab-sabe': String(+actual.sabe), 'cab-ve': String(+actual.ve) }[i.name];
+        i.checked = i.value === valor;
+        i.addEventListener('change', () => {
+          if (i.name === 'cab-quien') actual.quien = i.value as Quien; else if (i.name === 'cab-sabe') actual.sabe = i.value === '1'; else actual.ve = i.value === '1';
+          patio(actual, actual.sabe ? '? + ?' : '¿?'); mirar();
+        });
+      });
+      if (hechas.length > 1) boton('Ya sé cómo lo hace', concluir, 'ancho');
+      mirar(); cuaderno(); alMensaje();
+    };
+
+    const probar = async (apuesta: boolean) => {
+      const p = { ...actual }, [cuenta, buena, mala] = SUMAS[(hechas.length - 1) % SUMAS.length], n = aciertos(p), bien = n > 5;
+      patio(p, p.sabe ? cuenta : '¿?');
+      pantalla();
+      di(`<p>${p.sabe ? `«Hans, ¿cuánto son ${cuenta.replace('−', 'menos').replace('+', 'más')}?»` : 'Dos ayudantes se acercan, uno detrás de otro, y cada uno le dice a Hans un número al oído. Quien pregunta no oye los números. Solo dice: «Súmalos».'}</p>`);
+      alMensaje();
+      if (!await golpear(bien ? buena : mala, p)) return;
+      hechas.push(p);
+      di(`<p>${bien ? `<strong>${buena} golpes. ¡Acierta!</strong>` : `<strong>${mala} golpes. ${p.sabe ? `Eran ${buena}.` : `Después se juntan los dos números: sumaban ${buena}.`}</strong>`} En diez preguntas así, ${n ? `acierta <strong>${n}</strong>` : '<strong>no acierta ninguna</strong>'}.${p.sabe || !p.ve ? '' : ' Si quien pregunta oye los dos números, Hans vuelve a acertar.'}</p>
+        <p>${apuesta === bien ? 'Es lo que esperabas. ¿En qué idea pensabas? ¿Encaja con todo tu cuaderno?' : 'No es lo que esperabas. Las sorpresas son las que más enseñan. ¿Qué idea tenías? ¿Te sigue valiendo?'}</p>`);
+      pantalla();
+      boton('Preparar otra prueba', () => preparar(), 'clave');
+      boton('Ya sé cómo lo hace', concluir);
+      cuaderno(); alMensaje();
+    };
+
+    const IDEAS: [string, string][] = [
+      ['suma', 'Sabe sumar'],
+      ['dueno', 'Von Osten le hace señas a escondidas'],
+      ['oye', 'Oye algo que le da la pista'],
+      ['mira', 'Ve algo que le da la pista'],
+    ];
+    const concluir = () => {
+      patio(actual, '¿Cómo?');
+      di('<p><strong>¿Cómo lo hace Hans?</strong> Elige la idea que encaje con todo lo que has apuntado.</p>');
+      pantalla();
+      IDEAS.forEach(([id, t]) => boton(t, () => juzgar(id)));
+      boton('Aún no lo sé: quiero hacer más pruebas', () => preparar());
+      cuaderno(); alMensaje();
+    };
+    const juzgar = (id: string) => {
+      const ciego = hecha((p) => p.sabe && !p.ve), nadie = hecha((p) => !p.sabe && p.ve), tu = hecha((p) => p.quien === 'tu' && p.sabe && p.ve), doble = hecha((p) => !p.sabe && !p.ve);
+      const v = avisos[id] = (avisos[id] ?? 0) + 1; // la segunda vez, la pista es más clara
+      const volver = (t: string) => preparar(`<p>${t}</p>`);
+      if (id === 'suma') {
+        if (nadie) return volver('<strong>No encaja con tu cuaderno.</strong> Cuando nadie sabe la respuesta, falla, y las cuentas eran igual de fáciles. Si supiera sumar, ¿por qué iba a fallar?');
+        if (ciego || doble) return volver('<strong>Mal asunto para esa idea.</strong> Con las anteojeras falla, y las cuentas eran igual de fáciles. ¿O será que las anteojeras le molestan? Busca una prueba sin anteojeras que lo aclare.');
+        return volver(`<strong>Con lo que llevas, podría ser.</strong> Pero una idea se pone a prueba buscando algo que la pueda tumbar. ${v > 1 ? 'Si de verdad suma, le dará igual a quién ve o quién sabe la respuesta. ¿Le da igual?' : 'Si Hans sabe sumar, ¿qué cosas le tendrían que dar igual?'}`);
+      }
+      if (id === 'dueno') {
+        if (tu) return volver('<strong>No encaja con tu cuaderno.</strong> Cuando preguntaste tú, Von Osten estaba en su casa. Y Hans acertó 9 de 10.');
+        return volver(`<strong>Buena sospecha: podría ser.</strong> ${v > 1 ? '¿Qué pasa si Von Osten no está?' : 'Falta una prueba en la que Von Osten no pueda ayudarle.'}`);
+      }
+      if (id === 'oye') {
+        if (ciego) return volver(`<strong>No encaja con tu cuaderno.</strong> Con las anteojeras, Hans oye igual de bien. Y falla.${nadie ? '' : ' ¿Y si es que le molestan? Compruébalo con una prueba sin anteojeras.'}`);
+        return volver(`<strong>Podría ser.</strong> ${v > 1 ? '¿Y si oye, pero no ve?' : '¿Qué prueba le dejaría oír lo mismo de siempre, pero le quitaría otra cosa?'}`);
+      }
+      const faltan = [
+        !ciego && (v > 1 ? 'Dices que lo ve. ¿Y si no puede ver, pero todo lo demás sigue igual?' : 'Dices que lo ve. ¿Con qué prueba lo sabrías?'),
+        !nadie && (v > 1 ? '¿Y si Hans ve a quien pregunta, pero nadie sabe la respuesta?' : 'Si quien pregunta le da la pista, tiene que saber la respuesta. ¿Lo has comprobado?'),
+        !tu && (v > 1 ? '¿Pasa solo con Von Osten? Prueba a preguntar tú, sin cambiar nada más.' : '¿Y cómo sabes que no es una seña de Von Osten, hecha a propósito?'),
+      ].filter(Boolean);
+      if (faltan.length) return volver(`<strong>${ciego ? 'Vas muy bien, pero' : 'Podría ser, pero'} todavía no lo has demostrado.</strong> ${doble && (!ciego || !nadie) ? 'En una prueba cambiaste dos cosas a la vez, y así no se sabe cuál de las dos importa. ' : ''}${faltan[0]}`);
+      demostrado();
+    };
+    const demostrado = () => {
+      patio({ quien: 'tu', sabe: true, ve: true }, '!');
+      di(`<p><strong>Demostrado.</strong> Tus pruebas han descartado las otras ideas:</p>
+        <ul><li>Si no ve a quien pregunta, falla.</li><li>Si ve a quien pregunta, pero nadie sabe la respuesta, también falla. Y ahí no llevaba anteojeras, así que no fallaba porque le molestaran.</li><li>Y no es cosa de Von Osten: contigo también acierta.</li></ul>
+        <p>Un momento… <strong>Tú no le has hecho ninguna seña.</strong> ¿O sí?</p>`);
+      pantalla();
+      boton('Ponerme en el lugar de Hans', () => { ronda = 0; serHans(); }, 'clave');
+      cuaderno(); alMensaje();
+    };
+
+    // ---------- 3) Ahora Hans eres tú ----------
+    // `levanta`: grados que sube la cabeza al llegar al número (0 = no lo sabe). `n`: un número por intento, para que no valga recordarlo.
+    const RONDAS: { quien: Cara; levanta: number; n: number[] }[] = [
+      { quien: 'florista', levanta: 12, n: [5, 8, 3, 6] },
+      { quien: 'cartero', levanta: 6, n: [7, 4, 9, 6] },
+      { quien: 'osten', levanta: 3, n: [4, 9, 6, 7] },
+      { quien: 'panadera', levanta: 0, n: [8, 5, 10, 6] },
+    ];
+    const BAJA = 14, TOPE = 12;
+    let ronda = 0, fallos = 0;
+    const May = (t: string) => t[0].toUpperCase() + t.slice(1);
+    const serHans = (aviso = '') => {
+      const r = RONDAS[ronda], n = r.n[fallos % r.n.length], nombre = NOMBRE[r.quien], fin = !r.levanta;
+      let golpes = 0, ultimo = 0;
+      vista(r.quien);
+      di(`${aviso}${ronda || fallos ? '' : '<p>Ahora <strong>Hans eres tú</strong>. No entiendes las palabras ni los números. Solo sabes una cosa: si paras a tiempo, te dan un trozo de pan.</p>'}
+        <p>${fin ? `Pregunta <strong>${nombre}</strong>. Esta vez, ni ella sabe la respuesta.` : `Pregunta <strong>${nombre}</strong>${ronda ? ', que sabe la respuesta' : ''}. ${ronda || fallos ? '' : 'Ve golpeando, sin prisa y sin dejar de mirarla.'}`} ¿Cuándo paras?</p>`);
+      pantalla('dos');
+      const dar = boton('Dar un golpe', () => {
+        if (performance.now() - ultimo < 220) return;
+        ultimo = performance.now(); golpes++;
+        pata(true); setTimeout(() => pata(false), quieto ? 60 : 140);
+        herraduras(golpes);
+        const avisa = !fin && golpes >= n;
+        inclina(avisa ? BAJA - r.levanta : BAJA);
+        parar.setAttribute('aria-disabled', 'false');
+        oido.textContent = `Golpe ${golpes}. ${May(nombre)} ${golpes === 1 ? 'inclina la cabeza para mirarte la pata' : !avisa ? 'sigue con la cabeza inclinada' : golpes === n ? 'levanta un poco la cabeza' : 'sigue con la cabeza un poco levantada'}.`;
+        if (golpes >= TOPE) { dar.setAttribute('aria-disabled', 'true'); dar.textContent = 'Ya no más golpes'; oido.textContent += ' No puedes dar más golpes: toca parar.'; parar.focus(); }
+      }, 'clave');
+      const parar = boton('Parar', () => {
+        const bien = golpes === n;
+        inclina(0);
+        if (fin) return final(golpes, n);
+        if (bien) {
+          fallos = 0; ronda++;
+          const que = ['¿En qué te has fijado?', 'Y eso que el cartero se ha movido mucho menos.', '¡Y Von Osten casi ni se ha movido!'][ronda - 1];
+          di(`<p><strong>${golpes} golpes. ¡Bravo!</strong> Todos aplauden y te dan pan. ${que}</p>`);
+          pantalla();
+          boton(ronda === 3 ? 'La última pregunta' : 'Otra pregunta', () => serHans(), 'clave');
+        } else {
+          fallos++;
+          di(`<p><strong>${golpes === 1 ? '1 golpe' : `${golpes} golpes`}. Eran ${n}.</strong> ${golpes > n ? 'Te has pasado.' : 'Te has quedado corto.'} ${fallos === 1 ? `Hay algo en ${nombre} que cambia cuando llegas al número.` : `Pista: fíjate en ${{ florista: 'el ala del sombrero', cartero: 'la visera de la gorra', osten: 'el ala del sombrero y las líneas del muro', panadera: '' }[r.quien]}. Primero baja. ¿Y luego?`}</p>`);
+          pantalla();
+          boton('Volver a intentarlo', () => serHans(), 'clave');
+          if (fallos > 1) boton('Seguir sin acertar esta', () => { fallos = 0; ronda++; serHans(`<p>${May(nombre)} levantaba un poco la cabeza al llegar al número.</p>`); });
+        }
+        alMensaje();
+      });
+      parar.setAttribute('aria-disabled', 'true');
+      alMensaje();
+    };
+    const final = (golpes: number, n: number) => {
+      di(`<p><strong>${golpes === 1 ? '1 golpe' : `${golpes} golpes`}. ${golpes === n ? 'Has acertado… por suerte.' : `Eran ${n}.`}</strong> La panadera agachó la cabeza, pero no la levantó, porque no sabía cuándo hacerlo. Sin esa señal, Hans solo podía probar suerte.</p>
+        <p>Quien sabía la respuesta agachaba la cabeza para contar los golpes. Al llegar al número, la levantaba un poquito, <strong>sin darse cuenta</strong>. Tú también lo hacías cuando preguntabas.</p>
+        <p>No es un invento del juego: el investigador Oskar Pfungst se puso en el lugar de Hans y acertó muchas veces los números que pensaban otras personas. Solo les miraba la cabeza, que subía más o menos <strong>un milímetro</strong>.</p>
+        <p>Pruébalo en casa: alguien piensa un número y mira tu mano mientras golpeas la mesa. ¿Notas cuándo parar?</p>`);
+      pantalla();
+      boton('Volver a empezar', () => inicio());
+      alMensaje();
+    };
+    inicio(false);
+  }
+</script>

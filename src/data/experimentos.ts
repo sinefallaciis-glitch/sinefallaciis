@@ -5,7 +5,7 @@
 // Títulos, preguntas e introducciones nunca nombran la falacia ni el sesgo. Orden: del más fácil al más difícil dentro de cada grupo.
 export interface Experimento {
   id: string;
-  componente: 'maquina' | 'patio' | 'diana' | 'remedio' | 'podcast' | 'detector' | 'cables' | 'buho';
+  componente: 'maquina' | 'patio' | 'diana' | 'remedio' | 'podcast' | 'detector' | 'cables' | 'buho' | 'caballo';
   titulo: string;
   pregunta: string; // en la tarjeta del listado
   intro: string; // HTML: lo que hace falta saber para jugar
@@ -13,6 +13,7 @@ export interface Experimento {
   duracion: string;
   explicacion: string; // HTML: qué ha pasado, plegado
   ficha: string; // la idea que enseña
+  cierre?: string; // HTML: en lugar de «Esta trampa tiene nombre…», si no es una falacia ni un sesgo
   nombre: string; // con artículo, como se dice en la frase «Eso se llama…»
   pensar: string;
 }
@@ -56,6 +57,20 @@ export const experimentos: Experimento[] = [
     ficha: '/falacias/causa-falsa/',
     nombre: 'la causa falsa',
     pensar: 'En un cole de primaria, quienes calzan un número más grande leen más deprisa. ¿Los pies grandes ayudan a leer? ¿Qué puede haber detrás de las dos cosas?',
+  },
+  {
+    id: 'el-caballo-que-sumaba',
+    componente: 'caballo',
+    titulo: 'El caballo que sumaba',
+    pregunta: 'Un caballo contesta sumas dando golpes con la pata, y acierta. ¿Cómo lo hace?',
+    intro: 'Esto pasó de verdad. Un caballo llamado Hans hacía cuentas delante del público y casi nunca fallaba. Prepara tus propias pruebas y averigua cómo lo hacía. <strong>Después te tocará ser el caballo.</strong>',
+    desde9: true,
+    duracion: '5-10 minutos',
+    explicacion: 'Hans no sabía sumar. Quien le preguntaba agachaba un poco la cabeza para mirar los golpes y, al llegar al número, la levantaba sin darse cuenta. Hans lo veía y paraba. Por eso fallaba cuando no veía a esa persona o cuando nadie sabía la respuesta.',
+    ficha: '/historias/el-caballo-hans/',
+    cierre: 'Esas pistas que se dan sin querer tienen nombre: el <strong>efecto Hans el Listo</strong>. Lo que pasó en Berlín, en <a href="/historias/el-caballo-hans/">Hans, el caballo que sabía contar</a>.',
+    nombre: 'el efecto Hans el Listo',
+    pensar: 'Una amiga dice que su perro entiende la palabra «parque», porque se pone a saltar cada vez que ella la dice. ¿Qué probarías para saber si es la palabra o es otra cosa?',
   },
   {
     id: 'la-regla-secreta',
