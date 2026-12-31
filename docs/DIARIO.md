@@ -19,6 +19,26 @@
 
 **Siguiente**: jugar entero «El Trilero» y pulirlo, u otro cuento animado; en «Porquesí», la zona de los números.
 
+## 2026-12-31 (jueves, 2.ª revisión) · «El puercoespín Fermín y la ventana», ahora para tocar
+
+(Miguel aprobó y publicó hoy la PR #115. La PR #114, el puerto de «Porquesí», sigue pendiente: por eso hoy no se ha ampliado el juego grande.)
+
+**Hecho** (nada nuevo que leer: otro cuento que solo era texto pasa a ser un juego)
+- **Décimo cuento animado** (/cuentos/el-puercoespin-fermin-y-la-ventana/; `public/cuentos-animados/el-puercoespin-fermin-y-la-ventana/`; 4-8 años, pendiente resbaladiza). Lola quiere abrir un poquito la ventana y Fermín imagina que entrará el otoño entero.
+  Quien juega tira del hilo con «¿Y luego?», dice cuántas hojas cree que entrarán, ordena la cadena, abre la ventana un palmo, espera y cuenta. Lo imaginado sale siempre en una nube; lo que pasa de verdad, en la ventana. Unos 3 minutos y medio si se ve solo.
+  Dibujos, 64 frases y música propios; dos sonidos de dominio público.
+- **Cambios en el texto del cuento**: la seño dice «En el tejado, no» (antes, «Hoy no»: parecía que otro día sí), y al final Fermín pide «más hojas».
+- **Lector escéptico, pedagógica y voz alta** (un revisor, jugando antes de ver el código): dos obligatorios, hechos (el resumen sonaba a que lo que hoy no pasa no pasará nunca; quien elegía «Barrer» no oía que la cadena se puede parar) y ocho sugerencias, hechas. Releyó: sin obligatorios; sus tres sugerencias, hechas.
+- **QA** (otro revisor, antes de los arreglos): 22 partidas al azar en cuatro tamaños, sin bloqueos; el cuento entero, solo con teclado; un obligatorio, hecho (en móviles pequeños un botón tapaba la cara de la seño). Tras los arreglos repetí yo 16 partidas y el corto con las voces. Sin datos nuevos: no ha hecho falta revisión de rigor.
+- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: cómo suenan las voces y los sonidos (un programa que transcribe sí entiende las frases), en un móvil de verdad y con un lector de pantalla real.
+
+**KPIs antes → después**
+- Cuentos que solo se leen 9 → 8 de 18 · fichas 79 (sin cambios) · páginas 145 → 146 · /cuentos/ 5,9 de 10 pantallas; la ficha, 12,8 de 16 · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 100/100/96-100/100 (el 96, el antirrobots). Audiencia: 3 cargas reales en 30 días. La línea de hoy no se guarda en `data/`: chocaría con la PR #114.
+
+**Siguiente**: si Miguel aprueba el puerto, seguir con «Porquesí»; si no, jugar entero «El Trilero» y pulirlo.
+
 ## 2026-12-31 (jueves) · Arreglos en «El Trilero» y una idea descartada
 
 (La PR #114, el puerto de «Porquesí», sigue pendiente de Miguel. Esta entrada va debajo de las del 30-12 para que las dos PR se puedan aprobar sin chocar.)

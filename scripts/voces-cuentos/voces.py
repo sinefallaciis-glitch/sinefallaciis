@@ -17,6 +17,7 @@ VOCES = {
  'las-piedras-del-mapache-toni': {'toni': (5, 1.18, 1.04), 'clara': (3, 1.2, 1.0), 'pipo': (8, 1.34, 1.05), 'tula': (2, .95, .94)},
  'el-armadillo-rufo-y-la-torre-de-bloques': {'rufo': (6, 1.2, 1.04), 'matilde': (4, 1.12, 1.0), 'dora': (3, 1.36, 1.03)},
  'el-koala-nico-y-los-rotuladores': {'nico': (8, 1.16, 1.03), 'celia': (3, 1.26, 1.02)},
+ 'el-puercoespin-fermin-y-la-ventana': {'fermin': (5, 1.22, 1.05), 'lola': (0, 1.14, 1.0), 'brigida': (4, .98, .97), 'elena': (3, 1.36, 1.0)},
  'los-dos-tarros-de-la-rana-rita': {'gus': (8, .95, .98), 'rita': (2, 1.2, 1), 'dani': (0, 1.3, 1.02), 'lia': (3, 1.32, 1.02), 'coco': (5, 1.1, 1), 'abuela': (4, .96, .95), 'leo': (4, 1.36, 1.05)},
 }
 # Lo que hay que escribir de otra manera para que suene bien.
