@@ -19,6 +19,27 @@
 
 **Siguiente**: jugar entero «El Trilero» y pulirlo, u otro cuento animado; en «Porquesí», la zona de los números.
 
+## 2026-12-31 (jueves, 3.ª revisión) · «El caballo que sumaba»: ahora Hans se investiga
+
+(Miguel aprobó y publicó hoy las PR #115 y #116. La PR #114, el puerto de «Porquesí», sigue pendiente: por eso hoy no se ha ampliado el juego grande.)
+
+**Hecho** (una historia que solo se leía ahora se investiga; es la primera historia con experimento)
+- **«El caballo que sumaba»** (dentro de /historias/el-caballo-hans/ y suelto en /juegos/experimentos/el-caballo-que-sumaba/; desde 9 años; `src/components/Caballo.astro`). Quien juega prepara las pruebas (quién pregunta, si alguien sabe la respuesta, si Hans le ve), dice qué espera y lo apunta en un cuaderno.
+  Elegir la explicación buena no basta: hay que tener las pruebas que descartan las otras. Después le toca **ser Hans**: no entiende la pregunta y tiene que parar mirando a quien pregunta. La última persona no sabe la respuesta y no hay señal.
+- **La ficha, corregida**: decía que Hans leía «la tensión» y «el alivio»; el libro de Pfungst describe otra cosa (inclinarse y levantar apenas la cabeza). Se añaden dos cifras del libro, y Pfungst pasa de «psicólogo» a «investigador». La guía de 9-12 enlaza el experimento.
+- **Rigor** (un revisor): un obligatorio, hecho. Consultó el libro por tramos con una herramienta que lo resume, no el texto bruto. La prueba que cambia dos cosas a la vez no consta en el libro: es deducida.
+- **Lector escéptico, pedagógica y voz alta** (otro revisor, jugando antes de ver el código): seis obligatorios, hechos (el juego animaba más a quien elegía la idea buena sin pruebas; «¿y si las anteojeras le molestan?» no tenía respuesta). Releyó: uno más, de una frase, hecho.
+- **QA** (otro revisor): 31 partidas sin bloqueos; tres obligatorios, hechos (un toque doble podía sacar del juego; en pantallas bajas no se veía golpear a Hans; con letra al 200 % se salía). Tras los arreglos repetí 28 partidas al azar, el toque doble, el teclado y la letra grande, sin fallos.
+- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad ni en Safari, y con un lector de pantalla real.
+
+**KPIs antes → después**
+- Experimentos para tocar 8 → 9 · fichas 79 (sin cambios) · páginas 146 → 147 · la ficha, 8,6 de 16 pantallas · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 99-100/100/96-100/100. Audiencia: 4 cargas reales en 30 días. La línea de hoy no se guarda en `data/`: chocaría con la PR #114.
+- El KPI «con un experimento para tocar» solo cuenta falacias y sesgos: sigue en 8.
+
+**Siguiente**: si Miguel aprueba el puerto, seguir con «Porquesí»; si no, otro cuento animado o investigar otra historia (John Snow y la fuente).
+
 ## 2026-12-31 (jueves, 2.ª revisión) · «El puercoespín Fermín y la ventana», ahora para tocar
 
 (Miguel aprobó y publicó hoy la PR #115. La PR #114, el puerto de «Porquesí», sigue pendiente: por eso hoy no se ha ampliado el juego grande.)

@@ -12,6 +12,7 @@ import Maquina from '../../../components/Maquina.astro';
 import Patio from '../../../components/Patio.astro';
 import Cables from '../../../components/Cables.astro';
 import Buho from '../../../components/Buho.astro';
+import Caballo from '../../../components/Caballo.astro';
 import { experimentos, urlExperimento } from '../../../data/experimentos';
 
 export const getStaticPaths = () =>
@@ -37,6 +38,7 @@ const c = e.componente;
     {c === 'patio' && <Patio />}
     {c === 'cables' && <Cables />}
     {c === 'buho' && <Buho />}
+    {c === 'caballo' && <Caballo />}
     {c === 'maquina' && <Maquina />}
     {c === 'remedio' && <Remedio />}
     {c === 'podcast' && <Podcast />}
@@ -45,7 +47,7 @@ const c = e.componente;
     <details class="caja">
       <summary><strong>¿Qué ha pasado?</strong> (ábrelo cuando hayas jugado)</summary>
       <p set:html={e.explicacion} />
-      <p>Esta trampa tiene nombre: <a href={e.ficha}>{e.nombre}</a>. En su ficha verás cómo se cuela en la vida diaria y cómo evitarla.</p>
+      {e.cierre ? <p set:html={e.cierre} /> : <p>Esta trampa tiene nombre: <a href={e.ficha}>{e.nombre}</a>. En su ficha verás cómo se cuela en la vida diaria y cómo evitarla.</p>}
       <p><strong>Para pensar:</strong> {e.pensar}</p>
     </details>
   </div>

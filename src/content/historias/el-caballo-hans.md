@@ -15,19 +15,27 @@ a su caballo, Hans. Le hacían preguntas de aritmética y Hans respondía golpea
 tantas veces como indicaba el resultado. Acertaba casi siempre. La gente lo llamó *Kluger Hans*: Hans el
 listo.
 
-Von Osten no era un estafador; estaba convencido de que había enseñado a pensar a su caballo. Una comisión
-de expertos lo examinó y no encontró truco alguno.
+## Investígalo tú
+
+¿Cómo lo hacía? Prepara tus propias pruebas y averígualo. **Después te tocará ser el caballo.** Juega antes de seguir leyendo: debajo está la solución.
+
+<div class="caballo" data-caballo></div>
+<noscript><p class="caja">Para jugar hace falta tener JavaScript activado.</p></noscript>
 
 ## La pregunta que lo cambió todo
 
-En 1904, el psicólogo Oskar Pfungst no se preguntó *si* Hans acertaba, sino **en qué condiciones** acertaba.
+Von Osten no era un estafador; estaba convencido de que había enseñado a pensar a su caballo. Una comisión
+de expertos lo examinó en 1904 y no encontró truco alguno.
+
+Ese mismo año, el investigador Oskar Pfungst no se preguntó *si* Hans acertaba, sino **en qué condiciones** acertaba.
 Diseñó pruebas sencillas:
 
-- Si quien preguntaba **no sabía** la respuesta, Hans fallaba.
-- Si Hans **no podía ver** a quien preguntaba, Hans fallaba.
+- Si quien preguntaba **no sabía** la respuesta, Hans fallaba casi siempre.
+- Si Hans **no podía ver** a quien preguntaba, también fallaba casi siempre: acertaba 6 de cada 100 veces. Con las mismas anteojeras, pero
+  viendo a esa persona, acertaba 89 de cada 100.
 
-Hans no sabía contar. Lo que había aprendido era a leer señales minúsculas e involuntarias: la tensión de
-quien preguntaba mientras golpeaba, y el leve gesto de alivio al llegar al número correcto. Entonces paraba.
+Hans no sabía contar. Lo que había aprendido era a leer un movimiento minúsculo e involuntario. Quien preguntaba se
+inclinaba un poco para mirarle la pata y, al llegar al número correcto, levantaba apenas la cabeza. Entonces Hans paraba.
 
 ## Qué nos enseña
 

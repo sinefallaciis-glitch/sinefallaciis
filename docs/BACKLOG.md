@@ -89,6 +89,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   para clase en papel (el mismo retrato para todos, contando el truco al acabar). Leer el artículo de Carlson (1985), que solo se ha visto a través de otros autores.
 - **«Experimentos»** (/juegos/experimentos/, 27-12): los ocho, reunidos y sin destripar la trampa. Uno nuevo: `src/data/experimentos.ts`, su componente en `[experimento].astro` y su dibujo en `PortadaJuego.astro`; reservar su hueco
   con `:empty` para que el texto no salte. Si gusta: enlazarlos en /para/9-12/ (está en 9,7 de 10: quitar algo antes).
+- **«El caballo que sumaba»** (31-12; `src/components/Caballo.astro`, en la historia de Hans, 8,6 de 16 pantallas). Si gusta: investigar otras historias, que son 6 y solo una se toca (John Snow: decidir a quién preguntar y qué casos no encajan; James Lind: repartir a los marineros cambiando una sola cosa; los rayos N: quitar la pieza a escondidas).
 - **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
 
 ## P2
