@@ -7,6 +7,7 @@ Prioridad: **P1** = mueve un KPI en rojo · **P2** = mejora clara · **P3** = id
 Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con *pull request*).
 
 ## P1
+- **Legalidad** (31-12; ver `CLAUDE.md`): primera revisión mensual, domingo 3 de enero de 2027. Comprobar en la web publicada, con un navegador, que no hay cookies antes de escribir en el formulario. Miguel: confirmar en Cloudflare que *pre-clearance* está desactivado en Turnstile. Registro interno de tratamientos (una página, fuera del repositorio): preguntar a un profesional si hace falta.
 - **Formatos que enganchen (O1, 13-12; uno al mes como mínimo, elegir por impacto):**
   - **«¿Te la cuelan?»** hecho el 20-12 (tanda 1, 9 publicaciones), **tanda 2 y tanda 3 el 22-12** (/practica/te-la-cuelan/tanda-3/,
     6: falsa equivalencia, pendiente resbaladiza, apelación a la mayoría, coste hundido, disponibilidad y una sin

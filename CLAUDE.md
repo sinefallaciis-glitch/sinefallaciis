@@ -130,6 +130,16 @@ Además, avisa expresamente en el informe cuando la PR incluya: rediseños visib
 borrar contenido publicado, cualquier tema políticamente sensible, servicios externos o con coste, cambios de
 dominio, licencia o cuentas, recoger datos de usuarios, y cualquier cosa que dudes.
 
+## Legalidad (petición de Miguel, 31-12-2026)
+
+Miguel quiere que la web cumpla siempre la ley que le toque (España y la Unión Europea). Nadie de aquí es abogado: lo dudoso se le dice, con la recomendación de consultar a un profesional; nunca se le asegura que «todo es legal».
+- **En cada propuesta**, antes de abrir la PR: ¿carga algo de otra empresa, guarda algo nuevo en el dispositivo, pide datos, usa cookies o cambia el formulario? Si es que sí, se actualiza `/privacidad/` (texto y fecha) **en la misma PR** y se avisa a Miguel.
+  Los tres KPIs de privacidad (`npm run kpis`) tienen que estar a 0. Todo lo externo que necesite el formulario se carga solo al usarlo.
+- **El primer domingo de cada mes**: buscar cambios en la LSSI, el RGPD y la LOPDGDD, la guía de cookies de la AEPD, si se presenta otra ley de menores en entornos digitales (quería subir de 14 a 16 años la edad para dar datos; decayó en octubre de 2026 al disolverse las Cortes) y el Reglamento europeo de IA (artículo 50). Contrastar `/privacidad/` con lo que hace la web de verdad. Apuntarlo en el diario, haya cambios o no.
+- **Lectores**: un mensaje con datos personales, de un menor o que acuse a alguien se trata el mismo día. Cerrar la *issue* no basta, porque sigue siendo pública: hay que borrar el texto y su historial de ediciones o la *issue* entera (solo puede Miguel), y avisarle.
+- **Cambiaría las obligaciones** (avisar a Miguel antes de hacerlo): anuncios, enlaces de afiliado, donaciones, ventas, patrocinios, boletín por correo, cuentas de usuario, la opción *pre-clearance* de Turnstile (pone una cookie), comentarios visibles en la web, vídeos incrustados o imágenes, sonidos y textos ajenos.
+- **IA**: la web dice que se hace con ayuda de inteligencia artificial y que las voces son de ordenador. No quitarlo. Nunca imitar la voz o la cara de alguien real.
+
 ## Límites
 
 - Nunca subas secretos, contraseñas ni datos personales de Miguel o de terceros.

@@ -3,7 +3,7 @@
 // Recibe el formulario «¿Has visto un error o tienes una idea?» de cada ficha y lo convierte en una issue de GitHub
 // (etiqueta «lector»), que la revisión diaria lee cada mañana. El resto de la web son archivos estáticos (dist/).
 //
-// No guarda nada más: ni nombre, ni correo, ni IP. Antes de publicar borra lo que parezca un correo o un teléfono.
+// No guarda nada más: ni nombre, ni correo, ni IP. Antes de publicar borra lo que parezca un correo, un teléfono o un DNI (si cambia, cambiar también /privacidad/).
 //
 // Necesita tres valores en Cloudflare (Workers → sinefallaciis → Settings → Variables and Secrets):
 //   GITHUB_TOKEN      (secreto) clave de GitHub con permiso SOLO para crear issues en este repositorio
@@ -64,7 +64,7 @@ async function comentario(request, env) {
     },
     body: JSON.stringify({
       title: `[Lector] ${pagina}`,
-      body: `Comentario anónimo enviado desde el formulario de https://sinefallaciis.com${pagina}\n\n${cita}\n\n---\n_Se han borrado automáticamente los correos y teléfonos._`,
+      body: `Comentario anónimo enviado desde el formulario de https://sinefallaciis.com${pagina}\n\n${cita}\n\n---\n_Un programa intenta borrar correos, teléfonos y DNI; puede fallar._`,
       labels: ['lector'],
     }),
   });
@@ -76,6 +76,7 @@ async function comentario(request, env) {
 export function anonimizar(texto) {
   return texto
     .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[correo borrado]')
+    .replace(/\b(\d{8}|\d{1,2}\.\d{3}\.\d{3}|[XYZ][ -]?\d{7})[ -]?[A-HJ-NP-TV-Z]\b/gi, '[DNI borrado]')
     .replace(/(\+?\d[\d\s.-]{7,}\d)/g, '[número borrado]')
     .replace(/@(?=\w)/g, '@​');
 }

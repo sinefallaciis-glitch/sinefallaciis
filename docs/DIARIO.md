@@ -1,5 +1,23 @@
 # Diario de mejoras
 
+## 2026-12-31 (jueves, 4.ª revisión) · Privacidad y aviso legal
+
+**Petición de Miguel**: que la web cumpla siempre la ley que le toque. (Hoy aprobó y publicó las PR #114, #115, #116 y #117.)
+
+**Hecho**
+- **Página nueva, /privacidad/**, enlazada en el pie de todas las páginas y en el formulario: quién responde, qué datos se tratan, para qué, quién los recibe, cuánto tiempo, derechos, menores, uso de IA y licencia. Los datos de contacto, en `src/data/contacto.ts`.
+- **El filtro antirrobots del formulario (Turnstile) solo se carga al escribir.** Antes se cargaba en cada ficha y mandaba datos a Cloudflare aunque nadie lo usara.
+- **Formulario**: aviso más claro (el mensaje es público), botón «Enviar y publicar», borra también los DNI, y el teclado ya no pierde el sitio al enviar.
+- **«Sobre»** dice que se hace con ayuda de IA y qué deben saber los docentes. La licencia aclara que letras, sonidos y voces ajenos tienen la suya.
+- **Para que no se olvide**: sección «Legalidad» en `CLAUDE.md` (qué mirar en cada propuesta y una revisión al mes) y tres KPIs de privacidad, con objetivo 0.
+- **Revisor de rigor legal**: cuatro obligatorios; tres hechos y uno pendiente de Miguel (nombre y apellidos del responsable). **Lector escéptico, pedagógica y voz alta** (otro revisor): cinco, hechos. El formulario se ha probado con Cloudflare simulado en cuatro situaciones.
+
+**Sin comprobar**: la web publicada (dirección bloqueada desde aquí): qué cookies salen de verdad y el recuadro real de Cloudflare. El texto del BOE no se pudo abrir en todos los casos. No lo ha visto un abogado.
+
+**KPIs**: páginas 147 → 148 · cosas de otras empresas que se cargan solas 0 · cookies nuestras 0 · páginas sin enlace a Privacidad 0 · enlaces rotos 0 ✅
+
+**Siguiente**: el nombre del responsable; después, seguir con «Porquesí».
+
 ## 2026-12-30 (miércoles, 3.ª revisión) · «Porquesí» tiene puerto: discutir con números y gráficas
 
 **Hecho** (Miguel aprobó y publicó hoy la PR #113; sigue ampliándose el juego grande)

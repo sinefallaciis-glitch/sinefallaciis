@@ -13,6 +13,9 @@ Puedes copiarlo, redistribuirlo, adaptarlo y usarlo con cualquier fin, incluso c
 
 Texto legal completo: <https://creativecommons.org/licenses/by/4.0/legalcode.es>
 
+**Excepción:** los tipos de letra, los programas, los sonidos y las voces de otros autores tienen su propia licencia
+(ver los archivos `CREDITOS.md` y `*-LICENSE.txt` de `public/` y `scripts/voces-cuentos/LEEME.md`).
+
 ## Código
 
 El código de la web (diseño, plantillas y configuración) se publica bajo la licencia MIT: puedes reutilizarlo

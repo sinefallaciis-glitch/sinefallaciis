@@ -164,7 +164,7 @@ const fechas = fichas.map((f) => new Date(f.datos.fecha)).filter((d) => !isNaN(d
 const ultima = fechas.length ? new Date(Math.max(...fechas)) : null;
 
 // ---------- técnico (web generada) ----------
-let tecnico = { paginas: 0, enlacesRotos: [], imagenesSinAlt: 0, sinDescripcion: [], fueraDelMapa: [] };
+let tecnico = { terceros: [], cookies: [], sinPrivacidad: [], paginas: 0, enlacesRotos: [], imagenesSinAlt: 0, sinDescripcion: [], fueraDelMapa: [] };
 if (fs.existsSync(DIST)) {
   const htmls = listar(DIST, '.html');
   const existe = (href) => {
@@ -184,6 +184,20 @@ if (fs.existsSync(DIST)) {
     // Las páginas con noindex (p. ej. el marco de cada juego, /juegos/*/juego.html) no salen en buscadores: no necesitan descripción.
     const noIndexar = /<meta name="robots" content="[^"]*noindex/.test(html);
     if (!/<meta name="description" content="[^"]{20,}"/.test(html) && !pagina.includes('404') && !noIndexar) tecnico.sinDescripcion.push(pagina);
+  }
+  // Privacidad (31-12-2026): lo que se carga solo de otra empresa al abrir una página, el uso de cookies en nuestro código y las páginas sin enlace a
+  // /privacidad/ (los marcos de los juegos, con noindex, no lo necesitan). Si algo sube de 0, hay que mirar «Legalidad» en CLAUDE.md antes de proponerlo.
+  // No ve lo que Cloudflare añade al publicar (su contador de visitas, sin cookies).
+  tecnico.terceros = [];
+  tecnico.cookies = [];
+  tecnico.sinPrivacidad = [];
+  for (const h of [...htmls, ...listar(DIST, '.js')]) {
+    const t = leer(h);
+    const pagina = '/' + path.relative(DIST, h).replace(/index\.html$/, '');
+    for (const m of t.matchAll(/<(?:script|iframe|img|audio|video|source|embed)\b[^>]*?\ssrc="((?:https?:)?\/\/[^"]+)"/g)) tecnico.terceros.push(`${pagina} → ${m[1]}`);
+    for (const m of t.matchAll(/<link\b(?=[^>]*\brel="(?:stylesheet|preload|preconnect|modulepreload)")[^>]*\bhref="(https?:[^"]+)"/g)) tecnico.terceros.push(`${pagina} → ${m[1]}`);
+    if (/document\.cookie|cookieStore/.test(t)) tecnico.cookies.push(pagina);
+    if (h.endsWith('.html') && !/<meta name="robots" content="[^"]*noindex/.test(t) && !t.includes('href="/privacidad/"')) tecnico.sinPrivacidad.push(pagina);
   }
   // Páginas fuera del mapa del sitio (22-12-2026): toda página pública (index.html, sin noindex ni 404) debe estar
   // en /sitemap.xml para que los buscadores la encuentren. Se añadió al ver que faltaban las tandas de práctica.
@@ -329,6 +343,9 @@ const kpis = {
     imagenesSinAlt: tecnico.imagenesSinAlt,
     paginasSinDescripcion: tecnico.sinDescripcion,
     paginasFueraDelMapa: tecnico.fueraDelMapa,
+    cargasDeTerceros: tecnico.terceros,
+    archivosConCookies: tecnico.cookies,
+    paginasSinPrivacidad: tecnico.sinPrivacidad,
     // Fichas sin imagen propia para compartir (public/og/<sección>/<ficha>.png): se arregla con `npm run og`
     // y juegos y experimentos (public/og/juegos/…), desde el 27-12-2026
     juegosSinImagenOg: paginasDeJuego().filter((j) => !fs.existsSync(path.join(RAIZ, 'public/og', `${j}.png`))),
@@ -403,7 +420,10 @@ ${pantallas?.largas.length ? 'Demasiado largas en el móvil: ' + pantallas.larga
 | Fichas y juegos sin imagen para compartir | ${t.fichasSinImagenOg.length + t.juegosSinImagenOg.length} ${ok(t.fichasSinImagenOg.length + t.juegosSinImagenOg.length === 0)} | 0 |
 | Fichas sin dibujo (los cuentos animados usan su portada) | ${t.fichasSinDibujo.length} ${ok(t.fichasSinDibujo.length === 0)} | 0 |
 | Páginas fuera del mapa del sitio (sitemap.xml) | ${t.paginasFueraDelMapa.length} ${ok(t.paginasFueraDelMapa.length === 0)} | 0 |
-${t.paginasFueraDelMapa.length ? '\nFuera del mapa del sitio: ' + t.paginasFueraDelMapa.join(', ') + '\n' : ''}${t.juegosSinImagenOg.length ? '\nJuegos sin imagen para compartir (ejecuta `npm run og`): ' + t.juegosSinImagenOg.join(', ') + '\n' : ''}${t.fichasSinImagenOg.length ? '\nSin imagen para compartir (ejecuta `npm run og`): ' + t.fichasSinImagenOg.join(', ') + '\n' : ''}${t.fichasSinDibujo.length ? '\nSin dibujo (añádelo en src/data/dibujos.ts): ' + t.fichasSinDibujo.join(', ') + '\n' : ''}${t.detalleEnlacesRotos.length ? '\nEnlaces rotos:\n' + t.detalleEnlacesRotos.map((e) => '- ' + e).join('\n') : ''}
+| Cosas de otras empresas que se cargan solas al abrir una página | ${t.cargasDeTerceros.length} ${ok(t.cargasDeTerceros.length === 0)} | 0 |
+| Archivos nuestros que usan cookies | ${t.archivosConCookies.length} ${ok(t.archivosConCookies.length === 0)} | 0 |
+| Páginas sin enlace a Privacidad | ${t.paginasSinPrivacidad.length} ${ok(t.paginasSinPrivacidad.length === 0)} | 0 |
+${[...t.cargasDeTerceros, ...t.archivosConCookies, ...t.paginasSinPrivacidad].length ? '\n⚠️ Privacidad: ' + [...t.cargasDeTerceros, ...t.archivosConCookies, ...t.paginasSinPrivacidad].slice(0, 10).join(', ') + '\n' : ''}${t.paginasFueraDelMapa.length ? '\nFuera del mapa del sitio: ' + t.paginasFueraDelMapa.join(', ') + '\n' : ''}${t.juegosSinImagenOg.length ? '\nJuegos sin imagen para compartir (ejecuta `npm run og`): ' + t.juegosSinImagenOg.join(', ') + '\n' : ''}${t.fichasSinImagenOg.length ? '\nSin imagen para compartir (ejecuta `npm run og`): ' + t.fichasSinImagenOg.join(', ') + '\n' : ''}${t.fichasSinDibujo.length ? '\nSin dibujo (añádelo en src/data/dibujos.ts): ' + t.fichasSinDibujo.join(', ') + '\n' : ''}${t.detalleEnlacesRotos.length ? '\nEnlaces rotos:\n' + t.detalleEnlacesRotos.map((e) => '- ' + e).join('\n') : ''}
 ${t.paginas === 0 ? '\n⚠️ No hay carpeta dist/: ejecuta `npm run build` antes.' : ''}`);
 
 // ---------- audiencia (si la acción de GitHub ha descargado los datos) ----------
