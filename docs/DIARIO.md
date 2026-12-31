@@ -12,6 +12,8 @@
 - **Para que no se olvide**: sección «Legalidad» en `CLAUDE.md` (qué mirar en cada propuesta y una revisión al mes) y tres KPIs de privacidad, con objetivo 0.
 - **Revisor de rigor legal**: cuatro obligatorios; tres hechos y uno pendiente de Miguel (nombre y apellidos del responsable). **Lector escéptico, pedagógica y voz alta** (otro revisor): cinco, hechos. El formulario se ha probado con Cloudflare simulado en cuatro situaciones.
 
+- **Pregunta de Miguel** (cómo se demuestra que se ha contestado): las peticiones sobre datos y sus respuestas se guardan hasta tres años, y la página lo dice. El procedimiento, en `CLAUDE.md`.
+
 **Sin comprobar**: la web publicada (dirección bloqueada desde aquí): qué cookies salen de verdad y el recuadro real de Cloudflare. El texto del BOE no se pudo abrir en todos los casos. No lo ha visto un abogado.
 
 **KPIs**: páginas 147 → 148 · cosas de otras empresas que se cargan solas 0 · cookies nuestras 0 · páginas sin enlace a Privacidad 0 · enlaces rotos 0 ✅
