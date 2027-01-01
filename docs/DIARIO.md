@@ -1,5 +1,25 @@
 # Diario de mejoras
 
+## 2027-01-01 (viernes, 7.ª revisión) · «Porquesí»: dos jefes que ya no son un duelo
+
+(Miguel aprobó y publicó hoy la PR #124. Sigue lo que pidió esta tarde: que el juego no se repita.)
+
+**Hecho**
+- **Doña Ganga** (mercado): ahora hay que **desinflarle el cartel**. Cada frase sube el precio de la campana; se le pregunta cómo lo sabe y se decide si la frase se queda o qué trampa es. Dos son buenas razones. Al final, hay que descubrir lo que el cartel se calla.
+- **Su Canto, el gallo** (bosque): ya no se le discute, **se hace la prueba**. Quien juega elige qué probar, dice antes qué tendría que pasar y lo mira. Una prueba no sirve, porque saldría igual en los dos casos. Hay que convencerlo para que calle una mañana.
+- **Los dos se juegan sueltos** (`juego.html?ir=ganga` y `?ir=gallo`, unos cinco minutos), para clase y para revisarlos sin jugar una hora.
+- Al fallar se explica y se vuelve a intentar, sin pistas ni comodines. Código en `jefes.js`.
+- **Lector escéptico, pedagógica y voz alta** (un revisor, jugando antes de ver el código): siete obligatorios, hechos (una regla sobre los tigres llevaba a la misma trampa que enseñaba; se trataba como error desconfiar con razón). No ha releído los arreglos.
+- **Rigor lógico y QA** (otro revisor, 192 partidas): un obligatorio, hecho, y el modo Reto ahora quita más aguante, porque casi no se podía perder. Después repetí yo 18 partidas y probé las entradas sueltas.
+- Sin *issues* de lectores. PR #54 sin tocar.
+
+**Sin comprobar**: si se hace menos repetitivo para una persona. En un móvil de verdad, en Safari y con lector de pantalla. La web publicada respondió, pero la copia que se pudo leer era de esta mañana.
+
+**KPIs antes → después**
+- Jefes con su propia forma de jugar 0 → 2 de 7 · fichas 79 y páginas 150 (sin cambios) · /juegos/porquesi/ 6,5 → 7,4 de 10 pantallas · enlaces rotos 0 · demasiado largas 0 ✅ · privacidad, los tres a 0 ✅ · Lighthouse 100 en todo. Audiencia: 3 cargas reales en 30 días.
+
+**Siguiente**: don Porfirio, el jefe del hotel, también a su manera; otro cuento animado. Domingo 3: resumen semanal y primera revisión legal.
+
 ## 2027-01-01 (viernes, 6.ª revisión) · «Porquesí»: se aprende fallando
 
 (Miguel aprobó y publicó hoy la PR #123. Después, jugando, no entendió las mejoras de nivel ni las pistas, y no le gusta que existan: se aprende fallando y viendo el error, no saltándoselo.)

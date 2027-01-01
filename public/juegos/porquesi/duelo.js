@@ -20,18 +20,20 @@ function siguiente(st,c,G,zi,U){
 
 async function jugar(c,quien,G,zona,U){
  const zi={mercado:1,bosque:2,castillo:3,puerto:4,molino:5}[zona]||0,max=100+G.mej.clar*20+Math.min(G.niv-1,10)*10,reto=G.modo==='reto',ESC=U.escena;
- const st={turno:0,mazo:mazo(c,G,zona),fallados:[],vistos:[]};st.todo=st.mazo&&[...st.mazo];
+ const PL=c.jefe&&window.PLANTA&&PLANTA[c.jefe],st={turno:0,mazo:PL?[]:mazo(c,G,zona),fallados:[],vistos:[]};st.todo=st.mazo&&[...st.mazo];
  let conv=c.conv,clar=max,racha=0,xp=0;
  const info=k=>FAL[k]||SES[k],conocidas=()=>c.espejo?Object.keys(SES):Object.keys(G.fal).filter(k=>FAL[k]);
  ESC.abre({quien,bicho:c.jefe||(c.caso?'movil':c.espejo?'reflejo':c.pool[0]),zona:c.fondo||zona});
- const barras=()=>U.barras({quien:c.nom||quien.n,que:c.nom?'fuerza':'convicción',conv:Math.max(0,conv),convMax:c.conv,clar:Math.max(0,clar),clarMax:max,reto});
+ const barras=()=>U.barras({quien:c.nom||quien.n,que:PL?PL.que:c.nom?'fuerza':'convicción',conv:Math.max(0,conv),convMax:c.conv,clar:Math.max(0,clar),clarMax:max,reto});
  // En los casos de hoy (c.nom) los mensajes cuentan una historia: lo fallado vuelve antes del último, y se gana al resolverlos todos.
  const vuelve=a=>{if(!c.nom)st.fallados.push(a);else st.mazo.splice(Math.max(0,st.mazo.length-1),0,a)};
  const pega=n=>{conv=c.nom?Math.max(8,conv-n):conv-n;ESC.golpe(n);U.son('golpe');barras()},pierde=n=>{if(reto)clar-=n;G.fallos++;racha=0;ESC.herida(reto?n:0);U.son('mal');barras()};
  const carta=k=>`<span class="cara">${U.cara(k)}</span>`;
  const ficha=k=>{const f=info(k);return `<div class="nueva">${FAL[k]?U.cara(k,'g'):''}<div><p class="etq">${FAL[k]?'Falacia':'Sesgo'}</p><h2>${f.n}${f.l?` <small>(${f.l})</small>`:''}</h2><p><b>${f.d}</b></p></div></div>${f.s?`<p>${U.tilin} <b>Cómo pillarla:</b> ${f.s}</p>`:''}<p><b>Cómo contestar:</b> ${f.a}</p>`};
  barras();
- while(conv>0&&clar>0){
+ // Los jefes de jefes.js no son un duelo: tienen su propia forma de jugar.
+ if(PL){const cu=(k,q)=>{if(k&&G.fal[k])G.fal[k][q]++};if(await PL.juega({G,U,reto,baraja,pide:U.pide,pega:n=>{conv=Math.max(conv-n,4);ESC.golpe(n);U.son('golpe');barras()},pierde:n=>pierde(Math.round(n*1.7)),vivo:()=>clar>0,bien:k=>{G.aciertos++;xp+=14;cu(k,'ok')},mal:k=>cu(k,'mal')})){conv=0;barras()}}
+ while(!PL&&conv>0&&clar>0){
   if(c.nom&&!st.mazo.length){conv=0;barras();break}
   const a=siguiente(st,c,G,zi,U);
   if(a.ronda){st.turno++;const R=a.ronda;ESC.habla();const b=R.bien;const r=await U.pide(R.html);const si=b(r);
@@ -92,7 +94,7 @@ async function jugar(c,quien,G,zona,U){
  }
  const gana=conv<=0;G.xp+=xp;
  if(gana){const mon=c.nom?0:c.jefe?25:c.espejo?0:10;G.monedas+=mon;if(!G.gan.includes(c.id))G.gan.push(c.id);ESC.vence();U.son('gana');
-  const k=c.pool&&c.pool[0],l=c.jefe||c.caso?[...new Set((JEFES[c.jefe]||HOY[c.caso]).map(a=>a.f).filter(Boolean))]:null;
+  const k=c.pool&&c.pool[0],l=PL?PL.f:c.jefe||c.caso?[...new Set((JEFES[c.jefe]||HOY[c.caso]).map(a=>a.f).filter(Boolean))]:null;
   await U.pide(`<h2>${c.caso?'¡Caso resuelto!':c.jefe||c.espejo?'¡Duelo ganado!':'¡Fuera, bicho!'}</h2>${mon?`<p>+${mon} monedas · +${xp} de experiencia</p>`:`<p>+${xp} de experiencia</p>`}${k?`<div class="real"><p class="etq">Fuera de Porquesí</p><p><b>${FAL[k].n}.</b> ${FAL[k].v}</p></div>`:l?`<p>${c.caso?'Lo que había detrás: ':'Venían mezcladas: '}${l.map(x=>'«'+FAL[x].n+'»').join(', ')}.</p>`:''}<div class="ops"><button class="go" data-r="x">Seguir</button></div>`);
   await U.nivel()}
  else{ESC.pierde();const p=Object.keys(G.fal).filter(k=>FAL[k]&&G.fal[k].mal).sort((a,b)=>flojo(G,b)-flojo(G,a))[0];

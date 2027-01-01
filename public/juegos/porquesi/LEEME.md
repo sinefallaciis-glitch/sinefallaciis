@@ -7,7 +7,7 @@ te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión
 - También en `datos.js`: `HOY`, los casos de «Tu barrio», y `JEFES.sinfin` (30-12-2026). Llevan `de` (de dónde sale el mensaje), `p` cuenta lo que se ve al mirar un poco más y `x` son falacias que también podrían valer y por eso no salen como opción.
 - `numeros.js`: lo del Puerto de los Números (30-12-2026): `GRAF` (gráficas de barras) y tres retos: el eje, los barcos que vuelven (superviviente) y la oca de la aduana (tasa base).
 - `razones.js`: lo del Molino de las Razones (1-1-2027): `MOLER`, los cuatro casos de sacos, y su reto.
-- `mundo.js`: mapas, habitantes y guiones. `duelo.js`: los duelos. `rondas.js`: las rondas cortas (`FRASES`, `ARREGLA` y la pareja). `retos.js`: anclaje, confirmación, coste hundido y el juicio. `pixel.js`: todo el arte, por código. `motor.js`: lo demás.
+- `mundo.js`: mapas, habitantes y guiones. `duelo.js`: los duelos. `rondas.js`: las rondas cortas (`FRASES`, `ARREGLA` y la pareja). `jefes.js`: los jefes que no son un duelo. `retos.js`: anclaje, confirmación, coste hundido y el juicio. `pixel.js`: todo el arte, por código. `motor.js`: lo demás.
 
 ## Añadir
 - **Un argumento**: a `ARG`, con `t` (trozos), `k` (dónde está la trampa), `p` (qué contesta a «¿Cómo lo sabes?»), `r` (buena, [trampa, cuál], floja) y `e`. Sin trampa: `f:null` y `z` (zona). Al final de los suyos: las partidas guardan su número de orden (`usados`).
@@ -48,6 +48,14 @@ te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión
 - Ni pistas, ni comodines, ni mejoras que ayuden a saltarse el error: se quitaron. Al fallar se enseña qué contesta la otra persona a «¿Cómo lo sabes?» (`p`), se tacha lo que no era y se vuelve a intentar; al segundo fallo se dice dónde estaba la trampa y por qué (`e`).
 - En Paseo no se pierde un duelo. En Reto hay una barra de aguante, que crece sola con el nivel.
 - Las cuatro preguntas de la campana (`PREG`) se ganan con los trozos y son para llevárselas fuera del juego, no botones.
+
+## Jefes con su propia forma de jugar (`jefes.js`, 1-1-2027)
+- `PLANTA[jefe] = {f, que, juega(J)}`. Si un jefe está ahí, `duelo.js` pone la barra, el principio y el final, y lo de en medio lo lleva `juega`. Los demás jefes siguen con sus frases de `JEFES`.
+- **Doña Ganga** (`CARTEL`, `CALLA`): un cartel hinchado. Cada frase sube el precio; se tachan las que no dicen nada de la campana y se busca lo que el cartel se calla. Dos frases son buenas. **Las cuentas tienen que cuadrar**: 90 − 66 de trampas = 24; − 14 por estar rota = 10.
+- **Su Canto** (`NOCHE`, `CADENA`): se hace la prueba. Se elige qué probar, se dice antes qué tendría que pasar si él tuviera razón y se mira. Una de las pruebas no sirve porque saldría igual en los dos casos.
+- Al fallar se explica y se vuelve a intentar; en Reto baja el aguante. Unos 15-18 toques sin fallar: no pasar de ahí.
+- Se juegan sueltos en `juego.html?ir=ganga` y `?ir=gallo` (no guarda nada): para clase y para revisarlos sin jugar una hora.
+- Quedan por cambiar: don Porfirio, don Redondo, el Bachiller Pillatodo y el Sinfín.
 
 ## Reglas
 - Nada de reyes, gobiernos ni otras instituciones, ni de broma. El último jefe es el dueño de un hotel. Por dentro se sigue llamando `rey`, y su zona `castillo`, para no romper las partidas guardadas.

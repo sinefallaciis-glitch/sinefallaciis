@@ -26,7 +26,7 @@ import PortadaJuego from '../../components/PortadaJuego.astro';
   <p class="meta">Alrededor de hora y media, o algo más si pasas por el puerto y por el molino. Se juega tocando, con ratón o con teclado, sin prisas ni reflejos. La partida se guarda sola en tu dispositivo (hay sitio para tres) y no se envía nada.</p>
 
   <h2>¿Solo tienes un rato?</h2>
-  <p class="porquesi-intro">Tres zonas se pueden jugar sueltas, sin haber pasado por el resto. Así no se guarda la partida.</p>
+  <p class="porquesi-intro">Tres zonas y dos jefes se pueden jugar sueltos, sin haber pasado por el resto. Así no se guarda la partida.</p>
 
   <h3>El Molino de las Razones (una media hora)</h3>
   <p class="porquesi-intro">
@@ -50,6 +50,13 @@ import PortadaJuego from '../../components/PortadaJuego.astro';
   </p>
   <Juego src="/juegos/porquesi/juego.html?ir=barrio" titulo="Porquesí: Tu barrio" texto="Ir directo a «Tu barrio»" barra />
 
+  <h3>Dos jefes sueltos (unos cinco minutos cada uno)</h3>
+  <p class="porquesi-intro">
+    Una vendedora ha llenado un cartel de motivos para pagar noventa monedas por una campana: ¿cuántos valen? Y un gallo asegura que el sol sale porque canta él: no lo discutas, haz la prueba.
+  </p>
+  <Juego src="/juegos/porquesi/juego.html?ir=ganga" titulo="Porquesí: el cartel de Doña Ganga" texto="Desinflar el cartel" barra />
+  <Juego src="/juegos/porquesi/juego.html?ir=gallo" titulo="Porquesí: la prueba del gallo" texto="Hacer la prueba del gallo" barra />
+
   <h2>Cómo se juega</h2>
   <ul>
     <li><strong>Encuentra la trampa.</strong> Alguien te da sus razones: toca el trozo que no se sostiene. A veces no hay trampa y tiene razón.</li>
@@ -57,6 +64,7 @@ import PortadaJuego from '../../components/PortadaJuego.astro';
     <li><strong>Ponle nombre.</strong> Cada falacia que descubres pasa a tu cuaderno, con su definición y cómo pillarla.</li>
     <li><strong>Contesta.</strong> Con la respuesta que la desmonta. Cuidado: es fácil contestar a una trampa con otra.</li>
     <li><strong>Arregla razones.</strong> Entre medias hay rondas cortas: reconocer una trampa entre tres frases de hoy, o cambiar una mala razón por una que sí vale.</li>
+    <li><strong>Gana a los jefes a su manera.</strong> A la primera hay que desinflarle un cartel lleno de trampas. Al gallo que dice que levanta el sol, hacerle una prueba.</li>
     <li><strong>Elige razones.</strong> En el molino no basta con pillar trampas: hay que encontrar las razones buenas y no sacar de ellas más de lo que dan.</li>
     <li><strong>Comprueba.</strong> En el grupo del barrio, decide qué mirar para saber si un mensaje es cierto. Las apariencias engañan, en los dos sentidos.</li>
     <li><strong>Vigila tu cabeza.</strong> En algunos retos nadie te engaña: los sesgos los pones tú.</li>
