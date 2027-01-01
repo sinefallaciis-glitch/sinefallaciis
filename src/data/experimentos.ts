@@ -5,7 +5,7 @@
 // Títulos, preguntas e introducciones nunca nombran la falacia ni el sesgo. Orden: del más fácil al más difícil dentro de cada grupo.
 export interface Experimento {
   id: string;
-  componente: 'maquina' | 'patio' | 'diana' | 'remedio' | 'podcast' | 'detector' | 'cables' | 'buho' | 'caballo';
+  componente: 'maquina' | 'patio' | 'diana' | 'remedio' | 'podcast' | 'detector' | 'cables' | 'buho' | 'caballo' | 'fuente-snow';
   titulo: string;
   pregunta: string; // en la tarjeta del listado
   intro: string; // HTML: lo que hace falta saber para jugar
@@ -71,6 +71,20 @@ export const experimentos: Experimento[] = [
     cierre: 'Esas pistas que se dan sin querer tienen nombre: el <strong>efecto Hans el Listo</strong>. Lo que pasó en Berlín, en <a href="/historias/el-caballo-hans/">Hans, el caballo que sabía contar</a>.',
     nombre: 'el efecto Hans el Listo',
     pensar: 'Una amiga dice que su perro entiende la palabra «parque», porque se pone a saltar cada vez que ella la dice. ¿Qué probarías para saber si es la palabra o es otra cosa?',
+  },
+  {
+    id: 'aire-o-agua',
+    componente: 'fuente-snow',
+    titulo: '¿Aire o agua?',
+    pregunta: 'En un barrio enferma mucha gente a la vez y casi todos culpan al mal olor. ¿Cómo sabrías si tienen razón?',
+    intro: 'Esto pasó de verdad, en Londres, en 1854. Recorre el barrio, decide qué preguntar y <strong>busca pruebas que convenzan a quien no está de acuerdo contigo</strong>.',
+    desde9: true,
+    duracion: '10 minutos',
+    explicacion: 'Casi todos los enfermos vivían cerca de la fuente, pero eso encajaba con las dos ideas: bebían la misma agua y respiraban el mismo aire. Las pruebas que servían eran las que separaban una cosa de la otra: quien respiraba aquel aire y no enfermaba, y quien enfermó lejos de él. Y el brote ya estaba bajando cuando quitaron la manivela.',
+    ficha: '/historias/john-snow-y-el-colera/',
+    cierre: 'Creer que algo es la causa porque va antes, o porque va junto, es la <a href="/falacias/causa-falsa/">causa falsa</a>. La historia completa, en <a href="/historias/john-snow-y-el-colera/">John Snow y la fuente de Broad Street</a>.',
+    nombre: 'la causa falsa',
+    pensar: 'Varias personas se ponen malas del estómago después de una fiesta. Todas comieron tarta. ¿A quién más le preguntarías, además de a los enfermos?',
   },
   {
     id: 'la-regla-secreta',

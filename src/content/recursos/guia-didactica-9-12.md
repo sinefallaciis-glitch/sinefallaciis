@@ -274,6 +274,9 @@ brote ya estaba bajando cuando quitaron la manivela de la bomba.
 **Antes de leer:** «Si en el cole mucha gente se pusiera mala del estómago a la vez, ¿qué preguntaríais para
 averiguar por qué?».
 
+**Para investigar juntos:** antes de leer, proyectad el experimento [¿Aire o agua?](/juegos/experimentos/aire-o-agua/). Repartid los sitios entre los
+grupos y votad sobre todo qué pruebas llevar a la reunión. A solas dura unos 10 minutos; con toda la clase, reservad más tiempo.
+
 **Durante:**
 - En los casos que no encajan (la cervecería, el asilo y la señora de Hampstead): «¿Por qué son importantes
   estos casos? ¿Qué le dicen a Snow?».

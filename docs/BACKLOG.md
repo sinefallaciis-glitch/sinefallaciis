@@ -93,10 +93,12 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
   para clase en papel (el mismo retrato para todos, contando el truco al acabar). Leer el artículo de Carlson (1985), que solo se ha visto a través de otros autores.
 - **«Experimentos»** (/juegos/experimentos/, 27-12): los ocho, reunidos y sin destripar la trampa. Uno nuevo: `src/data/experimentos.ts`, su componente en `[experimento].astro` y su dibujo en `PortadaJuego.astro`; reservar su hueco
   con `:empty` para que el texto no salte. Si gusta: enlazarlos en /para/9-12/ (está en 9,7 de 10: quitar algo antes).
-- **«El caballo que sumaba»** (31-12; `src/components/Caballo.astro`, en la historia de Hans, 8,6 de 16 pantallas). Si gusta: investigar otras historias, que son 6 y solo una se toca (John Snow: decidir a quién preguntar y qué casos no encajan; James Lind: repartir a los marineros cambiando una sola cosa; los rayos N: quitar la pieza a escondidas).
+- **«El caballo que sumaba»** (31-12; `src/components/Caballo.astro`, en la historia de Hans, 8,6 de 16 pantallas). Si gusta: investigar otras historias (James Lind: repartir a los marineros cambiando una sola cosa; los rayos N: quitar la pieza a escondidas).
+- **«¿Aire o agua?»** (1-1; `src/components/FuenteSnow.astro`, en la historia de John Snow, 14,4 de 16 pantallas: no alargarla). Si gusta: una segunda parte con las dos compañías de agua (repartir casas y comparar por cada 10.000), una versión en papel para clase (una tarjeta por sitio) y el caso de la tarta de la fiesta, más corto, para practicar lo mismo con algo de hoy.
 - **El faro de las trampas** (juego de Miguel, 24-12; /juegos/): textos en `T`, `C`, `DE`; enlaces a fichas en `FI` y `src/data/faro.ts`.
 
 ## P2
+- **Letra al 200 % en el móvil**: las fichas se salen de la pantalla por los lados (visto el 1-1 en la de John Snow; vienen al menos de las tarjetas del pie y de un enlace largo). Revisar en todas las fichas.
 - **Glosario en 17,1 de 20 pantallas** (26-12, «Más en» dentro del desplegable): sitio para ~7 términos (ensayo controlado,
   grupo de comparación, encuadre…). /para/9-12/ en 9,8 de 10 y /para/adultos/ en 9,9: no añadir nada sin quitar algo. Fichas en 16,0 justas (verdad ilusoria): la medida
   varía ±0,3, vigilar que no salten.

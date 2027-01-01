@@ -19,6 +19,7 @@ import Patio from '../../components/Patio.astro';
 import Cables from '../../components/Cables.astro';
 import Buho from '../../components/Buho.astro';
 import Caballo from '../../components/Caballo.astro';
+import FuenteSnow from '../../components/FuenteSnow.astro';
 import { secciones, getSeccion, publicos, urlPublico } from '../../data/secciones';
 import { fichasDe, formatoFecha, relacionadas, ideasDeCuento, cuentosSobre } from '../../data/contenido';
 import { palabrasDeFichas } from '../../data/glosario';
@@ -198,6 +199,7 @@ const datosEstructurados = [
     {(f.body ?? '').includes('data-cables') && <Cables />}
     {(f.body ?? '').includes('data-buho') && <Buho />}
     {(f.body ?? '').includes('data-caballo') && <Caballo />}
+    {(f.body ?? '').includes('data-fuente-snow') && <FuenteSnow />}
 
     {cuentosPeques.length > 0 && (
       <aside class="para-peques no-imprimir" aria-labelledby="para-peques">

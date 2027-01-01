@@ -13,6 +13,7 @@ import Patio from '../../../components/Patio.astro';
 import Cables from '../../../components/Cables.astro';
 import Buho from '../../../components/Buho.astro';
 import Caballo from '../../../components/Caballo.astro';
+import FuenteSnow from '../../../components/FuenteSnow.astro';
 import { experimentos, urlExperimento } from '../../../data/experimentos';
 
 export const getStaticPaths = () =>
@@ -39,6 +40,7 @@ const c = e.componente;
     {c === 'cables' && <Cables />}
     {c === 'buho' && <Buho />}
     {c === 'caballo' && <Caballo />}
+    {c === 'fuente-snow' && <FuenteSnow />}
     {c === 'maquina' && <Maquina />}
     {c === 'remedio' && <Remedio />}
     {c === 'podcast' && <Podcast />}
