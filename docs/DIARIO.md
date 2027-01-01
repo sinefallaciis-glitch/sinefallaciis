@@ -1,5 +1,24 @@
 # Diario de mejoras
 
+## 2027-01-01 (viernes, 5.ª revisión) · «Porquesí», más corto, más variado y sin rey
+
+(Miguel aprobó y publicó hoy la PR #122. Después jugó en su móvil y pidió tres cambios.)
+
+**Hecho**
+- **Fuera la «corazonada»**: era una carta que brillaba y a veces se equivocaba, a propósito, para que nadie se fiara de la primera impresión. No se entendía y no aportaba nada. La cuarta pregunta de la campana, que servía para quitarla, ahora es «¿Y si tuviera razón?» y dice si hay trampa.
+- **Fuera el rey**: se podía leer como un ataque a la monarquía. El castillo es ahora el Gran Hotel de Paja y el último jefe, su dueño, don Porfirio, que se quejaba porque la campana no dejaba dormir a los huéspedes. También salen la corte, la ministra, el duque, la reina vecina, los alcaldes y la palabra «reino». Las partidas guardadas siguen valiendo.
+- **Duelos más cortos y variados**: solo la primera ronda tiene los tres pasos (encontrar, nombrar, contestar). Después se alternan, y lo que ya se reconoce bien no se vuelve a preguntar. Con los vecinos entran tres rondas nuevas: reconocer una trampa entre tres frases de hoy, **arreglar** una mala razón y elegir cuál de dos se sostiene. 48 frases y 15 razones nuevas.
+- **Dos reglas nuevas en `CLAUDE.md`**: nada de monarquía ni otras instituciones, tampoco en broma; y variar y acortar antes de añadir más de lo mismo.
+- **Revisión** (un revisor: lógica, lector escéptico, pedagógica y voz alta, sobre el texto, sin jugar): trece obligatorios, hechos (frases que podían pasar por otra falacia, una razón «buena» que no sostenía la idea, un manto que aún parecía de rey).
+- **QA** (hecho por mí, con un programa que juega): las zonas de la aventura, el puerto, el molino y seis vecinos del barrio, en varios tamaños; la aldea y el hotel, también con letra al 200 %. Sin bloqueos.
+
+**Sin comprobar**: si de verdad se hace menos repetitivo, que solo lo puede decir una persona jugando. Tampoco en Safari.
+
+**KPIs antes → después**
+- Toques para ganar todos los duelos de la aventura y del barrio sin fallar 341 → 252 (un vecino, de 12-15 a 9; un jefe, de 23 a 16) · enlaces rotos 0 · demasiado largas 0 ✅ · privacidad, los tres a 0 ✅.
+
+**Siguiente**: que los jefes también se jueguen de otra forma; otro cuento animado.
+
 ## 2027-01-01 (viernes, 4.ª revisión) · «Porquesí»: no basta con pillar la trampa, hay que comprobar si es verdad
 
 (Miguel aprobó y publicó hoy la PR #121, el cuento del hipopótamo Hugo.)

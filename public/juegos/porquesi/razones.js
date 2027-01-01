@@ -11,7 +11,7 @@ window.MOLER={
    {t:'«Quien no quiere cambiarla es un tacaño»',d:'«Hablo de mi cuñado. Un poco tacaño sí que es.»',v:0,f:'adhominem',e:'Puede que lo sea. La grieta mide lo mismo.'}],
   h:[['«Hay que cambiar el aspa antes de que llegue el invierno»',1],['«Hay que cambiar todas las aspas del molino»',0,'Los sacos solo hablan de una. Esa conclusión pide más harina de la que hay.'],['«No sabemos si al aspa le pasa algo»',0,'Hay una grieta que crece y una experta que la ha mirado. Algo sí sabemos.']]},
  tesoro:{i:'Debajo del molino hay un tesoro',q:'¿Qué podemos decir con lo que ha salido?',
-  s:[{t:'«Lo decía mi abuelo, que fue alcalde»',d:'«A él se lo contó un señor en una feria. Verlo, no lo vio.»',v:0,f:'autoridad',e:'Ser alcalde no le hacía ver debajo del suelo. Y no lo vio.'},
+  s:[{t:'«Lo decía mi abuelo, que fue capitán de barco»',d:'«A él se lo contó un señor en una feria. Verlo, no lo vio.»',v:0,f:'autoridad',e:'Ser capitán no le hacía ver debajo del suelo. Y no lo vio.'},
    {t:'«He encontrado una cuchara muy vieja»',d:'«Estaba en el camino, entre un botón y una herradura.»',v:0,e:'En un camino se pierden cosas todos los días. Una cuchara no lleva hasta un tesoro.'},
    {t:'«Nadie ha demostrado que no lo haya»',d:'«Con los unicornios digo lo mismo.»',v:0,f:'ignorancia',e:'Con esa razón habría un tesoro debajo de cada casa.'},
    {t:'«¡Me haría tanta ilusión!»',d:'«Ya he elegido sombrero para cuando sea rico.»',v:0,f:'emocion',e:'Tener ganas de que algo sea verdad no lo hace verdad.'}],

@@ -39,6 +39,8 @@ Lee antes de trabajar: `docs/ESTRATEGIA.md` (qué y para quién), `docs/KPIS.md`
    **Ningún juego puede incitar o enseñar a manipular** (Miguel, 31-12-2026: descartó uno en el que se montaban trucos para vender). Quien juega está siempre del lado de quien los descubre, los desmonta o contesta; nunca del que engaña, ni «de ensayo».
    **El juego grande** (Miguel, 29-12-2026: los juegos de 5 minutos se le quedan «simplones»): «Porquesí» (`public/juegos/porquesi/`, ver su `LEEME.md`) es una aventura 2D larga, con zonas, duelos y partida guardada, y **se mejora un poco en cada iteración, igual que la web**:
    una zona, falacias o sesgos nuevos, más argumentos o pulir lo que aburra. Mejor ampliar este que hacer otro juego corto. Un juego sobre pensamiento crítico **tiene que nombrar, definir y hacer usar las falacias o los sesgos**: una historia que solo los lleva de fondo no enseña (descartado por eso el del periódico, «Se dice, se comenta»).
+   **Que no se repita** (Miguel, 1-1-2027, sobre «Porquesí»: «se vuelve repetitivo, puede llegar a aburrir»): antes de añadir más de lo mismo, variar la forma de jugar y acortar. Y nada que el juego señale
+   sin que se entienda al momento para qué sirve (la carta que brillaba y a veces se equivocaba se quitó por eso).
    **Equilibrio** (05-12-2026): los objetivos del trimestre están en `docs/KPIS.md` (OKR). Como mucho **un cuento
    por semana**, y solo de una idea que de verdad tenga sentido contar a peques y aún no tenga cuento. Ninguna
    página nueva o ampliada puede pasar del máximo de pantallas en el móvil; si una crece, se parte o se resume. Rápido, pero nunca a
@@ -99,6 +101,8 @@ Usa subagentes independientes para que el trabajo no se corrija a sí mismo:
   (+ caja con matiz). Sesgos: Qué es · Ejemplo · Por qué ocurre · Cómo protegerse.
 - Ejemplos **cotidianos y no partidistas** (casa, cole, trabajo, publicidad, redes). Nada de política de partidos,
   religión o colectivos concretos como blanco de ejemplos.
+  **Tampoco la monarquía** (Miguel, 1-1-2027: el rey de «Porquesí» se podía leer como un ataque; ahora es el dueño de un hotel). Por lo mismo, mejor sin gobiernos ni otras instituciones, ni en broma ni en un cuento fantástico:
+  quien hace trampas es una persona cualquiera, un vendedor, un vecino, un gallo.
 - **Cuentos para peques: nunca más solo texto** (decisión de Miguel del 24-12-2026: a los peques y a sus padres no les interesa un cuento que es
   solo texto). Un cuento nuevo se hace con ilustraciones propias, y se toca como un juego o se ve como un corto. Modelos: `public/cuentos-animados/`
   (motor común en `motor.js`; guion de cada cuento en `PASOS`; campo `animado` en la ficha; voces grabadas con `scripts/voces-cuentos/`, nunca la voz robótica del móvil; sonidos grabados de verdad, nunca pitidos ni risas leídas). Antes de escribir otro, mejor pasar a este formato uno de los que ya hay.
