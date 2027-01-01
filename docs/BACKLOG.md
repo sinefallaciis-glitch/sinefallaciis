@@ -7,6 +7,9 @@ Prioridad: **P1** = mueve un KPI en rojo · **P2** = mejora clara · **P3** = id
 Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con *pull request*).
 
 ## P1
+- **Legalidad** (31-12; ver `CLAUDE.md`): primera revisión mensual, domingo 3 de enero de 2027. Comprobar en la web publicada, con un navegador, qué cookies hay. Tras publicar, Miguel puede borrar en GitHub la clave `comentarios-sinefallaciis` y en Cloudflare el filtro Turnstile: ya no se usan.
+- **Nombre del responsable** en /privacidad/ (`src/data/contacto.ts`): preguntar a un profesional si basta el nombre de pila con un correo. Nunca poner los apellidos sin que Miguel lo diga.
+- **Volver a un formulario anónimo** solo si faltan comentarios, y con los mensajes en privado (nunca en GitHub público).
 - **Formatos que enganchen (O1, 13-12; uno al mes como mínimo, elegir por impacto):**
   - **«¿Te la cuelan?»** hecho el 20-12 (tanda 1, 9 publicaciones), **tanda 2 y tanda 3 el 22-12** (/practica/te-la-cuelan/tanda-3/,
     6: falsa equivalencia, pendiente resbaladiza, apelación a la mayoría, coste hundido, disponibilidad y una sin
@@ -133,7 +136,6 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
 - Añadir cada falacia nueva a la ruta que toque en `src/pages/empieza.astro` (las rutas se eligen a mano). Las rutas ya tienen 6 paradas: a partir de ahora, sustituir en vez de añadir.
 - Guía didáctica de cuentos: al publicar cada cuento nuevo, añadir su sección (ya están los dieciocho).
 - Cuento «El canguro Simón» (21-12, animado el 26-12; si se toca la historia, Rocío lleva verde las dos veces y cambia Simón): si gusta, hoja imprimible de la actividad «los dibujos sin pañuelo». La ficha «Sesgo de grupo» está en 15,7 de 16 pantallas: no alargarla.
-- Comprobar a diario las *issues* «[Lector]» que lleguen por el formulario de comentarios (activo desde el 29-11).
 - Imágenes para compartir (con dibujo desde el 27-12): al publicar una ficha o un juego, o al cambiar un título, un resumen o un dibujo, ejecutar `npm run og` (el KPI avisa si falta alguna, no si está anticuada). Sin imagen propia: /reto/, /empieza/, /glosario/ y las tandas de /practica/.
 - Glosario: añadir términos nuevos (ensayo controlado, grupo de comparación) cuando tenga sitio (ver P1). «A ciegas» y «placebo», hechos el 06-12: vigilar que «a ciegas» en sentido figurado no active el recuadro.
 - Más sesgos (hay 15; «Efecto de verdad ilusoria» hecho el 18-12): exceso de confianza, efecto de mera exposición (ojo: se parece a la verdad ilusoria; distinguir bien gustar de creer).

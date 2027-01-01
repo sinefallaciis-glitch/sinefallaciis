@@ -1,0 +1,85 @@
+---
+// Privacidad y aviso legal (31-12-2026, petición de Miguel). Cuenta lo que la web hace DE VERDAD y solo promete lo que Miguel puede cumplir y demostrar.
+// Si cambia un servicio externo, lo que se guarda en el dispositivo o la forma de escribirnos, se cambia esta página en la misma PR, y la fecha. Ver «Legalidad» en CLAUDE.md.
+import Base from '../layouts/Base.astro';
+import { RESPONSABLE, CORREO } from '../data/contacto';
+const ACTUALIZADA = '31 de diciembre de 2026';
+---
+
+<Base titulo="Privacidad y aviso legal" descripcion="Qué datos trata Sine Fallaciis, para qué, quién los recibe y cómo pedir que se borren. Sin anuncios, sin cuentas y sin cookies de seguimiento.">
+  <article class="ficha">
+    <p class="antetitulo">Información legal</p>
+    <h1>Privacidad y aviso legal</h1>
+    <p class="resumen">
+      Aquí no hay anuncios, ni cuentas, ni cookies de seguimiento. Puedes leer y jugar sin decirnos quién eres.
+    </p>
+
+    <h2>Quién está detrás</h2>
+    <p>
+      Sine Fallaciis es un proyecto personal, gratuito y sin anuncios. El responsable de la web y de los datos es {RESPONSABLE}.
+      Para cualquier cosa, escribe a <a href={`mailto:${CORREO}`}>{CORREO}</a>.
+    </p>
+
+    <h2>Qué datos se tratan</h2>
+    <ul>
+      <li><strong>Al visitar la web.</strong> Cloudflare, la empresa que la aloja, usa tu dirección IP (el número que identifica tu conexión) para enviarte las páginas y frenar ataques. Nosotros no guardamos tu dirección IP.</li>
+      <li><strong>Al contar las visitas.</strong> Cloudflare nos da totales: páginas vistas, país, tipo de dispositivo y web de la que se llega. Según Cloudflare, lo hace sin cookies. Nosotros no vemos quién eres. Esos totales son públicos: están en GitHub, junto al código de la web.</li>
+      <li><strong>Si nos escribes.</strong> Recibimos tu dirección de correo y lo que nos cuentes. Lo usamos para contestarte y mejorar la web. No publicamos tu mensaje. Si usamos inteligencia artificial para estudiar tu sugerencia, solo le pasamos la idea, sin datos que te identifiquen.</li>
+    </ul>
+    <p>No estás obligado a darnos ningún dato: puedes usar la web sin escribirnos. No vendemos datos ni hacemos perfiles.</p>
+
+    <h2>Lo que se queda en tu dispositivo</h2>
+    <p>
+      Algunos juegos y el reto del día guardan en tu navegador tu racha, tus récords, tu partida, el nombre que le pongas a tu personaje o si quieres
+      sonido. Así puedes seguir donde lo dejaste. No nos llega nada de eso. Para borrarlo, elimina los datos de este sitio en los ajustes del navegador.
+    </p>
+    <p>
+      No te mostramos un aviso de cookies porque no usamos cookies de publicidad ni de seguimiento. Si Cloudflare necesitara alguna para frenar un ataque, sería solo para eso.
+    </p>
+
+    <h2>Por qué usamos los datos, quién los recibe y cuánto se guardan</h2>
+    <p>
+      Tratamos estos datos por interés legítimo: hacen falta para que la web funcione, para mejorarla y para contestar a quien escribe. Si pides
+      algo sobre tus datos, los tratamos porque la ley nos obliga a atenderte. Después guardamos la petición y la respuesta por interés legítimo: poder demostrar que cumplimos.
+    </p>
+    <p>
+      Los datos los recibe Cloudflare y, si nos escribes, también Google, porque el correo es de Gmail. Son empresas de Estados Unidos, así que los datos pueden acabar allí. Las dos
+      declaran estar adheridas al Marco de Privacidad de Datos, un acuerdo que las obliga a proteger los datos que llegan de Europa. Así los tratan{' '}
+      <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a> y{' '}
+      <a href="https://policies.google.com/privacy?hl=es" rel="noopener">Google</a>.
+    </p>
+    <p>
+      Cada enero borramos los correos del año anterior, salvo los que sigan pendientes. Las peticiones sobre tus datos y nuestras respuestas las
+      guardamos tres años y las borramos en el enero siguiente. Los totales de visitas se guardan sin límite de tiempo, porque no identifican a nadie.
+      Los datos técnicos de las visitas los conserva Cloudflare el tiempo que fija esa empresa.
+    </p>
+
+    <h2>Tus derechos</h2>
+    <p>
+      Puedes pedir ver tus datos, corregirlos, borrarlos, llevártelos o limitar su uso. Escribe a{' '}
+      <a href={`mailto:${CORREO}`}>{CORREO}</a> y te contestaremos en un mes como mucho.
+    </p>
+    <p>
+      <strong>Derecho de oposición.</strong> Puedes oponerte en cualquier momento a que usemos tus datos por interés legítimo. Escríbenos y cuéntanos tu caso.
+    </p>
+    <p>
+      Hasta diciembre de 2026 hubo un formulario que publicaba los mensajes en GitHub sin pedir el nombre. Si quieres que borremos el tuyo, dinos en qué página
+      lo escribiste y qué decía.
+    </p>
+    <p>
+      Si crees que no lo hemos hecho bien, puedes reclamar ante la{' '}
+      <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.
+    </p>
+    <p>Si tienes menos de 14 años, escríbenos con tu madre, tu padre o quien te cuide.</p>
+
+    <h2>Sobre los contenidos</h2>
+    <ul>
+      <li><strong>Inteligencia artificial.</strong> Los textos, dibujos y juegos se preparan con ayuda de inteligencia artificial. Ningún texto, dibujo o juego se publica sin que una persona lo apruebe. Las voces están generadas por ordenador.</li>
+      <li><strong>Para aprender, no para decidir por ti.</strong> Nada de lo que hay aquí sustituye a un profesional de la salud, las leyes o el dinero.</li>
+      <li><strong>Uso libre.</strong> Puedes copiar y adaptar los contenidos si citas la fuente, con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="license">CC BY 4.0</a>. Los tipos de letra, los sonidos y los programas hechos por otros, incluido el que genera las voces, tienen su propia licencia.</li>
+      <li><strong>¿Algo que no debería estar aquí?</strong> Si ves un error, un dato personal o algo que te pertenece, escríbenos y lo revisaremos.</li>
+    </ul>
+
+    <p class="meta">Última actualización: {ACTUALIZADA}.</p>
+  </article>
+</Base>

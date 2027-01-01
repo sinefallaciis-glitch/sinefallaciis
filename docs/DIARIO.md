@@ -1,5 +1,24 @@
 # Diario de mejoras
 
+## 2026-12-31 (jueves, 4.ª revisión) · Privacidad, y los lectores escriben en privado
+
+**Petición de Miguel**: que la web cumpla siempre la ley que le toque, y prometer solo lo que se pueda demostrar. (Hoy aprobó y publicó las PR #114, #115, #116 y #117.)
+
+**Hecho**
+- **El formulario público se retira** y lo sustituye un botón para escribir por correo, en las mismas páginas. Los mensajes ya no se publican en GitHub y no se carga nada de Cloudflare para filtrarlos. En un mes habían llegado tres. Miguel quería seguir recibiendo comentarios y dejó la forma a nuestro criterio.
+- **Página nueva y corta, /privacidad/**, enlazada en el pie: quién responde, qué datos se tratan, quién los recibe, cuánto tiempo, derechos, uso de IA y licencia. Los datos de contacto, en `src/data/contacto.ts`.
+- **«Sobre»** dice que se hace con ayuda de IA. La licencia aclara que letras, sonidos y voces ajenos tienen la suya.
+- **Para que no se olvide**: sección «Legalidad» en `CLAUDE.md` y tres KPIs de privacidad, con objetivo 0.
+- Revisores: rigor legal, y lector escéptico con pedagógica y voz alta (dos rondas).
+
+**Sin comprobar**: la web publicada (dirección bloqueada desde aquí), así que no se sabe qué cookies salen de verdad. No lo ha visto un abogado.
+
+**KPIs**: páginas 147 → 148 · cosas de otras empresas que se cargan solas 0 · cookies nuestras 0 · páginas sin enlace a Privacidad 0 · enlaces rotos 0 ✅ · Lighthouse 99-100 en todo (antes, 96 en buenas prácticas por el filtro antirrobots)
+
+**El responsable** figura como «Miguel, su creador» y un correo. La revisión legal recomienda nombre y apellidos: puede considerarse incompleto. Miguel lo sabe, no quiere mostrarlos por ahora y lo ha dejado a nuestro criterio; se propone así, y consultarlo con un profesional.
+
+**Siguiente**: seguir con «Porquesí».
+
 ## 2026-12-30 (miércoles, 3.ª revisión) · «Porquesí» tiene puerto: discutir con números y gráficas
 
 **Hecho** (Miguel aprobó y publicó hoy la PR #113; sigue ampliándose el juego grande)
