@@ -1,0 +1,353 @@
+---
+// Experimento de la historia «John Snow y la fuente de Broad Street» (01-01-2027). Da vida al <div data-fuente-snow>.
+// 1) El plano encaja con las dos ideas (aire y agua). Se elige una pregunta que no dé la respuesta.
+// 2) Siete sitios (`LUGARES`): se predice qué tendría que pasar si la culpa fuera del agua o del aire (`predice`), se pregunta y se apunta. Uno no cuadra (`familia`), a propósito.
+// 3) La reunión (`bramble`): solo valen las pruebas que el aire no puede explicar (asilo y señora de Hampstead; la cervecería tiene otra explicación posible). Y hay que contar lo que no cuadra.
+// 4) ¿Fue la manivela? La gráfica (`DIAS`, tabla I de Snow, 1855) enseña que el brote ya bajaba.
+// Datos: Snow (1855). Bramble, los diálogos y las rayas del plano son inventados o aproximados. Sin prisa: nada depende del tiempo.
+---
+<style is:global>
+  .fuente-snow:empty { display: none; }
+  .fuente-snow { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; box-sizing: border-box; overflow-wrap: break-word; padding: 1rem; margin: 1rem 0; font-family: var(--sans); font-size: 1rem; line-height: 1.45; }
+  @media (max-width: 379px) { .fuente-snow { padding: 0.7rem; } }
+  .fuente-snow p { margin: 0.6rem 0; }
+  @media (scripting: enabled) { .fuente-snow:empty { display: block; min-height: min(calc(60vw + 9rem), 27rem); } }
+  @media (scripting: enabled) and (max-width: 379px) { .fuente-snow:empty { min-height: calc(60vw + 10.25rem); } }
+  @media (scripting: enabled) and (max-height: 450px) { .fuente-snow:empty { min-height: 18rem; } }
+  .fuente-snow [data-mensaje] { outline: none; }
+  .fuente-snow .oido { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .fuente-snow svg.escena { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 auto; border-radius: 8px; }
+  .fuente-snow .opciones { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin: 0.6rem 0 0; }
+  .fuente-snow .opciones.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 21.2em) { .fuente-snow .opciones.dos { grid-template-columns: minmax(0, 1fr); } }
+  .fuente-snow button { font: inherit; font-weight: 600; min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid #857b6c; border-radius: 8px; background: #fffdf9; color: #1f1b16; cursor: pointer; text-align: left; touch-action: manipulation; }
+  .fuente-snow .dos button { text-align: center; }
+  .fuente-snow button.clave { background: #1f1b16; color: #fffdf9; }
+  .fuente-snow button.ancho { grid-column: 1 / -1; }
+  .fuente-snow button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .fuente-snow button[aria-disabled='true'] { opacity: 0.55; cursor: default; }
+  .fuente-snow .bien { color: #22613a; }
+  .fuente-snow .mal { color: #a02c1c; }
+  @media (max-height: 450px) { .fuente-snow svg.escena { max-width: 15rem; } }
+  .fuente-snow .lugar { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: 0.5rem; align-items: center; }
+  .fuente-snow .lugar b { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: #2f5d50; color: #fff; font-size: 0.95rem; }
+  .fuente-snow .lugar small { display: block; font-size: 0.87rem; font-weight: 400; }
+  .fuente-snow blockquote { margin: 0.6rem 0; padding: 0.5rem 0.8rem; border: 0; border-radius: 8px; background: #fffdf9; color: #1f1b16; font-style: normal; }
+  .fuente-snow .cuaderno { margin: 0.9rem 0 0; padding: 0.6rem 0.7rem; background: #fffdf9; color: #1f1b16; border: 1px dashed #8f8576; border-radius: 4px; }
+  .fuente-snow table { width: 100%; margin: 0; border-collapse: collapse; font-size: 0.9rem; line-height: 1.25; display: table; }
+  .fuente-snow caption { text-align: left; font-weight: 700; font-size: 1rem; padding-bottom: 0.2rem; }
+  .fuente-snow .cuaderno th, .fuente-snow .cuaderno td { min-width: 0; padding: 0.35rem 0.2rem; border: 0; border-top: 1px solid #e4dccd; background: none; text-align: center; vertical-align: middle; overflow-wrap: normal; }
+  .fuente-snow .cuaderno { overflow-x: auto; }
+  .fuente-snow .cuaderno thead th { font-weight: 600; }
+  .fuente-snow .cuaderno tbody th { text-align: left; font-weight: 400; }
+  .fuente-snow .si { font-weight: 700; }
+  .fuente-snow .mal { font-weight: 700; color: #a02c1c; }
+  @media (max-width: 24em) { .fuente-snow .cuaderno { padding: 0.5rem 0.35rem; } .fuente-snow table { font-size: 0.82rem; } .fuente-snow .cuaderno th, .fuente-snow .cuaderno td { padding: 0.35rem 0.1rem; } }
+  .fuente-snow g[data-ir] { cursor: pointer; }
+  @media print { .fuente-snow { display: none; } }
+</style>
+<script>
+  const caja = document.querySelector<HTMLElement>('[data-fuente-snow]');
+  if (caja) {
+    caja.innerHTML = `
+      <svg class="escena" viewBox="0 0 320 190" role="img"></svg>
+      <div data-mensaje tabindex="-1"></div>
+      <div class="opciones" data-botones role="group" aria-label="Qué hacer ahora"></div>
+      <div data-cuaderno></div>`;
+    const svg = caja.querySelector<SVGSVGElement>('svg.escena')!;
+    const mensaje = caja.querySelector<HTMLElement>('[data-mensaje]')!;
+    const opciones = caja.querySelector<HTMLElement>('[data-botones]')!;
+    const cuadernoDiv = caja.querySelector<HTMLElement>('[data-cuaderno]')!;
+
+    // ---------- Los sitios ----------
+    type Id = 'casas' | 'fabrica' | 'cerveceria' | 'asilo' | 'senora' | 'vecinos' | 'familia';
+    interface Lugar {
+      n: number; x: number; y: number; nombre: string; corto: string; pista: string;
+      aire: boolean; agua: string; enferma: string; // lo que se apunta en el cuaderno
+      visto: string; predice: 'aire' | 'agua'; // qué idea se pone a prueba antes de preguntar
+      quien: string; dice: string; nota: string; // visita
+      bram: string; // lo que contesta el doctor Bramble
+    }
+    const LUGARES: Record<Id, Lugar> = {
+      casas: {
+        n: 1, x: 112, y: 66, nombre: 'Casas junto a la fuente', corto: 'Casas junto a la fuente', pista: '', aire: true, agua: 'sí', enferma: 'sí',
+        predice: 'agua', visto: '', quien: '', dice: '', nota: '',
+        bram: '«Esas casas respiran el aire del barrio. Mi idea lo explica tan bien como la suya».',
+      },
+      fabrica: {
+        n: 2, x: 52, y: 62, nombre: 'Una fábrica', corto: 'Fábrica', pista: 'En la misma calle. Hay enfermos.', aire: true, agua: 'sí', enferma: 'sí',
+        predice: 'aire', visto: 'En esta fábrica trabajan unas 200 personas. Dieciocho han muerto de cólera.', quien: 'El encargado',
+        dice: '—Siempre tenemos dos tinas de agua, para quien tenga sed. Las llenamos en la fuente.',
+        nota: 'Snow no apuntó cuántos de los 200 bebían de esas tinas. Habría sido útil saberlo.',
+        bram: '«Trabajan en esa misma calle y respiran su aire todo el día. Lo explico igual de bien que usted».',
+      },
+      cerveceria: {
+        n: 3, x: 168, y: 62, nombre: 'Una fábrica de cerveza', corto: 'Fábrica de cerveza', pista: 'Muy cerca de la fuente. Nadie está grave.', aire: true, agua: 'no', enferma: 'nadie grave',
+        predice: 'aire', visto: 'Está a unos pasos de la fuente. Tiene más de 70 trabajadores y ninguno ha enfermado de gravedad.', quien: 'El dueño',
+        dice: '—¿Agua de la fuente? Mis trabajadores no la usan. Tenemos pozo propio y, además, beben la cerveza que les doy.',
+        nota: 'Dar cerveza en el trabajo era normal entonces. Hoy sabemos que el alcohol hace daño.',
+        bram: '«Mmm… Respiran lo mismo que todos y están bien. Pero son hombres fuertes. Será por eso, o por la cerveza».',
+      },
+      asilo: {
+        n: 4, x: 54, y: 138, nombre: 'El asilo', corto: 'Asilo', pista: 'Rodeado de casas con enfermos. Dentro, muy pocas muertes.', aire: true, agua: 'no', enferma: 'muy pocos',
+        predice: 'agua', visto: 'Un asilo es una casa que acoge a gente muy pobre. En este viven 535 personas. Alrededor, muchas casas tienen enfermos. Dentro solo han muerto cinco.', quien: 'La encargada',
+        dice: '—Tenemos pozo propio. Nunca mandamos a nadie a la fuente.',
+        nota: 'Snow calculó que, si hubiera ido igual que en las calles de alrededor, habrían muerto más de cien.',
+        bram: '', // ver `replica`
+      },
+      senora: {
+        n: 5, x: 277, y: 62, nombre: 'La casa de una señora, en Hampstead', corto: 'Señora de Hampstead', pista: 'Muy lejos. Ella enfermó.', aire: false, agua: 'sí', enferma: 'sí',
+        predice: 'agua', visto: 'Hampstead está a las afueras. Una señora ha muerto de cólera y allí no hay ningún caso más. Hacía meses que no iba al barrio.', quien: 'Su hijo',
+        dice: '—A mi madre le gustaba mucho el agua de esa fuente. Un carro venía de allí todos los días y le traía una botella grande.',
+        nota: 'Una sobrina que fue a verla bebió de la misma agua. Vivía en otro barrio sin cólera, y también murió. Una criada bebió y no enfermó de gravedad.',
+        bram: '«¿Hampstead? Allí el aire es limpio, y solo enfermó ella… No sé qué contestarle».',
+      },
+      vecinos: {
+        n: 6, x: 277, y: 138, nombre: 'Los vecinos de esa señora', corto: 'Vecinos de la señora', pista: 'Muy lejos. Nadie enferma.', aire: false, agua: 'no', enferma: 'no',
+        predice: 'aire', visto: 'Viven en Hampstead, igual que la señora. Están todos sanos.', quien: 'Una vecina',
+        dice: '—¿Traer agua del centro de Londres? ¡Qué va! Nosotros bebemos la de aquí.',
+        nota: '',
+        bram: '«Otro aire y otra agua. ¿Cuál de las dos cosas los ha librado? Con esto no lo sabemos ni usted ni yo».',
+      },
+      familia: {
+        n: 7, x: 166, y: 138, nombre: 'Una casa a dos calles de la fuente', corto: 'Casa a dos calles', pista: 'Cerca. Hay un enfermo.', aire: true, agua: 'dicen que no', enferma: 'sí',
+        predice: 'agua', visto: 'En esta casa ha muerto un hombre de cólera.', quien: 'Su hermana',
+        dice: '—¿De la fuente? No, mi hermano no bebía de ahí.',
+        nota: 'Cerca de la fuente, Snow supo de 61 fallecidos que bebían de ella y de seis que, según le dijeron, no. Apúntalo igual que los demás: lo que no cuadra también cuenta.',
+        bram: '«¡Eso me da la razón a mí! Respiraba el aire del barrio y no bebía de la fuente».',
+      },
+    };
+    const IDS = Object.keys(LUGARES) as Id[];
+
+    // ---------- Dibujos ----------
+    const calle = '#e9dcc0', casa = '#c9b48d';
+    const fuente = (x: number, y: number, e = 1) => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-9 16H9V11H-9Z" fill="#1f3f36"/><rect x="-5" y="-14" width="10" height="26" rx="2" fill="#2f5d50"/><path d="M-7-14Q0-23 7-14Z" fill="#1f3f36"/><path d="M5-6H12Q14-6 14-1" fill="none" stroke="#1f3f36" stroke-width="3.500" stroke-linecap="round"/><path data-manivela d="M-5-8Q-14-10-14 4" fill="none" stroke="#a8432a" stroke-width="3" stroke-linecap="round"/><path d="M14 3Q11 8 14 9Q17 8 14 3Z" fill="#3d7ea6"/></g>`;
+    // Rayas: casas con enfermos (dibujo orientativo, no es el mapa de Snow).
+    const RAYAS = [[84, 44], [92, 44], [100, 44], [132, 44], [140, 44], [84, 78], [92, 78], [132, 78], [140, 78], [148, 78], [84, 122], [92, 122], [100, 122], [116, 122], [124, 122], [140, 122], [30, 78], [70, 78], [20, 44], [76, 156], [100, 156], [124, 156], [196, 78], [196, 122], [24, 122]];
+    const mapa = (numeros: Id[], hechos: Id[] = []) => {
+      svg.innerHTML = `<rect width="320" height="190" fill="${calle}"/><g fill="${casa}"><rect x="10" y="40" width="68" height="44" rx="3"/><rect x="80" y="40" width="68" height="44" rx="3"/><rect x="150" y="40" width="58" height="44" rx="3"/><rect x="10" y="116" width="68" height="46" rx="3"/><rect x="80" y="116" width="58" height="46" rx="3"/><rect x="140" y="116" width="68" height="46" rx="3"/><rect x="10" y="8" width="88" height="18" rx="3"/><rect x="102" y="8" width="106" height="18" rx="3"/><rect x="10" y="176" width="198" height="14" rx="3"/></g>
+        <path d="M222 0H320V190H222Z" fill="#cfdcb8"/><path d="M222 0V190" stroke="#8f8576" stroke-width="2" stroke-dasharray="6 5"/><g fill="#8aa873"><circle cx="242" cy="100" r="9"/><circle cx="306" cy="98" r="10"/><circle cx="240" cy="166" r="8"/><circle cx="310" cy="172" r="9"/><circle cx="242" cy="44" r="7"/></g><g fill="${casa}"><rect x="260" y="46" width="34" height="32" rx="3"/><rect x="260" y="122" width="34" height="32" rx="3"/></g>
+        <g fill="#8a7d5a" opacity=".22"><ellipse cx="60" cy="100" rx="52" ry="11"/><ellipse cx="160" cy="98" rx="50" ry="10"/></g>
+        <g stroke="#1f1b16" stroke-width="3">${RAYAS.map(([x, y]) => `<path d="M${x} ${y}v7"/>`).join('')}<path d="M256 58v8"/></g>
+        ${fuente(112, 100, 0.95)}
+        <text x="271" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1f1b16">Hampstead</text><text x="271" y="35" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.500" fill="#1f1b16">(muy lejos)</text>
+        ${numeros.map((id) => { const l = LUGARES[id], h = hechos.includes(id); return `<g ${h ? '' : `data-ir="${id}"`} transform="translate(${l.x} ${l.y})"><circle r="18" fill="transparent"/><circle r="11.500" fill="${h ? '#fffdf9' : '#2f5d50'}" stroke="${h ? '#2f5d50' : '#fffdf9'}" stroke-width="2"/><text y="5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="${h ? '#2f5d50' : '#fff'}">${h ? '✓' : l.n}</text></g>`; }).join('')}`;
+      svg.setAttribute('aria-label', 'Plano sencillo del barrio. En el centro, una fuente. Las casas con enfermos, marcadas con rayas negras, están casi todas alrededor. Aparte, muy lejos, Hampstead, con una sola raya.');
+    };
+    const persona = (x: number, y: number, c: { piel?: string; ropa: string; pelo: string; gorro?: string; falda?: boolean; barba?: boolean; espejo?: boolean }) => `<g transform="translate(${x} ${y})${c.espejo ? ' scale(-1 1)' : ''}">
+      ${c.falda ? `<path d="M-17 78Q-14 44-9 34H9Q14 44 17 78Z" fill="${c.ropa}"/>` : `<path d="M-10 46L-11 78H-2L0 54L2 78H11L10 46Z" fill="#33302c"/><path d="M-12 79H-1V75H-11ZM1 79H13L11 75H1Z" fill="#1f1b16"/>`}
+      <path d="M-12 52Q-15 20-7 14Q0 11 7 14Q15 20 12 52Z" fill="${c.ropa}"/><path d="M8 20Q15 34 20 36" fill="none" stroke="${c.ropa}" stroke-width="7" stroke-linecap="round"/><circle cx="22" cy="36" r="3.600" fill="${c.piel ?? '#f0c9a4'}"/>
+      <circle r="12" fill="${c.piel ?? '#f0c9a4'}"/><circle cx="5" cy="-1" r="1.500" fill="#1f1b16"/><path d="M3 6Q6 7 8 5" fill="none" stroke="#7a3b2c" stroke-width="1.500" stroke-linecap="round"/>
+      <path d="M6-10Q-4-16-11-7Q-15 2-9 9Q-6 2-6-4Q0-4 6-10Z" fill="${c.pelo}"/>${c.barba ? `<path d="M-6 6Q0 18 9 7Q4 9 0 5Z" fill="${c.pelo}"/>` : ''}${c.gorro ?? ''}</g>`;
+    const CHISTERA = '<path d="M-15-8H15V-5H-15ZM-9-8V-25H9V-8Z" fill="#23202a"/>', GORRA = '<path d="M-12-5Q-11-16 1-15Q11-14 11-6L18-4L10-3Z" fill="#5b4a35"/>', COFIA = '<path d="M-13 3Q-18-15 0-16Q12-16 11-7Q-2-9-7-1Z" fill="#fffdf9" stroke="#c9c0b0"/>';
+    const yo = (x = 92) => persona(x, 92, { ropa: '#2f7d6b', pelo: '#7a3f1d', gorro: '<path d="M-12-4Q-11-16 0-15Q11-14 11-6L18-4L10-3Z" fill="#c62f24"/>' });
+    const ladrillos = '<g stroke="#00000022" stroke-width="1.500">' + [30, 46, 62, 78, 94, 110, 126, 142].map((y, i) => `<path d="M${i % 2 ? 148 : 140} ${y}H312"/>`).join('') + '</g>';
+    const ventana = (x: number, y: number, a = 22, h = 26) => `<rect x="${x}" y="${y}" width="${a}" height="${h}" fill="#3a4a55" stroke="#fffdf9" stroke-width="2.500"/><path d="M${x + a / 2} ${y}v${h}M${x} ${y + h / 2}h${a}" stroke="#fffdf9" stroke-width="1.500"/>`;
+    const FONDO: Record<Id, string> = {
+      casas: `<rect x="140" y="14" width="172" height="156" fill="#b98a68"/>${ladrillos}${ventana(158, 30)}${ventana(214, 30)}${ventana(270, 30)}${ventana(158, 84)}<rect x="262" y="94" width="36" height="76" fill="#5b3a2a"/>${fuente(34, 146, 1.5)}`,
+      fabrica: `<path d="M282 0V60H302V0Z" fill="#8c5a44"/><path d="M140 62L176 38V62L212 38V62L248 38V62L284 38V62H312V170H140Z" fill="#9b6a52"/>${ventana(152, 74, 30, 20)}${ventana(196, 74, 30, 20)}<g><path d="M244 138H276L272 170H248Z" fill="#7a5230"/><path d="M280 138H312L308 170H284Z" fill="#7a5230"/><path d="M244 138H276M280 138H312" stroke="#3d7ea6" stroke-width="5"/></g>`,
+      cerveceria: `<rect x="140" y="24" width="172" height="146" fill="#c49a63"/>${ladrillos}<rect x="160" y="34" width="92" height="22" rx="3" fill="#5b3a2a"/><text x="206" y="50" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#f3e3c0">CERVEZA</text>${ventana(268, 40)}<g fill="#8a5a2e" stroke="#4d3018" stroke-width="2"><ellipse cx="262" cy="152" rx="17" ry="18"/><ellipse cx="297" cy="152" rx="17" ry="18"/><ellipse cx="280" cy="120" rx="17" ry="17"/></g><g fill="#4d3018"><circle cx="262" cy="152" r="3"/><circle cx="297" cy="152" r="3"/><circle cx="280" cy="120" r="3"/></g>`,
+      asilo: `<path d="M128 40L220 12L316 40V170H128Z" fill="#a9a294"/><path d="M128 40L220 12L316 40Z" fill="#7d776b"/>${ventana(140, 54, 20, 24)}${ventana(176, 54, 20, 24)}${ventana(212, 54, 20, 24)}${ventana(248, 54, 20, 24)}${ventana(284, 54, 20, 24)}<g><path d="M262 138H306V170H262Z" fill="#8d8779" stroke="#5f594d" stroke-width="2"/><path d="M262 148H306M262 159H306M276 138V148M292 148V159" stroke="#5f594d" stroke-width="1.500"/><path d="M266 138V110M302 138V110M262 110H306" stroke="#5b3a2a" stroke-width="4"/><path d="M284 110V126" stroke="#33302c" stroke-width="1.500"/><path d="M278 126H290L288 136H280Z" fill="#7a5230"/></g>`,
+      senora: `<circle cx="20" cy="30" r="13" fill="#f2cf63"/><path d="M0 130Q60 100 130 128T320 120V190H0Z" fill="#b9cf9a"/><path d="M164 74L232 34L300 74Z" fill="#8a5a3a"/><rect x="174" y="74" width="116" height="96" fill="#f1e6cf"/>${ventana(188, 88)}<rect x="244" y="98" width="34" height="72" fill="#3f6b57"/><path d="M302 164V144Q302 138 306 138V128H312V138Q316 138 316 144V164Z" fill="#7fb3c9" stroke="#3a6a80" stroke-width="2"/>`,
+      vecinos: `<circle cx="20" cy="30" r="13" fill="#f2cf63"/><path d="M0 130Q60 100 130 128T320 120V190H0Z" fill="#b9cf9a"/><path d="M150 84L200 52L250 84Z" fill="#a8432a"/><rect x="158" y="84" width="84" height="86" fill="#f6eedd"/>${ventana(168, 96)}<g fill="#7b9a63"><circle cx="284" cy="112" r="24"/><circle cx="302" cy="128" r="18"/></g><path d="M282 130H290V170H282Z" fill="#6b4a2c"/>`,
+      familia: `<rect x="140" y="8" width="172" height="162" fill="#a67c64"/>${ladrillos}${ventana(156, 24)}${ventana(214, 24)}${ventana(272, 24)}${ventana(156, 82)}<rect x="258" y="92" width="38" height="78" fill="#2f3f5a"/>`,
+    };
+    const GENTE: Record<Id, string> = {
+      casas: persona(226, 92, { ropa: '#7a4a6b', pelo: '#3b2a20', falda: true, espejo: true }),
+      fabrica: persona(222, 92, { ropa: '#4b5b6b', pelo: '#3b2a20', gorro: GORRA, barba: true, espejo: true }),
+      cerveceria: persona(222, 92, { ropa: '#7a3b2c', pelo: '#8a4a1f', gorro: CHISTERA, barba: true, espejo: true }),
+      asilo: persona(222, 92, { ropa: '#3d4a66', pelo: '#8d8779', gorro: COFIA, falda: true, espejo: true }),
+      senora: persona(218, 92, { ropa: '#33302c', pelo: '#5b3a2a', espejo: true }),
+      vecinos: persona(216, 92, { piel: '#c98d5f', ropa: '#2f6b8a', pelo: '#2b1c14', falda: true, espejo: true }),
+      familia: persona(226, 92, { ropa: '#33302c', pelo: '#8d8779', falda: true, espejo: true }),
+    };
+    const escena = (id: Id) => {
+      const campo = !LUGARES[id].aire;
+      svg.innerHTML = `<rect width="320" height="190" fill="${campo ? '#dcebf0' : '#d9cfb6'}"/>${campo ? '' : '<g fill="#8a7d5a" opacity=".2"><ellipse cx="60" cy="40" rx="58" ry="10"/><ellipse cx="104" cy="66" rx="50" ry="8"/></g>'}${FONDO[id]}<rect y="168" width="320" height="22" fill="${campo ? '#c9b48d' : '#8f8674'}"/>${yo()}${GENTE[id]}`;
+      svg.setAttribute('aria-label', `Tú, con gorra roja, ante ${id === 'casas' ? 'una casa junto a la fuente' : LUGARES[id].nombre.toLowerCase().replace('hampstead', 'Hampstead')}.`);
+    };
+    const reunion = () => {
+      svg.innerHTML = `<rect width="320" height="190" fill="#8a6a4c"/><rect y="128" width="320" height="62" fill="#6b4f37"/><rect x="118" y="14" width="84" height="56" fill="#3a4a55" stroke="#d8c39a" stroke-width="4"/><path d="M160 14V70M118 42H202" stroke="#d8c39a" stroke-width="3"/><g fill="#f2cf63"><path d="M40 66Q34 56 40 46Q46 56 40 66Z"/><path d="M280 66Q274 56 280 46Q286 56 280 66Z"/></g><path d="M37 66H43V84H37ZM277 66H283V84H277Z" fill="#fffdf9"/>
+        ${yo(84)}${persona(232, 84, { ropa: '#3b2f4d', pelo: '#d5cfc2', gorro: CHISTERA, barba: true, espejo: true })}<path d="M130 138H300L312 156H118Z" fill="#a8794c"/><path d="M118 156H312V163H118Z" fill="#7a5230"/><path d="M150 142L176 141L180 151L152 152Z" fill="#fffdf9"/>`;
+      svg.setAttribute('aria-label', 'Una sala con velas. Tú, de pie, frente al doctor Bramble, un señor con chistera y barba gris.');
+    };
+    // Personas que cayeron enfermas cada día y acabaron muriendo (Snow, 1855, tabla I), del 31 de agosto al 14 de septiembre.
+    const DIAS: [string, number][] = [['31', 56], ['1', 143], ['2', 116], ['3', 54], ['4', 46], ['5', 36], ['6', 20], ['7', 28], ['8', 12], ['9', 11], ['10', 5], ['11', 5], ['12', 1], ['13', 3], ['14', 0]];
+    const grafica = (todo: boolean) => {
+      const X = (i: number) => 12 + i * 20, alto = (v: number) => v * 0.9;
+      svg.innerHTML = `<rect width="320" height="190" fill="#fffdf9"/><text x="12" y="16" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1f1b16">Personas que murieron, según el día en que enfermaron</text>
+        ${DIAS.map(([d, v], i) => { const ver = todo || i >= 8; return `${ver ? `<rect x="${X(i)}" y="${164 - alto(v)}" width="15" height="${alto(v)}" fill="${i >= 8 ? '#a8432a' : '#2f5d50'}"/><text x="${X(i) + 7.5}" y="${160 - alto(v)}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1f1b16">${v}</text>` : ''}<text x="${X(i) + 7.5}" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#1f1b16">${d}</text>`; }).join('')}
+        <path d="M8 164.500H316" stroke="#1f1b16" stroke-width="1.500"/>
+        ${todo ? '' : '<rect x="8" y="28" width="160" height="136" rx="4" fill="#cdbf9f"/><text x="88" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="800" fill="#5b4a35">?</text>'}
+        <path d="M170 62V164" stroke="#1f1b16" stroke-width="1.500" stroke-dasharray="4 3"/><text x="174" y="62" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1f1b16">Día 8: quitan la</text><text x="174" y="75" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1f1b16">manivela</text>
+        <text x="27" y="188" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" fill="#5b5248">ago.</text><text x="32" y="188" font-family="system-ui, sans-serif" font-size="10" fill="#5b5248">septiembre</text>`;
+      svg.setAttribute('aria-label', `Gráfica de barras: personas que enfermaron cada día y acabaron muriendo. ${todo ? `31 de agosto, 56. En septiembre: ${DIAS.slice(1).map(([d, v]) => `día ${d}, ${v}`).join('; ')}.` : `Del 8 al 14 de septiembre: ${DIAS.slice(8).map(([, v]) => v).join(', ')}. Los días de antes están tapados.`} La manivela se quitó el día 8.`);
+    };
+
+    // ---------- Motor (como en Caballo.astro) ----------
+    let desde = 0, suelta = 0; // un toque doble no contesta la pantalla siguiente, y la caja no encoge de golpe
+    const sujeta = () => { clearTimeout(suelta); caja.style.minHeight = `${caja.offsetHeight}px`; suelta = window.setTimeout(() => { caja.style.minHeight = ''; }, 500); };
+    const di = (html: string) => { sujeta(); desde = performance.now(); mensaje.innerHTML = html; opciones.className = 'opciones'; opciones.replaceChildren(); cuadernoDiv.replaceChildren(); };
+    const listo = () => performance.now() - desde > 400;
+    const boton = (t: string, f: () => void, clase = '') => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.innerHTML = t; if (clase) b.className = clase;
+      b.addEventListener('click', () => { if (listo()) f(); });
+      opciones.append(b);
+      return b;
+    };
+    const alMensaje = () => {
+      mensaje.focus({ preventScroll: true });
+      if (svg.getBoundingClientRect().top < 0 || mensaje.getBoundingClientRect().bottom > innerHeight) svg.scrollIntoView({ block: 'start' });
+    };
+    let vistos: Id[] = [], usadas: Id[] = [], fallos = 0;
+    const celda = (t: string, mal = false) => `<td class="${t !== 'sí' ? '' : mal ? 'mal' : 'si'}">${t}</td>`;
+    const cuaderno = () => {
+      cuadernoDiv.innerHTML = `<div class="cuaderno"><table><caption>Tu cuaderno</caption><thead><tr><th scope="col"><span class="oido">Sitio</span></th><th scope="col">¿Aire del barrio?</th><th scope="col">¿Agua de la fuente?</th><th scope="col">¿Hay enfermos?</th></tr></thead><tbody>${vistos.map((id) => { const l = LUGARES[id]; return `<tr><th scope="row">${l.corto}</th>${celda(l.aire ? 'sí' : 'no')}${celda(l.agua)}${celda(l.enferma, true)}</tr>`; }).join('')}</tbody></table></div>`;
+    };
+
+    // ---------- 1) El mapa y la primera puerta ----------
+    const inicio = (foco = true) => {
+      vistos = []; usadas = []; fallos = 0;
+      mapa([]);
+      di('<p>Londres, 1854. En unas pocas calles enferma muchísima gente a la vez. Es el <strong>cólera</strong>, una enfermedad muy grave del intestino. Entonces no se sabía curar.</p><p>Casi todos los médicos culpan al <strong>mal aire</strong>: el barrio huele fatal. El doctor John Snow sospecha del <strong>agua de una fuente</strong>. Hoy tú eres su ayudante.</p>');
+      boton('Mirar el plano', () => {
+        di('<p>Cada raya negra es una casa con enfermos. Casi todas están alrededor de la fuente.</p><p><strong>¿Demuestra este plano que la culpa es del agua?</strong></p>');
+        boton('Sí: están alrededor de la fuente', () => plano(false));
+        boton('No: también podría ser el aire', () => plano(true));
+        alMensaje();
+      }, 'clave');
+      if (foco) alMensaje();
+    };
+    const plano = (bien: boolean) => {
+      di(`<p><strong>${bien ? 'Eso es.' : 'Es una buena pista, pero no basta.'}</strong> Quien vive cerca de la fuente bebe de ella. Y también respira el aire de esas calles. El plano encaja con las dos ideas.</p><p>Hay que salir a preguntar.</p>`);
+      boton('Llamar a la primera puerta', () => puerta(), 'clave');
+      alMensaje();
+    };
+    const puerta = (aviso = '') => {
+      escena('casas');
+      di(`${aviso || '<p>Una casa junto a la fuente. Hay enfermos. Abre una mujer.</p>'}<p><strong>¿Qué le preguntas?</strong></p>`);
+      boton('«¿Verdad que la culpa es del agua?»', () => puerta('<p>—Pues… si usted lo dice, será eso.</p><p>Le has dicho tú la respuesta. Ahora no sabes si lo piensa o si lo dice por no llevarte la contraria.</p>'));
+      boton('«¿Huele mal por aquí?»', () => puerta('<p>—Fatal. Como en todo el barrio.</p><p>Tiene sentido: así compruebas la idea del aire. Pero ya sabes que aquí huele mal en todas partes. Busca ahora una pregunta con una respuesta que pueda cambiar de una casa a otra.</p>'));
+      boton('«¿De dónde sacan el agua?»', () => {
+        vistos = ['casas'];
+        di('<blockquote>—De la fuente de ahí delante, como casi todo el mundo.</blockquote><p><strong>Buena pregunta.</strong> La respuesta puede cambiar de una casa a otra, y no le has dicho qué esperas oír. La harás en todas partes.</p><p>Llamas a más puertas de alrededor, y casi todos dicen lo mismo.</p>');
+        boton('Apuntarlo y seguir', () => elegir(), 'clave');
+        cuaderno(); alMensaje();
+      });
+      alMensaje();
+    };
+
+    // ---------- 2) Las visitas: primero se predice, luego se pregunta ----------
+    const elegir = () => {
+      const faltan = IDS.filter((id) => !vistos.includes(id));
+      mapa(IDS, vistos);
+      if (!faltan.length) {
+        di('<p>Ya has preguntado en todas partes. Esta noche se reúnen los responsables del barrio. Antes de ir, <strong>mira bien tu cuaderno</strong>: ¿en qué sitios acierta la idea del agua y falla la del aire?</p>');
+        boton('Ir a la reunión', () => bramble(), 'clave');
+      } else {
+        di(`<p><strong>¿A quién visitas ahora?</strong> ${vistos.length === 1 ? 'Irás a todos los sitios, en el orden que quieras.' : ''}</p>`);
+        faltan.forEach((id) => { const l = LUGARES[id]; boton(`<b>${l.n}</b><span>${l.nombre}<small>${l.pista}</small></span>`, () => visita(id), 'lugar'); });
+        svg.querySelectorAll<SVGGElement>('[data-ir]').forEach((g) => g.addEventListener('click', () => { if (listo()) visita(g.dataset.ir as Id); }));
+      }
+      cuaderno(); alMensaje();
+    };
+    const visita = (id: Id) => {
+      const l = LUGARES[id], enfermo = l.enferma === 'sí';
+      escena(id);
+      const aire = l.predice === 'aire';
+      di(`<p>${l.visto}</p><p>Antes de preguntar, piensa: <strong>${aire ? 'si la culpa fuera del mal aire del barrio, ¿tendría que haber enfermos aquí?' : `si la culpa fuera del agua de la fuente, ¿qué agua ${id === 'senora' ? 'bebía ella' : id === 'familia' ? 'bebía él' : 'beberían aquí'}?`}</strong></p>`);
+      opciones.classList.add('dos');
+      const responde = (previo: string) => {
+        vistos.push(id);
+        di(`<p>${previo}</p><p>Ahora preguntas por el agua. ${l.quien} contesta:</p><blockquote>${l.dice}</blockquote><p><strong>${id === 'familia' ? 'Esto no encaja con la idea del agua.' : id === 'fabrica' || id === 'vecinos' ? 'Esto encaja con la idea del agua. Y también con la del aire.' : 'Esto encaja con la idea del agua.'}</strong> ${l.nota}</p>`);
+        boton('Apuntarlo y seguir', () => elegir(), 'clave');
+        alMensaje();
+      };
+      if (aire) {
+        const porque = l.aire ? 'respiran el mismo aire que los demás. Si la culpa fuera del aire, tendría que haber enfermos.' : 'no respiran el aire del barrio. Si la culpa fuera del aire, no tendría que haber enfermos.';
+        const hay = { fabrica: 'Y los hay.', cerveceria: 'Pero nadie está grave.' }[id as string] ?? 'Y no los hay.';
+        boton('Sí', () => responde(`${l.aire ? 'Eso es:' : 'Ojo:'} ${porque} ${hay}`));
+        boton('No', () => responde(`${l.aire ? 'Ojo:' : 'Eso es:'} ${porque} ${hay}`));
+      } else {
+        const regla = enfermo ? 'Si la culpa es del agua, quien enferma tendría que haber bebido de la fuente.' : 'Si la culpa es del agua y beben de la fuente, lo normal sería que hubiera muchos más enfermos.';
+        boton('La de la fuente', () => responde(enfermo ? 'Esperabas que fuera la de la fuente.' : `Ojo: ${regla[0].toLowerCase()}${regla.slice(1)}`));
+        boton('Otra', () => responde(enfermo ? `Ojo: ${regla[0].toLowerCase()}${regla.slice(1)}` : 'Esperabas que fuera otra.'));
+      }
+      alMensaje();
+    };
+
+    // ---------- 3) La reunión: pruebas que la otra idea no pueda explicar ----------
+    // Hacen falta dos: alguien que respire y no enferme sin otra explicación (asilo) y alguien que enferme sin respirarlo (señora).
+    const replica = (id: Id) => { // se llama antes de apuntar `id` en `usadas`
+      const ya = (x: Id) => usadas.includes(x);
+      if (id === 'asilo') return ya('cerveceria')
+        ? '«Aquí no hay cerveza, y es gente muy pobre: no será por la fuerza. Viven rodeados de enfermos, respiran lo mismo que ellos… y muy pocos han muerto. Está bien: no sé cómo explicarlo».'
+        : '«Viven rodeados de enfermos y respiran lo mismo que ellos… y muy pocos han muerto. Y no será porque sean los más fuertes: es gente muy pobre. No sé cómo explicarlo».';
+      if (id === 'cerveceria' && ya('asilo')) return '«Otro sitio donde respiran este aire y casi todos están bien, como en el asilo. Le creo».';
+      if (id === 'vecinos' && ya('senora')) return '«El mismo aire que la señora, otra agua, y están sanos. Eso hace más fuerte el caso de ella. Pero necesito uno de otro sitio».';
+      if (id === 'senora' && ya('vecinos')) return '«Respiraba el mismo aire que sus vecinos. Ellos están sanos y ella, que bebía de la fuente, ha muerto. No sé qué contestarle».';
+      return LUGARES[id].bram;
+    };
+    const bramble = (aviso = '') => {
+      reunion();
+      const asilo = usadas.includes('asilo'), senora = usadas.includes('senora');
+      if (asilo && senora) return honesto(aviso);
+      const ultima = usadas.at(-1), cerveza = usadas.includes('cerveceria');
+      const busca = asilo ? 'alguien que enferme sin respirar el aire del barrio.' : `alguien que respire el aire del barrio y no enferme${cerveza ? ', sin ser fuerte ni beber cerveza' : ''}.`;
+      const falta = asilo || senora
+        ? `${ultima === 'asilo' || (ultima === 'senora' && !cerveza) || (ultima === 'cerveceria' && asilo) ? 'Ahora te falta lo contrario' : 'Te sigue faltando una prueba'}: ${busca}`
+        : ultima === 'cerveceria' ? 'Ha encontrado otra explicación. ¿Tienes algo que la descarte?' : '¿Qué le cuentas?';
+      di(`${aviso || '<p>El doctor Bramble está seguro de que es el aire.</p><blockquote>«El barrio huele mal y el barrio enferma. ¿Qué más quiere? Tráigame <strong>dos pruebas que el aire no pueda explicar</strong>».</blockquote>'}
+        <p><strong>${falta}</strong>${fallos > 1 && !asilo && !senora ? ' Pista: busca en tu cuaderno a alguien que respire el aire del barrio y no enferme, o a alguien que enferme sin respirarlo.' : ''}</p>`);
+      IDS.filter((id) => !usadas.includes(id)).forEach((id) => boton(LUGARES[id].corto, () => {
+        const dice = replica(id);
+        if (!['asilo', 'senora', 'cerveceria'].includes(id)) fallos++;
+        usadas.push(id);
+        bramble(`<blockquote><strong>${LUGARES[id].corto}.</strong> ${dice}</blockquote>`);
+      }));
+      opciones.classList.add('dos');
+      cuaderno(); alMensaje();
+    };
+    const honesto = (aviso: string) => {
+      const final = (t: string, callado = false) => {
+        di(`<p>${t}</p><p>${callado ? 'Snow no se lo calló. En su libro contó que seis de los fallecidos, según le dijeron, no bebían de la fuente.' : 'Snow hizo lo mismo: en su libro contó los seis casos como este que encontró.'} Sospechaba que habían bebido el agua sin saberlo, porque en tabernas y casas de comidas del barrio también la servían. Pero eso era una sospecha, no una prueba.</p><p>Al día siguiente de la reunión, quitaron la manivela de la fuente. Así nadie podría sacar agua.</p>`);
+        boton('Ver qué pasó después', manivela, 'clave');
+        alMensaje();
+      };
+      const fia = '«Me fío más de quien cuenta también lo que no le cuadra», dice Bramble.';
+      if (usadas.includes('familia')) {
+        di(`${aviso}<p>Bramble se queda callado un momento.</p><blockquote>«Me ha dejado sin respuesta. Y además me ha contado un caso que va contra su idea».</blockquote>`);
+        boton('Seguir', () => final(fia), 'clave');
+      } else {
+        di(`${aviso}<p>Bramble se queda callado un momento.</p><blockquote>«Me ha dejado sin respuesta. Una última pregunta: ¿ha encontrado algo que <strong>no</strong> cuadre con su idea?»</blockquote>`);
+        boton('«Nada importante»', () => final('«Qué raro», dice Bramble. «Yo conozco a una familia del barrio. Su enfermo no bebía de la fuente. ¿Qué más se ha callado?». Si escondes lo que no cuadra, los demás dejan de fiarse también de lo que sí cuadra.', true));
+        boton('«Sí: una familia dice que no bebían de la fuente»', () => final(fia));
+      }
+      alMensaje();
+    };
+
+    // ---------- 4) ¿Fue la manivela? ----------
+    const manivela = () => {
+      grafica(false);
+      di('<p>Quitan la manivela el 8 de septiembre. Después hay cada vez menos enfermos nuevos.</p><blockquote>«¿Lo ves? La quitaron y se acabó», dice un vecino.</blockquote><p><strong>¿Tú qué dices?</strong></p>');
+      boton('Tiene razón: fue la manivela', () => destapar(false));
+      boton('Puede ser, pero falta ver los días de antes', () => destapar(true));
+      alMensaje();
+    };
+    const destapar = (bien: boolean) => {
+      grafica(true);
+      di(`<p><strong>${bien ? 'Bien visto.' : 'Espera: faltaba algo por mirar.'}</strong> De las personas que murieron, 143 habían enfermado el día 1. El día 7, antes de quitar la manivela, ya solo fueron 28. <strong>El brote ya estaba bajando.</strong></p>
+        <p>Muchos vecinos se habían marchado del barrio. Y quizá el agua ya no era tan peligrosa. Con esta gráfica no se puede saber cuánto ayudó quitar la manivela. Lo escribió el propio Snow, aunque le habría venido bien decir lo contrario.</p>
+        <p>¿Hicieron mal en quitarla? No: tenían buenas razones para sospechar del agua, y equivocarse quitándola era menos grave que equivocarse dejándola.</p>`);
+      boton('¿Y cómo estar más seguros?', () => {
+        mapa([]);
+        di('<p>Hacía falta una comparación mejor: muchas familias que respiraran <strong>el mismo aire</strong> y bebieran <strong>distinta agua</strong>. Snow la encontró al otro lado del río. La cuenta su historia, en <a href="/historias/john-snow-y-el-colera/#la-prueba-de-las-dos-compañías">La prueba de las dos compañías</a>.</p><p>Tú ya has hecho lo más difícil: no quedarte con las pruebas que te daban la razón, sino buscar las que podían <strong>separar una idea de la otra</strong>.</p><p>En la realidad costó más que en el juego: una comisión oficial revisó el caso y siguió sin creer a Snow.</p><p class="meta"><strong>¿Qué es real?</strong> La fábrica, la fábrica de cerveza, el asilo, la señora de Hampstead y todas las cifras. También los seis casos que no cuadraban, aunque Snow no dio detalles: la casa y la hermana son inventadas. También lo son el doctor Bramble, la vecina y las palabras exactas de la gente; lo que cuentan de la fábrica, la cerveza, el asilo y la señora sí lo recogió Snow. El plano es un dibujo sencillo, no el mapa de Snow. Y no sabemos si Snow ya conocía todas estas pruebas el día de la reunión.</p>');
+        boton('Volver a empezar', () => inicio());
+        alMensaje();
+      }, 'clave');
+      alMensaje();
+    };
+    inicio(false);
+  }
+</script>

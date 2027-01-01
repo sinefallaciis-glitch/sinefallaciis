@@ -1,5 +1,25 @@
 # Diario de mejoras
 
+## 2027-01-01 (viernes, 2.ª revisión) · «¿Aire o agua?»: la historia de John Snow ahora se investiga
+
+(Miguel aprobó y publicó las PR #118, «Privacidad», y #119, el molino de «Porquesí». Como «Porquesí» ya creció esta mañana, hoy tocaba otra cosa.)
+
+**Hecho** (segunda historia que se investiga, después de la de Hans)
+- **«¿Aire o agua?»** (dentro de /historias/john-snow-y-el-colera/ y suelto en /juegos/experimentos/aire-o-agua/; desde 9 años, unos 10 minutos; `src/components/FuenteSnow.astro`). Quien juega ayuda a Snow: elige una pregunta que no dé la respuesta, visita siete sitios diciendo antes qué tendría que pasar según cada idea
+  y los apunta en un cuaderno. Después convence a un médico que culpa al aire: **solo valen las pruebas que la otra idea no puede explicar**. Uno de los sitios no cuadra con el agua, a propósito, y hay que contarlo. Al final, una gráfica con los primeros días tapados: ¿fue la manivela?
+- **La ficha, corregida**: decía que Snow buscó pruebas mejores por la duda de la manivela, y ya las estaba buscando antes. Dos frases más, suavizadas según la fuente. Una fuente nueva (Paneth y otros, 1998). La guía de 9-12 enlaza el experimento.
+- **Rigor** (un revisor): cinco obligatorios, hechos (un dato sin respaldo; 143 eran casos mortales, no enfermos; la nota de «qué es real» decía de más). Releyó: visto bueno. Consultó el libro de Snow por tramos con una herramienta que lo resume, no el texto bruto.
+- **Lector escéptico, pedagógica y voz alta** (otro revisor, jugando antes de ver el código): ocho obligatorios, hechos (el juego rechazaba pruebas buenas según el orden; preguntar por el olor se trataba como un error y no lo es). Releyó: siete frases más, hechas.
+- **QA** (otro revisor): 32 partidas sin bloqueos; un obligatorio, hecho (el cuaderno se salía de la pantalla del móvil). Tras los arreglos repetí 24 partidas al azar en cuatro tamaños y con letra al 200 %, sin fallos.
+- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad ni en Safari, y con un lector de pantalla real.
+
+**KPIs antes → después**
+- Experimentos para tocar 9 → 10 · historias que se investigan 1 → 2 de 6 · fichas 79 (sin cambios) · páginas 148 → 149 · la ficha, 14,4 de 16 pantallas · enlaces rotos 0 · demasiado largas 0 ✅ · privacidad, los tres a 0 ✅ · Lighthouse 100 en todo. Audiencia: 4 cargas reales en 30 días.
+
+**Siguiente**: otro cuento animado (quedan 8 que solo se leen). Domingo 3: resumen semanal y primera revisión legal.
+
 ## 2026-12-31 (jueves, 4.ª revisión) · Privacidad, y los lectores escriben en privado
 
 **Petición de Miguel**: que la web cumpla siempre la ley que le toque, y prometer solo lo que se pueda demostrar. (Hoy aprobó y publicó las PR #114, #115, #116 y #117.)

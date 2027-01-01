@@ -7,6 +7,7 @@ fuentes:
   - "Snow, J. (1855). On the Mode of Communication of Cholera (2.ª ed., ampliada). Londres: John Churchill."
   - "Brody, H., Rip, M. R., Vinten-Johansen, P., Paneth, N. y Rachman, S. (2000). Map-making and myth-making in Broad Street: the London cholera epidemic, 1854. The Lancet, 356(9223), 64-68."
   - "Vinten-Johansen, P., Brody, H., Paneth, N., Rachman, S. y Rip, M. (2003). Cholera, Chloroform, and the Science of Medicine: A Life of John Snow. Nueva York: Oxford University Press."
+  - "Paneth, N., Vinten-Johansen, P., Brody, H. y Rip, M. (1998). A rivalry of foulness: official and unofficial investigations of the London cholera epidemic of 1854. American Journal of Public Health, 88(10), 1545-1553."
   - "UCLA Fielding School of Public Health, Department of Epidemiology. John Snow: Historical Giant in Epidemiology. https://epi-snow.ph.ucla.edu/"
   - "Organización Mundial de la Salud. Cólera (nota descriptiva). https://www.who.int/news-room/fact-sheets/detail/cholera"
 epoca: Londres, 1854
@@ -28,6 +29,13 @@ sufrían.
 Snow no estaba convencido. Ya en 1849 había escrito que el cólera se contagiaba por algo que se tragaba,
 sobre todo con agua sucia. Pero le faltaban pruebas.
 
+## Investígalo tú
+
+¿Aire o agua? Recorre el barrio, pregunta y convence a quien no te cree. Juega antes de seguir leyendo: debajo está lo que descubrió Snow.
+
+<div class="fuente-snow" data-fuente-snow></div>
+<noscript><p class="caja">Para jugar hace falta tener JavaScript activado.</p></noscript>
+
 ## Puntos en un mapa
 
 A finales de agosto de 1854 empezó un brote (muchos casos de golpe) en el Soho, un barrio del centro. Según Snow, en
@@ -41,7 +49,7 @@ todos vivían cerca de esa bomba o bebían de ella.
 Lo más interesante fueron los casos que **no encajaban** a primera vista:
 
 - Junto a la bomba había una cervecería con más de setenta trabajadores. Ninguno enfermó de gravedad.
-  Tenían su propio pozo y, según el dueño, apenas bebían agua: se les daba cerveza. (Entonces era
+  Tenían su propio pozo y, según creía el dueño, no bebían agua: se les daba cerveza. (Entonces era
   normal; hoy sabemos que el alcohol hace daño, y más a niños y jóvenes).
 - Muy cerca, un asilo para gente pobre, con cientos de personas, tuvo muy pocas muertes. También tenía
   pozo propio.
@@ -59,7 +67,8 @@ y quedaba menos gente que pudiera enfermar. El propio Snow lo reconoció: antes 
 ya habían bajado tanto que no se podía saber si el agua seguía siendo peligrosa.
 
 Que algo pase justo después de otra cosa no demuestra que sea su consecuencia. Creerlo es caer en la
-[causa falsa](/falacias/causa-falsa/). Por eso Snow buscó pruebas mejores.
+[causa falsa](/falacias/causa-falsa/). Por eso hacían falta pruebas mejores, y Snow
+ya las estaba buscando en otra parte de la ciudad.
 
 Tampoco fue el famoso mapa de puntos lo que convenció entonces. Snow lo presentó en diciembre y lo
 publicó en 1855, para **explicar** lo que ya había averiguado preguntando.
@@ -87,7 +96,7 @@ Henry Whitehead, un joven sacerdote del barrio, no creía a Snow. Investigó por
 que se equivocaba.
 
 Pero sus datos le llevaron a la misma conclusión. Y encontró una pista nueva: un bebé del número 40
-de Broad Street había enfermado justo antes del brote. El pozo negro de esa casa, donde se tiraba el agua
+de Broad Street había enfermado justo antes del brote: quizá fue el primer caso. El pozo negro de esa casa, donde se tiraba el agua
 sucia, tenía los ladrillos estropeados. Estaba a menos de un metro del pozo de la bomba y se filtraba hacia él.
 
 Whitehead cambió de opinión porque las pruebas se lo pedían, y acabó defendiendo a Snow.
