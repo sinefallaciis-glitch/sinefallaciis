@@ -62,14 +62,19 @@ button small{display:block;font-weight:400;font-size:0.875rem;color:var(--soft)}
 .cien{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;background:#3b95cc;border:3px solid var(--ink);border-radius:8px;padding:7px}.cien i{aspect-ratio:1;border-radius:2px 2px 6px 6px;background:#e9f3fa;display:grid;place-items:center;font:800 11px/1 system-ui;font-style:normal;color:var(--ink)}.cien .gra{background:#ff9a4a}.cien .que{background:#ffd35c;outline:3px solid var(--ink)}.cien .nada{background:#ffcc9f}@media (max-width:480px){.cien{grid-template-columns:repeat(10,1fr);padding:5px;gap:2px 4px}.cien i{aspect-ratio:2}}
 .leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:0.9375rem}.leyenda i{display:inline-block;width:15px;height:15px;border-radius:3px;border:2px solid var(--ink);vertical-align:-2px;margin-right:5px}
 .dos{grid-template-columns:1fr 1fr}.casco{display:block;width:100%;max-width:330px;margin:0 auto;background:#bfe4f4;border:3px solid var(--ink);border-radius:8px}
+.idea{text-align:center;font-weight:800;font-size:1.125rem;background:#fff0b8;border:3px solid var(--ink);border-radius:10px;padding:7px 11px}.idea small{display:block;font-weight:600;font-size:0.8125rem;color:var(--soft)}
+.saco{display:flex;gap:12px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:9px 12px;font-size:1.1875rem;font-weight:700}.saco{flex-wrap:wrap}.saco p{flex:1 1 7em;overflow-wrap:anywhere}.sacoi{width:58px;flex:none}.muela,.balanza{display:block;width:100%;max-width:280px;margin:0 auto}.balanza{max-width:230px}.lados{display:flex;justify-content:space-around;width:100%;max-width:280px;margin:0 auto;font-weight:800;font-size:0.9375rem}.deja{background:none;text-decoration:underline;font-weight:400;justify-self:center;text-align:center;min-height:44px}
+.muela .rayas{animation:muele 1.1s linear 3}@keyframes muele{to{transform:translateX(20px)}}
+.sacos{list-style:none;padding:0;display:grid;gap:7px}.sacos li{border-left:6px solid #2c7a45;background:#fff;border-radius:4px 9px 9px 4px;padding:6px 10px;font-size:1rem}.sacos .piedra{border-color:#8f93a5}.sacos .ojo{background:#ffe6d2}
+details summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
 .barra2{height:20px;border:3px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden}.barra2 i{display:block;height:100%;background:#d99a1a;transition:width .5s}
 .notas{padding-left:20px;display:grid;gap:5px}.centro{text-align:center}.campana{width:110px;height:110px;image-rendering:pixelated}
 .looks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.looks button{background:#fff;border:3px solid var(--ink);text-align:center;padding:8px 0}.looks img{width:60px;max-width:90%;image-rendering:pixelated}
 .hueco{display:flex;gap:7px}.hueco .go{flex:1}.borra{background:none;text-decoration:underline;font-weight:400}
 #barras{position:fixed;top:0;left:0;right:0;padding:7px 9px;display:grid;grid-template-columns:1fr 1fr;gap:10px;pointer-events:none}#barras>div{background:#1d1430d9;border-radius:9px;padding:5px 9px 8px;color:#fff;order:2}#barras .tu{order:1}
 #barras span{display:flex;justify-content:space-between;font-weight:700;font-size:0.875rem;gap:0 6px;flex-wrap:wrap}#barras small{font-weight:500;opacity:.85}#barras b{display:block;height:11px;background:#0008;border-radius:6px;overflow:hidden}#barras i{display:block;height:100%;background:#ff9a4a;transition:width .45s}#barras .tu i{background:#6fdc9a}
-@media (max-height:480px){#obj{font-size:0.875rem}#panel{max-height:82%}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-height:480px){#obj{font-size:0.875rem}#panel{max-height:82%}.idea{font-size:1rem;padding:4px 10px}.idea small{display:inline}.idea small::after{content:": "}.saco{padding:4px 10px}.sacoi{width:40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body class="menu">
@@ -84,6 +89,6 @@ button small{display:block;font-weight:400;font-size:0.875rem;color:var(--soft)}
 <main id="panel" tabindex="-1" aria-label="Lo que pasa ahora" hidden></main>
 <noscript><p style="background:#fff8e6;padding:16px">Este juego necesita JavaScript.</p></noscript>
 <script src="/juegos/sonidos/sonido.js"></script>
-<script src="pixel.js"></script><script src="datos.js"></script><script src="mundo.js"></script><script src="duelo.js"></script><script src="retos.js"></script><script src="numeros.js"></script><script src="motor.js"></script>
+<script src="pixel.js"></script><script src="datos.js"></script><script src="mundo.js"></script><script src="duelo.js"></script><script src="retos.js"></script><script src="numeros.js"></script><script src="razones.js"></script><script src="motor.js"></script>
 </body>
 </html>

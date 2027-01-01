@@ -15,7 +15,7 @@ function siguiente(st,c,G,zi){
  const q=st.plan[t%st.plan.length];return(q==='l'?li():q==='r'?re():null)||pr()}
 
 async function jugar(c,quien,G,zona,U){
- const zi={mercado:1,bosque:2,castillo:3,puerto:4}[zona]||0,max=100+G.mej.clar*20,reto=G.modo==='reto',ESC=U.escena;
+ const zi={mercado:1,bosque:2,castillo:3,puerto:4,molino:5}[zona]||0,max=100+G.mej.clar*20,reto=G.modo==='reto',ESC=U.escena;
  const st={turno:0,mazo:mazo(c,G,zona),fallados:[],vistos:[]};st.todo=st.mazo&&[...st.mazo];
  let conv=c.conv,clar=max,car=3+G.mej.preg,racha=0,xp=0,dis=false,avisoNiebla=false;
  const info=k=>FAL[k]||SES[k],conocidas=()=>c.espejo?Object.keys(SES):Object.keys(G.fal).filter(k=>FAL[k]);
@@ -30,7 +30,7 @@ async function jugar(c,quien,G,zona,U){
  while(conv>0&&clar>0){
   if(c.nom&&!st.mazo.length){conv=0;barras();break}
   const a=siguiente(st,c,G,zi),rep=c.nom&&st.vistos.includes(a);st.vistos.push(a);st.turno++;
-  let extra='',dato='',graf=a.g,fuera=-1,menos=false,sinFloja=false,fallo=0,msg='',err=0,ok=null;if(rep)msg='<p class="nota suave">Volvemos a uno que se te atragantó.</p>';if(c.caso)ESC.bicho('movil');ESC.habla();
+  let extra='',dato='',graf=a.g,fuera=-1,menos=false,sinFloja=false,fallo=0,msg='',err=0,aviso=0,ok=null;if(rep)msg='<p class="nota suave">Volvemos a uno que se te atragantó.</p>';if(c.caso)ESC.bicho('movil');ESC.habla();
   const razones=(vivas=true,marca=[])=>`<p class="quien">${rep?'Repaso. ':''}${a.de||(c.espejo?'Tu reflejo piensa':quien.n+' dice')}:</p>${graf?GRAF(graf):''}<div class="dicho ${a.de?'pantalla':''}">${a.t.map((t,i)=>vivas?`<button class="trozo" data-r="t${i}" ${i===fuera?'disabled':''}>${t}</button>`:`<span class="trozo ${marca.includes(i)?'mal':''}">${t}</span>`).join(' ')}</div>${vivas?extra+dato:''}`;
   const dice=()=>a.p.replace('__CIEGO__',G.inicio==='menos'?`Al empezar dijiste que caes en menos trampas que la mayoría. ${G.fallos?`Hoy has fallado ${G.fallos} veces.`:'Hoy no has fallado ni una vez. Eso no quiere decir que no falles nunca.'}`:G.fallos?`Bueno… hoy he fallado ${G.fallos} veces. Pero eso no cuenta, ¿no?`:'Hoy no he fallado ni una vez. Así que no fallo nunca, ¿no?');
   /* 1. ¿dónde está la trampa? */
@@ -50,9 +50,11 @@ async function jugar(c,quien,G,zona,U){
    const i=+r[1];
    if(!a.f){pierde(12);ok='injusto';break}
    if(a.k.includes(i)){ok='si';break}
+   // en la falacia de la falacia, el trozo citado suele llevar otra trampa de verdad: el primer toque ahí no cuenta como fallo
+   if(a.f==='falacia'&&!aviso){aviso=1;U.son('pregunta');msg='<p class="nota">Puede que ahí haya una mala razón. Pero buscamos la trampa de quien habla ahora: ¿qué da por hecho sin haberlo mirado?</p>';continue}
    fallo++;err++;pierde(6);
    if(fallo>1){ok='si';msg=`<p class="nota">La trampa estaba aquí: «${a.t[a.k[a.k.length-1]]}»</p>`;break}
-   msg='<p class="nota mala">Por ahí no se cuela. Busca el salto: la razón que no sostiene lo que se quiere demostrar.</p>'}
+   msg=a.f==='falacia'?'<p class="nota mala">Esa no es la que buscamos. Mira qué conclusión saca quien habla.</p>':'<p class="nota mala">Por ahí no se cuela. Busca el salto: la razón que no sostiene lo que se quiere demostrar.</p>'}
   if(a.g2)graf=a.g2;
   if(ok==='limpia'||ok==='injusto'){
    const b=ok==='limpia';if(b){G.aciertos++;xp+=12;racha++;pega(30+Math.min(racha,3)*4)}else vuelve(a);
