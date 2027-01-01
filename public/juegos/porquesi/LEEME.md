@@ -7,7 +7,7 @@ te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión
 - También en `datos.js`: `HOY`, los casos de «Tu barrio», y `JEFES.sinfin` (30-12-2026). Llevan `de` (de dónde sale el mensaje), `p` cuenta lo que se ve al mirar un poco más y `x` son falacias que también podrían valer y por eso no salen como opción.
 - `numeros.js`: lo del Puerto de los Números (30-12-2026): `GRAF` (gráficas de barras) y tres retos: el eje, los barcos que vuelven (superviviente) y la oca de la aduana (tasa base).
 - `razones.js`: lo del Molino de las Razones (1-1-2027): `MOLER`, los cuatro casos de sacos, y su reto.
-- `mundo.js`: mapas, habitantes y guiones. `duelo.js`: los duelos. `retos.js`: anclaje, confirmación, coste hundido y el juicio. `pixel.js`: todo el arte, por código. `motor.js`: lo demás.
+- `mundo.js`: mapas, habitantes y guiones. `duelo.js`: los duelos. `rondas.js`: las rondas cortas (`FRASES`, `ARREGLA` y la pareja). `retos.js`: anclaje, confirmación, coste hundido y el juicio. `pixel.js`: todo el arte, por código. `motor.js`: lo demás.
 
 ## Añadir
 - **Un argumento**: a `ARG`, con `t` (trozos), `k` (dónde está la trampa), `p` (qué contesta a «¿Cómo lo sabes?»), `r` (buena, [trampa, cuál], floja) y `e`. Sin trampa: `f:null` y `z` (zona). Al final de los suyos: las partidas guardan su número de orden (`usados`).
@@ -38,7 +38,14 @@ te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión
   Que haya casos en los que no vale ningún saco, y conclusiones que se pasan y que se quedan cortas.
 - El jefe (`JEFES.sello`) pilla las trampas de verdad: su fallo es dar por falso lo que no ha mirado. Dos de sus frases son buenas.
 
+## Que no se repita (1-1-2027, a Miguel se le hacía repetitivo)
+- Un vecino se gana en unas 4 rondas y 9 toques; un jefe, en unos 16. Si se añade algo, no pasar de ahí.
+- Solo la primera ronda tiene los tres pasos (encontrar, nombrar, contestar). Después se alternan, y lo que ya se reconoce bien no se vuelve a preguntar.
+- Con los vecinos entran rondas cortas: «¿Cuál de estas es…?» (tres frases de hoy), «Arréglalo» (cambiar la mala razón por una buena) y «Dos a la vez». Una falacia nueva necesita sus tres `FRASES`, revisar `CERCA` y, si se puede, su `ARREGLA`.
+- El juego no señala respuestas que pueden ser falsas: la «corazonada» se quitó porque no se entendía.
+
 ## Reglas
+- Nada de reyes, gobiernos ni otras instituciones, ni de broma. El último jefe es el dueño de un hotel. Por dentro se sigue llamando `rey`, y su zona `castillo`, para no romper las partidas guardadas.
 - Una falacia no se nombra hasta que se ha visto en acción. Se vence al bicho, nunca a la persona.
 - Siempre tiene que haber argumentos buenos: dar la razón a quien la tiene es parte del juego.
 - Sin prisas ni reflejos. Sin política de partidos.
