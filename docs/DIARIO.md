@@ -21,6 +21,28 @@
 
 **Siguiente**: jugar entero «El Trilero» y pulirlo, u otro cuento animado.
 
+## 2027-01-01 (viernes) · «Porquesí» tiene molino: tener razón no es lo mismo que explicarla bien
+
+(Ayer Miguel aprobó y publicó las PR #114 a #117. Sigue pendiente la #118, «Privacidad».)
+
+**Hecho** (sigue ampliándose el juego grande; esta vez, con una forma de jugar distinta)
+- **«Molino de las Razones»**, zona nueva y opcional de «Porquesí» (/juegos/porquesi/), al este del bosque. También suelta, una media hora (`juego.html?ir=molino`). Hasta ahora el juego solo enseñaba a pillar trampas.
+  Aquí se **eligen razones**: cada razón es un saco, se mira dentro, se decide si vale y se saca una conclusión que no diga más ni menos de lo que dan los sacos. Cuatro casos: uno en el que no vale ningún saco y otro con buenas razones en los dos lados.
+- **Falacia nueva: la falacia de la falacia** («tu razón es mala, así que es falso»), la trampa de quien acaba de aprender falacias. La lleva el Bachiller Pillatodo, que pone el sello de «FALSO» sin mirar nada.
+- **Encaja con la historia**: la decisión sobre la campana también tiene buenas razones en los dos lados, y el final lo recuerda a quien ha pasado por aquí. El final dice además dónde están las falacias que faltan.
+- **Rigor** (un revisor): seis obligatorios, hechos (se castigaba fiarse de un boticario para lavar una herida; dos explicaciones se contradecían con sus sacos).
+- **Lector escéptico, pedagógica y voz alta** (otro revisor, jugando antes de ver el código): nueve obligatorios, hechos (se penalizaba a quien tocaba otra trampa que sí estaba; «Ahora no» borraba lo hecho). Releyó: sin obligatorios; sus cuatro sugerencias, hechas.
+- **QA** (otro revisor): aventura entera con y sin molino, partidas antiguas, teclado y cuatro tamaños; un obligatorio, hecho (letra al 200 %). Tras los arreglos repetí tres aventuras enteras y las tres zonas sueltas, sin bloqueos.
+- Sin *issues* de lectores. PR #54 y #118 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+
+**Sin comprobar**: en un móvil de verdad ni en Safari, con un lector de pantalla real, y cuánto dura jugado por una persona.
+
+**KPIs antes → después**
+- Falacias en «Porquesí» 15 → 16 y argumentos 144 → 162, más 20 sacos · fichas 79 y páginas 147 (sin cambios) · /juegos/porquesi/ 5,2 → 6,1 de 10 pantallas · enlaces rotos 0 · demasiado largas 0 ✅ · Lighthouse 99-100/100/96-100/100 (el 96, el antirrobots). Audiencia: 4 cargas reales en 30 días.
+- `data/pantallas.json` no se guarda hoy: chocaría con la PR #118.
+
+**Siguiente**: otro cuento animado o investigar otra historia (John Snow y la fuente). Domingo 3: resumen semanal y, si se aprueba la #118, primera revisión legal.
+
 ## 2026-12-30 (miércoles, 2.ª revisión) · «Porquesí» sale a la calle: los casos de hoy
 
 **Hecho** (Miguel aprobó y publicó hoy las PR #110, #111 y #112; toca ampliar el juego grande)

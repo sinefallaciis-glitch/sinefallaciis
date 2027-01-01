@@ -6,6 +6,7 @@ te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión
 - `datos.js`: lo que se aprende. `FAL` y `SES` (definición, cómo pillarla, cómo contestar, ejemplo real, ficha), `ARG` (argumentos), `JEFES`, `ESPEJO` y `PREG`.
 - También en `datos.js`: `HOY`, los casos de «Tu barrio», y `JEFES.sinfin` (30-12-2026). Llevan `de` (de dónde sale el mensaje), `p` cuenta lo que se ve al mirar un poco más y `x` son falacias que también podrían valer y por eso no salen como opción.
 - `numeros.js`: lo del Puerto de los Números (30-12-2026): `GRAF` (gráficas de barras) y tres retos: el eje, los barcos que vuelven (superviviente) y la oca de la aduana (tasa base).
+- `razones.js`: lo del Molino de las Razones (1-1-2027): `MOLER`, los cuatro casos de sacos, y su reto.
 - `mundo.js`: mapas, habitantes y guiones. `duelo.js`: los duelos. `retos.js`: anclaje, confirmación, coste hundido y el juicio. `pixel.js`: todo el arte, por código. `motor.js`: lo demás.
 
 ## Añadir
@@ -25,6 +26,13 @@ te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión
 - Sus argumentos llevan `c`: el dato que trae «¿Comparado con qué?». Con `g`, enseñan una gráfica; con `g2`, la pregunta trae la completa. Sus limpias llevan `z:4`.
 - `PARECEN` (`datos.js`): parejas de falacias que se confunden con razón y no pueden salir juntas como cartas. Al añadir una falacia, revisarla, y también los argumentos que ya hay (`x`).
 - **Los números tienen que cuadrar entre sí**: el puerto recibe entre 28 y 99 barcos al mes, 636 este año; son 2000 marineros; la oca, 4 + 12 de 100.
+
+## Molino de las Razones (opcional)
+- Se abre al ganar en el bosque, por el este. También suelto, en `juego.html?ir=molino` (no guarda nada).
+- Es la otra mitad de pensar bien: no cazar trampas, sino **elegir razones buenas y no concluir de más**. Por eso la gente de aquí suele tener razón y la explica mal.
+- Un caso nuevo: otra entrada en `MOLER` (se explica arriba, en `razones.js`) y una persona en `mundo.js` con `{reto:'nombre'}`. Lo de fuera del saco no debe delatar si vale: se decide por lo de dentro.
+  Que haya casos en los que no vale ningún saco, y conclusiones que se pasan y que se quedan cortas.
+- El jefe (`JEFES.sello`) pilla las trampas de verdad: su fallo es dar por falso lo que no ha mirado. Dos de sus frases son buenas.
 
 ## Reglas
 - Una falacia no se nombra hasta que se ha visto en acción. Se vence al bicho, nunca a la persona.
