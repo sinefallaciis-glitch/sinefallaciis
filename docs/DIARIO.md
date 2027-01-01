@@ -1,5 +1,26 @@
 # Diario de mejoras
 
+## 2027-01-01 (viernes, 4.ª revisión) · «Porquesí»: no basta con pillar la trampa, hay que comprobar si es verdad
+
+(Miguel aprobó y publicó hoy la PR #121, el cuento del hipopótamo Hugo.)
+
+**Hecho** (sigue ampliándose el juego grande, otra vez con una forma de jugar distinta)
+- **Chema y el grupo del barrio**, en «Tu barrio» (/juegos/porquesi/, también suelto en `juego.html?ir=barrio`; `comprobar.js`). Tres mensajes y batería para tres comprobaciones cada vez. Quien juega dice qué pinta tiene, elige qué mirar y decide qué se contesta en el grupo.
+  Uno tiene mala pinta y es verdad; otro está muy bien hecho y no demuestra nada; del tercero, que acusa a un vecino, no se puede saber. Volver a ver el vídeo o contar pulgares también gasta batería, y no sirve. Al final se ve qué era una prueba, qué una pista y qué no servía.
+- **Dani y el curso para hacerse rico revendiendo zapatillas**: un duelo nuevo de cuatro mensajes, el último con razón. Con él llegan al barrio las tres falacias del puerto, que solo salían allí.
+- El barrio tiene siete vecinos. Con cinco se abre el final, así que las partidas empezadas no se alargan.
+- **Rigor** (un revisor): tres obligatorios, hechos (un cartel en el portal no es una prueba hasta que llamas al teléfono del recibo). Leyó las fuentes mediante extractos.
+- **Lector escéptico, pedagógica y voz alta** (otro revisor, jugando antes de ver el código): cinco obligatorios, hechos (se regañaba a quien decía con razón «ese vídeo no demuestra nada»; una explicación no cuadraba con la ficha del francotirador). Releyó: sin obligatorios.
+- **QA** (otro revisor, antes de los arreglos): un obligatorio, hecho (al recargar se perdía lo avanzado con Chema). Tras los arreglos repetí el barrio entero en móvil, a Chema y a Dani en pantallas pequeñas y con letra al 200 %, y la recarga a mitad.
+- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí.
+
+**Sin comprobar**: en un móvil de verdad ni en Safari, con un lector de pantalla real, y cuánto dura jugado por una persona.
+
+**KPIs antes → después**
+- Vecinos en «Tu barrio» 5 → 7 · argumentos en «Porquesí» 162 → 166, más 3 mensajes que se comprueban · fichas 79 y páginas 150 (sin cambios) · /juegos/porquesi/ 6,1 → 6,3 de 10 pantallas · enlaces rotos 0 · demasiado largas 0 ✅ · privacidad, los tres a 0 ✅ · Lighthouse 99-100 en todo. Audiencia: 3 cargas reales en 30 días.
+
+**Siguiente**: otro cuento animado (quedan 7 que solo se leen). Domingo 3: resumen semanal y primera revisión legal.
+
 ## 2027-01-01 (viernes, 3.ª revisión) · «El hipopótamo Hugo y el paso de cebra», ahora para tocar, y la web con letra grande
 
 (Miguel aprobó y publicó hoy la PR #120, «¿Aire o agua?».)
