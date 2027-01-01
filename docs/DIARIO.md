@@ -12,7 +12,7 @@
 - **Letra al 200 % en el móvil**: 97 de 129 páginas se salían por los lados; ahora, ninguna. Con la letra normal, las páginas quedan igual (comparadas una a una en móvil y ordenador).
 - **Lector escéptico, pedagógica y voz alta** (un revisor, jugando antes de ver el código): seis obligatorios, hechos (las caras no casaban con el enfado; «hueco» significaba dos cosas; una pregunta trataba mal una respuesta razonable). Releyó: sin obligatorios.
 - **QA** (otro revisor, antes de los arreglos): 20 partidas al azar en cuatro tamaños, sin bloqueos, y una entera con teclado; un obligatorio, hecho (al contar no se veía el número 2). Tras los arreglos repetí yo 16 partidas y el corto con las voces. Sin datos nuevos: no ha hecho falta revisión de rigor.
-- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí (dirección bloqueada).
+- Sin *issues* de lectores. PR #54 sin tocar. sinefallaciis.com responde y enseña la última versión (comprobado con la herramienta de lectura web).
 
 **Sin comprobar**: cómo suenan las voces y los sonidos (un programa que transcribe sí entiende las frases), en un móvil de verdad ni en Safari, y con un lector de pantalla real. La letra grande se ha simulado, y solo en el primer pantallazo de cada página, no dentro de los juegos.
 
