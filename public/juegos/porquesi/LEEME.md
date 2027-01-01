@@ -21,6 +21,10 @@ te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión
 - Se puede jugar suelto en `juego.html?ir=barrio` (no guarda nada ni toca las partidas): para clase, y para revisarlo sin jugar la hora entera.
 - El asfalto (`k`) no se pisa: se cruza por el paso de cebra (`z`).
 
+- **Siete vecinos; con cinco se abre el final** (`LL` en `mundo.js` y `objetivo` en `motor.js`). Las falacias del puerto salen con Dani.
+- **Chema** (`comprobar.js`, 1-1-2027): aquí no se busca la trampa, se **comprueba** si un mensaje es verdad. Un mensaje nuevo es otra entrada de `GRUPO`. Que siga habiendo de los tres: verdadero con mala pinta,
+  falso con buena pinta y uno que no se pueda saber. La contestación buena no puede decir más de lo que demuestra una sola prueba.
+
 ## Puerto de los Números (opcional)
 - Se abre al ganar en el mercado, por el este. También suelto, en `juego.html?ir=puerto` (no guarda nada). Las zonas sueltas están en `SUELTAS` (`motor.js`); las falacias que solo salen aquí, en `NUEVAS`.
 - Sus argumentos llevan `c`: el dato que trae «¿Comparado con qué?». Con `g`, enseñan una gráfica; con `g2`, la pregunta trae la completa. Sus limpias llevan `z:4`.
