@@ -74,6 +74,11 @@ details summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
 .hueco{display:flex;gap:7px}.hueco .go{flex:1}.borra{background:none;text-decoration:underline;font-weight:400}
 #barras{position:fixed;top:0;left:0;right:0;padding:7px 9px;display:grid;grid-template-columns:1fr 1fr;gap:10px;pointer-events:none}#barras>div{background:#1d1430d9;border-radius:9px;padding:5px 9px 8px;color:#fff;order:2}#barras .tu{order:1}#barras>div:only-child{grid-column:2}
 #barras span{display:flex;justify-content:space-between;font-weight:700;font-size:0.875rem;gap:0 6px;flex-wrap:wrap}#barras small{font-weight:500;opacity:.85}#barras b{display:block;height:11px;background:#0008;border-radius:6px;overflow:hidden}#barras i{display:block;height:100%;background:#ff9a4a;transition:width .45s}#barras .tu i{background:#6fdc9a}
+/* jefes.js: el cartel de Doña Ganga y el cielo de Su Canto */
+.cartel{background:#fff;border:3px solid var(--ink);border-radius:6px;padding:8px;display:grid;gap:6px}.precio{text-align:center;font-weight:700;line-height:1.1}.precio small{display:block;font-size:0.875rem;color:var(--soft)}.precio b{font-size:2.25rem;font-weight:900;color:var(--rojo)}
+.linea{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:space-between;border-radius:8px;padding:6px 10px;font-weight:500;line-height:1.3;background:#f6efdd;width:100%;text-align:start}.linea span{flex:1 1 11em;overflow-wrap:anywhere}.linea small{font-weight:800;font-size:0.875rem;color:var(--ink);margin:0}
+button.linea{background:#fdf0cf;border:2px dashed #b59a5c}@media (hover:hover){button.linea:hover{background:var(--oro)}}.fuera{background:#ffe6e0}.fuera s{color:var(--soft)}.linea.vale,.buena{background:#d9efd8}.aviso{background:#e4f0f8}
+.cielo{display:block;width:min(100%,420px,80vh);height:auto;margin:0 auto;border:3px solid var(--ink);border-radius:8px}.cielo text{font:800 11px system-ui;fill:#fff}.cielo .dia{opacity:0}.cielo .sol{transform:translateY(46px)}.sale .dia{opacity:.85;animation:aclara 1.8s .5s both}.sale .sol{transform:none;animation:sube 1.8s .5s both}@keyframes aclara{from{opacity:0}}@keyframes sube{from{transform:translateY(46px)}}
 @media (max-height:480px){#obj{font-size:0.875rem}#panel{max-height:82%}.idea{font-size:1rem;padding:4px 10px}.idea small{display:inline}.idea small::after{content:": "}.saco{padding:4px 10px}.sacoi{width:40px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -90,6 +95,6 @@ details summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}
 <main id="panel" tabindex="-1" aria-label="Lo que pasa ahora" hidden></main>
 <noscript><p style="background:#fff8e6;padding:16px">Este juego necesita JavaScript.</p></noscript>
 <script src="/juegos/sonidos/sonido.js"></script>
-<script src="pixel.js"></script><script src="datos.js"></script><script src="mundo.js"></script><script src="duelo.js"></script><script src="rondas.js"></script><script src="retos.js"></script><script src="numeros.js"></script><script src="razones.js"></script><script src="comprobar.js"></script><script src="motor.js"></script>
+<script src="pixel.js"></script><script src="datos.js"></script><script src="mundo.js"></script><script src="jefes.js"></script><script src="duelo.js"></script><script src="rondas.js"></script><script src="retos.js"></script><script src="numeros.js"></script><script src="razones.js"></script><script src="comprobar.js"></script><script src="motor.js"></script>
 </body>
 </html>
