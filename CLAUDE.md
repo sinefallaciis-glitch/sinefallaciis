@@ -41,6 +41,7 @@ Lee antes de trabajar: `docs/ESTRATEGIA.md` (qué y para quién), `docs/KPIS.md`
    una zona, falacias o sesgos nuevos, más argumentos o pulir lo que aburra. Mejor ampliar este que hacer otro juego corto. Un juego sobre pensamiento crítico **tiene que nombrar, definir y hacer usar las falacias o los sesgos**: una historia que solo los lleva de fondo no enseña (descartado por eso el del periódico, «Se dice, se comenta»).
    **Que no se repita** (Miguel, 1-1-2027, sobre «Porquesí»: «se vuelve repetitivo, puede llegar a aburrir»): antes de añadir más de lo mismo, variar la forma de jugar y acortar. Y nada que el juego señale
    sin que se entienda al momento para qué sirve (la carta que brillaba y a veces se equivocaba se quitó por eso).
+   **Se aprende fallando y viendo el error, no saltándoselo** (Miguel, 1-1-2027): en los juegos, ni pistas ni comodines. Al fallar se explica por qué y se deja volver a intentarlo, sin castigo.
    **Equilibrio** (05-12-2026): los objetivos del trimestre están en `docs/KPIS.md` (OKR). Como mucho **un cuento
    por semana**, y solo de una idea que de verdad tenga sentido contar a peques y aún no tenga cuento. Ninguna
    página nueva o ampliada puede pasar del máximo de pantallas en el móvil; si una crece, se parte o se resume. Rápido, pero nunca a

@@ -44,10 +44,10 @@ return{
  frase(k,G,U){const ot=[];for(const x of bar(Object.keys(FRASES)))if(ot.length<2&&!junto(x,k)&&!ot.includes(x))ot.push(x);
   const b=nuevo(FRASES[k],'f:'+k,G),m=ot.map(x=>[x,FRASES[x][Math.random()*FRASES[x].length|0]]);
   return{k,html:`<p class="etq">Fuera de Porquesí</p><div class="nueva chica"><span class="cara">${U.cara(k)}</span><div><h3>¿Cuál de estas es «${FAL[k].n}»?</h3><p class="peq">${FAL[k].d}</p></div></div>${op(bar([['b',b],...m.map(([x,t])=>[x,t])]))}`,
-   bien:r=>r==='b',fin:r=>`<p class="cita">${b}</p>${r==='b'?`<p>Las otras dos llevan otras trampas: «${m.map(([x])=>FAL[x].n).join('» y «')}».</p>`:`<p>La que has elegido es «${FAL[r].n}»: ${FAL[r].d[0].toLowerCase()+FAL[r].d.slice(1)}</p>`}`}},
+   bien:r=>r==='b',fin:r=>`<p class="cita">${b}</p>${r==='b'?`<p>Las otras dos llevan otras trampas: «${m.map(([x])=>FAL[x].n).join('» y «')}».</p>`:`<p>Esta sí es «${FAL[k].n}»: ${FAL[k].d[0].toLowerCase()+FAL[k].d.slice(1)}</p><p>La que has elegido es «${FAL[r].n}»: ${FAL[r].d[0].toLowerCase()+FAL[r].d.slice(1)}</p>`}`}},
  arregla(k){const A=ARREGLA[k];if(!A)return null;
   return{html:`<p class="etq">Arréglalo</p><p class="idea"><small>La idea puede ser buena</small>«${A.i}»</p><p>La razón es una trampa: <b>«${A.m}»</b></p><h3>Cámbiala. ¿Qué razón sí vale?</h3>${op(bar([['b',A.r[0]],['m1',A.r[1][0]],['m2',A.r[2][0]]]))}`,
-   bien:r=>r==='b',fin:r=>`<p class="cita">${A.r[0]}</p><p>${A.e}</p>${r==='b'?'':`<p>La que has elegido es otra trampa: «${FAL[A.r[+r[1]][1]].n}».</p>`}`}},
+   bien:r=>r==='b',fin:r=>`<p class="cita">${A.r[0]}</p><p>${A.e}</p>${r==='b'?'':`<p>La que has elegido, «${A.r[+r[1]][0]}», es otra trampa. ${FAL[A.r[+r[1]][1]].n}: ${FAL[A.r[+r[1]][1]].d}</p>`}`}},
  pareja(k,a,b){const di=x=>x.t.join(' ');
   return{html:`<p class="etq">Dos a la vez</p><h3>Solo una de las dos se sostiene. ¿Cuál?</h3>${op(bar([['b',di(b)],['m',di(a)]]))}`,
    bien:r=>r==='b',fin:()=>`<p class="cita">${di(b)}</p><p>${b.e}</p><p><b>La otra es «${FAL[k].n}».</b> ${a.e}</p>`}}}})();

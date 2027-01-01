@@ -27,7 +27,7 @@ te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión
 
 ## Puerto de los Números (opcional)
 - Se abre al ganar en el mercado, por el este. También suelto, en `juego.html?ir=puerto` (no guarda nada). Las zonas sueltas están en `SUELTAS` (`motor.js`); las falacias que solo salen aquí, en `NUEVAS`.
-- Sus argumentos llevan `c`: el dato que trae «¿Comparado con qué?». Con `g`, enseñan una gráfica; con `g2`, la pregunta trae la completa. Sus limpias llevan `z:4`.
+- Sus argumentos llevan `c`: el dato que se enseña al fallar, con «¿Comparado con qué?». Con `g`, llevan una gráfica; con `g2`, la completa, que sale al fallar y al acabar. Sus limpias llevan `z:4`.
 - `PARECEN` (`datos.js`): parejas de falacias que se confunden con razón y no pueden salir juntas como cartas. Al añadir una falacia, revisarla, y también los argumentos que ya hay (`x`).
 - **Los números tienen que cuadrar entre sí**: el puerto recibe entre 28 y 99 barcos al mes, 636 este año; son 2000 marineros; la oca, 4 + 12 de 100.
 
@@ -43,6 +43,11 @@ te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión
 - Solo la primera ronda tiene los tres pasos (encontrar, nombrar, contestar). Después se alternan, y lo que ya se reconoce bien no se vuelve a preguntar.
 - Con los vecinos entran rondas cortas: «¿Cuál de estas es…?» (tres frases de hoy), «Arréglalo» (cambiar la mala razón por una buena) y «Dos a la vez». Una falacia nueva necesita sus tres `FRASES`, revisar `CERCA` y, si se puede, su `ARREGLA`.
 - El juego no señala respuestas que pueden ser falsas: la «corazonada» se quitó porque no se entendía.
+
+## Se aprende fallando (Miguel, 1-1-2027)
+- Ni pistas, ni comodines, ni mejoras que ayuden a saltarse el error: se quitaron. Al fallar se enseña qué contesta la otra persona a «¿Cómo lo sabes?» (`p`), se tacha lo que no era y se vuelve a intentar; al segundo fallo se dice dónde estaba la trampa y por qué (`e`).
+- En Paseo no se pierde un duelo. En Reto hay una barra de aguante, que crece sola con el nivel.
+- Las cuatro preguntas de la campana (`PREG`) se ganan con los trozos y son para llevárselas fuera del juego, no botones.
 
 ## Reglas
 - Nada de reyes, gobiernos ni otras instituciones, ni de broma. El último jefe es el dueño de un hotel. Por dentro se sigue llamando `rey`, y su zona `castillo`, para no romper las partidas guardadas.
