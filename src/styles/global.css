@@ -25,7 +25,11 @@ body {
   font-family: var(--serif);
   font-size: 1.125rem;
   line-height: 1.65;
+  overflow-wrap: break-word; /* con la letra muy grande, una palabra larga se parte antes que salirse de la pantalla */
 }
+
+/* Lo mismo dentro de rejillas y cajas flexibles, donde «break-word» no basta. */
+:is(h1, h2, h3, li, .tarjeta, .tarjeta-cabeza > *, .carta, .reverso) { min-width: 0; overflow-wrap: anywhere; }
 
 a { color: var(--acento); text-underline-offset: 0.18em; }
 a:hover { color: var(--acento-oscuro); }
@@ -74,7 +78,7 @@ main:focus { outline: none; }
 }
 
 /* Rejillas de tarjetas */
-.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 1.5rem 0; padding: 0; list-style: none; }
 .tarjeta {
   display: block; height: 100%; padding: 1.25rem 1.35rem; background: #fffdf9;
   border: 1px solid var(--linea); border-radius: 10px; color: var(--tinta); text-decoration: none;
@@ -87,7 +91,8 @@ main:focus { outline: none; }
 /* Viñeta de cada falacia, sesgo, historia, libro y cuento (DibujoFicha.astro): junto al título en los listados; en la ficha, en la esquina de
    arriba a la derecha, a la altura de «← Falacias», para que no alargue la página en el móvil. */
 .dibujo-ficha { display: block; flex: none; width: 4rem; height: 4rem; object-fit: cover; border-radius: 0.8rem; font-family: var(--sans); }
-.tarjeta-cabeza { display: flex; align-items: center; gap: 0.9rem; }
+.tarjeta-cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; }
+.tarjeta-cabeza > :is(h2, h3) { flex: 1 1 7rem; } /* con la letra muy grande, el título baja debajo del dibujo */
 .tarjeta-cabeza:has(.dibujo-ficha) { margin-bottom: 0.6rem; }
 .tarjeta-cabeza:has(.dibujo-ficha) :is(h2, h3) { margin: 0; }
 .ficha { position: relative; }
@@ -250,7 +255,7 @@ main:focus { outline: none; }
 
 /* Baraja de falacias (/recursos/baraja-de-falacias/): cartas en rejilla en pantalla y, al imprimir, naipes
    de 6,3 × 8,8 cm con línea de corte discontinua (3 × 3 por hoja A4). Ninguna carta se parte entre hojas. */
-.baraja { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.8rem; margin: 1.25rem 0 2rem; }
+.baraja { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.8rem; margin: 1.25rem 0 2rem; }
 .carta {
   border: 2px solid var(--acento); border-radius: 12px; padding: 0.8rem 0.95rem; background: #fffdf9;
   font-family: var(--sans); font-size: 0.95rem; line-height: 1.4;
@@ -282,7 +287,7 @@ main:focus { outline: none; }
    para recortar y pegar detrás de cada carta. Solo bordes y texto, para que salga aunque no se impriman fondos. */
 .reversos { margin: 1rem 0 2rem; }
 .reverso {
-  box-sizing: border-box; width: 12rem; height: 16.8rem; margin: 0 auto; padding: 0.7rem;
+  box-sizing: border-box; width: 12rem; max-width: 100%; height: 16.8rem; margin: 0 auto; padding: 0.7rem;
   border: 2px solid var(--acento); border-radius: 12px; background: #fffdf9; color: var(--acento-oscuro);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
   font-family: var(--sans); text-align: center;
@@ -293,7 +298,7 @@ main:focus { outline: none; }
   border: 3px solid var(--acento); border-radius: 50%; font-family: var(--serif); font-size: 2.8rem; font-weight: 700; line-height: 1;
 }
 .reverso-nombre { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; }
-.reverso-sub { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.reverso-sub { max-width: 100%; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em; }
 .reverso-lema { font-family: var(--serif); font-style: italic; font-size: 0.95rem; color: var(--tinta-suave); }
 .reverso-impresion { display: none; }
 @media print {
@@ -350,7 +355,7 @@ main:focus { outline: none; }
 /* Salas de escape: candado de cuatro cifras (src/components/Candado.astro). Al imprimir, las soluciones van en hoja aparte. */
 .candado { border: 2px solid var(--linea); background: var(--papel-2); border-radius: 12px; padding: 0.4rem 1.1rem 1rem; margin: 1rem 0; }
 .candado[hidden] { display: none; }
-.candado-cifras { display: flex; gap: 0.6rem; margin: 0.6rem 0 1rem; }
+.candado-cifras { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.6rem 0 1rem; }
 .candado-cifras label { font-family: var(--sans); font-size: 0.85rem; text-align: center; }
 .candado-cifras input {
   display: block; width: 3.4rem; height: 3.8rem; margin-top: 0.3rem; box-sizing: border-box; text-align: center;
@@ -362,6 +367,7 @@ main:focus { outline: none; }
 .candado-aviso { font-family: var(--sans); font-weight: 600; min-height: 1.5em; margin: 0.8rem 0 0; }
 .candado.abierto { border-color: var(--acento); }
 .ficha .sobre table { display: table; width: 100%; table-layout: auto; }
+@media screen { .ficha .sobre { overflow-x: auto; } }
 .ficha .sobre th, .ficha .sobre td { min-width: 0; padding-left: 0.5rem; padding-right: 0.5rem; }
 @media print {
   .ficha .sobre { break-inside: avoid; page-break-inside: avoid; border-top: 1px dashed #777; padding-top: 0.3rem; }

@@ -18,9 +18,9 @@
   .buho [data-aviso] { font-weight: 700; }
   .buho [data-aviso]:empty { display: none; }
   .buho svg.escena { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 auto; border-radius: 8px; }
-  .buho .opciones { display: grid; gap: 0.5rem; margin: 0.6rem 0 0; }
-  .buho .opciones.dibujos { grid-template-columns: 1fr 1fr; }
-  @media (max-width: 21.2em) { .buho .opciones.dibujos { grid-template-columns: 1fr; } .buho:empty { min-height: calc(60vw + 18.75rem); } }
+  .buho .opciones { display: grid; overflow-wrap: anywhere; gap: 0.5rem; margin: 0.6rem 0 0; }
+  .buho .opciones.dibujos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 21.2em) { .buho .opciones.dibujos { grid-template-columns: minmax(0, 1fr); } .buho:empty { min-height: calc(60vw + 18.75rem); } }
   .buho button { font: inherit; font-weight: 600; min-height: 44px; padding: 0.4rem 0.9rem; border: 1px solid #857b6c; border-radius: 8px; background: #fffdf9; color: #1f1b16; cursor: pointer; text-align: left; }
   .buho .dibujos button { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.5rem; line-height: 1.2; }
   .buho .dibujos svg { width: 2.6rem; height: 2.6rem; flex: none; }
