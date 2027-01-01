@@ -45,7 +45,7 @@ async function jugar(c,quien,G,zona,U){
   /* 1. ¿dónde está la trampa? */
   while(ok===null){
    const r=await U.pide(`${razones()}${msg}<p class="peq">Toca el trozo donde está la trampa.</p><div class="ops"><button class="sec" data-r="no">No veo trampa: tiene razón</button></div>
-   <div class="preg"><p class="peq">Preguntas de la campana: ${'●'.repeat(car)||'ninguna'}</p>${PREG.slice(0,G.trozos+1).map((p,i)=>`<button class="azul" data-r="q${i}" ${!car||(i===0&&extra)||(i===1&&menos)||(i===2&&fuera>=0)||(i===3&&duda)?'disabled':''}>${p.n}</button>`).join('')}</div>`);
+   <div class="preg"><p class="peq">${car?`¿Te atascas? Te ${car===1?'queda 1 pista':`quedan ${car} pistas`} en este duelo:`:'No te quedan pistas en este duelo.'}</p>${PREG.slice(0,G.trozos+1).map((p,i)=>`<button class="azul" data-r="q${i}" ${!car||(i===0&&extra)||(i===1&&menos)||(i===2&&fuera>=0)||(i===3&&duda)?'disabled':''}>${p.n}</button>`).join('')}</div>`);
    msg='';
    if(r[0]==='q'){car--;barras();U.son('pregunta');ESC.tilin();const q=+r[1];
     if(q===0){const pt=dice();extra=`<p class="resp"><b>${a.de?'¿Cómo lo sabemos?':'¿Cómo lo sabes?'}</b> ${pt}</p>`}
