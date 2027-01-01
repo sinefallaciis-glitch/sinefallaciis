@@ -76,7 +76,7 @@ async function guion(l,g){
   else if(p.f)p.f(G);
   else if(p.duelo){document.body.classList.add('duelo');const ok=await DUELO.jugar(p.duelo,g||{n:'?'},G,G.zona,UI);document.body.classList.remove('duelo');if(!ok)return false}
   else if(p.reto){if(!await RETOS[p.reto](G,UI))return false}
-  else if(p.trozo){G.trozos=p.trozo;salva();suena('gana');const q=PREG[p.trozo];await pide(`<div class="centro"><img class="campana" src="${P.campana(3-p.trozo).toDataURL()}" alt=""><h2>¡Trozo de campana! (${p.trozo} de 3)</h2></div><p>Al tocarlo, suena una pregunta. Ahora puedes usarla en los duelos:</p><p class="nota"><b>${q.n}</b> ${q.c}</p>${SIG}`)}
+  else if(p.trozo){G.trozos=p.trozo;salva();suena('gana');const q=PREG[p.trozo];await pide(`<div class="centro"><img class="campana" src="${P.campana(3-p.trozo).toDataURL()}" alt=""><h2>¡Trozo de campana! (${p.trozo} de 3)</h2></div><p>Al tocarlo, suena una pregunta. Es un comodín nuevo para los duelos:</p><p class="nota"><b>${q.n}</b> ${q.c}</p>${SIG}`)}
   else if(p.panel)await pide(p.panel(G)+SIG);
   else if(p.ir){cierra();await new Promise(ok=>funde(()=>{zona(...p.ir);ok()}));ocupado=true}
   else if(p.fin){salva();await fin()}}
@@ -84,7 +84,7 @@ async function guion(l,g){
  await corre(l);cierra();hud();ocupado=false;salva();cv.focus({preventScroll:true})}
 const SIG='<div class="ops"><button class="go" data-r="x">Seguir</button></div>';
 /* ---------- subir de nivel ---------- */
-async function nivel(){while(G.xp>=G.niv*45){G.xp-=G.niv*45;G.niv++;suena('sube');const r=await pide(`<p class="etq">¡Nivel ${G.niv}!</p><h2>Piensas un poco mejor</h2><p>¿Qué ayuda quieres para los próximos duelos?</p><div class="ops"><button class="sec" data-r="clar">Más aguante<small>Tu barra verde será más larga (de ${100+G.mej.clar*20} a ${120+G.mej.clar*20}). Podrás fallar más veces sin perder el duelo.</small></button><button class="sec" data-r="preg">Una pista más<small>En cada duelo podrás usar ${4+G.mej.preg} pistas, en vez de ${3+G.mej.preg}. Son los botones azules, como «¿Cómo lo sabes?».</small></button></div>`);G.mej[r]++}hud()}
+async function nivel(){while(G.xp>=G.niv*45){G.xp-=G.niv*45;G.niv++;suena('sube');const r=await pide(`<p class="etq">¡Nivel ${G.niv}!</p><h2>Piensas un poco mejor</h2><p>¿Qué ayuda quieres para los próximos duelos?</p><div class="ops"><button class="sec" data-r="clar">Más aguante<small>Tu barra verde será más larga (de ${100+G.mej.clar*20} a ${120+G.mej.clar*20}). Podrás fallar más veces sin perder el duelo.</small></button><button class="sec" data-r="preg">Un comodín más<small>Los comodines son los botones azules: si te atascas, tocas uno y te ayuda. Tendrás ${4+G.mej.preg} en cada duelo, en vez de ${3+G.mej.preg}. Usarlos es opcional.</small></button></div>`);G.mej[r]++}hud()}
 /* ---------- escena del duelo ---------- */
 let du=null;
 const UI={pide,salva,son:suena,cara,tilin,nivel,
@@ -204,7 +204,7 @@ const SUELTAS={barrio:{n:'Tu barrio',d:'Un rumor, una llamada rara, un anuncio. 
  molino:{n:'Molino de las Razones',d:'Aquí mucha gente tiene razón y la explica fatal. Tú eliges qué razones valen y hasta dónde llegan.',m:'Es una zona de «Porquesí» y se puede jugar suelta. Una media hora. No se guarda.',q:'En los duelos, toca el trozo que no se sostiene',xy:[2,14]}};
 async function directo(z){const S=SUELTAS[z];ocupado=true;document.body.classList.add('menu','suelto');const fal={};Object.keys(FAL).filter(k=>!NUEVAS.includes(k)).forEach(k=>fal[k]={ok:0,mal:0});
  const modo=await pide(`<h1>${S.n}</h1><p>${S.d}</p><div class="ops"><button class="go" data-r="paseo">Empezar<small>Con la definición de cada falacia a la vista</small></button><button class="sec" data-r="reto">Empezar en modo reto<small>Sin definiciones, y los fallos duelen más</small></button></div><p class="peq">${S.m}</p>`);
- await pide(`<div class="dicho2">${tilin}<p class="dice"><b>Tilín</b>¡Hola! Soy un trozo de campana y huelo las trampas de las palabras. Yo las llamo bichos.</p></div><p>${S.q}, ponle nombre y contesta. Y si tiene razón, se la das.</p><p>¿Te atascas? Debajo están mis preguntas, en azul. Cada una da una pista distinta. Cada fallo baja tu barra verde: si se vacía, pierdes el duelo y puedes repetirlo.</p>${SIG}`);
+ await pide(`<div class="dicho2">${tilin}<p class="dice"><b>Tilín</b>¡Hola! Soy un trozo de campana y huelo las trampas de las palabras. Yo las llamo bichos.</p></div><p>${S.q}, ponle nombre y contesta. Y si tiene razón, se la das.</p><p>¿Te atascas? Usa un comodín: son los botones azules, y cada uno te ayuda de una forma. Cada fallo baja tu barra verde: si se vacía, pierdes el duelo y puedes repetirlo.</p>${SIG}`);
  document.body.classList.remove('menu','suelto');G={...nueva(),fal,modo,directo:1,trozos:3,farol:1,fl:{ini:1,casa:1}};zona(z,...S.xy);cierra();$('hud').hidden=false;hud();ocupado=false;cv.focus({preventScroll:true})}
 mide();requestAnimationFrame(bucle);{const z=new URLSearchParams(location.search).get('ir');if(Object.hasOwn?Object.hasOwn(SUELTAS,z):SUELTAS[z])directo(z);else menu()}
 })();

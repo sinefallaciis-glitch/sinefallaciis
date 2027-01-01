@@ -5,8 +5,8 @@
 (Miguel aprobó y publicó hoy la PR #123. Después, jugando, no entendió las dos mejoras de nivel.)
 
 **Hecho**
-- Al subir de nivel se elige entre «Más aguante» (antes, «Más claridad») y «Una pista más» (antes, «Más preguntas»), y cada una dice qué cambia y cuánto. La barra verde también se llama «aguante».
-- En los duelos pone cuántas pistas quedan, en vez de «Preguntas de la campana» y unos puntos. Tilín explica la barra verde y los botones azules antes del primer duelo.
+- Al subir de nivel se elige entre «Más aguante» (antes, «Más claridad») y «Un comodín más» (antes, «Más preguntas»; «Una pista más» tampoco se entendía), y cada una dice qué cambia y cuánto. La barra verde también se llama «aguante».
+- En los duelos pone cuántos comodines quedan, en vez de «Preguntas de la campana» y unos puntos. Tilín explica la barra verde y los botones azules antes del primer duelo.
 - Solo cambian textos: comprobado con un programa que juega y mirando las pantallas. Nadie más lo ha leído.
 
 **Siguiente**: que los jefes también se jueguen de otra forma; otro cuento animado.
