@@ -29,7 +29,7 @@ te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión
 - Se abre al ganar en el mercado, por el este. También suelto, en `juego.html?ir=puerto` (no guarda nada). Las zonas sueltas están en `SUELTAS` (`motor.js`); las falacias que solo salen aquí, en `NUEVAS`.
 - Sus argumentos llevan `c`: el dato que se enseña al fallar, con «¿Comparado con qué?». Con `g`, llevan una gráfica; con `g2`, la completa, que sale al fallar y al acabar. Sus limpias llevan `z:4`.
 - `PARECEN` (`datos.js`): parejas de falacias que se confunden con razón y no pueden salir juntas como cartas. Al añadir una falacia, revisarla, y también los argumentos que ya hay (`x`).
-- **Los números tienen que cuadrar entre sí**: el puerto recibe entre 28 y 99 barcos al mes, 636 este año; son 2000 marineros; la oca, 4 + 12 de 100.
+- **Los números tienen que cuadrar entre sí**: el puerto recibe entre 28 y 99 barcos al mes, 636 este año; son 2000 marineros; la oca, 4 + 12 de 100. En la oca, primero se ven los 16 graznidos y se pregunta; los 4 no se dicen hasta después (antes parecía que la respuesta ya estaba dada).
 
 ## Molino de las Razones (opcional)
 - Se abre al ganar en el bosque, por el este. También suelto, en `juego.html?ir=molino` (no guarda nada).
