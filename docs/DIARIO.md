@@ -1,5 +1,18 @@
 # Diario de mejoras
 
+## 2027-01-01 (viernes, 6.ª revisión) · «Porquesí»: se aprende fallando
+
+(Miguel aprobó y publicó hoy la PR #123. Después, jugando, no entendió las mejoras de nivel ni las pistas, y no le gusta que existan: se aprende fallando y viendo el error, no saltándoselo.)
+
+**Hecho**
+- **Fuera las pistas** (los botones azules) y la pantalla de elegir mejora al subir de nivel.
+- **El fallo enseña**: si se toca un trozo que no es, el juego lo dice, cuenta qué contesta esa persona a «¿Cómo lo sabes?» y deja volver a intentarlo. Al segundo fallo, enseña dónde estaba la trampa y por qué.
+- **En el modo Paseo ya no se pierde un duelo.** La barra verde, que ahora se llama «aguante», solo sale en el modo Reto y crece sola con el nivel.
+- Las preguntas que se ganan con los trozos de campana siguen en la historia, pero como algo para usar fuera del juego.
+- Norma nueva en `CLAUDE.md`: en los juegos, ni pistas ni comodines.
+
+**Siguiente**: que los jefes también se jueguen de otra forma; otro cuento animado.
+
 ## 2027-01-01 (viernes, 5.ª revisión) · «Porquesí», más corto, más variado y sin rey
 
 (Miguel aprobó y publicó hoy la PR #122. Después jugó en su móvil y pidió tres cambios.)
