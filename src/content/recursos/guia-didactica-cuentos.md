@@ -420,16 +420,16 @@ pidió de verdad, Hugo inventa un paso de cebra.
 2. ¿Era más fácil decir que no a lo de verdad o a lo exagerado?
 3. ¿Qué se le ocurrió a Hugo cuando escuchó lo que había pedido Zoe?
 
-**Actividad: el loro Leo.** En grupos de tres. Uno propone algo pequeño («¿apagamos la tele cuando acabe este
-capítulo?»). Otro hace de loro y lo repite tal cual. El tercero lo agranda a propósito («¡quiere tirar la tele!»)
-y todos buscan qué ha cambiado. Luego se contesta a la frase del loro. Los papeles
-rotan: agrandar es parte del juego, no cosa de «el que se porta mal».
+**Actividad: el loro Leo.** Alguien de la clase propone algo pequeño («¿apagamos la tele cuando acabe este
+capítulo?»). Otro hace de loro y lo repite tal cual. Después, el adulto lo cuenta mucho más grande («¡quiere tirar la
+tele!») y entre todos buscan qué ha cambiado. Luego se contesta a la frase del loro. Los papeles de quien propone y de
+loro van rotando; el de agrandar es siempre del adulto.
 
 Las propuestas son sobre planes o cosas («recoger las pinturas», «cambiar de canción»), nunca sobre un compañero
 ni sobre algo que alguien dijo de verdad en clase.
 
-- **4-5 años:** el adulto hace siempre de «agrandador», con voz divertida, y los peques hacen de loro a coro.
-- **7-8 años:** que escriban una propuesta y su versión agrandada, y digan cuál es más fácil de contestar.
+- **4-5 años:** el adulto agranda con voz divertida y los peques hacen de loro a coro.
+- **7-8 años:** el adulto escribe una propuesta y su versión agrandada; ellos rodean las palabras que han cambiado, contestan a la de verdad y dicen a cuál era más fácil decir que no.
 
 </details>
 

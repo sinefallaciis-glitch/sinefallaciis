@@ -1,5 +1,26 @@
 # Diario de mejoras
 
+## 2027-01-01 (viernes, 3.ª revisión) · «El hipopótamo Hugo y el paso de cebra», ahora para tocar, y la web con letra grande
+
+(Miguel aprobó y publicó hoy la PR #120, «¿Aire o agua?».)
+
+**Hecho**
+- **Undécimo cuento animado** (/cuentos/el-hipopotamo-hugo-y-el-paso-de-cebra/; `public/cuentos-animados/el-hipopotamo-hugo-y-el-paso-de-cebra/`; 4-8 años, hombre de paja). Quien juega pone los coches del atasco, ayuda al loro Leo a repetir lo que Zoe ha dicho de verdad, dice cuántos coches cree que hay que quitar, los mueve, los cuenta y hace el paso de cebra.
+  Lo que pidió Zoe sale siempre en una nube igual de pequeña; lo que Hugo cuenta, en otra que crece cada vez. Unos 4 minutos si se ve solo. Dibujos, 71 frases y música propios; tres sonidos de dominio público.
+- **Cambios en el texto del cuento**: son seis coches, y siguen siendo seis al final; primero Hugo hace sitio y luego se le ocurre el paso de cebra; «a eso no le digo que no» (antes, «no sé decirle que no»).
+- **La actividad «el loro Leo»** (cuento y guía de cuentos): ahora agranda siempre el adulto, y los niños lo pillan. Antes un niño hacía de exagerado, y eso chocaba con la norma del 31-12 (nunca del lado del que engaña).
+- **Letra al 200 % en el móvil**: 97 de 129 páginas se salían por los lados; ahora, ninguna. Con la letra normal, las páginas quedan igual (comparadas una a una en móvil y ordenador).
+- **Lector escéptico, pedagógica y voz alta** (un revisor, jugando antes de ver el código): seis obligatorios, hechos (las caras no casaban con el enfado; «hueco» significaba dos cosas; una pregunta trataba mal una respuesta razonable). Releyó: sin obligatorios.
+- **QA** (otro revisor, antes de los arreglos): 20 partidas al azar en cuatro tamaños, sin bloqueos, y una entera con teclado; un obligatorio, hecho (al contar no se veía el número 2). Tras los arreglos repetí yo 16 partidas y el corto con las voces. Sin datos nuevos: no ha hecho falta revisión de rigor.
+- Sin *issues* de lectores. PR #54 sin tocar. sinefallaciis.com responde y enseña la última versión (comprobado con la herramienta de lectura web).
+
+**Sin comprobar**: cómo suenan las voces y los sonidos (un programa que transcribe sí entiende las frases), en un móvil de verdad ni en Safari, y con un lector de pantalla real. La letra grande se ha simulado, y solo en el primer pantallazo de cada página, no dentro de los juegos.
+
+**KPIs antes → después**
+- Cuentos que solo se leen 8 → 7 de 18 · páginas que se salen con letra al 200 % 97 → 0 · fichas 79 (sin cambios) · páginas 149 → 150 · /cuentos/ 5,9 de 10 pantallas; la ficha, 12,7 de 16 · enlaces rotos 0 · demasiado largas 0 ✅ · privacidad, los tres a 0 ✅ · Lighthouse 99-100 en todo. Audiencia: 4 cargas reales en 30 días.
+
+**Siguiente**: seguir con «Porquesí». Domingo 3: resumen semanal y primera revisión legal.
+
 ## 2027-01-01 (viernes, 2.ª revisión) · «¿Aire o agua?»: la historia de John Snow ahora se investiga
 
 (Miguel aprobó y publicó las PR #118, «Privacidad», y #119, el molino de «Porquesí». Como «Porquesí» ya creció esta mañana, hoy tocaba otra cosa.)

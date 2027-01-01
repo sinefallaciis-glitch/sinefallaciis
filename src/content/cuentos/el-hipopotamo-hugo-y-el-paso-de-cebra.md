@@ -6,16 +6,17 @@ resumen: "La cebra Zoe pide algo pequeño. Hugo lo cuenta cada vez más grande p
 fecha: 2026-12-03
 etiquetas: [escuchar, exagerar, hombre de paja]
 orden: 12
+animado: el-hipopotamo-hugo-y-el-paso-de-cebra
 ideas: [falacias/hombre-de-paja]
 ---
 
 En el rincón de juegos del cole, el hipopótamo Hugo estaba construyendo el atasco más largo del mundo.
 
-Un coche rojo. Un camión azul. Una ambulancia. Un tractor. Otro coche rojo.
+Un coche rojo. Una ambulancia. Un camión azul. Un tractor. Otro coche rojo. Un autobús. ¡Seis!
 
-Brum, brum, brum. La fila cruzaba toda la alfombra, de punta a punta.
+Brum, brum, brum. La fila llegaba desde el baúl hasta la estantería. No quedaba sitio ni para una pata.
 
-En la ventana, el loro Leo lo miraba todo. A Leo le encantaba repetir lo que pedía cada uno. Tal cual.
+En la ventana, el loro Leo lo miraba todo. A Leo le encantaba repetir lo que pedía cada uno. Sin cambiar nada.
 
 Entonces llegó la cebra Zoe con su cuento de dragones. Quería sentarse en el cojín grande. Pero el cojín estaba al otro lado del atasco.
 
@@ -81,19 +82,25 @@ Hugo miró su atasco. Miró a Zoe, con el cuento en la mano. Miró el cojín gra
 
 Se rascó la barriga.
 
-—A eso… no sé decirle que no.
+—Un caminito… Bueno, a eso no le digo que no.
 
 —¿Lo ves? —sonrió Zoe—. Era pequeñito.
 
-Hugo pensó un poco más. Y entonces se le ocurrió una idea enorme. Del tamaño de un hipopótamo.
+Hugo empujó el camión un poquito hacia un lado. Y el tractor, un poquito hacia el otro. Después contó los coches: uno, dos, tres, cuatro, cinco… y seis.
+
+—¡Están todos! —dijo.
+
+—No ha hecho falta quitar ninguno —dijo Zoe.
+
+Entonces a Hugo se le ocurrió una idea enorme. Del tamaño de un hipopótamo.
 
 —¡Ya sé! ¡Un caminito en medio del atasco es… un paso de cebra!
 
-Separó un camión y un tractor, con mucho cuidado. Zoe cortó tiras de papel blanco. Las pusieron en el hueco: blanca, hueco, blanca, hueco.
+Zoe cortó tiras de papel blanco. Las pegaron en el caminito: blanca, hueco, blanca, hueco, blanca.
 
 —Los coches se paran —dijo Hugo—. ¡Pasa la cebra!
 
-Zoe miró a un lado: un camión quieto. Miró al otro: un tractor quieto. Y entonces cruzó por el paso de cebra, muy derecha, con su cuento de dragones. Los coches esperaron sin protestar. Bueno, el tractor hizo «mec, mec», pero eso es lo que hacen los tractores.
+Zoe miró a un lado: un camión quieto. Miró al otro: un tractor quieto. Todos parados. Y entonces cruzó por el paso de cebra, muy derecha, con su cuento de dragones. Los coches esperaron sin protestar. Bueno, el tractor hizo «mec, mec», pero eso es lo que hacen los tractores.
 
 Desde el cojín grande, Zoe saludó con la pata.
 
@@ -133,7 +140,7 @@ real, el problema se vuelve pequeño y hasta le da una idea mejor. Hay una tramp
 hay dos opciones. Más actividades, en la [guía didáctica](/recursos/guia-didactica-cuentos/).
 
 **Para casa o clase:** jugad al «loro Leo». Uno propone algo pequeño («¿apagamos la tele cuando acabe este
-capítulo?»). Otro hace de loro y lo repite tal cual. Un tercero intenta exagerarlo («¡quiere tirar la tele!») y
-todos buscan qué ha cambiado. Después, contestad a la frase del loro, no a la exagerada.
+capítulo?»). Otro hace de loro y lo repite tal cual. Después, un adulto lo cuenta exagerado («¡quiere tirar la tele!») y
+los peques lo pillan: ¿qué ha cambiado? Al final, contestad a la frase del loro, no a la exagerada.
 
 </div>

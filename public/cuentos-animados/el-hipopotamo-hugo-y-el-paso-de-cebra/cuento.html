@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El hipopótamo Hugo y el paso de cebra</title>
+<!-- Cuento animado para tocar (1-1-2027). Dibujos SVG, música y sonidos propios. El guion está en PASOS; cómo se escribe, al principio de
+     /cuentos-animados/motor.js. El texto largo sigue en src/content/cuentos/el-hipopotamo-hugo-y-el-paso-de-cebra.md: si cambia la historia, cambiar los dos.
+     Tres claves: lo que pidió Zoe es siempre la misma nube, pequeña; lo que Hugo cuenta a Leo sale en otra que crece cada vez (`dice`, con su tamaño); y los
+     coches son seis al principio y seis al final: para el caminito no hay que quitar ninguno (`atasco`, clases n0-n6, abre1, abre2 y t1-t4). -->
+<link rel="stylesheet" href="/cuentos-animados/cuento.css">
+<style>
+body{background:#c99a63}
+.arriba,.cruz,.pata,.bocaza,.sorpresa{display:none}
+.sentada,.sienta .suelo,.triste{display:none}
+.serio .boca .triste,.cruza .boca .triste{display:block}.serio .boca .cerrada,.cruza .boca .cerrada,.habla .boca .triste{display:none}
+.sienta .sentada{display:block}
+.alza .arriba,.cruza .cruz,.sube .pata,.bosteza .bocaza,.asombro .sorpresa{display:block}
+.alza .abajo,.cruza .abajo,.sube .suelo,.bosteza .boca,.habla.bosteza .boca{display:none}
+.resopla .fleco{animation:fleco .3s ease-in-out 5 alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes fleco{to{transform:translateY(-7px) scaleY(1.25) rotate(5deg)}}
+.carro{opacity:0;transform:translate(0,-60px);transition:transform .6s cubic-bezier(.3,1.3,.5,1),opacity .3s}
+.n1 .k0,.n2 .k0,.n3 .k0,.n4 .k0,.n5 .k0,.n6 .k0,.n2 .k1,.n3 .k1,.n4 .k1,.n5 .k1,.n6 .k1,.n3 .k2,.n4 .k2,.n5 .k2,.n6 .k2,.n4 .k3,.n5 .k3,.n6 .k3,.n5 .k4,.n6 .k4,.n6 .k5{opacity:1;transform:none}
+.n6.abre1 .k1{transform:translateX(-12px)}.n6.abre1 .k2{transform:translateX(-24px)}
+.n6.abre2 .k3{transform:translateX(24px)}.n6.abre2 .k4{transform:translateX(12px)}
+.tira{opacity:0;transition:opacity .4s}
+.t1 .r1,.t2 .r1,.t2 .r2,.t4 .tira{opacity:1}
+.num{opacity:0}.cuenta .num{opacity:1}
+.cuenta .num{animation:num .4s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes num{from{opacity:0;transform:scale(.2)}}
+.brota{animation:brota .6s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes brota{from{transform:scale(.3);opacity:0}}
+.mec{animation:mec .18s ease-in-out 6 alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes mec{to{transform:scale(1.05,.92)}}
+</style>
+</head>
+<body>
+<script src="voz/voces.js"></script>
+<script src="/cuentos-animados/motor.js"></script>
+<script>
+(()=>{
+const {$,ojos,boca,moflete,sombra,quita,clase,son}=Cuento;
+const T='#2c1a26',LI='#9790b8',LO='#7d76a0',LC='#c0bad8';
+let coches='',cuantos=0,creia='',no=[];   // coches: clases del atasco además de las que ya están puestas
+const pon=(a,x,y,k,c='')=>Cuento.pon(a,x,y,k,c);
+/* ---------- Coches de juguete (abajo a la izquierda, en 0,0) ---------- */
+const rueda=(x,r=7)=>`<circle cx="${x}" cy="${-r}" r="${r}" fill="#33343f"/><circle cx="${x}" cy="${-r}" r="${r*.42}" fill="#d9dce4"/>`;
+const coche=c=>`<path d="M2-8V-19Q3-22 8-22L13-32Q14-34 17-34H29Q32-34 33-32L37-22Q42-21 42-17V-8z" fill="${c}"/><path d="M15-31H21.500V-22H11zM24-31H29L33-22H24z" fill="#cdeefa"/><rect x="38" y="-18" width="4" height="5" rx="2" fill="#ffe08a"/>${rueda(11)}${rueda(33)}`;
+const CAR=[
+ coche('#d8392c'),
+ `<rect x="1" y="-36" width="34" height="28" rx="3" fill="#fffdf6"/><path d="M35-28H42Q48-26 49-18V-8H35z" fill="#fffdf6"/><path d="M39-25h3q4 2 5 7h-8z" fill="#8fd3ee"/><path d="M1-16H49V-12H1z" fill="#e8553f"/><path d="M15-33h6v5h5v6h-5v5h-6v-5h-5v-6h5z" fill="#e8553f"/><rect x="24" y="-41" width="9" height="6" rx="3" fill="#2f8fd0"/>${rueda(12)}${rueda(38)}`,
+ `<rect x="0" y="-42" width="38" height="32" rx="3" fill="#2f6fc0"/><path d="M6-38V-14M13-38V-14M20-38V-14M27-38V-14" stroke="#4f8fdc" stroke-width="3"/><path d="M40-31H49Q55-29 56-19V-8H40z" fill="#1f4f93"/><path d="M44-27h4q5 2 5 8h-9z" fill="#cdeefa"/><rect x="0" y="-12" width="56" height="5" fill="#33343f"/>${rueda(10)}${rueda(24)}${rueda(47)}`,
+ `<path d="M4-36H24V-18H4z" fill="none" stroke="#2f7a3c" stroke-width="4"/><rect x="7" y="-33" width="14" height="14" fill="#cdeefa"/><path d="M2-20H40Q43-19 43-14V-9H2z" fill="#4fa05a"/><path d="M33-20V-32" stroke="#33343f" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="-11" r="11" fill="#33343f"/><circle cx="14" cy="-11" r="5" fill="#ffd34f"/>${rueda(37,6.5)}`,
+ coche('#d8392c'),
+ `<rect x="0" y="-42" width="54" height="34" rx="6" fill="#f5b02e"/>${[5,17,29].map(x=>`<rect x="${x}" y="-36" width="9" height="11" rx="2" fill="#cdeefa"/>`).join('')}<path d="M42-36H49Q51-35 51-32V-14H42z" fill="#cdeefa"/><path d="M0-20H40" stroke="#c9801a" stroke-width="3"/>${rueda(12)}${rueda(40)}`
+],ANCHO=[42,50,56,43,42,54];
+const KC=1.12;
+// Repartidos de punta a punta: entre uno y otro queda un dedo, y por ahí no pasa nadie.
+const XC=(()=>{const h=(392-KC*ANCHO.reduce((a,b)=>a+b))/5;let x=4;return ANCHO.map(w=>{const r=x;x+=w*KC+h;return r})})();
+/* ---------- Personajes (los pies, en 0,0) ---------- */
+const brazo=(d,c,w=14)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const dragon=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-9 8Q-14 2-9-3Q-6-9 1-9Q9-9 9-3Q9 1 3 1Q9 5 5 9z" fill="#5fb35f"/><path d="M-6-4L-12-10L-4-8z" fill="#ffd34f"/><circle cx="3" cy="-5" r="1.500" fill="${T}"/></g>`;
+const libro=(x,y,g=0)=>`<g transform="translate(${x} ${y}) rotate(${g})"><rect x="-15" y="-19" width="30" height="38" rx="3" fill="#a92c50"/><path d="M-10-19v38" stroke="#7d1d39" stroke-width="2"/><rect x="-6" y="-13" width="17" height="25" rx="2" fill="#fff3d6"/>${dragon(2.5,0,.8)}</g>`;
+const raya=(d,w=5)=>`<path d="${d}" fill="none" stroke="${T}" stroke-width="${w}" stroke-linecap="round"/>`;
+const zoe=()=>`${sombra(28)}<g class="cue"><path d="M20-44Q34-46 32-28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M32-30l-3 12 7-1z" fill="${T}"/>
+<g class="suelo"><path d="M-11-26V-7M11-26V-7" stroke="#fffdf9" stroke-width="13"/><path d="M-17.500-17h13M4.500-17h13" stroke="${T}" stroke-width="4"/><path d="M-18-8h14v8h-14zM4-8h14v8h-14z" fill="#4a4352"/></g>
+<g class="sentada"><path d="M-10-22V-15M10-22V-15" stroke="#fffdf9" stroke-width="14"/><ellipse cx="-11" cy="-11" rx="9" ry="8" fill="#4a4352"/><ellipse cx="11" cy="-11" rx="9" ry="8" fill="#4a4352"/></g><g class="pata" transform="scale(-1 1)"><path d="M11-26V-7" stroke="#fffdf9" stroke-width="13"/><path d="M4.500-17h13" stroke="${T}" stroke-width="4"/><path d="M4-8h14v8h-14z" fill="#4a4352"/><path d="M-12-26L-24-30" stroke="#fffdf9" stroke-width="13" stroke-linecap="round"/><path d="M-36-32l11-5 5 12-11 5z" fill="#4a4352"/></g>
+<path d="M-15-70Q-24-40-25-22Q0-14 25-22Q24-40 15-70z" fill="#1f9a92"/><path d="M-25-26Q0-18 25-26" stroke="#ffd34f" stroke-width="4" fill="none"/><circle cx="0" cy="-54" r="3" fill="#ffd34f"/><circle cx="0" cy="-42" r="3" fill="#ffd34f"/>
+<g class="abajo">${brazo('M16-62Q28-52 22-38','#fffdf9',10)}${raya('M20-57l8-4M21-47l8 1',3.5)}</g><g class="arriba">${brazo('M16-62Q34-66 36-86','#fffdf9',10)}${raya('M26-69l5 7M31-78l9 2',3.5)}</g>
+<path d="M-17-128Q-28-150-17-154Q-6-146-8-130zM17-128Q28-150 17-154Q6-146 8-130z" fill="#fffdf9"/><path d="M-16-133Q-21-146-16-149Q-11-143-11-133zM16-133Q21-146 16-149Q11-143 11-133z" fill="#f0a9a0"/>
+<path d="M-27-112Q-28-138 0-138T27-112Q26-98 17-90Q18-70 0-70T-17-90Q-26-98-27-112z" fill="#fffdf9"/>${raya('M-26-105l8 1M-22-96l6 0M26-105l-8 1M22-96l-6 0',4)}<path d="M-16-90Q-18-70 0-70T16-90Q0-98-16-90z" fill="#5b5364"/><circle cx="-6" cy="-87" r="2" fill="${T}"/><circle cx="6" cy="-87" r="2" fill="${T}"/>
+<g class="fleco"><path d="M-15-131Q-17-152-9-153Q-7-160 0-160Q7-160 9-153Q17-152 15-131Q9-124 6-130Q0-122-5-130Q-10-124-15-131z" fill="${T}"/><path d="M-6-154l1 20M6-154l-1 20" stroke="#fffdf9" stroke-width="4" stroke-linecap="round"/></g>
+${ojos(0,-110,12,5.4)}<path class="sorpresa" d="M-19-121q7-6 13-2M19-121q-7-6-13-2" fill="none" stroke="${T}" stroke-width="2.800" stroke-linecap="round"/>${moflete(0,-98,19)}<g class="boca"><path class="cerrada" d="M-7-80q7 6 14 0" fill="none" stroke="#fffdf9" stroke-width="2.600" stroke-linecap="round"/><path class="triste" d="M-7-76q7-6 14 0" fill="none" stroke="#fffdf9" stroke-width="2.600" stroke-linecap="round"/><path class="abierta" d="M-7-82h14q-1 9-7 9t-7-9z" fill="#f58a8a"/></g>
+${libro(-22,-40,-8)}${brazo('M-16-62Q-34-56-26-42','#fffdf9',10)}${raya('M-28-61l6 7',3.5)}</g>`;
+const DIB={
+atasco:()=>`<g class="tira r1"><rect x="177" y="-3" width="56" height="10" fill="#fffdf6"/></g><g class="tira r2"><rect x="178" y="-19" width="54" height="9" fill="#fffdf6"/></g><g class="tira r3"><rect x="179" y="-34" width="52" height="8" fill="#fffdf6"/></g><g class="tira r4"><rect x="180" y="-48" width="50" height="7" fill="#fffdf6"/></g>${CAR.map((c,j)=>`<g class="carro k${j}"><g transform="translate(${XC[j]} 0) scale(${KC})"><ellipse cx="${ANCHO[j]/2}" cy="0" rx="${ANCHO[j]/2}" ry="4" fill="#1d2430" opacity=".35"/><g class="auto${j}">${c}</g><g class="num" style="animation-delay:${j*.42}s"><circle cx="${ANCHO[j]/2}" cy="-54" r="11" fill="#fffdf6" stroke="#d23f2b" stroke-width="3"/><text x="${ANCHO[j]/2}" y="-48.500" text-anchor="middle" font-size="16" font-weight="700" fill="${T}">${j+1}</text></g></g></g>`).join('')}`,
+hugo:()=>`${sombra(44)}<g class="cue"><ellipse cx="-19" cy="-7" rx="17" ry="9" fill="${LO}"/><ellipse cx="19" cy="-7" rx="17" ry="9" fill="${LO}"/><path d="M-26-4v-5M-19-3v-6M-12-4v-5M26-4v-5M19-3v-6M12-4v-5" stroke="${LC}" stroke-width="3" stroke-linecap="round"/>
+<path d="M-28-74Q-48-50-42-20Q-36-6 0-6T42-20Q48-50 28-74z" fill="${LI}"/><path d="M-43-34Q-43-6 0-6T43-34Q24-40 22-58H-22Q-24-40-43-34z" fill="#e8823a"/><path d="M-22-58L-29-74M22-58L29-74" stroke="#e8823a" stroke-width="8"/><circle cx="-21" cy="-55" r="4" fill="#fff3d6"/><circle cx="21" cy="-55" r="4" fill="#fff3d6"/><path d="M-15-42H15V-28Q0-20-15-28z" fill="#cf6a25"/>
+<g class="abajo">${brazo('M-34-62Q-52-48-42-30',LI,15)}${brazo('M34-62Q52-48 42-30',LI,15)}</g>
+<ellipse cx="-27" cy="-134" rx="10" ry="11" fill="${LI}"/><ellipse cx="27" cy="-134" rx="10" ry="11" fill="${LI}"/><ellipse cx="-27" cy="-133" rx="5" ry="6" fill="#e9a9b8"/><ellipse cx="27" cy="-133" rx="5" ry="6" fill="#e9a9b8"/>
+<path d="M-36-106Q-38-138 0-138T36-106Q40-62 0-62T-36-106z" fill="${LI}"/><path d="M-46-86Q-46-104-26-104H26Q46-104 46-86Q46-60 0-60T-46-86z" fill="${LC}"/><ellipse cx="-16" cy="-95" rx="4.500" ry="3.400" fill="${LO}"/><ellipse cx="16" cy="-95" rx="4.500" ry="3.400" fill="${LO}"/>
+${ojos(0,-117,15,5.8)}<path class="sorpresa" d="M-24-130q8-6 15-2M24-130q-8-6-15-2" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/>${moflete(0,-88,36)}${boca(0,-80,13).replace('<g class="abierta">',`<path class="triste" d="M-12-72q12-8 24 0" fill="none" stroke="${T}" stroke-width="2.800" stroke-linecap="round"/><g class="abierta">`)}
+<g class="bocaza"><path d="M-40-92Q-44-38 0-38T40-92Q0-104-40-92z" fill="${LC}"/><path d="M-32-88Q-36-46 0-46T32-88Q0-97-32-88z" fill="#7a1f33"/><path d="M-21-58Q0-76 21-58Q12-48 0-48T-21-58z" fill="#f58a8a"/><path d="M-22-91h9v11q-4.500 4-9 0zM13-91h9v11q-4.500 4-9 0z" fill="#fff"/></g>
+<g class="cruz">${brazo('M-34-64Q-52-44-30-40L18-46',LI,15)}${brazo('M34-64Q52-42 30-38L-16-42',LI,15)}<path d="M-16-42L24-38.500" stroke="${LO}" stroke-width="2.500" stroke-linecap="round"/></g>
+<g class="arriba">${brazo('M-34-62Q-52-48-42-30',LI,15)}${brazo('M34-64Q56-72 62-100',LI,15)}</g></g>`,
+zoe,
+leo:()=>`<g class="cue"><path d="M-7-14L-11 30L0 24L11 30L7-14z" fill="#2f6fc0"/><path d="M-4-10L-5 26L5 26L4-10z" fill="#e8553f"/><path d="M-22-40Q-24-8 0-6T22-40Q22-58 0-58T-22-40z" fill="#3fa85c"/><path d="M-12-36Q-13-12 0-11T12-36z" fill="#ffd95e"/><g class="abajo"><path d="M-20-48Q-36-28-22-8Q-12-22-14-44z" fill="#2c8348"/><path d="M20-48Q36-28 22-8Q12-22 14-44z" fill="#2c8348"/></g><g class="arriba"><path d="M-18-48Q-44-58-52-82Q-26-82-12-44z" fill="#2c8348"/><path d="M18-48Q44-58 52-82Q26-82 12-44z" fill="#2c8348"/></g>
+<path d="M-6-93Q-12-108-2-106Q0-116 6-106Q14-108 7-92z" fill="#e8553f"/><path d="M-24-72Q-24-96 0-96T24-72Q24-50 0-50T-24-72z" fill="#3fa85c"/><circle cx="-10" cy="-76" r="9" fill="#fff"/><circle cx="10" cy="-76" r="9" fill="#fff"/>${ojos(0,-75,9.5,4.8)}${moflete(0,-62,17)}
+<g class="boca"><path class="cerrada" d="M-9-69Q0-79 9-69Q8-56-1-50Q-7-58-9-69z" fill="#f0952e"/><g class="abierta"><path d="M-6-62Q-3-44 3-46Q7-52 6-62z" fill="#7a1f33"/><path d="M-9-69Q0-79 9-69Q8-60-1-56Q-7-60-9-69z" fill="#f0952e"/></g></g><path d="M-9-5q-3 5-6 5M-8-5v6M8-5q3 5 6 5M8-5v6" stroke="#d9832a" stroke-width="4" stroke-linecap="round"/></g>`
+};
+/* ---------- Lo que se ve dentro de las nubes (360 × 230) ---------- */
+const figura=(a,x,y,k,c='')=>`<g class="${c}" transform="translate(${x} ${y}) scale(${k})">${DIB[a]()}</g>`;
+const auto=(j,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${CAR[j]}</g>`;
+const suelo='<rect width="360" height="230" fill="#fff6e0"/><rect y="150" width="360" height="52" fill="#59637a"/>';
+const cruzRoja=(x,y,r)=>`<path d="M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}" stroke="#d23f2b" stroke-width="${r*.3}" stroke-linecap="round"/>`;
+const VISTA={
+ // Lo que pidió Zoe: el mismo atasco, con un hueco y ella en medio.
+ camino:()=>`${suelo}${auto(2,8,196,1.95)}${auto(3,266,196,1.95)}${figura('zoe',180,204,1.12)}`,
+ quitar:()=>`${suelo}<path d="M-40 176H400" stroke="#fffdf6" stroke-width="5" stroke-dasharray="26 20"/>${auto(0,178,92,1.35)}${auto(2,232,72,1.25)}${auto(5,262,104,1.2)}${auto(3,212,110,1.2)}<path d="M168 96Q150 200 190 216H316Q356 200 338 96Q254 120 168 96z" fill="#b98352"/><path d="M168 96Q254 122 338 96" stroke="#8f5f37" stroke-width="9" fill="none" stroke-linecap="round"/>${figura('zoe',92,218,1.2)}<path d="M128 142L176 128" stroke="#8f5f37" stroke-width="8" stroke-linecap="round"/>`,
+ tonteria:()=>`<rect width="360" height="230" fill="#fff6e0"/>${auto(0,78,190,4.6)}${cruzRoja(180,116,76)}`,
+ nunca:()=>`<rect width="360" height="230" fill="#bfe6f5"/><path d="M0 196H360V230H0z" fill="#8bbf6d"/><path d="M46 84L180 20L314 84z" fill="#c9543a"/><rect x="60" y="82" width="240" height="122" fill="#ffe3ae"/>${[78,240].map(x=>`<rect x="${x}" y="104" width="42" height="42" fill="#8fd3ee" stroke="#fffdf6" stroke-width="5"/>`).join('')}<circle cx="180" cy="140" r="66" fill="#fffdf6" stroke="#d23f2b" stroke-width="15"/>${auto(0,129,166,2.45)}<path d="M136 96L224 184" stroke="#d23f2b" stroke-width="15" stroke-linecap="round"/>`
+};
+/* ---------- Decorado: el rincón de juegos ---------- */
+const NUBE=(()=>{let d='M20 30';const l=(n,x,y,r)=>{for(let j=0;j<n;j++)d+=`a${r} ${r} 0 0 1 ${x} ${y}`};l(6,53.4,0,30);l(4,0,50,29);l(6,-53.4,0,30);l(4,0,-50,29);return d+'z'})();
+const lin=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const defs=`<defs>${lin('gPar','#bfe3d6','#e3f3e4')}${lin('gSue','#dfb27a','#c99a63')}<clipPath id="cNube"><path d="${NUBE}"/></clipPath></defs>`;
+const ventana=x=>`<rect x="${x-12}" y="52" width="164" height="156" rx="8" fill="#fffdf6"/><rect x="${x}" y="64" width="140" height="134" fill="#9ad9f0"/><path d="M${x+14} 96q6-12 17-6q10-10 18 6z" fill="#fff" opacity=".9"/><path d="M${x} 170Q${x+50} 148 ${x+140} 168V198H${x}z" fill="#8bbf6d"/><path d="M${x+70} 64V198" stroke="#fffdf6" stroke-width="8"/><rect x="${x-22}" y="204" width="184" height="13" rx="6" fill="#e2c08c"/>`;
+const estante=`<g><rect x="398" y="150" width="170" height="240" rx="8" fill="#a8713a"/>${[162,238,314].map(y=>`<rect x="410" y="${y}" width="146" height="64" fill="#7d5029"/>`).join('')}${['#d8392c','#ffc61a','#3f9f58','#2f6fc0','#8a4fb0','#ee8a24'].map((c,j)=>`<rect x="${416+j*15}" y="${176+(j%3)*5}" width="12" height="${50-(j%3)*5}" rx="2" fill="${c}"/>`).join('')}<circle cx="446" cy="280" r="21" fill="#e8553f"/><path d="M425 280h42" stroke="#fff" stroke-width="6"/><rect x="486" y="262" width="44" height="40" rx="3" fill="#4fa5c9"/><rect x="420" y="342" width="36" height="36" rx="4" fill="#ffc61a"/><rect x="464" y="350" width="56" height="28" rx="4" fill="#3f9f58"/></g>`;
+const baul=`<g><path d="M-150 300Q-150 268-120 268H-28Q0 268 0 300z" fill="#d97b3f"/><rect x="-150" y="298" width="150" height="92" rx="6" fill="#e8934f"/><path d="M-150 302H0" stroke="#b8622c" stroke-width="6"/><rect x="-86" y="294" width="22" height="24" rx="4" fill="#ffd34f"/></g>`;
+const fondo=`<rect x="-1800" y="-900" width="4000" height="920" fill="#bfe3d6"/><rect x="-1800" y="0" width="4000" height="290" fill="url(#gPar)"/><g fill="#a5d4c4" opacity=".6">${Array.from({length:40},(_,j)=>`<path d="M${-1180+j*70} ${j%2?30:-30}l6 12h-12zM${-1180+j*70} ${j%2?150:90}l6 12h-12zM${-1180+j*70} ${j%2?250:200}l6 12h-12z"/>`).join('')}</g>
+<g id="vent">${ventana(130)}</g>${ventana(-340)}${ventana(620)}<rect x="-1800" y="262" width="4000" height="14" fill="#fffdf6"/><rect x="-1800" y="274" width="4000" height="1000" fill="url(#gSue)"/><path d="M-1800 300H2200M-1800 412H2200" stroke="#b58550" stroke-width="2.500" opacity=".5"/>
+<path d="M0 326H398V386H0z" fill="#59637a"/><path d="M0 330H398M0 382H398" stroke="#7d88a0" stroke-width="3"/>${baul}${estante}
+<g id="cojin"><ellipse cx="326" cy="316" rx="62" ry="12" fill="#a8763f" opacity=".35"/><path d="M266 300Q262 276 290 278Q326 268 362 278Q392 276 386 300Q390 320 362 316Q326 322 290 316Q262 320 266 300z" fill="#8a4fb0"/><path d="M282 290Q326 280 370 290" stroke="#b07fd0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="326" cy="300" r="5" fill="#6d3a90"/></g>`;
+/* ---------- Escena ---------- */
+const ACT=['leo','atasco','hugo','zoe'];
+const calma=()=>{$('#delante').innerHTML='';['baila','rie','asombro','alza','cruza','sube','bosteza','resopla','sienta','serio'].forEach(c=>clase(ACT,c,false))};
+const solo=(...v)=>ACT.forEach(a=>{if(!v.includes(a))quita(a)});
+const pinta=(h='',tapa=false)=>{$('#cosas').innerHTML=h;['#vent','#cojin'].forEach(x=>$(x).style.display=tapa?'none':'')};
+const fila=()=>pon('atasco',0,380,1,`n${cuantos} ${coches}`);
+// El rincón entero. Hugo, detrás del atasco; Zoe, delante (o en el cojín, si ya ha pasado). c: clases de cada uno; z: dónde está Zoe ('' si aún no ha llegado).
+const DONDE={delante:[322,430,.98],lejos:[520,430,.98],paso:[205,430,.98],medio:[205,372,.9],cojin:[326,312,.9]};
+const todos=(c={},z='delante')=>{calma();solo('leo','hugo','atasco',z&&'zoe');pinta();pon('leo',200,206,.86,c.leo);pon('hugo',70,330,.92,c.hugo);fila();if(z){const [x,y,k]=DONDE[z];pon('zoe',x,y,c.mira?-k:k,c.zoe)}};
+// Leo de cerca: la pared entera, con su repisa. Con los demás, el atasco sigue detrás.
+const PARED='<rect x="-1800" y="-900" width="4000" height="1290" fill="#dcf0e2"/><rect x="-1800" y="378" width="4000" height="14" fill="#fffdf6"/>';
+const repisa=(x,y)=>`<rect x="${x-84}" y="${y}" width="168" height="18" rx="8" fill="#e2c08c"/>`;
+const uno=(a,k=1.9,c='')=>{calma();if(a==='leo'){solo('leo');pinta(PARED+repisa(200,330));pon(a,200,334,2.3,c);return}solo(a,'atasco');pinta();fila();pon(a,200,424,k,c)};
+const par=(a,b,ca='',cb='')=>{const l=a==='leo'||b==='leo';calma();solo(a,b,l?'':'atasco');pinta(l?PARED+repisa(a==='leo'?108:298,326):'',true);if(!l)fila();
+ const p=(q,x,c)=>pon(q,x,q==='leo'?330:420,{hugo:1.45,zoe:1.4,leo:1.5}[q],c);p(a,108,ca);p(b,298,cb)};
+/* Una nube con un dibujo. k: tamaño (crece con lo que Hugo exagera). Abajo, quien habla; `cx`, hacia dónde cae. */
+const nube=(v,k,cx,y,qx,qy)=>`<g class="brota"><g transform="translate(${cx-180*k} ${y-k*230}) scale(${k})"><path d="${NUBE}" fill="#fffdf6" stroke="#fffdf6" stroke-width="16" stroke-linejoin="round"/><g clip-path="url(#cNube)">${VISTA[v]()}</g></g></g>${qx===undefined?'':`<g fill="#fffdf6">${[[.1,12,8],[.55,8,6],[.95,5,4]].map(([f,a,b])=>`<ellipse cx="${cx+(qx-cx)*f}" cy="${y+16+(qy-y-16)*f}" rx="${a}" ry="${b}"/>`).join('')}</g>`}`;
+const dice=(v,k,quien='hugo',c='alza')=>{const l=quien==='leo';calma();solo(quien,l?'':'atasco');pinta((l?PARED+repisa(200,410):'')+nube(v,k,200,236,208,l?270:280),true);if(!l)fila();pon(quien,200,l?414:432,l?1.35:.96,c)};
+const PEQ=.5;   // lo que pidió Zoe: siempre igual de pequeño, lo diga ella o lo repita Leo
+const repite=()=>dice('camino',PEQ,'leo','alza');
+/* ---------- Dibujos de los botones ---------- */
+const quieto=h=>h.replace(/class="(?:ojos|cue|fleco)"/g,'');
+const icoV=v=>`<svg viewBox="30 0 300 230" aria-hidden="true">${quieto(VISTA[v]())}</svg>`;
+const ico=h=>`<svg viewBox="0 0 80 62" aria-hidden="true">${h}</svg>`;
+const mini=l=>ico(l.map(([j,x,y,k=.62])=>auto(j,x,y,k)).join(''));
+const icoTodos=mini([[0,2,29],[2,38,29],[3,4,56],[5,40,56]]),icoUno=ico(auto(2,8,50,1.15)),icoNinguno=ico('<circle cx="40" cy="31" r="22" fill="none" stroke="#8c7c68" stroke-width="6"/><path d="M25 46L55 16" stroke="#8c7c68" stroke-width="6" stroke-linecap="round"/>');
+const icoBlanca=ico('<rect width="80" height="62" rx="8" fill="#59637a"/><rect x="10" y="22" width="60" height="18" fill="#fffdf6"/>'),icoHueco=ico('<rect width="80" height="62" rx="8" fill="#59637a"/><rect x="11" y="21" width="58" height="20" fill="none" stroke="#fffdf6" stroke-width="2.500" stroke-dasharray="6 6"/>');
+const PEDIDO=[['coches','Todos los coches',icoV('quitar')],['camino','Un caminito',icoV('camino')]];
+const LORO=[['quitar','Que quite los coches',icoV('quitar')],['tonteria','Que son una tontería',icoV('tonteria')],['camino','Que deje un caminito',icoV('camino')]];
+const AQUE=[['suyo','A un caminito',icoV('camino')],['cuento','A quedarse sin coches',icoV('quitar')]];
+const quedan=(ops,id)=>{no.push(id);return ops.filter(o=>!no.includes(o[0]))};
+const cero=()=>{coches='';cuantos=0;creia='';no=[]};
+const LISTO='abre1 abre2 t4';
+/* ---------- Guion ---------- */
+const PASOS=[
+{t:'El hipopótamo Hugo estaba haciendo el atasco más largo del mundo.',b:'Poner un coche',bv:'Poner otro',toca:'hugo',veces:6,entre:250,espera:1800,e(){cero();todos({},'')},vez(n){cuantos=n;clase('atasco','n'+(n-1),false);clase('atasco','n'+n);son('rueda');return ['','Un coche rojo.','Una ambulancia.','Un camión azul.','Un tractor.','Otro coche rojo.','Y un autobús. ¡Ya van seis!'][n]}},
+{t:'La fila llegaba desde el baúl hasta la estantería. No quedaba sitio ni para una pata.',e(){cuantos=6;todos({},'')}},
+{t:'En la ventana estaba el loro Leo. Le encantaba repetir lo que pedía cada uno. Sin cambiar nada.',e(){uno('leo',2)}},
+{t:'Entonces llegó la cebra Zoe. Quería leer su cuento en el cojín grande. Pero el cojín estaba al otro lado.',e(){todos()}},
+{t:'Zoe levantó una pata para pasar…',b:'Bajar la pata',toca:'zoe',veces:1,espera:2000,e(){todos({zoe:'sube'},'paso')},vez(){todos({zoe:'asombro'},'paso');son('bloque');return '¡Uy! Casi pisa un camión.'}},
+{q:'zoe',t:'Hugo, ¿y si dejamos un caminito libre en medio? Para pasar sin pisar los coches.',e(){dice('camino',PEQ,'zoe','')}},
+{t:'<b>¿Qué ha pedido Zoe?</b>',voz:'¿Qué ha pedido Zoe? ¿Todos los coches? ¿O un caminito?',auto:'camino',ops:PEDIDO,e(){todos()},op(id){return id==='coches'?{q:'zoe',t:'No, los coches no. Solo un caminito, para pasar.'}:{q:'zoe',t:'Eso. Solo un caminito, para pasar.'}}},
+{t:'Hugo no quería tocar su atasco. Ni un coche. Ni medio. Así que se volvió hacia la ventana.',e(){todos({hugo:'cruza'})}},
+{q:'hugo',t:'¡Leo! ¡Zoe quiere quitarme los coches!',e(){dice('quitar',.62,'hugo','alza serio')}},
+{q:'zoe',t:'¡Yo no he dicho eso!',e(){par('hugo','zoe','cruza','asombro serio')}},
+{q:'hugo',t:'¡Pues no! ¡Los coches no se quitan!',e(){par('hugo','zoe','cruza','serio')}},
+{q:'leo',t:'Caminito libre. Caminito libre.',e(){repite()}},
+{q:'zoe',t:'Solo un caminito, Hugo. Pequeño.',e(){par('hugo','zoe','cruza','serio')}},
+{q:'hugo',t:'¡Leo! ¡Zoe dice que los coches son una tontería!',e(){dice('tonteria',.76,'hugo','alza serio')}},
+{q:'zoe',t:'¡Yo no he dicho eso!',e(){par('hugo','zoe','cruza','asombro serio')}},
+{q:'hugo',t:'¡Pues no! ¡Los coches no son ninguna tontería!',e(){par('hugo','zoe','cruza','serio')}},
+{t:'Ahora, ayuda a Leo. <b>¿Qué ha dicho Zoe de verdad?</b>',voz:'Ahora, ayuda a Leo. ¿Qué ha dicho Zoe de verdad? ¿Que quite los coches? ¿Que los coches son una tontería? ¿O que deje un caminito libre?',auto:'camino',ops:LORO,e(){no=[];uno('leo',1.9)},
+ op(id){if(id==='camino'){repite();return {q:'leo',t:'Caminito libre. Caminito libre.'}}return {q:'leo',t:'Eso lo ha dicho Hugo. ¿Qué ha dicho Zoe?',ops:quedan(LORO,id)}}},
+{t:'Zoe resopló. Tanto, que se le movió el flequillo de rayas.',e(){uno('zoe',1.8,'resopla serio');son('soplo')}},
+{q:'hugo',t:'¡Leo! ¡Zoe quiere que nadie juegue nunca más con coches!',b:'¿Y qué más?',e(){dice('nunca',.88,'hugo','alza serio')}},
+{q:'hugo',t:'¡En todo el cole! ¡Ni los domingos!',e(){dice('nunca',1,'hugo','alza serio')}},
+{q:'zoe',t:'¡Pero si los domingos no hay cole!',e(){par('hugo','zoe','cruza','asombro serio')}},
+{q:'hugo',t:'¡Pues no! ¡Eso sí que no!',e(){par('hugo','zoe','cruza','serio')}},
+{q:'leo',t:'Caminito libre. Caminito libre.',e(){repite()}},
+{t:'A Zoe, lo de los domingos le dio la risa. Ya no estaba enfadada.',e(){uno('zoe',1.8,'rie')}},
+{q:'zoe',t:'Hugo, has dicho «¡pues no!» tres veces. <b>¿A qué has dicho que no?</b>',voz:'Hugo, has dicho «¡pues no!» tres veces. ¿A qué has dicho que no? ¿A un caminito? ¿O a quedarte sin coches?',auto:'cuento',ops:AQUE,e(){par('hugo','zoe')},
+ op(id){return id==='suyo'?{q:'hugo',t:'¿Al caminito? Pues… del caminito todavía no he dicho nada.'}:{q:'hugo',t:'A quedarme sin coches. Pero eso… eso lo he dicho yo.'}}},
+{t:'Hugo abrió la boca. Una boca muy grande, de hipopótamo.',b:'¿Y qué dijo?',toca:'hugo',veces:1,espera:1800,e(){uno('hugo',1.7,'bosteza')},vez(){clase('hugo','bosteza',false);return 'Nada. La cerró.'}},
+{q:'hugo',t:'Leo, ¿qué ha dicho Zoe? Lo de verdad.',e(){par('hugo','leo')}},
+{q:'leo',t:'Caminito libre. Para pasar sin pisar los coches.',e(){repite()}},
+{q:'hugo',t:'Ah. Eso.',e(){uno('hugo',1.7)}},
+{t:'Lo que contaba Hugo era así de grande. Lo que pidió Zoe, así de pequeño.',e(){calma();solo('zoe','hugo','atasco');pinta(nube('nunca',.66,128,226)+nube('camino',.34,328,226),true);fila();pon('hugo',118,424,.98);pon('zoe',318,424,.98)}},
+{q:'hugo',t:'Un caminito… Bueno, a eso no le digo que no.',e(){par('hugo','zoe','','')}},
+{t:'<b>¿Y tú qué crees?</b> Para hacer el caminito, ¿cuántos coches hay que quitar?',voz:'¿Y tú qué crees? Para hacer el caminito, ¿cuántos coches hay que quitar? ¿Todos? ¿Uno? ¿O ninguno?',auto:'uno',ops:[['todos','Todos',icoTodos],['uno','Uno',icoUno],['ninguno','Ninguno',icoNinguno]],e(){todos()},op(id,yo){creia=yo?id:''}},
+{t:'Hugo probó a mover los coches un poquito.',b:'Empujar el camión',bv:'Empujar el tractor',toca:'hugo',veces:2,entre:500,espera:2200,e(){coches='';todos()},vez(n){coches=n===1?'abre1':'abre1 abre2';clase('atasco','abre'+n);son('rueda');return ['','El camión, hacia un lado.','El tractor, hacia el otro. ¡Ya se puede pasar!'][n]}},
+{q:'hugo',t:'Uno, dos, tres, cuatro, cinco… ¡y seis! ¡Están todos!',e(){coches='abre1 abre2';todos({},'paso');pon('hugo',70,302,.92);clase('atasco','cuenta')}},
+{q:'zoe',t:'No ha hecho falta quitar ninguno.',e(){coches='abre1 abre2';todos({},'paso')}},
+{t:'Entonces a Hugo se le ocurrió una idea enorme. Del tamaño de un hipopótamo.',e(){uno('hugo',1.7,'alza asombro');son('gana')}},
+{q:'hugo',t:'¡Un caminito en medio del atasco es… un paso de cebra!',e(){uno('hugo',1.7,'alza')}},
+{t:'Zoe cortó tiras de papel blanco. Y las pegaron en el caminito.',b:'Pegar una tira',bv:'Pegar otra',toca:'zoe',veces:2,entre:400,espera:1800,e(){coches='abre1 abre2';todos()},vez(n){coches='abre1 abre2 t'+n;clase('atasco','t'+n);son('papel');return ['','Una tira blanca.','Un hueco. Y otra tira blanca.'][n]}},
+{q:'zoe',t:'Blanca, hueco, blanca… <b>¿Qué va ahora?</b>',voz:'Blanca, hueco, blanca… ¿Qué va ahora? ¿Otra blanca? ¿O un hueco?',auto:'hueco',ops:[['blanca','Otra blanca',icoBlanca],['hueco','Un hueco',icoHueco]],e(){coches='abre1 abre2 t2';todos()},
+ op(id){const acaba=()=>{coches=LISTO;clase('atasco','t4');son('papel')};if(id==='hueco'){acaba();return {q:'zoe',t:'Un hueco. Y luego, otra blanca. ¡A rayas, como yo!'}}return {q:'zoe',t:'Con dos blancas juntas ya no sería a rayas. ¿Qué va ahora?',ops:[['hueco','Un hueco',icoHueco]]}}},
+{q:'hugo',t:'Los coches se paran. ¡Pasa la cebra!',e(){coches=LISTO;todos({hugo:'alza'},'paso')}},
+{t:'Antes de cruzar, Zoe miró.',b:'Mirar a un lado',bv:'Mirar al otro',toca:'zoe',veces:2,entre:500,espera:1900,e(){todos({},'paso')},vez(n){todos({mira:n===1},'paso');return ['','A un lado, un camión quieto.','Al otro lado, un tractor quieto. Todos parados.'][n]}},
+{t:'Y entonces…',b:'¡Cruzar!',toca:'zoe',veces:1,espera:3000,e(){todos({},'paso')},vez(){pon('zoe',...DONDE.medio);setTimeout(()=>{if($('#a-zoe').style.opacity==='1'&&Cuento.esPaso(CRUZA))pon('zoe',...DONDE.cojin,'sienta')},1000);return 'Zoe cruzó por el paso de cebra, muy derecha, con su cuento de dragones.'}},
+{t:'Los coches esperaron sin protestar. Bueno, el tractor protestó un poquito.',tras:'mec',e(){todos({zoe:'sienta'},'cojin');$('.auto3').classList.remove('mec');void $('.auto3').getBoundingClientRect();$('.auto3').classList.add('mec')}},
+{t:'Eso es lo que hacen los tractores. Y Zoe saludó desde el cojín grande.',e(){todos({zoe:'sienta alza'},'cojin')}},
+{q:'hugo',t:'¡Leo! ¿Sabes qué ha dicho Zoe? ¡Que dejemos un caminito libre! ¡Y es buena idea!',e(){dice('camino',PEQ)}},
+{q:'leo',t:'Caminito libre. Buena idea. Buena idea.',e(){repite()}},
+{t:'Y esta vez, por fin, los tres decían lo mismo.',e(){calma();solo('hugo','leo','zoe');pinta(PARED+[72,200,328].map(x=>nube('camino',.33,x,190)).join('')+repisa(200,352));pon('hugo',74,424,1,'baila');pon('leo',200,356,1.1,'baila');pon('zoe',326,424,1,'baila')}}
+];
+const CRUZA=PASOS.find(p=>p.b==='¡Cruzar!');
+Cuento.monta({titulo:'El hipopótamo Hugo y el paso de cebra',descripcion:'Un rincón de juegos con una fila de coches de juguete de lado a lado, un hipopótamo, una cebra con un cuento y un loro en la ventana',defs,fondo,act:ACT,dib:DIB,
+ halos:{hugo:[78,72],zoe:[80,74],leo:[50,54]},vuelan:['atasco'],sonidos:{rueda:.5,papel:.7,bloque:.5,mec:.5},
+ col:{hugo:'#5f5788',zoe:'#17716b',leo:'#257040'},nom:{hugo:'Hugo',zoe:'Zoe',leo:'Leo'},voces:window.VOCES,
+ mel:[349,0,440,349,523,0,440,0,466,440,392,0,349,0,392,0,440,0,523,440,587,0,523,0,466,392,330,392,349,0,349,0],baj:[175,131,117,131,175,147,98,131],
+ pasos:PASOS,
+ portada(){cero();cuantos=6;calma();solo('leo','hugo','atasco','zoe');pinta();pon('leo',200,206,.95);pon('hugo',92,334,1.02);fila();pon('zoe',318,432,1.08)},
+ fin(){cuantos=6;coches=LISTO;todos({hugo:'baila',leo:'baila',zoe:'sienta baila'},'cojin');return [{todos:'Creías que había que quitar todos los coches. ¿Cuántos quitaron?',uno:'Pensaste en quitar un coche. También habría servido. ¿Cómo lo hicieron sin quitar ninguno?',ninguno:'Creías que no había que quitar ningún coche. ¿Por qué lo pensabas?'}[creia]||'¿Cuántos coches quitaron para hacer el caminito?','¿Qué pidió Zoe de verdad? ¿Y qué le contaba Hugo a Leo?','¿Alguna vez dijiste algo pequeño y alguien lo contó mucho más grande? ¿Qué le preguntarías?']}});
+})();
+</script>
+</body>
+</html>

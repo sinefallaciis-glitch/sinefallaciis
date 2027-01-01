@@ -68,7 +68,7 @@ const falacias = await fichasDe('falacias');
   .chuleta-intro { color: var(--tinta-suave); max-width: 40rem; }
   .chuleta-lista {
     list-style: none; margin: 1.5rem 0; padding: 0;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.9rem;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.9rem;
   }
   .chuleta-lista li { border: 1px solid var(--linea); border-radius: 10px; padding: 0.8rem 1rem; background: #fffdf9; }
   .chuleta-lista h2 { margin: 0 0 0.3rem; font-size: 1.1rem; line-height: 1.3; }
