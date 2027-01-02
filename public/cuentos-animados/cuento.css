@@ -15,7 +15,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #barra button[aria-pressed=false] .on,#barra button[aria-pressed=true] .off{display:none}
 #prog{position:absolute;left:14px;top:26px;width:min(38%,220px);height:12px;border-radius:9px;background:#fff9ec99;overflow:hidden}
 #prog i{display:block;height:100%;width:0;background:#e8553f;border-radius:9px;transition:width .5s}
-#papel{position:relative;z-index:2;background:#fff9ec;border-radius:26px 26px 0 0;padding:16px 20px max(16px,env(safe-area-inset-bottom));display:grid;gap:12px;justify-items:center;text-align:center;box-shadow:0 -6px 24px #3a233026;min-height:176px;align-content:center}
+#papel{position:relative;z-index:2;background:#fff9ec;border-radius:26px 26px 0 0;padding:16px 20px max(16px,env(safe-area-inset-bottom));display:grid;gap:12px;justify-items:center;text-align:center;box-shadow:0 -6px 24px #3a233026;min-height:176px;max-height:88vh;overflow-y:auto;align-content:safe center}
 #papel>*{max-width:620px}
 #quien{font-weight:700;font-size:17px;padding:2px 14px;border-radius:99px;color:#fff;margin:0}
 #texto{margin:0;font-size:clamp(20px,5.6vw,27px);text-wrap:balance}

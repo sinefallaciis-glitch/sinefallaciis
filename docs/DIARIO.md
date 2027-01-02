@@ -1,5 +1,26 @@
 # Diario de mejoras
 
+## 2027-01-02 (sábado, 2.ª revisión) · «El conejo Lalo y la caja del abuelo», ahora para tocar
+
+(La PR #127, don Porfirio en «Porquesí», se propuso esta mañana y está pendiente de Miguel: no se ha tocado. Como el juego grande ya creció hoy, tocaba un cuento.)
+
+**Hecho**
+- **Duodécimo cuento animado** (/cuentos/el-conejo-lalo-y-la-caja-del-abuelo/; `public/cuentos-animados/el-conejo-lalo-y-la-caja-del-abuelo/`; 4-8 años, sesgo del superviviente). Quien juega abre la caja, dice si cree que los juguetes del abuelo se rompían, cuenta los ocho de la foto y **busca los que no están en la caja**. Pregunta por ellos en el orden que quiera y ve qué le pasó a cada uno.
+  Al final, la misma idea del revés: si alguien mira solo la caja de Lalo, ¿qué pensará? Unos 4 minutos y medio si se ve solo. Dibujos, 91 frases y música propios; dos sonidos de dominio público.
+- **El texto del cuento**: Lalo se da cuenta él mismo de que su caja engañaría igual. «La pelota de rayas» es ahora «su pelota azul» (la del abuelo también tenía rayas).
+- **Para todos los cuentos animados**: con la letra muy grande, el texto se puede desplazar (antes se cortaba en los móviles pequeños); y un toque doble ya no se salta una frase.
+- **Lector escéptico, pedagógica y voz alta** (un revisor, jugando antes de ver el código): cinco obligatorios, hechos (la pregunta clave daba por mala una respuesta razonable; Lalo sonreía al romperse su robot; parecía que rodaba la cuerda y no el yoyó). También acortó la parte central, que se repetía. Releyó: uno más, hecho.
+- **QA** (otro revisor, antes de los arreglos): 20 partidas en cinco tamaños, una con teclado, el corto entero; sin bloqueos. Un obligatorio (dos frases se quedaban sin voz), hecho. Tras los arreglos repetí 8 partidas al azar en cinco tamaños, dos con letra al 200 %, el corto con voces y otros seis cuentos hasta el final. Sin datos nuevos: no ha hecho falta revisión de rigor.
+- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí.
+
+**Sin comprobar**: cómo suenan las voces (un programa que transcribe entiende las 91 frases), en un móvil de verdad ni en Safari, y con lector de pantalla real.
+
+**KPIs antes → después**
+- Cuentos que solo se leen 7 → 6 de 18 · fichas 79 y páginas 150 (sin cambios) · /cuentos/ 5,5 de 10 pantallas; la ficha, 12,9 de 16 · enlaces rotos 0 · demasiado largas 0 ✅ · privacidad, los tres a 0 ✅ · Lighthouse 100 en todo. Audiencia: 3 cargas reales en 30 días.
+- La línea de hoy de `data/kpis-historico.jsonl` va en la PR #127, para que las dos propuestas no choquen.
+
+**Siguiente**: domingo 3, resumen semanal y primera revisión legal. En «Porquesí», si gusta don Porfirio, don Redondo.
+
 ## 2027-01-01 (viernes, 8.ª revisión) · «Porquesí»: la oca de la aduana, replanteada
 
 (Miguel aprobó y publicó hoy la PR #125. Después, jugando en el puerto, no entendió el reto de la oca: se decía «4 llevaban queso» y acto seguido se preguntaba cuántos llevaban queso.)
