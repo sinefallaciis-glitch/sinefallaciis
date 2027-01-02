@@ -1,12 +1,12 @@
 {
-  "actualizado": "2027-01-01T12:53:50.579Z",
+  "actualizado": "2027-01-02T11:33:12.402Z",
   "periodo": {
-    "desde": "2026-12-02",
-    "hasta": "2026-12-31"
+    "desde": "2026-12-03",
+    "hasta": "2027-01-01"
   },
-  "visitas7d": 20,
+  "visitas7d": 10,
   "visitas30d": 30,
-  "paginasVistas7d": 20,
+  "paginasVistas7d": 10,
   "paginasVistas30d": 30,
   "porDia": [
     {
