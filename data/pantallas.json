@@ -1,5 +1,5 @@
 {
- "fecha": "2027-01-01",
+ "fecha": "2027-01-02",
  "altoPantalla": 667,
  "paginas": {
   "/": 8.7,
@@ -79,7 +79,7 @@
   "/juegos/experimentos/playa-o-montana/": 3.2,
   "/juegos/experimentos/punteria-a-ciegas/": 3.2,
   "/juegos/la-bruma/": 5.3,
-  "/juegos/porquesi/": 7.4,
+  "/juegos/porquesi/": 7.7,
   "/juegos/ya-que-estamos/": 3.2,
   "/libros/": 2.7,
   "/libros/el-arte-de-pensar/": 9,
@@ -88,7 +88,7 @@
   "/libros/pensar-rapido-pensar-despacio/": 6.9,
   "/para/9-12/": 9.8,
   "/para/adolescentes/": 9.4,
-  "/para/adultos/": 9.8,
+  "/para/adultos/": 9.9,
   "/para/docentes/": 7.5,
   "/para/peques/": 6.3,
   "/practica/": 11.7,
@@ -122,7 +122,7 @@
   "/sesgos/efecto-de-verdad-ilusoria/": 15.8,
   "/sesgos/efecto-dunning-kruger/": 15.7,
   "/sesgos/efecto-halo/": 15.7,
-  "/sesgos/olvido-de-la-regresion-a-la-media/": 13.2,
+  "/sesgos/olvido-de-la-regresion-a-la-media/": 13.3,
   "/sesgos/olvido-de-la-tasa-base/": 15,
   "/sesgos/punto-ciego-del-sesgo/": 14.8,
   "/sesgos/sesgo-de-confirmacion/": 15.7,

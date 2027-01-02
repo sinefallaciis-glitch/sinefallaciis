@@ -55,7 +55,8 @@ te la haces tú. Desde 12 años y adultos. **Se mejora un poco en cada revisión
 - **Su Canto** (`NOCHE`, `CADENA`): se hace la prueba. Se elige qué probar, se dice antes qué tendría que pasar si él tuviera razón y se mira. Una de las pruebas no sirve porque saldría igual en los dos casos.
 - Al fallar se explica y se vuelve a intentar; en Reto baja el aguante. Unos 15-18 toques sin fallar: no pasar de ahí.
 - Se juegan sueltos en `juego.html?ir=ganga` y `?ir=gallo` (no guarda nada): para clase y para revisarlos sin jugar una hora.
-- Quedan por cambiar: don Porfirio, don Redondo, el Bachiller Pillatodo y el Sinfín.
+- **Don Porfirio** (`NOTA`, `VUELTA`, `ENSAYO`; suelto en `?ir=porfirio`): entenderse. Se tacha lo que él ha añadido a lo que has dicho (hombre de paja), se le repite bien lo suyo, se busca qué «porque» repite una tarjeta de antes (petición de principio), se contesta a su «y tú más» y se le ayuda a contestar a los huéspedes. Cada tarjeta lleva **solo su motivo**, sin repetir la anterior: si no, dos dirían «prohibido». Que no conteste a la hora pasa de verdad en `mundo.js`, justo antes.
+- Quedan por cambiar: don Redondo, el Bachiller Pillatodo y el Sinfín.
 
 ## Reglas
 - Nada de reyes, gobiernos ni otras instituciones, ni de broma. El último jefe es el dueño de un hotel. Por dentro se sigue llamando `rey`, y su zona `castillo`, para no romper las partidas guardadas.
