@@ -1,5 +1,21 @@
 # Diario de mejoras
 
+## 2027-01-02 (sábado, encargo aparte de Miguel, 2.ª parte) · «La Bruma»: casas, árboles, vecinos y bruma
+
+(Miguel probó la primera parte en su móvil: 61 imágenes por segundo en calidad media. Dio el visto bueno para seguir.)
+
+**Hecho**
+- **Casas:** ladrillo, revoco, chapa y tejas; ventanas con marco, contraventanas, balcones y flores. Los adornos cambian cada vez que se abre el juego.
+- **Árboles y setos** con hojas que se mecen. Toldos y ropa que ondean, barcos que cabecean.
+- **Vecinos** con ropa, peinados y complementos distintos, y cada uno anda a su ritmo. Con bruma van encogidos. Quien juega lleva siempre gorra y abrigo rojos.
+- **Bruma con volumen:** sube en espiral y se arrastra por el suelo.
+- **Corregido** lo que se veía en las capturas del móvil: charcos que parecían pintura, punteado en la lupa y el marcador de pruebas encima del personaje. También un fallo antiguo: al repetir partida, la memoria usada no dejaba de crecer.
+- **QA técnico** (el mismo revisor aparte): mismos sitios por donde se puede andar, misma velocidad y controles; ningún obligatorio. Sus cinco sugerencias, hechas; no las ha releído. Después repetí tres partidas completas.
+
+**Coste:** en calidad media, más del doble de triángulos que en la primera parte; alrededor de un 20 % más de tiempo por imagen, medido sin tarjeta gráfica.
+
+**Sin comprobar**: la fluidez de esta segunda parte en un móvil de verdad, y Safari.
+
 ## 2027-01-02 (sábado, encargo aparte de Miguel) · «La Bruma»: luz de atardecer y suelo mojado
 
 (Miguel enseñó un ejemplo de escena 3D con aspecto de cine y pidió probar algo así en el juego. Primera parte: solo la luz y el suelo.)
