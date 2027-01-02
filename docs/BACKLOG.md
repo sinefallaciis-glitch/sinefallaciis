@@ -40,6 +40,7 @@ Las marcadas con 🔒 necesitan aprobación de Miguel (se hacen en una rama con 
     repaso y cuatro frases por falacia hechos el 23-12; cuatro barrios hechos el 24-12 (función `obra` y `BARRIOS` de `juego.html`); probar en un móvil de verdad. **El Trilero**: urraca, cubiletes que se mueven,
     sonido y «La revancha» hechos el 23-12 (4.ª revisión). Siguiente: más tratos (constante `T` de `juego.html`, hoy 11 con trampa y 6
     limpios; faltan verdad ilusoria, efecto halo, equívoco…). Todo trato lleva dos opciones «Hay trampa:» y una «Juega limpio:».
+    La Bruma, aspecto: luz y suelo mojado hechos el 2-1-2027 (`luz.js`). Pendiente de que Miguel lo pruebe en su móvil; después, variedad en casas y árboles, movimiento y volumen de la bruma.
     Si se añade una falacia a La Bruma, revisar `PARECIDAS` (parejas que no pueden salir juntas como opciones).
   - **Historias con opciones, en formato videojuego** (Miguel, 23-12): hechas el 23-12 /juegos/el-poto-mustio/ (9-12) y /juegos/ya-que-estamos/
     (adolescentes, coste hundido; fines de semana en `MUNDOS`, textos en `CHAT`, `MIRAR` y `FINALES`). Si gustan, la siguiente para peques o sobre

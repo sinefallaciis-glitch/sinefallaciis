@@ -1,5 +1,20 @@
 # Diario de mejoras
 
+## 2027-01-02 (sábado, encargo aparte de Miguel) · «La Bruma»: luz de atardecer y suelo mojado
+
+(Miguel enseñó un ejemplo de escena 3D con aspecto de cine y pidió probar algo así en el juego. Primera parte: solo la luz y el suelo.)
+
+**Hecho**
+- **Luz:** sol bajo de atardecer, farolas y escaparates que alumbran la acera, linterna más viva y sombras de contacto. El cielo sigue oscureciéndose con la bruma, ahora poco a poco.
+- **Suelo mojado:** charcos irregulares que reflejan de verdad casas, farolas y vecinos; asfalto con grano, pintura gastada, losas y sombras de hojas que se mueven.
+- **Tres calidades** (alta, media y baja). Baja sola si el dispositivo va justo, sin contar los tirones sueltos. Para probar: `juego.html?medir=1`, `?calidad=alta|media|baja` y `?sin=reflejos,charcos…` (lista en `luz.js`).
+- Todo está en `public/juegos/la-bruma/luz.js`. Sin librerías nuevas, imágenes, peticiones a otras empresas ni nada nuevo guardado en el dispositivo. Reglas, textos, controles y ciudad, igual.
+- **QA técnico** (un revisor aparte): mismas colisiones, recorrido y velocidad que antes; ningún fallo obligatorio. Uno que convenía arreglar, hecho: un solo tirón bajaba la calidad para siempre. No ha releído el arreglo; después repetí tres partidas completas.
+
+**Sin comprobar**: la fluidez en un móvil o un ordenador de verdad (aquí no hay tarjeta gráfica) y en Safari.
+
+**Siguiente** (si a Miguel le convence y va fluido): casas y árboles menos iguales, movimiento con ritmos distintos y bruma con más volumen.
+
 ## 2027-01-01 (viernes, 8.ª revisión) · «Porquesí»: la oca de la aduana, replanteada
 
 (Miguel aprobó y publicó hoy la PR #125. Después, jugando en el puerto, no entendió el reto de la oca: se decía «4 llevaban queso» y acto seguido se preguntaba cuántos llevaban queso.)
