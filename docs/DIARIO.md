@@ -1,5 +1,36 @@
 # Diario de mejoras
 
+## 2027-01-02 (sábado, encargo aparte de Miguel, 2.ª parte) · «La Bruma»: casas, árboles, vecinos y bruma
+
+(Miguel probó la primera parte en su móvil: 61 imágenes por segundo en calidad media. Dio el visto bueno para seguir.)
+
+**Hecho**
+- **Casas:** ladrillo, revoco, chapa y tejas; ventanas con marco, contraventanas, balcones y flores. Los adornos cambian cada vez que se abre el juego.
+- **Árboles y setos** con hojas que se mecen. Toldos y ropa que ondean, barcos que cabecean.
+- **Vecinos** con ropa, peinados y complementos distintos, y cada uno anda a su ritmo. Con bruma van encogidos. Quien juega lleva siempre gorra y abrigo rojos.
+- **Bruma con volumen:** sube en espiral y se arrastra por el suelo.
+- **Corregido** lo que se veía en las capturas del móvil: charcos que parecían pintura, punteado en la lupa y el marcador de pruebas encima del personaje. También un fallo antiguo: al repetir partida, la memoria usada no dejaba de crecer.
+- **QA técnico** (el mismo revisor aparte): mismos sitios por donde se puede andar, misma velocidad y controles; ningún obligatorio. Sus cinco sugerencias, hechas; no las ha releído. Después repetí tres partidas completas.
+
+**Coste:** en calidad media, más del doble de triángulos que en la primera parte; alrededor de un 20 % más de tiempo por imagen, medido sin tarjeta gráfica.
+
+**Sin comprobar**: la fluidez de esta segunda parte en un móvil de verdad, y Safari.
+
+## 2027-01-02 (sábado, encargo aparte de Miguel) · «La Bruma»: luz de atardecer y suelo mojado
+
+(Miguel enseñó un ejemplo de escena 3D con aspecto de cine y pidió probar algo así en el juego. Primera parte: solo la luz y el suelo.)
+
+**Hecho**
+- **Luz:** sol bajo de atardecer, farolas y escaparates que alumbran la acera, linterna más viva y sombras de contacto. El cielo sigue oscureciéndose con la bruma, ahora poco a poco.
+- **Suelo mojado:** charcos irregulares que reflejan de verdad casas, farolas y vecinos; asfalto con grano, pintura gastada, losas y sombras de hojas que se mueven.
+- **Tres calidades** (alta, media y baja). Baja sola si el dispositivo va justo, sin contar los tirones sueltos. Para probar: `juego.html?medir=1`, `?calidad=alta|media|baja` y `?sin=reflejos,charcos…` (lista en `luz.js`).
+- Todo está en `public/juegos/la-bruma/luz.js`. Sin librerías nuevas, imágenes, peticiones a otras empresas ni nada nuevo guardado en el dispositivo. Reglas, textos, controles y ciudad, igual.
+- **QA técnico** (un revisor aparte): mismas colisiones, recorrido y velocidad que antes; ningún fallo obligatorio. Uno que convenía arreglar, hecho: un solo tirón bajaba la calidad para siempre. No ha releído el arreglo; después repetí tres partidas completas.
+
+**Sin comprobar**: la fluidez en un móvil o un ordenador de verdad (aquí no hay tarjeta gráfica) y en Safari.
+
+**Siguiente** (si a Miguel le convence y va fluido): casas y árboles menos iguales, movimiento con ritmos distintos y bruma con más volumen.
+
 ## 2027-01-01 (viernes, 8.ª revisión) · «Porquesí»: la oca de la aduana, replanteada
 
 (Miguel aprobó y publicó hoy la PR #125. Después, jugando en el puerto, no entendió el reto de la oca: se decía «4 llevaban queso» y acto seguido se preguntaba cuántos llevaban queso.)
