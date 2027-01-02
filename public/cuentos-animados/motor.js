@@ -41,7 +41,7 @@ const pon=(a,x,y,s=1,c='')=>{const g=$('#a-'+a);const antes=pos[a];pos[a]={x,y,s
  const nuevo=!g.style.transform;if(nuevo)g.style.transition='none';g.style.transform=`translate(${x}px,${y}px) scale(${s},${Math.abs(s)})`;g.style.opacity=1;g.style.pointerEvents='';g.setAttribute('class','act '+c);if(nuevo){void g.getBoundingClientRect();g.style.transition=''}
  if(antes&&Math.hypot(antes.x-x,antes.y-y)>25&&!cfg.vuelan?.includes(a)){g.classList.add('anda');setTimeout(()=>g.classList.remove('anda'),1000)}};
 const quita=a=>{delete pos[a];const g=$('#a-'+a);g.style.opacity=0;g.style.pointerEvents='none'};
-const clase=(a,c,si=true)=>[].concat(a).forEach(k=>$('#a-'+k).classList.toggle(c,si));
+const clase=(a,c,si=true)=>[].concat(a).forEach(k=>$('#a-'+k)?.classList.toggle(c,si));
 function globo(quien,html,k=1,suave){const g=$('#glo');if(!quien){g.style.opacity=0;g.style.transform='scale(.2)';return}
  const p=pos[quien],tx=p.x,ty=p.y-100*p.s,n=[];for(let i=1;i<=3;i++){const f=i/4.1,x=200+(tx-200)*(.25+f*.75),y=196+(ty-196)*f;n.push(`<ellipse cx="${x}" cy="${y}" rx="${15-i*3}" ry="${11-i*2}" stroke="#f0d9a8" stroke-width="3"/>`)}
  $('#colas').innerHTML=n.join('');$('#idea').innerHTML=html;g.style.opacity=1;g.style.transform=`scale(${k})`;if(!suave){g.style.transition='none';g.style.transform='scale(.3)';void g.getBoundingClientRect();g.style.transition='';g.style.transform=`scale(${k})`}}
@@ -95,7 +95,8 @@ function paso(n){cambio=performance.now();i=n;cuenta=0;ocupado=false;const p=cfg
  if(p.toca){clase(p.toca,'toca');halo(p.toca)}else halo();foco();
  lee(limpio(p.voz??txt),p.q,seguira=()=>{if(p.tras&&!p.ya){p.ya=1;son(p.tras)}if(!peli)return;if(p.ops)sigue(1500,()=>elige((p.auto||ops[ops.length-1][0]),false));else sigue(p.pausa||900,avanza)})}
 function avanza(){const p=cfg.pasos[i];if(!p||ocupado)return;
- if(p.veces){cuenta++;const t=p.vez(cuenta)||'';halo();
+ if(p.veces){cuenta++;cambio=performance.now()-250; // un toque doble no se salta una frase
+ const t=p.vez(cuenta)||'';halo();
   if(t)$('#texto').textContent=t;
   if(cuenta<p.veces){$('#papel .go').textContent=p.bv||p.b;lee(t,p.q,()=>peli&&sigue(p.entre||250,avanza));return}
   ocupado=true;$('#papel .go').disabled=true;$('#papel .go').style.visibility='hidden';clase(p.toca||[],'toca',false);

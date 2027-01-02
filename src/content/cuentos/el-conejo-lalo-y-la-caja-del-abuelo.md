@@ -8,6 +8,7 @@ resumen: "En la caja del abuelo Anselmo ningún juguete está roto. «¡Antes nu
 fecha: 2026-12-07
 etiquetas: [contar todo, fijarse, sesgo del superviviente]
 orden: 16
+animado: el-conejo-lalo-y-la-caja-del-abuelo
 ideas: [sesgos/sesgo-del-superviviente]
 ---
 
@@ -93,13 +94,19 @@ Después, el abuelo cogió el brazo del robot. Lo encajó en su sitio. Clic.
 
 El robot subió el brazo. Y lo bajó.
 
-Esa tarde, Lalo buscó una caja de zapatos. Escribió encima: «MI CAJA». Metió el robot azul. Y el tren de madera. Y la pelota de rayas.
+Esa tarde, Lalo buscó una caja de zapatos. Escribió encima: «MI CAJA». Metió el robot azul. Y el tren de madera. Y su pelota azul.
 
-Luego cogió un papel y dibujó un cohete con un ala rota y un camión sin ruedas.
+Se quedó mirándola un rato.
+
+—Si alguien abre mi caja, pensará que a mí no se me rompió nada —dijo—. ¡Lo mismo que pensé yo con la tuya!
+
+Y no era verdad. Se le habían roto dos juguetes, y ya no estaban.
+
+Así que cogió un papel y dibujó un cohete con un ala rota y un camión sin ruedas.
 
 —¿Y eso? —preguntó el abuelo.
 
-—Son los que se me rompieron. Los meto dibujados. Así, cuando alguien abra mi caja, podrá contarlos todos.
+—Son los que se me rompieron. Los meto dibujados. Así, quien abra mi caja podrá contarlos todos.
 
 El abuelo se quedó pensando.
 

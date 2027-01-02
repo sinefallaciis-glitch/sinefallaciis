@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>El conejo Lalo y la caja del abuelo</title>
+<!-- Cuento animado para tocar (2-1-2027). Dibujos SVG y música propios. El guion está en PASOS; cómo se escribe, al principio de
+     /cuentos-animados/motor.js. El texto largo sigue en src/content/cuentos/el-conejo-lalo-y-la-caja-del-abuelo.md: si cambia la historia, cambiar los dos.
+     Las claves: en la foto hay ocho juguetes (FOTO) y en la caja, tres (EN_CAJA). Quien juega elige por cuál de los cinco que faltan pregunta, en el orden
+     que quiera (`cual`, `vistos`); lo que le pasó a cada uno está en PASO_A y se dibuja en `recuerda`. La pregunta de la caja de Lalo, hacia el final, es la
+     misma idea del revés. -->
+<link rel="stylesheet" href="/cuentos-animados/cuento.css">
+<style>
+body{background:#b98a5e}
+.arriba,.rasca-b{display:none}
+.alza .arriba{display:block}.alza .abajo{display:none}
+.rasca .rasca-b{display:block}.rasca .abajo2{display:none}
+.rasca .oreja2{animation:oreja .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:20% 0}
+@keyframes oreja{to{transform:rotate(-9deg)}}
+.bz{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.bz1{transform-origin:-19px -50px}.bz2{transform-origin:19px -50px}
+.sube .bz1{transform:rotate(130deg)}.sube .bz2{transform:rotate(-130deg)}
+.roto .bz2{transform:translate(20px,40px) rotate(-82deg)}
+.penita{display:none}.triste .penita{display:block}.triste .boca .cerrada{display:none}
+.tiesa{transition:transform .5s;transform-origin:-13px -108px}.triste .tiesa{transform:rotate(-62deg)}
+.achis .ojos{animation:none;transform:scaleY(.1)}.achis .cue{animation:achis .7s ease-in-out .3s 2}
+@keyframes achis{40%{transform:translateY(0) rotate(-7deg)}60%{transform:translateY(-6px) rotate(12deg)}}
+.op{max-width:9.6rem;line-height:1.15}
+.cuerda{animation:cuerda .8s ease-in-out infinite alternate;transform-origin:0 -62px}
+@keyframes cuerda{from{transform:scaleY(.23)}to{transform:none}}
+.brota{animation:brota .6s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes brota{from{transform:scale(.3);opacity:0}}
+.gira{animation:gira2 .5s linear infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes gira2{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.rueda{animation:rueda 1.6s ease-in-out infinite alternate}
+@keyframes rueda{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
+.blando{animation:blando .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes blando{to{transform:scale(1.12,.84)}}
+.polvo circle{animation:polvo 1.9s ease-out both}
+@keyframes polvo{from{transform:none;opacity:.95}to{transform:translate(var(--x),-120px) scale(2.3);opacity:0}}
+.golpe{animation:golpe .22s ease-in-out 4 alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes golpe{to{transform:scale(1.07,.9)}}
+.bota{animation:bota .55s cubic-bezier(.3,0,.5,1) infinite alternate}
+@keyframes bota{to{transform:translateY(-105px)}}
+.flota{animation:flota2 1.5s ease-in-out infinite alternate}
+@keyframes flota2{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-3px)}}
+.sevuela{animation:sevuela 3s ease-in forwards}
+@keyframes sevuela{to{transform:translate(190px,-330px) rotate(50deg) scale(.35)}}
+.ondea{animation:flota2 1.1s ease-in-out infinite alternate}
+.yoyea{animation:yoyea .8s ease-in-out infinite alternate}
+@keyframes yoyea{from{transform:translateY(-36px)}to{transform:none}}
+.serueda{animation:serueda 1.7s ease-in .1s both}
+@keyframes serueda{0%{transform:none;opacity:1}80%{opacity:1}100%{transform:translate(110px,2px) rotate(560deg) scale(.8);opacity:0}}
+.pasa{animation:pasa 9s linear infinite}
+@keyframes pasa{from{transform:translate(-40px,30px)}to{transform:translate(190px,-14px)}}
+.ido{opacity:.28}
+@media (prefers-reduced-motion:reduce){.sevuela,.serueda,.polvo{display:none}}
+</style>
+</head>
+<body>
+<script src="voz/voces.js"></script>
+<script src="/cuentos-animados/motor.js"></script>
+<script>
+(()=>{
+const {$,ojos,boca,moflete,sombra,quita,clase,son}=Cuento;
+const T='#2c1a26',B='#fffaf2',BS='#e6d9cc',G='#c6ad92',GS='#a58a6e';
+let cual='tambor',vistos=[],creia='';
+const pon=(a,x,y,k,c='')=>Cuento.pon(a,x,y,k,c);
+const brazo=(d,c,w=13)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+/* ---------- Juguetes (la base, en 0,0; unos 46 de ancho) ---------- */
+const llanta=x=>`<circle cx="${x}" cy="-7" r="7" fill="#33343f"/><circle cx="${x}" cy="-7" r="3" fill="#e8e2d4"/>`;
+const pelota=(c,d)=>`<circle cx="0" cy="-20" r="20" fill="${c}"/><path d="M-20-20Q0-8 20-20M-14-34Q0-24 14-34M-13-5Q0 4 13-5" fill="none" stroke="${d}" stroke-width="6"/><ellipse cx="-7" cy="-31" rx="5" ry="3" fill="#fff" opacity=".7" transform="rotate(-30 -7 -31)"/>`;
+const camionCaja='<rect x="-25" y="-39" width="31" height="27" rx="3" fill="#3f9f58"/><path d="M8-32H16Q23-30 24-20V-12H8z" fill="#2c7a41"/><path d="M12-28h4q4 2 4 7h-8z" fill="#cdeefa"/><rect x="-25" y="-14" width="49" height="6" fill="#33343f"/>';
+const J={
+ peonza:()=>'<rect x="-3" y="-50" width="6" height="16" rx="3" fill="#7a4a2a"/><path d="M-22-28Q-20-38 0-38T22-28Q18-12 3-2Q0 1-3-2Q-18-12-22-28z" fill="#d98a45"/><path d="M-21-25Q0-16 21-25L17-17Q0-9-17-17z" fill="#b5432f"/><path d="M-12-11Q0-6 12-11L8-7Q0-3-8-7z" fill="#ffd34f"/><ellipse cx="-9" cy="-32" rx="6" ry="2.500" fill="#fff" opacity=".55"/>',
+ coche:()=>`<path d="M-27-8V-20Q-26-23-20-23L-14-34Q-13-36-9-36H6Q9-36 11-34L17-23Q26-22 27-17V-8z" fill="#d8392c"/><path d="M-12-32H-3V-23H-16zM1-32H7L12-23H1z" fill="#cdeefa"/><path d="M-22-14h10M4-18h12M-6-12h7" stroke="#eab3a6" stroke-width="2.200" stroke-linecap="round"/><rect x="22" y="-19" width="5" height="5" rx="2" fill="#ffe08a"/>${llanta(-15)}${llanta(15)}`,
+ trapo:()=>`<path d="M-9-40Q-18-66-10-68Q-2-66-2-41zM9-40Q18-64 24-58Q25-50 6-38z" fill="#d9a7b4"/><path d="M8-45L17-49M10-42L15-52" stroke="#8a3b52" stroke-width="2" stroke-linecap="round"/><ellipse cx="0" cy="-12" rx="14" ry="13" fill="#d9a7b4"/><ellipse cx="0" cy="-11" rx="8" ry="8" fill="#f2dbe0"/><path d="M-12-16L-22-9M12-16L22-9" stroke="#d9a7b4" stroke-width="7" stroke-linecap="round"/><ellipse cx="-9" cy="-2" rx="7" ry="4" fill="#c28b9b"/><ellipse cx="9" cy="-2" rx="7" ry="4" fill="#c28b9b"/><circle cx="0" cy="-34" r="13" fill="#d9a7b4"/><circle cx="-5" cy="-36" r="2.200" fill="${T}"/><circle cx="5" cy="-36" r="2.200" fill="${T}"/><path d="M-3-29L3-25M3-29L-3-25" stroke="#8a3b52" stroke-width="1.800" stroke-linecap="round"/>`,
+ tambor:r=>`<path d="M-23-32V-7Q0 6 23-7V-32z" fill="#2f6fc0"/><path d="M-23-30L-12-3L0-26L12-3L23-30" fill="none" stroke="#ffd34f" stroke-width="2.500"/><path d="M-23-9Q0 4 23-9V-4Q0 9-23-4z" fill="#d8392c"/><ellipse cx="0" cy="-33" rx="24" ry="9" fill="#d8392c"/><ellipse cx="0" cy="-34" rx="20" ry="6.500" fill="#fff6e0"/>${r?`<path d="M-11-35L-5-39L-1-36L5-39L11-34L5-32L2-29L-4-31L-9-30z" fill="${T}"/>`:''}`,
+ pelota:r=>r?'<path d="M-25-3Q-24-10-10-10Q0-14 12-10Q25-9 25-3Q24 2 0 2T-25-3z" fill="#8a4fb0"/><path d="M-20-5Q0-10 20-5" fill="none" stroke="#ffd34f" stroke-width="4"/>':pelota('#8a4fb0','#ffd34f'),
+ barco:r=>r?'<path d="M-30-1Q-28-8-16-7Q-10-15 0-9Q12-14 17-7Q30-7 30-1Q20 4 0 4T-30-1z" fill="#c39a68"/><path d="M-12-3q6-4 12 0t12-1" fill="none" stroke="#9c7546" stroke-width="2.500" stroke-linecap="round"/><path d="M6-9l11-7 2 10z" fill="#fffdf6"/>':'<path d="M-1-16V-54" stroke="#8a6238" stroke-width="4"/><path d="M2-52L23-20H2z" fill="#fffdf6"/><path d="M-4-46V-20H-20z" fill="#e8553f"/><path d="M-28-17H28Q24 0 14 0H-14Q-24 0-28-17z" fill="#c39a68"/><path d="M-26-11H26" stroke="#9c7546" stroke-width="2.500" stroke-dasharray="6 4"/>',
+ cometa:()=>'<path d="M0-4Q9 6 0 14T2 32" fill="none" stroke="#7a4a2a" stroke-width="2"/><path d="M-6 8L6 14M-4 24L8 22" stroke="#e8553f" stroke-width="6" stroke-linecap="round"/><path d="M0-58L22-34L0-2L-22-34z" fill="#1f9a92"/><path d="M0-58L22-34H0zM0-2L-22-34H0z" fill="#ffc61a"/><path d="M0-58V-2M-22-34H22" stroke="#7a4a2a" stroke-width="2"/>',
+ yoyo:()=>'<circle cx="0" cy="-15" r="15" fill="#e8553f"/><circle cx="0" cy="-15" r="9" fill="#ffd34f"/><circle cx="0" cy="-15" r="3.500" fill="#e8553f"/>',
+ tren:()=>`<rect x="-25" y="-26" width="31" height="17" rx="7" fill="#c9853f"/><rect x="2" y="-42" width="22" height="33" rx="3" fill="#a8652a"/><rect x="7" y="-37" width="12" height="11" rx="2" fill="#cdeefa"/><rect x="-20" y="-39" width="9" height="15" rx="2" fill="#a8652a"/><rect x="-26" y="-12" width="51" height="5" fill="#7a4a2a"/>${llanta(-16)}${llanta(0)}${llanta(16)}`,
+ rayas:()=>pelota('#3aa0d8','#fff'),
+ robotito:()=>`<g transform="scale(.62)">${robot()}</g>`,
+ cohete:()=>'<path d="M0-62Q15-44 12-14H-12Q-15-44 0-62z" fill="#e9edf5" stroke="#4a4f66" stroke-width="2.500"/><path d="M0-62Q9-52 11-42H-11Q-9-52 0-62z" fill="#e8553f"/><circle cx="0" cy="-32" r="5.500" fill="#8fd3ee" stroke="#4a4f66" stroke-width="2"/><path d="M-12-28L-24-8L-12-14z" fill="#e8553f"/><path d="M26-5L38-2L30-16z" fill="#e8553f"/><path d="M12-26l4 3-4 3 4 3" fill="none" stroke="#4a4f66" stroke-width="2"/><path d="M-6-13Q0 8 6-13z" fill="#ffc61a"/>',
+ camion:()=>camionCaja
+};
+// En un papel, como lo dibuja Lalo.
+const papelito=(j,x,y,k,g=0)=>`<g transform="translate(${x} ${y}) scale(${k}) rotate(${g})"><rect x="-32" y="-74" width="74" height="82" rx="3" fill="#fffdf6" stroke="#d8cbb0" stroke-width="2"/><g transform="translate(0 ${{camion:-14,cometa:-24}[j]||-6}) scale(${j==='cometa'?.72:.9})">${J[j]()}</g></g>`;
+/* ---------- Personajes (los pies, en 0,0) ---------- */
+const robot=()=>`<g class="cue"><path d="M-9-18V-4M9-18V-4" stroke="#8d97ab" stroke-width="8"/><rect x="-18" y="-7" width="15" height="7" rx="3" fill="#33517e"/><rect x="3" y="-7" width="15" height="7" rx="3" fill="#33517e"/>
+<g class="bz bz1"><path d="M-19-50L-31-28" stroke="#8d97ab" stroke-width="7" stroke-linecap="round"/><circle cx="-32" cy="-25" r="6" fill="#ffc61a"/></g><g class="bz bz2"><path d="M19-50L31-28" stroke="#8d97ab" stroke-width="7" stroke-linecap="round"/><circle cx="32" cy="-25" r="6" fill="#ffc61a"/></g>
+<rect x="-20" y="-57" width="40" height="41" rx="6" fill="#3f86d8"/><rect x="-12" y="-46" width="24" height="18" rx="3" fill="#cfe6fb"/><circle cx="-5" cy="-37" r="3" fill="#e8553f"/><circle cx="5" cy="-37" r="3" fill="#3f9f58"/>
+<path d="M-9-91L-13-106M9-91L13-106" stroke="#8d97ab" stroke-width="3"/><circle cx="-13" cy="-107" r="4" fill="#e8553f"/><circle cx="13" cy="-107" r="4" fill="#e8553f"/><rect x="-18" y="-92" width="36" height="32" rx="7" fill="#5f9fe8"/><circle cx="-7" cy="-78" r="5" fill="#fff"/><circle cx="7" cy="-78" r="5" fill="#fff"/><circle cx="-7" cy="-78" r="2.400" fill="${T}"/><circle cx="7" cy="-78" r="2.400" fill="${T}"/><path d="M-7-67H7" stroke="#21416e" stroke-width="2.500" stroke-linecap="round"/></g>`;
+const cara=(y,c)=>`${ojos(0,y-4,12,5.2)}${moflete(0,y+9,21)}<ellipse cx="0" cy="${y+10}" rx="12" ry="8.500" fill="#fff" opacity=".75"/><path d="M-4.500 ${y+3}H4.500L0 ${y+8}z" fill="#d96f7f"/>${boca(0,y+11,6)}<path d="M-20 ${y+9}l-13-3M-20 ${y+13}l-13 2M20 ${y+9}l13-3M20 ${y+13}l13 2" stroke="${c}" stroke-width="1.800" stroke-linecap="round"/>`;
+const cuerpo=(piel,ropa,ps)=>`<circle cx="22" cy="-16" r="9" fill="${B}"/><ellipse cx="-13" cy="-6" rx="15" ry="7.500" fill="${ps}"/><ellipse cx="13" cy="-6" rx="15" ry="7.500" fill="${ps}"/><path d="M-17-64Q-29-34-26-15Q-22-6 0-6T26-15Q29-34 17-64z" fill="${ropa}"/>`;
+const gacha=(s,piel,ps,c='')=>`<g class="${c}" ${s<0?'':'transform="scale(-1 1)"'}><path d="M-14-112Q-44-124-50-92Q-54-58-44-50Q-32-46-31-68Q-31-88-18-98z" fill="${piel}"/><path d="M-26-106Q-42-108-44-88Q-46-64-41-58Q-36-58-36-72Q-35-92-24-100z" fill="#e3b0a4"/></g>`;
+const DIB={
+abuelo:()=>`${sombra(32)}<g class="cue">${cuerpo(G,'#4f7f5c',GS)}<path d="M-9-64L0-46L9-64z" fill="#fff6e0"/><path d="M0-46V-8" stroke="#35593f" stroke-width="2.500"/><circle cx="5" cy="-36" r="2.500" fill="#ffd34f"/><circle cx="5" cy="-22" r="2.500" fill="#ffd34f"/>
+<g class="abajo">${brazo('M-17-58Q-32-46-27-30','#4f7f5c')}<circle cx="-26" cy="-27" r="7" fill="${G}"/></g><g class="arriba">${brazo('M-17-58Q-38-56-44-74','#4f7f5c')}<circle cx="-45" cy="-78" r="7" fill="${G}"/></g>
+<g class="abajo2">${brazo('M17-58Q32-46 27-30','#4f7f5c')}<circle cx="26" cy="-27" r="7" fill="${G}"/></g>
+${gacha(-1,G,GS)}<g class="oreja2">${gacha(1,G,GS)}</g><ellipse cx="0" cy="-88" rx="31" ry="27" fill="${G}"/>${cara(-90,GS)}
+<path d="M-21-104q8-7 15-2M21-104q-8-7-15-2" fill="none" stroke="#fffaf2" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="#5b4636" stroke-width="2.600"><circle cx="-11" cy="-81" r="8.500"/><circle cx="11" cy="-81" r="8.500"/><path d="M-3-82h6M-19-83l-9-5M19-83l9-5"/></g>
+<g class="rasca-b">${brazo('M17-58Q48-50 49-68','#4f7f5c')}<circle cx="48" cy="-73" r="7.500" fill="${G}"/></g></g>`,
+lalo:()=>`${sombra(28)}<g class="cue">${cuerpo(B,'#ee8a24',BS)}<path d="M-22-46Q0-38 22-46M-26-28Q0-20 26-28" fill="none" stroke="#fff3d6" stroke-width="6"/>
+${[1,-1].map(k=>`<g transform="scale(${k} 1)"><g class="tiesa"><path d="M-22-102Q-34-168-18-172Q-2-168-4-110z" fill="${B}" stroke="${BS}" stroke-width="2"/><path d="M-17-112Q-25-158-17-161Q-9-158-9-114z" fill="#f3a9ac"/></g></g>`).join('')}
+<g class="abajo">${brazo('M-17-58Q-31-46-26-32','#ee8a24',12)}${brazo('M17-58Q31-46 26-32','#ee8a24',12)}<circle cx="-25" cy="-29" r="6.500" fill="${B}"/><circle cx="25" cy="-29" r="6.500" fill="${B}"/></g><g class="arriba">${brazo('M-17-58Q-36-62-41-80','#ee8a24',12)}${brazo('M17-58Q36-62 41-80','#ee8a24',12)}<circle cx="-42" cy="-83" r="6.500" fill="${B}"/><circle cx="42" cy="-83" r="6.500" fill="${B}"/></g>
+<ellipse cx="0" cy="-88" rx="30" ry="26" fill="${B}" stroke="${BS}" stroke-width="1.500"/>${cara(-90,'#cdbfb2')}<g class="penita"><path d="M-6-74q6-7 12 0" fill="none" stroke="${T}" stroke-width="2.800" stroke-linecap="round"/><path d="M-20-103l10-5M20-103l-10-5" stroke="${T}" stroke-width="2.800" stroke-linecap="round"/></g></g>`,
+nene:()=>`${sombra(28)}<g class="cue">${cuerpo(G,'#f5efe0',GS)}<path d="M-20-54L0-38L20-54L16-64H-16z" fill="#3c6ea8"/><path d="M-26-20Q0-12 26-20" stroke="#3c6ea8" stroke-width="5" fill="none"/>
+<g class="abajo">${brazo('M-17-58Q-31-46-26-32','#f5efe0',12)}${brazo('M17-58Q31-46 26-32','#f5efe0',12)}<circle cx="-25" cy="-29" r="6.500" fill="${G}"/><circle cx="25" cy="-29" r="6.500" fill="${G}"/></g><g class="arriba">${brazo('M-17-58Q-31-46-26-32','#f5efe0',12)}<circle cx="-25" cy="-29" r="6.500" fill="${G}"/></g>
+${gacha(-1,G,GS)}${gacha(1,G,GS)}<ellipse cx="0" cy="-88" rx="30" ry="26" fill="${G}"/>${cara(-90,GS)}<g class="arriba">${brazo('M17-56Q42-50 54-70','#f5efe0',12)}<circle cx="55" cy="-75" r="7" fill="${G}"/></g></g>`,
+robot,
+caja:()=>'<g id="cajaD"></g>',
+jug:()=>'<g id="jugD"></g>'
+};
+const figura=(a,x,y,k,c='')=>`<g class="${c}" transform="translate(${x} ${y}) scale(${k})">${DIB[a]()}</g>`;
+const jug=(j,x,y,k,c='')=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="${c}">${J[j]()}</g></g>`;
+/* ---------- La caja (200 de ancho; la base, en 0,0) ---------- */
+// dentro: dibujos que asoman por arriba. tapa: cerrada. de: la del abuelo es de madera; la de Lalo, de zapatos.
+const caja=(dentro='',{tapa=false,lalo=false}={})=>{const [a,b,c]=lalo?['#e9a15e','#d98b45','#b96d2c']:['#a8713a','#8a5a2c','#6b431f'];
+ const frente=`<rect x="-100" y="-58" width="200" height="58" rx="5" fill="${a}"/>${lalo?`<rect x="-54" y="-47" width="108" height="34" rx="4" fill="#fffdf6"/><text x="0" y="-23" text-anchor="middle" font-size="23" font-weight="700" fill="#3a2330">MI CAJA</text>`:`<path d="M-100-38H100M-100-19H100" stroke="${b}" stroke-width="3"/><path d="M-84-58V0M84-58V0" stroke="${c}" stroke-width="7"/><rect x="-13" y="-63" width="26" height="23" rx="4" fill="#e0b64a"/><circle cx="0" cy="-51" r="3.500" fill="${c}"/>`}`;
+ return `<ellipse cx="0" cy="0" rx="108" ry="12" fill="#5b3a20" opacity=".28"/>${tapa?frente+`<path d="M-106-60Q-106-84-90-84H90Q106-84 106-60z" fill="${b}"/><path d="M-98-70H98" stroke="${c}" stroke-width="3"/>`:`<path d="M-100-58L-90-76H90L100-58z" fill="${c}"/>${lalo?'':`<path d="M-90-76L-98-112H98L90-76z" fill="${b}"/><path d="M-94-94H94" stroke="${c}" stroke-width="3"/>`}${dentro}${frente}`}`};
+const EN_CAJA=['peonza','coche','trapo'];
+const tres=(n=3,c={})=>EN_CAJA.slice(0,n).map((j,i)=>jug(j,-60+i*60,j==='coche'?-56:-50,1.08,c[j])).join('');
+const MIAS=['robotito','tren','rayas'],mias=(n=3)=>MIAS.slice(0,n).map((j,i)=>jug(j,-66+i*66,j==='robotito'?-32:-54,j==='robotito'?1.1:1.05)).join('');
+const llena=h=>{$('#cajaD').innerHTML=h};
+/* ---------- La foto (340 × 262) ---------- */
+const NOMBRE={peonza:'La peonza',coche:'El coche',trapo:'El conejito',tambor:'El tambor',pelota:'La pelota',barco:'El barco',cometa:'La cometa',yoyo:'El yoyó'};
+const FOTO=[['peonza',50,238,1.12],['coche',152,240,1.08],['trapo',284,240,1.08],['tambor',42,166,1.1],['pelota',294,160,1.05],['barco',290,82,1],['cometa',58,90,.92],['yoyo',228,82,.92]];
+const tarta='<rect x="106" y="176" width="108" height="26" rx="3" fill="#fffdf6"/><path d="M106 186q9 9 18 0t18 0 18 0 18 0 18 0 18 0" fill="none" stroke="#e0c9a0" stroke-width="3"/><rect x="126" y="146" width="68" height="31" rx="5" fill="#f2c6cf"/><path d="M126 156q8.500 9 17 0t17 0 17 0 17 0V151Q194 146 189 146H131Q126 146 126 151z" fill="#fffaf2"/>'+[0,1,2,3,4,5].map(i=>`<path d="M${134+i*10.500} 146V136" stroke="#3aa0d8" stroke-width="3"/><ellipse cx="${134+i*10.500}" cy="132" rx="2.400" ry="4" fill="#ffb02e"/>`).join('');
+const sello=(x,y,si)=>`<circle cx="${x}" cy="${y}" r="13" fill="${si?'#2f8f4e':'#8c7c68'}" stroke="#fffdf6" stroke-width="3"/>${si?`<path d="M${x-6} ${y}l4.500 5 8-9" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="M${x-5} ${y-5}l10 10M${x+5} ${y-5}l-10 10" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>`}`;
+// n: cuántos llevan ya su número. marcas: los que no llegaron a la caja (gris) y, cuando ya se ha comparado dos veces, los que sí están (verde). pide: los que se pueden tocar.
+const foto=(x,y,k,{n=0,marcas=false,pide=[]}={})=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-15" y="-15" width="370" height="292" rx="4" fill="#fffdf6" stroke="#dccba6" stroke-width="2"/><rect width="340" height="262" fill="#f1dfb6"/><rect y="176" width="340" height="86" fill="#d9bb86"/><path d="M0 176H340" stroke="#c4a46c" stroke-width="3"/><rect x="196" y="82" width="134" height="7" rx="3" fill="#b08a55"/><path d="M96 18Q160 44 232 18" fill="none" stroke="#b08a55" stroke-width="2"/>${[106,130,154,178,202].map((a,i)=>`<path d="M${a} ${[22,28,31,30,25][i]}l16 1-9 15z" fill="${['#e8a08f','#f0cf7e','#9cc6bf','#c9add6','#e8a08f'][i]}"/>`).join('')}
+${figura('nene',160,206,1.02).replace(/class="(cue|ojos)"/g,'')}${tarta}<rect width="340" height="262" fill="#e8c67c" opacity=".16" pointer-events="none"/>
+${FOTO.map(([j,a,b,s],i)=>{const si=EN_CAJA.includes(j)&&vistos.length>1,no=marcas&&vistos.includes(j);return `<g ${pide.includes(j)?`data-a="${j}" id="a-${j}" class="toca" `:''}><g transform="translate(${a} ${b}) scale(${s})"><rect x="-34" y="-66" width="68" height="76" fill="#fff" opacity="0"/><g class="cue${no?' ido':''}">${J[j]()}</g></g>${marcas&&(si||no)?sello(a+21,b-12,si):''}</g>`}).join('')}${FOTO.slice(0,n).map(([j,a,b],i)=>`<g class="${i>=n-2?'brota':''}"><circle cx="${a+22}" cy="${b-12}" r="14" fill="#fffdf6" stroke="#d23f2b" stroke-width="3"/><text x="${a+22}" y="${b-5.500}" text-anchor="middle" font-size="19" font-weight="700" fill="${T}">${i+1}</text></g>`).join('')}</g>`;
+/* ---------- Decorado: el salón del abuelo ---------- */
+const lin=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const defs=`<defs>${lin('gPar','#cfc3ea','#e6dcf4')}${lin('gSue','#cf9f6d','#b98a5e')}${lin('gAnt','#f8e7b8','#f3d99a')}<clipPath id="cVen"><rect x="138" y="78" width="124" height="128"/></clipPath></defs>`;
+const fondo=`<rect x="-1800" y="-900" width="4000" height="920" fill="#cfc3ea"/><rect x="-1800" y="0" width="4000" height="320" fill="url(#gPar)"/><g fill="#bfb0e0" opacity=".55">${Array.from({length:44},(_,j)=>`<path d="M${-1200+j*64}-900h20v1200h-20z" opacity=".45"/>`).join('')}</g>
+<g><rect x="126" y="66" width="148" height="152" rx="7" fill="#fffdf6"/><rect x="138" y="78" width="124" height="128" fill="#a9dcf2"/><g clip-path="url(#cVen)"><path d="M146 112q6-12 17-6q10-10 18 6z" fill="#fff"/><path d="M138 186Q190 160 262 184V206H138z" fill="#8bbf6d"/><g id="vuelta"></g></g><path d="M200 78V206" stroke="#fffdf6" stroke-width="7"/><rect x="116" y="214" width="168" height="12" rx="6" fill="#d9b98a"/></g>
+<rect x="-1800" y="296" width="4000" height="14" fill="#fffdf6"/><rect x="-1800" y="308" width="4000" height="1000" fill="url(#gSue)"/><path d="M-1800 336H2200M-1800 420H2200" stroke="#a3764b" stroke-width="2.500" opacity=".5"/>
+<g id="armario"><rect x="-150" y="70" width="190" height="262" rx="8" fill="#9a6232"/><rect x="-138" y="84" width="80" height="232" rx="4" fill="#b87a42"/><rect x="-50" y="84" width="80" height="232" rx="4" fill="#b87a42"/><circle cx="-66" cy="204" r="5" fill="#ffd34f"/><circle cx="-42" cy="204" r="5" fill="#ffd34f"/></g>
+<g><path d="M352 336V216Q352 190 380 190H486Q514 190 514 216V336z" fill="#b5533f"/><path d="M332 340V276Q332 260 348 260T364 276V300H502V276Q502 260 518 260T534 276V340z" fill="#cf6a52"/><path d="M344 338v14M522 338v14" stroke="#6b431f" stroke-width="9"/></g>
+<ellipse cx="200" cy="398" rx="330" ry="52" fill="#7d8fd0"/><ellipse cx="200" cy="398" rx="296" ry="43" fill="none" stroke="#dfe5ff" stroke-width="5" stroke-dasharray="16 12"/>`;
+/* ---------- Escena ---------- */
+const ACT=['abuelo','nene','lalo','robot','caja','jug'];
+const calma=()=>{$('#delante').innerHTML='';['baila','rie','alza','rasca','sube','roto','triste','achis'].forEach(c=>clase(ACT,c,false))};
+const solo=(...v)=>ACT.forEach(a=>{if(!v.includes(a))quita(a)});
+const pinta=(h='')=>{$('#cosas').innerHTML=h};
+const PARED='<rect x="-1800" y="-900" width="4000" height="2300" fill="#d8ccef"/>';
+// Los dos en el salón. c: clases de cada uno; con: qué más sale ('robot', 'caja').
+const sala=(c={},...con)=>{calma();solo('lalo','abuelo',...con);pinta();pon('abuelo',304,404,1.5,c.abuelo);pon('lalo',98,410,1.34,c.lalo);if(con.includes('robot'))pon('robot',200,426,.84,c.robot);if(con.includes('caja'))pon('caja',200,432,.72)};
+const uno=(a,k=2,c='')=>{calma();solo(a);pinta();pon(a,200,426,k,c)};
+// La caja de cerca, con quien la mira detrás.
+const cerca=(dentro,o={},c={})=>{calma();solo('lalo','abuelo','caja');pinta();pon('abuelo',326,330,1.28,c.abuelo);pon('lalo',72,334,1.2,c.lalo);llena(caja(dentro,o));pon('caja',200,426,1.28)};
+const album=(o={})=>{calma();solo();pinta(PARED+'<rect x="6" y="66" width="388" height="330" rx="12" fill="#8a3b52"/><path d="M14 66V396" stroke="#6b2a3e" stroke-width="6"/>'+foto(34,92,.976,o))};
+// La foto arriba y la caja abajo: lo que hay que comparar.
+const compara=(pide=[])=>{calma();solo('caja');pinta(PARED+foto(74,76,.74,{marcas:true,pide}));llena(caja(tres()));pon('caja',200,434,.98);if(pide.length)pide.forEach(j=>$('#a-'+j)?.classList.add('toca'))};
+/* ---------- Lo que le pasó a cada juguete: un recuerdo, en colores de foto antigua ---------- */
+const DIA=`<rect x="-1800" y="-900" width="4000" height="2300" fill="url(#gAnt)"/><circle cx="330" cy="110" r="30" fill="#ffe9a8"/><path d="M-1800 330H2200V1400H-1800z" fill="#d6c27c"/><path d="M-1800 332Q-900 300 0 330T900 322T2200 330" fill="none" stroke="#c0aa62" stroke-width="5"/>`;
+const TEJADOS='<g><rect x="-150" y="250" width="130" height="90" fill="#f3e2bd"/><path d="M-166 254L-85 190L-4 254z" fill="#c98a62"/><rect x="250" y="262" width="100" height="78" fill="#f3e2bd"/><path d="M238 266L300 214L362 266z" fill="#c98a62"/><rect x="290" y="292" width="22" height="48" fill="#a97a52"/></g>';
+const ROSAL='<g><path d="M300 420Q286 372 300 340M300 420Q320 372 336 352M300 420Q276 390 262 372" fill="none" stroke="#6f8f4a" stroke-width="7" stroke-linecap="round"/>'+[[300,336],[338,348],[260,368],[316,378],[282,392]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="13" fill="#cf6a72"/><path d="M${x-6} ${y}q6-9 12 0t-9 5" fill="none" stroke="#a9444f" stroke-width="2.500"/>`).join('')+'<path d="M290 356l-9-4M312 362l9-3M276 384l-8 3M322 366l7 6" stroke="#4f6b31" stroke-width="3" stroke-linecap="round"/></g>';
+const CHARCO='<ellipse cx="266" cy="402" rx="102" ry="25" fill="#8fc0cf"/><ellipse cx="258" cy="398" rx="74" ry="15" fill="#b2d9e2"/>';
+const DENTRO='<rect x="-1800" y="-900" width="4000" height="2300" fill="#f3dfb0"/><rect x="-1800" y="330" width="4000" height="1100" fill="#cfa873"/><rect x="-1800" y="322" width="4000" height="10" fill="#fff6e0"/>';
+const SOFA='<g><path d="M300 372V246Q300 224 322 224H560V372z" fill="#b5533f"/><path d="M282 380V300Q282 284 298 284T314 300V330H560V380z" fill="#cf6a52"/><path d="M296 380v22" stroke="#6b431f" stroke-width="10"/><rect x="304" y="380" width="260" height="20" fill="#7a5634"/></g>';
+const trozo=(j,r,c='')=>`<g class="${c}">${J[j](r)}</g>`;
+const PASO_A={
+ tambor:{t:'¿El tambor? Lo tocaba a todas horas.',b:'Tocar el tambor',bv:'Tocar más fuerte',dice:['Sonaba muy bien.','Lo toqué tanto, tanto, que un día le hice un agujero.'],cae:'¿Un tambor con un agujero? No. Ese no lo guardé.',k:2.3,x:272,y:404,
+  ve:n=>{$('#jugD').innerHTML=trozo('tambor',n>1,n?'golpe':'');if(n)[0,1,2].forEach(i=>son('tambor',i*.28));if(n>1)son('rompe',.95)},fondo:DIA},
+ pelota:{t:'¿La pelota? Botaba más alto que ninguna.',b:'Botar la pelota',bv:'Botarla más fuerte',dice:['¡Arriba!','Un día cayó en un rosal. Y se quedó plana como una tortita.'],cae:'¿Una tortita de goma? No. Esa no la guardé.',k:1.6,x:190,y:404,
+  ve:n=>{$('#jugD').innerHTML=trozo('pelota',n>1,n===1?'bota':'');if(n===1)[0,.55].forEach(s=>son('bloque',s));if(n>1){Cuento.pon('jug',300,416,1.6);son('puf',.5)}},fondo:DIA+ROSAL},
+ barco:{t:'¿El barco? Era de cartón. Lo puse en un charco.',b:'Mirar el barco',bv:'Esperar un poco',dice:['Al principio, flotaba.','Y luego se deshizo, como una galleta en la leche.'],cae:'¿Un barco deshecho? No. Ese no lo guardé.',k:2,x:266,y:402,
+  ve:n=>{$('#jugD').innerHTML=trozo('barco',n>1,n===1?'flota':'');if(n)son('chof')},fondo:DIA+CHARCO},
+ cometa:{t:'¿La cometa? Volaba más alto que los tejados.',b:'Soltar cuerda',bv:'Soltar más cuerda',dice:['Más alto.','Y se la llevó el viento. A lo mejor todavía está volando.'],cae:'¿Cómo la iba a guardar, si se fue volando?',k:1.5,x:262,y:276,
+  ve:n=>{$('#jugD').innerHTML=(n<2?`<path d="M0-4Q-24 ${n?'50 -61 65':'34 -56 18'}" fill="none" stroke="#8a6238" stroke-width="1.500"/>`:'')+trozo('cometa',0,n>1?'sevuela':'ondea');if(n===1)Cuento.pon('jug',270,206,1.5);if(n)son('soplo')},fondo:DIA+TEJADOS},
+ yoyo:{t:'¿El yoyó? Subía y bajaba, subía y bajaba.',b:'Lanzar el yoyó',bv:'Lanzarlo otra vez',dice:['Abajo y arriba.','Se rompió la cuerda. El yoyó rodó debajo del sofá, y no lo volví a ver.'],cae:'¿Cómo lo iba a guardar, si no lo encontré?',k:1.5,x:178,y:400,
+  ve:n=>{$('#jugD').innerHTML=(n>1?'<path d="M0-62Q5-50-3-40" fill="none" stroke="#8a6238" stroke-width="2"/>':`<path class="${n?'cuerda':''}" d="M0-62V-15" stroke="#8a6238" stroke-width="2"/>`)+trozo('yoyo',0,n===1?'yoyea':n>1?'serueda':'');if(n===1)son('fiu');if(n>1){son('rompe');son('rueda',.4)}},fondo:DENTRO+SOFA}
+};
+const recuerda=()=>{const r=PASO_A[cual];calma();solo('nene','jug');pinta(r.fondo);pon('nene',104,404,1.35,cual==='cometa'||cual==='yoyo'?'alza':'');r.ve(0);pon('jug',r.x,r.y,r.k)};
+/* ---------- Dibujos de los botones ---------- */
+const quieto=h=>h.replace(/class="(?:ojos|cue)"/g,'');
+const ico=h=>`<svg viewBox="0 0 80 62" aria-hidden="true">${quieto(h)}</svg>`;
+const icoJ=j=>ico(jug(j,40,j==='cometa'?44:j==='yoyo'?50:58,j==='yoyo'?1.3:j==='cometa'?.74:j==='trapo'?.82:1));
+const interroga=ico('<text x="40" y="50" text-anchor="middle" font-size="52" font-weight="700" fill="#8c7c68">?</text>');
+const icoRoto=ico(`<g transform="translate(40 54) scale(1.05)">${J.tambor(1)}</g>`),icoBien=ico(jug('tambor',40,54,1.05));
+const dentroCaja=j=>ico(`<g transform="translate(40 60) scale(.36)">${caja(`<g transform="translate(0 -56) scale(1.800)">${J[j](1)}</g>`)}</g>`),fueraCaja=j=>ico(`<g transform="translate(27 58) scale(.24)">${caja()}</g><g transform="translate(62 58) scale(.66)">${J[j](1)}</g>`),icoFuera=fueraCaja('tambor');
+const icoMias=ico(`<g transform="translate(40 58) scale(.36)">${caja(mias(),{lalo:true})}</g>`),icoDos=ico(jug('cohete',20,58,.84)+jug('camion',56,58,.8));
+const opJ=j=>[j,NOMBRE[j],icoJ(j)];
+const SE_ROMPIAN=[['nunca','No, nunca',icoBien],['aveces','Sí, a veces',icoRoto],['nose','No lo sé',interroga]];
+const PORQUE=[['norompian','Nunca se rompía ninguno',icoBien],['noguardo','Los rotos no se guardaban',icoFuera]];
+const PENSARA=[['nada','No se rompió nada',icoMias],['dos','Se rompieron dos',icoDos]];
+/* ---------- Preguntar por los que faltan ---------- */
+const FALTAN=['tambor','pelota','barco','cometa','yoyo'];
+const quedan=()=>FALTAN.filter(j=>!vistos.includes(j));
+// Las opciones de cada ronda. En las dos primeras se cuela uno que sí está en la caja.
+const ronda=n=>n===1?['coche','tambor','pelota']:n===2?[...quedan().slice(0,2),'trapo']:quedan().slice(0,3);
+const elige=(n,t)=>({t,get auto(){return quedan()[0]},get ops(){return ronda(n).map(opJ)},e(){compara(ronda(n))},
+ op(id){if(EN_CAJA.includes(id)){compara(ronda(n).filter(j=>j!==id));return {q:'lalo',t:id==='coche'?'El coche está en la foto y en la caja. Busca uno que no esté en la caja.':'El conejito está en la foto y en la caja. Busca uno que no esté en la caja.',ops:ronda(n).filter(j=>j!==id).map(opJ)}}cual=id}});
+const cuenta=()=>({q:'abuelo',veces:2,entre:500,espera:2600,toca:'jug',t:()=>PASO_A[cual].t,get b(){return PASO_A[cual].b},get bv(){return PASO_A[cual].bv},e(){recuerda()},vez(n){PASO_A[cual].ve(n);if(n===2)apunta();return PASO_A[cual].dice[n-1]}});
+const apunta=()=>{if(!vistos.includes(cual))vistos.push(cual)};
+const cero=()=>{vistos=[];cual='tambor';creia=''};
+/* ---------- Guion ---------- */
+const PASOS=[
+{t:'El conejo Lalo tenía un robot azul. Subía y bajaba los brazos.',b:'Subir los brazos',bv:'Bajar los brazos',toca:'robot',veces:2,entre:300,espera:2400,e(){cero();calma();solo('lalo','robot');pinta();pon('lalo',112,414,1.5);pon('robot',278,426,1.5)},
+ vez(n){clase('robot','sube',n===1);if(n===1)son('clic');else{clase('robot','roto');clase('lalo','triste');son('rompe',.2)}return ['','¡Arriba los dos!','Uno bajó. El otro se cayó al suelo.'][n]}},
+{q:'lalo',t:'¡Se ha roto! ¡Mis juguetes siempre se rompen!',e(){sala({lalo:'triste',robot:'roto'},'robot')}},
+{t:'El abuelo Anselmo lo miró por encima de las gafas.',e(){uno('abuelo',2.1)}},
+{q:'abuelo',t:'Ven. Te enseño una cosa.',e(){sala({abuelo:'alza',lalo:'triste',robot:'roto'},'robot')}},
+{t:'Bajó del armario una caja de madera. Tenía mucho polvo.',b:'Soplar el polvo',toca:'caja',veces:1,espera:2400,e(){cerca('',{tapa:true});$('#cajaD').innerHTML+=polvo(false)},vez(){llena(caja('',{tapa:true})+polvo(true));son('soplo');clase('lalo','achis');return 'Salió una nube de polvo. Y Lalo estornudó.'}},
+{t:'Dentro había juguetes viejos.',b:'Sacar uno',bv:'Sacar otro',toca:'caja',veces:3,entre:500,espera:2400,e(){cerca()},vez(n){llena(caja(tres(n,[{},{peonza:'gira'},{coche:'rueda'},{trapo:'blando'}][n])));son(['','fiu','rueda','papel'][n]);return ['','Una peonza de madera. Daba vueltas y vueltas.','Un coche rojo de lata. Todavía rodaba.','Y un conejito de trapo, con una oreja cosida. Blandito, blandito.'][n]}},
+{q:'lalo',t:'Ninguno está roto, abuelo.',e(){cerca(tres())}},
+{q:'abuelo',t:'Ninguno.',e(){cerca(tres())}},
+{q:'lalo',t:'¡Entonces, antes los juguetes nunca se rompían! ¡Eran superfuertes!',e(){cerca(tres(),{},{lalo:'alza'})}},
+{t:'<b>¿Y tú qué crees?</b> Cuando el abuelo era pequeño, ¿se rompían sus juguetes?',voz:'¿Y tú qué crees? Cuando el abuelo era pequeño, ¿se rompían sus juguetes? ¿No, nunca? ¿Sí, a veces? ¿O no lo sabes?',auto:'nose',ops:SE_ROMPIAN,e(){cerca(tres())},op(id,yo){creia=yo?id:''}},
+{t:'El abuelo se rascó una oreja. Despacio, porque las orejas de conejo son muy largas.',e(){uno('abuelo',2.1,'rasca')}},
+{q:'abuelo',t:'Puede ser. ¿Lo miramos?',e(){uno('abuelo',2.1)}},
+{t:'Sacó un álbum. Y buscó una foto muy vieja.',e(){album();son('papel')}},
+{q:'lalo',t:'¿Ese eres tú?',e(){album()}},
+{q:'abuelo',t:'Ese soy yo. El día que cumplí seis años.',e(){album()}},
+{t:'En la foto había muchos juguetes.',b:'Contar dos',bv:'Contar dos más',veces:4,entre:300,espera:1800,e(){album()},vez(n){album({n:n*2});Cuento.nota([262,330,392,523][n-1]);return ['','Una peonza y un coche. Van dos.','Un conejito y un tambor. Cuatro.','Una pelota y un barco. Seis.','Una cometa y un yoyó. ¡Ocho!'][n]}},
+{q:'lalo',t:'En la foto hay ocho. Y en la caja, tres. ¿Dónde están los otros?',e(){compara()}},
+elige(1,'Ayuda a Lalo. Mira la foto y <b>busca uno que no esté en la caja.</b>'),
+cuenta(),
+{t:()=>'<b>¿Y tú qué crees?</b> ¿Guardó el abuelo '+(cual==='tambor'?'el tambor roto':'la pelota pinchada')+' en la caja?',auto:'no',get ops(){return [['si','Sí',dentroCaja(cual)],['no','No',fueraCaja(cual)]]},e(){calma();solo('nene','jug');clase('nene','toca',false)},op(){apunta();compara();return {q:'abuelo',t:PASO_A[cual].cae}}},
+elige(2,'<b>Busca otro que no esté en la caja.</b>'),
+cuenta(),
+{q:'lalo',t:()=>cual==='pelota'?'¿Y la guardaste en la caja?':'¿Y lo guardaste en la caja?',e(){sala()}},
+{q:'abuelo',t:()=>PASO_A[cual].cae,e(){apunta();compara()}},
+elige(3,'Nos quedan tres por preguntar. <b>¿Cuál quieres?</b>'),
+cuenta(),
+elige(4,'Nos quedan dos. <b>¿Cuál quieres?</b>'),
+cuenta(),
+{q:'lalo',t:()=>({tambor:'¿Y el tambor?',pelota:'¿Y la pelota?',barco:'¿Y el barco?',cometa:'¿Y la cometa?',yoyo:'¿Y el yoyó?'}[quedan()[0]||cual]),e(){cual=quedan()[0]||cual;sala({lalo:'alza'})}},
+cuenta(),
+{q:'lalo',t:'Ninguno de los cinco llegó a la caja.',e(){compara()}},
+{t:'Lalo miró la foto. Miró la caja. <b>¿Por qué en la caja no hay ningún juguete roto?</b>',voz:'Lalo miró la foto. Miró la caja. ¿Por qué en la caja no hay ningún juguete roto? ¿Porque nunca se rompía ninguno? ¿O porque los rotos no se guardaban?',auto:'noguardo',ops:PORQUE,e(){compara()},
+ op(id){if(id==='norompian')return {q:'lalo',t:'Pero el tambor y la pelota sí se rompieron. Entonces, ¿por qué no están en la caja?',ops:[PORQUE[1]]}}},
+{q:'lalo',t:'¡Claro! Los que se rompían o se perdían no llegaban a la caja.',e(){cerca(tres(),{},{lalo:'alza'});son('gana')}},
+{q:'abuelo',t:'Eso es. Aunque la peonza sí es fuerte. Tiene más de sesenta años y todavía da vueltas.',e(){cerca(tres(3,{peonza:'gira'}))}},
+{q:'lalo',t:'Pero el tambor no era tan fuerte.',e(){cerca(tres())}},
+{q:'abuelo',t:'El tambor duró una semana.',e(){sala({lalo:'rie',abuelo:'rie'},'caja');llena(caja(tres()))}},
+{t:'Después, el abuelo cogió el brazo del robot.',b:'Encajar el brazo',toca:'robot',veces:1,espera:2400,e(){calma();solo('abuelo','robot');pinta();pon('abuelo',104,414,1.5);pon('robot',272,426,1.7,'roto')},vez(){clase('robot','roto',false);son('clic');setTimeout(()=>clase('robot','sube'),700);return 'El robot subió los dos brazos. ¡Arreglado!'}},
+{t:'Esa tarde, Lalo quiso hacer su propia caja.',b:'Meter un juguete',bv:'Meter otro',toca:'caja',veces:3,entre:400,espera:1900,e(){suya('')},vez(n){llena(caja(mias(n),{lalo:true}));son('bloque');return ['','El robot azul.','El tren de madera.','Y su pelota azul.'][n]}},
+{t:'Entonces se acordó de otros dos: un cohete y un camión. Se habían roto, y ya no estaban.',e(){calma();solo('lalo');pinta();pon('lalo',200,432,1.18);Cuento.globo('lalo',jug('cohete',138,172,1.35)+jug('camion',248,164,1.35),1)}},
+{q:'lalo',t:'Si alguien mira solo esta caja, <b>¿qué pensará?</b>',voz:'Si alguien mira solo esta caja, ¿qué pensará? ¿Que no se me rompió nada? ¿O que se me rompieron dos?',auto:'nada',ops:PENSARA,e(){Cuento.globo();suya(mias())},
+ op(id){return id==='nada'?{q:'lalo',t:'¡Eso! Lo mismo que pensé yo con la caja del abuelo.'}:{q:'lalo',t:'Pero el cohete y el camión no están en la caja. Quien la mire verá tres juguetes, y ninguno roto. ¿Qué pensará?',ops:[PENSARA[0]]}}},
+{t:'Así que Lalo cogió papel y pinturas.',b:'Dibujar el cohete',bv:'Dibujar el camión',veces:2,entre:400,espera:2200,e(){suya(mias())},vez(n){llena(caja(dibujos(n)+mias(),{lalo:true}));son('raya');return ['','Un cohete con un ala rota.','Y un camión sin ruedas.'][n]}},
+{q:'abuelo',t:'¿Y eso?',e(){suya(dibujos(2)+mias())}},
+{q:'lalo',t:'Son los que se me rompieron. Los meto dibujados.',e(){suya(dibujos(2)+mias())}},
+{q:'lalo',t:'Así, quien abra mi caja podrá contarlos todos.',e(){suya(dibujos(2)+mias(),{lalo:'alza'})}},
+{t:'El abuelo se quedó pensando.',e(){uno('abuelo',2.1,'rasca')}},
+{q:'abuelo',t:'Pues dibuja también mi cometa. Por si vuelve.',e(){sala({abuelo:'alza'});$('#vuelta').innerHTML=`<g class="pasa"><g transform="translate(150 150) scale(.5)">${J.cometa()}</g></g>`}},
+{t:'Lalo cogió otro papel.',b:'Dibujar la cometa',veces:1,espera:2600,e(){suya(dibujos(2)+mias())},vez(){llena(caja(dibujos(3)+mias(),{lalo:true}));son('raya');return 'Una cometa muy alta. ¡Y a la caja!'}}
+];
+const polvo=vuela=>`<g class="${vuela?'polvo':''}" fill="#e9e0d4">${[-88,-64,-40,-14,12,36,62,86].map((x,i)=>`<circle cx="${x}" cy="${-84-(i%3)*3}" r="${10+(i%3)*3}" style="--x:${x*.9}px;transform-origin:${x}px -84px"/>`).join('')}</g>`;
+const dibujos=n=>[['cohete',-24,-84,-6],['camion',36,-84,5],['cometa',2,-132,1]].slice(0,n).map(([j,x,y,g],i)=>`<g class="${i===n-1?'brota':''}">${papelito(j,x,y,.8,g)}</g>`).reverse().join('');
+const suya=(h,c={})=>cerca(h,{lalo:true},c);
+Cuento.monta({titulo:'El conejo Lalo y la caja del abuelo',descripcion:'El salón de un abuelo conejo, con una caja de madera llena de juguetes viejos, y su nieto Lalo, que la mira',defs,fondo,act:ACT,dib:DIB,
+ halos:{robot:[56,58],caja:[60,74],jug:[26,42],lalo:[80,74],abuelo:[76,72]},vuelan:['caja','jug','robot','nene'],sonidos:{tambor:.7,rompe:.6,clic:.6,rueda:.5,papel:.7,bloque:.5,raya:.6,fiu:.5,chof:.6},
+ col:{lalo:'#b35a0c',abuelo:'#3d6a4a'},nom:{lalo:'Lalo',abuelo:'El abuelo'},voces:window.VOCES,
+ mel:[392,0,330,392,440,0,392,0,349,0,294,349,392,0,330,0,440,0,523,494,440,0,392,330,349,330,294,247,262,0,262,0],baj:[131,110,147,131,175,131,98,131],
+ pasos:PASOS,
+ portada(){cero();Cuento.globo();$('#vuelta').innerHTML='';cerca(tres(),{},{lalo:'alza'})},
+ fin(){$('#vuelta').innerHTML=`<g class="pasa"><g transform="translate(150 150) scale(.5)">${J.cometa()}</g></g>`;suya(dibujos(3)+mias(),{lalo:'baila',abuelo:'baila'});return [{nunca:'Al principio creías que los juguetes del abuelo nunca se rompían. ¿Y ahora? ¿Por qué?',aveces:'Al principio creías que algunos sí se rompían. ¿Qué te hizo pensarlo?',nose:'Al principio dijiste que no lo sabías. ¿Qué hizo falta mirar para saberlo?'}[creia]||'¿Por qué pensaba Lalo que antes los juguetes nunca se rompían?','¿Dónde estaban los cinco juguetes que faltaban en la caja?','Si alguien viera solo los juguetes que tienes ahora, ¿sabría cuáles se te han roto?']}});
+})();
+</script>
+</body>
+</html>
