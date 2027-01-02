@@ -101,5 +101,71 @@ const gallo={f:['causa','pendiente','ignorancia'],que:'convicción',async juega(
   ['«¿Cuántos han entrado desde que lo tiene?»',0,'Ninguno: eso ya lo ha dicho. Falta algo con lo que compararlo.'],
   ['«¿Los espanta con el brillo o con el ruido?»',0,'Con esa pregunta ya das por hecho que los espanta. Primero hay que saber si lo hace.']],30))return false;J.bien('causa');
  await J.pide(`<p class="dice"><b>Su Canto</b>¿Antes? Antes… tampoco. Aquí nunca ha habido tigres.</p><div class="fin bien"><h3>Dos veces la misma trampa</h3><p>${def('causa')}</p><p>Con el sol bastó cambiar una cosa y mirar. Con los tigres, bastó preguntar por el antes: tampoco había ninguno.</p></div>${SIG}`);return true}};
-window.PLANTA={ganga,gallo};
+/* ---------- Don Porfirio: entenderse. Se quita la paja de lo que ha apuntado, se le repite bien lo que dice él, se busca dónde se cierra su círculo y se llega al motivo de verdad ---------- */
+// t = trozo de su nota, p = 1 si lo ha añadido él, e = qué se explica al tocarlo
+const DICHO='Quiero arreglar la campana. Cuándo suena, lo decidimos entre todos.';
+const NOTA=[
+ {t:'Quiere arreglar la campana',e:'Eso sí lo has dicho, y con las mismas palabras.'},
+ {t:'para que suene a todas horas',p:1,e:'Has dicho que cuándo suena se decide entre todos, no que suene a todas horas.'},
+ {t:'y mis huéspedes no vuelvan a dormir.',p:1,e:'De sus huéspedes no has dicho nada. Eso le preocupa a él.'},
+ {t:'Quiere que el pueblo decida cuándo suena,',e:'Eso sí lo has dicho. Lo ha puesto con otras palabras, pero significa lo mismo.'},
+ {t:'o sea, que cada cual haga lo que le dé la gana.',p:1,e:'Decidir entre todos es ponerse de acuerdo, no que cada cual vaya a lo suyo.'}];
+// Cada tarjeta es un «porque» de la anterior. La última repite la primera: ahí se cierra el círculo.
+const VUELTA=['En mi hotel está prohibido preguntar.','Porque preguntar es de mala educación.','Porque aquí no pregunta nadie.','Porque no está permitido.'];
+// Qué ensaya con los huéspedes: q = lo que le dicen, r = lo que contesta, f = trampa (null: buena respuesta), e = por qué
+const ENSAYO=[
+ {f:'circular',q:'¿Por qué hay que dejar la llave al salir?',r:'Porque la llave no se puede sacar del hotel.',e:'«Hay que dejarla» y «no se puede sacar» son lo mismo. Un motivo sería, por ejemplo, que ya se han perdido seis.'},
+ {f:'paja',q:'¿Podrían poner una silla en el pasillo?',r:'¡O sea, que quiere convertirme el pasillo en un teatro!',e:'Ha pedido una silla, no un teatro. Hay que contestar a lo de la silla.'},
+ {f:'tuquoque',q:'Creo que se han equivocado en mi cuenta.',r:'Pues usted se equivocó ayer de habitación.',e:'Puede que se hayan equivocado los dos. Pero la cuenta sigue sin revisar.'},
+ {f:null,q:'¿Por qué el desayuno se acaba a las nueve?',r:'No lo sé. Lo pregunto en la cocina y se lo digo antes de comer.',e:'No ha dado ningún motivo, porque no lo sabe. Lo dice, y va a averiguarlo. Eso es contestar bien.'}];
+const rey={f:['paja','circular','tuquoque'],que:'cerrazón',async juega(J){
+ const U=J.U,po=t=>`<p class="dice"><b>Don Porfirio</b>${t}</p>`,tu=t=>`<p class="idea"><small>Le dices</small>«${t}»</p>`;
+ await J.pide(`${tu(DICHO)}${po('¡Lo apunto! Para que conste. Todo lo que se dice en mi hotel, lo apunto.')}<p>${U.tilin} Primero, que te entienda. Después, que te dé un motivo de verdad.</p><div class="ops"><button class="go" data-r="x">Leer lo que ha apuntado</button></div>`);
+ // 1. Quitar la paja: lo que ha añadido él
+ const ya={};let m='',que=()=>NOTA.filter((l,i)=>l.p&&!ya[i]).length;
+ while(que()){
+  const i=+await J.pide(`${tu(DICHO)}<div class="paja q${que()}"><span>${U.cara('paja','g')}</span><div>${m}<p><b>Esto es lo que ha apuntado.</b> Toca lo que ha añadido él. ${que()>1?`Quedan ${que()} trozos.`:'Queda un trozo.'}</p></div></div><div class="dicho">${NOTA.map((l,i)=>ya[i]&&l.p?`<s class="trozo">${l.t}</s>`:`<button class="trozo" data-r="${i}" ${ya[i]?'disabled':''}>${l.t}</button>`).join(' ')}</div>`),l=NOTA[i];ya[i]=1;
+  if(l.p){J.bien();J.pega(12);m=`<p class="nota buena"><b>Fuera «${l.t.replace(/\.$/,'')}».</b> ${l.e}</p>`}
+  else{J.mal('paja');if(await cae(J,8,`<p>${l.e}</p>`))return false;m=`<p class="nota mala">${l.e}</p>`}}
+ J.bien('paja');
+ await J.pide(`${m}<p class="nota">${def('paja')}</p><p>Don Porfirio iba a discutir con ese muñeco, no contigo. Ahora la nota dice lo que has dicho.</p>${po('Hum. Así suena menos terrible.')}<div class="ops"><button class="go" data-r="x">Ahora, escucharlo a él</button></div>`);
+ // 2. Al revés: repetirle bien lo suyo
+ if(!await elige(J,`${po('¡Esa campana sonaba a las cuatro de la madrugada! ¡Tengo once páginas de quejas! ¡Que no vuelva a sonar en la vida!')}<p>${U.tilin} Antes de contestar, dile lo que has entendido. Si lo has entendido bien, dirá que sí.</p><h3>¿Cómo se lo dices?</h3>`,[
+  ['«Sonaba de madrugada, sus huéspedes se quejaban y por eso no quiere que vuelva a sonar.»',1],
+  ['«Lo que pasa es que usted no soporta que la gente pregunte.»',0,'Eso no lo ha dicho. A lo mejor aciertas, pero se lo has añadido tú. Ahora el muñeco de paja es tuyo.'],
+  ['«Le molesta un poco que la campana suene por la noche.»',0,'Once páginas de quejas no son «un poco». Encoger lo que dice alguien también es cambiarlo.']],30))return false;J.bien('paja');
+ await J.pide(`${po('…Exacto. Eso es. Es la primera vez que alguien me lo repite bien.')}<p>${U.tilin} Y en eso tiene razón: así no hay quien duerma. Hacer trampas no quita que tenga un problema de verdad.</p>${tu('Lo del ruido lo entiendo. Pero ¿por qué no se puede preguntar en su hotel?')}<div class="ops"><button class="go" data-r="x">A ver qué contesta</button></div>`);
+ // 3. El círculo
+ m='';
+ for(let n=1;n<VUELTA.length;n++){const fin=n===VUELTA.length-1,no={};let nota='';
+  while(true){
+   const r=await J.pide(`${nota?'':m||'<p>Cada tarjeta es un «porque» de la anterior.</p>'}<div class="vuelta">${VUELTA.slice(0,n+1).map((t,i)=>i<n?`<button class="linea" data-r="${i}" ${no[i]?'disabled':''}><span>${t}</span></button>`:`<p class="linea ult"><span>${t}</span></p>`).join('')}</div>${nota}<h3>La última tarjeta, ¿dice algo nuevo?</h3><p class="peq">Si repite una de antes con otras palabras, toca esa. Si no, sigue preguntando.</p><div class="ops"><button class="sec" data-r="nuevo" ${no.nuevo?'disabled':''}>Es nuevo. «¿Y eso por qué?»</button></div>`);
+   if(r===(fin?'0':'nuevo')){J.bien(fin?'circular':null);J.pega(fin?19:8);m=fin?'':`<p class="nota buena">${n>1?'Era nueva: es un motivo flojo, pero no lo había dado antes. Le preguntas otra vez «¿por qué?».':'Era nueva. Falta saber si es verdad, pero es un paso. Le preguntas otra vez «¿por qué?».'}</p>`;break}
+   no[r]=1;J.mal('circular');
+   const x=fin?(r==='nuevo'?'Compara «no está permitido» con las tarjetas de antes. Una ya lo decía.':'No es esa. Busca una que signifique lo mismo que «no está permitido».'):n>1?'Hasta ahora no había dicho que no pregunte nadie. Es un motivo flojo, pero es nuevo.':'Hasta ahora no había hablado de educación. Puede ser un mal motivo, pero es nuevo.';
+   if(await cae(J,8,`<p>${x}</p>`))return false;nota=`<p class="nota mala">${x}</p>`}}
+ const aro=`<div class="vuelta cerrada">${VUELTA.map(t=>`<p class="linea"><span>${t}</span></p>`).join('')}</div>`;
+ if(!await elige(J,`${aro}<p class="nota">«No está permitido» es lo mismo que «está prohibido». Has vuelto a la primera tarjeta: es un círculo. ${def('circular')}</p><h3>¿Cómo sales de ahí?</h3>`,[
+  ['«Todavía no me ha dado un motivo que valga. ¿Qué pasaría si un huésped le preguntara algo?»',1],
+  ['«¿Y por qué no está permitido?»',0,'Otro «por qué» te da otra vuelta: «porque es de mala educación», «porque no pregunta nadie»… Pregunta por algo que no esté en las tarjetas.'],
+  ['«O me da un motivo ahora mismo, o es que no lo tiene.»',0,'Solo dos salidas: eso es un falso dilema. Falta otra: que tenga un motivo y le cueste contarlo. Si lo arrinconas, le costará más.']],25))return false;J.bien('circular');
+ // 4. Y tú más
+ if(!await elige(J,`${po('¿Que mis motivos no valen? ¿Que no contesto? ¡Pues tú tampoco! ¡Te he preguntado la hora y te has quedado mirando las nubes!')}<p>${U.tilin} Te la ha preguntado, sí. Y es verdad que no le has contestado.</p><h3>¿Qué contestas?</h3>`,[
+  ['«Es verdad. Son las cinco. ¿Y qué pasaría si le preguntaran algo?»',1],
+  ['«¡Pues anda que usted, que lleva once años sin contestar a nadie!»',0,'Otro «y tú más». Ya van dos, y la pregunta sigue sin respuesta.'],
+  ['«Perdone. Entonces no pregunto más.»',0,'Está bien pedir perdón por lo de la hora. Pero no haber contestado a una pregunta no te quita el derecho a hacer otra.']],25))return false;J.bien('tuquoque');
+ await J.pide(`<p class="nota">${def('tuquoque')}</p>${po('…Pues pasaría que no sabría qué contestar.')}${po('El lunes me preguntaron por qué el desayuno se acaba a las nueve. Y no lo sé. Cuando llegué, ya era así. Me da miedo que se note.')}<p>${U.tilin} Eso no estaba en el círculo. Por fin, un motivo de verdad. No hace buena la norma, pero ahora ya se puede hablar.</p><div class="ops"><button class="go" data-r="x">Ensayar con él</button></div>`);
+ // 5. Ensayar: dos trampas al azar y la buena respuesta
+ const en=J.baraja([...J.baraja(ENSAYO.filter(x=>x.f)).slice(0,2),ENSAYO[3]]);m=`<p>Don Porfirio ensaya con sus huéspedes. Tú le dices qué tal.</p>`;
+ for(const x of en){const no={};let nota='',fallos=0;
+  while(true){
+   const r=await J.pide(`${nota?'':m}<p class="dice"><b>Huésped</b>${x.q}</p>${po(x.r)}${nota}<h3>¿Qué tal ha contestado?</h3><div class="ops"><button class="sec" data-r="bien" ${no.bien?'disabled':''}>Bien: esa respuesta vale</button>${['paja','circular','tuquoque'].map(k=>`<button class="sec" data-r="${k}" ${no[k]?'disabled':''}>${FAL[k].n}${J.reto?'':`<small>${FAL[k].d}</small>`}</button>`).join('')}</div>`);
+   const ok=r===(x.f||'bien'),L=J.G.limpias=J.G.limpias||{ok:0,mal:0};if(!x.f&&!fallos)L[ok?'ok':'mal']++;
+   if(ok){J.bien(x.f);J.pega(14);m=`<p class="nota buena">${x.f?`<b>${FAL[x.f].n}.</b> `:'<b>Bien.</b> '}${x.e}</p>`;break}
+   no[r]=1;fallos++;J.mal(x.f);
+   const z=!x.f?'Aquí no hay trampa. Vuelve a leerlo: ¿se ha inventado algo?':r==='bien'?(x.f==='circular'?'¿Le ha dado un motivo o ha repetido la norma? Vuelve a leerlo.':'¿Le ha contestado a lo que le decía? Vuelve a leerlo.'):`${def(r)} Aquí no pasa eso.`;
+   if(fallos>1){if(await cae(J,8,`<p>${z}</p><p>${x.e}</p>`))return false;J.pega(14);m=`<p class="nota mala">${/leerlo/.test(z)?'':z+' '}Era esta: <b>${x.f?FAL[x.f].n.toLowerCase():'una buena respuesta'}</b>. ${x.e}</p>`;break}
+   if(await cae(J,8,`<p>${z}</p>`))return false;nota=`<p class="nota mala">${z}</p>`}}
+ await J.pide(`${m}${po('«No lo sé». Anda. Lo he dicho, y el hotel sigue en pie.')}<div class="fin bien"><h3>Círculo roto</h3><p>Has quitado la paja de su nota, le has repetido bien lo que decía y has hecho una pregunta que no estaba en el círculo. Debajo de tanto «porque sí» había un «no lo sé».</p></div>${SIG}`);return true}};
+window.PLANTA={ganga,gallo,rey};
 })();

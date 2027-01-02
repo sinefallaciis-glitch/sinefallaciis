@@ -1,5 +1,24 @@
 # Diario de mejoras
 
+## 2027-01-02 (sábado) · «Porquesí»: a don Porfirio no se le gana, se le entiende
+
+(Sigue lo que pidió Miguel el 1-1: que el juego no se repita. La PR #126, la oca del puerto, está pendiente de él y no se ha tocado.)
+
+**Hecho**
+- **Don Porfirio**, el jefe del hotel, ya no es un duelo por turnos. Apunta lo que dices y le añade cosas: **hay que tacharlas**, y un espantapájaros encoge (hombre de paja). Después toca al revés: repetirle bien lo suyo, sin añadir ni encoger.
+- Sus «porque sí» salen en tarjetas: **hay que ver cuál repite una de antes**, y el círculo se dibuja (petición de principio). Hay que salir de él con otra pregunta, contestar a su «y tú más» y llegar al motivo de verdad: no sabía qué contestar. Al final ensaya con sus huéspedes y quien juega le dice qué tal.
+- **Se juega suelto** (`juego.html?ir=porfirio`, unos cinco minutos), sin contar quién rompió la campana. 17 toques sin fallar.
+- **Lector escéptico, pedagógica y voz alta** (un revisor, jugando antes de ver el código): seis obligatorios, hechos (una respuesta razonable contaba como fallo; se acusaba a quien juega de algo que no había pasado; el falso dilema era más bien una amenaza). Releyó: sin obligatorios.
+- **Rigor lógico y QA** (otro revisor, antes de los arreglos): un obligatorio, el mismo de las tarjetas, hecho. Probó también la aventura guardada, el teclado y el modo Reto. Tras los arreglos repetí 25 partidas en cinco tamaños, una con letra al 200 %, sin bloqueos.
+- Sin *issues* de lectores. PR #54 sin tocar. No se pudo abrir sinefallaciis.com desde aquí.
+
+**Sin comprobar**: si se hace menos repetitivo para una persona. En un móvil de verdad, en Safari y con lector de pantalla real.
+
+**KPIs antes → después**
+- Jefes con su propia forma de jugar 2 → 3 de 7 · fichas 79 y páginas 150 (sin cambios) · /juegos/porquesi/ 7,4 → 7,7 de 10 pantallas · enlaces rotos 0 · demasiado largas 0 ✅ · privacidad, los tres a 0 ✅ · Lighthouse 99-100 en todo. Audiencia: 3 cargas reales en 30 días.
+
+**Siguiente**: otro cuento animado (quedan 7 que solo se leen). Domingo 3: resumen semanal y primera revisión legal.
+
 ## 2027-01-01 (viernes, 7.ª revisión) · «Porquesí»: dos jefes que ya no son un duelo
 
 (Miguel aprobó y publicó hoy la PR #124. Sigue lo que pidió esta tarde: que el juego no se repita.)
