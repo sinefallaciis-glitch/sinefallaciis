@@ -1,5 +1,15 @@
 # Diario de mejoras
 
+## 2027-01-01 (viernes, 8.ª revisión) · «Porquesí»: la oca de la aduana, replanteada
+
+(Miguel aprobó y publicó hoy la PR #125. Después, jugando en el puerto, no entendió el reto de la oca: se decía «4 llevaban queso» y acto seguido se preguntaba cuántos llevaban queso.)
+
+**Hecho**
+- Ahora **primero se ven los 16 graznidos** entre cien barcos y se pregunta en cuántos había queso. Los 4 no se dicen hasta después. La respuesta es sobre 16, no «de cada 100», y una pantalla nueva explica por qué hay tantas falsas alarmas. Una pantalla menos en total.
+- Un revisor (rigor, lector escéptico y voz alta, sobre el texto): dos obligatorios y tres sugerencias, hechos. Probado en cuatro tamaños, uno con letra al 200 %.
+
+**Siguiente**: don Porfirio, a su manera; otro cuento animado.
+
 ## 2027-01-01 (viernes, 7.ª revisión) · «Porquesí»: dos jefes que ya no son un duelo
 
 (Miguel aprobó y publicó hoy la PR #124. Sigue lo que pidió esta tarde: que el juego no se repita.)
